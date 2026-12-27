@@ -10,6 +10,7 @@ import {mapa,distancia} from './mapa.js'
 import {acotar,acortar,mover,efectos,cercaDe} from './dinamica.js'
 import {ribera} from './ribera.js'
 import {crearMando} from './mando.js'
+import {actividades} from './actividades.js'
 import {postales} from './postales.js'
 import {crearSala} from './sala.js'
 
@@ -55,6 +56,8 @@ async function iniciar(){
  const puntero=new T.Mesh(new T.ConeGeometry(.67,1.55,6),anillo.material);puntero.rotation.z=PI;anillo.add(puntero)
  const atlas=mapa(red,p,viajar,marcar),coleccion=postales(red,perfil,salvar)
  const tablero=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
+ const eventos=actividades({T,escena,red,p,perfil,salvar,atlas,boton,texto,colocar,abrir,cerrar,avisar,mundo,ocupado:()=>!!mision})
+ const libreDeTrafico={choque:()=>false}
  let ultimaFoto
  function tamano(){
   render.setPixelRatio(min(devicePixelRatio,[1,1.55,2][calidad])*R.vista)
@@ -100,16 +103,30 @@ async function iniciar(){
  function viajar(q){
   if(!q){avisar(tr('No hay vía cerca'));return}
   if(mision){cerrar();avisar(tr('Termina o cancela el trabajo para viajar'));return}
+  eventos.cancelar()
   colocar(q,q.id==='pista'?'avion':p.tipo==='avion'?'taxi':p.tipo)
+  mirarHito(q.id)
   atlas.fijar(null);cerrar();avisar(q.n||q.nombre||red.barrio(p.x,p.z))
  }
+ function mirarHito(id){
+  const h=lugares.find(l=>l[0]===id)
+  if(!h||!h[5]||id==='ventana')return
+  const ang=Math.atan2(h[2]-p.x,p.z-h[3])
+  orbita=acortar(ang-p.a);libre=.5
+  if(['abajo','romelio','estacion','san-nicolas','rueda','estadio','catedral','aduana','aleta'].includes(id)){
+   elevacion=-.126
+   if(id==='san-nicolas'||id==='abajo')camara=1
+  }
+ }
  function marcar(q){
+  if(eventos.activo){cerrar();return avisar(tr('Termina el recorrido para marcar una ruta.'))}
   if(mision){cerrar();return avisar(tr('Ya tienes un trabajo activo'))}
   cerrar();atlas.fijar(q,p.tipo==='pie')
   avisar(q?tr('Destino marcado'):tr('No hay vía cerca'))
  }
  function sacar(tipo){
   if(mision)return avisar(tr('Termina o cancela el trabajo para cambiar de vehículo'))
+  if(eventos.activo)eventos.cancelar()
   if(tipo==='avion')colocar(red.inicio('pista'),tipo)
   else if(p.tipo==='avion'&&p.y>2)return avisar(tr('Aterriza primero'))
   else{
@@ -148,6 +165,7 @@ async function iniciar(){
  }
  function actualizarDestino(){
   const v=atlas.destino,b=$('#encargo')
+  if(eventos.activo){b.hidden=true;anillo.visible=false;return}
   b.hidden=!v;anillo.visible=!!v
   if(!v)return
   const d=cercaDe(v,p)
@@ -180,9 +198,10 @@ async function iniciar(){
   limpiar();modo=nombre;modal.hidden=false;$('#hud').hidden=true;$('#mapa').hidden=modo!=='mapa'
   $('#pausa').hidden=modo==='mapa';$('#opciones').hidden=modo!=='pausa';detalle.hidden=modo==='pausa'
   if(modo==='mapa'){atlas.abrir();return}
-  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales'}
+  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales',pasajero:'Ir en Transmetro',carrera:'Vía 40 · Contrarreloj'}
   $('#titulo').textContent=tr(titulos[modo]);detalle.replaceChildren()
   const op=document.createElement('div');op.className='op';detalle.append(op)
+  if(modo==='carrera'||modo==='pasajero')eventos.menu(modo,op)
   if(modo==='album')coleccion.album(detalle,boton,viajar)
   if(modo==='foto'){
    render.render(escena,cam)
@@ -208,7 +227,7 @@ async function iniciar(){
    boton(op,tr('Mapa'),()=>abrir('mapa'));boton(op,tr('Cancelar trabajo'),cancelar)
   }
   if(modo==='controles'){
-   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['F / J','Foto y postales'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
+   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['F / J','Foto y postales'],['U / X','Pasajero y contrarreloj'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
     const row=document.createElement('label'),key=document.createElement('kbd');key.textContent=tr(tecla);row.textContent=tr(n);row.append(key);detalle.append(row)
    }
    texto(tr('Arrastra para mirar alrededor.'))
@@ -234,6 +253,8 @@ async function iniciar(){
  }
  function accion(c){
   if(c==='Escape'){modo?cerrar():abrir('pausa');return}
+  if(c==='KeyU'||c==='KeyX')return abrir(c==='KeyU'?'pasajero':'carrera')
+  if((!modo||c==='KeyR')&&eventos.tecla(c))return
   if(c==='KeyF'||c==='KeyJ')return abrir(c==='KeyF'?'foto':'album')
   if(c==='KeyG'){modo==='mapa'?cerrar():abrir('mapa');return}
   if(c==='KeyH'||c==='KeyT'||c==='KeyP'||c==='KeyL')return abrir(({KeyH:'controles',KeyT:'garaje',KeyP:'casa',KeyL:'sala'})[c])
@@ -342,13 +363,16 @@ async function iniciar(){
    if(perfil.ritmo&&(minuto+=dt*perfil.ritmo)>=2){
     perfil.hora=(perfil.hora+1/60)%24;minuto-=2;luz()
    }
-   let resto=dt
+   const automatico=eventos.automatico
+   eventos.actualizar(dt,tiempo)
+   let resto=automatico?0:dt
    while(resto>.00001){
     const paso=min(1/65,resto)
-    mover(p,paso,k,mundo,trafico,sonido.golpe)
+    mover(p,paso,k,mundo,eventos.sinTrafico?libreDeTrafico:trafico,sonido.golpe)
     resto-=paso
    }
-   trafico.actualizar(dt,p);ubicar(dt);mundo.actualizar(p,cam,dt)
+   if(!eventos.sinTrafico)trafico.actualizar(dt,p)
+   ubicar(dt);mundo.actualizar(p,cam,dt)
    rio.userData.actualizar?.(tiempo,perfil.hora>18||perfil.hora<6?1:0)
    sala.actualizar(dt);atlas.actualizar(dt)
    if((ciclo+=dt)>.07){
@@ -364,7 +388,7 @@ async function iniciar(){
   requestAnimationFrame(cuadro)
  }
  const id=parametros.get('lugar')||'ventana'
- colocar(red.inicio(id),id==='pista'?'avion':'auto');ubicar(.01)
+ colocar(red.inicio(id),id==='pista'?'avion':'auto');mirarHito(id);ubicar(.01)
  $('progress').value=100
  render.render(escena,cam);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
  requestAnimationFrame(cuadro)

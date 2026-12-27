@@ -4,6 +4,8 @@ import {clave,celdas,lotes,lugares} from './geografia.js'
 import {plan} from '../planificador.js'
 import {R} from '../nivelGrafico.js'
 import {crearFachadas} from './fachadas.js'
+import {andenes} from './pasajero.js'
+import {aeropuerto} from './aeropuerto.js'
 import {crearHito} from './hitos.js'
 import {mobiliario} from './mobiliario.js'
 const {sin,cos,max,min,hypot,PI}=Math
@@ -90,9 +92,8 @@ function demarcacion(calles,i,j){
  const pos=[],col=[],ix=[],blanco=new T.Color(0xebe6d3),amarillo=new T.Color(0xfac448)
  const cruce=n=>n.salidas.filter(q=>q.clase>=2).length>2
  for(const s of calles){
-  if(s.clase<2||s.l<1)continue
-  const pista=s.clase===5
-  const a=cruce(s.a)&&!pista?4.1:0,b=s.l-(cruce(s.b)&&!pista?4.1:0)
+  if(s.clase<2||s.clase>=5||s.l<1)continue
+  const a=cruce(s.a)?4.1:0,b=s.l-(cruce(s.b)?4.1:0)
   if(b-a<1)continue
   const {dx,dz}=s,mitad=s.an*.5,n=max(1,Math.round(s.an/3.32))
   function franja(y,g,color,ini=a,fin=b,tira=0,espacio=0){
@@ -113,11 +114,8 @@ function demarcacion(calles,i,j){
     ix.push(k,k+1,k+2,k,k+2,k+3)
    }
   }
-  for(const lado of [-1,1])franja(lado*(mitad-.28),pista?.75:.145,lado<0&&s.flags&1?amarillo:blanco)
-  if(pista){
-   franja(0,1,blanco,a,b,30,18)
-   for(const lado of [-1,1])franja(lado*9,2,blanco,a,b,40,240)
-  }else if(s.clase!==6){
+  for(const lado of [-1,1])franja(lado*(mitad-.28),.145,lado<0&&s.flags&1?amarillo:blanco)
+  {
    for(let carril=1;carril<n;carril++){
     const separador=!(s.flags&1)&&carril*2===n
     franja(carril*s.an/n-mitad,.16,separador?amarillo:blanco,a,b,separador?0:3.6,separador?0:5)
@@ -232,6 +230,10 @@ export function entorno(escena,red,calidad=1){
   const h=crearHito(T,id);h.rotation.y=a;h.position.set(x,0,z);escena.add(h)
   return {h,x,z,r,id}
  })
+ const terminal=aeropuerto(T,red)
+ const estaciones=andenes(T,red)
+ escena.add(terminal,estaciones)
+ hitos.push({h:terminal,id:'pista',x:2220,z:12060,r:0})
  const fachadas=crearFachadas(T),moviles=mobiliario(red),activos=new Map,cola=[]
  const cubo=new T.BoxGeometry(),pintura=new T.MeshLambertMaterial()
  const matriz=new T.Matrix4(),color=new T.Color()
@@ -317,6 +319,7 @@ export function entorno(escena,red,calidad=1){
   for(const {h} of hitos)h.userData.iluminar?.(noche)
  }
  function bloqueo(x,z,r,y=0){
+  if(estaciones.userData.bloqueo(x,z,r,y))return true
   if(red.bloqueoRibera?.(x,z,r,y))return true
   if(x>4270&&x<5270){
    const d=Math.abs(z-5493+(x-4770)*.012)
@@ -333,7 +336,7 @@ export function entorno(escena,red,calidad=1){
    const a=activos.get(k)?.userData.lista
    if(!a||choca)return
    for(const b of a){
-    if(b.h<y||Math.abs(b.x-x)>b.d+r||Math.abs(b.z-z)>b.d+r)continue
+    if(b.h<y||Math.abs(b.x-x)>max(b.w,b.d)+r||Math.abs(b.z-z)>max(b.w,b.d)+r)continue
     const u=x-b.x,v=z-b.z,c=cos(b.a),s=sin(b.a)
     if(Math.abs(u*c-v*s)<b.w*.5+r&&Math.abs(u*s+v*c)<b.d*.5+r){choca=true;return}
    }

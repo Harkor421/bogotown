@@ -143,3 +143,12 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
  #encargo{left:12px;max-width:51%;font-size:12px;padding:8px}
  #acciones{bottom:115px}
 }
+
+#pausa.foto{max-height:94dvh;padding:12px}
+.foto canvas{max-height:calc(94dvh - 200px)}
+.foto #detalle>.op:empty{display:none}
+#osm{background:#151125ba;border-radius:4px;padding:1px 5px}
+#destino{font-size:18px;font-variant-numeric:tabular-nums;background:#251332df;color:#fff;border-bottom:3px solid #ff63a4;white-space:pre-line}
+#destino small{display:block;color:var(--t)}
+@media(max-width:680px){#destino{top:21%;font-size:14px;padding:9px 12px;width:max-content;max-width:88vw}#velocimetro{bottom:168px}}
+@media(max-height:510px){.foto canvas{max-height:55vh}#destino{top:12px;font-size:12px;max-width:34vw}}

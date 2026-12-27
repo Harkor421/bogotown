@@ -18,6 +18,10 @@ export function celdas(x,z,r,fn){
  for(let i=Math.floor((x-r)/256);i<=Math.floor((x+r)/256);i++)
  for(let j=Math.floor((z-r)/256);j<=Math.floor((z+r)/256);j++)fn(i*1000+j,i,j)
 }
+// Estaciones que se modelan por separado. Las cajas se identifican por
+// el centro del rectángulo de cada edificio en la fuente OSM.
+const estaciones=[[-290.2,807.5],[411.6,1047.8],[1234.9,1281.6],[1482.1,1968.7],
+ [1332.6,2509.5],[1064.1,3447.8],[687.5,4363.2],[393.1,4974.4],[26.6,5865.2],[43.4,6423.8]]
 const tipos=['casa','torre','comercio','bodega','edificio']
 export function leerLotes(datos,celdas){
  const d=new DataView(datos)
@@ -27,6 +31,33 @@ export function leerLotes(datos,celdas){
   celdas.set(i*1000+j,{d,k,n,i,j});k+=n*11
  }
  if(k!==d.byteLength)throw Error('Datos de manzana incompletos')
+}
+// Una planta irregular reducida a un rectángulo puede invadir una calzada.
+// Se recorta el lado expuesto y se conserva la pared del fondo. La misma caja
+// alimenta fachadas, siluetas, tráfico y colisiones. Cada ajuste se calcula una vez.
+function despejar(b,calles){
+ if(!calles||b.d<19)return
+ const c=Math.cos(b.a),s=Math.sin(b.a)
+ for(const via of calles){
+  if(via.clase<2||via.clase>4||via.flags&2)continue
+  const u=b.x-via.a.x,v=b.z-via.a.z,t=u*via.dx+v*via.dz
+  if(t< -b.d*.68||t>via.l+b.d*.68)continue
+  // Normal y tangente de la carretera en coordenadas del edificio.
+  const a=via.dx*c-via.dz*s,h=via.dx*s+via.dz*c
+  const lado=v*via.dx-u*via.dz,d=Math.abs(lado)
+  if(d<via.an*.4||d>via.an*.5+(Math.abs(h)*b.w+Math.abs(a)*b.d)*.5+.5)continue
+  const inicio=Math.min(0,t),fin=Math.max(0,t-via.l)
+  if(Math.max(-inicio,fin)>(Math.abs(a)*b.w+Math.abs(h)*b.d)*.5)continue
+  const signo=Math.sign(lado),nx=-h*signo,nz=a*signo
+  const penetracion=(Math.abs(nx)*b.w+Math.abs(nz)*b.d)*.5+via.an*.5+.45-d
+  if(penetracion<=0)continue
+  const reducirX=Math.abs(nx)*b.w>Math.abs(nz)*b.d
+  const eje=reducirX?nx:nz,largo=reducirX?b.w:b.d
+  const recorte=Math.min(largo*.41,penetracion/Math.abs(eje))
+  const mover=Math.sign(eje)*recorte*.5
+  if(reducirX){b.x+=c*mover;b.z-=s*mover;b.w-=recorte}
+  else{b.x+=s*mover;b.z+=c*mover;b.d-=recorte}
+ }
 }
 export function lotes(m,lejos=false){
  if(!m)return []
@@ -41,7 +72,16 @@ export function lotes(m,lejos=false){
   if(Math.abs(x-1346.2)+Math.abs(z-791.9)<1||Math.abs(x-2409.1)+Math.abs(z-2196.3)<1||
     Math.abs(x+849.3)+Math.abs(z-586.3)<1||Math.abs(x+666.9)+Math.abs(z-672)<1)continue
   if(Math.abs(x-438.3)+Math.abs(z+2550.1)<1||Math.abs(x-1200.2)+Math.abs(z+1745.8)<1)continue
-  lista.push({x,z,w,d:l,h,a,tipo:tipos[d.getUint8(k+10)],semilla:((x*10|0)*73856093^(z*10|0)*19349663)>>>0})
+  if(l>115&&estaciones.some(([u,v])=>Math.abs(x-u)+Math.abs(z-v)<1))continue
+  if(m.ajustes?.has(q)){lista.push(m.ajustes.get(q));continue}
+  const margen=Math.abs(x+235.9)+Math.abs(z-814.4)<1?.83:1
+  const b={x,z,w:w*margen,d:l*margen,h,a,tipo:tipos[d.getUint8(k+10)],semilla:((x*10|0)*73856093^(z*10|0)*19349663)>>>0}
+  if(l>=19){
+   despejar(b,m.calles)
+   if(!m.ajustes)m.ajustes=new Map
+   m.ajustes.set(q,b)
+  }
+  lista.push(b)
  }
  return lista
 }
@@ -174,5 +214,6 @@ export async function cargar(avance){
  const vias=(await Promise.all(listas)).flat();avance(55)
  await Promise.all(casas)
  const red=redVial(base,vias);red.manzanas=manzanas
+ for(const [k,m] of manzanas)m.calles=red.calles.get(k)
  avance(80);return red
 }

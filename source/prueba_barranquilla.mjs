@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import * as T from '../dist/three.module.min.js'
 import {cargar,lugares,lotes,ruta} from '../dist/barranquilla/geografia.js'
+import {postales} from '../dist/barranquilla/postales.js'
+import {servicio} from '../dist/barranquilla/pasajero.js'
+import {carnaval} from '../dist/barranquilla/carnaval.js'
+import {circuito} from '../dist/barranquilla/pruebaTiempo.js'
 import {mapa} from '../dist/barranquilla/mapa.js'
 import {mover,cercaDe} from '../dist/barranquilla/dinamica.js'
 import {crearVehiculo,crearPersona} from '../dist/barranquilla/vehiculos.js'
@@ -57,6 +61,53 @@ for(const [id] of lugares){
  assert.ok(trafico.autos.some(a=>a.activo),id)
 }
 assert.equal(rutas,lugares.length)
+const perfil={dinero:0},fotos=postales(red,perfil,()=>{})
+for(const [id] of lugares){
+ const q={...red.inicio(id),y:0}
+ assert.equal(fotos.lugar(q)?.id,id)
+ assert.ok(fotos.tomar(q,lienzo(),'17:30').nueva)
+ assert.ok(!fotos.tomar(q,lienzo(),'17:30').nueva)
+}
+assert.equal(perfil.dinero,2500*lugares.length)
+const bus=servicio(red),pasajero={}
+assert.equal(new Set(bus.paradas.map(q=>q.n)).size,15)
+assert.equal(bus.paradas.length,28)
+bus.abordar(0,pasajero)
+const paradas=new Set()
+for(let t=0;t<2600;t+=.25){
+ bus.actualizar(.25,pasajero)
+ assert.ok(Number.isFinite(pasajero.a)&&pasajero.v>=0&&pasajero.v<15)
+ if(bus.espera>0){
+  assert.equal(pasajero.v,0)
+  paradas.add(bus.indice)
+  if(bus.indice===0&&paradas.size===28)break
+ }
+}
+assert.equal(bus.indice,0);assert.equal(paradas.size,28);bus.bajar()
+const carrera=circuito(red),fiesta=carnaval(T,red,carrera.puntos)
+escena.add(fiesta);carrera.iniciar()
+assert.ok(!carrera.avanzar(carrera.puntos[0],1),'Debe respetar la cuenta atrás')
+assert.ok(!carrera.avanzar(carrera.puntos[4],2),'No se puede saltar una puerta')
+for(const [i,q] of carrera.puntos.entries()){
+ assert.equal(carrera.indice,i)
+ assert.equal(red.cerca(q.x,q.z,2,6).s.nombre,'Vía 40')
+ mundo.actualizar({x:q.x,y:0,z:q.z},cam,.016,true)
+ assert.ok(!mundo.bloqueo(q.x,q.z,1),'Puerta bloqueada '+i)
+ assert.ok(carrera.avanzar(q,10))
+ fiesta.userData.actualizar(i*10,i+1)
+}
+assert.ok(!carrera.activo&&carrera.enMeta)
+// El centro transitable entre cada par de puertas también debe quedar libre.
+const via40=ruta(red,carrera.salida,carrera.puntos.at(-1))
+for(let i=1;i<via40.length;i++){
+ const a=via40[i-1],b=via40[i],d=cercaDe(a,b)
+ mundo.actualizar({x:a.x,y:0,z:a.z},cam,0,true)
+ for(let u=0;u<d;u+=2)assert.ok(!mundo.bloqueo(a.x+(b.x-a.x)*u/d,a.z+(b.z-a.z)*u/d,1),'Vía 40 obstruida')
+}
+assert.ok(mundo.bloqueo(4770,5493,1))
+assert.ok(!mundo.bloqueo(4770,5500,1))
+assert.ok(mundo.bloqueo(4770,5507,1))
+
 for(const tipo of ['taxi','auto','bus','bici','moto','pie','avion']){
  const g=tipo==='pie'?crearPersona(T):crearVehiculo(T,tipo)
  g.userData.animar(1,1);const b=new T.Box3().setFromObject(g)
@@ -72,4 +123,5 @@ for(const tipo of ['taxi','auto','bus','bici','moto','pie','avion']){
 mundo.hora(21)
 escena.updateMatrixWorld()
 escena.traverse(o=>{if(o.geometry){o.geometry.computeBoundingSphere();assert.ok(Number.isFinite(o.geometry.boundingSphere.radius))}})
-console.log({total,rutas,segmentos:red.segmentos.length,barrios:red.base.barrios.length})
+fiesta.userData.liberar()
+console.log({total,rutas,paradas:paradas.size,puertas:carrera.indice,segmentos:red.segmentos.length,barrios:red.base.barrios.length})
