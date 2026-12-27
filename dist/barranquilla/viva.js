@@ -1,3 +1,4 @@
+import {atrioViva} from './vivaInterior.js'
 // Viva Barranquilla, esquina de la Calle 90 y la Carrera 51B.
 // Huella del edificio en OpenStreetMap (vía 1076158347). Las alturas, los
 // retranqueos de las vitrinas y la terraza se aproximan a partir de fotos.
@@ -109,18 +110,8 @@ function acabados(T){
   rect(0,256,512,256,'#ffdd18');rotulo('éxito',256,390,468,205,'#252328')
   rect(512,256,512,256,'#1a292b');rotulo('Bienvenidos',768,353,475,81,'#fff9ee')
   rotulo('Welcome',768,442,410,43,'#e3d8cc')
-  for(let k=0;k<2;k++){
-   const x=k*512
-   rect(x,512,512,256,k?'#0a818d':'#b34b3a')
-   for(let i=0;i<12;i++){
-    g.fillStyle=k?'#c0fbcd33':'#f9c66538';g.beginPath();g.arc(x+47*i,730-87*sin(2*i),37+i*5,0,PI*2);g.fill()
-   }
-   rotulo(k?'CARIBE':'BARRANQUILLA',x+256,618,450,84,'#fff3d2')
-   rotulo(k?'M A R   Y   S O L':'V I V E   T U   C I U D A D',x+256,687,465,33,'#fff9e6')
-  }
   rect(0,768,512,256,'#263136');rotulo('P',85,894,123,187,'#fad038')
   rotulo('Parqueadero',318,897,352,56,'#f7eee2')
-  rect(512,768,512,256,'#454342');rotulo('Gastronomía',768,892,440,73,'#fff7e0')
  }))
  marca.alphaTest=.25
  const led=mate(),metal=new T.MeshStandardMaterial({vertexColors:true,roughness:.33,metalness:.28,side:T.DoubleSide})
@@ -271,7 +262,7 @@ export function viva(T){
   if(i===29||i===14){
    const u=i===29?f.l*.78:f.l*.28
    f.caja(u,11.78,.28,15.7,10.46,.51,oscuro)
-   marca(f,u,15.58,11.78,10.3,i===29?4:5,.56)
+   f.panel(u-7.79,u+7.79,6.63,16.93,.56,0xd1b5a9,'cobre',1.25)
   }
  }
  // Dos retornos de terracota y el vestíbulo curvo con balcones de vidrio.
@@ -286,6 +277,10 @@ export function viva(T){
   const f=tramo(curva[i],curva[i+1])
   const f2=tramo(arco(2*i-12,3.53),arco(2*i-10,3.53))
   for(const [y,Y,c] of [[.01,4.6,0x8f9398],[4.6,10.3,0xc8d5de],[10.3,16.48,0x9fbbcb],[16.48,23.02,0x9aabb3]]){
+   if(y<1&&(i===5||i===6)){
+    f.panel(0,f.l,3.16,Y,0,c,'vidrio',.26)
+    continue
+   }
    f.panel(0,f.l,y,Y,0,c,'vidrio',.26)
    f.caja(0,(y+Y)/2,.024,.075,Y-y,.11,0x393f45)
    f.caja(f.l/2,Y-.09,.04,f.l,.16,.13,0x332d2f)
@@ -301,9 +296,10 @@ export function viva(T){
  F(0,3.98,-18.72,6.3,1.42,.5,0x27343b)
  marca(frente,0,6.2,3.98,1.4,3,-18.445)
  for(const s of [-1,1]){
-  F(s*1.5,1.58,-18.91,2.98,3.12,.18,0x3b5964)
-  frente.panel(s*1.5-1.41,s*1.5+1.41,.08,3.07,-18.8,0xb4c0bc,'vidrio',.25)
-  F(s*.21,1.36,-18.71,.048,.94,.09,acero,'metal')
+  F(s*2.62,1.58,-18.91,1.3,3.12,.18,0x3b5964)
+  frente.panel(s*2.62-.61,s*2.62+.61,.08,3.07,-18.8,0xb4c0bc,'vidrio',.125)
+  F(s*2,1.58,-19.2,.091,3.22,.82,0x49515a)
+  F(s*2.12,1.36,-18.71,.048,.94,.09,acero,'metal')
  }
  // La marquesina se prolonga en punta sobre la plazoleta. El falso techo
  // tiene listones de madera, canto negro y una fila perimetral de luminarias.
@@ -419,7 +415,12 @@ export function viva(T){
  }
  const barras=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,14),metal,tubos.length)
  tubos.forEach((m,i)=>barras.setMatrixAt(i,m));barras.castShadow=true;grupo.add(barras)
+ const atrio=atrioViva(T)
+ grupo.add(atrio.nodo)
+ grupo.userData.interior=atrio.interior
+ grupo.userData.dentro=atrio.dentro
  grupo.userData.iluminar=n=>{
+  atrio.iluminar(n)
   material.led.emissiveIntensity=.27+1.44*n
   material.marca.emissiveIntensity=.34+1.17*n
   material.vidrio.emissiveIntensity=.04+n*.91
@@ -429,10 +430,13 @@ export function viva(T){
  grupo.userData.iluminar(0)
  grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
   if(x< -2404-r||x> -2149+r||z< -1185-r||z> -838+r||y>24)return false
+  if(atrio.paso(x,z,r,y))return false
   if(dentro(y>22.8?planta:zocalo,x,z,r))return true
   const dx=x+2399,dz=z+905.9,u=dx*.247+dz*.969,d=-dx*.969+dz*.247
   if(Math.abs(u)>22||d< -24)return false
+  if(y<3.2&&Math.abs(Math.abs(u)-2.62)<.66+r&&Math.abs(d+18.99)<.25+r)return true
   if(y<2&&Math.abs(u)<.9+r&&Math.abs(d+4.6)<.95+r)return true
+  if(y<.57&&Math.abs(d+11)<.36+r&&(Math.abs(u+6.9)<1.71+r||Math.abs(u-7.3)<1.71+r))return true
   if(y<.65)for(const [U,D,w,h] of plantas)if(Math.abs(u-U)<w/2+r&&Math.abs(d-D)<h/2+r)return true
   return false
  }

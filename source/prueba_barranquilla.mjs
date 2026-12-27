@@ -78,11 +78,24 @@ assert.ok(mundo.bloqueo(-3019,-1457,.6),'Buenavista I')
 assert.ok(mundo.bloqueo(-3119.1,-1513.6,.6),'Buenavista II')
 assert.ok(!mundo.bloqueo(-3047.3,-1522.6,1,0),'Paso bajo el puente')
 assert.ok(mundo.bloqueo(-3047.3,-1522.6,1,10),'Puente comercial')
-assert.ok(mundo.bloqueo(-3060,-1720,.6),'Mallplaza')
+assert.ok(mundo.bloqueo(-3060,-1720,.6,12),'Mallplaza · pisos superiores')
+assert.ok(mundo.bloqueo(-3100,-1725,.6),'Mallplaza · fuera de El Mercado')
+assert.ok(!mundo.bloqueo(-3060,-1720,.6),'Mallplaza · circulación frente a las mesas')
 assert.ok(!mundo.bloqueo(-3070,-1644,1),'Calzada bajo la pasarela de la 53')
 assert.ok(mundo.bloqueo(-3070,-1644,1,11),'Puente peatonal de la 53')
 assert.ok(mundo.bloqueo(-2259.6,-1025.5,.6),'Viva')
 assert.ok(mundo.bloqueo(1248,1157.7,.6),'Portal del Prado')
+const visitas=new Map(mundo.interiores)
+visitas.set('malecon',rio.userData)
+assert.equal(visitas.size,6)
+for(const [id,v] of visitas){
+ const p={...v.interior,tipo:'pie',v:0,y:0,salto:0}
+ mundo.actualizar(p,cam,0,true)
+ assert.ok(v.dentro(p.x,p.z),'Visitante fuera del interior de '+id)
+ assert.ok(!mundo.bloqueo(p.x,p.z,.7),'Acceso de '+id)
+ for(let j=0;j<40;j++)mover(p,1/65,{KeyW:1},mundo,{choque:()=>false},()=>{})
+ assert.ok(cercaDe(p,v.interior)>1.9,'Paso frente al visitante en '+id)
+}
 const perfil={dinero:0},fotos=postales(red,perfil,()=>{})
 for(const [id] of lugares){
  const q={...red.inicio(id),y:0}

@@ -1,6 +1,7 @@
 // Centro Comercial Portal del Prado · Carrera 50 con Calle 53.
 // Planta de la vía OSM 409939006. Se retranquean los muros frente a las
 // rampas de parqueo para conservar el ancho completo de las vías de servicio.
+import {plazoleta} from './portalInterior.js'
 const {sin,cos,PI,hypot,abs,max,min}=Math
 const planta=[
  [1332,1067.5],[1291.3,1062.95],[1282,1061.42],[1225.5,1049.6],
@@ -153,9 +154,11 @@ export function portal(T){
  }
  for(let i=0;i<planta.length;i++){
   const w=frente(planta[i],planta[(i+1)%planta.length])
-  plano(blanco,0,10.5,0,w,21,'ladrillo')
+  const acceso=i===3||i===4
+  if(acceso)plano(blanco,0,14,0,w,14,'ladrillo')
+  else plano(blanco,0,10.5,0,w,21,'ladrillo')
   caja(0xa15d46,0,20.93,0,w+.03,.2,.31)
-  caja(0xb39982,0,.39,0,w,.78,.21)
+  if(!acceso)caja(0xb39982,0,.39,0,w,.78,.21)
   if(i===6||i===7||i===1||i===8){
    // Continuidad de la franja superior al doblar la esquina de la 53.
    paño(0,.038,16.44,w-.12,4.14,Math.ceil(w/2.25))
@@ -266,9 +269,16 @@ export function portal(T){
  paño(0,2.335,11.25,10.18,4.76,8,3)
  for(const x of [-5.33,5.33])caja(cal,x,11.25,2.48,.37,5.55,.87)
  for(const y of [8.7,13.81])caja(cal,0,y,2.48,10.99,.34,.87)
- caja(marmol,0,4.36,-.71,22.38,7.14,2.62)
- paño(0,.66,4.55,11.17,5.89,8,3)
- for(const x of [-4.1,-1.36,1.36,4.1]){
+ caja(marmol,0,6.29,-.71,22.38,3.28,2.62)
+ paño(0,.66,6.3,11.17,2.39,8,2)
+ for(const lado of [-1,1]){
+  caja(marmol,lado*6.48,2.45,-.71,9.42,4.91,2.62)
+  caja(aluminio,lado*1.77,2.49,.79,.14,4.99,.46)
+  caja(led,lado*1.77,2.45,1.04,.045,4.86,.07,'luz')
+ }
+ caja(oscuro,0,4.94,.83,11.17,.31,.49)
+ caja(led,0,4.75,.86,3.65,.077,.37,'luz')
+ for(const x of [-3.67,3.67]){
   caja(oscuro,x,3.43,.92,2.57,3.69,.13)
   plano(0x829da3,x,3.43,1,2.41,3.48,'vidrio')
   caja(aluminio,x,3.43,1.04,.075,3.68,.13)
@@ -292,14 +302,18 @@ export function portal(T){
  caja(led,0,8.5,5.14,22.23,.054,.036,'luz')
  caja(cal,0,7.57,2.36,22.84,.29,.43)
  // Escalinata, jardineras laterales y barandas de acceso.
- caja(0xd5c4ad,0,.051,7.24,18.62,.102,7.1)
- caja(marmol,0,.76,3.12,22.86,1.52,4.76)
- for(let i=0;i<9;i++){
-  const z=8.71-i*.383,y=.26+i*.158
-  caja(cal,0,y*.5,z,10.62,y,.395)
-  caja(0xb4886b,0,y+.01,z+.145,10.65,.025,.05)
- }
+ // El paso central es continuo al nivel de la calle. Se conservan los
+ // escalones a los lados para no elevar el cuerpo del peatón al entrar.
+ caja(0xd5c4ad,0,.012,7.24,18.62,.024,7.1)
+ caja(marmol,0,.022,5.9,3.4,.04,10.6)
  for(const lado of [-1,1]){
+  caja(marmol,lado*6.54,.76,3.12,9.78,1.52,4.76)
+  for(let i=0;i<9;i++){
+   const z=8.71-i*.383,y=.26+i*.158
+   caja(cal,lado*3.48,y*.5,z,3.66,y,.395)
+   caja(0xb4886b,lado*3.48,y+.01,z+.145,3.66,.025,.05)
+  }
+  caja(0x995535,lado*1.58,.053,5.89,.109,.03,10.47)
   caja(0xe8dece,lado*8.18,.82,5.42,5.64,1.64,4.68)
   caja(cal,lado*8.18,1.67,5.42,5.78,.14,4.85)
   caja(0x674735,lado*8.18,1.77,5.42,5.36,.12,4.42)
@@ -392,9 +406,14 @@ export function portal(T){
  }
  grupo.userData.iluminar(0)
  entrada()
+ const atrio=plazoleta(T,local,c,s)
+ grupo.add(atrio.objeto)
+ grupo.userData.interior=atrio.interior
+ grupo.userData.dentro=atrio.dentro
  grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
   if(y>22.72||x<1159-r||x>1336+r||z<1038-r||z>1265+r)return false
   const u=(x-X)*c-(z-Z)*s,v=(x-X)*s+(z-Z)*c
+  if(y<4.55&&r<=.72&&atrio.paso(u,v,r))return false
   if(v> -2.21-r){
    const w=abs(u)<5.42?8.91:7.85
    if(max(0,abs(u)-11.08)**2+max(0,v-(y<1.74?w:2.13))**2<=r*r)return true

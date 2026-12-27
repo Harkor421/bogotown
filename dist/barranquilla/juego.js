@@ -56,7 +56,57 @@ async function iniciar(){
  anillo.rotation.x=PI*.5;anillo.visible=false;escena.add(anillo)
  const puntero=new T.Mesh(new T.ConeGeometry(.67,1.55,6),anillo.material);puntero.rotation.z=PI;anillo.add(puntero)
  const atlas=mapa(red,p,viajar,marcar),coleccion=postales(red,perfil,salvar)
- const tablero=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
+ const {interiores}=mundo
+ if(rio.userData.interior)interiores.set('malecon',rio.userData)
+ const visitas=lugares.filter(([id])=>interiores.has(id)).map(([id,n,x,z])=>({
+  id,x,z,n:id==='malecon'?'Caimán del Río':id==='buenavista'?'Buenavista I':n,
+  punto:red.inicio(id),sala:interiores.get(id)
+ }))
+ let sitio='',cercano='',preferido=''
+ const dentro=()=>p.tipo==='pie'&&visitas.find(q=>q.sala.dentro(p.x,p.z))?.id||''
+ function posibilidad(){
+  if(mision||eventos.activo||p.y>2||!!sitio)return ''
+  let id='',d=142
+  for(const q of visitas){
+   const cerca=min(cercaDe(p,q.punto),cercaDe(p,q),cercaDe(p,q.sala.interior))
+   if(q.id===preferido&&cerca<155)return q.id
+   if(cerca<d){id=q.id;d=cerca}
+  }
+  preferido=''
+  return id
+ }
+ function visitar(id){
+  if(mision){cerrar();return avisar(tr('Termina o cancela el trabajo para viajar'))}
+  const q=interiores.get(id)
+  if(!q)return
+  eventos.cancelar();atlas.fijar(null);colocar(q.interior,'pie');cerrar()
+  if(dentro()!==id)return avisar(tr('No hay vía cerca'))
+  avisar(visitas.find(o=>o.id===id).n)
+ }
+ function salir(){
+  const id=dentro()
+  if(!id)return
+  aparecer({...red.inicio(id),id},'pie');atlas.fijar(null);cerrar()
+ }
+ $('#visita').onclick=()=>cercano?visitar(cercano):abrir('interiores')
+ function actualizarVisita(){
+  const nueva=dentro()
+  if(nueva!==sitio){
+   sitio=nueva;enfocar()
+   if(sitio){camara=2;elevacion=interiores.get(sitio).interior.elevacion??({portal:-.24,viva:-.19,malecon:-.106}[sitio]??-.14)}
+   ajustarVista()
+  }
+  cercano=posibilidad()
+  const ver=!!(sitio||cercano)
+  $('#visita').hidden=!ver;$('#acciones [data-accion=KeyK]').hidden=ver
+  if(ver){
+   const label=tr(sitio?'Visitas':'Entrar')
+   if($('#visita span').textContent!==label)$('#visita span').textContent=label
+   $('#visita').title=sitio?tr('Interiores'):visitas.find(q=>q.id===cercano).n
+  }
+ }
+ const tablero=q=>(q.tipo==='pie'&&rio.userData.suelo?.(q.x,q.z))||sobrePuente(q)
+ const sobrePuente=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
  const eventos=actividades({T,escena,red,p,perfil,salvar,atlas,boton,texto,colocar,abrir,cerrar,avisar,mundo,ocupado:()=>!!mision})
  const libreDeTrafico={choque:()=>false}
  let ultimaFoto,vecino=null
@@ -107,8 +157,12 @@ async function iniciar(){
  function tamano(){
   render.setPixelRatio(min(devicePixelRatio,[1,1.55,2][calidad])*R.vista)
   render.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight
-  cam.fov=59+13*acotar((1-cam.aspect)*2.4,0,1);cam.updateProjectionMatrix()
+  ajustarVista()
   if(modo==='mapa')atlas.pintar()
+ }
+ function ajustarVista(){
+  cam.fov=(sitio?72:59)+(sitio?10:13)*acotar((1-cam.aspect)*2.4,0,1)
+  cam.updateProjectionMatrix()
  }
  const regla=ritmo(tamano,null)
  tamano();addEventListener('resize',tamano)
@@ -137,6 +191,7 @@ async function iniciar(){
   enfocar()
  }
  function colocar(q,tipo){
+  sitio='';preferido='';ajustarVista()
   Object.assign(p,{x:q.x,z:q.z,a:q.a||0})
   montar(tipo);mundo.actualizar(p,cam,0,true)
   if(mundo.bloqueo(p.x,p.z,.7)){
@@ -145,7 +200,7 @@ async function iniciar(){
     if(c&&!mundo.bloqueo(c.x,c.z,.9)){Object.assign(p,{x:c.x,z:c.z,a:c.a});break}
    }
   }
-  trafico.actualizar(.01,p)
+  trafico.actualizar(.01,p);actualizarVisita()
  }
  function aparecer(q,tipo){
   if(q.id==='san-nicolas')colocar({x:2480,z:2211,a:-1.37},'pie')
@@ -155,7 +210,7 @@ async function iniciar(){
   }
   else if(q.id==='mallorquin')colocar({x:-5352.19,z:-3841.63,a:.5944},'pie')
   else colocar(q,q.id==='pista'?'avion':tipo)
-  mirarHito(q.id)
+  preferido=q.id;mirarHito(q.id);actualizarVisita()
  }
  function viajar(q){
   if(!q){avisar(tr('No hay vía cerca'));return}
@@ -183,6 +238,7 @@ async function iniciar(){
   avisar(q?tr('Destino marcado'):tr('No hay vía cerca'))
  }
  function sacar(tipo){
+  if(dentro()&&tipo!=='pie')salir()
   if(mision)return avisar(tr('Termina o cancela el trabajo para cambiar de vehículo'))
   if(eventos.activo)eventos.cancelar()
   if(tipo==='avion')colocar(red.inicio('pista'),tipo)
@@ -196,6 +252,7 @@ async function iniciar(){
   cerrar();avisar(tr(nombres[tipo]))
  }
  function puerta(){
+  if(dentro())return salir()
   if(p.tipo==='pie'){
    if(!estacionado||cercaDe(p,estacionado)>9){
     vecino=peatonCercano()
@@ -261,12 +318,19 @@ async function iniciar(){
   limpiar();modo=nombre;modal.hidden=false;$('#hud').hidden=true;$('#mapa').hidden=modo!=='mapa'
   $('#pausa').hidden=modo==='mapa';$('#opciones').hidden=modo!=='pausa';detalle.hidden=modo==='pausa'
   if(modo==='mapa'){atlas.abrir();return}
-  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales',pasajero:'Ir en Transmetro',carrera:'Vía 40 · Contrarreloj',vecino:'En el barrio'}
+  const titulos={interiores:'Interiores',pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales',pasajero:'Ir en Transmetro',carrera:'Vía 40 · Contrarreloj',vecino:'En el barrio'}
   $('#titulo').textContent=tr(titulos[modo]);detalle.replaceChildren()
   const op=document.createElement('div');op.className='op';detalle.append(op)
   if(modo==='carrera'||modo==='pasajero')eventos.menu(modo,op)
   if(modo==='vecino')hablar(op)
-  if(modo==='album')coleccion.album(detalle,boton,viajar)
+  if(modo==='album'){
+   boton(op,tr('Interiores'),()=>abrir('interiores'))
+   coleccion.album(detalle,boton,viajar)
+  }
+  if(modo==='interiores'){
+   for(const q of visitas)boton(op,q.n,()=>visitar(q.id)).setAttribute('aria-pressed',q.id===sitio)
+   if(sitio)boton(detalle,tr('Salir al exterior'),salir).className='ancho'
+  }
   if(modo==='foto'){
    render.render(escena,cam)
    const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora))
@@ -329,6 +393,7 @@ async function iniciar(){
  }
  function accion(c){
   if(c==='Escape'){modo?cerrar():abrir('pausa');return}
+  if(c==='KeyI')return !modo&&cercano?visitar(cercano):abrir('interiores')
   if(c==='KeyU'||c==='KeyX')return abrir(c==='KeyU'?'pasajero':'carrera')
   if((!modo||c==='KeyR')&&eventos.tecla(c))return
   if(c==='KeyF'||c==='KeyJ')return abrir(c==='KeyF'?'foto':'album')
@@ -346,8 +411,8 @@ async function iniciar(){
   if(modo)return
   if(c==='KeyC'){camara=(camara+1)%3;orbita=0;panorama=false}
   if(c==='KeyE')puerta()
-  if(c==='KeyK')trabajo()
-  if(c==='KeyV'){panorama=!panorama;orbita=0}
+  if(c==='KeyK')sitio?abrir('interiores'):trabajo()
+  if(c==='KeyV'&&!sitio){panorama=!panorama;orbita=0}
   if(c==='KeyM')$('#audio').setAttribute('href',sonido.alternar()?'#s-sonido':'#s-silencio')
   if(c==='KeyB')sonido.pito(p.tipo)
   if(c==='Enter'){limpiar();sala.chat()}
@@ -365,7 +430,7 @@ async function iniciar(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)limpiar()})
  const tactil=crearTactil(k,p,vista,(dx,dy)=>{
   if(p.tipo==='pie'&&!panorama)p.a-=dx*.006;else orbita-=dx*.006
-  elevacion=acotar(elevacion+dy*.003,-.24,.68);libre=2
+  elevacion=acotar(elevacion+dy*.003,p.tipo==='pie'?-1.79:-.24,1.04);libre=2
  },()=>!!modo||sala.escribiendo)
  let entradas=k
  const pos=new T.Vector3(),objetivo=new T.Vector3()
@@ -389,6 +454,7 @@ async function iniciar(){
     pos.x=p.x-sin(a)*l*(t-.14);pos.z=p.z+cos(a)*l*(t-.14);break
    }
   }
+  if(pie){const altura=tablero(p);pos.y+=altura;objetivo.y+=altura}
   cam.position.copy(pos);cam.lookAt(objetivo)
   if(avion)cam.rotateZ(-p.inclinacion*.35)
   if(auto){
@@ -413,7 +479,7 @@ async function iniciar(){
   const ms=t-antes,dt=Math.min(.06,ms*.001);antes=t
   leer(dt,sala.escribiendo?'chat':modo)
   if(!modo){
-   if(leer.mirarX||leer.mirarY){orbita+=leer.mirarX*dt*2.3;elevacion=acotar(elevacion+leer.mirarY*dt*1.1,-.24,.68);libre=2}
+   if(leer.mirarX||leer.mirarY){orbita+=leer.mirarX*dt*2.3;elevacion=acotar(elevacion+leer.mirarY*dt*1.1,p.tipo==='pie'?-1.79:-.24,1.04);libre=2}
    plan.empezar(t);regla.cuadro(ms);tiempo+=dt;plan.vuelo=p.y>35
    if(perfil.ritmo&&(minuto+=dt*perfil.ritmo)>=2){
     perfil.hora=(perfil.hora+1/60)%24;minuto-=2;luz()
@@ -432,9 +498,9 @@ async function iniciar(){
    rio.userData.actualizar?.(tiempo,perfil.hora>18||perfil.hora<6?1:0)
    sala.actualizar(dt);atlas.actualizar(dt)
    if((ciclo+=dt)>.07){
-    ciclo=0;actualizarDestino()
+    ciclo=0;actualizarDestino();actualizarVisita()
     if(p.tipo==='pie'){
-     const accion=estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Postales'
+     const accion=sitio?'Salir':estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Postales'
      if($('#puerta').textContent!==tr(accion)){
       $('#puerta').textContent=tr(accion)
       $('#acciones [data-accion=KeyE] use').setAttribute('href',accion==='Postales'?'#s-camara':'#s-puerta')
@@ -451,7 +517,9 @@ async function iniciar(){
   requestAnimationFrame(cuadro)
  }
  const id=parametros.get('lugar')||'ventana'
- aparecer({...red.inicio(id),id},'auto');ubicar(.01)
+ if(parametros.get('interior')==='1'&&interiores.has(id))visitar(id)
+ else aparecer({...red.inicio(id),id},'auto')
+ ubicar(.01)
  $('progress').value=100
  render.render(escena,cam);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
  requestAnimationFrame(cuadro)

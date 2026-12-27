@@ -1,3 +1,4 @@
+import {mercado} from './caimanInterior.js'
 import {caiman,teselas} from './caiman.js'
 // Orilla occidental del Magdalena, desde Puerta de Oro hasta el sector de La Loma.
 // Coordenadas en metros sobre la misma cartografía de OpenStreetMap que la ciudad.
@@ -482,13 +483,17 @@ export function ribera(T,red){
  paseo(red,o)
  muelle(o);o.cerrar()
  caiman(T,o);corazon(T,o);letras(T,o);o.cerrar()
+ const sala=mercado(T,grupo,materiales,pintar,construir)
+ grupo.userData.interior=sala.interior
+ grupo.userData.dentro=sala.dentro
+ grupo.userData.suelo=sala.suelo
  pabellon(o);recreacion(o)
  const giro=plaza(T,grupo,materiales,o)
  o.cerrar()
  const kioscos=[[294,-2669,.68],[357,-2615,.77],[582,-2419,.74],[707,-2301,.74],
   [929,-2072,.75],[1127,-1888,.77],[1326,-1714,.76],[1361,-1668,.76],[1466,-1499,.55],
   [1593,-1411,.54],[1768,-1319,.52],[1904,-1176,.91],[2062,-994,.79]]
- const solidos=[[438.3,-2550.1,.64,50,9,8.4],[397.15,-2582.94,.64,3.5,10.7,1.46],
+ const solidos=[
   [546.2,-2475.6,.756,15.5,.7,3.56],[335,-2660,.676,7.6,.46,3.5],[1005,-1983,-.3,5,.14,2.63],
   [1104,-1856,.59,5,5,3.35],[1143,-1836,-1.85,5,5,3.35]]
  for(const [i,[x,z,a]] of kioscos.entries()){
@@ -509,6 +514,7 @@ export function ribera(T,red){
  })
  grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
   if(y>12.31||x<260-r||x>2100+r||z< -2700-r||z> -945+r)return false
+  if(sala.bloqueo(x,z,r,y))return true
   if(abs(x-1200)<35+r&&abs(z+1745)<40+r&&planos.every(([a,b,n,m])=>(x-a)*n+(z-b)*m<r))return true
   if(y<7.18&&hypot(x-1244.9,z+1690.3)<7.15+r)return true
   for(const [u,v,a,w,d,h] of solidos){
@@ -521,6 +527,7 @@ export function ribera(T,red){
  grupo.userData.actualizar=(tiempo,noche=0)=>{
   giro.rotation.y=tiempo*.31
   navegar(tiempo)
+  sala.iluminar(noche)
   materiales.mosaico.emissiveIntensity=.19+noche*.72
   materiales.luz.emissiveIntensity=.1+noche*2.1
   materiales.aviso.emissiveIntensity=.04+noche*.75

@@ -2,8 +2,8 @@
 // La planta sigue el polígono de OSM del mercado. En este marco el río queda
 // hacia -Z y el acceso con la boca y las escaleras mira al noroeste.
 const {PI,cos,sin,hypot,min,max}=Math
-const hierro=0x254239,laton=0xa78250,marfil=0xf7edd9,vidrio=0x253d45
-const led=0xffd985,ladrillo=0x8c482f,cemento=0xcebea4
+const hierro=0x254239,laton=0xa78250,marfil=0xf7edd9
+const led=0xffd985,cemento=0xcebea4
 function semilla(){
  let s=812395
  return ()=>((s=Math.imul(1664525,s)+1013904223|0)>>>0)/4294967296
@@ -72,22 +72,21 @@ export function caiman(T,o){
   for(let j=0;j<7;j++)caja(50+j*.91,1.95-j*.21,z,.073,1.04,.076,hierro)
   viga([49.9,2.56,z],[55.71,1.18,z],.094,hierro)
  }
- // Fachadas de vidrio, costillas de aluminio y asientos de barra.
- caja(-2.9,4.21,1.82,92.2,5.47,13.46,vidrio)
- for(const lado of [-1,1]){
-  const z=1.82+6.8*lado
-  for(let j=0;j<33;j++){
-   const x=-47.56+j*2.8
-   caja(x,4.1,z,2.72,5.11,.115,[0x375559,0x2c454a,0x48605c][j%3],'cristal')
-   caja(x-1.4,4.17,z,.1,5.31,.24,0x392f25)
-   caja(x,6.13,z+.13*lado,2.36,.083,.086,led,'luz')
-  }
-  for(const x of [-27,16])aviso(7,x,6.47,z+lado*.22,12.7,1.22,lado)
+ // Accesos desde la avenida del Río y el extremo suroriental.
+ // La altura de los peldaños y la pendiente caminable se corresponden.
+ for(let j=0;j<10;j++){
+  const h=1.435-.135*j,d=.274+.55*j
+  caja(-50-d,h/2,2.7,.56,h,4.54,cemento)
+  caja(-50-d-.258,h,2.7,.058,.024,4.54,marfil)
+  caja(0,h/2,8.95+d,19.99,h,.56,cemento)
+  caja(0,h,9.21+d,19.99,.024,.058,marfil)
+  for(const x of [-8,-4,0,4,8])caja(x,h-.061,9.234+d,.136,.063,.021,led,'luz')
  }
- for(let i=0;i<6;i++){
-  const z=-3.66+2.16*i
-  caja(43.31,4.09,z,.12,5.04,2.1,0x314854,'cristal')
-  caja(43.46,4.16,z-1.06,.21,5.21,.12,ladrillo)
+ for(const z of [.43,4.97])viga([-50,2.52,z],[-55.52,1.16,z],.094,hierro)
+ for(const x of [-10,10])viga([x,2.52,8.95],[x,1.16,14.46],.094,hierro)
+ for(let j=0;j<=5;j++)for(const k of [-1,1]){
+  caja(-50-j*1.1,2-.271*j,2.7+2.27*k,.076,1.04,.074,hierro)
+  caja(10*k,2-.271*j,8.95+j*1.1,.076,1.04,.074,hierro)
  }
  // Cubierta técnica y cuatro pliegues altos visibles en los extremos.
  caja(-1.95,7.03,1.2,96.2,.41,15.64,0xd3c8b5)

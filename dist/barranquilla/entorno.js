@@ -4,6 +4,7 @@ import {clave,celdas,lotes,lugares} from './geografia.js'
 import {plan} from '../planificador.js'
 import {R} from '../nivelGrafico.js'
 import {crearFachadas} from './fachadas.js'
+import {ambientar} from './interiores.js'
 import {buenavista} from './buenavista.js'
 import {mallplaza} from './mallplaza.js'
 import {viva} from './viva.js'
@@ -236,6 +237,7 @@ export function entorno(escena,red,calidad=1){
   const propio={buenavista,prado,mallorquin,mallplaza,viva,portal}[id]
   const h=propio?propio(T,red):crearHito(T,id)
   if(!propio){h.rotation.y=a;h.position.set(x,0,z)}
+  ambientar(T,h,id)
   escena.add(h)
   return {h,x,z,r,id}
  })
@@ -290,6 +292,7 @@ export function entorno(escena,red,calidad=1){
   sol.target.position.set(Math.round(p.x),0,Math.round(p.z));sol.position.copy(sol.target.position).addScaledVector(dx,176)
   for(const {h,x,z,id} of hitos){
    h.visible=hypot(p.x-x,p.z-z)<(id==='puente'?3700:2700)
+   if(h.visible)h.userData.mostrar?.(p.x,p.z,p.tipo==='pie')
    if(h.visible)h.userData.actualizar?.(tiempo.value)
   }
   moviles.actualizar(tiempo.value,noche)
@@ -353,5 +356,6 @@ export function entorno(escena,red,calidad=1){
   })
   return choca
  }
- return {actualizar,hora,bloqueo,calidad(c){calidad=c;for(const [,o] of activos)liberar(o);activos.clear();previa=''},get pendientes(){return cola.length}}
+ const interiores=new Map(hitos.filter(o=>o.h.userData.interior).map(o=>[o.id,o.h.userData]))
+ return {interiores,actualizar,hora,bloqueo,calidad(c){calidad=c;for(const [,o] of activos)liberar(o);activos.clear();previa=''},get pendientes(){return cola.length}}
 }
