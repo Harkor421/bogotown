@@ -34,3 +34,8 @@ The data was reprojected, cropped and simplified. Data derived from OpenStreetMa
 - **Rendering engine:** [Three.js](https://threejs.org), [MIT](dist/three.txt).
 
 Third party models were reduced, split into parts and recolored for the game.
+
+## Barranquilla
+
+- Cartografía y topónimos de Barranquilla y su entorno © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Extracto de Colombia de [Geofabrik](https://download.geofabrik.de/south-america/colombia.html), 26 de diciembre de 2026 a las 21:21 UTC. La base derivada en `dist/barranquilla/datos/` se ofrece con la misma licencia. Reproducción y formato en `source/barranquilla/`.
+- Modelos paramétricos de hitos, ribera, vehículos, personas, vegetación, fachadas, texturas procedurales, interfaz y efectos de sonido sintetizados de esta expansión son aportes originales bajo la licencia MIT del proyecto. Los volúmenes sin altura publicada y los acabados son aproximaciones artísticas.
