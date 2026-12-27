@@ -58,7 +58,51 @@ async function iniciar(){
  const tablero=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
  const eventos=actividades({T,escena,red,p,perfil,salvar,atlas,boton,texto,colocar,abrir,cerrar,avisar,mundo,ocupado:()=>!!mision})
  const libreDeTrafico={choque:()=>false}
- let ultimaFoto
+ let ultimaFoto,vecino=null
+ function peatonCercano(){
+  if(p.tipo!=='pie'||eventos.activo||mision)return null
+  let cerca=null,d=5
+  for(const q of trafico.gente)if(q.activo){
+   const l=cercaDe(q,p)
+   if(l<d){d=l;cerca=q}
+  }
+  return cerca
+ }
+ function recado(q){
+  mision={tipo:'pie',n:tr('Mandado'),valor:Math.round(22+cercaDe(p,q)*.068)*100}
+  atlas.fijar(q,true)
+  cerrar();avisar(tr('Entrega en')+' '+q.n)
+ }
+ function encargo(){
+  const salidas=[]
+  for(const [n,u,v] of red.base.sitios){
+   const d=hypot(p.x-u*.1,p.z-v*.1)
+   if(d<85||d>420)continue
+   const q=red.cerca(u*.1,v*.1,1,65)
+   if(q&&cercaDe(p,q)>65&&!mundo.bloqueo(q.x,q.z,.4))salidas.push({n,x:q.x,z:q.z,a:q.a})
+   if(salidas.length>=12)break
+  }
+  if(salidas.length)return salidas[perfil.viajes%salidas.length]
+  const c=red.cerca(p.x+145*sin(p.a),p.z-145*cos(p.a),1,140)
+  return c&&cercaDe(p,c)>50?{n:c.s.nombre||red.barrio(c.x,c.z),x:c.x,z:c.z,a:c.a}:null
+ }
+ function hablar(op){
+  if(vecino){
+   const saludo=['¡Ajá! ¿Todo bien?','¿Qué más, llave?','¡Buenas! ¿Cómo va la vuelta?'][vecino.i%3]
+   texto(tr(saludo))
+  }
+  const q=encargo()
+  if(q){
+   const solicitud=['¿Me llevas este pedido de butifarras a {lugar}?','Esta máscara es para el ensayo. ¿Me la llevas a {lugar}?','¿Puedes dejar estas cocadas en {lugar}?'][perfil.viajes%3]
+   texto(tr(solicitud,{lugar:q.n})+' · '+distancia(cercaDe(p,q)))
+   boton(op,tr('Hacer mandado'),()=>recado(q)).className='primario'
+  }else texto(tr('No hay mandados por aquí.'))
+  const recomendados=['malecon','rueda','buenavista','romelio','abajo','estadio','ventana','prado','aleta','catedral']
+  const id=recomendados[(vecino?.i??perfil.viajes)%recomendados.length],dest=red.inicio(id)
+  boton(op,tr('Cómo llegar a')+' '+dest.nombre,()=>marcar({...dest,id,n:dest.nombre}))
+  boton(op,tr('Ir en Transmetro'),()=>abrir('pasajero'))
+  boton(op,tr('Garaje'),()=>abrir('garaje'))
+ }
  function tamano(){
   render.setPixelRatio(min(devicePixelRatio,[1,1.55,2][calidad])*R.vista)
   render.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
@@ -100,22 +144,29 @@ async function iniciar(){
   }
   trafico.actualizar(.01,p)
  }
+ function aparecer(q,tipo){
+  if(q.id==='san-nicolas')colocar({x:2480,z:2211,a:-1.37},'pie')
+  else if(q.id==='mallorquin')colocar({x:-5352.19,z:-3841.63,a:.5944},'pie')
+  else colocar(q,q.id==='pista'?'avion':tipo)
+  mirarHito(q.id)
+ }
  function viajar(q){
   if(!q){avisar(tr('No hay vía cerca'));return}
   if(mision){cerrar();avisar(tr('Termina o cancela el trabajo para viajar'));return}
   eventos.cancelar()
-  colocar(q,q.id==='pista'?'avion':p.tipo==='avion'?'taxi':p.tipo)
-  mirarHito(q.id)
+  aparecer(q,p.tipo==='avion'?'taxi':p.tipo)
   atlas.fijar(null);cerrar();avisar(q.n||q.nombre||red.barrio(p.x,p.z))
  }
  function mirarHito(id){
   const h=lugares.find(l=>l[0]===id)
   if(!h||!h[5]||id==='ventana')return
   const ang=Math.atan2(h[2]-p.x,p.z-h[3])
+  if(p.tipo==='pie')p.a=p.cuerpo=ang
   orbita=acortar(ang-p.a);libre=.5
-  if(['abajo','romelio','estacion','san-nicolas','rueda','estadio','catedral','aduana','aleta'].includes(id)){
+  if(['prado','buenavista','abajo','romelio','estacion','san-nicolas','rueda','estadio','catedral','aduana','aleta'].includes(id)){
    elevacion=-.126
-   if(id==='san-nicolas'||id==='abajo')camara=1
+   if(id==='abajo')camara=0
+   if(id==='san-nicolas')elevacion=-.15
   }
  }
  function marcar(q){
@@ -130,7 +181,8 @@ async function iniciar(){
   if(tipo==='avion')colocar(red.inicio('pista'),tipo)
   else if(p.tipo==='avion'&&p.y>2)return avisar(tr('Aterriza primero'))
   else{
-   const c=red.cerca(p.x,p.z,1,250)
+   const c=red.cerca(p.x,p.z,1,1100)
+   if(!c&&tipo!=='pie'){cerrar();avisar(tr('No hay vía cerca'));return}
    if(c&&c.d>c.s.an*.45&&tipo!=='pie')Object.assign(p,{x:c.x,z:c.z,a:c.a})
    montar(tipo)
   }
@@ -138,7 +190,10 @@ async function iniciar(){
  }
  function puerta(){
   if(p.tipo==='pie'){
-   if(!estacionado||cercaDe(p,estacionado)>9){abrir('garaje');return}
+   if(!estacionado||cercaDe(p,estacionado)>9){
+    vecino=peatonCercano()
+    abrir(vecino?'vecino':'garaje');return
+   }
    Object.assign(p,estacionado);estacionado=null;cuerpo.visible=false;enfocar()
    $('#puerta').textContent=tr('Bajarse')
   }else{
@@ -154,7 +209,8 @@ async function iniciar(){
  }
  function trabajo(){
   if(mision){abrir('trabajo');return}
-  if(p.tipo==='pie'||p.tipo==='avion')return avisar(tr('Escoge un vehículo terrestre en el garaje'))
+  if(p.tipo==='pie'){vecino=peatonCercano();abrir('vecino');return}
+  if(p.tipo==='avion')return avisar(tr('Escoge un vehículo terrestre en el garaje'))
   const metas=lugares.slice(0,-1).map(([id,n])=>({...red.inicio(id),id,n})).filter(q=>cercaDe(p,q)>300).sort((a,b)=>cercaDe(a,p)-cercaDe(b,p))
   const q=metas[perfil.viajes%min(metas.length,3)]
   mision={tipo:p.tipo,n:p.tipo==='taxi'?tr('Pasajero'):p.tipo==='bus'?tr('Servicio'):tr('Domicilio'),valor:Math.round(45+cercaDe(p,q)*.023)*100}
@@ -198,10 +254,11 @@ async function iniciar(){
   limpiar();modo=nombre;modal.hidden=false;$('#hud').hidden=true;$('#mapa').hidden=modo!=='mapa'
   $('#pausa').hidden=modo==='mapa';$('#opciones').hidden=modo!=='pausa';detalle.hidden=modo==='pausa'
   if(modo==='mapa'){atlas.abrir();return}
-  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales',pasajero:'Ir en Transmetro',carrera:'Vía 40 · Contrarreloj'}
+  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales',pasajero:'Ir en Transmetro',carrera:'Vía 40 · Contrarreloj',vecino:'En el barrio'}
   $('#titulo').textContent=tr(titulos[modo]);detalle.replaceChildren()
   const op=document.createElement('div');op.className='op';detalle.append(op)
   if(modo==='carrera'||modo==='pasajero')eventos.menu(modo,op)
+  if(modo==='vecino')hablar(op)
   if(modo==='album')coleccion.album(detalle,boton,viajar)
   if(modo==='foto'){
    render.render(escena,cam)
@@ -223,7 +280,7 @@ async function iniciar(){
   }
   if(modo==='trabajo'&&mision){
    texto(mision.n+' · '+atlas.destino.n+' · '+fmt(mision.valor))
-   texto(tr('Detente en el círculo con el vehículo del encargo.'))
+   texto(tr(mision.tipo==='pie'?'Entra al círculo a pie para entregar el pedido.':'Detente en el círculo con el vehículo del encargo.'))
    boton(op,tr('Mapa'),()=>abrir('mapa'));boton(op,tr('Cancelar trabajo'),cancelar)
   }
   if(modo==='controles'){
@@ -377,6 +434,10 @@ async function iniciar(){
    sala.actualizar(dt);atlas.actualizar(dt)
    if((ciclo+=dt)>.07){
     ciclo=0;actualizarDestino()
+    if(p.tipo==='pie'){
+     const accion=estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Garaje'
+     if($('#puerta').textContent!==tr(accion))$('#puerta').textContent=tr(accion)
+    }
     const km=Math.round(abs(p.v)*3.6)
     $('#km').textContent=km;$('#arco').style.strokeDasharray=Math.min(100,2+km/(p.tipo==='pie'?.3:p.tipo==='bici'?.5:p.tipo==='avion'?3:1.65))+' 100'
     $('#dinero').textContent=fmt(perfil.dinero)
@@ -388,7 +449,7 @@ async function iniciar(){
   requestAnimationFrame(cuadro)
  }
  const id=parametros.get('lugar')||'ventana'
- colocar(red.inicio(id),id==='pista'?'avion':'auto');mirarHito(id);ubicar(.01)
+ aparecer({...red.inicio(id),id},'auto');ubicar(.01)
  $('progress').value=100
  render.render(escena,cam);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
  requestAnimationFrame(cuadro)

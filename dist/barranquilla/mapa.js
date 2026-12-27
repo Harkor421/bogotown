@@ -5,7 +5,7 @@ export const distancia=d=>d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km'
 export function mapa(red,p,viajar,marcar){
  const mini=$('#mapita'),atlas=$('#atlas'),lista=$('#resultados'),busca=$('#buscar')
  let centro,escala,elegido,viaje=null,dedicada=false,trazo=[],anterior={x:1e6,z:1e6},t=0
- const cercanos=lugares.map(([id,n,x,z])=>({id,n,x,z,...red.inicio(id)}))
+ const cercanos=lugares.map(([id,n,u,v])=>({id,n,u,v,...red.inicio(id)}))
  const destinos=[...cercanos]
  const vistos=new Set(destinos.map(q=>norm(q.n)))
  for(const [n,u,v] of [...red.base.barrios,...red.base.sitios]){
@@ -148,10 +148,9 @@ export function mapa(red,p,viajar,marcar){
   const c=red.cerca(p.x,p.z,1,85)
   $('#calle').textContent=(p.tipo==='avion'?Math.round(p.y)+' m · ':'')+(c?.s.nombre||red.barrio(p.x,p.z))
   let sitio=null,minima=215
-  for(const [id,n,x,z] of lugares){
-   const via=cercanos.find(c=>c.id===id)
-   const d=Math.min(Math.hypot(x-p.x,z-p.z),Math.hypot(via.x-p.x,via.z-p.z))
-   if(d<minima){sitio=n;minima=d}
+  for(const via of cercanos){
+   const d=Math.min(Math.hypot(via.u-p.x,via.v-p.z),Math.hypot(via.x-p.x,via.z-p.z))
+   if(d<minima){sitio=via.n;minima=d}
   }
   $('#sector').textContent=sitio||red.barrio(p.x,p.z)
  }

@@ -4,6 +4,9 @@ import {clave,celdas,lotes,lugares} from './geografia.js'
 import {plan} from '../planificador.js'
 import {R} from '../nivelGrafico.js'
 import {crearFachadas} from './fachadas.js'
+import {buenavista} from './buenavista.js'
+import {prado} from './prado.js'
+import {mallorquin} from './mallorquin.js'
 import {andenes} from './pasajero.js'
 import {aeropuerto} from './aeropuerto.js'
 import {crearHito} from './hitos.js'
@@ -227,9 +230,13 @@ export function entorno(escena,red,calidad=1){
  const lejos=new T.Mesh(plano,mg(textura(horizonte)));lejos.scale.setScalar(108)
  lejos.position.set(1024,-.075,2816);escena.add(lejos)
  const hitos=lugares.filter(l=>l.length>=6).map(([id,,x,z,a,r])=>{
-  const h=crearHito(T,id);h.rotation.y=a;h.position.set(x,0,z);escena.add(h)
+  const propio={buenavista,prado,mallorquin}[id]
+  const h=propio?propio(T,red):crearHito(T,id)
+  if(!propio){h.rotation.y=a;h.position.set(x,0,z)}
+  escena.add(h)
   return {h,x,z,r,id}
  })
+ const parque=hitos.find(o=>o.id==='mallorquin').h
  const terminal=aeropuerto(T,red)
  const estaciones=andenes(T,red)
  escena.add(terminal,estaciones)
@@ -329,7 +336,7 @@ export function entorno(escena,red,calidad=1){
     return false
    }
   }
-  if(y<1&&red.agua(x,z))return true
+  if(y<1&&red.agua(x,z)&&!parque.userData.pasarela(x,z,r))return true
   for(const h of hitos)if(h.h.userData.bloqueo?h.h.userData.bloqueo(x,z,r,y):h.r&&y<(h.id==='estadio'?33:48)&&hypot(h.x-x,h.z-z)<h.r+r)return true
   let choca=false
   celdas(x,z,126,k=>{

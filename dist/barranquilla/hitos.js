@@ -571,13 +571,13 @@ export function crearHito(T,id) {
   const piezas=taller(T,grupo,luces);
   if(id==='rueda')rueda(T,grupo,luces,piezas);
   else {
-    const armar={ventana,aleta,catedral,estadio,aduana,puente,romelio,abajo,'san-nicolas':sanNicolas,estacion}[id];
+    const armar={zoo,ventana,aleta,catedral,estadio,aduana,puente,romelio,abajo,'san-nicolas':sanNicolas,estacion}[id];
     if(!armar) throw new RangeError('Hito desconocido: '+id);
     armar(piezas);
   }
   piezas.finalizar();
   const volumen={
-    romelio:[56.2,63.2,12.7],abajo:[16.45,11.12,19.6],
+    zoo:[4.9,3.5,5.9],romelio:[56.2,63.2,12.7],abajo:[16.45,11.12,19.6],
     'san-nicolas':[13.1,30.55,14.5],estacion:[7.72,57.76,5.6]
   }[id];
   if(volumen)grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
@@ -651,8 +651,8 @@ function abajo({caja,cara,viga}) {
   }
   caja(0,19.5,-.31,32,.12,17.54,0xadb3b3);
   for(let i=0;i<18;i++)caja(-15.15+i*1.78,19.62,-.31,.094,.18,17.6,marfil);
-  caja(0,4.35,9.2,12.1,.72,.34,carbon);
-  rotulo(cara,'MUSEO DEL CARNAVAL',0,4.35,9.39,10.82);
+  caja(0,4,10.74,12.1,.74,.34,carbon);
+  rotulo(cara,'MUSEO DEL CARNAVAL',0,4,10.96,10.82);
   for(let j=0;j<12;j++)caja(-12.02+2.17*j,2.49,6.95,.083,3.63,.16,metal);
   // Una sección vertical de sombra, dos aletas consecutivas en contrafase.
   function celosia(n,lado){
@@ -826,6 +826,19 @@ function sanNicolas({caja,cara,viga}){
   const coral=0xcd6954,rosa=0xe08a68,ocre=0xe8ce9b,crema=0xffefd5;
   const madera=0x522821,vidrio=0x344768,teja=0xb86544,cobre=0x91523a;
   const xy=(x,y,z)=>[x,y,z];
+  // Plazoleta, juntas de las losas y bancas a los lados del atrio.
+  for(let i=0;i<26;i++)for(let j=0;j<27;j++){
+    const x=(i-12.5)*1.35,z=29+j*1.45;
+    caja(x,.025,z,1.341,.051,1.442,i%6===1||j%6===1?0xc6a584:[0xe0c6a4,0xdac4a9,0xe8d4b7][(i*29+j*13)%3]);
+  }
+  for(const s of [-1,1])for(let j=0;j<4;j++){
+    const x=s*12.87,z=35.5+j*8;
+    for(const a of [-1,1])caja(x,.26,z+a*.85,.61,.46,.22,0x838381);
+    for(let k=0;k<5;k++)caja(x+(k-2)*.123,.5,z,.11,.068,2.44,0x904e2b);
+    caja(s*15.48,2.46,z,.123,4.92,.123,0x253c3d);
+    caja(s*15.48,4.88,z,.41,.37,.41,marfil,'led');
+    caja(s*15.48,5.12,z,.59,.11,.59,0x283937);
+  }
   // Ventana ojival y arquivoltas en un plano local, reutilizada en fachadas
   // laterales y en los campanarios octogonales.
   function arco(P,x,y,w,h,z,color,marco=ocre){
@@ -967,4 +980,53 @@ function sanNicolas({caja,cara,viga}){
   cara(crema,[[-6,12.83,-30.07],[0,14.83,-30.07],[6,12.83,-30.07]]);
   caja(0,11.11,-29.52,11.83,3.47,1.08,crema);
   roseton(reves,0,11.68,30.12,1);
+}
+
+// Acceso de la Calle 77. El perímetro corresponde a la vía 50548263 de OSM.
+// Los jardines y la taquilla son una interpretación de la entrada del parque.
+function zoo({caja,cara,viga}){
+ const madera=0x744123,rojo=0xa6543d,oliva=0x306249
+ caja(0,.035,-3.7,17,.072,21,0xdac6a8)
+ for(let i=-7;i<=7;i++)caja(i,.077,-3.3,.025,.008,20,0xb19c84)
+ for(const lado of [-1,1]){
+  for(const z of [2.5,-3.1]){
+   caja(lado*4.1,1.66,z,.49,3.32,.49,0xfbedbd)
+   caja(lado*4.1,.4,z,.74,.8,.74,oliva)
+  }
+  caja(lado*3.3,1.63,-1.75,2.74,3.23,1.95,0xe29835)
+  caja(lado*3.3,1.77,-.75,1.62,1.33,.06,0x24414a,'cristal')
+  caja(lado*3.3,1.11,-.54,1.92,.14,.46,madera)
+  caja(lado*2.02,1.52,-1.04,.17,3.04,.66,oliva)
+  for(let i=0;i<31;i++){
+   const u=lado*(5.15+i*.89)
+   caja(u,1.14,0,.065,2.28,.065,oliva)
+   caja(u,.24,0,.92,.48,.28,oliva)
+   caja(u,2.3,0,.92,.11,.11,oliva)
+  }
+ }
+ for(const z of [-3.05,2.5])caja(0,3.36,z,10,.4,.43,madera)
+ for(let j=-6;j<=6;j++)caja(j*.78,3.32,0,.12,.19,7.55,madera)
+ for(let i=0;i<13;i++){
+  const r=1-i/13,w=5.91*r,d=4.26*r,y=3.54+i*.18
+  caja(0,y,0,2*w,.24,2*d,i%2?rojo:0x904330)
+  for(const s of [-1,1])for(let j=-10;j<=10;j++)caja(w*j*.097,y+.08,d*s,.082,.16,.16,0xbd654e)
+ }
+ for(const a of [-1,1])for(const b of [-1,1])viga([5.9*a,3.52,4.28*b],[0,5.97,0],.16,madera)
+ caja(0,3.09,3.26,8.74,.85,.21,oliva)
+ rotulo(cara,'ZOO BARRANQUILLA',0,3.11,3.39,7.38,marfil)
+ let semilla=538
+ const azar=()=>((semilla=Math.imul(semilla,1664525)+1013904223>>>0)/4294967296)
+ for(let i=0;i<155;i++){
+  const x=(azar()-.5)*71,z=-azar()*161-1.6
+  if(abs(x)<6||abs(x)<15&&z>-14)continue
+  const alt=3+azar()*8,r=2.8+azar()*3
+  caja(x,alt*.46,z,.32,alt,.32,0x69462f)
+  for(let k=0;k<12;k++){
+   const a=k*PI/6,b=(k+1)*PI/6
+   const extremo=u=>[x+r*cos(u),alt+sin(3*u)*.49,z+r*sin(u)]
+   const c=[0x397633,0x52934a,0x628e3c,0x215d41,0x7a9c3b][i%5]
+   cara(c,[extremo(a),[x,alt+r*.56,z],extremo(b)])
+   cara(c,[extremo(b),[x,alt-r*.55,z],extremo(a)])
+  }
+ }
 }

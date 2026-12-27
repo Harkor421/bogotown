@@ -8,10 +8,10 @@ export const lugares=[
  ['estadio','Estadio Metropolitano',-56,8081,0,105,[118,8279]],
  ['puente','Puente Pumarejo',4770,5493,.012,0,[4250,5509]],
  ['aduana','Antigua Aduana',2284,1244,-.75,32,[2232.3,1359.8]],
- ['malecon','Gran Malecón',539.4,-2443.4],['prado','El Prado',34,82],['abajo','Museo del Carnaval',1346.2,791.9,-2.936,14,[1325,776.4]],
- ['buenavista','Buenavista',-2985,-1439],['san-nicolas','Plaza de San Nicolás',2409.1,2196.3,1.369,14,[2368,2202]],['estacion','Estación Joe Arroyo',-849.3,586.3,-.527,7.8,[-913.2,655.9]],
- ['zoo','Zoológico de Barranquilla',169,-1306],['romelio','Estadio Romelio Martínez',-742.8,685.2,.149,54,[-658.5,731.9]],
- ['mallorquin','Ecoparque Ciénaga de Mallorquín',-4864,-3873],['pista','Aeropuerto Ernesto Cortissoz',1264,13187]
+ ['malecon','Gran Malecón',539.4,-2443.4],['prado','Hotel El Prado',6,173,.231,12,[10.1,203.8]],['abajo','Museo del Carnaval',1346.2,791.9,-2.936,14,[1312,772.2]],
+ ['buenavista','Buenavista',-3047.3,-1522.6,0,1,[-3005,-1616]],['san-nicolas','Plaza de San Nicolás',2409.1,2196.3,1.369,14,[2543,2227]],['estacion','Estación Joe Arroyo',-849.3,586.3,-.527,7.8,[-913.2,655.9]],
+ ['zoo','Zoológico de Barranquilla',147.6,-1257.7,-2.21,5,[119,-1248]],['romelio','Estadio Romelio Martínez',-742.8,685.2,.149,54,[-658.5,731.9]],
+ ['mallorquin','Ecoparque Ciénaga de Mallorquín',-5352.19,-3841.63,0,0,[-4737.7,-3504.3]],['pista','Aeropuerto Ernesto Cortissoz',1264,13187]
 ]
 export const clave=(x,z)=>Math.floor(x/256)*1000+Math.floor(z/256)
 export function celdas(x,z,r,fn){
@@ -68,6 +68,10 @@ export function lotes(m,lejos=false){
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
   // Sustituimos únicamente los bloques genéricos que cubrían modelos propios.
+  if(Math.abs(x+3019)+Math.abs(z+1457)<1||Math.abs(x+3119.1)+Math.abs(z+1513.6)<1||
+     Math.abs(x+3047.3)+Math.abs(z+1522.6)<1)continue
+  if(Math.abs(x+15.3)+Math.abs(z-122.7)<1||Math.abs(x+3.7)+Math.abs(z-102.1)<1)continue
+  if(x> -5510&&x< -4110&&z< -3600&&z> -4000)continue
   if(Math.abs(x-2557)+Math.abs(z-12528.2)<1||Math.abs(x-1878.6)+Math.abs(z-13303.3)<1)continue
   if(Math.abs(x-1346.2)+Math.abs(z-791.9)<1||Math.abs(x-2409.1)+Math.abs(z-2196.3)<1||
     Math.abs(x+849.3)+Math.abs(z-586.3)<1||Math.abs(x+666.9)+Math.abs(z-672)<1)continue

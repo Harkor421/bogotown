@@ -61,6 +61,14 @@ for(const [id] of lugares){
  assert.ok(trafico.autos.some(a=>a.activo),id)
 }
 assert.equal(rutas,lugares.length)
+for(const [x,z] of [[2480,2211],[-5352.19,-3841.63]]){
+ mundo.actualizar({x,z,y:0},cam,.016,true)
+ assert.ok(!mundo.bloqueo(x,z,.7),'Inicio a pie bloqueado en '+x)
+}
+assert.ok(mundo.bloqueo(-3019,-1457,.6),'Buenavista I')
+assert.ok(mundo.bloqueo(-3119.1,-1513.6,.6),'Buenavista II')
+assert.ok(!mundo.bloqueo(-3047.3,-1522.6,1,0),'Paso bajo el puente')
+assert.ok(mundo.bloqueo(-3047.3,-1522.6,1,10),'Puente comercial')
 const perfil={dinero:0},fotos=postales(red,perfil,()=>{})
 for(const [id] of lugares){
  const q={...red.inicio(id),y:0}
