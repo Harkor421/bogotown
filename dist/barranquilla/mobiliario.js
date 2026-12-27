@@ -271,6 +271,14 @@ function limites(red,i,j,lista,calles){
    }
   }
   if(soloCalle)return true
+  // Las huellas de los modelos propios no aparecen en los lotes genéricos.
+  // Respetamos el vuelo de las copas y las tres escaleras del Caimán.
+  if(abs(x-438.3)<65&&abs(z+2550.1)<55){
+   const a=(x-438.3)*.8021+(z+2550.1)*.5972,b=-(x-438.3)*.5972+(z+2550.1)*.8021
+   if(abs(a)<59+r&&abs(b+1.4)<15+r)return false
+  }
+  if(abs(x-13.225)<28&&abs(z-121.15)<26)return false
+  if(red.recinto?.(x,z))return false
   for(const h of hitos)if((x-h[2])**2+(z-h[3])**2<(h[5]+r+2)**2)return false
   return !red.agua(x,z)
  }

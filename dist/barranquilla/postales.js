@@ -15,8 +15,8 @@ export function postales(red,perfil,salvar){
   }
   return cerca
  }
- function tomar(p,vista,hora){
-  const sitio=lugar(p),nombre=sitio?.n||red.barrio(p.x,p.z)
+ function tomar(p,vista,hora,visita){
+  const sitio=visita||lugar(p),nombre=sitio?.n||red.barrio(p.x,p.z)
   const foto=document.createElement('canvas'),w=foto.width=vista.width,h=foto.height=vista.height
   const g=foto.getContext('2d')
   g.drawImage(vista,0,0)

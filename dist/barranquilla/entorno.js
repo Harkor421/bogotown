@@ -241,6 +241,9 @@ export function entorno(escena,red,calidad=1){
   escena.add(h)
   return {h,x,z,r,id}
  })
+ const interiores=new Map(hitos.filter(o=>o.h.userData.interior).map(o=>[o.id,o.h.userData]))
+ const recintos=hitos.filter(o=>interiores.has(o.id))
+ red.recinto=(x,z)=>recintos.some(o=>Math.abs(x-o.x)<240&&Math.abs(z-o.z)<260&&o.h.userData.dentro(x,z))
  const parque=hitos.find(o=>o.id==='mallorquin').h
  const terminal=aeropuerto(T,red)
  const estaciones=andenes(T,red)
@@ -356,6 +359,5 @@ export function entorno(escena,red,calidad=1){
   })
   return choca
  }
- const interiores=new Map(hitos.filter(o=>o.h.userData.interior).map(o=>[o.id,o.h.userData]))
  return {interiores,actualizar,hora,bloqueo,calidad(c){calidad=c;for(const [,o] of activos)liberar(o);activos.clear();previa=''},get pendientes(){return cola.length}}
 }

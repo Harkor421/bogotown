@@ -296,7 +296,15 @@ function mercado(o){
     torno(x,h+.62,v,.22,.16,.63,0xcea46d)
     torno(x,h-.11,v,.11,.26,.11,0xffffb8)
    }
-   for(let i=0;i<8;i++)palma(o,x+s*2,3.64+.78*sin(i*7),z-1.95+i*.59,.88)
+   for(let i=0;i<13;i++){
+    const h=4.14+.24*cos(i*71),v=z-2.59+i*.43
+    palma(o,x+s*2,h,v,.94)
+    for(let k=0;k<3+sin(i*7)*2;k++){
+     const b=h-k*.28,u=x+s*1.71+.07*cos(i*9+k)
+     caja(u,b+.12,v,.025,.4,.026,0x36502c)
+     palma(o,u,b-.19,v,.29)
+    }
+   }
    caja(x+s*2,4.59,z,.69,.41,5.81,0x30261f)
    for(const d of lados)caja(x+s*2,7.84,z+d*2.45,.052,6.2,.052,metal)
   }
@@ -393,11 +401,27 @@ function nave(o){
  fijo(0,-28,32,14.45)
  caja(0,1.69,-25,4.65,1.26,1.36,0x8a6751);caja(0,2.42,-25,5.42,.18,1.88,marfil)
  caja(0,12.02,-33,.34,8.72,.43,0x584437);caja(0,14.12,-33,3.41,.31,.46,0x49392e)
- for(let i=0;i<112;i++){
-  const a=i*2.4,r=3.24*Math.sqrt(i/112),x=-2.71+r*cos(a),y=8.36+r*sin(a)+x*.39
-  const d=1.42+.63*sin(i*7),col=[0x8f6736,0x4a3726,0x645445,0x594a31,0x503726][i%5]
-  cara(col,[[x,y,-32.7],[x+d,y+1.82,-31.65],[x+.73*d,y+.12,-31.17],[x-.68,y-1,-32.13]])
+ // Silueta de un remolino al pie de la cruz con planos de bronce repujado.
+ const pilar=(a,b,w,v)=>{
+  const [x,y,z]=a,[X,Y,Z]=b,l=hypot(X-x,Y-y),dx=(Y-y)/l,dy=(x-X)/l
+  const vert=(k,u,h)=>[x+(X-x)*k+u*dx,y+(Y-y)*k+u*dy,z+(Z-z)*k+h]
+  const p=vert(0,-w,0),q=vert(0,w,0),r=vert(1,v,0),t=vert(1,-v,0)
+  const k=vert(.53,.045,.37)
+  for(const [a,b,c] of [[p,q,0x463226],[q,r,0x907051],[r,t,0xbaa176],[t,p,0x503c2e]])cara(c,[a,b,k])
  }
+ for(let i=0;i<126;i++){
+  const t=i/126,a=t*PI*2.14-.91,d=(1-t)*2.76+.21,x=-3.96+d*cos(a),y=7.66+d*sin(a)+.72*cos(5.3*t)
+  const z=-32.11+.32*cos(i*13)
+  pilar([x,y,z],[x+1.85*sin(a)+.36*cos(i*5),y-.74*cos(a)+.12,-31.98],.19+.09*sin(7*i),.025)
+ }
+ for(let j=0;j<48;j++){
+  const t=j/47,x=-6.17+t*8.03,y=6.08+3.85*t+.38*sin(t*7)
+  pilar([x,y,-32.21],[x+.53+.86*cos(j*21),y+.47+.9*sin(j*14),-31.99],.24,.064)
+ }
+ pilar([-1.81,8.19,-31.81],[-.27,11.9,-31.91],.58,.48)
+ pilar([-.41,11.69,-31.81],[-.48,12.49,-31.96],.27,.32)
+ pilar([-.47,11.5,-31.8],[-2.18,13.26,-32.12],.33,.12)
+ pilar([-.2,11.41,-31.8],[1.96,11.71,-32.04],.23,.085)
  for(const s of lados)for(let j=0;j<6;j++){
   const x=s*(3.5+1.07*j)
   caja(x,1.8,-28.6,.94,1.7,.43,0x97272a);caja(x,1.49,-28.03,.87,.11,.96,0xaf704b)

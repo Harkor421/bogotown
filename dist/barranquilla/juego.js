@@ -59,7 +59,7 @@ async function iniciar(){
  const {interiores}=mundo
  if(rio.userData.interior)interiores.set('malecon',rio.userData)
  const visitas=lugares.filter(([id])=>interiores.has(id)).map(([id,n,x,z])=>({
-  id,x,z,n:id==='malecon'?'Caimán del Río':id==='buenavista'?'Buenavista I':n,
+  id,x,z,n:id==='prado'?'Patio de El Prado':id==='malecon'?'Caimán del Río':id==='buenavista'?'Buenavista I':n,
   punto:red.inicio(id),sala:interiores.get(id)
  }))
  let sitio='',cercano='',preferido=''
@@ -205,7 +205,7 @@ async function iniciar(){
  function aparecer(q,tipo){
   if(q.id==='san-nicolas')colocar({x:2480,z:2211,a:-1.37},'pie')
   else if(q.id==='malecon'){
-   colocar({x:376.89,z:-2593.21,a:1.97},'pie')
+   colocar({x:376.89,z:-2593.21,a:2.067},'pie')
    elevacion=-.12;camara=0
   }
   else if(q.id==='mallorquin')colocar({x:-5352.19,z:-3841.63,a:.5944},'pie')
@@ -333,7 +333,7 @@ async function iniciar(){
   }
   if(modo==='foto'){
    render.render(escena,cam)
-   const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora))
+   const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora),visitas.find(v=>v.id===dentro()))
    detalle.append(foto);texto(nombre+(nueva?' · + '+fmt(2500):'')+' · '+perfil.fotos.length+' / '+lugares.length)
    const a=document.createElement('a');a.download='Quilla-Vice-'+id+'.jpg';a.className='primario'
    a.textContent=tr('Guardar foto');detalle.append(a)
@@ -367,7 +367,7 @@ async function iniciar(){
     if(p.tipo==='avion')texto(tr('Subir o bajar en vuelo')+' ↑ ↓')
     texto(tr('Arrastra para mirar alrededor.'))
    }
-   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['F / J','Foto y postales'],['U / X','Pasajero y contrarreloj'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
+   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['I','Interiores'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['F / J','Foto y postales'],['U / X','Pasajero y contrarreloj'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
     const row=document.createElement('label'),key=document.createElement('kbd');key.textContent=tr(tecla);row.textContent=tr(n);row.append(key);detalle.append(row)
    }
    if(!mostrarTactil)texto(tr('Arrastra para mirar alrededor.'))
@@ -408,10 +408,11 @@ async function iniciar(){
    }
    cerrar();return
   }
+  if(modo==='pausa'&&c==='KeyK')cerrar()
   if(modo)return
   if(c==='KeyC'){camara=(camara+1)%3;orbita=0;panorama=false}
   if(c==='KeyE')puerta()
-  if(c==='KeyK')sitio?abrir('interiores'):trabajo()
+  if(c==='KeyK')sitio&&!mision?abrir('interiores'):trabajo()
   if(c==='KeyV'&&!sitio){panorama=!panorama;orbita=0}
   if(c==='KeyM')$('#audio').setAttribute('href',sonido.alternar()?'#s-sonido':'#s-silencio')
   if(c==='KeyB')sonido.pito(p.tipo)

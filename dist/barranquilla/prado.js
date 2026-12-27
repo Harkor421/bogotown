@@ -76,8 +76,8 @@ export function prado(T,red){
  }
  // Arco de medio punto abierto con intradós, dovelas y clave.
  function arco(x,z,w,arranque,alto,principal=false){
-  const r=w/2,an=principal?.39:.19,n=principal?24:10
-  const punto=(j,d,p)=>[x+d*cos(j*PI/n),arranque+d*sin(j*PI/n),p]
+  const r=w/2,an=principal?.39:.19,n=principal?24:10,k=principal?.84:1
+  const punto=(j,d,p)=>[x+d*cos(j*PI/n),arranque+d*k*sin(j*PI/n),p]
   for(let j=0;j<n;j++){
    const A=punto(j,r,z),B=punto(j+1,r,z)
    cara(arena,A,B,[B[0],alto,z],[A[0],alto,z])
@@ -85,7 +85,7 @@ export function prado(T,red){
    const t=principal&&j%2?0xf2e0c6:cal
    cara(t,punto(j,r,z+.06),punto(j,r+an,z+.06),punto(j+1,r+an,z+.06),punto(j+1,r,z+.06))
   }
-  caja(marfil,x,arranque+r+an*.46,z+.083,an*1.26,an*1.63,.17)
+  caja(marfil,x,arranque+r*k+an*.46,z+.083,an*1.26,an*1.63,.17)
  }
  function ventana(x,y,z,w,h,i){
   plano(marfil,x,y,z,w+.32,h+.32)
@@ -133,6 +133,13 @@ export function prado(T,red){
   for(let j=0;j<4;j++){
    const x=inicio+2.1+j*4.2
    ventana(x,3.04,-9.68,2.02,4.19,j)
+   // Lonas azules bajo los arcos de la fachada.
+   cara(azul,[x-1.13,5.22,-9.56],[x+1.13,5.22,-9.56],[x+1.37,4.57,-8.04],[x-1.37,4.57,-8.04])
+   plano(0x203554,x,4.45,-8.04,2.74,.25)
+   for(let k=-4;k<=4;k++){
+    const u=x+k*.301
+    cara(azul,[u-.15,4.33,-8.04],[u,4.23,-8.04],[u+.15,4.33,-8.04])
+   }
    for(const y of [9.15,13.14]){
     ventana(x,y,-9.82,1.19,1.85,j)
     caja(cal,x,y-.99,-9.71,1.68,.16,.47)
@@ -143,6 +150,13 @@ export function prado(T,red){
   caja(marfil,0,y,-16.35,43.65,.28,13.71)
   caja(ocre,0,y-.23,-16.35,43.36,.12,13.42)
  }
+ // En el lado del jardín se ve la otra cara del bloque de habitaciones.
+ marco(6,173,eje+PI)
+ for(let i=-4;i<=4;i++){
+  ventana(i*4.29,3.33,22.88,2.37,4.63,i)
+  for(const y of [9.15,13.14])ventana(i*4.29,y,22.88,1.41,2.04,i)
+ }
+ marco()
  cubierta(0,-16.35,15.66,44.3,14.3,2.03)
  caja(marfil,0,10.34,-9.11,8.67,15.01,1.57)
  caja(arena,0,15.79,-8.13,7.83,2.76,.45)
@@ -180,6 +194,8 @@ export function prado(T,red){
   caja(bronce,x,4.27,3.15,.63,.125,.59)
   luz.plano(0xffe5a6,x,3.83,3.38,.33,.64)
   torno(0xefdbbd,x*1.355,2.24,0,.85,.36,.6)
+  torno(cal,x*1.355,2.24,.78,.13,.64,.64)
+  torno(marfil,x*1.355,2.24,.19,.11,.45,.45)
   torno(0x357644,x*1.355,2.24,.8,.92,.56,.36)
   torno(0x568a3d,x*1.355,2.24,1.72,.44,.36,.01)
   const xw=6+co*lado*4.32,zw=173-si*lado*4.32
@@ -195,11 +211,21 @@ export function prado(T,red){
  [9.61,9.42,7.18,.31,cal],[9.86,9.66,7.49,.19,ocre]]){
   caja(t,0,y,-.32,w,h,d)
  }
- volumen(0,-.32,9.4,7.18,11.2,7.63)
+ volumen(0,-.32,9.4,7.18,11.2,7.1)
  for(let i=-13;i<=13;i++)caja(marfil,i*.32,9.45,3.12,.19,.19,.27)
  for(const lado of [-1,1]){
-  for(let j=0;j<3;j++)caja(cal,lado*(2.18+j*.8),8.8,2.99,.52,.7,.11)
-  for(let j=0;j<2;j++)plano(ocre,lado*(2.18+j*.8),8.8,3.052,.34,.48)
+  for(let j=0;j<3;j++){
+   const u=lado*(2.18+j*.8)
+   caja(cal,u,8.8,2.99,.62,.74,.11)
+   plano(ocre,u,8.8,3.052,.43,.53)
+   cara(cal,[u-.21,8.8,3.064],[u,8.55,3.064],[u+.21,8.8,3.064],[u,9.05,3.064])
+  }
+  const u=lado*3.23
+  for(let j=0;j<8;j++){
+   const p=(k,r)=>[u+cos(k*PI/4)*r,7.35+sin(k*PI/4)*r,2.984]
+   cara(cal,p(j,.35),p(j+1,.35),p(j+1,.18),p(j,.18))
+  }
+  plano(marfil,u,7.35,2.989,.17,.17)
  }
  cubierta(0,-.32,9.99,9.69,7.5,1.31)
  for(let j=0;j<3;j++){
@@ -211,7 +237,11 @@ export function prado(T,red){
  // Letras caladas en la azotea y una placa en la cornisa del arco.
  for(const x of [-2,0,2])caja(bronce,x,19.72,-8.5,.045,3.4,.045)
  for(const y of [18.77,20.42])caja(bronce,0,y,-8.53,5.62,.05,.06)
- for(const i of [-2,-1,0,1,2])luz.plano(azul,i*.37,7.96,3.1,.19,.17)
+ for(const i of [-2,-1,0,1,2]){
+  const x=i*.34,y=7.84
+  const p=k=>[x+sin(k*PI/5)*(k%2?.052:.129),y+cos(k*PI/5)*(k%2?.052:.129),3.1]
+  for(let j=0;j<10;j++)cara(azul,[x,y,3.1],p(j+1),p(j))
+ }
  if(typeof document!=='undefined'){
   const l=document.createElement('canvas')
   l.width=1024;l.height=512
@@ -260,17 +290,51 @@ export function prado(T,red){
  ala(-8.7,98.1,2.5,106.2,10.3,6.24)
  // Piscina sobre las cuatro esquinas levantadas del vaso.
  marco(13.225,121.15,-.559)
- caja(0xd2a37d,0,.048,0,22.75,.096,31.55)
+ caja(0xd2a37d,0,.048,0,27.53,.096,31.55)
+ const junta=(x,z,w,d)=>cara(0xa97859,[x-w,.103,z-d],[x-w,.103,z+d],[x+w,.103,z+d],[x+w,.103,z-d])
+ for(let j=-52;j<=52;j++){
+  const z=.298*j
+  for(const lado of [-1,1]){
+   junta(lado*9.99,z,3.59,.006)
+   if(j>42)junta(0,z*lado,6.36,.006)
+  }
+ }
+ for(let j=-21;j<=21;j++)if(abs(j)>10)junta(j*.612,0,.008,15.75)
  caja(0xf8efe3,0,.14,0,12.72,.15,25.21)
  caja(0x166fa0,0,.222,0,11.98,.063,24.5)
  volumen(0,0,11.9,24.45,.2)
  for(let i=0;i<16;i++){
-  const x=-5.88+i*.735,t=i%3?0x23bcca:0x28c4d0
+  const x=-5.88+i*.735,t=i%3?0x28b3d9:0x28b9df
   cara(t,[x,.26,-12],[x,.26,12],[x+.735,.26,12],[x+.735,.26,-12])
   for(let j=0;j<8;j++){
    const z=sin(i*7+j*11)*11.8,u=x+.42*sin(i+j)
    cara(0x93f5ea,[u,.267,z],[u+.43,.267,z-.07],[u+.71,.267,z+.068])
   }
+ }
+ // El brocal ondulado en la cabecera del vaso, con albardilla blanca.
+ for(const lado of [-1,1]){
+  const perfil=[[0,.89,12.22],[.42,.81,12.22],[.86,.74,12.22],[1.41,.72,12.22],[1.65,.74,12.24],[1.8,.56,12.29],[2.03,.45,12.37],[2.37,.4,12.48],[2.64,.37,12.49],[3.07,.28,12.5]]
+  for(let j=1;j<perfil.length;j++){
+   const [x,h,z]=perfil[j-1],[u,t,v]=perfil[j]
+   const a=lado*x,b=lado*u
+   cara(0x185792,[a,.2,z],[b,.2,v],[b,t,v],[a,h,z])
+   cara(0x23698d,[a,.16,z+.33],[b,.16,v+.33],[b,t,v+.33],[a,h,z+.33])
+   cara(cal,[a,h,z-.05],[b,t,v-.05],[b,t+.12,v-.05],[a,h+.12,z-.05])
+   cara(cal,[a,h+.12,z-.05],[b,t+.12,v-.05],[b,t+.12,v+.39],[a,h+.12,z+.39])
+   cara(marfil,[a,h,z+.39],[b,t,v+.39],[b,t+.12,v+.39],[a,h+.12,z+.39])
+  }
+ }
+ volumen(0,12.45,5.25,.43,1.01)
+ // Escalerillas de acero inoxidable, a ambos lados de la piscina.
+ for(const lado of [-1,1]){
+  const z=-8.3*lado
+  for(const d of [-.33,.33]){
+   const x=lado*5.71,u=lado*6.19
+   for(const a of [x,u])torno(0xa3adad,a,z+d,.21,.56,.036)
+   caja(0xe7edef,lado*5.95,.79,z+d,.55,.066,.067)
+   caja(0x80969a,u,.244,z+d,.16,.07,.16)
+  }
+  caja(0xc2d5d9,lado*5.71,.31,z,.08,.054,.68)
  }
  for(const lado of [-1,1]){
   for(let j=0;j<8;j++){
@@ -292,7 +356,26 @@ export function prado(T,red){
  marco(13.225+13.6*cos(.559),121.15+13.6*sin(.559),-.559-PI/2)
  galeria(7,4.1,-14.35,0,false)
  caja(arena,0,6.9,-3.31,29.35,.22,4.68)
- cubierta(0,-2.54,7.04,29.92,6.14,.98)
+ cubierta(0,-.42,7.04,29.92,2.6,.62)
+ caja(arena,0,10.31,-2.41,29.31,6.63,1.54)
+ caja(marfil,0,8.22,-1.57,29.58,.21,.42)
+ caja(marfil,0,13.47,-1.57,29.61,.32,.52)
+ for(let j=-6;j<=6;j++){
+  const x=j*2.13
+  plano(0x685044,x,9.86,-1.61,1.51,2.03)
+  const p=k=>[x+.755*cos(k*PI/8),10.875+.755*sin(k*PI/8),-1.61]
+  for(let k=0;k<8;k++)cara(0x685044,[x,10.875,-1.61],p(k),p(k+1))
+  arco(x,-1.55,1.51,10.875,13.29)
+  caja(cal,x,8.84,-1.53,1.84,.18,.49)
+ }
+ cubierta(0,-3.17,13.65,29.88,4.6,.88)
+ // Galería de fondo, frente a la cabecera y junto al jardín.
+ marco(13.225+16.2*sin(.559),121.15-16.2*cos(.559),-.559)
+ galeria(6,4.53,-13.59,0,false)
+ cubierta(0,-2.03,7.04,28.27,5.7,1.32)
+ caja(0xb48a65,0,2.99,-4.46,27.6,5.98,.36)
+ volumen(0,-4.46,27.6,.36,6.14)
+ for(let i=0;i<6;i++)ventana((i-2.5)*4.53,2.35,-4.24,2.95,4.26,i)
  // Palmeras reales. Las hojas están plegadas sobre su nervadura central.
  function palma(x,z,h){
   volumen(x,z,.48,.48,h)
@@ -344,6 +427,13 @@ export function prado(T,red){
  const ventanas=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
  obra.malla('Galerías, tejas y jardín',new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
  luz.malla('Ventanas y luminarias',ventanas)
+ // Cabecera de la piscina. Dejamos dos metros de andén frente al visitante.
+ const cp=cos(.559),sp=sin(.559)
+ hotel.userData.interior={x:13.225-15.48*sp,z:121.15+15.48*cp,a:.559,elevacion:-.032}
+ hotel.userData.dentro=(x,z)=>{
+  const dx=x-13.225,dz=z-121.15
+  return abs(cp*dx+sp*dz)<14.2&&abs(cp*dz-sp*dx)<16.7
+ }
  hotel.userData.iluminar=noche=>ventanas.color.setRGB(1+14*noche,1+4.6*noche,1-.25*noche)
  hotel.userData.bloqueo=(x,z,r=0,y=0)=>{
   if(y>19||x< -100-r||x>70+r||z<38-r||z>191+r)return false

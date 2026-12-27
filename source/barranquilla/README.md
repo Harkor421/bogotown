@@ -12,6 +12,24 @@ Usa un navegador reciente con WebGL 2 y descompresión gzip mediante Decompressi
 
 El servidor propio admite hasta doce participantes por sala y sincroniza alias, posición, vehículo, color y chat. El tráfico y el avance del juego se calculan en cada equipo. En alojamiento estático se usa BroadcastChannel entre pestañas del mismo origen. La disponibilidad entre archivos abiertos desde disco depende del navegador.
 
+## Interiores y patio del hotel
+
+Selecciona **Interiores** en pausa o en Postales. Cerca de una visita aparece **Entrar** en la barra de acciones. Pulsa **Visitas** para cambiar de lugar o **Salir** para volver al exterior. La cámara comienza a la altura de los ojos. Arrastra la escena para mirar hacia arriba o cambiar de rumbo. Usa la palanca izquierda para caminar.
+
+Puedes entrar directamente desde el enlace añadiendo `&interior=1` al destino, por ejemplo `?idioma=es&lugar=portal&interior=1`. El destino de la foto cuenta para la misma colección que la fachada.
+
+| Clave | Visita | Acceso |
+| --- | --- | --- |
+| `portal` | Atrio, fuente y corredor del Portal del Prado | Menú o puerta de la carrera 50 |
+| `viva` | Atrio y galería de Viva | Menú o entrada principal |
+| `buenavista` | Galería bajo la bóveda de Buenavista I | Menú o botón Entrar |
+| `mallplaza` | Plazoleta de El Mercado | Menú o botón Entrar |
+| `malecon` | Mercado Caimán del Río | Menú o escalinata desde el Gran Malecón |
+| `catedral` | Nave de la Catedral María Reina | Menú o botón Entrar |
+| `prado` | Patio de la piscina del Hotel El Prado | Menú o botón Entrar |
+
+El [registro de referencias visuales](REFERENCIAS.md) detalla las fotos de cada lugar, los planos empleados y los elementos aproximados. Se recorren sectores seleccionados. Las escaleras mecánicas, las vitrinas y las plantas superiores son decorativas.
+
 ## Un primer recorrido
 
 1. Acelera con **W**. Gira con **A** y **D**, frena con la barra espaciadora y baja con **E** una vez te detengas.
@@ -24,7 +42,8 @@ El servidor propio admite hasta doce participantes por sala y sincroniza alias, 
 | Tecla | Acción |
 | --- | --- |
 | WASD, Shift, espacio | Moverse, correr y saltar o frenar |
-| E | Subir, bajar o hablar con un peatón cercano |
+| E | Subir, bajar, salir de una visita o hablar con un peatón cercano |
+| I | Entrar o abrir el menú de visitas |
 | G, T | Mapa y garaje. El Transmetro del garaje se conduce manualmente |
 | K | Trabajo de taxi, servicio de bus, domicilio o mandado a pie. Repite para ver o cancelar |
 | C, V, arrastrar | Cambiar cámara, vista aérea y giro libre |
@@ -59,7 +78,7 @@ node source/barranquilla/compilar.mjs /tmp/baq.ndjson
 node source/probar.mjs barranquilla
 ```
 
-Al cambiar la fecha del extracto revisa los ramales de Transmetro y las huellas que sustituyen los monumentos. La prueba incluye los 20 puntos de llegada, rutas A*, minimapa, desplazamiento y despegue, puentes, paradas, control de postales, escena del Carnaval y un muestreo cada dos metros de la vía de competencia. Las pruebas de salas ejercitan mensajes en memoria. Las pruebas de geometría usan Three.js y lienzos sin píxeles. Complementa con una prueba visual en navegador. Antes de enviar una contribución desde una copia completa del proyecto, sigue [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Al cambiar la fecha del extracto revisa los ramales de Transmetro y las huellas que sustituyen los monumentos. La prueba incluye la llegada a siete espacios visitables, el campo de visión inicial, el recorrido peatonal hacia el mercado, los 20 puntos de llegada a la ciudad, rutas A*, minimapa, desplazamiento y despegue, puentes, paradas, control de postales, escena del Carnaval y un muestreo cada dos metros de la vía de competencia. Las pruebas de salas ejercitan mensajes en memoria. Las pruebas de geometría usan Three.js y lienzos sin píxeles. Complementa con una prueba visual en navegador. Antes de enviar una contribución desde una copia completa del proyecto, sigue [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Edición portátil
 
@@ -82,5 +101,5 @@ node source/barranquilla/estatico.mjs quilla-vice
 ## Cómo se modelaron los sectores
 
 - Los dos centros comerciales Buenavista siguen las vías OSM 48959779 y 211551494. Hay una pasarela sobre la calle 99 y una segunda, curva, sobre la carrera 53 hasta Mallplaza. La planta de Mallplaza usa la vía 742976149. La fachada incluye el jardín vertical y una cartelera ficticia del juego.
-- Los modelos de [Viva](https://ccviva.com/sites/default/files/2025-05/viva-barranquilla-fachada.jpeg) y [Portal del Prado](https://www.msingenieria.com/public_html/proyectos/cc-portal-del-prado) usan las huellas 1076158347 y 409939006. Las referencias visuales orientan la forma de las entradas y el diseño del vidrio y los muros. Los locales interiores y el tránsito de clientes no están simulados.
+- Los modelos de [Viva](https://ccviva.com/sites/default/files/2025-05/viva-barranquilla-fachada.jpeg) y [Portal del Prado](https://www.msingenieria.com/public_html/proyectos/cc-portal-del-prado) usan las huellas 1076158347 y 409939006. Las referencias visuales orientan la forma de las entradas y el diseño del vidrio y los muros. Se puede caminar entre la calle y las galerías de planta baja. No se simula el tránsito de clientes.
 - En el Gran Malecón, el punto de llegada peatonal se orienta hacia la boca del [Caimán del Río](https://www.elheraldo.co/entretenimiento/2019/10/22/caiman-del-rio-abre-puertas-en-el-gran-malecon-674611/). Los colores y la posición del letrero, los juegos del [sector Nativo](https://www.elheraldo.co/barranquilla/2024/05/19/sector-nativo-la-nueva-zona-recreativa-del-gran-malecon-que-inauguro-el-alcalde-char-1095527/) y los puestos son aproximados. Las texturas se generan al abrir el juego.

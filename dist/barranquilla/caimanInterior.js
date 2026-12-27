@@ -4,7 +4,7 @@
 const {PI,sin,cos,abs,min,max,hypot}=Math
 const cx=438.3,cz=-2550.1,giro=.64,c=cos(giro),s=sin(giro)
 const u=x=>43.3-(x-94)*.1155,v=y=>-4.98+(y-257)*.095
-const nombres=['CAIMÁN DEL RÍO','Flor de Maraca','Kavanna','Zaatar Caribe','Cocina del Río','La negra Candela',
+const nombres=['CAIMÁN DEL RÍO','Flor de Maraca','Kavanna','Zaatar Caribe','Cocina 04','La negra Candela',
  'Hangar del Río','La Tiendecita','El Caimán','La Talanquera','La Juma Barr','Ranch Texas',
  'El Crepino','Magdalena','La Herradura','Brasas y Fuego','La Paella del Río','La Turka','Pizza Lela',
  'Lobo','Cosina Flamingo','Meiz','DeliAsia','Rojo Crema','CUCAYO','Le Panier','Pepe Anca','El Chuzo de la 85']
@@ -151,6 +151,34 @@ function atlas(g){
    g.fillStyle=(i+j)%2?'#d09a60':'#98633c';g.fillRect(16*i,16*j,15,15)
   }
  })
+ panel(39,()=>{
+  for(let i=-2;i<4;i++)for(const k of [-1,1]){
+   trazo('#fff1cb',18,[[i*112,0],[i*112+k*224,64]])
+   trazo('#cd6420',4,[[i*112,0],[i*112+k*224,64]])
+  }
+  for(let i=0;i<7;i++)trazo('#fff2cb',2,[[0,i*10],[256,i*10]])
+ })
+ panel(40,()=>{
+  fondo('#d47a23')
+  for(let x=0;x<256;x+=16){
+   g.fillStyle='#9a471a';g.fillRect(x,0,1,64)
+   g.fillStyle='#ffab51';g.fillRect(x+1,0,2,64)
+  }
+ })
+ panel(41,()=>{
+  fondo('#f2d092')
+  g.fillStyle='#e63522'
+  for(let i=0;i<12;i++)g.fillRect(3+i*21,2,12,60)
+  g.fillStyle='#ebc38b';g.fillRect(0,30,256,4)
+ })
+ panel(42,()=>{
+  fondo('#116478')
+  for(let i=0;i<3;i++){
+   g.fillStyle=['#ec3b2b','#eee3be','#1a4a88'][i]
+   g.fillRect(0,i*17,256,17)
+  }
+  for(let i=0;i<8;i++)ovalo(16+32*i,43,4,4,'#fcfbe3')
+ })
  panel(38,()=>{
   fondo('#fff7ea')
   for(let i=0;i<4;i++)trazo('#1d2425',6,[[64*i,32],[64*i+32,2],[64*i+64,32],[64*i+32,62],[64*i,32]])
@@ -174,10 +202,20 @@ function cemento(g){
 // Se comparten las mismas coordenadas entre los tabiques y las colisiones.
 // La prueba por semiplanos conserva los chaflanes y las islas en diagonal.
 export function mercado(T,grupo,materiales,pintar,construir){
- const sala=new T.Group(),lod=new T.LOD()
+ const sala=new T.Group(),silueta=new T.Group(),lod=new T.LOD()
  lod.name='Caimán del Río · cocinas y comedor'
  lod.position.set(cx,0,cz);sala.position.set(-cx,0,-cz)
- lod.addLevel(sala,0);lod.addLevel(new T.Group(),145,.12);grupo.add(lod)
+ lod.addLevel(sala,0);lod.addLevel(silueta,145,.12);grupo.add(lod)
+ const exterior=construir(T,silueta,materiales)
+ exterior.marco(0,0,giro)
+ exterior.caja(2.77,4.16,1.82,92.21,5.31,13.6,0x3a5655,'cristal')
+ for(let i=0;i<33;i++)for(const k of [-1,1]){
+  const x=-47.56+i*2.8,z=1.82+6.8*k
+  exterior.caja(-x,4.16,z,.14,5.31,.24,0x483f37)
+  exterior.caja(-x,6.14,z+k*.135,2.36,.083,.086,0xffd985,'luz')
+ }
+ for(const k of [-1,1])for(const x of [-27,16])exterior.aviso(7,-x,6.47,1.82+7.02*k,12.7,1.22,k)
+ exterior.cerrar()
  const mate=(map=null)=>new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide,emissiveMap:map,emissive:0xffd29b})
  materiales.sala=mate()
  materiales.sala.onBeforeCompile=materiales.luz.onBeforeCompile
@@ -206,10 +244,10 @@ export function mercado(T,grupo,materiales,pintar,construir){
   }))
  }
  // Terraza, costados de las escalinatas y desniveles exteriores.
- tope(0,-12.13,111.1,.11,2.51);tope(-50,-5.88,.13,12.61,2.4);tope(-50,6.99,.13,4.04,2.4)
+ tope(2.75,-12.13,105.6,.11,2.51);tope(-50,-5.88,.13,12.61,2.4);tope(-50,6.99,.13,4.04,2.4)
  tope(-52.75,.43,5.51,.09,2.5);tope(-52.75,4.97,5.51,.09,2.5)
  for(const k of [-1,1]){
-  tope(k*31.5,8.94,43.1,.11,2.54);tope(k*10,11.69,.11,5.6,2.54)
+  tope(k*30,8.94,40,.11,2.54);tope(k*10,11.69,.11,5.6,2.54)
   tope(61,k*8.47,7.74,1.55,1.2)
  }
  tope(50.35,4.21,2.06,9.93,9.9)
@@ -285,7 +323,16 @@ export function mercado(T,grupo,materiales,pintar,construir){
     caja(r,3.21,s,.135,3.4,.135,tono)
    }
    cara(frente(0,1,4.12,4.91),tono)
-   lamina(id,frente(.03,.97,4.15,4.88,-.05))
+   if(id===7){
+    lamina(41,frente(.01,.99,4.11,4.92,-.027))
+    lamina(id,frente(.23,.77,4.23,4.86,-.05))
+    for(let j=0;j<17;j++){
+     const t=.059+j*.055
+     cara([q(t-.043,4.17,-.052),q(t+.043,4.17,-.052),q(t,4.01+.126*sin(j*1.597),-.133)],j%2?0x619c28:0x316227)
+     const [u,,v]=q(t,0,-.047)
+     if(j%2===0)caja(u,1.594,v,.064,.065,.064,0xffd476,'luz')
+    }
+   }else lamina(id,frente(.03,.97,4.15,4.88,-.05))
    cara(frente(.03,.97,4.04,4.09,-.016),0xffb948,'luz')
    cara(frente(.02,.98,1.57,1.61,-.016),0xf4903b,'luz')
    for(const t of [.21,.79]){
@@ -342,19 +389,19 @@ export function mercado(T,grupo,materiales,pintar,construir){
   const x=-41.47+j*5.89,z=-4.94+k*1.96
   lamina(33,[[x,1.512,z],[x+5.895,1.512,z],[x+5.895,1.512,z+1.963],[x,1.512,z+1.963]])
  }
- const cen=-34.31
- for(const x of [-41.32,-36.41,-32.21,-29.72]){
+ const cen=-32.44
+ for(const x of [-41.32,-36.41,cen-2.1,cen+2.1,-29.72]){
   caja(x,4.08,.93,.135,5.18,.135,hierro)
   tope(x,.93,.143,.143)
  }
  caja(cen,4.39,.99,4.2,.16,.17,hierro)
  // El frente mira hacia tierra. El orden de los vértices evita leerlo al revés.
  const anuncio=(i,x,y,z,w,h)=>letrero(i,x,y,z,-w,h)
- anuncio(24,cen,4.18,1.13,4.11,.91)
- caja(cen,4.625,.995,4.15,.96,.123,0x741824)
+ anuncio(24,cen,4.18,1.13,3.45,.91)
+ caja(cen,4.625,.995,3.5,.96,.123,0x741824)
  for(const k of [-1,1]){
-  caja(cen+k*2.047,4.63,1.11,.035,.93,.031,0xffc45a,'luz')
-  caja(cen,4.63+.46*k,1.11,4.1,.035,.031,0xffc45a,'luz')
+  caja(cen+k*1.723,4.63,1.11,.035,.93,.031,0xffc45a,'luz')
+  caja(cen,4.63+.46*k,1.11,3.45,.035,.031,0xffc45a,'luz')
  }
  function jardinera(x,z){
   caja(x,1.83,z,.47,.65,.47,0xff4d1d);tope(x,z,.47,.47,3.1)
@@ -363,7 +410,7 @@ export function mercado(T,grupo,materiales,pintar,construir){
    cara([p(-.42),p(.42),[x+r*cos(a),3.01+.21*sin(j*2.82),z+r*sin(a)]],j%3?0x4c8c31:0x96ae3b)
   }
  }
- for(const x of [-36.41,-32.21,-29.72])jardinera(x,1.14)
+ for(const x of [-36.41,cen-2.1,cen+2.1])jardinera(x,1.14)
  for(let j=0;j<7;j++){
   const z=-4.45+j*.76
   for(let i=0;i<20;i++){
@@ -372,7 +419,7 @@ export function mercado(T,grupo,materiales,pintar,construir){
   }
  }
  for(const [j,x] of [-36.25,-33.82,-31.2].entries())mesa(x,-3.77,j,true)
- mesa(-36.52,-.23,2,true);mesa(-31.32,-.26,1,true)
+ mesa(-36.52,-.23,2,true);mesa(-30.91,-.26,1,true)
  caja(-40.48,3.21,-2.06,1.95,3.42,5.69,0x006d79)
  tope(-40.48,-2.06,1.95,5.69)
  for(let j=0;j<3;j++){
@@ -384,6 +431,17 @@ export function mercado(T,grupo,materiales,pintar,construir){
   caja(-38.71,y,-2.03,1.11,j?.102:.85,5.6,col)
  }
  tope(-38.71,-2.03,1.11,5.6,2.7)
+ // Banda tricolor de la ventana y vasos de colores en la barra.
+ for(let j=0;j<4;j++){
+  const x=-40+j*2.85
+  letrero(42,x,3.89,-4.86,2.84,.53)
+  letrero(42,x,2.14,-4.86,2.84,.41)
+ }
+ for(let j=0;j<13;j++){
+  const z=-4.52+j*.397
+  caja(-38.71,2.755,z,.086,.247,.09,[0xa2231e,0x418121,0xffc622,0xfd7824][j%4])
+  caja(-38.71,2.844,z,.091,.035,.095,leche)
+ }
  // Canoa-bar con borda azul, peces pintados, taburetes y dos aros suspendidos.
  const centro=u(482),eje=v(294)
  const perfil=t=>.13+.61*sin(t*PI)
@@ -393,14 +451,14 @@ export function mercado(T,grupo,materiales,pintar,construir){
   const a=canoa(i,k,1.71,.67),b=canoa(i+1,k,1.71,.67),d=canoa(i+1,k,2.62),e=canoa(i,k,2.62)
   lamina(32,[a,b,d,e])
   cara([e,d,canoa(i+1,k,2.66,.89),canoa(i,k,2.66,.89)],0x1661ac)
-  cara([canoa(i,-1,2.65,.89),canoa(i+1,-1,2.65,.89),canoa(i+1,1,2.65,.89),canoa(i,1,2.65,.89)],0x122d76)
+  if(k<0)cara([canoa(i,-1,2.65,.89),canoa(i+1,-1,2.65,.89),canoa(i+1,1,2.65,.89),canoa(i,1,2.65,.89)],0x122d76)
   const [x,,z]=canoa(k>0?i:12-i,k,2.62)
   contorno.push([x,z])
  }
  isla(contorno)
  for(const k of [-1,1]){
   const x=centro+k*4.62
-  caja(x,3.58,eje,.64,4.15,.64,verde);tope(x,eje,.64,.64)
+  caja(x,3.58,eje,.64,4.15,.64,verde);tope(x,eje,.74,.82)
   for(const d of [-1,1]){
    letrero(35,x,1.51,eje+d*.331,.65,3.1)
    lamina(35,[[x+d*.331,1.51,eje-.325],[x+d*.331,1.51,eje+.325],[x+d*.331,4.61,eje+.325],[x+d*.331,4.61,eje-.325]])
@@ -434,8 +492,10 @@ export function mercado(T,grupo,materiales,pintar,construir){
  for(const z of [-2.83,2.21,6.19]){
   for(let i=0;i<12;i++){
    const punto=(x,j)=>[x,6.04+.33*cos(j*PI/6),z+.33*sin(j*PI/6)]
-   cara([punto(-48.93,i),punto(43.34,i),punto(43.34,i+1),punto(-48.93,i+1)],0xd98223)
-   for(let x=-48;x<43;x+=1.56)cara([punto(x,i),punto(x+.028,i),punto(x+.028,i+1),punto(x,i+1)].map(([u,h,d])=>[u,6.04+(h-6.04)*1.045,z+(d-z)*1.045]),0xf2a043)
+   for(let j=0;j<18;j++){
+    const x=-48.93+j*5.126,k=x+5.126
+    lamina(40,[punto(x,i),punto(k,i),punto(k,i+1),punto(x,i+1)])
+   }
   }
  }
  function lampara(x,z,y){
@@ -445,7 +505,7 @@ export function mercado(T,grupo,materiales,pintar,construir){
   cara(Array.from({length:8},(_,i)=>[x+.181*cos(i*PI/4),y+.11,z+.181*sin(i*PI/4)]),0xffd87b,'luz')
   for(let i=0;i<12;i++){
    const punto=(i,h)=>[x+.378*cos(i*PI/6),y+h,z+.378*sin(i*PI/6)]
-   lamina(34,[punto(i,.031),punto(i+1,.031),punto(i+1,.63),punto(i,.63)],0xe8a860)
+   lamina(39,[punto(i,.031),punto(i+1,.031),punto(i+1,.63),punto(i,.63)],0xe8a860)
   }
  }
  function mariposa(x,y,z,giro,r){
@@ -486,7 +546,7 @@ export function mercado(T,grupo,materiales,pintar,construir){
   if(y>10||abs(x-cx)>61+r||abs(z-cz)>51+r)return false
   const a=localX(x,z),b=localZ(x,z)
   if(a< -61-r||a>65+r||b< -12.33-r||b>14.62+r)return false
-  if(r>.8&&y<2.55&&abs(a)<55.6+r&&b<9+r)return true
+  if(r>.8&&y<2.55&&(abs(a)<55.6+r&&b<9+r||abs(a)<10+r))return true
   if(y>4.8&&y<8.26&&a> -50.06-r&&a<46.15+r&&b<9.13+r&&b> -6.62-r)return true
   for(const [u,v,w,d,h] of cajas)if(y<h&&abs(a-u)<w+r&&abs(b-v)<d+r)return true
   if(y<4.95)for(const planos of poligonos){
@@ -496,8 +556,8 @@ export function mercado(T,grupo,materiales,pintar,construir){
   }
   return false
  }
- const x=-29.67,z=3.73
- const interior={x:cx-c*x-s*z,z:cz-s*x+c*z,a:PI/2+giro-.551}
+ const x=-30.66,z=5.25
+ const interior={x:cx-c*x-s*z,z:cz-s*x+c*z,a:giro+.348,elevacion:-.155}
  const iluminar=noche=>{
   materiales.sala.emissiveIntensity=.37+noche*.52
   materiales.arte.emissiveIntensity=.58+noche*.61

@@ -627,68 +627,160 @@ function rotulo(cara,texto,x,y,z,ancho,color=marfil) {
 // Museo del Carnaval. La profundidad ondulante de cada aleta produce el
 // cambio de color al caminar desde la esquina de la avenida hacia la entrada.
 function abajo({caja,cara,viga}) {
-  const concreto=0xddd1bb,vidrio=0x2c4c5a,carbon=0x22313e;
-  const colores=[0x023481,0xe12237,0xff6426,0x0a9a6c,0x164acc,0xeb2633,0xffb009,0x1e3d9f];
-  for(let i=0;i<5;i++)caja(0,.09+i*.137,0,34.65-i*.5,.18,24.7-i*.64,claro);
-  caja(0,2.42,-1.32,26.4,4.42,16.45,vidrio,'cristal');
-  caja(0,10.9,-.63,31.48,12.76,20.75,carbon);
-  caja(0,4.48,-.4,32.48,.28,22.4,sombra);
-  caja(0,17.33,-.45,32.49,.36,21.7,marfil);
-  caja(0,17.63,-.62,31.22,.26,20.48,0xbac3c9);
-  caja(0,10.91,-11.13,31.51,12.64,.28,claro);
-  for(let k=-3;k<=3;k++) {
-    const x=4.68*k;
-    caja(x,4.25,-.61,.18,.19,21.48,carbon);
-    caja(x,2.55,8.61,.5,3.87,.53,concreto);
-    caja(x,4.22,9.48,2.49,.064,.07,0xffe9bc,'led');
-    caja(x,11.04,-11.31,3.98,7.58,.12,vidrio,'cristal');
+  // Carrera 54, desde la esquina de 49B hasta la casona de la calle 50.
+  // La huella conjunta conserva el frente del museo y la Casa del Carnaval.
+  const piedra=0xded2bc,carbon=0x24242b,marco=0x303236,ocre=0xe2a332;
+  const colores=[0xce1927,0xff561f,0xffba00,0x1863bc,0x0ba05e,0x092e79,0x2f5fab,0xfd3925];
+  const cx=-6.14,fin=3.78;
+  const redondo=(x,y,z,w,h,r,c,tipo,n=18)=>{
+    const p=[];
+    for(let i=0;i<n;i++)p.push([x+w*cos(i*TAU/n),y+h*sin(i*TAU/n),z+r*sin(i*TAU/n)]);
+    cara(c,p,tipo);
+  };
+  const columna=(x,z)=>{
+    for(let j=0;j<18;j++){
+      const p=(i,y)=>[x+.39*cos(i*TAU/18),y,z+.39*sin(i*TAU/18)];
+      cara(j%5===1?0xd3c6ad:piedra,[p(j,.64),p(j,4.54),p(j+1,4.54),p(j+1,.64)]);
+    }
+  };
+  for(let i=0;i<5;i++)caja(cx,.077+.142*i,.06,21.74-.49*i,.16,24.68-.61*i,claro);
+  caja(cx,8.93,-5.55,19.79,17.28,10.8,claro);
+  caja(cx,10.92,4.67,19.72,12.76,10.22,carbon);
+  caja(cx,2.51,2.12,17.33,3.81,8.62,0x56646b,'espejo');
+  caja(cx,4.63,.04,19.94,.33,21.6,carbon);
+  caja(cx,17.5,-.18,19.91,.26,21.37,marfil);
+  caja(3.82,8.83,-.4,.41,17.6,21.17,claro);
+  caja(-15.94,9.18,-4.13,.4,17.83,5.88,claro);
+  caja(-16.19,9.03,-4.13,.14,16.86,5.04,0x92adbe,'espejo');
+  for(let i=0;i<8;i++)caja(-16.32,1.12+2.17*i,-4.13,.12,.089,5.04,marco);
+  for(const x of [-14.52,-5.49,2.33])columna(x,9.36);
+  columna(-14.52,1.17);
+  for(let i=0;i<12;i++){
+    const x=-15.45+1.72*i;
+    caja(x,4.38,4.77,.13,.19,12.03,marco);
+    caja(x,2.57,6.48,.065,3.77,.14,marco);
+    if(i%2===0)caja(x+.62,4.19,8.14,1.31,.067,.17,0xffedc6,'led');
   }
-  for(const s of [-1,1]){
-    caja(15.64*s,9.1,-9.76,1.12,16.88,3.4,marfil);
-    for(let k=-2;k<=1;k++)caja(15*s,2.58,4.43*k,.58,4.02,.62,concreto);
-    for(let k=0;k<3;k++)caja(14.67*s,18.31,7.11*k-7,.18,2.18,.18,metal);
-    caja(0,19.42,7.1*s,30.37,.19,.29,sombra);
-  }
-  caja(0,19.5,-.31,32,.12,17.54,0xadb3b3);
-  for(let i=0;i<18;i++)caja(-15.15+i*1.78,19.62,-.31,.094,.18,17.6,marfil);
-  caja(0,4,10.74,12.1,.74,.34,carbon);
-  rotulo(cara,'MUSEO DEL CARNAVAL',0,4,10.96,10.82);
-  for(let j=0;j<12;j++)caja(-12.02+2.17*j,2.49,6.95,.083,3.63,.16,metal);
-  // Una sección vertical de sombra, dos aletas consecutivas en contrafase.
+  for(let k=0;k<5;k++)caja(cx,4.39,10.47-2.56*k,19.74,.18,.11,marco);
+  caja(cx,4.16,7.14,19.11,.079,.09,0xab2223);
+  caja(cx,3.48,6.56,17.38,.096,.09,carbon);
+  for(let i=0;i<36;i++)caja(-14.6+i*.48,3.91,6.58,.438,.73,.045,colores[i%8],'espejo');
+  for(let i=0;i<3;i++)caja(-3.56+1.36*i,2.16,6.65,.07,2.78,.15,metal);
+  for(const s of [-1,1])caja(-2.2+s*.11,1.95,6.78,.046,.96,.068,claro);
+  // Módulos de policarbonato. Las dos caras del pliegue toman colores
+  // distintos y dejan ver la siguiente lama al cambiar el punto de vista.
   function celosia(n,lado){
-    const ancho=lado?18.49:32.15,paso=ancho/n;
-    for(let i=0;i<=n;i++){
-      const p=(j,t)=>{
-        const h=j/36,onda=sin(h*PI*6)*(i%2?1:-1);
-        const u=paso*(i+.42*onda*t),d=t*(.94+.22*onda),y=4.66+12.89*h;
-        return lado?[lado*(15.78+d),y,9.82-u]:[u-16.075,y,9.82+d];
+    const ancho=lado?11.76:19.98,paso=ancho/n;
+    for(let i=0;i<n;i++){
+      const color=colores[(i*3+(lado?2:0))%8],otro=colores[(i*3+3)%8];
+      const p=(j,l)=>{
+        const f=j/40,onda=sin(f*PI*8)*(i%2?1:-1);
+        const u=paso*(i+(l?(l+1)/2:.48+.43*onda));
+        const d=l?0:.9+.23*onda,y=4.78+12.8*f;
+        return lado?[-16.02-d,y,10.06-u]:[u-16.04,y,10.08+d];
       };
-      const c=colores[(i+(lado?2:0))%8],base=colores[(i+4)%8];
-      if(i<n)cara(base,[p(0,0),[...p(36,0)],lado?[lado*15.78,17.55,9.82-(i+1)*paso]:[-16.075+(i+1)*paso,17.55,9.82],
-        lado?[lado*15.78,4.66,9.82-(i+1)*paso]:[-16.075+(i+1)*paso,4.66,9.82]],'cristal');
-      for(let j=0;j<36;j++) {
-        const a=p(j,0),b=p(j+1,0),u=p(j,1),v=p(j+1,1);
-        cara(c,[a,b,v,u],'cristal');
-        const canto=p=>lado?[p[0],p[1],p[2]+.066]:[p[0]+.066,p[1],p[2]];
-        cara(c,[u,v,canto(v),canto(u)],'cristal');
+      for(let j=0;j<40;j++){
+        const A=p(j,0),B=p(j+1,0);
+        cara(color,[p(j,-1),A,B,p(j+1,-1)],'cristal');
+        cara(otro,[A,p(j,1),p(j+1,1),B],'cristal');
       }
     }
   }
-  celosia(46,0);celosia(27,-1);celosia(27,1);
-  // Expositor con máscara de torito y cuernos a franjas.
-  const cx=-5.7,z=7.56;
-  caja(cx,1.06,z,2.69,.67,.85,carbon);
-  cara(0xbe2833,[[cx-1,3.06,z],[cx+1,3.06,z],[cx+.51,1.42,z],[cx-.51,1.42,z]]);
+  celosia(39,false);celosia(23,true);
+  // Terraza superior abierta. Se distingue el cielo entre los perfiles.
+  for(const x of [-14,-6.2,2])for(const z of [-8,0,7.12])caja(x,18.51,z,.115,2.22,.115,carbon);
+  for(const z of [-8,0,7.12])caja(cx,19.47,z,18.93,.16,.16,carbon);
+  for(let i=0;i<52;i++)caja(-15.48+i*.365,19.62,-.35,.148,.16,17.72,0x674538);
+  for(let i=0;i<13;i++)caja(-15.25+i*1.51,18.12,8.27,.047,1.04,.09,metal);
+  caja(cx,18.66,8.28,18.42,.07,.081,metal);
+  // Distintivo vertical de la medianera, con las letras bajo las ondas.
+  for(let i=0;i<8;i++)for(let j=0;j<14;j++){
+    const p=(t,w)=>[4.14,13.48+t*.213,8.87-i*.49-.077*sin(t*.92)-w];
+    cara(colores[i],[p(j,0),p(j,.36),p(j+1,.36),p(j+1,0)],'cristal');
+  }
+  const lateral=(c,p)=>cara(c,p.map(([x,y,z])=>[z,y,6.96-x]));
+  rotulo(lateral,'MUSEO DEL',0,13,4.15,4.02,carbon);
+  rotulo(lateral,'CARNAVAL',0,12.26,4.15,4.02,carbon);
+  rotulo(lateral,'DE BARRANQUILLA',0,11.72,4.15,4.05,carbon);
+  // Carroza de exposición, inspirada en la foto de la entrada. La corona,
+  // las flores y los dos tambores se dibujan en planos de relieve separados.
+  const x=-10.04;
+  caja(x,1.1,7.24,4.12,.71,1.15,carbon);
+  redondo(x,2.52,7.87,1.2,1.64,0,0xc93825);
+  redondo(x,2.73,7.89,.782,.858,0,0xf2b597);
+  redondo(x,2.36,7.94,.232,.148,0,0xd52736);
   for(const s of [-1,1]){
-    caja(cx+.46*s,2.61,z+.065,.57,.43,.13,marfil);
-    caja(cx+.46*s,2.64,z+.155,.25,.29,.09,carbon);
-    for(let j=0;j<6;j++){
-      const q=t=>[cx+s*(.79+.68*sin(t*PI*.73)),2.9+.93*t,z];
-      viga(q(j/6),q((j+1)/6),.28-.03*j,j%2?0xffce31:carbon);
+    redondo(x+s*.312,2.89,7.93,.223,.134,0,marfil);
+    redondo(x+s*.312,2.89,7.95,.102,.113,0,0x175573);
+    viga([x+s*.09,3.09,7.94],[x+s*.61,3.18,7.94],.048,0x2c9abe);
+    const u=x+s*1.46;
+    cara(0xd34926,[[u-.42,1.49,7.83],[u+.42,1.49,7.83],[u+.56,2.49,7.83],[u-.56,2.49,7.83]]);
+    for(let j=0;j<7;j++)viga([u-.49+j*.154,2.41,7.94],[u-.39+j*.128,1.5,7.94],.033,marfil);
+    caja(u,2.46,7.9,1.31,.12,.27,0xffda65);
+    for(let j=0;j<6;j++)redondo(u+.28*cos(j*PI/3),1.39+.28*sin(j*PI/3),8.01,.205,.181,0,0xff6e51);
+    redondo(u,1.39,8.07,.13,.13,0,0xffb31a);
+  }
+  for(let i=0;i<5;i++)cara(0xf1bc40,[[x-.85+i*.34,3.39,8],[x-.51+i*.34,3.39,8],[x-.68+i*.34,3.89+.25*cos((i-2)*1.1),8]]);
+  caja(-6.58,1.7,7.26,1.03,1.97,.24,0xde2a39);
+  caja(-6.58,2.29,7.39,.92,.47,.031,0x275583);
+  for(let j=0;j<6;j++)caja(-6.58,1.95-.131*j,7.394,.75-.12*(j%2),.032,.023,marfil);
+  // Casa del Carnaval. Rejas de hierro, zócalo ocre y cubierta de tejas.
+  const arcilla=0xa46045;
+  caja(10.16,3.03,-.46,12.28,6.06,21.26,ocre);
+  caja(10.16,.74,-.46,12.42,1.48,21.39,0xb2752b);
+  caja(10.16,5.82,-.46,12.51,.54,21.5,marfil);
+  caja(10.16,6.16,-.46,12.73,.18,21.64,0x734934);
+  for(const x of [4.16,16.18])caja(x,3.68,10.23,.31,4.58,.21,marfil);
+  const A=[3.89,6.22,10.41],B=[16.57,6.22,10.41],D=[3.89,6.22,-11.41],E=[16.57,6.22,-11.41],
+    G=[10.18,7.99,4.29],J=[10.18,7.99,-5.32];
+  cara(arcilla,[A,B,G]);cara(arcilla,[A,G,J,D]);cara(arcilla,[B,E,J,G]);cara(arcilla,[D,J,E]);
+  for(let i=0;i<16;i++){
+    const t=i/16;
+    viga(mezclar(A,G,t),mezclar(B,G,t),.089,0x8e4932);
+    viga(mezclar(B,G,t),mezclar(E,J,t),.089,0x905036);
+  }
+  const reja=(u,lado,puerta=false)=>{
+    const w=puerta?1.84:1.05,h=puerta?3.68:2.63,y=puerta?1.84:3.52;
+    const f=(x,y,d,w,h,l,c,t)=>lado?caja(16.32+d,y,-u-x,l,h,w,c,t):caja(u+x,y,10.19+d,w,h,l,c,t);
+    f(0,y,.054,w+.36,h+.39,.16,marfil);
+    f(0,y,.163,w,h,.086,0x272a21,'espejo');
+    f(0,y+h/2+.22,.19,w+.55,.14,.38,marfil);
+    f(0,y-h/2-.081,.183,w+.43,.14,.37,marfil);
+    for(let i=-3;i<=3;i++)f(w*i/7,y,.282,.037,h+.04,.053,0x75562a);
+    for(let i=-1;i<=1;i++)f(0,y+i*h*.425,.284,w,.059,.071,0xa57b40);
+  };
+  reja(5.75,false,true);
+  for(const x of [8.38,10.49,12.56,14.61])reja(x,false);
+  for(let j=0;j<7;j++)reja(-6.96+j*2.71,true);
+  for(const u of [-7.97,-2.19,3.64,8.79]){
+    caja(16.52,4.74,u,.26,.13,.17,carbon);
+    caja(16.72,4.54,u,.196,.37,.19,0xffd999,'led');
+    caja(16.72,4.76,u,.27,.09,.27,carbon);
+  }
+  // Mural geométrico de máscaras en el paño de la esquina.
+  caja(16.35,3.67,9.15,.17,3.74,1.88,claro);
+  caja(16.46,3.67,9.15,.1,3.31,1.58,0x488dbc);
+  for(let i=0;i<6;i++){
+    const p=(u,v)=>[16.55+i*.01,2.61+v+(i>>1)*.87,9.15+(i%2?-.37:.37)+u];
+    cara(colores[(i+1)%8],[p(-.31,.26),p(.31,.26),p(.23,-.15),p(.081,-.46),p(-.086,-.46),p(-.23,-.15)]);
+    for(const s of [-1,1])cara(marfil,[p(s*.261,.097),p(s*.053,.077),p(s*.135,-.052)].map(([x,y,z])=>[x+.012,y,z]));
+  }
+  for(let i=0;i<13;i++){
+    const u=4.54+i*.194;
+    cara(colores[(i+3)%8],[[u,4.28,10.32],[u+.193,4.28,10.32],[u+.323,5.36,10.32],[u+.13,5.36,10.32]]);
+  }
+  for(const x of [-13.71,-11.93,-2.26,.04]){
+    caja(x,.084,13.37,1.93,.17,1.53,0x678044);
+    const p=(a,r,y)=>[x+r*cos(a),y,13.37+r*sin(a)];
+    viga(p(0,0,.15),p(0,0,1.43),.115,0x816146);
+    for(let i=0;i<11;i++){
+      const a=i*2.4;
+      for(let j=0;j<4;j++){
+        const q=(t,k)=>p(a+k*.16,t*1.03,1.44+t*1.55-t*t*(1.65+.48*sin(i)));
+        cara(i%2?0x7e9d41:0x55833a,[q(j/4,-1),q(j/4,1),q((j+1)/4,1),q((j+1)/4,-1)]);
+      }
     }
   }
-  caja(cx,1.69,z+.14,1.31,.46,.34,0xfa9438);
-  for(const s of [-1,1])caja(cx+.33*s,1.68,z+.33,.14,.15,.08,carbon);
 }
 
 

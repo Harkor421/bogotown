@@ -87,15 +87,30 @@ assert.ok(mundo.bloqueo(-2259.6,-1025.5,.6),'Viva')
 assert.ok(mundo.bloqueo(1248,1157.7,.6),'Portal del Prado')
 const visitas=new Map(mundo.interiores)
 visitas.set('malecon',rio.userData)
-assert.equal(visitas.size,6)
+assert.equal(visitas.size,7)
 for(const [id,v] of visitas){
  const p={...v.interior,tipo:'pie',v:0,y:0,salto:0}
  mundo.actualizar(p,cam,0,true)
+ // Una vía libre a ras de piso no garantiza una cámara despejada.
+ escena.updateMatrixWorld(true)
+ const lente=new T.Vector3(p.x,1.6+(v.suelo?.(p.x,p.z)||0),p.z)
+ const dir=new T.Vector3(Math.sin(p.a),.05-(p.elevacion??-.14),-Math.cos(p.a)).normalize()
+ const rayo=new T.Raycaster(lente,dir,.14,1.85),objetos=[]
+ escena.traverseVisible(o=>{if(o.isMesh)objetos.push(o)})
+ const obstaculos=rayo.intersectObjects(objetos,false)
+ assert.equal(obstaculos.length,0,'Vista obstruida en '+id+' por '+obstaculos[0]?.object.name)
  assert.ok(v.dentro(p.x,p.z),'Visitante fuera del interior de '+id)
  assert.ok(!mundo.bloqueo(p.x,p.z,.7),'Acceso de '+id)
  for(let j=0;j<40;j++)mover(p,1/65,{KeyW:1},mundo,{choque:()=>false},()=>{})
  assert.ok(cercaDe(p,v.interior)>1.9,'Paso frente al visitante en '+id)
 }
+// Desde la plaza del Malecón, marcha recta bajo el hocico hacia la primera galería.
+const paseo={x:376.89,z:-2593.21,a:2.067,v:0,y:0,salto:0,tipo:'pie'}
+mundo.actualizar(paseo,cam,0,true)
+for(let i=0;i<990&&!rio.userData.dentro(paseo.x,paseo.z);i++)
+ mover(paseo,1/65,{KeyW:1},mundo,{choque:()=>false},()=>{})
+assert.ok(rio.userData.dentro(paseo.x,paseo.z),'Acceso desde el Gran Malecón')
+assert.ok(rio.userData.suelo(paseo.x,paseo.z)>1.4)
 const perfil={dinero:0},fotos=postales(red,perfil,()=>{})
 for(const [id] of lugares){
  const q={...red.inicio(id),y:0}
