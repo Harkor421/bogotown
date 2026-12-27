@@ -14,6 +14,7 @@ import {crearTrafico} from '../dist/barranquilla/trafico.js'
 import {entorno} from '../dist/barranquilla/entorno.js'
 import {ribera} from '../dist/barranquilla/ribera.js'
 import './barranquilla/prueba_sala.mjs'
+import './barranquilla/prueba_tactil.mjs'
 const dir=new URL('../dist/barranquilla/datos/',import.meta.url)
 globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(s=>s.endsWith('.bin')).map(f=>[f.slice(0,-4),readFileSync(new URL(f,dir)).toString('base64')]))
 const red=await cargar(()=>{})
@@ -46,6 +47,14 @@ atlas.actualizar(.25)
 assert.equal(nodos.get('#calle').textContent,'Avenida Circunvalar')
 atlas.fijar(red.inicio('estadio'));atlas.abrir();atlas.actualizar(.2)
 assert.ok(atlas.ruta.length>5)
+// Una pinza y la salida del primer dedo no seleccionan otro destino.
+const mapaGrande=nodos.get('#atlas')
+mapaGrande.setPointerCapture=()=>{}
+const desde=nodos.get('#punto').textContent
+for(const [type,pointerId,offsetX] of [['down',1,300],['down',2,560],['move',2,700],['up',1,300],['up',2,700]]){
+ mapaGrande['onpointer'+type]({type:'pointer'+type,pointerId,offsetX,offsetY:230})
+}
+assert.equal(nodos.get('#punto').textContent,desde)
 let rutas=0
 for(const [id] of lugares){
  const p={...red.inicio(id),tipo:id==='pista'?'avion':'taxi',v:0,y:0,giro:0,salto:0,cabeceo:0,inclinacion:0}

@@ -174,7 +174,7 @@ function paseo(red,o){
   for(;siguiente<total+l;siguiente+=23){
    const k=round(siguiente/23),t=(siguiente-total)/l
    const m=x+(u-x)*t,n=z+(v-z)*t
-   if(m>118&&m<141||m>529&&m<564||m>367&&m<502)continue
+   if(m>118&&m<141||m>324&&m<344||m>529&&m<564||m>367&&m<502)continue
    marco(m,n,a)
    caja(0,3.22,1.05,.145,6.4,.145,acero)
    caja(0,.45,1.05,.32,.74,.32,negro)
@@ -481,14 +481,16 @@ export function ribera(T,red){
  const o=construir(T,grupo,materiales)
  paseo(red,o)
  muelle(o);o.cerrar()
- caiman(T,o);letras(T,o);o.cerrar()
- pabellon(o)
+ caiman(T,o);corazon(T,o);letras(T,o);o.cerrar()
+ pabellon(o);recreacion(o)
  const giro=plaza(T,grupo,materiales,o)
  o.cerrar()
  const kioscos=[[294,-2669,.68],[357,-2615,.77],[582,-2419,.74],[707,-2301,.74],
   [929,-2072,.75],[1127,-1888,.77],[1326,-1714,.76],[1361,-1668,.76],[1466,-1499,.55],
   [1593,-1411,.54],[1768,-1319,.52],[1904,-1176,.91],[2062,-994,.79]]
- const solidos=[[438.3,-2550.1,.64,50,9,8.4],[397.15,-2582.94,.64,3.5,10.7,1.46],[546.2,-2475.6,.756,15.5,.7,3.56]]
+ const solidos=[[438.3,-2550.1,.64,50,9,8.4],[397.15,-2582.94,.64,3.5,10.7,1.46],
+  [546.2,-2475.6,.756,15.5,.7,3.56],[335,-2660,.676,7.6,.46,3.5],[1005,-1983,-.3,5,.14,2.63],
+  [1104,-1856,.59,5,5,3.35],[1143,-1836,-1.85,5,5,3.35]]
  for(const [i,[x,z,a]] of kioscos.entries()){
   const via=red.cerca(x,z,1,24)
   if(!red.agua(x,z)&&(!via||via.d>via.s.an*.5+6)){
@@ -605,8 +607,8 @@ function recreacion({marco,caja,cara}){
   // Tubo con anillos de unión y pendiente suavizada en la salida.
   const seccion=(i,j,r)=>[2.79+6.25*i/14,4.03-3.13*(.5-.5*cos(i*PI/14))+r*cos(j*PI/6),r*sin(j*PI/6)]
   for(let i=0;i<14;i++)for(let j=0;j<12;j++){
-   const r=i%3===0?.87:.82
-   cara(i%3?0x13a694:0x087869,[seccion(i,j,r),seccion(i,j+1,r),seccion(i+1,j+1,r),seccion(i+1,j,r)])
+   const r=i%3===0?.87:.82,R=(i+1)%3===0?.87:.82
+   cara(i%3?0x13a694:0x087869,[seccion(i,j,r),seccion(i,j+1,r),seccion(i+1,j+1,R),seccion(i+1,j,R)])
   }
   for(const s of [-1,1]){
    caja(2.73,4.01,s*.88,.15,1.95,.15,0xf1be4d)

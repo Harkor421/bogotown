@@ -213,7 +213,20 @@ export function portal(T){
  entrada()
  const local=(u,v)=>{const [x,,z]=punto(u,0,v);return [x,z]}
  const lateral=[local(-18.42,7.41),local(-9.97,0)]
- const muro=[local(-18.42,-12.38),...lateral]
+ const muro=[local(-18.42,-18.6),...lateral]
+ // El tramo del rótulo vuela sobre el acceso vehicular. La planta baja
+ // se recoge tras dos machones de ladrillo, a un lado del paso de taxis.
+ const apoyo=[muro[0],local(-18.42,-7.62),local(-14.22,.91),lateral[1]]
+ const contorno=[...planta.slice(0,3),...apoyo,...planta.slice(4)]
+ for(let i=0;i<3;i++){
+  const w=frente(apoyo[i],apoyo[i+1])
+  plano(blanco,0,3.56,0,w,7.12,'ladrillo')
+  caja(0x95634c,0,.42,0,w,.87,.19)
+  if(i===1){
+   paño(0,.071,3.69,w-1.62,4.37,5,2)
+   caja(cal,0,6.1,.21,w-.91,.32,.57)
+  }
+ }
  const borde=frente(muro[0],muro[1])
  plano(blanco,0,14.03,0,borde,13.95,'ladrillo')
  paño(0,.035,16.44,borde-.52,4.14,9)
@@ -287,13 +300,13 @@ export function portal(T){
   caja(0xb4886b,0,y+.01,z+.145,10.65,.025,.05)
  }
  for(const lado of [-1,1]){
-  caja(0xe8dece,lado*8.18,.82,5.76,5.64,1.64,5.38)
-  caja(cal,lado*8.18,1.67,5.76,5.78,.14,5.55)
-  caja(0x674735,lado*8.18,1.77,5.76,5.36,.12,5.01)
+  caja(0xe8dece,lado*8.18,.82,5.42,5.64,1.64,4.68)
+  caja(cal,lado*8.18,1.67,5.42,5.78,.14,4.85)
+  caja(0x674735,lado*8.18,1.77,5.42,5.36,.12,4.42)
   for(let i=0;i<11;i++){
    const x=lado*(5.86+i*.47)
-   tubo(i%2?0x688c36:0x538242,x,7.7,1.8,.61,.37,.17,6)
-   tubo(0x336b3d,x,7.7,2.41,.16,.17,.015,6)
+   tubo(i%2?0x688c36:0x538242,x,7.12,1.8,.61,.37,.17,6)
+   tubo(0x336b3d,x,7.12,2.41,.16,.17,.015,6)
   }
   for(let i=0;i<=4;i++)caja(acero,5.02*lado,.73+i*.342,8.54-i*.81,.073,1.06,.073)
   for(const y of [.85,1.26]){
@@ -380,12 +393,15 @@ export function portal(T){
  grupo.userData.iluminar(0)
  entrada()
  grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
-  if(y>22.68||x<1159-r||x>1336+r||z<1046-r||z>1265+r)return false
+  if(y>22.72||x<1159-r||x>1336+r||z<1038-r||z>1265+r)return false
   const u=(x-X)*c-(z-Z)*s,v=(x-X)*s+(z-Z)*c
-  if(abs(u)<11.3+r&&v> -2.21-r&&v<(y<1.56?8.59:2.13)+r)return true
+  if(v> -2.21-r){
+   const w=abs(u)<5.42?8.91:7.85
+   if(max(0,abs(u)-11.08)**2+max(0,v-(y<1.74?w:2.13))**2<=r*r)return true
+  }
   let dentro=false
-  for(let i=0,j=planta.length-1;i<planta.length;j=i++){
-   const [a,b]=planta[j],[d,e]=planta[i]
+  for(let i=0,j=contorno.length-1;i<contorno.length;j=i++){
+   const [a,b]=contorno[j],[d,e]=contorno[i]
    if((b>z)!==(e>z)&&x<a+(z-b)*(d-a)/(e-b))dentro=!dentro
    const dx=d-a,dz=e-b,t=max(0,min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
    if((x-a-t*dx)**2+(z-b-t*dz)**2<=r*r)return true

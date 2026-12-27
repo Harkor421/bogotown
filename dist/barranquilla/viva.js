@@ -65,7 +65,22 @@ function acabados(T){
    g.fillStyle='#1b242c';g.fillRect(x+7,346-i%4*16,114,168+i%4*16)
    g.fillStyle='#ffdda6';g.fillRect(x+16,63,96,8);g.fillRect(x+22,132,81,4)
    g.fillStyle='#d7e7e04d';g.fillRect(x+15,172,98,212)
-   for(let j=0;j<7;j++){
+   if(i%3===1){
+    g.fillStyle='#f9dca2';g.fillRect(x+15,357,98,6)
+    g.fillStyle='#e8ddc5';g.beginPath();g.arc(x+64,225,9,0,PI*2);g.fill()
+    g.fillRect(x+55,232,18,47);g.fillRect(x+52,272,8,81);g.fillRect(x+68,272,8,81)
+    g.fillStyle=i===1?'#bb513d':'#e9a33f'
+    g.beginPath();g.moveTo(x+46,236);g.lineTo(x+82,236);g.lineTo(x+75,260)
+    g.lineTo(x+95,308);g.lineTo(x+32,308);g.lineTo(x+52,260);g.fill()
+   }else if(i%3===2){
+    for(let j=0;j<3;j++){
+     g.fillStyle='#fae7bd';g.fillRect(x+14,254+48*j,100,4)
+     for(let k=0;k<4;k++){
+      g.fillStyle=['#874632','#e9c687','#9e6250','#ece4d7'][(j+k)%4]
+      g.fillRect(x+19+23*k,238+48*j,17,15)
+     }
+    }
+   }else for(let j=0;j<7;j++){
     const y=234+15*sin(j+i)
     g.fillStyle=['#de9576','#e9d7b1','#9c6059','#e1cfbe','#cbad62'][(i+j*2)%5]
     g.fillRect(x+19+12*j,y,10,82)
@@ -89,7 +104,8 @@ function acabados(T){
    g.fillStyle='#df352d';g.beginPath();g.arc(-70,-99,20,0,2*PI);g.fill();g.restore()
   }
   viva(256,132)
-  rect(512,0,512,256,'#291f23');viva(768,132)
+  rect(512,0,512,256,'#291f23');viva(768,120)
+  rotulo('Barranquilla',824,226,259,31,'#fff3dd')
   rect(0,256,512,256,'#ffdd18');rotulo('éxito',256,390,468,205,'#252328')
   rect(512,256,512,256,'#1a292b');rotulo('Bienvenidos',768,353,475,81,'#fff9ee')
   rotulo('Welcome',768,442,410,43,'#e3d8cc')
@@ -310,10 +326,13 @@ export function viva(T){
  F(0,.87,-4.6,1.76,1.74,1.82,0xe5c9a6)
  F(0,1.76,-4.6,1.8,.12,1.84,0x867863)
  for(const j of [-1,0,1]){
-  tubo(V(j*.4,1.66,-4.6),V(j*5.99,22.94,j?-8.4:-1.34),.248)
+  tubo(V(j*.4,1.66,-4.6),V(j*5.99,22.94,j?-8.4:-4.65),.248)
   tubo(V(j*.4,1.66,-4.6),V(j*.49,2,-4.6),.311)
  }
- for(const j of [-1,1])tubo(V(j*1.46,21.78,-3.62),V(j*1.46,22.92,-3.62),.038)
+ for(const j of [-1,1]){
+  tubo(V(j*1.46,21.78,-3.62),V(j*1.46,22.92,-3.62),.038)
+  F(j*.6,1.85,-4.05,.09,.12,.09,oscuro)
+ }
  marca(frente,0,7.66,20.79,3.28,0,-3.51)
  placa([P(-21,-17.7),P(-3.5,1.42),P(2.8,1.53),P(26,-21),P(12,-22),P(-12,-22)],.042,blanco,'piso')
  // Adoquines y cenefas de la explanada, jardineras y mobiliario urbano.
@@ -376,6 +395,17 @@ export function viva(T){
    techo.caja(u+lado*w*.3,24.21+h,d,3.72,1.2,4.1,0xbbbbb2)
    for(let j=0;j<7;j++)techo.caja(u+lado*w*.3,24.84+h,d+1.39-j*.46,3.19,.14,.24,0x4b565b)
   }
+ }
+ // Lucernarios continuos y guías de las instalaciones sobre la cubierta.
+ for(const [u,d,l] of [[31,-16,31],[64,-81,42],[38,-155,37],[40,-232,25]]){
+  techo.caja(u,23.93,d,6,.57,l,oscuro)
+  techo.caja(u,24.14,d,5.76,.37,l-.24,0x647e89,'metal')
+  for(let i=0;i<l;i+=2.32)techo.caja(u,24.39,d-l/2+i,6,.13,.15,0xb6b9ae,'metal')
+  techo.caja(u,24.39,d,.18,.14,l,0xc7cdc4,'metal')
+ }
+ for(const d of [-42,-62,-109,-154]){
+  techo.caja(47,23.78,d,30,.27,.46,0x999792,'metal')
+  techo.caja(47,23.78,d-.89,30,.27,.46,0x999792,'metal')
  }
  for(const [tipo,l] of lotes){
   const g=new T.BufferGeometry()

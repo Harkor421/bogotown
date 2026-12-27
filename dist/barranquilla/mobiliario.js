@@ -350,6 +350,10 @@ export function mobiliario(red){
    if(inst.palma.length+inst.arbol.length>=90)return
    // Mantén despejado el eje de la entrada al Hotel El Prado.
    if(abs(x-8)<6&&z>170&&z<205)return
+   // Franjas de acceso de la 51B y la 53. Dejamos las palmas laterales.
+   if(x< -2391&&x> -2459&&abs(z+904)<10)return
+   if(z> -1656&&z< -1571&&abs(x+3002-(z+1642)*.38)<10)return
+   if(x>2405&&x<2486&&abs(z-2196-(x-2409)*.21)<9)return
    // En el acceso a la glorieta dejamos libre la visual de la escultura.
    if(z< -3559&&z> -3668&&abs(x-(-3457.7+(-3560.5-z)*.213))<5.4)return
    if(!reservar(x,z,palmera?2.86:3.27,palmera?.66:1))return

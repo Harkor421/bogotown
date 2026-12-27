@@ -19,7 +19,7 @@ El servidor propio admite hasta doce participantes por sala y sincroniza alias, 
 3. Prueba **X** para correr por la Vía 40 con el deportivo o la moto. Hay tres segundos de cuenta atrás. En el recorrido de 3,2 km debes cruzar once puertas. Se guarda tu mejor tiempo.
 4. Pulsa **U** para subir al Transmetro. Puedes comenzar en Joe Arroyo, en el Portal de Soledad o en una estación intermedia. Con **E** bajas en la última parada. El botón ×1 cambia a velocidad triple.
 5. Con **T**, escoge la avioneta y mantén **W** unos segundos. Toma altura con **Q**, desciende con **Z** y vuelve a la cabecera con **R**.
-6. Visita el ecoparque y San Nicolás con **J**. Llegas a pie al sendero y la plaza. El GPS de vehículos usa el acceso por calle. Toma fotos con **F** y descarga las que quieras conservar. El progreso registra los lugares visitados, sin almacenar las imágenes.
+6. Visita el ecoparque y San Nicolás con **J**. Llegas a pie al sendero y la plaza, igual que en el acceso al Caimán del Río en el Gran Malecón. El GPS de vehículos usa el acceso por calle. Toma fotos con **F** y descarga las que quieras conservar. El progreso registra los lugares visitados, sin almacenar las imágenes.
 
 | Tecla | Acción |
 | --- | --- |
@@ -33,7 +33,9 @@ El servidor propio admite hasta doce participantes por sala y sincroniza alias, 
 | L, Enter | Sala y chat |
 | H, Esc | Ayuda y pausa. Puedes ajustar gráficos, idioma y el paso del tiempo |
 
-También hay controles táctiles y soporte del mando estándar. El perfil local `quilla-vice.1` conserva dinero, récord, casa, postales, ropa, pintura, hora y preferencias gráficas. Se guarda por separado del perfil de Bogotá.
+En celular puedes girar la pantalla en cualquier momento. Usa el control de la izquierda para girar o moverte y el pedal turquesa para acelerar. El pedal rosado frena y, después de detenerte, activa la reversa. El botón P acciona el freno de mano. A pie verás los botones para correr y saltar. Con la avioneta acelera hasta despegar y desliza el control hacia arriba o abajo para cambiar de altura. Arrastra el paisaje para girar la cámara y separa dos dedos en el mapa para ampliar. En la pausa también están las postales, los recorridos en bus y la carrera.
+
+El juego admite mando estándar. El perfil local `quilla-vice.1` conserva dinero, récord, casa, postales, ropa, pintura, hora y preferencias gráficas. Se guarda por separado del perfil de Bogotá.
 
 ## Datos y modelos
 
@@ -45,7 +47,7 @@ La proyección aproximada usa metros, con `x = (longitud + 74.8) × 109288` y `z
 
 La geometría de Transmetro se apoya en las relaciones OSM [S1](https://www.openstreetmap.org/relation/2382290) y [R1](https://www.openstreetmap.org/relation/2382291). Se recorren 24,57 km incluyendo ambos sentidos. Las 28 paradas corresponden a 15 estaciones físicas. Los tiempos y las maniobras son simulados. El evento de Carnaval es ficticio y se activa únicamente durante la carrera.
 
-Los diecisiete destinos admiten enlaces con `?idioma=es&lugar=ventana`. Las claves disponibles son `ventana`, `malecon`, `rueda`, `aleta`, `puente`, `catedral`, `estadio`, `aduana`, `prado`, `abajo`, `buenavista`, `san-nicolas`, `estacion`, `zoo`, `romelio`, `mallorquin` y `pista`. Las fachadas, la vegetación, la decoración, las personas y el tráfico son interpretaciones. La mayor parte de los edificios solo tiene exterior. La torre del ecoparque se aprecia desde los senderos planos. El zoológico representa el acceso y la vegetación. El puente reproduce su tramo central. La sala local, las misiones y la economía funcionan de forma independiente de los sistemas de Bogotá. No hay campaña policial, combate ni servidor de emparejamiento público en esta expansión.
+Los veinte destinos admiten enlaces con `?idioma=es&lugar=ventana`. Las claves disponibles son `ventana`, `malecon`, `rueda`, `aleta`, `puente`, `catedral`, `estadio`, `aduana`, `prado`, `abajo`, `buenavista`, `mallplaza`, `viva`, `portal`, `san-nicolas`, `estacion`, `zoo`, `romelio`, `mallorquin` y `pista`. Las fachadas, la vegetación, la decoración, las personas y el tráfico son interpretaciones. La mayor parte de los edificios solo tiene exterior. La torre del ecoparque se aprecia desde los senderos planos. El zoológico representa el acceso y la vegetación. El puente reproduce su tramo central. La sala local, las misiones y la economía funcionan de forma independiente de los sistemas de Bogotá. No hay campaña policial, combate ni servidor de emparejamiento público en esta expansión.
 
 ## Regenerar y probar
 
@@ -57,7 +59,7 @@ node source/barranquilla/compilar.mjs /tmp/baq.ndjson
 node source/probar.mjs barranquilla
 ```
 
-Al cambiar la fecha del extracto revisa los ramales de Transmetro y las huellas que sustituyen los monumentos. La prueba incluye los 17 puntos de llegada, rutas A*, minimapa, desplazamiento y despegue, puentes, paradas, control de postales, escena del Carnaval y un muestreo cada dos metros de la vía de competencia. Las pruebas de salas ejercitan mensajes en memoria. Las pruebas de geometría usan Three.js y lienzos sin píxeles. Complementa con una prueba visual en navegador. Antes de enviar una contribución desde una copia completa del proyecto, sigue [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Al cambiar la fecha del extracto revisa los ramales de Transmetro y las huellas que sustituyen los monumentos. La prueba incluye los 20 puntos de llegada, rutas A*, minimapa, desplazamiento y despegue, puentes, paradas, control de postales, escena del Carnaval y un muestreo cada dos metros de la vía de competencia. Las pruebas de salas ejercitan mensajes en memoria. Las pruebas de geometría usan Three.js y lienzos sin píxeles. Complementa con una prueba visual en navegador. Antes de enviar una contribución desde una copia completa del proyecto, sigue [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Edición portátil
 
@@ -67,3 +69,18 @@ La versión para servidor no requiere compilación. Para empaquetar solo Quilla 
 npm install --no-save --package-lock=false esbuild@0.28.2
 node source/barranquilla/portatil.mjs Quilla-Vice.html
 ```
+
+
+## Publicar solo Quilla Vice
+
+La siguiente orden genera una carpeta estática nueva con los módulos, las licencias y el mapa de Barranquilla. Ejecútala en la raíz del repositorio. Puedes publicar la carpeta en Vercel sin instalar dependencias. El enlace de Bogotá abre bogo.town.
+
+```sh
+node source/barranquilla/estatico.mjs quilla-vice
+```
+
+## Cómo se modelaron los sectores
+
+- Los dos centros comerciales Buenavista siguen las vías OSM 48959779 y 211551494. Hay una pasarela sobre la calle 99 y una segunda, curva, sobre la carrera 53 hasta Mallplaza. La planta de Mallplaza usa la vía 742976149. La fachada incluye el jardín vertical y una cartelera ficticia del juego.
+- Los modelos de [Viva](https://ccviva.com/sites/default/files/2025-05/viva-barranquilla-fachada.jpeg) y [Portal del Prado](https://www.msingenieria.com/public_html/proyectos/cc-portal-del-prado) usan las huellas 1076158347 y 409939006. Las referencias visuales orientan la forma de las entradas y el diseño del vidrio y los muros. Los locales interiores y el tránsito de clientes no están simulados.
+- En el Gran Malecón, el punto de llegada peatonal se orienta hacia la boca del [Caimán del Río](https://www.elheraldo.co/entretenimiento/2019/10/22/caiman-del-rio-abre-puertas-en-el-gran-malecon-674611/). Los colores y la posición del letrero, los juegos del [sector Nativo](https://www.elheraldo.co/barranquilla/2024/05/19/sector-nativo-la-nueva-zona-recreativa-del-gran-malecon-que-inauguro-el-alcalde-char-1095527/) y los puestos son aproximados. Las texturas se generan al abrir el juego.
