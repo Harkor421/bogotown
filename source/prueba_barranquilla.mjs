@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import * as T from '../dist/three.module.min.js'
-import {cargar,lugares,lotes,ruta} from '../dist/barranquilla/geografia.js'
+import {cargar,lugares,lotes,ruta,miradorLuna} from '../dist/barranquilla/geografia.js'
 import {postales} from '../dist/barranquilla/postales.js'
 import {servicio} from '../dist/barranquilla/pasajero.js'
 import {carnaval} from '../dist/barranquilla/carnaval.js'
@@ -13,6 +13,7 @@ import {crearVehiculo,crearPersona} from '../dist/barranquilla/vehiculos.js'
 import {crearTrafico} from '../dist/barranquilla/trafico.js'
 import {entorno} from '../dist/barranquilla/entorno.js'
 import {ribera} from '../dist/barranquilla/ribera.js'
+import './barranquilla/prueba_partida.mjs'
 import './barranquilla/prueba_sala.mjs'
 import './barranquilla/prueba_tactil.mjs'
 const dir=new URL('../dist/barranquilla/datos/',import.meta.url)
@@ -70,7 +71,7 @@ for(const [id] of lugares){
  assert.ok(trafico.autos.some(a=>a.activo),id)
 }
 assert.equal(rutas,lugares.length)
-for(const [x,z] of [[376.89,-2593.21],[2480,2211],[-5352.19,-3841.63]]){
+for(const [x,z] of [[miradorLuna.x,miradorLuna.z],[376.89,-2593.21],[2480,2211],[-5352.19,-3841.63]]){
  mundo.actualizar({x,z,y:0},cam,.016,true)
  assert.ok(!mundo.bloqueo(x,z,.7),'Inicio a pie bloqueado en '+x)
 }

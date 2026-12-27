@@ -4,6 +4,13 @@ Barranquilla y parte de su área metropolitana, en 3D para navegador. La partida
 
 ## Abrir la ciudad
 
+Para probar la rama desde cero, clona el fork y entra en su carpeta.
+
+```sh
+git clone --depth 1 --branch feat/barranquilla https://github.com/Harkor421/bogotown.git
+cd bogotown
+```
+
 Usa un navegador reciente con WebGL 2 y descompresión gzip mediante DecompressionStream. Desde la raíz de la rama `feat/barranquilla`, ejecuta una de estas opciones.
 
 - Para jugar o crear una sala en el mismo equipo, ejecuta `node source/barranquilla/servidor.mjs` y abre [Quilla Vice](http://127.0.0.1:8000/barranquilla/?idioma=es).
@@ -54,7 +61,9 @@ El [registro de referencias visuales](REFERENCIAS.md) detalla las fotos de cada 
 
 En celular puedes girar la pantalla en cualquier momento. Usa el control de la izquierda para girar o moverte y el pedal turquesa para acelerar. El pedal rosado frena y, después de detenerte, activa la reversa. El botón P acciona el freno de mano. A pie verás los botones para correr y saltar. Con la avioneta acelera hasta despegar y desliza el control hacia arriba o abajo para cambiar de altura. Arrastra el paisaje para girar la cámara y separa dos dedos en el mapa para ampliar. En la pausa también están las postales, los recorridos en bus y la carrera.
 
-El juego admite mando estándar. El perfil local `quilla-vice.1` conserva dinero, récord, casa, postales, ropa, pintura, hora y preferencias gráficas. Se guarda por separado del perfil de Bogotá.
+El juego admite mando estándar. El perfil local `quilla-vice.1` conserva dinero, récord, casa, postales, ropa, pintura, hora y preferencias gráficas. Se guarda por separado del perfil de Bogotá. El idioma se conserva al pasar de una ciudad a otra.
+
+Al cambiar el idioma en un paseo, se recuperan el lugar, la hora y la cámara si la pestaña permite almacenamiento de sesión. Lo mismo ocurre al volver a Quilla Vice desde la pausa de Bogotá en el mismo servidor y la misma pestaña. Los enlaces a un destino nuevo tienen prioridad. El vehículo vuelve detenido. La vuelta no conserva el carro que dejaste parqueado, la ruta del GPS ni un trabajo en curso. Durante vuelos, carreras y recorridos como pasajero, el cambio de idioma vuelve al punto de partida del enlace. La edición independiente abre Bogotá en otra pestaña.
 
 ## Datos y modelos
 

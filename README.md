@@ -8,7 +8,7 @@ Bogotá in 3D, in your browser. Walk, drive, ride TransMilenio or fly over the c
 
 ## Quilla Vice · Barranquilla
 
-This branch adds a separate Barranquilla map. Start the static server described below from this branch and open [Quilla Vice](http://localhost:8000/barranquilla/index.html). You can also switch cities from the pause menu. See the [Spanish guide](source/barranquilla/README.md) for controls, map sources, offline packaging, local rooms and known limitations.
+To try this branch, clone it with `git clone --depth 1 --branch feat/barranquilla https://github.com/Harkor421/bogotown.git` and enter the `bogotown` directory. Skip the Bogotá clone command below. Start the static server described below from this branch and open [Quilla Vice](http://localhost:8000/barranquilla/index.html). You can also switch cities from the pause menu. See the [Spanish guide](source/barranquilla/README.md) for controls, map sources, offline packaging, local rooms and known limitations.
 
 ## What's inside
 

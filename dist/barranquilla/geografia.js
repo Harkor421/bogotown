@@ -2,6 +2,7 @@ import {esViva} from './viva.js'
 import {esPortal} from './portal.js'
 // Origen 11° N, 74.8° O. +x al oriente, +z al sur, distancias en metros.
 export const limites=[-9650,-8620,7800,14000]
+export const miradorLuna={x:1360.5,z:-1539.5,a:-.46}
 export const lugares=[
  ['ventana','Ventana al Mundo',-3434.7,-3668.2,-.5,9,[-3457.6,-3567.58]],
  ['rueda','Luna del Río',1293.7,-1674.1,.81,29,[1344,-1521.4]],

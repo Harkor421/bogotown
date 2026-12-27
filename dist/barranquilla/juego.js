@@ -2,7 +2,7 @@ import * as T from '../three.module.min.js'
 import {tr,traducirPagina,idioma} from '../idioma.js'
 import {plan} from '../planificador.js'
 import {ritmo,R} from '../nivelGrafico.js'
-import {cargar,lugares} from './geografia.js'
+import {cargar,lugares,miradorLuna} from './geografia.js'
 import {entorno} from './entorno.js'
 import {crearVehiculo,crearPersona} from './vehiculos.js'
 import {crearTrafico} from './trafico.js'
@@ -14,6 +14,7 @@ import {crearTactil} from './tactil.js'
 import {actividades} from './actividades.js'
 import {postales} from './postales.js'
 import {crearSala} from './sala.js'
+import {leerPerfil,guardarPerfil,recordar,recuperar} from './partida.js'
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s)
 const {sin,cos,PI,hypot,abs,max,min}=Math
@@ -31,12 +32,9 @@ async function iniciar(){
  const render=new T.WebGLRenderer({canvas:vista,antialias:true,powerPreference:'high-performance'})
  render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
  const movil=matchMedia('(pointer:coarse)').matches
- let calidad=movil?0:1
- const guardar='quilla-vice.1'
- let perfil={dinero:0,hora:17.5,color:0x08bfb9,ropa:0x00a892,calidad,casa:null,viajes:0,ritmo:0}
- try{const o=JSON.parse(localStorage.getItem(guardar));if(o)Object.assign(perfil,o)}catch{}
- const salvar=()=>{try{localStorage.setItem(guardar,JSON.stringify(perfil))}catch{}}
- calidad=perfil.calidad;$('#calidad').value=calidad
+ const perfil=leerPerfil(movil?0:1),salvar=()=>guardarPerfil(perfil)
+ let calidad=perfil.calidad
+ $('#calidad').value=calidad
  const red=await cargar(v=>$('progress').value=v)
  const mundo=entorno(escena,red,calidad),trafico=crearTrafico(T,escena,red),sonido=efectos()
  const rio=ribera(T,red);escena.add(rio);red.bloqueoRibera=rio.userData.bloqueo
@@ -204,6 +202,11 @@ async function iniciar(){
  }
  function aparecer(q,tipo){
   if(q.id==='san-nicolas')colocar({x:2480,z:2211,a:-1.37},'pie')
+  else if(q.id==='rueda'){
+   // Entre las dos hileras de palmeras, fuera del tráfico de la avenida.
+   colocar(miradorLuna,'pie')
+   camara=2
+  }
   else if(q.id==='malecon'){
    colocar({x:376.89,z:-2593.21,a:2.067},'pie')
    elevacion=-.12;camara=0
@@ -228,6 +231,7 @@ async function iniciar(){
   if(['prado','buenavista','portal','mallplaza','viva','abajo','romelio','estacion','san-nicolas','rueda','estadio','catedral','aduana','aleta'].includes(id)){
    elevacion=-.126
    if(id==='abajo')camara=0
+   if(id==='rueda')elevacion=-.17
    if(id==='san-nicolas')elevacion=-.15
   }
  }
@@ -332,7 +336,8 @@ async function iniciar(){
    if(sitio)boton(detalle,tr('Salir al exterior'),salir).className='ancho'
   }
   if(modo==='foto'){
-   render.render(escena,cam)
+   // La cámara o el lugar pueden haber cambiado sin que haya pasado otro cuadro.
+   ubicar(0);render.render(escena,cam)
    const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora),visitas.find(v=>v.id===dentro()))
    detalle.append(foto);texto(nombre+(nueva?' · + '+fmt(2500):'')+' · '+perfil.fotos.length+' / '+lugares.length)
    const a=document.createElement('a');a.download='Quilla-Vice-'+id+'.jpg';a.className='primario'
@@ -517,8 +522,16 @@ async function iniciar(){
   sonido.actualizar(p,modo)
   requestAnimationFrame(cuadro)
  }
- const id=parametros.get('lugar')||'ventana'
- if(parametros.get('interior')==='1'&&interiores.has(id))visitar(id)
+ for(const accion of ['cambio-idioma','guardar-lugar'])addEventListener(accion,()=>{
+  recordar(eventos.activo?null:p,camara,orbita,elevacion,perfil.hora,parametros,accion==='cambio-idioma')
+ })
+ const id=parametros.get('lugar')||'ventana',vuelta=recuperar(parametros)
+ if(vuelta){
+  colocar(vuelta,vuelta.tipo)
+  camara=vuelta.camara;orbita=vuelta.orbita;elevacion=vuelta.elevacion
+  perfil.hora=vuelta.hora;luz()
+ }
+ else if(parametros.get('interior')==='1'&&interiores.has(id))visitar(id)
  else aparecer({...red.inicio(id),id},'auto')
  ubicar(.01)
  $('progress').value=100

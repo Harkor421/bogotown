@@ -50,6 +50,16 @@ export function traducirPagina(raiz=document.body){
    const s=e.getAttribute(a);if(textos[s])e.setAttribute(a,textos[s])
   }
  }
+ // Conserva el idioma incluso si se eligió con /en o ?idioma= y no quedó guardado.
+ for(const enlace of raiz.querySelectorAll('a[data-ciudad]')){
+  const url=new URL(enlace.href)
+  url.searchParams.set('idioma',idioma)
+  enlace.href=url.href
+  enlace.onclick=e=>{
+   if(!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&enlace.target!=='_blank')
+    dispatchEvent(new Event('guardar-lugar'))
+  }
+ }
  for(const b of raiz.querySelectorAll('[data-idioma]')){
   b.setAttribute('aria-pressed',b.dataset.idioma===idioma)
   b.onclick=()=>cambiarIdioma(b.dataset.idioma)
