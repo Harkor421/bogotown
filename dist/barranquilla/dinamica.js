@@ -12,7 +12,7 @@ export function mover(p,dt,k,entorno,trafico,avisar){
   const avance=k.ShiftLeft||k.ShiftRight?6.9:3.25,m=avance/max(1,hypot(gas,giro))
   p.v=hypot(gas,giro)*m;p.salto-=18*dt
   p.y=max(0,p.y+p.salto*dt);if(p.y===0)p.salto=freno?6.7:0
-  a+=(k.ArrowRight-k.ArrowLeft||0)*dt*1.9
+  a+=((k.ArrowRight||0)-(k.ArrowLeft||0))*dt*1.9
   if(p.v>0)p.cuerpo=a+Math.atan2(giro,gas)
   x+=(gas*sin(a)+giro*cos(a))*m*dt;z+=(-gas*cos(a)+giro*sin(a))*m*dt
  }else if(avion){
@@ -41,10 +41,10 @@ export function mover(p,dt,k,entorno,trafico,avisar){
   if(pie){
    if(!bloqueado(x,p.z))p.x=x
    else if(!bloqueado(p.x,z))p.z=z
-   p.a=a
+   p.a=acortar(a)
   }else if(avion&&p.y>1){p.a=a;p.v=max(0,p.v-20*dt);p.y+=min(1,dt*20)}
   else{p.v=abs(antes)>2?-antes*.18:0;if(abs(antes)>8)avisar('golpe')}
- }else{p.x=x;p.z=z;p.a=a}
+ }else{p.x=x;p.z=z;p.a=acortar(a)}
 }
 export function efectos(){
  let audio,motor,volumen,activo=false

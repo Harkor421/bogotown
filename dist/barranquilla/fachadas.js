@@ -1,17 +1,18 @@
 // El atlas y las mallas se dibujan aquí, sin bajar fotos, modelos ni fuentes.
 // 32 paños de 512 × 256. El borde de 8 px evita que se mezclen en los mipmaps.
 const ANCHO = 496, ALTO = 240;
-const PINTURAS = ['#abcbbc','#f5d49f','#e5e6dc','#e49f7d','#88bdc7','#f0e2c9'];
-const ZOCALOS = ['#56786c','#b8704b','#778594','#9b4c3b','#2e6979','#a17a59'];
+const PINTURAS = ['#a5dccc','#ffe2b6','#f1e9d8','#efabab','#95d3d3','#f7dfcb'];
+const ZOCALOS = ['#40867d','#b86b53','#798d96','#a35062','#397987','#ad755d'];
+// Esmalte del aviso, tubo de neón y segundo color en la marquesina.
 const NEGOCIOS = [
-  ['Tienda La Arenosa', 'VÍVERES   •   ABARROTES   •   HIELO', '#be4030','#ffe691'],
-  ['DROGUERÍA DEL RÍO', 'SERVICIO A DOMICILIO', '#136770','#fcfff7'],
-  ['Panadería El Prado', 'PAN DE BONO    •    CAFÉ    •    DESAYUNOS', '#914128','#ffe0a0'],
-  ['Ferretería 72', 'PINTURAS   /   HERRAMIENTAS', '#f7b938','#283443'],
-  ['AREPAS DE HUEVO', 'FRITOS     •     JUGOS NATURALES', '#297f66','#fff7d5'],
-  ['BARBERÍA LA 84', 'CORTE     /     BARBA     /     ESTILO', '#273545','#efd397'],
-  ['Fruver del Caribe', 'FRUTAS   Y   VERDURAS', '#7e983f','#fff2b6'],
-  ['La Esquinita', 'HELADOS    •    RASPADOS    •    MALTEADAS', '#3b88a2','#fff1ce']
+  ['Tienda La Arenosa', 'VÍVERES   •   ABARROTES   •   HIELO', '#76234f','#ff74bc','#48ffea'],
+  ['DROGUERÍA DEL RÍO', 'SERVICIO A DOMICILIO', '#125766','#58ffdc','#a7f4ff'],
+  ['Panadería El Prado', 'PANDEBONO    •    CAFÉ    •    DESAYUNOS', '#853849','#ffc578','#ff73b2'],
+  ['Ferretería 72', 'PINTURAS   /   HERRAMIENTAS', '#31385f','#ffd666','#ff7a53'],
+  ['AREPAS DE HUEVO', 'FRITOS     •     JUGOS NATURALES', '#136967','#ffdf80','#71ffdf'],
+  ['BARBERÍA LA 84', 'CORTE     /     BARBA     /     ESTILO', '#2c275b','#54ecff','#ff5c96'],
+  ['Fruver del Caribe', 'FRUTAS   Y   VERDURAS', '#306145','#beff74','#ffdb6e'],
+  ['La Esquinita', 'HELADOS    •    RASPADOS    •    MALTEADAS', '#543a80','#ff86d4','#66ecff']
 ];
 
 function dados(semilla) {
@@ -188,8 +189,32 @@ function pintarAtlas(T) {
     rect(207,40,26,5,'#fffad8');
     rect(207,40,26,5,'#ffe4a0',luz);
   }
+  function aviso(i){
+    const [nombre,subtitulo,fondo,tubo,acento]=NEGOCIOS[i];
+    const estilo = [0,2,6,7].includes(i)?'italic 900':'900';
+    degradar(0,0,ANCHO,70,['#22223f',fondo,'#252138']);
+    // El halo se pinta de una vez en los dos atlas, sin posprocesado por cuadro.
+    for(const ctx of [p,luz]){
+      ctx.save();
+      ctx.shadowColor=tubo;
+      ctx.shadowBlur=ctx===p?11:6;
+      letras(248,28,39,nombre,tubo,408,estilo,ctx);
+      ctx.shadowBlur=ctx===p?4:2;
+      letras(248,27,37,nombre,ctx===p?'#fff4e3':tubo,405,estilo,ctx);
+      ctx.shadowColor=acento;
+      for(const lado of [-1,1]){
+        for(let j=0;j<3;j++){
+          const largo=30-j*6;
+          rect(lado<0?6:490-largo,19+j*7,largo,3,acento,ctx);
+        }
+        rect(lado<0?12:390,53,94,2.5,acento,ctx);
+      }
+      letras(248,55,12,subtitulo,ctx===p?'#fff4dc':acento,264,'bold',ctx);
+      ctx.restore();
+    }
+  }
   function tienda(i) {
-    const [nombre,subtitulo,fondo,letra]=NEGOCIOS[i];
+    const [, ,fondo,letra,acento]=NEGOCIOS[i];
     rect(-8,-8,512,256,'#ddd5c5');
     rect(0,168,ANCHO,68,fondo);
     rect(22,65,452,160,'#202529');
@@ -206,7 +231,7 @@ function pintarAtlas(T) {
         rect(inicio,Y+3,139,4,'#17171a');
       }
       rect(inicio,77,139,129,'#354d5975');
-      rect(inicio+2,76,134,122,'#ba803e',luz);
+      degradar(inicio+2,76,134,122,[acento,'#95654a','#4d3028'],false,luz);
       for(let j=0;j<3;j++) {
         rect(inicio+j*46,78,3,127,'#9daba9');
         rect(inicio+j*46,78,3,127,'black',luz);
@@ -221,14 +246,7 @@ function pintarAtlas(T) {
     rect(187,87,124,4,'#e2e4db');
     rect(187,87,124,4,'#fffbd4',luz);
     rect(167,222,161,6,'#cac6b9');
-    rect(0,0,ANCHO,70,fondo);
-    rect(0,4,ANCHO,2,letra);
-    rect(0,64,ANCHO,3,letra);
-    const estilo = [0,2,7].includes(i)?'italic 900':'900';
-    letras(249,31,38,nombre,'#19171754',448,estilo);
-    letras(248,29,38,nombre,letra,448,estilo);
-    letras(248,29,38,nombre,'#ffe9ba',448,estilo,luz);
-    letras(248,54,12,subtitulo,letra,414,'bold');
+    aviso(i);
     sombra(0,70,ANCHO,45,.71);
     for(let j=0;j<6;j++) {
       rect(j*3,74,1,144,'#62676a');
@@ -397,7 +415,7 @@ function materialCompartido(T) {
     programa.fragmentShader = 'varying vec2 vPanoBAQ;\n' + programa.fragmentShader
       .replace('#include <map_fragment>', `
         float numeroBAQ = floor(vPanoBAQ.x + .5);
-        vec2 moduloBAQ = vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
+        vec2 moduloBAQ = numeroBAQ == 32. ? vec2(0.) : vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
         vec2 escalaBAQ = vec2(496., 240.) / 2048.;
         vec2 origenBAQ = vec2(moduloBAQ.x * .25, .875 - moduloBAQ.y * .125) + vec2(8./2048.);
         vec2 atlasBAQ = origenBAQ + fract(vMapUv) * escalaBAQ;
@@ -407,15 +425,21 @@ function materialCompartido(T) {
       .replace('#include <emissivemap_fragment>', `
         float azarBAQ = fract(dot(floor(vMapUv), vec2(.673, .417)) + vPanoBAQ.y * .073);
         float ventanaBAQ = numeroBAQ >= 24. ? smoothstep(.22, .71, azarBAQ) : .84;
-        totalEmissiveRadiance *= textureGrad(emissiveMap, atlasBAQ, dxBAQ, dyBAQ).rgb * ventanaBAQ;
+        vec3 iluminacionBAQ = textureGrad(emissiveMap, atlasBAQ, dxBAQ, dyBAQ).rgb;
+        float rotuloBAQ = (numeroBAQ >= 14. && numeroBAQ < 22.) ? smoothstep(.685,.74,fract(vMapUv.y)) : 0.;
+        if(numeroBAQ == 32.) {
+          totalEmissiveRadiance = diffuseColor.rgb * (.45 + 1.15 * totalEmissiveRadiance);
+        } else {
+          totalEmissiveRadiance = iluminacionBAQ * (ventanaBAQ * totalEmissiveRadiance + .43 * rotuloBAQ);
+        }
       `);
   };
   return mat;
 }
 
 const TIPOS = ['casa','torre','comercio','bodega','edificio'];
-const REVESTIMIENTO = [0xfaf7f1,0xffe2c4,0xcde0da,0xf6f2e8,0xe9eff4,0xfadacc,0xeee2d7,0xfffdf2];
-const DETALLE = [0x758183,0xa97a55,0x6e7883,0xe8e3d9,0x7a6555,0x92a5a7];
+const REVESTIMIENTO = [0xfff4e2,0xffe3c8,0xc0eee2,0xfff2d9,0xd1eff0,0xffd1d5,0xf4dcd5,0xfffbef];
+const DETALLE = [0x689f98,0xb77c67,0x6e8393,0xffecd8,0xb57d82,0x72b5b7];
 const CUBIERTA = [0xe8e5e0,0xffebcd,0xe4e6de,0xffdfc4,0xdce5ed];
 const NEUTRO = 0xffffff;
 const repeticiones = (largo,unidad) => Math.max(1,Math.round(largo/unidad));
@@ -535,11 +559,18 @@ export function crearFachadas(T) {
       if(!nave) for(const signo of [1,-1]) {
         const tienda=frente>=14&&frente<22;
         const vuelo=tienda?.58:casa?.31:.48;
-        const nivel=bajo*(tienda?.712:casa?.915:.88);
+        const nivel=bajo*(tienda?.68:casa?.915:.88);
         caja(0,nivel,signo*(B+vuelo*.45),w*.992,.125,vuelo,tienda?0xebe2cb:0xf7f5ed,0,true);
         if(tienda) {
-          const cenefa=parseInt(NEGOCIOS[frente-14][2].slice(1),16);
-          plano(-signo*A*.496,nivel-.16,signo*(B+vuelo*.95),signo*w*.992,0,0,0,.16,0,0,1,1,cenefa);
+          const n=repeticiones(w,8.6),locales=comercio&&n<9?n:1;
+          const tramo=w*.992/locales;
+          for(let j=0;j<locales;j++){
+            const aviso=NEGOCIOS[(frente-14+j*3)%8];
+            const cenefa=parseInt(aviso[2].slice(1),16),neon=parseInt(aviso[4].slice(1),16);
+            const x=signo*(-A*.992+j*tramo), z=signo*(B+vuelo*.95);
+            plano(x,nivel-.16,z,signo*tramo,0,0,0,.16,0,0,1,1,cenefa);
+            plano(x,nivel-.119,z+signo*.016,signo*tramo,0,0,0,.047,0,32,1,1,neon);
+          }
         }
         if(balcon) {
           const largo=w*(piso===29?.74:.92), centro=piso===29?w*.105*signo:0;

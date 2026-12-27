@@ -9,6 +9,7 @@ import {crearTrafico} from './trafico.js'
 import {mapa,distancia} from './mapa.js'
 import {acotar,acortar,mover,efectos,cercaDe} from './dinamica.js'
 import {ribera} from './ribera.js'
+import {crearMando} from './mando.js'
 import {crearSala} from './sala.js'
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s)
@@ -29,13 +30,13 @@ async function iniciar(){
  const movil=matchMedia('(pointer:coarse)').matches
  let calidad=movil?0:1
  const guardar='baq.brisa.1'
- let perfil={dinero:0,hora:16.5,color:0xff4f23,ropa:0x00a892,calidad,casa:null,viajes:0}
+ let perfil={dinero:0,hora:17.5,color:0x08bfb9,ropa:0x00a892,calidad,casa:null,viajes:0}
  try{const o=JSON.parse(localStorage.getItem(guardar));if(o)Object.assign(perfil,o)}catch{}
  const salvar=()=>{try{localStorage.setItem(guardar,JSON.stringify(perfil))}catch{}}
  calidad=perfil.calidad;$('#calidad').value=calidad
  const red=await cargar(v=>$('progress').value=v)
  const mundo=entorno(escena,red,calidad),trafico=crearTrafico(T,escena,red),sonido=efectos()
- const rio=ribera(T,red);escena.add(rio)
+ const rio=ribera(T,red);escena.add(rio);red.bloqueoRibera=rio.userData.bloqueo
  const p={x:0,z:0,a:0,v:0,y:0,giro:0,tipo:'taxi',salto:0,inclinacion:0,cabeceo:0,cuerpo:0}
  const sala=crearSala(T,escena,p,avisar),k=Object.create(null)
  const persona=()=>crearPersona(T,perfil.ropa)
@@ -48,7 +49,7 @@ async function iniciar(){
  sombra.material.map=new T.CanvasTexture(lienzo);escena.add(sombra)
  const faros=new T.SpotLight(0xffedbb,0,50,.54,.62,1.25)
  escena.add(faros,faros.target)
- const anillo=new T.Mesh(new T.TorusGeometry(3.8,.13,7,60),new T.MeshBasicMaterial({color:0xffcb3c}))
+ const anillo=new T.Mesh(new T.TorusGeometry(3.8,.13,7,60),new T.MeshBasicMaterial({color:0xff478a}))
  anillo.rotation.x=PI*.5;anillo.visible=false;escena.add(anillo)
  const puntero=new T.Mesh(new T.ConeGeometry(.67,1.55,6),anillo.material);puntero.rotation.z=PI;anillo.add(puntero)
  const atlas=mapa(red,p,viajar,marcar)
@@ -174,7 +175,7 @@ async function iniciar(){
    for(const [id,n] of Object.entries(nombres))boton(op,tr(n),()=>sacar(id)).setAttribute('aria-pressed',p.tipo===id)
    const colores=document.createElement('div');colores.className='op'
    texto(tr('Pintura del deportivo'));detalle.append(colores)
-   for(const c of [0xf24918,0x0660a4,0x182027,0xebebe4]){const b=boton(colores,'',()=>{perfil.color=c;salvar();sacar('auto')});b.style.background='#'+c.toString(16).padStart(6,'0');b.setAttribute('aria-label',tr('Pintura del deportivo'))}
+   for(const c of [0x08bfb9,0xf22d76,0xff9f10,0x2974fe,0x182027,0xebebe4]){const b=boton(colores,'',()=>{perfil.color=c;salvar();sacar('auto')});b.style.background='#'+c.toString(16).padStart(6,'0');b.setAttribute('aria-label',tr('Pintura del deportivo'))}
   }
   if(modo==='trabajo'&&mision){
    texto(mision.n+' · '+atlas.destino.n+' · '+fmt(mision.valor))
@@ -276,11 +277,11 @@ async function iniciar(){
   let l=panorama?132:primera?0:pie?4.1:avion?18:bus?15.5:8.2
   if(camara===1&&!panorama)l*=1.64
   const h=pie?1.6:bus?2.45:avion?1.83:p.tipo==='auto'?1.31:1.54
-  const altura=panorama?92:primera?h:pie?2.08:avion?5:bus?6:3.12
+  const altura=panorama?92:primera?h:pie?2.08:avion?5:bus?6:3.04
   const pendiente=primera?0:Math.max(0,altura+l*(elevacion-.05)+(camara===1?3:0))
   const f=primera?(bus?5.95:avion?2.8:pie?0:1.6):0
   pos.set(p.x+sin(a)*(f-l),p.y+(primera?h:pendiente),p.z-cos(a)*(f-l))
-  objetivo.set(p.x+sin(a)*(primera?18:panorama?0:6),p.y+(primera?h+(.05-elevacion)*18:panorama?1:pie?1.32:bus?2.84:avion?1.74:1.58),p.z-cos(a)*(primera?18:panorama?0:6))
+  objetivo.set(p.x+sin(a)*(primera?18:panorama?0:6),p.y+(primera?h+(.05-elevacion)*18:panorama?1:pie?1.32:bus?2.84:avion?1.74:2.14),p.z-cos(a)*(primera?18:panorama?0:6))
   if(pie&&!primera&&!panorama){
    for(let t=.2;t<1;t+=.12)if(mundo.bloqueo(p.x-sin(a)*l*t,p.z+cos(a)*l*t,.12,2)){
     pos.x=p.x-sin(a)*l*(t-.14);pos.z=p.z+cos(a)*l*(t-.14);break
@@ -290,7 +291,7 @@ async function iniciar(){
   if(avion)cam.rotateZ(-p.inclinacion*.35)
   if(auto){
    const q=estacionado||p
-   auto.visible=!primera||pie;auto.position.set(q.x,.045+q.y,q.z);auto.rotation.set(q.cabeceo||0,-q.a,avion?-p.inclinacion:0,'YXZ')
+   auto.visible=!primera||pie;auto.position.set(q.x,.008+q.y,q.z);auto.rotation.set(q.cabeceo||0,-q.a,avion?-p.inclinacion:0,'YXZ')
    auto.userData.animar?.(tiempo,q.v,!!(k.Space||k.KeyS))
   }
   cuerpo.visible=pie&&!primera
@@ -304,10 +305,13 @@ async function iniciar(){
   faros.visible=!pie&&!avion&&(perfil.hora>=18||perfil.hora<=6)
   if(faros.visible){faros.intensity=96;faros.position.set(p.x+sin(p.a)*2,1.1,p.z-cos(p.a)*2);faros.target.position.set(p.x+sin(p.a)*15,0,p.z-cos(p.a)*15)}
  }
+ const leer=crearMando(k,accion,p)
  let antes=0,ciclo=0
  function cuadro(t){
   const ms=t-antes,dt=Math.min(.06,ms*.001);antes=t
+  leer(dt,sala.escribiendo?'chat':modo)
   if(!modo){
+   if(leer.mirarX||leer.mirarY){orbita+=leer.mirarX*dt*2.3;elevacion=acotar(elevacion+leer.mirarY*dt*1.1,-.24,.68);libre=2}
    plan.empezar(t);regla.cuadro(ms);tiempo+=dt;plan.vuelo=p.y>35
    let resto=dt
    while(resto>.00001){
@@ -331,7 +335,7 @@ async function iniciar(){
   requestAnimationFrame(cuadro)
  }
  const id=parametros.get('lugar')||'ventana'
- colocar(red.inicio(id),id==='pista'?'avion':'taxi');ubicar(.01)
+ colocar(red.inicio(id),id==='pista'?'avion':'auto');ubicar(.01)
  $('progress').value=100
  render.render(escena,cam);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
  requestAnimationFrame(cuadro)

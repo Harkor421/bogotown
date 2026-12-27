@@ -159,17 +159,26 @@ function cielo(escena,tiempo,sol){
    void main(){
     vec3 v=normalize(pos);
     float h=max(v.y,0.),di=clamp(sin((hora-6.)*.261799)*3.+.4,0.,1.);
-    float at=pow(1.-max(0.,sin((hora-6.)*.261799)),3.)*di;
+    float at=pow(clamp(1.-abs(sin((hora-6.)*.261799)),0.,1.),1.7);
+    float ocaso=smoothstep(15.,17.7,hora)*(1.-smoothstep(18.,19.8,hora));
     vec3 arriba=mix(vec3(.006,.012,.05),vec3(.075,.34,.75),di);
     vec3 abajo=mix(vec3(.045,.075,.13),vec3(.88,.87,.72),di)+at*vec3(.19,-.27,-.35);
     vec3 co=mix(abajo,arriba,pow(h,.55));
+    vec3 crepusculo=mix(vec3(1.34,.52,.191),vec3(1.02,.173,.32),smoothstep(.0,.235,h));
+    crepusculo=mix(crepusculo,vec3(.22,.132,.51),smoothstep(.137,.55,h));
+    crepusculo=mix(crepusculo,vec3(.021,.067,.27),smoothstep(.43,.98,h));
+    co=mix(co,crepusculo,ocaso*.97);
     float a=clamp(dot(v,dir),0.,1.);
     co+=vec3(1.,.66,.3)*(pow(a,12.)*.27+pow(a,110.)*.85+smoothstep(.99968,.9998,a)*2.)*di;
     if(h>.008){
      vec2 uv=v.xz/(h+.055)*1.55+vec2(tiempo*.003,0.);
-     float nube=fb(uv)+fb(uv*3.)*.18;
+     float nube=fb(uv*vec2(.77,1.66))+fb(uv*3.)*.18;
      float luz=smoothstep(.52,.79,nube);
-     co=mix(co,mix(vec3(.57,.63,.68),vec3(1.14,1.08,.95),luz)*(.11+.89*di),.88*smoothstep(.52,.69,nube)*smoothstep(.008,.12,h));
+     vec3 gc=mix(vec3(.50,.61,.68),vec3(1.14,1.08,.95),luz)*(.11+.89*di);
+     vec3 oc=mix(vec3(1.3,.49,.30),vec3(.42,.105,.31),luz)*(.83+.17*di);
+     co=mix(co,mix(gc,oc,ocaso),.78*smoothstep(.545,.73,nube)*smoothstep(.008,.12,h));
+     float disco=dot(v,normalize(vec3(-.115,.16,-.98)));
+     co+=ocaso*(vec3(.42,.21,.062)*pow(max(disco,0.),30.)+vec3(1.,.75,.19)*smoothstep(.99825,.99843,disco)*(.97-luz*.36));
      co+=(1.-di)*step(.9989,hash(floor(v.xz/max(h,.08)*470.)))*.34;
     }
     gl_FragColor=vec4(co,1.);
@@ -184,7 +193,7 @@ export function entorno(escena,red,calidad=1){
  escena.add(luz,sol,sol.target)
  sol.castShadow=true;sol.shadow.mapSize.set(2048,2048)
  Object.assign(sol.shadow.camera,{left:-64,right:64,top:64,bottom:-64,near:1,far:395})
- sol.shadow.normalBias=.035;sol.shadow.bias=-.00023;sol.shadow.radius=2
+ sol.shadow.normalBias=.021;sol.shadow.bias=-.00009;sol.shadow.radius=2
  const tiempo={value:0},mundo=cielo(escena,tiempo,sol),mg=suelo(tiempo)
  const plano=new T.PlaneGeometry(256,256).rotateX(-PI/2)
  const horizonte=lienzo(3072)
@@ -265,19 +274,20 @@ export function entorno(escena,red,calidad=1){
   plan.gastar(performance.now()-inicio)
  }
  function hora(h){
-  const ang=(h-6)*PI/12,di=min(1,max(0,sin(ang)*3+.4))
+  const ang=(h-6)*PI/12,di=min(1,max(0,sin(ang)*3+.55))
   noche=1-di
   const at=max(0,1-sin(ang))**3*di
   mundo.material.uniforms.hora.value=h
-  mundo.material.uniforms.dir.value.set(cos(ang),max(.12,sin(ang)),.34).normalize()
+  mundo.material.uniforms.dir.value.set(cos(ang),max(.33,sin(ang)),.48).normalize()
   sol.color.set(0xffe6c8).lerp(new T.Color(0xff9252),at)
-  sol.intensity=di*2.08;luz.intensity=.34+di*1.49
-  luz.color.set(0x7391e3).lerp(new T.Color(0xd0e6ff),di)
-  escena.fog=new T.FogExp2(new T.Color(0x293752).lerp(new T.Color(0xe9e4d4),di),.00079)
+  sol.intensity=di*2.67;luz.intensity=.49+di*1.44
+  luz.color.set(0x9084f9).lerp(new T.Color(0xc0dcff),di).lerp(new T.Color(0xb5a5ff),at*.68)
+  escena.fog=new T.FogExp2(new T.Color(0x342154).lerp(new T.Color(0xecdeda),di).lerp(new T.Color(0xff9782),at),.00091)
   fachadas.hora(h);moviles.iluminar(noche)
   for(const {h} of hitos)h.userData.iluminar?.(noche)
  }
  function bloqueo(x,z,r,y=0){
+  if(red.bloqueoRibera?.(x,z,r,y))return true
   if(y<1&&red.agua(x,z))return true
   for(const h of hitos)if(h.r&&y<(h.id==='estadio'?33:48)&&hypot(h.x-x,h.z-z)<h.r+r)return true
   let choca=false

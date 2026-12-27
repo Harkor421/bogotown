@@ -6,7 +6,7 @@ const cristal = 0x1a3447, cielo = 0x508097, rojo = 0xf61d29, crema = 0xf4f2df;
 const PI = Math.PI;
 const etiquetas = [
   ['BAQ • 024','#fdfcf7','#0d1721','BARRANQUILLA'],
-  ['BAQ • 710','#ffbf11','#13191a','COLOMBIA'],
+  ['BAQ • 086','#ffbd0c','#0a131a','BARRANQUILLA'],
   ['TAXI','#f9f6d8','#10151c'],
   ['TRANSMETRO','#122947','#ffffff'],
   ['JOE ARROYO','#101820','#ffb541'],
@@ -35,8 +35,11 @@ function taller(T) {
           ctx.strokeStyle = tinta;
           ctx.lineWidth = 5;
           ctx.strokeRect(7,6,498,116);
-          ctx.font = 'bold 25px Arial, sans-serif';
-          ctx.fillText(ciudad,256,114);
+          ctx.font = '900 25px Arial, sans-serif';
+          ctx.fillText(ciudad,256,114,412);
+          for (const x of [28,484]) {
+            ctx.beginPath();ctx.arc(x,17,4,0,PI*2);ctx.fill();
+          }
         }
         ctx.font = '900 98px Arial, sans-serif';
         ctx.fillText(texto,256,ciudad?86:99,466);
@@ -49,10 +52,10 @@ function taller(T) {
   }
   const comun = {side:T.DoubleSide,vertexColors:true};
   const datos = {
-    pintura: new T.MeshStandardMaterial({...comun,roughness:.44,metalness:.12}),
+    pintura: new T.MeshStandardMaterial({...comun,roughness:.35,metalness:.12}),
     letrero: new T.MeshBasicMaterial({...comun,map:mapa}),
     luz: new T.MeshBasicMaterial(comun),
-    modelos: new Map()
+    modelos: new Map(), acabados: new Map()
   };
   talleres.set(T,datos);
   return datos;
@@ -68,14 +71,16 @@ function lote(T) {
   function cara(c,a,b,d,e,modo='pintura',etiqueta=-1) {
     const datos = mallas[modo] ??= {p:[],c:[],i:[],uv:[]};
     const base = datos.p.length/3;
-    if (!paleta.has(c)) paleta.set(c,new T.Color(c).toArray());
-    const rgb = paleta.get(c);
+    const rgb = Array.isArray(c) ? c : [c,c,c,c];
     datos.p.push(...a,...b,...d);
-    datos.c.push(...rgb,...rgb,...rgb);
+    for(let i=0;i<(e?4:3);i++){
+      const tono=rgb[i];
+      if (!paleta.has(tono)) paleta.set(tono,new T.Color(tono).toArray());
+      datos.c.push(...paleta.get(tono));
+    }
     datos.i.push(base,base+1,base+2);
     if (e) {
       datos.p.push(...e);
-      datos.c.push(...rgb);
       datos.i.push(base,base+2,base+3);
     }
     if (etiqueta>=0) {
@@ -146,21 +151,112 @@ function lote(T) {
   return {cara,caja,forrar,tubo,bola,cartel,grupo};
 }
 
-function rueda(q,x,y,z,ancho,bus=false) {
+// Mezcla de pigmentos para el borde iluminado y las sombras del esmalte.
+function mezclar(a,b,f) {
+  const canal=i=>Math.round(((a>>i)&255)*(1-f)+((b>>i)&255)*f);
+  return canal(16)*65536+canal(8)*256+canal(0);
+}
+
+// Las dos máscaras se comparten entre los carros. Los cuatro parches de
+// contacto son más oscuros que la sombra difusa bajo la carrocería.
+function acabados(T,taxi) {
+  const cache=taller(T).acabados;
+  if(cache.has(taxi))return cache.get(taxi);
+  const grupo=new T.Group(),l=taxi?1.94:2.27,w=taxi?.866:.963;
+  const eje=taxi?1.217:1.386;
+  function mascara(an,al,valor) {
+    const bytes=new Uint8Array(an*al*4).fill(255);
+    for(let j=0;j<al;j++)for(let i=0;i<an;i++){
+      const a=valor(Math.abs(2*(i+.5)/an-1),Math.abs(2*(j+.5)/al-1));
+      bytes[(j*an+i)*4+3]=Math.round(255*Math.max(0,Math.min(1,a)));
+    }
+    const mapa=new T.DataTexture(bytes,an,al);
+    mapa.magFilter=mapa.minFilter=T.LinearFilter;
+    mapa.needsUpdate=true;
+    return mapa;
+  }
+  const sombra=mascara(96,192,(x,z)=>{
+    const rueda=Math.exp(-(((x-.793)/.145)**2+((z-eje/(l+.043))/.108)**2));
+    const chasis=Math.max(0,1-(x/.978)**4-z**6);
+    const borde=Math.min(1,(1-x)*11,(1-z)*11);
+    return borde*(.68*Math.sqrt(chasis)+.63*rueda);
+  });
+  const plano=new T.Mesh(new T.PlaneGeometry(w*2.26,2*(l+.043)).rotateX(-PI/2),
+    new T.MeshBasicMaterial({map:sombra,transparent:true,depthWrite:false,color:0x080919,polygonOffset:true,polygonOffsetFactor:-1}));
+  plano.name='contacto';
+  plano.position.y=.003;
+  grupo.add(plano);
+  // Halo tenue en torno a las guías de luz, visible sobre todo al atardecer.
+  const emision=mascara(192,48,(x,y)=>{
+    const u=taxi?.686:.64, ancho=taxi?.173:.239;
+    const distancia=Math.max(0,Math.abs(x-u)-ancho);
+    const d=(distancia/.093)**2+(y/.486)**2;
+    return .32*Math.exp(-d*1.8)+.12*Math.exp(-d*.67);
+  });
+  const faros=new T.Mesh(new T.PlaneGeometry(taxi?1.65:1.84,.296),
+    new T.MeshBasicMaterial({map:emision,transparent:true,depthWrite:false,color:0xff1329,blending:T.AdditiveBlending}));
+  faros.position.set(0,taxi?.793:.682,l+.061);
+  faros.name='reflejo de las luces';
+  grupo.add(faros);
+  cache.set(taxi,grupo);
+  return grupo;
+}
+
+function rueda(q,x,y,z,ancho,bus=false,deportivo=false) {
   const s=Math.sign(x), r=y;
   const parte=(c,d,f,radio,n=16)=>q.tubo(c,[x+s*d,y,z],[x+s*f,y,z],radio,n);
   const a=ancho/2;
-  parte(negro,-a,a*.87,r,20);
-  q.tubo(caucho,[x+s*a*.86,y,z],[x+s*a,y,z],r,20,r*.9);
-  parte(cromo,a,a+.009,r*.69);
-  parte(0x3c4752,a+.009,a+.013,r*.60);
-  const n = bus ? 8 : 5;
+  parte(0x101117,-a,a*.84,r,24);
+  q.tubo(0x21232a,[x+s*a*.836,y,z],[x+s*a,y,z],r,24,r*.911,false);
+  parte(0x191b24,a-.005,a+.003,r*.917,24);
+  parte(deportivo?0xece6cd:cromo,a+.003,a+.01,r*(deportivo?.756:.694),20);
+  parte(deportivo?0x282332:0x394450,a+.011,a+.015,r*(deportivo?.685:.607),20);
+  const n = bus ? 8 : deportivo?10:6;
   for(let i=0;i<n;i++) {
     const t=i*2*PI/n, d=x+s*(a+.017);
     const p=(f,dt)=>[d,y+r*f*Math.sin(t+dt),z+r*f*Math.cos(t+dt)];
-    q.cara(bus?0x93a4af:0xd6dee1,p(.15,-.54),p(.64,-.26),p(.64,.04),p(.15,.53));
+    if(deportivo){
+      q.cara([0xbfb5ab,0xe7d69f,0xfff9df,0x9a988e],p(.17,-.23),p(.678,.05),p(.678,.342),p(.17,.17));
+      q.cara(0x7b797a,p(.17,-.23),p(.678,-.04),p(.678,.05),p(.17,-.13));
+    }else q.cara(bus?0x93a4af:0xd6dee1,p(.15,-.45),p(.64,-.26),p(.64,.04),p(.15,.46));
   }
-  parte(bus?cromo:0x737e89,a+.012,a+.035,r*(bus?.37:.21),10);
+  parte(bus?cromo:0x737e89,a+.015,a+.027,r*(bus?.37:.193),10);
+  if(!bus)parte(deportivo?0xecba55:negro,a+.027,a+.032,r*.112,9);
+}
+
+// Vidrio curvo con bandas de color interpolado, como el reflejo del cielo y
+// el horizonte del río. La curvatura varía entre la luneta y el parabrisas.
+function parabrisas(q,alto,bajo,detras,taxi) {
+  const borde=[-1,-.925,-.62,-.24,0,.24,.62,.925,1];
+  const franjas=[0,.035,.136,.24,.49,.64,.695,.78,.95,1];
+  const colores=[0x122233,0x20384e,0x345b76,0x517f98,0x3c647b,0x36566a,0x345062,0x20394a,0x112333,0x0b1925];
+  const punto=(u,t,dist=0)=>{
+    const x=u*(alto[2][0]+(bajo[2][0]-alto[2][0])*t);
+    const y=alto[2][1]+(bajo[2][1]-alto[2][1])*t;
+    const z=alto[2][2]+(bajo[2][2]-alto[2][2])*t;
+    const curva=1-u*u;
+    return [x,y+.036*curva+.033*curva*Math.sin(t*PI)+dist,z+(detras?1:-1)*curva*.047*Math.sin(t*PI)];
+  };
+  const color=(x,i)=>{
+    const base=mezclar(colores[i],0x071726,.48*x*x*x*x);
+    const brillo=.13*Math.exp(-(((x+.38)/.4)**2+((franjas[i]-.37)/.225)**2));
+    return mezclar(base,taxi?0x9ceaff:0xf8bfd7,brillo);
+  };
+  for(let j=0;j<franjas.length-1;j++)for(let i=0;i<borde.length-1;i++){
+    const u=borde[i],v=borde[i+1],a=franjas[j],b=franjas[j+1];
+    q.cara([color(u,j),color(v,j),color(v,j+1),color(u,j+1)],punto(u,a),punto(v,a),punto(v,b),punto(u,b));
+  }
+  for(const t of [0,1])for(let i=0;i<borde.length-1;i++){
+    const a=borde[i],b=borde[i+1],f=t===0?.033:.965;
+    q.cara(negro,punto(a,t,.003),punto(b,t,.003),punto(b,f,.003),punto(a,f,.003));
+  }
+  if(detras){
+    // Hilos del desempañador, ligeramente cobrizos.
+    for(let j=0;j<6;j++)for(let i=1;i<borde.length-2;i++){
+      const a=borde[i],b=borde[i+1],t=.21+j*.123;
+      q.cara(0x4c4c55,punto(a,t,.004),punto(b,t,.004),punto(b,t+.004,.004),punto(a,t+.004,.004));
+    }
+  }
 }
 
 function carro(q,taxi,c) {

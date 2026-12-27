@@ -2,13 +2,13 @@
 export const limites=[-9650,-8620,7800,14000]
 export const lugares=[
  ['ventana','Ventana al Mundo',-3434.7,-3668.2,-.5,9,[-3457.6,-3567.58]],
- ['rueda','Luna del Río',1293.7,-1674.1,.81,29,[1110,-1765]],
+ ['rueda','Luna del Río',1293.7,-1674.1,.81,29,[1344,-1521.4]],
  ['aleta','Aleta del Tiburón',2979,186,.81,11,[2880,100]],
  ['catedral','Catedral María Reina',1028,1272,1.18,48,[1128,1367]],
  ['estadio','Estadio Metropolitano',-56,8081,0,105,[118,8279]],
  ['puente','Puente Pumarejo',4770,5493,.012,0,[4250,5509]],
  ['aduana','Antigua Aduana',2284,1244,-.75,32,[2232.3,1359.8]],
- ['malecon','Gran Malecón',548,-2473],['prado','El Prado',34,82],['abajo','Museo del Carnaval',1361,776],
+ ['malecon','Gran Malecón',539.4,-2443.4],['prado','El Prado',34,82],['abajo','Museo del Carnaval',1361,776],
  ['buenavista','Buenavista',-2985,-1439],['san-nicolas','Plaza de San Nicolás',2381,2177],['estacion','Estación Joe Arroyo',-887,633],
  ['zoo','Zoológico de Barranquilla',169,-1306],['romelio','Estadio Romelio Martínez',-782,745],
  ['mallorquin','Ecoparque Ciénaga de Mallorquín',-4864,-3873],['pista','Aeropuerto Ernesto Cortissoz',1264,13187]

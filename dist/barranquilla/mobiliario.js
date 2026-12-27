@@ -434,6 +434,8 @@ export function mobiliario(red){
   }
   // La Circunvalar llega en curva, no en línea recta. Enmarcar la vista del taxi.
   if(abs(X+3435)<520&&abs(Z+3668)<520){
+   // Reservar primero el aviso y despejar los postes y la línea de lectura.
+   cartel(-3446.58,-3573.16,.50,-.8660254,4)
    for(const s of calles){
     if(s.nombre!=='Avenida Circunvalar'||s.a.z< -3617||s.a.z> -3450||s.dz>=0||s.a.x< -3503)continue
     const t=s.l*.48,x=s.a.x+s.dx*t,z=s.a.z+s.dz*t
@@ -443,7 +445,6 @@ export function mobiliario(red){
      jardin(x+ux*6.61+s.dx*5.75,z+uz*6.61+s.dz*5.75,s.dx,s.dz)
     }
    }
-   cartel(-3447.2,-3568.2,.1,-.995,4)
    for(let n=0;n<48;n++){
     const a=vuelta*n/48,dx=cos(a),dz=sin(a)
     const x=-3434.7+dx*36.5,z=-3668.2+dz*36.5

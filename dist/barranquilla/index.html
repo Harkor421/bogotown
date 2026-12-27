@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Barranquilla · Brisa del Río</title>
-<meta name="theme-color" content="#132022">
+<title>Quilla Vice · Barranquilla</title>
+<meta name="theme-color" content="#20102d">
 <link rel="stylesheet" href="./juego.css">
 </head><body>
 <canvas id="vista" aria-label="Barranquilla en 3D" tabindex="0"></canvas>
@@ -18,16 +18,32 @@
 <symbol id="s-volante" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 11q9-4 18 0M3 12q7 0 8 9m2 0q1-9 8-9"/></symbol>
 <symbol id="s-casa" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></symbol>
 <symbol id="s-maleta" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0m-9 1v3"/></symbol>
-<symbol id="solBaq" viewBox="0 0 48 48">
-<path fill="#ffce4e" stroke="none" d="M3 26a21 21 0 0 1 42 0L35 24Q28 22 20 26T3 26Z"/>
-<path d="M4 31q8 4 18-1t21 0M9 38q7 2 15-2t15-1M16 43q3 1 10-2t6-1" stroke="#80e6e5" stroke-width="3.8"/>
-</symbol>
-</defs></svg>
+<linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#ffeb89"/><stop offset=".42" stop-color="#ff9664"/><stop offset=".77" stop-color="#ff4288"/><stop offset="1" stop-color="#cc41e7"/>
+</linearGradient>
+<linearGradient id="letra" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".68" stop-color="#fff5f1"/><stop offset="1" stop-color="#ffbde4"/></linearGradient>
+<clipPath id="franjas"><path d="M0 0h98v38H0zm0 40h98v8H0zm0 11h98v6H0zm0 9h98v5H0zm0 9h98v4H0zm0 8h98v3H0z"/></clipPath>
+<symbol id="solBaq" viewBox="0 0 285 106">
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="49" cy="44" r="42" fill="url(#sol)" stroke="none" clip-path="url(#franjas)"/>
+<path stroke="#131022" stroke-width="2" fill="#131022" d="M8 86Q34 72 31 36L28 36Q28 62 4 79L3 84Z M30 37Q25 20 4 32L13 31 10 34 20 33 17 36 26 35 17 38 8 45 5 56 11 48 12 51 15 45 18 46 20 41 24 42 29 38 20 50 19 59 24 54 24 57 27 48 28 51 31 38 39 45 39 42 45 48 45 44 53 51Q49 38 34 36L48 33 45 32 50 30 58 33Q48 23 32 34L40 21 37 23 42 15Q31 19 30 33L26 18 25 22 20 16Q20 27 30 37Z"/>
+<g transform="matrix(1 0 -.19 1 8 1)">
+<text x="46" y="59" fill="#16112f" stroke="#16112f" stroke-width="9" font-size="57" font-family="Arial Black,Arial,sans-serif" font-weight="1000" letter-spacing="-2.7" textLength="226" lengthAdjust="spacingAndGlyphs">QUILLA</text>
+<text x="46" y="55" fill="url(#letra)" stroke="#fff1f8" stroke-width="1.4" font-size="57" font-family="Arial Black,Arial,sans-serif" font-weight="1000" letter-spacing="-2.7" textLength="226" lengthAdjust="spacingAndGlyphs">QUILLA</text>
+</g>
+<path d="M24 79 127 70M24 86 99 80M36 91 84 88" stroke="#65f8f2" stroke-width="3"/>
+<g transform="rotate(-7 196 73)">
+<path id="firma" d="M106 65C120 39 144 38 147 45Q132 55 128 88C151 66 163 47 186 42M172 64Q151 92 169 84L187 72M177 56L181 52M204 67C203 56 184 69 182 78S198 86 211 76C247 53 218 57 211 75Q205 93 249 68M121 98Q205 86 267 90" stroke="#20102d" stroke-width="12"/>
+
+<path d="M106 65C120 39 144 38 147 45Q132 55 128 88C151 66 163 47 186 42M172 64Q151 92 169 84L187 72M177 56L181 52M204 67C203 56 184 69 182 78S198 86 211 76C247 53 218 57 211 75Q205 93 249 68M121 98Q205 86 267 90" stroke="#ff328b" stroke-width="7"/>
+<path d="M106 65C120 39 144 38 147 45Q132 55 128 88C151 66 163 47 186 42M172 64Q151 92 169 84L187 72M177 56L181 52M204 67C203 56 184 69 182 78S198 86 211 76C247 53 218 57 211 75Q205 93 249 68M121 98Q205 86 267 90" stroke="#ff99cb" stroke-width="2.1"/>
+</g></g>
+</symbol></defs></svg>
 <div id="hud" hidden>
  <header>
-  <div class="marca sombra"><svg><use href="#solBaq"/></svg><div><strong>Barranquilla</strong><span id="sector"></span></div></div>
+  <div class="marca sombra"><svg role="img" aria-label="Quilla Vice"><use href="#solBaq"/></svg><span id="sector"></span></div>
   <div class="botonera">
-   <div class="hora cristal"><svg><use href="#s-sol"/></svg><span id="reloj">16:30</span><b id="dinero">$ 0</b></div>
+   <div class="hora cristal"><svg><use href="#s-sol"/></svg><span id="reloj">17:30</span><b id="dinero">$ 0</b></div>
    <button class="redondo" data-accion="KeyM" aria-label="Sonido" title="Sonido (M)"><svg><use id="audio" href="#s-silencio"/></svg></button>
    <button class="redondo" data-accion="KeyC" aria-label="Cámara" title="Cámara (C)"><svg><use href="#s-camara"/></svg></button>
    <button class="redondo" data-accion="Escape" aria-label="Pausa" title="Pausa (Esc)"><svg><use href="#s-pausa"/></svg></button>
@@ -55,7 +71,7 @@
 </div>
 <div class="cortina" id="modal" hidden>
  <section id="mapa" hidden>
-  <div id="lista"><div class="sub">Barranquilla</div><h2>Mapa</h2>
+  <div id="lista"><div class="sub">Quilla Vice · Barranquilla</div><h2>Mapa</h2>
    <input id="buscar" type="search" placeholder="Busca un sitio, barrio o vía" autocomplete="off">
    <div id="resultados"></div>
   </div>
@@ -66,10 +82,10 @@
   </div>
  </section>
  <section id="pausa" hidden>
-  <div class="sub">Barranquilla</div><h2 id="titulo">Pausa</h2>
+  <div class="sub">Quilla Vice · Barranquilla</div><h2 id="titulo">Pausa</h2>
   <div id="opciones">
    <label for="hora"><span>Hora del día</span><b id="horaValor"></b></label>
-   <input id="hora" type="range" min="0" max="23.75" value="16.5" step=".25">
+   <input id="hora" type="range" min="0" max="23.75" value="17.5" step=".25">
    <div class="fila"><label for="calidad">Gráficos</label><select id="calidad"><option value="0">Fluida</option><option value="1" selected>Equilibrada</option><option value="2">Alta</option></select></div>
    <div class="fila"><span>Idioma</span><div><button data-idioma="es">ES</button><button data-idioma="en">EN</button></div></div>
    <div class="op"><button data-accion="KeyG">Mapa</button><button data-accion="KeyT">Garaje</button><button data-accion="KeyH">Controles</button><button data-accion="KeyR">Volver a la vía</button><button data-accion="KeyP">Mi casa</button><button data-accion="KeyL">Sala</button></div>
@@ -80,6 +96,6 @@
  </section>
  <button class="redondo" id="cerrar" data-accion="Escape" aria-label="Cerrar"><svg><use href="#s-cerrar"/></svg></button>
 </div>
-<div id="carga"><svg><use href="#solBaq"/></svg><h1>Barranquilla</h1><div class="sub" id="estado">Brisa del Río</div><progress max="100" value="8"></progress><small>© OpenStreetMap contributors · ODbL</small></div>
+<div id="carga"><svg><use href="#solBaq"/></svg><h1>Quilla Vice</h1><div class="sub" id="estado">Barranquilla · Colombia</div><progress max="100" value="8"></progress><small>© OpenStreetMap contributors · ODbL</small></div>
 <script type="module" src="./juego.js"></script>
 </body></html>
