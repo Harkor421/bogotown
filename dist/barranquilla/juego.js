@@ -10,6 +10,7 @@ import {mapa,distancia} from './mapa.js'
 import {acotar,acortar,mover,efectos,cercaDe} from './dinamica.js'
 import {ribera} from './ribera.js'
 import {crearMando} from './mando.js'
+import {crearTactil} from './tactil.js'
 import {actividades} from './actividades.js'
 import {postales} from './postales.js'
 import {crearSala} from './sala.js'
@@ -235,7 +236,7 @@ async function iniciar(){
   }
  }
  $('#encargo').onclick=()=>mision?abrir('trabajo'):cancelar()
- function limpiar(){for(const n in k)k[n]=0}
+ function limpiar(){tactil.soltar();for(const n in k)k[n]=0}
  function soltarFoto(){
   if(ultimaFoto){URL.revokeObjectURL(ultimaFoto);ultimaFoto=null}
  }
@@ -284,10 +285,22 @@ async function iniciar(){
    boton(op,tr('Mapa'),()=>abrir('mapa'));boton(op,tr('Cancelar trabajo'),cancelar)
   }
   if(modo==='controles'){
+   const mostrarTactil=getComputedStyle($('#tactil')).display!=='none'
+   if(mostrarTactil){
+    const ayuda=document.createElement('div');ayuda.className='sub';ayuda.textContent=tr('Controles táctiles');detalle.append(ayuda)
+    for(const el of [$('#pad'),...$$('#pedales button')]){
+     if(el.hidden)continue
+     const fila=document.createElement('label'),icono=el.querySelector(el.id==='pad'?'i svg':'svg')
+     fila.textContent=el.getAttribute('aria-label');fila.append(icono.cloneNode(true));detalle.append(fila)
+    }
+    if(p.tipo==='pie')texto(tr('Mantén el pulgar al borde para correr.'))
+    if(p.tipo==='avion')texto(tr('Subir o bajar en vuelo')+' ↑ ↓')
+    texto(tr('Arrastra para mirar alrededor.'))
+   }
    for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['F / J','Foto y postales'],['U / X','Pasajero y contrarreloj'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
     const row=document.createElement('label'),key=document.createElement('kbd');key.textContent=tr(tecla);row.textContent=tr(n);row.append(key);detalle.append(row)
    }
-   texto(tr('Arrastra para mirar alrededor.'))
+   if(!mostrarTactil)texto(tr('Arrastra para mirar alrededor.'))
   }
   if(modo==='casa'){
    if(perfil.casa){
@@ -344,39 +357,16 @@ async function iniciar(){
  document.onkeyup=e=>k[e.code]=0
  addEventListener('blur',limpiar)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)limpiar()})
- let dedo=null
- vista.onpointerdown=e=>{vista.setPointerCapture(e.pointerId);dedo=[e.clientX,e.clientY]}
- vista.onpointermove=e=>{
-  if(!dedo)return
-  const d=(e.clientX-dedo[0])*.006
-  if(p.tipo==='pie'&&!panorama)p.a-=d;else orbita-=d
-  elevacion=acotar(elevacion+(e.clientY-dedo[1])*.003,-.24,.68)
-  dedo=[e.clientX,e.clientY];libre=2
- }
- vista.onpointerup=vista.onpointercancel=()=>dedo=null
- for(const b of $$('[data-tecla]')){
-  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);k[b.dataset.tecla]=1}
-  b.onpointerup=b.onpointercancel=()=>k[b.dataset.tecla]=0
- }
- const pad=$('#pad')
- pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
- pad.onpointermove=e=>{
-  if(!pad.hasPointerCapture(e.pointerId))return
-  const r=pad.getBoundingClientRect(),x=acotar((e.clientX-r.x)/r.width*2-1,-1,1),y=acotar((e.clientY-r.y)/r.height*2-1,-1,1)
-  pad.firstElementChild.style.transform='translate('+x*28+'px,'+y*28+'px)'
-  k.KeyA=max(0,-x);k.KeyD=max(0,x)
-  if(p.tipo==='pie'){k.KeyW=max(0,-y);k.KeyS=max(0,y);k.ShiftLeft=abs(y)>.8}
-  if(p.tipo==='avion'){k.KeyQ=y<-.3;k.KeyZ=y>.3}
- }
- pad.onpointerup=pad.onpointercancel=()=>{
-  pad.firstElementChild.style.transform='';k.KeyA=k.KeyD=k.KeyQ=k.KeyZ=0
-  if(p.tipo==='pie')k.KeyW=k.KeyS=k.ShiftLeft=0
- }
+ const tactil=crearTactil(k,p,vista,(dx,dy)=>{
+  if(p.tipo==='pie'&&!panorama)p.a-=dx*.006;else orbita-=dx*.006
+  elevacion=acotar(elevacion+dy*.003,-.24,.68);libre=2
+ },()=>!!modo||sala.escribiendo)
+ let entradas=k
  const pos=new T.Vector3(),objetivo=new T.Vector3()
  function ubicar(dt){
   const pie=p.tipo==='pie',avion=p.tipo==='avion',bus=p.tipo==='bus',v=abs(p.v)
-  if((libre-=dt)<0&&!dedo&&!panorama&&v>1&&!pie){orbita*=Math.exp(-dt*4);elevacion+=(.05-elevacion)*dt*3}
-  if(panorama&&!dedo)orbita+=dt*.08
+  if((libre-=dt)<0&&!tactil.mirando&&!panorama&&v>1&&!pie){orbita*=Math.exp(-dt*4);elevacion+=(.05-elevacion)*dt*3}
+  if(panorama&&!tactil.mirando)orbita+=dt*.08
   const a=p.a+orbita,primera=camara===2&&!panorama
   let l=panorama?132:primera?0:pie?4.1:avion?18:bus?15.5:8.2
   if(camara===1&&!panorama)l*=1.64
@@ -396,7 +386,7 @@ async function iniciar(){
   if(auto){
    const q=estacionado||p
    auto.visible=!primera||pie;auto.position.set(q.x,.008+q.y+tablero(q),q.z);auto.rotation.set(q.cabeceo||0,-q.a,avion?-p.inclinacion:0,'YXZ')
-   auto.userData.animar?.(tiempo,q.v,!!(k.Space||k.KeyS))
+   auto.userData.animar?.(tiempo,q.v,!!(entradas.Space||entradas.KeyS))
   }
   cuerpo.visible=pie&&!primera
   if(pie){
@@ -422,10 +412,11 @@ async function iniciar(){
    }
    const automatico=eventos.automatico
    eventos.actualizar(dt,tiempo)
+   entradas=tactil.leer()
    let resto=automatico?0:dt
    while(resto>.00001){
     const paso=min(1/65,resto)
-    mover(p,paso,k,mundo,eventos.sinTrafico?libreDeTrafico:trafico,sonido.golpe)
+    mover(p,paso,entradas,mundo,eventos.sinTrafico?libreDeTrafico:trafico,sonido.golpe)
     resto-=paso
    }
    if(!eventos.sinTrafico)trafico.actualizar(dt,p)

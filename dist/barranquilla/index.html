@@ -16,6 +16,15 @@
 <symbol id="s-lugar" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="s-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
 <symbol id="s-volante" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 11q9-4 18 0M3 12q7 0 8 9m2 0q1-9 8-9"/></symbol>
+<symbol id="s-gas" viewBox="0 0 32 32"><rect x="11" y="3" width="14" height="26" rx="4" transform="rotate(10 18 16)"/><path d="m17.2 8-2.8 15.8m7-15-2.8 15.7M3 13l3-3 2 3M3 19l3-3 2 3"/></symbol>
+<symbol id="s-reversa" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="13" rx="4"/><path d="M10 8v5m6-5v5m6-5v5M8 24h11q6 0 6-4M12 20l-4 4 4 4"/></symbol>
+<symbol id="s-frenar" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="13" rx="4"/><path d="M10 8v5m6-5v5m6-5v5M11 23l5 4 5-4"/></symbol>
+<symbol id="s-mano" viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><path d="M13.5 21V11h3.7a3.2 3.2 0 1 1 0 6.4h-3.7M5.5 7a14 14 0 0 0 0 18m21-18a14 14 0 0 1 0 18"/></symbol>
+<symbol id="s-correr" viewBox="0 0 32 32"><circle cx="20" cy="5.5" r="2.5"/><path d="m6 15 4-5 7-.4 4 5.5 6-2.8M16 11l-4 7 7 3 2 7M12 18l-4 7-6-1"/></symbol>
+<symbol id="s-saltar" viewBox="0 0 32 32"><circle cx="14" cy="7" r="2.5"/><path d="m3 12 10 .2 6-1L24 4M13 12l1 6 6-2 5 5M14 18l-3 5-6-2M24 29v-5m-3 3 3-3 3 3"/></symbol>
+<symbol id="s-avion" viewBox="0 0 24 24"><path d="M10.5 5q0-3 1.5-3t1.5 3v4l8 5v1.5l-8-2V18l3 2.5v1L12 20l-4.5 1.5v-1l3-2.5v-4.5l-8 2V14l8-5z"/></symbol>
+<symbol id="s-flechas" viewBox="0 0 100 100"><path d="M13 44l-6 6 6 6m74-12 6 6-6 6"/><path style="display:var(--vertical,none)" d="M44 13l6-6 6 6M44 87l6 6 6-6"/></symbol>
+<symbol id="s-puerta" viewBox="0 0 24 24"><path d="M3 19v-8l6-6h11v14zM4 11h16m-6 4h3"/></symbol>
 <symbol id="s-casa" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></symbol>
 <symbol id="s-maleta" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0m-9 1v3"/></symbol>
 <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
@@ -55,18 +64,25 @@
   <div class="via sombra"><svg><use href="#s-lugar"/></svg><span id="calle"></span></div>
  </div>
  <div id="acciones">
-  <button data-accion="KeyE"><kbd>E</kbd><span id="puerta">Bajarse</span></button>
-  <button data-accion="KeyG"><kbd>G</kbd><span>Mapa</span></button>
-  <button data-accion="KeyK"><kbd>K</kbd><span>Trabajo</span></button>
-  <button data-accion="KeyT"><kbd>T</kbd><span>Garaje</span></button>
+  <button data-accion="KeyE"><kbd>E</kbd><svg><use href="#s-puerta"/></svg><span id="puerta">Bajarse</span></button>
+  <button data-accion="KeyG"><kbd>G</kbd><svg><use href="#s-mapa"/></svg><span>Mapa</span></button>
+  <button data-accion="KeyK"><kbd>K</kbd><svg><use href="#s-maleta"/></svg><span>Trabajo</span></button>
+  <button data-accion="KeyT"><kbd>T</kbd><svg><use href="#s-volante"/></svg><span>Garaje</span></button>
  </div>
  <button class="sombra" id="velocimetro" data-accion="KeyC" aria-label="Cambiar cámara">
   <svg viewBox="0 0 188 140"><path d="M19 128A81 81 0 1 1 169 128" opacity=".35"/><path id="arco" d="M19 128A81 81 0 1 1 169 128" pathLength="100"/><path d="M25 125A74 74 0 1 1 163 125" stroke-dasharray="1 8" stroke-width="5" opacity=".76"/></svg>
   <div><b id="km">0</b><small>KM/H</small></div><span id="cambio">DEPORTIVO</span>
  </button>
- <div id="tactil">
- <div id="pad"><i></i></div>
- <div id="pedales"><button data-tecla="Space" aria-label="Freno">P</button><button data-tecla="KeyS">−</button><button data-tecla="KeyW">+</button></div>
+ <div id="tactil" role="group" aria-label="Controles táctiles">
+  <div id="pad" role="img" aria-label="Girar">
+   <svg class="guias"><use href="#s-flechas"/></svg>
+   <i><svg><use href="#s-volante"/></svg></i>
+  </div>
+  <div id="pedales">
+   <button data-tecla="Space" aria-label="Freno de mano"><svg><use href="#s-mano"/></svg></button>
+   <button data-tecla="KeyS" aria-label="Frenar y reversa"><svg><use href="#s-reversa"/></svg></button>
+   <button data-tecla="KeyW" aria-label="Acelerar"><svg><use href="#s-gas"/></svg></button>
+  </div>
  </div>
 </div>
 <div class="cortina" id="modal" hidden>

@@ -57,6 +57,43 @@ export function mallorquin(T,red){
  const solido=new T.MeshLambertMaterial(),cubo=new T.BoxGeometry(),bola=new T.IcosahedronGeometry(1,0)
  const disco=new T.PlaneGeometry(1,1).rotateX(-PI/2),poste=new T.CylinderGeometry(.45,.55,1,5,1,true)
  const sol=new T.MeshBasicMaterial({color:0xffdfaa})
+ // Copas de mangle en capas. El borde recortado da detalle en la silueta
+ // sin multiplicar las ramas ni las llamadas de dibujo.
+ const hojas=mapa(384,256,g=>{
+  let s=113
+  const r=()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)
+  for(let j=0;j<105;j++){
+   const a=j*2.4,d=Math.sqrt(r()),x=192+159*cos(a)*d,y=127+101*sin(a)*d
+   if(d<.86){
+    g.fillStyle='#42673a';g.beginPath();g.ellipse(x,y,29,24,0,0,tau);g.fill()
+   }
+   for(let i=0;i<30;i++){
+    const b=r()*tau,k=24*r(),X=x+k*cos(b),Y=y+k*sin(b)*.73
+    g.fillStyle=['#336538','#59813c','#81a041','#71923c','#9caf46','#9dbc5a'][floor(r()*6)]
+    g.beginPath();g.ellipse(X,Y,5+5*r(),2+3*r(),b,0,tau);g.fill()
+    g.strokeStyle='#e2e58098';g.lineWidth=.8;g.beginPath()
+    g.moveTo(X,Y);g.lineTo(X+cos(b)*6,Y+sin(b)*6);g.stroke()
+   }
+  }
+  g.globalCompositeOperation='source-atop'
+  const matiz=g.createLinearGradient(0,0,0,256)
+  matiz.addColorStop(0,'#dce86527');matiz.addColorStop(.46,'#35571e20');matiz.addColorStop(1,'#0a352dcf')
+  g.fillStyle=matiz;g.fillRect(0,0,384,256)
+ })
+ const follaje=new T.MeshLambertMaterial({map:hojas,alphaTest:.43,side:T.DoubleSide})
+ const copa=new T.BufferGeometry(),vertices=[],uv=[],indices=[]
+ for(let i=0;i<4;i++){
+  const a=i*PI/3
+  for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+   if(i===3)vertices.push(u,.25,v)
+   else vertices.push(u*cos(a),v,u*sin(a))
+   uv.push((u+1)*.5,(v+1)*.5)
+  }
+  for(const j of [0,1,2,0,2,3])indices.push(i*4+j)
+ }
+ copa.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+ copa.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ copa.setIndex(indices);copa.computeVertexNormals()
  const bandas=new Map(),m=new T.Matrix4(),v=new T.Vector3(),q=new T.Quaternion(),p=new T.Vector3(),arriba=new T.Vector3(0,1,0)
  function lote(x,z,tipo){
   const id=floor((x+5530)/370)*10+floor((z+4100)/350)
@@ -229,6 +266,8 @@ export function mallorquin(T,red){
    poner(bola,X+h*.24*cos(a),h*(.64+azar()*.24),Z+h*.24*sin(a),r,.77*r,r,a,[0x476c37,0x486a2b,0x668537,0x315f38,0x537635][i])
   }
   poner(bola,X,h,Z,h*.39,h*.27,h*.38,h,azar()<.4?0x799238:0x659337)
+  const radio=h*(hypot(X+5352.19,Z+3841.63)<25?.65:.86)
+  poner(copa,X,h*.85,Z,radio,h*.51,radio,h,0xffffff)
  }
  for(let i=0;i<320;i++){
   const x=-5510+azar()*342,z=-4050+azar()*520
@@ -243,6 +282,17 @@ export function mallorquin(T,red){
   }
  }
  for(let i=0;i<7;i++)mangle(-5342.5+3*cos(i),-3877.9+3*sin(i),5+azar()*4)
+ // Sotobosque del borde oeste. Se preservan los claros del agua y las vistas
+ // de los muelles, y se deja libre la franja de circulación.
+ for(let i=0;i<1600;i++){
+  const x=-5520+azar()*357,z=-4052+azar()*486
+  if(dentro(x,z,-4.95)||red.agua(x,z)||red.cerca(x,z,1,18))continue
+  const d=3.2+azar()*4.7
+  const color=azar()<.5?0xdeedce:0xb8d49e
+  if(hypot(x+5349,z+3851)<21)continue
+  poner(copa,x,.34*d,z,d,d*.53,d,i,color)
+  if(i%2===0)mancha(x,z,d*2.2,d*2.2)
+ }
  // Embarcaciones de remo en los brazos del muelle y garzas en los pilotes.
  function kayak(x,z,a,color){
   const c=cos(a),s=sin(a)
@@ -289,7 +339,8 @@ export function mallorquin(T,red){
    for(let j=0;j<l.length/5;j+=4)ind.push(j,j+1,j+2,j,j+2,j+3)
    g.setIndex(ind);g.computeVertexNormals();objeto=new T.Mesh(g,tipo)
   }else{
-   objeto=new T.InstancedMesh(tipo===sol?cubo:tipo,tipo===disco?plano:tipo===sol?sol:solido,l.length/17)
+   const material=tipo===disco?plano:tipo===sol?sol:tipo===copa?follaje:solido
+   objeto=new T.InstancedMesh(tipo===sol?cubo:tipo,material,l.length/17)
    for(let i=0;i<l.length;i+=17){
     objeto.setMatrixAt(i/17,m.fromArray(l,i));objeto.setColorAt(i/17,tinte.setHex(l[i+16]))
    }

@@ -75,23 +75,7 @@ input[type=range]{width:100%;margin:17px 0;accent-color:var(--t)}
 #carga svg{width:84px;height:84px}h1{font-size:clamp(39px,6vw,88px);letter-spacing:-.055em;margin:16px 0}#carga small{position:absolute;bottom:30px;opacity:.7}
 progress{width:min(66vw,320px);height:4px;appearance:none;margin-top:42px;border-radius:8px;overflow:hidden}
 progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-value{background:var(--t)}
-#tactil{display:none}
-@media(pointer:coarse),(max-width:780px){
- #tactil{display:block}#pad,#pedales{position:absolute;bottom:24px}
- #pad{left:22px;width:108px;height:108px;background:#0c162f52;border-radius:50%;border:2px solid #fff6;pointer-events:auto;touch-action:none}
- #pad i{width:48px;height:48px;background:#ffffffac;border-radius:50%;display:block;margin:28px}
- #pedales{right:14px;display:flex;gap:8px;align-items:flex-end}
- #pedales button{border-radius:100%;height:56px;width:56px;font-size:28px;padding:0;background:#11242aba;border:1px solid #fff6;touch-action:none}
- #pedales button:last-child{width:72px;height:72px;background:#61f6e4df;color:#14242d}
- #radar{bottom:165px}#mini{width:108px}.via{font-size:13px;margin-top:5px}
- #velocimetro{width:115px;bottom:148px}#km{font-size:32px}#velocimetro small,#cambio{font-size:10px}
- #acciones{bottom:103px;left:auto;right:14px;transform:none}
- #acciones button{font-size:13px;padding:6px}#acciones kbd{display:none}
- #aviso{bottom:34%}.marca svg{height:35px;width:35px}.marca{gap:7px}.marca strong{font-size:21px}.marca span{font-size:13px}
- .hora,.redondo{height:36px;font-size:13px}.redondo{width:36px}.botonera{gap:5px}
- .hora{padding:0 10px}.hora svg{display:none}
- #encargo{top:70px;font-size:14px;padding:8px 12px;max-width:60vw}
-}
+#tactil,#acciones svg{display:none}
 @media(max-width:680px){
  .hora{position:absolute;right:0;top:50px}#mapa{width:100vw;height:100dvh;max-height:100dvh;flex-direction:column-reverse;border-radius:0}
  #lista{width:100%;height:38%;padding:10px}#lista h2,#lista .sub{display:none}
@@ -99,9 +83,6 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
  #cerrar{top:12px;right:12px}#pausa{padding:23px}
 }
 @media(max-height:510px){
- #radar{bottom:auto;top:76px}#mini{width:84px}.via{display:none}#pad{height:94px;width:94px;bottom:12px}#pad i{margin:21px}
- #velocimetro{bottom:130px;width:85px}#km{font-size:23px}#acciones{bottom:8px;right:50%;transform:translateX(50%)}
- #pedales{bottom:12px}#encargo{left:125px;max-width:44%;top:65px}#destino{top:10px}
  #mapa{height:100dvh;max-height:100dvh;width:100vw;border-radius:0}#zoom{top:65px}
 }
 .marca{align-items:flex-start;flex-direction:column;gap:0}
@@ -141,7 +122,7 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
  #elegido button{padding:7px 13px}
  .marca{max-width:45%}
  #encargo{left:12px;max-width:51%;font-size:12px;padding:8px}
- #acciones{bottom:115px}
+
 }
 
 #pausa.foto{max-height:94dvh;padding:12px}
@@ -150,5 +131,93 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
 #osm{background:#151125ba;border-radius:4px;padding:1px 5px}
 #destino{font-size:18px;font-variant-numeric:tabular-nums;background:#251332df;color:#fff;border-bottom:3px solid #ff63a4;white-space:pre-line}
 #destino small{display:block;color:var(--t)}
-@media(max-width:680px){#destino{top:21%;font-size:14px;padding:9px 12px;width:max-content;max-width:88vw}#velocimetro{bottom:168px}}
+@media(max-width:680px){#destino{top:21%;font-size:14px;padding:9px 12px;width:max-content;max-width:88vw}}
 @media(max-height:510px){.foto canvas{max-height:55vh}#destino{top:12px;font-size:12px;max-width:34vw}}
+
+/* Mandos de pulgar. El centro de la pantalla queda libre para mirar. */
+@media (pointer:coarse),(max-width:780px),(max-height:510px) and (max-width:1050px){
+ :root{
+  --iz:max(15px,env(safe-area-inset-left,0px));--de:max(15px,env(safe-area-inset-right,0px));
+  --arr:max(11px,env(safe-area-inset-top,0px));--ab:max(18px,env(safe-area-inset-bottom,0px));
+  --mando:clamp(106px,30vw,132px);--pedal:clamp(62px,19vw,78px)
+ }
+ body{overscroll-behavior:none;-webkit-user-select:none}
+ #hud{-webkit-touch-callout:none}
+ header{left:var(--iz);right:var(--de);top:var(--arr);align-items:flex-start}
+ .marca{min-width:0;gap:0}.marca svg{width:clamp(106px,31vw,135px)}
+ .marca span{margin:0 0 0 3px;font-size:12px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .botonera{gap:6px}.redondo{width:42px;height:42px}
+ .hora{height:35px;font-size:13px;padding:0 12px;gap:4px}
+ .hora b{padding-left:9px}.hora svg{width:16px}
+ #tactil{display:block;--vertical:none}
+ #tactil:not([data-tipo=ruedas]){--vertical:inline}
+ #pad,#pedales{position:absolute;bottom:var(--ab)}
+ #pad,#pedales button{touch-action:none;cursor:pointer;border-radius:50%;border:1.5px solid #ffeffc99;
+  background:linear-gradient(145deg,#3b235da8,#120f2aca);box-shadow:inset 0 1px 5px #fff2,0 3px 12px #18082255}
+ #pad{left:var(--iz);width:var(--mando);height:var(--mando);display:grid;place-items:center;
+  background:radial-gradient(circle at center,#140c2680 42%,#39244b70 44%,#130b2899)}
+ #pad:before{content:"";position:absolute;inset:17%;border:1px solid #ffffff45;border-radius:100%}
+ #pad .guias{position:absolute;width:100%;height:100%;stroke-width:2.7;opacity:.85}
+ #pad i{width:46%;aspect-ratio:1;display:grid;place-items:center;color:white;border-radius:50%;pointer-events:none;
+  border:1px solid #fff9;background:linear-gradient(#66537e,#221432);box-shadow:0 3px 8px #100c2099,inset 0 2px 3px #fff3}
+ #pad i svg{width:60%;height:60%}
+ #pad.activo{border-color:var(--t);color:var(--t)}
+ #pad.activo i{background:var(--t);box-shadow:0 0 18px #25f8df8f;color:#21142f;border-color:#fff}
+ #pedales{right:var(--de);width:calc(var(--pedal)*2.04);height:calc(var(--pedal)*1.72)}
+ #pedales button{position:absolute;display:grid;place-items:center;padding:0;width:calc(var(--pedal)*.8);aspect-ratio:1;transition:transform .08s}
+ #pedales button svg{width:56%;height:56%;stroke-width:2.15;pointer-events:none}
+ #pedales [data-tecla=Space]{left:17%;top:0}
+ #pedales [data-tecla=KeyS]{left:0;bottom:0;background:linear-gradient(140deg,#ff619ddf,#b51e64ef);border-color:#ffbdde}
+ #pedales [data-tecla=KeyW]{right:0;bottom:6%;width:var(--pedal);background:linear-gradient(140deg,#bcfff2,#38e5cbeb);color:#171531;border-color:#ddfffb}
+ #pedales button.activo{transform:scale(.93);background:#fff;color:#181533;box-shadow:0 0 18px #88fffacc,0 0 0 3px var(--t)}
+ #tactil[data-tipo=pie] [data-tecla=Space]{left:auto;right:0;bottom:6%;top:auto;width:var(--pedal);color:#19112a;background:var(--t)}
+ #tactil[data-tipo=pie] [data-tecla=KeyW]{right:auto;left:3%;bottom:0;width:calc(var(--pedal)*.8);background:#241637cc;color:white}
+ #tactil[data-tipo=pie] button.activo{background:white;color:#19112a}
+ #acciones{bottom:calc(var(--ab) + var(--pedal)*1.72 + 12px);padding:3px;gap:2px;border-radius:17px}
+ #acciones button{width:clamp(61px,16vw,74px);padding:4px 0;gap:3px;flex-direction:column;font-size:11px;line-height:1.2}
+ #acciones svg{display:block;width:21px;height:21px;color:var(--t)}
+ #acciones kbd{display:none}
+ #radar{left:var(--iz);bottom:calc(var(--ab) + var(--pedal)*1.72 + 79px);max-width:39vw}
+ #mini{width:clamp(88px,25vw,114px);border-width:2px}
+ .via{font-size:12px;margin-top:5px;gap:3px}.via svg{width:15px;height:17px}
+ #velocimetro{bottom:calc(var(--ab) + var(--pedal)*1.72 + 92px);width:108px;right:var(--de)}
+ #km{font-size:30px}#velocimetro small,#cambio{font-size:10px;letter-spacing:1px}
+ #aviso,#destino,#encargo{font-size:13px;padding:8px 12px}
+ #encargo,#destino{top:calc(var(--arr) + 94px)}
+ #encargo{left:var(--iz);max-width:59vw}
+ #aviso{bottom:auto;top:31%;width:max-content;max-width:76vw}
+ #cerrar{right:var(--de);top:var(--arr)}
+ #pausa{max-height:calc(100dvh - var(--arr) - var(--ab));padding:20px}
+ #detalle label svg{width:31px;height:31px;color:var(--t)}
+ #hud>button.cristal:not(#encargo){right:var(--de)!important;top:calc(var(--arr) + 92px)!important;max-width:35vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #hud>div.cristal{right:var(--de)!important;top:calc(var(--arr) + 141px)!important;max-width:calc(100vw - var(--iz) - var(--de))}
+}
+@media (max-height:510px) and (max-width:1050px),(max-height:510px) and (pointer:coarse){
+ :root{--mando:clamp(90px,28dvh,114px);--pedal:clamp(58px,18dvh,72px);--ab:max(11px,env(safe-area-inset-bottom,0px));--arr:max(8px,env(safe-area-inset-top,0px))}
+ .marca svg{width:95px}.marca span{max-width:152px;font-size:11px}.hora{position:static}
+ #radar,#velocimetro{bottom:auto;top:calc(var(--arr) + 65px)}
+ #mini{width:clamp(73px,23dvh,96px)}
+ .via{max-width:145px;font-size:11px}
+ #velocimetro{width:99px}
+ #acciones{bottom:var(--ab);max-width:calc(100vw - 2*max(var(--iz),var(--de)) - var(--pedal)*4.15)}
+ #acciones button{width:62px;min-width:45px}
+ #aviso{top:auto;bottom:calc(var(--ab) + 63px);max-width:41vw;font-size:12px}
+ #encargo,#destino{top:calc(var(--arr) + 49px);left:50%;transform:translateX(-50%);max-width:52vw;text-align:center;font-size:12px}
+ #mapa{padding:var(--arr) var(--de) var(--ab) var(--iz)}
+ #hud>button.cristal:not(#encargo){top:calc(var(--arr) + 151px)!important}
+ #hud>div.cristal{top:calc(var(--arr) + 51px)!important;right:50%!important;transform:translateX(50%);max-width:54vw}
+}
+@media (max-height:510px) and (max-width:640px){
+ .via,.hora{display:none}
+ #acciones svg{height:24px;width:24px}
+ #acciones span{position:absolute;clip-path:inset(100%)}
+ #acciones button{min-width:39px;padding:8px 0}
+ #encargo,#destino{max-width:47vw}
+}
+@media (max-width:680px) and (min-height:511px){
+ #mapa{padding:var(--arr) var(--de) var(--ab) var(--iz)}
+ #lista{padding:8px 0}
+ #elegido{bottom:27px}
+ #zoom{top:55px}
+ .hora{top:49px;right:0;position:absolute}
+}

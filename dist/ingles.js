@@ -778,6 +778,9 @@ export default {
  "Este navegador no reconoce los botones de tu mando":"This browser doesn't recognize your controller's buttons",
  "Mando conectado · Los controles están en la pausa (Menu)":"Controller connected · Controls are in the pause menu (Menu)",
  // Barranquilla
+ "Controles táctiles":"Touch controls",
+ "Reducir velocidad":"Slow down",
+ "Mantén el pulgar al borde para correr.":"Hold your thumb at the edge to run.",
  "Mandado":"Errand",
  "Entrega en":"Deliver to",
  "¡Ajá! ¿Todo bien?":"Hey, how are you?",

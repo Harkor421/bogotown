@@ -6,6 +6,10 @@ Bogotá in 3D, in your browser. Walk, drive, ride TransMilenio or fly over the c
 
 ![Bogotown](dist/portada-og.jpg)
 
+## Quilla Vice · Barranquilla
+
+This branch adds a separate Barranquilla map. Start the static server described below from this branch and open [Quilla Vice](http://localhost:8000/barranquilla/index.html). You can also switch cities from the pause menu. See the [Spanish guide](source/barranquilla/README.md) for controls, map sources, offline packaging, local rooms and known limitations.
+
 ## What's inside
 
 - The urban area of Bogotá, about 371 km², with terrain, streets, buildings and trees made from open data.

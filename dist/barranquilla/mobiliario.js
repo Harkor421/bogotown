@@ -348,6 +348,8 @@ export function mobiliario(red){
   }
   function plantar(x,z,palmera,alto=1,anden=false){
    if(inst.palma.length+inst.arbol.length>=90)return
+   // Mantén despejado el eje de la entrada al Hotel El Prado.
+   if(abs(x-8)<6&&z>170&&z<205)return
    // En el acceso a la glorieta dejamos libre la visual de la escultura.
    if(z< -3559&&z> -3668&&abs(x-(-3457.7+(-3560.5-z)*.213))<5.4)return
    if(!reservar(x,z,palmera?2.86:3.27,palmera?.66:1))return
