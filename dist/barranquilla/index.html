@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./juego.css">
 </head><body>
 <canvas id="vista" aria-label="Barranquilla en 3D" tabindex="0"></canvas>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
 <symbol id="s-sonido" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
 <symbol id="s-silencio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
 <symbol id="s-pausa" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
@@ -25,11 +25,11 @@
 <clipPath id="franjas"><path d="M0 0h98v38H0zm0 40h98v8H0zm0 11h98v6H0zm0 9h98v5H0zm0 9h98v4H0zm0 8h98v3H0z"/></clipPath>
 <symbol id="solBaq" viewBox="0 0 285 106">
 <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-<circle cx="49" cy="44" r="42" fill="url(#sol)" stroke="none" clip-path="url(#franjas)"/>
+<circle cx="49" cy="44" r="42" fill="url(#sol) #ff9e59" stroke="none" clip-path="url(#franjas)"/>
 <path stroke="#131022" stroke-width="2" fill="#131022" d="M8 86Q34 72 31 36L28 36Q28 62 4 79L3 84Z M30 37Q25 20 4 32L13 31 10 34 20 33 17 36 26 35 17 38 8 45 5 56 11 48 12 51 15 45 18 46 20 41 24 42 29 38 20 50 19 59 24 54 24 57 27 48 28 51 31 38 39 45 39 42 45 48 45 44 53 51Q49 38 34 36L48 33 45 32 50 30 58 33Q48 23 32 34L40 21 37 23 42 15Q31 19 30 33L26 18 25 22 20 16Q20 27 30 37Z"/>
 <g transform="matrix(1 0 -.19 1 8 1)">
 <text x="46" y="59" fill="#16112f" stroke="#16112f" stroke-width="9" font-size="57" font-family="Arial Black,Arial,sans-serif" font-weight="1000" letter-spacing="-2.7" textLength="226" lengthAdjust="spacingAndGlyphs">QUILLA</text>
-<text x="46" y="55" fill="url(#letra)" stroke="#fff1f8" stroke-width="1.4" font-size="57" font-family="Arial Black,Arial,sans-serif" font-weight="1000" letter-spacing="-2.7" textLength="226" lengthAdjust="spacingAndGlyphs">QUILLA</text>
+<text x="46" y="55" fill="url(#letra) white" stroke="#fff1f8" stroke-width="1.4" font-size="57" font-family="Arial Black,Arial,sans-serif" font-weight="1000" letter-spacing="-2.7" textLength="226" lengthAdjust="spacingAndGlyphs">QUILLA</text>
 </g>
 <path d="M24 79 127 70M24 86 99 80M36 91 84 88" stroke="#65f8f2" stroke-width="3"/>
 <g transform="rotate(-7 196 73)">
@@ -62,7 +62,7 @@
  </div>
  <button class="sombra" id="velocimetro" data-accion="KeyC" aria-label="Cambiar cámara">
   <svg viewBox="0 0 188 140"><path d="M19 128A81 81 0 1 1 169 128" opacity=".35"/><path id="arco" d="M19 128A81 81 0 1 1 169 128" pathLength="100"/><path d="M25 125A74 74 0 1 1 163 125" stroke-dasharray="1 8" stroke-width="5" opacity=".76"/></svg>
-  <div><b id="km">0</b><small>KM/H</small></div><span id="cambio">TAXI</span>
+  <div><b id="km">0</b><small>KM/H</small></div><span id="cambio">DEPORTIVO</span>
  </button>
  <div id="tactil">
  <div id="pad"><i></i></div>
@@ -86,9 +86,10 @@
   <div id="opciones">
    <label for="hora"><span>Hora del día</span><b id="horaValor"></b></label>
    <input id="hora" type="range" min="0" max="23.75" value="17.5" step=".25">
+   <div class="fila"><label for="ritmo">Paso del tiempo</label><select id="ritmo"><option value="0">Hora fija</option><option value="1">Día en 48 min</option><option value="4">Día en 12 min</option></select></div>
    <div class="fila"><label for="calidad">Gráficos</label><select id="calidad"><option value="0">Fluida</option><option value="1" selected>Equilibrada</option><option value="2">Alta</option></select></div>
    <div class="fila"><span>Idioma</span><div><button data-idioma="es">ES</button><button data-idioma="en">EN</button></div></div>
-   <div class="op"><button data-accion="KeyG">Mapa</button><button data-accion="KeyT">Garaje</button><button data-accion="KeyH">Controles</button><button data-accion="KeyR">Volver a la vía</button><button data-accion="KeyP">Mi casa</button><button data-accion="KeyL">Sala</button></div>
+   <div class="op"><button data-accion="KeyG">Mapa</button><button data-accion="KeyT">Garaje</button><button data-accion="KeyH">Controles</button><button data-accion="KeyR">Volver a la vía</button><button data-accion="KeyP">Mi casa</button><button data-accion="KeyL">Sala</button><button data-accion="KeyF">Tomar foto</button><button data-accion="KeyJ">Postales</button></div>
    <button class="primario ancho" data-accion="Escape">Continuar</button>
    <div class="creditos"><a id="bogota" href="../index.html">Bogotá</a> · <a href="https://github.com/Harkor421/bogotown/tree/feat/barranquilla" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a></div>
   </div>

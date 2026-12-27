@@ -8,9 +8,9 @@ export const lugares=[
  ['estadio','Estadio Metropolitano',-56,8081,0,105,[118,8279]],
  ['puente','Puente Pumarejo',4770,5493,.012,0,[4250,5509]],
  ['aduana','Antigua Aduana',2284,1244,-.75,32,[2232.3,1359.8]],
- ['malecon','Gran Malecón',539.4,-2443.4],['prado','El Prado',34,82],['abajo','Museo del Carnaval',1361,776],
- ['buenavista','Buenavista',-2985,-1439],['san-nicolas','Plaza de San Nicolás',2381,2177],['estacion','Estación Joe Arroyo',-887,633],
- ['zoo','Zoológico de Barranquilla',169,-1306],['romelio','Estadio Romelio Martínez',-782,745],
+ ['malecon','Gran Malecón',539.4,-2443.4],['prado','El Prado',34,82],['abajo','Museo del Carnaval',1346.2,791.9,-2.936,14,[1325,776.4]],
+ ['buenavista','Buenavista',-2985,-1439],['san-nicolas','Plaza de San Nicolás',2409.1,2196.3,1.369,14,[2368,2202]],['estacion','Estación Joe Arroyo',-849.3,586.3,-.527,7.8,[-913.2,655.9]],
+ ['zoo','Zoológico de Barranquilla',169,-1306],['romelio','Estadio Romelio Martínez',-742.8,685.2,.149,54,[-658.5,731.9]],
  ['mallorquin','Ecoparque Ciénaga de Mallorquín',-4864,-3873],['pista','Aeropuerto Ernesto Cortissoz',1264,13187]
 ]
 export const clave=(x,z)=>Math.floor(x/256)*1000+Math.floor(z/256)
@@ -36,6 +36,10 @@ export function lotes(m,lejos=false){
   if(lejos&&h<12&&d.getUint16(k+4,true)<210)continue
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
+  // Sustituimos únicamente los bloques genéricos que cubrían modelos propios.
+  if(Math.abs(x-2557)+Math.abs(z-12528.2)<1||Math.abs(x-1878.6)+Math.abs(z-13303.3)<1)continue
+  if(Math.abs(x-1346.2)+Math.abs(z-791.9)<1||Math.abs(x-2409.1)+Math.abs(z-2196.3)<1||
+    Math.abs(x+849.3)+Math.abs(z-586.3)<1||Math.abs(x+666.9)+Math.abs(z-672)<1)continue
   if(Math.abs(x-438.3)+Math.abs(z+2550.1)<1||Math.abs(x-1200.2)+Math.abs(z+1745.8)<1)continue
   lista.push({x,z,w,d:l,h,a,tipo:tipos[d.getUint8(k+10)],semilla:((x*10|0)*73856093^(z*10|0)*19349663)>>>0})
  }

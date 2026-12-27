@@ -55,7 +55,7 @@ export function crearSala(T,escena,p,avisar){
  const otros=new Map(),colores=new Set()
  const raiz=new T.Group()
  raiz.name='Sala de Barranquilla';escena.add(raiz)
- let codigo='BRISA',alias='BAQ-'+idLocal().slice(0,4).toUpperCase(),id='',enlace=null,activa=false,escribiendo=false
+ let codigo='QUILLA',alias='BAQ-'+idLocal().slice(0,4).toUpperCase(),id='',enlace=null,activa=false,escribiendo=false
  let cronometro,seguro,cierre,ultimoEnvio=0,ultimoTexto=0,tiempo=0,vista=null,lista=null
  const hud=document.querySelector('#hud')
  const acceso=elemento('button','','cristal')

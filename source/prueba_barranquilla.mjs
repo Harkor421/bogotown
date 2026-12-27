@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import * as T from '../dist/three.module.min.js'
 import {cargar,lugares,lotes,ruta} from '../dist/barranquilla/geografia.js'
+import {mapa} from '../dist/barranquilla/mapa.js'
 import {mover,cercaDe} from '../dist/barranquilla/dinamica.js'
 import {crearVehiculo,crearPersona} from '../dist/barranquilla/vehiculos.js'
 import {crearTrafico} from '../dist/barranquilla/trafico.js'
@@ -21,8 +22,10 @@ for(const m of red.manzanas.values()){
 assert.ok(total>300000&&red.segmentos.length>100000)
 assert.ok(red.agua(4600,3700),'Magdalena')
 function lienzo(){
- const c={},grad={addColorStop(){}}
- const g=new Proxy({canvas:c,createLinearGradient:()=>grad,createRadialGradient:()=>grad,createPattern:()=>grad,measureText:t=>({width:t.length*10}),
+ const c={width:390,height:390,clientWidth:900,clientHeight:620,replaceChildren(){},append(){}},grad={addColorStop(){}}
+ const g=new Proxy({canvas:c,arc(x,y,r,a,b){
+   assert.ok(r>=0&&[x,y,r,a,b].every(Number.isFinite),'Arco inválido en el mapa o en la textura')
+  },createLinearGradient:()=>grad,createRadialGradient:()=>grad,createPattern:()=>grad,measureText:t=>({width:t.length*10}),
   createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(a,b)=>a[b]??(()=>{})})
  c.getContext=()=>g;return c
 }
@@ -31,6 +34,14 @@ const escena=new T.Scene(),cam=new T.PerspectiveCamera(),mundo=entorno(escena,re
 escena.add(rio);mundo.hora(16)
 const origen=red.inicio('ventana')
 assert.equal(red.cerca(origen.x,origen.z).s.nombre,'Avenida Circunvalar')
+const nodos=new Map()
+document.querySelector=s=>{if(!nodos.has(s))nodos.set(s,lienzo());return nodos.get(s)}
+document.querySelectorAll=()=>[]
+const viajero={...origen,v:13,tipo:'auto',y:0},atlas=mapa(red,viajero,()=>{},()=>{})
+atlas.actualizar(.25)
+assert.equal(nodos.get('#calle').textContent,'Avenida Circunvalar')
+atlas.fijar(red.inicio('estadio'));atlas.abrir();atlas.actualizar(.2)
+assert.ok(atlas.ruta.length>5)
 let rutas=0
 for(const [id] of lugares){
  const p={...red.inicio(id),tipo:id==='pista'?'avion':'taxi',v:0,y:0,giro:0,salto:0,cabeceo:0,inclinacion:0}

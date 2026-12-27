@@ -122,3 +122,24 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
 #hud{background:linear-gradient(#200c3617,transparent 19%,transparent 72%,#1306285e)}
 @media(max-width:780px),(pointer:coarse){.marca svg{width:123px}.marca span{font-size:12px;margin-left:3px}#encargo{top:93px}}
 @media(max-height:510px){.marca svg{width:93px}.marca span{margin-top:0}#encargo{top:69px}}
+
+#pausa.foto{width:min(90vw,850px);padding:18px}
+.foto #titulo,.foto .sub{display:none}
+.foto canvas{max-width:100%;max-height:58vh;border-radius:12px;display:block;margin:auto}
+.foto a{display:block;text-align:center;font-weight:bold;border-radius:12px;padding:11px;margin:10px 0}
+.album{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.album button{text-align:left;font-size:14px}
+.album button:before{content:'○';margin-right:7px;opacity:.7}
+.album button[data-lista=true]{color:var(--t)}
+.album button[data-lista=true]:before{content:'✓'}
+#pausa{scrollbar-width:thin}
+#pausa .fila{padding:7px 0}
+#pausa .fila select{max-width:58%}
+@media(max-width:680px){
+ #elegido{flex-wrap:wrap;gap:6px;justify-content:center}
+ #elegido strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #elegido button{padding:7px 13px}
+ .marca{max-width:45%}
+ #encargo{left:12px;max-width:51%;font-size:12px;padding:8px}
+ #acciones{bottom:115px}
+}

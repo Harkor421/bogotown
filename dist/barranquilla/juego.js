@@ -10,13 +10,14 @@ import {mapa,distancia} from './mapa.js'
 import {acotar,acortar,mover,efectos,cercaDe} from './dinamica.js'
 import {ribera} from './ribera.js'
 import {crearMando} from './mando.js'
+import {postales} from './postales.js'
 import {crearSala} from './sala.js'
 
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s)
 const {sin,cos,PI,hypot,abs,max,min}=Math
 const parametros=new URLSearchParams(location.search)
 const nombres={taxi:'Taxi',auto:'Deportivo',moto:'Moto',bici:'Bicicleta',bus:'Transmetro',avion:'Avioneta',pie:'A pie'}
-const fmt=v=>'$ '+Math.round(v).toLocaleString('es-CO'),reloj=v=>String(Math.floor(v)).padStart(2,'0')+':'+String(Math.round(v*60)%60).padStart(2,'0')
+const fmt=v=>'$ '+Math.round(v).toLocaleString('es-CO'),reloj=v=>String(Math.floor(Math.round(v*60)/60)%24).padStart(2,'0')+':'+String(Math.round(v*60)%60).padStart(2,'0')
 const vista=$('#vista'),detalle=$('#detalle'),aviso=$('#aviso'),modal=$('#modal')
 let ocultar
 function avisar(s){
@@ -29,8 +30,8 @@ async function iniciar(){
  render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
  const movil=matchMedia('(pointer:coarse)').matches
  let calidad=movil?0:1
- const guardar='baq.brisa.1'
- let perfil={dinero:0,hora:17.5,color:0x08bfb9,ropa:0x00a892,calidad,casa:null,viajes:0}
+ const guardar='quilla-vice.1'
+ let perfil={dinero:0,hora:17.5,color:0x08bfb9,ropa:0x00a892,calidad,casa:null,viajes:0,ritmo:0}
  try{const o=JSON.parse(localStorage.getItem(guardar));if(o)Object.assign(perfil,o)}catch{}
  const salvar=()=>{try{localStorage.setItem(guardar,JSON.stringify(perfil))}catch{}}
  calidad=perfil.calidad;$('#calidad').value=calidad
@@ -52,7 +53,9 @@ async function iniciar(){
  const anillo=new T.Mesh(new T.TorusGeometry(3.8,.13,7,60),new T.MeshBasicMaterial({color:0xff478a}))
  anillo.rotation.x=PI*.5;anillo.visible=false;escena.add(anillo)
  const puntero=new T.Mesh(new T.ConeGeometry(.67,1.55,6),anillo.material);puntero.rotation.z=PI;anillo.add(puntero)
- const atlas=mapa(red,p,viajar,marcar)
+ const atlas=mapa(red,p,viajar,marcar),coleccion=postales(red,perfil,salvar)
+ const tablero=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
+ let ultimaFoto
  function tamano(){
   render.setPixelRatio(min(devicePixelRatio,[1,1.55,2][calidad])*R.vista)
   render.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
@@ -66,8 +69,10 @@ async function iniciar(){
   mundo.hora(h)
  }
  luz()
- $('#hora').oninput=e=>{perfil.hora=+e.target.value;luz();salvar()}
- $('#calidad').onchange=e=>{perfil.calidad=calidad=+e.target.value;mundo.calidad(calidad);mundo.actualizar(p,cam,0,true);tamano();salvar()}
+ $('#ritmo').value=perfil.ritmo
+ $('#ritmo').onchange=e=>{perfil.ritmo=+e.target.value;salvar()}
+ $('#hora').oninput=e=>{perfil.hora=+e.target.value;luz();ubicar(0);mundo.actualizar(p,cam,0);render.render(escena,cam);salvar()}
+ $('#calidad').onchange=e=>{perfil.calidad=calidad=+e.target.value;mundo.calidad(calidad);mundo.actualizar(p,cam,0,true);tamano();render.render(escena,cam);salvar()}
  function enfocar(){
   orbita=0;libre=0;elevacion=.05;panorama=false;camara=0
  }
@@ -157,7 +162,11 @@ async function iniciar(){
  }
  $('#encargo').onclick=()=>mision?abrir('trabajo'):cancelar()
  function limpiar(){for(const n in k)k[n]=0}
+ function soltarFoto(){
+  if(ultimaFoto){URL.revokeObjectURL(ultimaFoto);ultimaFoto=null}
+ }
  function cerrar(){
+  soltarFoto()
   modo='';modal.hidden=true;$('#hud').hidden=false;limpiar();vista.focus()
  }
  function boton(padre,n,fn){
@@ -165,12 +174,28 @@ async function iniciar(){
  }
  function texto(n){const d=document.createElement('p');d.textContent=n;detalle.append(d)}
  function abrir(nombre){
+  soltarFoto()
+  $('#pausa').classList.toggle('foto',nombre==='foto')
+  $('#pausa').scrollTop=0
   limpiar();modo=nombre;modal.hidden=false;$('#hud').hidden=true;$('#mapa').hidden=modo!=='mapa'
   $('#pausa').hidden=modo==='mapa';$('#opciones').hidden=modo!=='pausa';detalle.hidden=modo==='pausa'
   if(modo==='mapa'){atlas.abrir();return}
-  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala'}
+  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala',foto:'Tomar foto',album:'Postales'}
   $('#titulo').textContent=tr(titulos[modo]);detalle.replaceChildren()
   const op=document.createElement('div');op.className='op';detalle.append(op)
+  if(modo==='album')coleccion.album(detalle,boton,viajar)
+  if(modo==='foto'){
+   render.render(escena,cam)
+   const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora))
+   detalle.append(foto);texto(nombre+(nueva?' · + '+fmt(2500):'')+' · '+perfil.fotos.length+' / '+lugares.length)
+   const a=document.createElement('a');a.download='Quilla-Vice-'+id+'.jpg';a.className='primario'
+   a.textContent=tr('Guardar foto');detalle.append(a)
+   foto.toBlob(blob=>{
+    if(!blob||!a.isConnected||modo!=='foto')return
+    ultimaFoto=URL.createObjectURL(blob);a.href=ultimaFoto
+   },'image/jpeg',.95)
+   boton(detalle,tr('Postales'),()=>abrir('album')).className='ancho'
+  }
   if(modo==='garaje'){
    for(const [id,n] of Object.entries(nombres))boton(op,tr(n),()=>sacar(id)).setAttribute('aria-pressed',p.tipo===id)
    const colores=document.createElement('div');colores.className='op'
@@ -183,7 +208,7 @@ async function iniciar(){
    boton(op,tr('Mapa'),()=>abrir('mapa'));boton(op,tr('Cancelar trabajo'),cancelar)
   }
   if(modo==='controles'){
-   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
+   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['F / J','Foto y postales'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
     const row=document.createElement('label'),key=document.createElement('kbd');key.textContent=tr(tecla);row.textContent=tr(n);row.append(key);detalle.append(row)
    }
    texto(tr('Arrastra para mirar alrededor.'))
@@ -209,6 +234,7 @@ async function iniciar(){
  }
  function accion(c){
   if(c==='Escape'){modo?cerrar():abrir('pausa');return}
+  if(c==='KeyF'||c==='KeyJ')return abrir(c==='KeyF'?'foto':'album')
   if(c==='KeyG'){modo==='mapa'?cerrar():abrir('mapa');return}
   if(c==='KeyH'||c==='KeyT'||c==='KeyP'||c==='KeyL')return abrir(({KeyH:'controles',KeyT:'garaje',KeyP:'casa',KeyL:'sala'})[c])
   if(c==='KeyR'){
@@ -282,8 +308,8 @@ async function iniciar(){
   const f=primera?(bus?5.95:avion?2.8:pie?0:1.6):0
   pos.set(p.x+sin(a)*(f-l),p.y+(primera?h:pendiente),p.z-cos(a)*(f-l))
   objetivo.set(p.x+sin(a)*(primera?18:panorama?0:6),p.y+(primera?h+(.05-elevacion)*18:panorama?1:pie?1.32:bus?2.84:avion?1.74:2.14),p.z-cos(a)*(primera?18:panorama?0:6))
-  if(pie&&!primera&&!panorama){
-   for(let t=.2;t<1;t+=.12)if(mundo.bloqueo(p.x-sin(a)*l*t,p.z+cos(a)*l*t,.12,2)){
+  if(!avion&&!primera&&!panorama){
+   for(let t=.2;t<1;t+=.12)if(mundo.bloqueo(p.x-sin(a)*l*t,p.z+cos(a)*l*t,.12,p.y+max(2,pendiente*t))){
     pos.x=p.x-sin(a)*l*(t-.14);pos.z=p.z+cos(a)*l*(t-.14);break
    }
   }
@@ -291,28 +317,31 @@ async function iniciar(){
   if(avion)cam.rotateZ(-p.inclinacion*.35)
   if(auto){
    const q=estacionado||p
-   auto.visible=!primera||pie;auto.position.set(q.x,.008+q.y,q.z);auto.rotation.set(q.cabeceo||0,-q.a,avion?-p.inclinacion:0,'YXZ')
+   auto.visible=!primera||pie;auto.position.set(q.x,.008+q.y+tablero(q),q.z);auto.rotation.set(q.cabeceo||0,-q.a,avion?-p.inclinacion:0,'YXZ')
    auto.userData.animar?.(tiempo,q.v,!!(k.Space||k.KeyS))
   }
   cuerpo.visible=pie&&!primera
   if(pie){
-   cuerpo.position.set(p.x,p.y+.08,p.z);cuerpo.rotation.y=-p.cuerpo
+   cuerpo.position.set(p.x,p.y+.08+tablero(p),p.z);cuerpo.rotation.y=-p.cuerpo
    fase+=dt*v*2.5;cuerpo.userData.animar(fase,v)
   }
-  sombra.position.set(p.x,.096,p.z);sombra.rotation.y=-p.a
+  sombra.position.set(p.x,.096+tablero(p),p.z);sombra.rotation.y=-p.a
   sombra.scale.set(pie?1.5:bus?4.4:avion?10:3.85,1,pie?1.3:bus?16:avion?10:7)
   sombra.visible=p.y<4
   faros.visible=!pie&&!avion&&(perfil.hora>=18||perfil.hora<=6)
   if(faros.visible){faros.intensity=96;faros.position.set(p.x+sin(p.a)*2,1.1,p.z-cos(p.a)*2);faros.target.position.set(p.x+sin(p.a)*15,0,p.z-cos(p.a)*15)}
  }
  const leer=crearMando(k,accion,p)
- let antes=0,ciclo=0
+ let antes=0,ciclo=0,minuto=0
  function cuadro(t){
   const ms=t-antes,dt=Math.min(.06,ms*.001);antes=t
   leer(dt,sala.escribiendo?'chat':modo)
   if(!modo){
    if(leer.mirarX||leer.mirarY){orbita+=leer.mirarX*dt*2.3;elevacion=acotar(elevacion+leer.mirarY*dt*1.1,-.24,.68);libre=2}
    plan.empezar(t);regla.cuadro(ms);tiempo+=dt;plan.vuelo=p.y>35
+   if(perfil.ritmo&&(minuto+=dt*perfil.ritmo)>=2){
+    perfil.hora=(perfil.hora+1/60)%24;minuto-=2;luz()
+   }
    let resto=dt
    while(resto>.00001){
     const paso=min(1/65,resto)

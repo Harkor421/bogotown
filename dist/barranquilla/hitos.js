@@ -571,11 +571,32 @@ export function crearHito(T,id) {
   const piezas=taller(T,grupo,luces);
   if(id==='rueda')rueda(T,grupo,luces,piezas);
   else {
-    const armar={ventana,aleta,catedral,estadio,aduana,puente}[id];
+    const armar={ventana,aleta,catedral,estadio,aduana,puente,romelio,abajo,'san-nicolas':sanNicolas,estacion}[id];
     if(!armar) throw new RangeError('Hito desconocido: '+id);
     armar(piezas);
   }
   piezas.finalizar();
+  const volumen={
+    romelio:[56.2,63.2,12.7],abajo:[16.45,11.12,19.6],
+    'san-nicolas':[13.1,30.55,14.5],estacion:[7.72,57.76,5.6]
+  }[id];
+  if(volumen)grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
+    const dx=x-grupo.position.x,dz=z-grupo.position.z;
+    if(abs(dx)>90+r||abs(dz)>90+r)return false;
+    const c=cos(grupo.rotation.y),s=sin(grupo.rotation.y);
+    const u=abs(dx*c-dz*s),v=dx*s+dz*c;
+    if(id==='san-nicolas'&&y>=14.5)
+      return y<35&&(abs(u-9.62)<2.85+r&&abs(v-26.92)<3.17+r||u<3+r&&abs(v+19)<3+r&&y<23);
+    if(id==='romelio'){
+      // La cabecera sur es más angosta. La Calle 72 pasa junto a esa esquina.
+      const lateral=u<volumen[0]+r&&abs(v)<53+r&&y<volumen[2];
+      const norte=u<34+r&&v< -53+r&&v> -76-r&&y<16;
+      const sur=u<43+r&&v>53-r&&v<60+r&&y<12.9;
+      return lateral||norte||sur;
+    }
+    if(id==='estacion'&&y<4.4)return u<6.41+r&&abs(v)<53+r;
+    return y<volumen[2]&&u<volumen[0]+r&&abs(v)<volumen[1]+r;
+  };
   grupo.userData.iluminar=noche=>{
     for(let i=0;i<luces.length;i++){
       const entrada=luces[i];
@@ -585,3 +606,365 @@ export function crearHito(T,id) {
   return grupo;
 }
 
+
+// Rótulos de los accesos, trazados con el mismo material emisivo que las luminarias.
+function rotulo(cara,texto,x,y,z,ancho,color=marfil) {
+  const glifos={A:'25755',B:'65656',C:'34443',D:'65556',E:'74647',F:'74644',
+    G:'34553',H:'55755',I:'72227',J:'71152',L:'44447',M:'57755',N:'57555',
+    O:'25552',P:'65644',Q:'25573',R:'65655',S:'34216',T:'72222',U:'55552',
+    V:'55552',Y:'55222',Z:'71247',0:'75557',1:'26227',2:'71747',3:'71717',4:'55711'};
+  const d=ancho/(4*texto.length-1);
+  Array.from(texto).forEach((letra,i)=>{
+    const filas=glifos[letra];if(!filas)return;
+    for(let j=0;j<5;j++)for(let k=0;k<3;k++){
+      if(!(Number(filas[j])&(4>>k)))continue;
+      const u=x-ancho/2+(4*i+k)*d,v=y+(1.5-j)*d;
+      cara(color,[[u,v,z],[u+d,v,z],[u+d,v+d,z],[u,v+d,z]],'led');
+    }
+  });
+}
+
+// Museo del Carnaval. La profundidad ondulante de cada aleta produce el
+// cambio de color al caminar desde la esquina de la avenida hacia la entrada.
+function abajo({caja,cara,viga}) {
+  const concreto=0xddd1bb,vidrio=0x2c4c5a,carbon=0x22313e;
+  const colores=[0x023481,0xe12237,0xff6426,0x0a9a6c,0x164acc,0xeb2633,0xffb009,0x1e3d9f];
+  for(let i=0;i<5;i++)caja(0,.09+i*.137,0,34.65-i*.5,.18,24.7-i*.64,claro);
+  caja(0,2.42,-1.32,26.4,4.42,16.45,vidrio,'cristal');
+  caja(0,10.9,-.63,31.48,12.76,20.75,carbon);
+  caja(0,4.48,-.4,32.48,.28,22.4,sombra);
+  caja(0,17.33,-.45,32.49,.36,21.7,marfil);
+  caja(0,17.63,-.62,31.22,.26,20.48,0xbac3c9);
+  caja(0,10.91,-11.13,31.51,12.64,.28,claro);
+  for(let k=-3;k<=3;k++) {
+    const x=4.68*k;
+    caja(x,4.25,-.61,.18,.19,21.48,carbon);
+    caja(x,2.55,8.61,.5,3.87,.53,concreto);
+    caja(x,4.22,9.48,2.49,.064,.07,0xffe9bc,'led');
+    caja(x,11.04,-11.31,3.98,7.58,.12,vidrio,'cristal');
+  }
+  for(const s of [-1,1]){
+    caja(15.64*s,9.1,-9.76,1.12,16.88,3.4,marfil);
+    for(let k=-2;k<=1;k++)caja(15*s,2.58,4.43*k,.58,4.02,.62,concreto);
+    for(let k=0;k<3;k++)caja(14.67*s,18.31,7.11*k-7,.18,2.18,.18,metal);
+    caja(0,19.42,7.1*s,30.37,.19,.29,sombra);
+  }
+  caja(0,19.5,-.31,32,.12,17.54,0xadb3b3);
+  for(let i=0;i<18;i++)caja(-15.15+i*1.78,19.62,-.31,.094,.18,17.6,marfil);
+  caja(0,4.35,9.2,12.1,.72,.34,carbon);
+  rotulo(cara,'MUSEO DEL CARNAVAL',0,4.35,9.39,10.82);
+  for(let j=0;j<12;j++)caja(-12.02+2.17*j,2.49,6.95,.083,3.63,.16,metal);
+  // Una sección vertical de sombra, dos aletas consecutivas en contrafase.
+  function celosia(n,lado){
+    const ancho=lado?18.49:32.15,paso=ancho/n;
+    for(let i=0;i<=n;i++){
+      const p=(j,t)=>{
+        const h=j/36,onda=sin(h*PI*6)*(i%2?1:-1);
+        const u=paso*(i+.42*onda*t),d=t*(.94+.22*onda),y=4.66+12.89*h;
+        return lado?[lado*(15.78+d),y,9.82-u]:[u-16.075,y,9.82+d];
+      };
+      const c=colores[(i+(lado?2:0))%8],base=colores[(i+4)%8];
+      if(i<n)cara(base,[p(0,0),[...p(36,0)],lado?[lado*15.78,17.55,9.82-(i+1)*paso]:[-16.075+(i+1)*paso,17.55,9.82],
+        lado?[lado*15.78,4.66,9.82-(i+1)*paso]:[-16.075+(i+1)*paso,4.66,9.82]],'cristal');
+      for(let j=0;j<36;j++) {
+        const a=p(j,0),b=p(j+1,0),u=p(j,1),v=p(j+1,1);
+        cara(c,[a,b,v,u],'cristal');
+        const canto=p=>lado?[p[0],p[1],p[2]+.066]:[p[0]+.066,p[1],p[2]];
+        cara(c,[u,v,canto(v),canto(u)],'cristal');
+      }
+    }
+  }
+  celosia(46,0);celosia(27,-1);celosia(27,1);
+  // Expositor con máscara de torito y cuernos a franjas.
+  const cx=-5.7,z=7.56;
+  caja(cx,1.06,z,2.69,.67,.85,carbon);
+  cara(0xbe2833,[[cx-1,3.06,z],[cx+1,3.06,z],[cx+.51,1.42,z],[cx-.51,1.42,z]]);
+  for(const s of [-1,1]){
+    caja(cx+.46*s,2.61,z+.065,.57,.43,.13,marfil);
+    caja(cx+.46*s,2.64,z+.155,.25,.29,.09,carbon);
+    for(let j=0;j<6;j++){
+      const q=t=>[cx+s*(.79+.68*sin(t*PI*.73)),2.9+.93*t,z];
+      viga(q(j/6),q((j+1)/6),.28-.03*j,j%2?0xffce31:carbon);
+    }
+  }
+  caja(cx,1.69,z+.14,1.31,.46,.34,0xfa9438);
+  for(const s of [-1,1])caja(cx+.33*s,1.68,z+.33,.14,.15,.08,carbon);
+}
+
+
+// Intercambiador Joe Arroyo. La cubierta vuela sobre los andenes laterales,
+// con acceso peatonal por el extremo sur y pórticos azules en A.
+function estacion({caja,cara,viga}) {
+  const azul=0x222365,amarillo=0xffd82d,vidrio=0x294456,acero=0x788593;
+  caja(0,.51,-1,15.82,1.02,109,0xa7a8a4);
+  caja(0,1.037,-1,15.88,.08,109,claro);
+  for(let i=0;i<7;i++)caja(0,(7-i)*.073,53.76+i*.56,15.48,(7-i)*.146,.61,claro);
+  for(const s of [-1,1]){
+    caja(s*7.71,1.096,-1,.19,.05,108.6,amarillo);
+    caja(s*4.84,2.44,-2,.13,2.75,96,vidrio,'cristal');
+    caja(s*4.93,3.93,-2,.25,.47,96,azul);
+    caja(s*4.93,4.22,-2,.27,.16,96,amarillo);
+    caja(s*8.47,4.96,0,.23,.35,116.24,amarillo);
+    for(let i=-8;i<8;i++) {
+      const z=6*i+1.13;
+      caja(s*4.96,2.61,z,.16,3.16,.16,acero);
+      caja(s*5.01,2.64,z-1.54,.17,2.86,2.86,0x477082,'cristal');
+      caja(s*5.14,2.64,z-1.54,.15,2.86,.1,acero);
+      caja(s*5.09,2.24,z-2.95,.1,.13,5.86,amarillo);
+      caja(s*6.38,4.53,z,.16,.09,2.38,marfil,'led');
+    }
+    for(let i=-9;i<=9;i++){
+      const z=6.03*i;
+      viga([s*2.14,.96,z],[0,5.98,z],.26,azul,.38);
+      viga([0,5.73,z],[s*8.52,4.89,z],.15,acero,.29);
+      viga([s*.48,4.43,z],[s*8.41,4.77,z],.11,acero,.14);
+      if(i%2===0)viga([s*2.12,4.44,z],[s*5.19,5.16,z],.09,acero);
+    }
+    for(let j=0;j<64;j++){
+      const z=-58.16+j*1.8175;
+      cara(j%2?0xd1d4db:0xeeeae1,[[0,5.89,z],[s*8.5,5.09,z],[s*8.5,5.09,z+1.82],[0,5.89,z+1.82]]);
+    }
+    for(const f of [-1,1]){
+      const z=58.11*f;
+      viga([0,5.81,z],[s*8.55,5.02,z],.14,amarillo,.35);
+      viga([s*3.4,.2,z*.964],[0,6.49,z*.964],.54,azul,.82);
+      caja(s*5.61,2.2,49*f,2.05,3.46,5.6,amarillo);
+      caja(s*5.61,2.7,51.85*f,1.78,1.47,.11,vidrio,'cristal');
+      caja(s*4.2,1.62,52.66*f,.22,1.25,.47,acero);
+      caja(s*3.51,1.67,52.66*f,1.19,.12,.12,amarillo);
+    }
+  }
+  caja(0,3.85,53.33,8.84,1.1,.24,azul);
+  rotulo(cara,'JOE ARROYO',0,3.85,53.47,6.35);
+  const x=5.15;
+  caja(x,4.53,56.67,4.21,8.42,.62,azul);
+  caja(x,3.83,57.01,3.36,6.39,.09,amarillo);
+  rotulo(cara,'TRANSMETRO',x,8.12,57.02,3.67);
+  rotulo(cara,'JOE ARROYO',x,7.48,57.02,3.31,amarillo);
+  for(let i=0;i<4;i++) {
+    const u=x-1.21+.8*i,c=[0x00aead,0xe63560,0x1f4e95,0x19965a][i];
+    caja(u,3.78,57.08,.61,5.98,.05,c,'cristal');
+    for(let j=0;j<6;j++)caja(u,1.42+.91*j,57.13,.37,.37,.035,j%2?amarillo:claro);
+  }
+}
+
+// Romelio Martínez, planta abierta al sur y tribuna cubierta al norte.
+function romelio({caja,cara,viga,disco}) {
+  const cemento=0xc7c5bf,burdeos=0xa04242,azul=0x294772,pizarra=0x192b34;
+  caja(0,.04,-10.5,115,.08,127,cemento);
+  caja(0,.04,56.75,89,.08,7.5,cemento);
+  caja(0,.085,0,78,.08,118,0x498440);
+  for(let j=-7;j<7;j++)caja(0,.133,(j+.5)*7.5,68,.025,7.5,j%2?0x62974c:0x548841);
+  caja(0,.16,0,68,.02,.18,marfil);disco(9.15,.177,marfil,52,8.97);
+  for(const lado of [-1,1]){
+    caja(0,.165,lado*52.5,68,.025,.2,marfil);
+    caja(lado*34,.165,0,.2,.025,105,marfil);
+    for(const [w,d] of [[40.32,16.5],[18.32,5.5]]){
+      for(const s of [-1,1])caja(s*w/2,.163,lado*(52.5-d/2),.18,.02,d,marfil);
+      caja(0,.163,lado*(52.5-d),w,.02,.18,marfil);
+    }
+    caja(0,2.6,lado*52.5,7.5,.16,.16,marfil);
+    for(const s of [-1,1]){
+      caja(s*3.66,1.38,lado*52.5,.16,2.44,.16,claro);
+      viga([s*3.66,2.52,lado*52.5],[s*3.66,.19,lado*54.25],.065,claro);
+    }
+    for(let k=-4;k<=4;k++)viga([k*.86,2.55,lado*52.5],[k*.86,.2,lado*54.25],.022,claro);
+    for(let k=0;k<18;k++) {
+      const x=lado*(40.3+.91*k),y=1.46+.54*k;
+      caja(x,y,0,.93,.6,106,cemento);
+      for(let j=-3;j<3;j++){
+        const c=lado>0?((j+k)%3?0xe8d7d7:burdeos):((j+k)%4?0x426298:marfil);
+        caja(x,y+.41,(j+.5)*17.62,.75,.24,15.92,c);
+      }
+    }
+    caja(lado*56.54,5.54,0,.57,11.08,106,lado>0?0xbab8b0:sombra);
+    caja(lado*56.91,10.96,0,.76,.58,107,marfil);
+    for(let i=-6;i<=6;i++){
+      const z=8.73*i;
+      caja(lado*56.28,5.24,z,1.09,10.34,.43,claro);
+      viga([lado*56.66,1.12,z],[lado*40.49,1.12,z],.49,metal);
+      if(i%2===0)caja(lado*57.14,4.09,z,.27,.18,3.37,0xffd49b,'led');
+    }
+    for(const s of [-1,1]) {
+      const x=lado*42.6,z=55.82*s;
+      caja(x,17.19,z,.61,34.22,.61,metal);
+      caja(x,34.39,z,6.91,3.48,.53,sombra);
+      for(let j=-3;j<=3;j++)for(let i=-1;i<=1;i++)caja(x+.94*j,34.39+i,z-s*.33,.76,.72,.22,0xffeed0,'led');
+    }
+  }
+  for(let k=0;k<17;k++){
+    const z=-59.65-.91*k,y=1.17+.49*k;
+    caja(0,y,z,65,.53,.92,cemento);
+    for(let j=-2;j<=2;j++)caja(j*12.8,y+.37,z,11.83,.22,.67,k%3?0xddd6ce:azul);
+  }
+  caja(0,4.86,-75.2,65,9.72,1.41,0xb39a7e);
+  for(let i=-6;i<=6;i++){
+    const x=5.42*i;
+    viga([x,.11,-75],[x,14.16,-75],.5,0x856047,.59);
+    viga([x,14.14,-75],[x,15.38,-58],.26,0x815231);
+    viga([x,10.47,-75],[x,14.8,-63.7],.23,metal);
+    if(i<6){
+      cara(i%2?0xb18a66:0x9a765d,[[x,14.42,-76],[x+5.43,14.42,-76],[x+5.43,15.63,-57.85],[x,15.63,-57.85]]);
+      caja(x+2.7,15.24,-58.47,2.74,.11,.23,marfil,'led');
+    }
+  }
+  caja(0,15.46,-57.92,66,.41,.26,0x744433);
+  caja(0,7.44,-76.01,44,3.42,.28,sombra);
+  // El texto del muro trasero se lee desde el exterior.
+  const reverso=(c,p,t)=>cara(c,p.map(([x,y,z])=>[-x,y,-z]),t);
+  rotulo(reverso,'ROMELIO MARTINEZ',0,7.5,76.19,32);
+  caja(0,1.4,59.36,79,2.73,.43,claro);
+  caja(0,1.37,59.63,31,2.28,.17,pizarra);
+  rotulo(cara,'ROMELIO MARTINEZ',0,1.37,59.74,23.9);
+  for(const x of [22.37,32.18])caja(x,3.98,59.67,.45,7.96,.43,metal);
+  caja(27.29,9.47,59.38,13.7,6.63,.72,pizarra);
+  rotulo(cara,'0   0',27.3,9.56,59.78,9.26,0xffd043);
+}
+
+// San Nicolás de Tolentino. Iglesia de cinco vanos sobre la plaza peatonal.
+function sanNicolas({caja,cara,viga}){
+  const coral=0xcd6954,rosa=0xe08a68,ocre=0xe8ce9b,crema=0xffefd5;
+  const madera=0x522821,vidrio=0x344768,teja=0xb86544,cobre=0x91523a;
+  const xy=(x,y,z)=>[x,y,z];
+  // Ventana ojival y arquivoltas en un plano local, reutilizada en fachadas
+  // laterales y en los campanarios octogonales.
+  function arco(P,x,y,w,h,z,color,marco=ocre){
+    const r=w/2,m=y+h-.59*w,p=(s,t,d=0)=>P(x+s*(r+d)*(1-t*t),m+t*(.59*w+d),z+.017);
+    cara(color,[P(x-r,y,z),P(x+r,y,z),P(x+r,m,z),P(x-r,m,z)],color===vidrio?'cristal':'obra');
+    for(const s of [-1,1]){
+      const u=x+s*r;
+      cara(marco,[P(u,y,z+.02),P(u+.14*s,y,z+.02),P(u+.14*s,m,z+.02),P(u,m,z+.02)]);
+      for(let k=0;k<5;k++){
+        const a=k/5,b=(k+1)/5;
+        cara(color,[P(x,m,z),p(s,a),p(s,b)],color===vidrio?'cristal':'obra');
+        cara(marco,[p(s,a),p(s,b),p(s,b,.14),p(s,a,.14)]);
+      }
+    }
+  }
+  function roseton(P,x,y,z,r){
+    const p=(j,d,a=0)=>P(x+d*r*cos(j*PI/12),y+d*r*sin(j*PI/12),z+a);
+    for(let i=0;i<24;i++){
+      cara(i%2?vidrio:0x537092,[P(x,y,z),p(i,1),p(i+1,1)],'cristal');
+      cara(crema,[p(i,1),p(i+1,1),p(i+1,1.18),p(i,1.18)]);
+      if(i%2===0)cara(marfil,[P(x,y,z+.02),p(i-.16,1,.02),p(i+.16,1,.02)]);
+    }
+  }
+  // Atrio, bandas de piedra, pavimento ocre y bolardos de la plaza.
+  caja(0,.046,58.2,43.2,.092,56.8,0xc39075);
+  for(let j=-2;j<=2;j++)caja(j*9.4,.108,58.2,.34,.034,56.8,0xecd8bd);
+  for(let k=0;k<6;k++)caja(0,.11,34+10*k,43.19,.03,.26,0xe2cfb8);
+  for(let i=0;i<3;i++)caja(0,.1+i*.135,31-i*.42,26.32,.22,1.16,ocre);
+  for(const s of [-1,1])for(let k=0;k<4;k++){
+    const z=39+k*14;
+    caja(s*18.19,2.68,z,.16,5.22,.16,sombra);
+    caja(s*18.19,5.4,z,.55,.54,.55,0xffdfa8,'led');
+    caja(s*17.6,.36,z+3,.63,.5,3.84,0xe9d5bc);
+  }
+  caja(0,4.96,-1.1,25.48,9.89,57.9,crema);
+  caja(0,11,-1,11.84,3.85,56.56,crema);
+  for(const s of [-1,1]){
+    const lateral=(u,y,d)=>[s*d,y,-s*u];
+    caja(12.78*s,9.76,-1.64,.51,.36,56.67,coral);
+    caja(12.81*s,.43,-1.64,.51,.67,56.76,rosa);
+    cara(teja,[[s*12.58,9.9,-30.1],[s*12.58,9.9,25],[s*5.86,11.33,25],[s*5.86,11.33,-30.1]]);
+    cara(teja,[[s*6.08,12.84,-30.1],[s*6.08,12.84,28],[0,14.81,28],[0,14.81,-30.1]]);
+    for(let j=0;j<16;j++){
+      const x=j*.395;
+      viga([s*x,14.85-x*.324,-30],[s*x,14.85-x*.324,25],.062,0xd6815b);
+    }
+    for(let i=0;i<10;i++){
+      const z=-27.39+5.22*i;
+      arco(lateral,-s*z,1.61,2.48,5.59,12.78,vidrio,rosa);
+      caja(s*12.84,4.69,z-2.61,.34,9.12,.44,rosa);
+      caja(s*12.89,4.45,z,.17,4.74,.11,cobre);
+      caja(s*12.96,1.51,z,.54,.2,3.18,ocre);
+      caja(s*12.9,9.15,z,.13,.13,3.01,0xffd395,'led');
+    }
+  }
+  // Fachada principal y puertas talladas.
+  caja(0,7.05,26.45,25.95,14.13,6.05,crema);
+  caja(0,13.52,26.5,26.41,.37,6.57,coral);
+  caja(0,14.04,26.5,26.66,.23,6.74,rosa);
+  for(let i=-2;i<=2;i++){
+    const x=i*4.93,central=i===0,exterior=abs(i)===2;
+    const inicio=exterior?3.04:.38,h=central?9.13:exterior?6.2:5.67;
+    arco(xy,x,inicio,central?3.45:2.12,h,29.512,exterior?vidrio:madera);
+    if(abs(i)===1)arco(xy,x,6.8,2.03,2.58,29.56,vidrio);
+    for(let j=-2;j<=2;j++)caja(x+j*(central?.56:.34),inicio+.43*h,29.55,.043,.81*h,.069,cobre);
+    roseton(xy,x,central?11.04:11.81,29.6,central?.7:.79);
+    for(const s of [-1,1]){
+      const v=x+s*(central?1.9:1.46);
+      caja(v,4.11,29.67,.18,7.73,.34,ocre);
+      caja(v,7.95,29.7,.52,.33,.48,marfil);
+      for(let j=0;j<6;j++){
+        const p=t=>[x+(v-x)*(1-t*t),8.1+2.61*t,29.78];
+        viga(p(j/6),p((j+1)/6),.18,ocre);
+      }
+    }
+    if(!central){
+      const p=t=>[x+2.19*t,14.16+(1-abs(t))*1.79,29.72];
+      for(const s of [-1,1]){
+        viga(p(0),p(s),.27,coral);
+        cara(crema,[p(0),p(s),[x,14.13,29.72]]);
+      }
+    }
+  }
+  for(const x of [-12.48,-7.39,-2.7,2.7,7.39,12.48]){
+    caja(x,6.97,29.69,.6,13.31,.61,coral);
+    for(const h of [.68,12.87,13.27])caja(x,h,29.77,.94,.32,.86,h<2?coral:ocre);
+    caja(x,1.17,30.04,.49,.12,.18,0xffd288,'led');
+  }
+  for(const s of [-1,1]){
+    const p=t=>[s*3.21*(1-t*t),13.44+5.19*t,29.98];
+    for(let i=0;i<8;i++){
+      const a=p(i/8),b=p((i+1)/8);
+      cara(crema,[[0,13.44,29.98],a,b]);
+      viga(a,b,.31,coral,.47);
+    }
+  }
+  arco(xy,0,13.47,1.74,3.6,30.03,0xd9c5aa);
+  const cruz=(x,y,z,r)=>{
+    caja(x,y,z,.12,1.64*r,.12,cobre);caja(x,y+.16*r,z,1.13*r,.11,.12,cobre);
+  };
+  cruz(0,19.42,29.94,1.12);
+  function torre(x,z,base,f){
+    const p=(i,h,r)=>[x+sin(i*PI/4)*r*f,base+h*f,z+cos(i*PI/4)*r*f];
+    const anillo=(a,b,r,R,c)=>{
+      for(let i=0;i<8;i++)cara(c,[p(i-.5,a,r),p(i+.5,a,r),p(i+.5,b,R),p(i-.5,b,R)]);
+    };
+    anillo(0,10,2.59,2.59,crema);
+    anillo(10,15.41,2.36,2.36,crema);
+    anillo(15.41,18.73,1.14,1.14,crema);
+    anillo(18.73,19.25,1.29,.99,marfil);anillo(19.25,20.1,.99,.15,marfil);
+    for(const [h,r] of [[7.1,2.67],[9.97,2.86],[10.48,2.59],[15.3,2.61],[15.8,2.47],[18.64,1.33]]){
+      anillo(h,h+.16,r-.25,r,ocre);anillo(h+.16,h+.39,r,r,coral);
+    }
+    for(let j=0;j<8;j++){
+      const a=j*PI/4;
+      const P=(u,y,d)=>[x+(sin(a)*d+cos(a)*u)*f,base+y*f,z+(cos(a)*d-sin(a)*u)*f];
+      viga(p(j+.5,0,2.58),p(j+.5,10.24,2.58),.29*f,coral);
+      viga(p(j+.5,10.23,2.35),p(j+.5,16.79,2.35),.21*f,rosa);
+      viga(p(j+.5,15.65,1.14),p(j+.5,18.64,1.14),.14*f,coral);
+      if(j%2===0){
+        arco(P,0,1.68,1,1.85,2.42,ocre,coral);
+        arco(P,0,3.91,1,2.43,2.42,vidrio,coral);
+        roseton(P,0,8.61,2.42,.84);
+        arco(P,0,10.98,1.08,3.44,2.21,vidrio,coral);
+      } else arco(P,0,10.93,.92,3.76,2.21,ocre,coral);
+      arco(P,0,16.25,.37,1.78,1.08,vidrio,coral);
+    }
+    cruz(x,base+20.52*f,z,.64*f);
+  }
+  for(const s of [-1,1])torre(s*9.66,26.79,14.06,1);
+  torre(0,-19,13.52,.52);
+  // Contrafachada visible desde la Calle 34.
+  const reves=(x,y,d)=>[-x,y,-d];
+  for(let j=-2;j<=2;j++){
+    arco(reves,j*4.71,2.08,2.2,5.52,30.09,j===0?madera:vidrio,rosa);
+    caja(j*4.71+2.26,4.84,-30.09,.36,9.7,.33,rosa);
+  }
+  caja(0,9.83,-30.21,26,.33,.54,coral);
+  cara(crema,[[-6,12.83,-30.07],[0,14.83,-30.07],[6,12.83,-30.07]]);
+  caja(0,11.11,-29.52,11.83,3.47,1.08,crema);
+  roseton(reves,0,11.68,30.12,1);
+}

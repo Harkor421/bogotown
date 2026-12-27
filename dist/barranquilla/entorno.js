@@ -71,41 +71,69 @@ function pintar(g,red,x,z,l,detalle,lista){
   }
  }
  if(detalle){
-  g.lineCap='butt'
+  // Las rodadas suaves sí se pintan en la textura. Las líneas finas van en 3D.
+  g.lineCap='butt';g.lineWidth=.46;g.strokeStyle='#17192719'
   for(const s of calles){
-   if(s.clase<2||s.l<2)continue
-   const cruce=n=>n.salidas.filter(q=>q.clase>=2).length>2
-   const entrar=cruce(s.a)?3.8:0,salir=cruce(s.b)?3.8:0
-   if(s.l<entrar+salir+1)continue
-   g.save()
-   g.translate(s.a.x,s.a.z);g.rotate(Math.atan2(s.dz,s.dx))
-   const marca=(y,grueso,c,patron=[])=>{
-    g.strokeStyle=c;g.lineWidth=grueso;g.setLineDash(patron)
-    g.beginPath();g.moveTo(entrar,y);g.lineTo(s.l-salir,y);g.stroke()
-   }
-   const ancho=s.an*.5,carriles=max(1,Math.round(s.an/3.32))
-   for(const lado of [-1,1]){
-    marca(lado*(ancho-.28),s.clase>=5?.75:.18,lado<0&&s.flags&1?'#e7b641':'#e5dec7')
-    if(s.clase<5)marca(lado*(ancho-.08),.15,'#343434')
-   }
-   if(s.clase===5){
-    marca(0,1,'#f6f6ed',[30,18]);for(const sign of [-1,1])marca(sign*9,2,'#e5e0da',[40,240])
-   }else if(s.clase!==6){
-    for(let j=1;j<carriles;j++){
-     const doble=!(s.flags&1)&&j*2===carriles
-     marca(j*s.an/carriles-ancho,.18,doble?'#e5b348':'#f5f3de',doble?[]:[3.6,5])
-    }
-    for(let j=0;j<carriles;j++)for(const h of [-.77,.77])marca((j+.5)*s.an/carriles-ancho+h,.42,'#17192715')
-    if(salir&&s.clase>=3&&!(s.flags&4)&&s.l>18){
-     g.fillStyle='#e6e6d6'
-     for(let u=-ancho+.42;u<ancho-.42;u+=.92)g.fillRect(s.l-7.5,u,3,.46)
-     g.fillRect(s.l-9,s.flags&1?-ancho:0,.36,s.flags&1?s.an:ancho)
-    }
-   }
-   g.restore()
+   if(s.clase<2||s.clase>=5||s.l<4)continue
+   const n=max(1,Math.round(s.an/3.32))
+   g.beginPath()
+   for(let j=0;j<n;j++)for(const h of [-.77,.77])raya(g,s,(j+.5)*s.an/n-s.an*.5+h,.65)
+   g.stroke()
   }
  }
  g.restore()
+}
+// Un solo lote de triángulos por celda evita que el filtro de la textura disuelva
+// la demarcación. El recorte longitudinal conserva la fase del trazo entre celdas.
+const pinturaVial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1})
+function demarcacion(calles,i,j){
+ const pos=[],col=[],ix=[],blanco=new T.Color(0xebe6d3),amarillo=new T.Color(0xfac448)
+ const cruce=n=>n.salidas.filter(q=>q.clase>=2).length>2
+ for(const s of calles){
+  if(s.clase<2||s.l<1)continue
+  const pista=s.clase===5
+  const a=cruce(s.a)&&!pista?4.1:0,b=s.l-(cruce(s.b)&&!pista?4.1:0)
+  if(b-a<1)continue
+  const {dx,dz}=s,mitad=s.an*.5,n=max(1,Math.round(s.an/3.32))
+  function franja(y,g,color,ini=a,fin=b,tira=0,espacio=0){
+   const x=s.a.x-dz*y,z=s.a.z+dx*y
+   let lo=ini,hi=fin
+   for(const [o,t] of [[i*256-x,dx],[j*256-z,dz]]){
+    if(Math.abs(t)<1e-8){if(o>0||o<=-256)return;continue}
+    lo=max(lo,t>0?o/t:(o+256)/t);hi=min(hi,t>0?(o+256)/t:o/t)
+   }
+   if(hi<=lo)return
+   const periodo=tira+espacio,ex=dz*g*.5,ez=-dx*g*.5
+   for(let u=tira?ini+Math.floor((lo-ini)/periodo)*periodo:lo;u<hi;u+=periodo||s.l+1){
+    const q=max(lo,u),r=tira?min(u+tira,hi):hi
+    if(r<=q)continue
+    const left=x+dx*q,right=x+dx*r,v=z+dz*q,w=z+dz*r,k=pos.length/3
+    pos.push(left+ex,.009,v+ez,left-ex,.009,v-ez,right-ex,.009,w-ez,right+ex,.009,w+ez)
+    for(let c=0;c<4;c++)col.push(color.r,color.g,color.b)
+    ix.push(k,k+1,k+2,k,k+2,k+3)
+   }
+  }
+  for(const lado of [-1,1])franja(lado*(mitad-.28),pista?.75:.145,lado<0&&s.flags&1?amarillo:blanco)
+  if(pista){
+   franja(0,1,blanco,a,b,30,18)
+   for(const lado of [-1,1])franja(lado*9,2,blanco,a,b,40,240)
+  }else if(s.clase!==6){
+   for(let carril=1;carril<n;carril++){
+    const separador=!(s.flags&1)&&carril*2===n
+    franja(carril*s.an/n-mitad,.16,separador?amarillo:blanco,a,b,separador?0:3.6,separador?0:5)
+   }
+   if(b<s.l&&s.clase>=3&&!(s.flags&4)&&s.l>18){
+    for(let u=-mitad+.54;u<mitad-.42;u+=.92)franja(u,.46,blanco,s.l-7.5,s.l-4.5)
+    franja(s.flags&1?0:mitad*.5,.95*(s.flags&1?s.an:mitad),blanco,s.l-9,s.l-8.62)
+   }
+  }
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(col,3))
+ geo.setIndex(ix);geo.computeVertexNormals()
+ const m=new T.Mesh(geo,pinturaVial);m.receiveShadow=true
+ return m
 }
 function textura(ctx,aniso=4){
  const t=new T.CanvasTexture(ctx.canvas)
@@ -169,7 +197,7 @@ function cielo(escena,tiempo,sol){
     crepusculo=mix(crepusculo,vec3(.021,.067,.27),smoothstep(.43,.98,h));
     co=mix(co,crepusculo,ocaso*.97);
     float a=clamp(dot(v,dir),0.,1.);
-    co+=vec3(1.,.66,.3)*(pow(a,12.)*.27+pow(a,110.)*.85+smoothstep(.99968,.9998,a)*2.)*di;
+    co+=vec3(1.,.66,.3)*(pow(a,12.)*.27+pow(a,110.)*.85+smoothstep(.99968,.9998,a)*2.)*di*(1.-ocaso);
     if(h>.008){
      vec2 uv=v.xz/(h+.055)*1.55+vec2(tiempo*.003,0.);
      float nube=fb(uv*vec2(.77,1.66))+fb(uv*3.)*.18;
@@ -238,7 +266,7 @@ export function entorno(escena,red,calidad=1){
    const tex=textura(ctx,8),mat=mg(tex),m=new T.Mesh(plano,mat)
    m.position.set(i*256+128,0,j*256+128);m.receiveShadow=true
    g.add(m);g.userData.mapa=tex;g.userData.mat=mat
-   if(nivel===2)g.add(moviles.crear(i,j,lista))
+   if(nivel===2)g.add(moviles.crear(i,j,lista),demarcacion(red.calles.get(k)||[],i,j))
   }
   if(lista.length)g.add(fachadas.crear(lista,nivel===2))
   g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
@@ -276,9 +304,11 @@ export function entorno(escena,red,calidad=1){
  function hora(h){
   const ang=(h-6)*PI/12,di=min(1,max(0,sin(ang)*3+.55))
   noche=1-di
-  const at=max(0,1-sin(ang))**3*di
+  const at=max(0,1-Math.abs(sin(ang)))**3*di
   mundo.material.uniforms.hora.value=h
+  const ocaso=min(1,max(0,(h-15)/2.5))
   mundo.material.uniforms.dir.value.set(cos(ang),max(.33,sin(ang)),.48).normalize()
+   .lerp(new T.Vector3(-.115,.30,-.98),ocaso).normalize()
   sol.color.set(0xffe6c8).lerp(new T.Color(0xff9252),at)
   sol.intensity=di*2.67;luz.intensity=.49+di*1.44
   luz.color.set(0x9084f9).lerp(new T.Color(0xc0dcff),di).lerp(new T.Color(0xb5a5ff),at*.68)
@@ -288,8 +318,16 @@ export function entorno(escena,red,calidad=1){
  }
  function bloqueo(x,z,r,y=0){
   if(red.bloqueoRibera?.(x,z,r,y))return true
+  if(x>4270&&x<5270){
+   const d=Math.abs(z-5493+(x-4770)*.012)
+   if(d<19+r){
+    if(y<1.12&&(d<2.08+r||Math.abs(d-13.95)<r+.26||d>18.71-r))return true
+    if(y<80&&Math.abs(Math.abs(x-4770)-190)<3.3+r&&d<2.3+r)return true
+    return false
+   }
+  }
   if(y<1&&red.agua(x,z))return true
-  for(const h of hitos)if(h.r&&y<(h.id==='estadio'?33:48)&&hypot(h.x-x,h.z-z)<h.r+r)return true
+  for(const h of hitos)if(h.h.userData.bloqueo?h.h.userData.bloqueo(x,z,r,y):h.r&&y<(h.id==='estadio'?33:48)&&hypot(h.x-x,h.z-z)<h.r+r)return true
   let choca=false
   celdas(x,z,126,k=>{
    const a=activos.get(k)?.userData.lista
