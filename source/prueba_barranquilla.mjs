@@ -35,7 +35,7 @@ function lienzo(){
 }
 globalThis.document={createElement:lienzo}
 const escena=new T.Scene(),cam=new T.PerspectiveCamera(),mundo=entorno(escena,red,0),trafico=crearTrafico(T,escena,red),rio=ribera(T,red)
-escena.add(rio);mundo.hora(16)
+escena.add(rio);red.bloqueoRibera=rio.userData.bloqueo;mundo.hora(16)
 const origen=red.inicio('ventana')
 assert.equal(red.cerca(origen.x,origen.z).s.nombre,'Avenida Circunvalar')
 const nodos=new Map()
@@ -61,7 +61,7 @@ for(const [id] of lugares){
  assert.ok(trafico.autos.some(a=>a.activo),id)
 }
 assert.equal(rutas,lugares.length)
-for(const [x,z] of [[2480,2211],[-5352.19,-3841.63]]){
+for(const [x,z] of [[376.89,-2593.21],[2480,2211],[-5352.19,-3841.63]]){
  mundo.actualizar({x,z,y:0},cam,.016,true)
  assert.ok(!mundo.bloqueo(x,z,.7),'Inicio a pie bloqueado en '+x)
 }
@@ -69,6 +69,11 @@ assert.ok(mundo.bloqueo(-3019,-1457,.6),'Buenavista I')
 assert.ok(mundo.bloqueo(-3119.1,-1513.6,.6),'Buenavista II')
 assert.ok(!mundo.bloqueo(-3047.3,-1522.6,1,0),'Paso bajo el puente')
 assert.ok(mundo.bloqueo(-3047.3,-1522.6,1,10),'Puente comercial')
+assert.ok(mundo.bloqueo(-3060,-1720,.6),'Mallplaza')
+assert.ok(!mundo.bloqueo(-3070,-1644,1),'Calzada bajo la pasarela de la 53')
+assert.ok(mundo.bloqueo(-3070,-1644,1,11),'Puente peatonal de la 53')
+assert.ok(mundo.bloqueo(-2259.6,-1025.5,.6),'Viva')
+assert.ok(mundo.bloqueo(1248,1157.7,.6),'Portal del Prado')
 const perfil={dinero:0},fotos=postales(red,perfil,()=>{})
 for(const [id] of lugares){
  const q={...red.inicio(id),y:0}

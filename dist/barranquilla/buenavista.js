@@ -31,7 +31,7 @@ function plantas(){
  uno[1][1]-=1.7;uno[2][1]-=1.7;uno[30][0]-=2;uno[31][0]-=2
  return [uno,dos,puente]
 }
-function textura(T,w,h,pintar){
+export function textura(T,w,h,pintar){
  if(typeof document==='undefined')return null
  const lienzo=document.createElement('canvas')
  lienzo.width=w;lienzo.height=h
@@ -64,7 +64,7 @@ function acabados(T){
  const led=mate();led.emissive.setHex(0xffecc7)
  return {base:mate(),led,vidrio,ladrillo,marca}
 }
-function taller(T,grupo,mats){
+export function taller(T,grupo,mats){
  const lotes=new Map(),tintas=new Map()
  function cara(color,puntos,tipo='base',uv){
   if(!lotes.has(tipo))lotes.set(tipo,{p:[],c:[],i:[],u:[]})
@@ -105,7 +105,7 @@ function taller(T,grupo,mats){
    if(u.length)g.setAttribute('uv',new T.Float32BufferAttribute(u,2))
    g.setIndex(i);g.computeVertexNormals();g.computeBoundingSphere()
    const m=new T.Mesh(g,mats[tipo])
-   m.name='Buenavista · '+tipo
+   m.name=grupo.name+' · '+tipo
    m.castShadow=tipo==='base'||tipo==='ladrillo';m.receiveShadow=true;grupo.add(m)
   }
   lotes.clear()
@@ -232,7 +232,7 @@ function conectar(t,poly){
   }
  }
 }
-function obstaculo(poly,bajo,alto){
+export function obstaculo(poly,bajo,alto){
  const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1])
  const x0=min(...xs),x1=max(...xs),z0=min(...zs),z1=max(...zs)
  return (x,z,r,y)=>{

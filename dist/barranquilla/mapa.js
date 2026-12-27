@@ -109,25 +109,51 @@ export function mapa(red,p,viajar,marcar){
   }
  }
  busca.oninput=buscar
- function zoom(m){escala=Math.max(.03,Math.min(5,escala*m));pintar()}
+ function zoom(m){escala=Math.max(.012,Math.min(5,escala*m));pintar()}
  for(const b of document.querySelectorAll('[data-zoom]'))b.onclick=()=>zoom(+b.dataset.zoom)
  atlas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.22:.82)}
- let dedo=null
- atlas.onpointerdown=e=>{atlas.setPointerCapture(e.pointerId);dedo={x:e.clientX,y:e.clientY,c:{...centro},id:e.pointerId}}
+ // El punto entre los dos dedos queda anclado al mismo lugar al hacer zoom.
+ const dedos=new Map()
+ let gesto
+ function punteros(){
+  const [a,b]=dedos.values()
+  if(!a)return
+  return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))}:a
+ }
+ function iniciar(tocar){
+  const punto=punteros()
+  gesto=punto&&{...punto,c:{...centro},escala,tocar}
+ }
+ atlas.onpointerdown=e=>{
+  if(dedos.size>=2)return
+  atlas.setPointerCapture(e.pointerId)
+  dedos.set(e.pointerId,{x:e.offsetX,y:e.offsetY})
+  iniciar(dedos.size===1)
+ }
  atlas.onpointermove=e=>{
-  if(dedo?.id!==e.pointerId)return
-  centro.x=dedo.c.x-(e.clientX-dedo.x)*1.6/escala;centro.z=dedo.c.z-(e.clientY-dedo.y)*1.6/escala
+  if(!dedos.has(e.pointerId))return
+  dedos.set(e.pointerId,{x:e.offsetX,y:e.offsetY})
+  const a=punteros(),b=gesto
+  if(b.d)escala=Math.max(.012,Math.min(5,b.escala*a.d/b.d))
+  if(Math.hypot(a.x-b.x,a.y-b.y)>=5)b.tocar=false
+  centro.x=b.c.x+1.6*((b.x-atlas.clientWidth/2)/b.escala-(a.x-atlas.clientWidth/2)/escala)
+  centro.z=b.c.z+1.6*((b.y-atlas.clientHeight/2)/b.escala-(a.y-atlas.clientHeight/2)/escala)
   pintar()
  }
- atlas.onpointercancel=()=>dedo=null
- atlas.onpointerup=e=>{
-  if(!dedo)return
-  if(Math.hypot(dedo.x-e.clientX,dedo.y-e.clientY)<5){
+ atlas.onpointerup=atlas.onpointercancel=atlas.onlostpointercapture=e=>{
+  if(!dedos.delete(e.pointerId))return
+  if(e.type==='pointerup'&&gesto.tocar&&Math.hypot(gesto.x-e.offsetX,gesto.y-e.offsetY)<5){
    const x=centro.x+(e.offsetX-atlas.clientWidth/2)*1.6/escala,z=centro.z+(e.offsetY-atlas.clientHeight/2)*1.6/escala
-   const q=cercanos.find(v=>Math.hypot(x-v.x,z-v.z)*escala<24),c=red.cerca(x,z,1,340)
+   // En la zona de Buenavista hay varias pasarelas a pocos píxeles.
+   let q,mejor=24/escala
+   for(const v of cercanos){
+    const d=Math.hypot(x-v.x,z-v.z)
+    if(d<mejor){q=v;mejor=d}
+   }
+   const c=red.cerca(x,z,1,340)
    if(q||c)seleccionar(q||{x:c.x,z:c.z,a:c.a,n:c.s.nombre||red.barrio(x,z)},false)
   }
-  dedo=null
+  iniciar(false)
  }
  function listo(q){
   if(q.id||q.a!==undefined)return q
@@ -136,6 +162,7 @@ export function mapa(red,p,viajar,marcar){
  $('#viajar').onclick=()=>viajar(listo(elegido))
  $('#marcar').onclick=()=>marcar(listo(elegido))
  function abrir(){
+  dedos.clear();gesto=null
   busca.value='';escala=Math.min(atlas.clientWidth*1.6/13200,Math.max(135,atlas.clientHeight*1.6-166)/19000)
   centro={x:-850,z:4590+71/escala}
   buscar();seleccionar(viaje||cercanos.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0],false)

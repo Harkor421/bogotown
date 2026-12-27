@@ -1,3 +1,4 @@
+import {caiman,teselas} from './caiman.js'
 // Orilla occidental del Magdalena, desde Puerta de Oro hasta el sector de La Loma.
 // Coordenadas en metros sobre la misma cartografía de OpenStreetMap que la ciudad.
 const {PI, sin, cos, hypot, abs, round, ceil, min, max} = Math
@@ -156,7 +157,7 @@ function paseo(red,o){
   faja(-.2,-.5,-.2,.17,0x8e8c83)
   faja(-.2,.17,.43,.17,0xefe3cd)
   faja(.43,.12,12.43,.12,0xffffff,'baldosa',12)
-  faja(8,.14,11.2,.14,0xffffff,'bici',12.8)
+  if(medio<367||medio>501)faja(8,.14,11.2,.14,0xffffff,'bici',12.8)
   if(medio<122.2||medio>132.8){
    faja(.05,1.23,.19,1.23,0xc0c5c4)
    faja(.19,1.23,.19,1.14,acero)
@@ -173,7 +174,7 @@ function paseo(red,o){
   for(;siguiente<total+l;siguiente+=23){
    const k=round(siguiente/23),t=(siguiente-total)/l
    const m=x+(u-x)*t,n=z+(v-z)*t
-   if(m>118&&m<141||m>529&&m<564||m>391&&m<502)continue
+   if(m>118&&m<141||m>529&&m<564||m>367&&m<502)continue
    marco(m,n,a)
    caja(0,3.22,1.05,.145,6.4,.145,acero)
    caja(0,.45,1.05,.32,.74,.32,negro)
@@ -289,53 +290,6 @@ function comercio({marco,caja,cara,aviso,suelo},x,z,a,i){
    caja(cx,.85,t*1.21,.49,.56,.08,color)
   }
  }
-}
-
-function mercado({marco,caja,cara,aviso,suelo}){
- marco(438.3,-2550.1,.64)
- suelo(0,0,105,24,.095)
- caja(0,.34,0,99,.55,18,arena)
- caja(0,2.82,0,96.5,4.55,13.95,0x5b5b4d)
- for(const s of [-1,1]){
-  for(let i=0;i<28;i++){
-   const x=-45.23+i*3.35
-   caja(x,2.73,7*s,3.18,4.09,.11,i%4===0?0x5d7770:0x304748,'cristal')
-   caja(x,4.44,7.1*s,2.61,.12,.13,0xffda8e,'luz')
-   caja(x,1.13,7.12*s,2.8,.88,.23,0xaa5f34)
-   caja(x,1.61,7.22*s,3.03,.12,.72,blanco)
-   caja(x-1.63,3.06,8.06*s,.23,5.54,.26,0x643727)
-  }
-  for(const x of [-25,14])aviso(7,x,5.17,8.62*s,12.78,1.61,s)
- }
- // Cerchas de madera y las cumbreras dentadas sobre el corredor.
- for(let k=0;k<4;k++){
-  const z=4.55*(k-2)
-  const p=(x,t)=>[x,t===1?8.05:5.79,z+t*2.275]
-  for(const s of [0,1]) {
-   cara(s?0x756d61:0xc0b4a3,[p(-49.5,s),p(49.5,s),p(49.5,s+1),p(-49.5,s+1)])
-   for(const x of [-49.5,49.5]){
-    const l=p(x,s),r=p(x,s+1)
-    cara(0x613828,[l,r,[x,r[1]-.45,r[2]],[x,l[1]-.45,l[2]]])
-   }
-  }
-  for(const x of [-49.5,49.5])cara(0x355356,[p(x,0),p(x,1),p(x,2)],'cristal')
- }
- for(let k=0;k<33;k++)caja(-48+k*3,5.65,-8.51,.15,.18,2.3,0x633b2e)
- // Cabeza de caimán del acceso sur, con dientes y mosaico triangular.
- for(const s of [-1,1]){
-  const p=(k,h)=>[s<0?49.77:51.72,5.52-k*.19+h,-10+k]
-  for(let i=0;i<20;i++){
-   const a=p(i,0),b=p(i+1,0),c=p(i+1,1.6),d=p(i,1.6)
-   cara(rojos[i%6],[a,b,c]);cara(rojos[(i+3)%6],[a,c,d])
-   cara(blanco,[a,b,[a[0],a[1]-1.25,a[2]+.45]])
-   if(s>0){
-    cara(negro,[d,c,[c[0],c[1]+.24,c[2]],[d[0],d[1]+.24,d[2]]])
-    cara(0xc39147,[c,d,[49.77,d[1],d[2]],[49.77,c[1],c[2]]])
-   }
-  }
- }
- caja(50.8,5.98,-8.5,2.4,1.28,1.29,0xffbe23)
- caja(52.04,5.98,-8.5,.1,.83,.83,negro)
 }
 
 const contorno=[[1189.2,-1779.9],[1177.4,-1750.9],[1212,-1711.3],[1226,-1766.2]]
@@ -508,11 +462,14 @@ export function ribera(T,red){
  grupo.name='Gran Malecón y río Magdalena'
  const mate=(map=null)=>new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide})
  const materiales={
+  mosaico:mate(pintar(T,1024,384,teselas)),
   base:mate(),luz:mate(),baldosa:mate(pintar(T,768,768,baldosas)),
   bici:mate(pintar(T,768,192,ciclovia)),aviso:mate(pintar(T,512,1536,carteles)),
   cristal:new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.21,metalness:.16,vertexColors:true}),
   espuma:new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true,transparent:true,opacity:.59,depthWrite:false})
  }
+ materiales.mosaico.emissiveMap=materiales.mosaico.map
+ materiales.mosaico.emissive.setHex(0xffffff)
  materiales.luz.emissive.setHex(0xfffbeb)
  materiales.luz.onBeforeCompile=shader=>{
   shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
@@ -524,14 +481,14 @@ export function ribera(T,red){
  const o=construir(T,grupo,materiales)
  paseo(red,o)
  muelle(o);o.cerrar()
- mercado(o);letras(T,o);o.cerrar()
+ caiman(T,o);letras(T,o);o.cerrar()
  pabellon(o)
  const giro=plaza(T,grupo,materiales,o)
  o.cerrar()
  const kioscos=[[294,-2669,.68],[357,-2615,.77],[582,-2419,.74],[707,-2301,.74],
   [929,-2072,.75],[1127,-1888,.77],[1326,-1714,.76],[1361,-1668,.76],[1466,-1499,.55],
   [1593,-1411,.54],[1768,-1319,.52],[1904,-1176,.91],[2062,-994,.79]]
- const solidos=[[438.3,-2550.1,.64,49.5,8.6,7.8],[546.2,-2475.6,.756,15.5,.7,3.56]]
+ const solidos=[[438.3,-2550.1,.64,50,9,8.4],[397.15,-2582.94,.64,3.5,10.7,1.46],[546.2,-2475.6,.756,15.5,.7,3.56]]
  for(const [i,[x,z,a]] of kioscos.entries()){
   const via=red.cerca(x,z,1,24)
   if(!red.agua(x,z)&&(!via||via.d>via.s.an*.5+6)){
@@ -562,10 +519,99 @@ export function ribera(T,red){
  grupo.userData.actualizar=(tiempo,noche=0)=>{
   giro.rotation.y=tiempo*.31
   navegar(tiempo)
+  materiales.mosaico.emissiveIntensity=.19+noche*.72
   materiales.luz.emissiveIntensity=.1+noche*2.1
   materiales.aviso.emissiveIntensity=.04+noche*.75
   materiales.cristal.emissiveIntensity=.012+noche*.23
  }
  grupo.userData.actualizar(0)
  return grupo
+}
+
+// Letrero de varilla y bombillas de la zona de Puerta de Oro. El corazón
+// tiene dos caras y un canto grueso, las letras dejan ver el río a través.
+function corazon(T,{caja,cara,marco}){
+ marco(335,-2660,.676)
+ const tramo=(p,q,z,d,c,tipo)=>{
+  const [x,y]=p,[u,v]=q,l=hypot(u-x,v-y)||1,a=(y-v)*d/l,b=(u-x)*d/l
+  cara(c,[[x-a,y-b,z],[u-a,v-b,z],[u+a,v+b,z],[x+a,y+b,z]],tipo)
+ }
+ const curva=(centro,r,a,b,n)=>Array.from({length:n+1},(_,i)=>{
+  const t=a+(b-a)*i/n
+  return [centro[0]+cos(t)*r,centro[1]+sin(t)*r]
+ })
+ const trazo=p=>{
+  for(let i=1;i<p.length;i++){
+   const a=p[i-1],b=p[i]
+   for(const z of [-.207,.207]){
+    tramo(a,b,z,.063,blanco)
+    tramo(a,b,z*1.06,.027,0xd1ecff,'luz')
+   }
+   const n=ceil(hypot(a[0]-b[0],a[1]-b[1])/.21)
+   for(let j=0;j<n;j++){
+    const x=a[0]+(b[0]-a[0])*j/n,y=a[1]+(b[1]-a[1])*j/n
+    cara(0xbecaca,[[x-.014,y,-.21],[x+.014,y,-.21],[x+.014,y,.21],[x-.014,y,.21]])
+    cara(blanco,[[x,y-.01,-.21],[x,y+.01,-.21],[x,y+.01,.21],[x,y-.01,.21]])
+   }
+  }
+ }
+ caja(0,.187,0,15.1,.147,.88,0xaea391)
+ trazo([[-7.42,.26],[-5.83,.26],[-5.83,.63],[-6.41,.63],[-6.41,3.18],[-5.83,3.18],[-5.83,3.57],
+  [-7.42,3.57],[-7.42,3.18],[-6.86,3.18],[-6.86,.63],[-7.42,.63],[-7.42,.26]])
+ trazo([[-1.16,3.57],...curva([.25,2.7],.87,PI/2,-PI/2,10),...curva([.25,1.04],.78,PI/2,-PI/2,10),[-1.16,.26],[-1.16,3.57]])
+ for(const h of [1.04,2.7])trazo([[-.71,h+.44],...curva([.21,h],.44,PI/2,-PI/2,8),[-.71,h-.44],[-.71,h+.44]])
+ trazo([[1.31,.26],[2.61,3.57],[3.07,3.57],[4.4,.26],[3.89,.26],[3.5,1.19],[2.22,1.19],[1.84,.26],[1.31,.26]])
+ trazo([[2.37,1.61],[2.83,2.84],[3.32,1.61],[2.37,1.61]])
+ for(const r of [1.18,1.62])trazo(curva([6,1.91],r,0,tau,28))
+ trazo([[6.17,1.49],[7.43,.29],[7.02,.23],[5.95,1.29],[6.17,1.49]])
+ const vertices=[]
+ for(let j=0;j<48;j++){
+  const a=j*tau/48,x=-3.54+1.8*sin(a)**3,y=2.23+.113*(13*cos(a)-5*cos(a*2)-2*cos(3*a)-cos(4*a))
+  vertices.push(new T.Vector2(x,y))
+ }
+ for(const t of T.ShapeUtils.triangulateShape(vertices,[]))for(const z of [-.24,.24]){
+  cara(0xe01637,t.map(i=>[vertices[i].x,vertices[i].y,z]),'luz')
+ }
+ for(let i=0;i<48;i++){
+  const a=vertices[i],b=vertices[(i+1)%48]
+  cara(0xaa1836,[[a.x,a.y,-.24],[b.x,b.y,-.24],[b.x,b.y,.24],[a.x,a.y,.24]])
+  tramo([a.x,a.y],[b.x,b.y],.25,.033,0xff6531,'luz')
+ }
+}
+
+// Cancha de arena de la zona deportiva y lomas de juego del Sector Nativo.
+function recreacion({marco,caja,cara}){
+ marco(1005,-1983,-.3)
+ caja(0,.09,0,15.6,.18,25.5,0xeecf98)
+ for(const s of [-1,1]){
+  caja(s*4,.2,0,.083,.04,16.06,0x1267b2)
+  caja(0,.2,s*8,8,.04,.083,0x1267b2)
+  caja(s*4.86,1.43,0,.16,2.61,.16,0x176e9d)
+  caja(s*4.86,.81,0,.41,1.27,.41,0xf9a128)
+  caja(s*7.86,.23,0,.27,.41,25.71,arena)
+  caja(0,.23,s*12.8,15.7,.41,.27,arena)
+ }
+ for(let j=0;j<7;j++){
+  const y=1.63+j*.16
+  caja(0,y,0,9.77,j===6?.088:.021,.025,j===6?blanco:negro)
+ }
+ for(let j=-22;j<=22;j++)cara(negro,[[j*.21,1.63,0],[j*.21+.021,1.63,0],[j*.21+.021,2.6,0],[j*.21,2.6,0]])
+ for(const [x,z,giro] of [[1104,-1856,.59],[1143,-1836,-1.85]]){
+  marco(x,z,giro)
+  const n=30,pared=(i,r,h)=>[r*cos(i*tau/n),h,r*sin(i*tau/n)]
+  for(let j=0;j<n;j++)for(const [r,h,R,H,c] of [[10,.08,8,.15,0x679950],[8,.15,4.2,2.8,0x82ab44],[4.2,2.8,2.9,3.19,0x77a840],[2.9,3.19,0,3.19,0x65963a]]){
+   cara(c,[pared(j,r,h),pared(j+1,r,h),pared(j+1,R,H),pared(j,R,H)])
+  }
+  // Tubo con anillos de unión y pendiente suavizada en la salida.
+  const seccion=(i,j,r)=>[2.79+6.25*i/14,4.03-3.13*(.5-.5*cos(i*PI/14))+r*cos(j*PI/6),r*sin(j*PI/6)]
+  for(let i=0;i<14;i++)for(let j=0;j<12;j++){
+   const r=i%3===0?.87:.82
+   cara(i%3?0x13a694:0x087869,[seccion(i,j,r),seccion(i,j+1,r),seccion(i+1,j+1,r),seccion(i+1,j,r)])
+  }
+  for(const s of [-1,1]){
+   caja(2.73,4.01,s*.88,.15,1.95,.15,0xf1be4d)
+   for(let k=0;k<15;k++)caja(-3.05-.36*k,3.12-.2*k,s*.83,.27,.52,.28,k%3?0x955637:0xf5bd46)
+  }
+  caja(2.83,5.03,0,1.91,.15,2.12,0x139f86)
+ }
 }

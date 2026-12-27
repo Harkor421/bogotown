@@ -5,6 +5,9 @@ import {plan} from '../planificador.js'
 import {R} from '../nivelGrafico.js'
 import {crearFachadas} from './fachadas.js'
 import {buenavista} from './buenavista.js'
+import {mallplaza} from './mallplaza.js'
+import {viva} from './viva.js'
+import {portal} from './portal.js'
 import {prado} from './prado.js'
 import {mallorquin} from './mallorquin.js'
 import {andenes} from './pasajero.js'
@@ -230,7 +233,7 @@ export function entorno(escena,red,calidad=1){
  const lejos=new T.Mesh(plano,mg(textura(horizonte)));lejos.scale.setScalar(108)
  lejos.position.set(1024,-.075,2816);escena.add(lejos)
  const hitos=lugares.filter(l=>l.length>=6).map(([id,,x,z,a,r])=>{
-  const propio={buenavista,prado,mallorquin}[id]
+  const propio={buenavista,prado,mallorquin,mallplaza,viva,portal}[id]
   const h=propio?propio(T,red):crearHito(T,id)
   if(!propio){h.rotation.y=a;h.position.set(x,0,z)}
   escena.add(h)

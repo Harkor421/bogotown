@@ -1,3 +1,5 @@
+import {esViva} from './viva.js'
+import {esPortal} from './portal.js'
 // Origen 11° N, 74.8° O. +x al oriente, +z al sur, distancias en metros.
 export const limites=[-9650,-8620,7800,14000]
 export const lugares=[
@@ -8,8 +10,12 @@ export const lugares=[
  ['estadio','Estadio Metropolitano',-56,8081,0,105,[118,8279]],
  ['puente','Puente Pumarejo',4770,5493,.012,0,[4250,5509]],
  ['aduana','Antigua Aduana',2284,1244,-.75,32,[2232.3,1359.8]],
- ['malecon','Gran Malecón',539.4,-2443.4],['prado','Hotel El Prado',6,173,.231,12,[10.1,203.8]],['abajo','Museo del Carnaval',1346.2,791.9,-2.936,14,[1312,772.2]],
- ['buenavista','Buenavista',-3047.3,-1522.6,0,1,[-3005,-1616]],['san-nicolas','Plaza de San Nicolás',2409.1,2196.3,1.369,14,[2543,2227]],['estacion','Estación Joe Arroyo',-849.3,586.3,-.527,7.8,[-913.2,655.9]],
+ ['malecon','Gran Malecón',399.35,-2583.74],['prado','Hotel El Prado',6,173,.231,12,[10.1,203.8]],['abajo','Museo del Carnaval',1346.2,791.9,-2.936,14,[1312,772.2]],
+ ['buenavista','Buenavista',-3047.3,-1522.6,0,1,[-3005,-1616]],
+ ['mallplaza','Mallplaza Buenavista',-3001.8,-1641.7,0,7,[-2958.5,-1568.3]],
+ ['viva','Centro Comercial Viva',-2399,-905.9,0,16,[-2457.8,-859.17]],
+ ['portal','Portal del Prado',1219.55,1057.6,-2.21,20,[1186.4,1030]],
+ ['san-nicolas','Plaza de San Nicolás',2409.1,2196.3,1.369,14,[2543,2227]],['estacion','Estación Joe Arroyo',-849.3,586.3,-.527,7.8,[-913.2,655.9]],
  ['zoo','Zoológico de Barranquilla',147.6,-1257.7,-2.21,5,[119,-1248]],['romelio','Estadio Romelio Martínez',-742.8,685.2,.149,54,[-658.5,731.9]],
  ['mallorquin','Ecoparque Ciénaga de Mallorquín',-5352.19,-3841.63,0,0,[-4737.7,-3504.3]],['pista','Aeropuerto Ernesto Cortissoz',1264,13187]
 ]
@@ -68,6 +74,8 @@ export function lotes(m,lejos=false){
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
   // Sustituimos únicamente los bloques genéricos que cubrían modelos propios.
+  if(esViva(x,z)||esPortal(x,z))continue
+  if(Math.abs(x+3066.2)+Math.abs(z+1709.9)<1||Math.abs(x+3066.7)+Math.abs(z+1646.4)<1)continue
   if(Math.abs(x+3019)+Math.abs(z+1457)<1||Math.abs(x+3119.1)+Math.abs(z+1513.6)<1||
      Math.abs(x+3047.3)+Math.abs(z+1522.6)<1)continue
   if(Math.abs(x+15.3)+Math.abs(z-122.7)<1||Math.abs(x+3.7)+Math.abs(z-102.1)<1)continue

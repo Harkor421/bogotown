@@ -106,7 +106,8 @@ async function iniciar(){
  }
  function tamano(){
   render.setPixelRatio(min(devicePixelRatio,[1,1.55,2][calidad])*R.vista)
-  render.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+  render.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight
+  cam.fov=59+13*acotar((1-cam.aspect)*2.4,0,1);cam.updateProjectionMatrix()
   if(modo==='mapa')atlas.pintar()
  }
  const regla=ritmo(tamano,null)
@@ -131,6 +132,7 @@ async function iniciar(){
    auto=crearVehiculo(T,tipo,perfil.color);escena.add(auto)
   }
   p.cuerpo=p.a;p.color=tipo==='pie'?perfil.ropa:perfil.color
+  $('#acciones [data-accion=KeyE] use').setAttribute('href','#s-puerta')
   cuerpo.visible=tipo==='pie';$('#puerta').textContent=tr(tipo==='pie'?'Subir':'Bajarse')
   enfocar()
  }
@@ -147,6 +149,10 @@ async function iniciar(){
  }
  function aparecer(q,tipo){
   if(q.id==='san-nicolas')colocar({x:2480,z:2211,a:-1.37},'pie')
+  else if(q.id==='malecon'){
+   colocar({x:376.89,z:-2593.21,a:1.97},'pie')
+   elevacion=-.12;camara=0
+  }
   else if(q.id==='mallorquin')colocar({x:-5352.19,z:-3841.63,a:.5944},'pie')
   else colocar(q,q.id==='pista'?'avion':tipo)
   mirarHito(q.id)
@@ -164,7 +170,7 @@ async function iniciar(){
   const ang=Math.atan2(h[2]-p.x,p.z-h[3])
   if(p.tipo==='pie')p.a=p.cuerpo=ang
   orbita=acortar(ang-p.a);libre=.5
-  if(['prado','buenavista','abajo','romelio','estacion','san-nicolas','rueda','estadio','catedral','aduana','aleta'].includes(id)){
+  if(['prado','buenavista','portal','mallplaza','viva','abajo','romelio','estacion','san-nicolas','rueda','estadio','catedral','aduana','aleta'].includes(id)){
    elevacion=-.126
    if(id==='abajo')camara=0
    if(id==='san-nicolas')elevacion=-.15
@@ -193,7 +199,7 @@ async function iniciar(){
   if(p.tipo==='pie'){
    if(!estacionado||cercaDe(p,estacionado)>9){
     vecino=peatonCercano()
-    abrir(vecino?'vecino':'garaje');return
+    abrir(vecino?'vecino':'album');return
    }
    Object.assign(p,estacionado);estacionado=null;cuerpo.visible=false;enfocar()
    $('#puerta').textContent=tr('Bajarse')
@@ -369,6 +375,8 @@ async function iniciar(){
   if(panorama&&!tactil.mirando)orbita+=dt*.08
   const a=p.a+orbita,primera=camara===2&&!panorama
   let l=panorama?132:primera?0:pie?4.1:avion?18:bus?15.5:8.2
+  // En vertical la botonera reserva el tercio inferior de la pantalla.
+  if(!panorama&&cam.aspect<1)l*=1+.24*acotar((1-cam.aspect)*2.4,0,1)
   if(camara===1&&!panorama)l*=1.64
   const h=pie?1.6:bus?2.45:avion?1.83:p.tipo==='auto'?1.31:1.54
   const altura=panorama?92:primera?h:pie?2.08:avion?5:bus?6:3.04
@@ -426,8 +434,11 @@ async function iniciar(){
    if((ciclo+=dt)>.07){
     ciclo=0;actualizarDestino()
     if(p.tipo==='pie'){
-     const accion=estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Garaje'
-     if($('#puerta').textContent!==tr(accion))$('#puerta').textContent=tr(accion)
+     const accion=estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Postales'
+     if($('#puerta').textContent!==tr(accion)){
+      $('#puerta').textContent=tr(accion)
+      $('#acciones [data-accion=KeyE] use').setAttribute('href',accion==='Postales'?'#s-camara':'#s-puerta')
+     }
     }
     const km=Math.round(abs(p.v)*3.6)
     $('#km').textContent=km;$('#arco').style.strokeDasharray=Math.min(100,2+km/(p.tipo==='pie'?.3:p.tipo==='bici'?.5:p.tipo==='avion'?3:1.65))+' 100'
