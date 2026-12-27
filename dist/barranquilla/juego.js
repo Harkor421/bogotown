@@ -1,0 +1,341 @@
+import * as T from '../three.module.min.js'
+import {tr,traducirPagina,idioma} from '../idioma.js'
+import {plan} from '../planificador.js'
+import {ritmo,R} from '../nivelGrafico.js'
+import {cargar,lugares} from './geografia.js'
+import {entorno} from './entorno.js'
+import {crearVehiculo,crearPersona} from './vehiculos.js'
+import {crearTrafico} from './trafico.js'
+import {mapa,distancia} from './mapa.js'
+import {acotar,acortar,mover,efectos,cercaDe} from './dinamica.js'
+import {ribera} from './ribera.js'
+import {crearSala} from './sala.js'
+
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s)
+const {sin,cos,PI,hypot,abs,max,min}=Math
+const parametros=new URLSearchParams(location.search)
+const nombres={taxi:'Taxi',auto:'Deportivo',moto:'Moto',bici:'Bicicleta',bus:'Transmetro',avion:'Avioneta',pie:'A pie'}
+const fmt=v=>'$ '+Math.round(v).toLocaleString('es-CO'),reloj=v=>String(Math.floor(v)).padStart(2,'0')+':'+String(Math.round(v*60)%60).padStart(2,'0')
+const vista=$('#vista'),detalle=$('#detalle'),aviso=$('#aviso'),modal=$('#modal')
+let ocultar
+function avisar(s){
+ aviso.textContent=s;aviso.hidden=false;clearTimeout(ocultar);ocultar=setTimeout(()=>aviso.hidden=true,3100)
+}
+async function iniciar(){
+ traducirPagina()
+ const escena=new T.Scene(),cam=new T.PerspectiveCamera(59,1,.13,10000)
+ const render=new T.WebGLRenderer({canvas:vista,antialias:true,powerPreference:'high-performance'})
+ render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
+ const movil=matchMedia('(pointer:coarse)').matches
+ let calidad=movil?0:1
+ const guardar='baq.brisa.1'
+ let perfil={dinero:0,hora:16.5,color:0xff4f23,ropa:0x00a892,calidad,casa:null,viajes:0}
+ try{const o=JSON.parse(localStorage.getItem(guardar));if(o)Object.assign(perfil,o)}catch{}
+ const salvar=()=>{try{localStorage.setItem(guardar,JSON.stringify(perfil))}catch{}}
+ calidad=perfil.calidad;$('#calidad').value=calidad
+ const red=await cargar(v=>$('progress').value=v)
+ const mundo=entorno(escena,red,calidad),trafico=crearTrafico(T,escena,red),sonido=efectos()
+ const rio=ribera(T,red);escena.add(rio)
+ const p={x:0,z:0,a:0,v:0,y:0,giro:0,tipo:'taxi',salto:0,inclinacion:0,cabeceo:0,cuerpo:0}
+ const sala=crearSala(T,escena,p,avisar),k=Object.create(null)
+ const persona=()=>crearPersona(T,perfil.ropa)
+ let cuerpo=persona(),auto,estacionado=null,camara=0,orbita=0,elevacion=.05,tiempo=0,libre=0,modo='',mision=null,fase=0,panorama=false
+ escena.add(cuerpo)
+ const sombra=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-PI/2),new T.MeshBasicMaterial({color:0x090f1b,transparent:true,opacity:.35,depthWrite:false}))
+ const lienzo=document.createElement('canvas');lienzo.width=lienzo.height=96
+ const g=lienzo.getContext('2d'),gr=g.createRadialGradient(48,48,18,48,48,48)
+ gr.addColorStop(0,'#fff');gr.addColorStop(1,'#fff0');g.fillStyle=gr;g.fillRect(0,0,96,96)
+ sombra.material.map=new T.CanvasTexture(lienzo);escena.add(sombra)
+ const faros=new T.SpotLight(0xffedbb,0,50,.54,.62,1.25)
+ escena.add(faros,faros.target)
+ const anillo=new T.Mesh(new T.TorusGeometry(3.8,.13,7,60),new T.MeshBasicMaterial({color:0xffcb3c}))
+ anillo.rotation.x=PI*.5;anillo.visible=false;escena.add(anillo)
+ const puntero=new T.Mesh(new T.ConeGeometry(.67,1.55,6),anillo.material);puntero.rotation.z=PI;anillo.add(puntero)
+ const atlas=mapa(red,p,viajar,marcar)
+ function tamano(){
+  render.setPixelRatio(min(devicePixelRatio,[1,1.55,2][calidad])*R.vista)
+  render.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+  if(modo==='mapa')atlas.pintar()
+ }
+ const regla=ritmo(tamano,null)
+ tamano();addEventListener('resize',tamano)
+ function luz(){
+  const h=perfil.hora
+  $('#reloj').textContent=$('#horaValor').textContent=reloj(h);$('#hora').value=h
+  mundo.hora(h)
+ }
+ luz()
+ $('#hora').oninput=e=>{perfil.hora=+e.target.value;luz();salvar()}
+ $('#calidad').onchange=e=>{perfil.calidad=calidad=+e.target.value;mundo.calidad(calidad);mundo.actualizar(p,cam,0,true);tamano();salvar()}
+ function enfocar(){
+  orbita=0;libre=0;elevacion=.05;panorama=false;camara=0
+ }
+ function montar(tipo){
+  if(auto)escena.remove(auto)
+  estacionado=null;auto=null;p.tipo=tipo;p.v=p.y=p.giro=p.salto=p.inclinacion=p.cabeceo=0
+  if(tipo!=='pie'){
+   auto=crearVehiculo(T,tipo,perfil.color);escena.add(auto)
+  }
+  p.cuerpo=p.a;p.color=tipo==='pie'?perfil.ropa:perfil.color
+  cuerpo.visible=tipo==='pie';$('#puerta').textContent=tr(tipo==='pie'?'Subir':'Bajarse')
+  enfocar()
+ }
+ function colocar(q,tipo){
+  Object.assign(p,{x:q.x,z:q.z,a:q.a||0})
+  montar(tipo);mundo.actualizar(p,cam,0,true)
+  if(mundo.bloqueo(p.x,p.z,.7)){
+   for(let i=2;i<60;i+=2){
+    const c=red.cerca(q.x+i*sin(i),q.z+i*cos(i),1,40)
+    if(c&&!mundo.bloqueo(c.x,c.z,.9)){Object.assign(p,{x:c.x,z:c.z,a:c.a});break}
+   }
+  }
+  trafico.actualizar(.01,p)
+ }
+ function viajar(q){
+  if(!q){avisar(tr('No hay vía cerca'));return}
+  if(mision){cerrar();avisar(tr('Termina o cancela el trabajo para viajar'));return}
+  colocar(q,q.id==='pista'?'avion':p.tipo==='avion'?'taxi':p.tipo)
+  atlas.fijar(null);cerrar();avisar(q.n||q.nombre||red.barrio(p.x,p.z))
+ }
+ function marcar(q){
+  if(mision){cerrar();return avisar(tr('Ya tienes un trabajo activo'))}
+  cerrar();atlas.fijar(q,p.tipo==='pie')
+  avisar(q?tr('Destino marcado'):tr('No hay vía cerca'))
+ }
+ function sacar(tipo){
+  if(mision)return avisar(tr('Termina o cancela el trabajo para cambiar de vehículo'))
+  if(tipo==='avion')colocar(red.inicio('pista'),tipo)
+  else if(p.tipo==='avion'&&p.y>2)return avisar(tr('Aterriza primero'))
+  else{
+   const c=red.cerca(p.x,p.z,1,250)
+   if(c&&c.d>c.s.an*.45&&tipo!=='pie')Object.assign(p,{x:c.x,z:c.z,a:c.a})
+   montar(tipo)
+  }
+  cerrar();avisar(tr(nombres[tipo]))
+ }
+ function puerta(){
+  if(p.tipo==='pie'){
+   if(!estacionado||cercaDe(p,estacionado)>9){abrir('garaje');return}
+   Object.assign(p,estacionado);estacionado=null;cuerpo.visible=false;enfocar()
+   $('#puerta').textContent=tr('Bajarse')
+  }else{
+   if(p.y>2||abs(p.v)>4)return avisar(tr('Detente para bajarte'))
+   estacionado={x:p.x,z:p.z,a:p.a,tipo:p.tipo,color:p.color,v:0,y:0,giro:0}
+   p.cuerpo=p.a;p.v=0;p.y=0;p.tipo='pie';p.color=perfil.ropa;cuerpo.visible=true;enfocar()
+   for(const n of [-2.23,2.23,-3.5,3.5]){
+    const x=p.x+n*cos(p.a),z=p.z+n*sin(p.a)
+    if(!mundo.bloqueo(x,z,.4)&&!trafico.choque(x,z,.4)){p.x=x;p.z=z;break}
+   }
+   $('#puerta').textContent=tr('Subir')
+  }
+ }
+ function trabajo(){
+  if(mision){abrir('trabajo');return}
+  if(p.tipo==='pie'||p.tipo==='avion')return avisar(tr('Escoge un vehículo terrestre en el garaje'))
+  const metas=lugares.slice(0,-1).map(([id,n])=>({...red.inicio(id),id,n})).filter(q=>cercaDe(p,q)>300).sort((a,b)=>cercaDe(a,p)-cercaDe(b,p))
+  const q=metas[perfil.viajes%min(metas.length,3)]
+  mision={tipo:p.tipo,n:p.tipo==='taxi'?tr('Pasajero'):p.tipo==='bus'?tr('Servicio'):tr('Domicilio'),valor:Math.round(45+cercaDe(p,q)*.023)*100}
+  atlas.fijar(q);avisar(mision.n+' · '+q.n)
+ }
+ function cancelar(){
+  mision=null;atlas.fijar(null);cerrar()
+ }
+ function actualizarDestino(){
+  const v=atlas.destino,b=$('#encargo')
+  b.hidden=!v;anillo.visible=!!v
+  if(!v)return
+  const d=cercaDe(v,p)
+  b.textContent=(mision?mision.n+' · ':'')+v.n+'   '+distancia(d)+(mision?'   '+fmt(mision.valor):'')
+  anillo.position.set(v.x,.21,v.z)
+  puntero.position.z=-3.8+.45*sin(3*tiempo);puntero.rotation.x=-PI*.5
+  if(d<14&&p.y<3&&(!mision||p.tipo===mision.tipo&&abs(p.v)<3)){
+   if(mision){perfil.dinero+=mision.valor;perfil.viajes++;salvar();avisar(tr('Ganaste {plata}',{plata:fmt(mision.valor)}))}
+   else avisar(tr('Llegaste a tu destino'))
+   cancelar()
+  }
+ }
+ $('#encargo').onclick=()=>mision?abrir('trabajo'):cancelar()
+ function limpiar(){for(const n in k)k[n]=0}
+ function cerrar(){
+  modo='';modal.hidden=true;$('#hud').hidden=false;limpiar();vista.focus()
+ }
+ function boton(padre,n,fn){
+  const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=fn;padre.append(b);return b
+ }
+ function texto(n){const d=document.createElement('p');d.textContent=n;detalle.append(d)}
+ function abrir(nombre){
+  limpiar();modo=nombre;modal.hidden=false;$('#hud').hidden=true;$('#mapa').hidden=modo!=='mapa'
+  $('#pausa').hidden=modo==='mapa';$('#opciones').hidden=modo!=='pausa';detalle.hidden=modo==='pausa'
+  if(modo==='mapa'){atlas.abrir();return}
+  const titulos={pausa:'Pausa',garaje:'Garaje',controles:'Controles',trabajo:'Trabajo',casa:'Mi casa',sala:'Sala'}
+  $('#titulo').textContent=tr(titulos[modo]);detalle.replaceChildren()
+  const op=document.createElement('div');op.className='op';detalle.append(op)
+  if(modo==='garaje'){
+   for(const [id,n] of Object.entries(nombres))boton(op,tr(n),()=>sacar(id)).setAttribute('aria-pressed',p.tipo===id)
+   const colores=document.createElement('div');colores.className='op'
+   texto(tr('Pintura del deportivo'));detalle.append(colores)
+   for(const c of [0xf24918,0x0660a4,0x182027,0xebebe4]){const b=boton(colores,'',()=>{perfil.color=c;salvar();sacar('auto')});b.style.background='#'+c.toString(16).padStart(6,'0');b.setAttribute('aria-label',tr('Pintura del deportivo'))}
+  }
+  if(modo==='trabajo'&&mision){
+   texto(mision.n+' · '+atlas.destino.n+' · '+fmt(mision.valor))
+   texto(tr('Detente en el círculo con el vehículo del encargo.'))
+   boton(op,tr('Mapa'),()=>abrir('mapa'));boton(op,tr('Cancelar trabajo'),cancelar)
+  }
+  if(modo==='controles'){
+   for(const [tecla,n] of [['WASD','Caminar o conducir'],['Shift','Correr'],['Espacio','Saltar o frenar'],['E','Subir o bajar'],['C / V','Cámara y panorámica'],['G / T','Mapa y garaje'],['K / P','Trabajo y casa'],['L / Enter','Sala y chat'],['M / B','Sonido y pito'],['Q / Z','Subir o bajar en vuelo'],['R','Volver a la vía'],['Esc','Pausa']]){
+    const row=document.createElement('label'),key=document.createElement('kbd');key.textContent=tr(tecla);row.textContent=tr(n);row.append(key);detalle.append(row)
+   }
+   texto(tr('Arrastra para mirar alrededor.'))
+  }
+  if(modo==='casa'){
+   if(perfil.casa){
+    boton(op,tr('Ir a casa'),()=>viajar(perfil.casa));boton(op,tr('Cambiar camiseta'),()=>{
+     perfil.ropa=perfil.ropa===0x00a892?0xff4829:perfil.ropa===0xff4829?0x27498f:0x00a892
+     escena.remove(cuerpo);cuerpo=persona();escena.add(cuerpo);cuerpo.visible=p.tipo==='pie';salvar();cerrar()
+    });texto(perfil.casa.n)
+   }else{
+    texto(tr('Fija tu casa cerca de tu ubicación y desbloquea el cambio de camiseta.'))
+    boton(op,tr('Comprar')+' · '+fmt(15000),()=>{
+     if(perfil.dinero<15000){texto(tr('Completa más trabajos para comprar tu casa.'));return}
+     const c=red.cerca(p.x,p.z,2,220)
+     if(!c||p.y>1)return texto(tr('No hay vía cerca'))
+     perfil.casa={x:c.x,z:c.z,a:c.a,n:red.barrio(c.x,c.z)};perfil.dinero-=15000;salvar();abrir('casa')
+    })
+   }
+  }
+  if(modo==='sala')sala.menu(detalle)
+  if(modo!=='pausa')boton(detalle,tr('Volver al juego'),cerrar).className='ancho primario'
+ }
+ function accion(c){
+  if(c==='Escape'){modo?cerrar():abrir('pausa');return}
+  if(c==='KeyG'){modo==='mapa'?cerrar():abrir('mapa');return}
+  if(c==='KeyH'||c==='KeyT'||c==='KeyP'||c==='KeyL')return abrir(({KeyH:'controles',KeyT:'garaje',KeyP:'casa',KeyL:'sala'})[c])
+  if(c==='KeyR'){
+   if(p.tipo==='avion'){colocar(red.inicio('pista'),'avion')}
+   else{
+    const q=red.cerca(p.x,p.z,2,500)
+    if(q)colocar(q,p.tipo)
+    else if(!mision)colocar(red.inicio('ventana'),p.tipo)
+   }
+   cerrar();return
+  }
+  if(modo)return
+  if(c==='KeyC'){camara=(camara+1)%3;orbita=0;panorama=false}
+  if(c==='KeyE')puerta()
+  if(c==='KeyK')trabajo()
+  if(c==='KeyV'){panorama=!panorama;orbita=0}
+  if(c==='KeyM')$('#audio').setAttribute('href',sonido.alternar()?'#s-sonido':'#s-silencio')
+  if(c==='KeyB')sonido.pito(p.tipo)
+  if(c==='Enter'){limpiar();sala.chat()}
+ }
+ for(const b of $$('[data-accion]'))b.onclick=()=>accion(b.dataset.accion)
+ document.onkeydown=e=>{
+  if(sala.escribiendo||e.isComposing)return
+  if(e.target.matches('input,textarea,select')&&e.code!=='Escape')return
+  if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(e.code==='Space'||e.code==='Enter'&&!modo||e.code.startsWith('Arrow'))e.preventDefault()
+  k[e.code]=1;if(!e.repeat)accion(e.code)
+ }
+ document.onkeyup=e=>k[e.code]=0
+ addEventListener('blur',limpiar)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)limpiar()})
+ let dedo=null
+ vista.onpointerdown=e=>{vista.setPointerCapture(e.pointerId);dedo=[e.clientX,e.clientY]}
+ vista.onpointermove=e=>{
+  if(!dedo)return
+  const d=(e.clientX-dedo[0])*.006
+  if(p.tipo==='pie'&&!panorama)p.a-=d;else orbita-=d
+  elevacion=acotar(elevacion+(e.clientY-dedo[1])*.003,-.24,.68)
+  dedo=[e.clientX,e.clientY];libre=2
+ }
+ vista.onpointerup=vista.onpointercancel=()=>dedo=null
+ for(const b of $$('[data-tecla]')){
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);k[b.dataset.tecla]=1}
+  b.onpointerup=b.onpointercancel=()=>k[b.dataset.tecla]=0
+ }
+ const pad=$('#pad')
+ pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pad.onpointermove(e)}
+ pad.onpointermove=e=>{
+  if(!pad.hasPointerCapture(e.pointerId))return
+  const r=pad.getBoundingClientRect(),x=acotar((e.clientX-r.x)/r.width*2-1,-1,1),y=acotar((e.clientY-r.y)/r.height*2-1,-1,1)
+  pad.firstElementChild.style.transform='translate('+x*28+'px,'+y*28+'px)'
+  k.KeyA=max(0,-x);k.KeyD=max(0,x)
+  if(p.tipo==='pie'){k.KeyW=max(0,-y);k.KeyS=max(0,y);k.ShiftLeft=abs(y)>.8}
+  if(p.tipo==='avion'){k.KeyQ=y<-.3;k.KeyZ=y>.3}
+ }
+ pad.onpointerup=pad.onpointercancel=()=>{
+  pad.firstElementChild.style.transform='';k.KeyA=k.KeyD=k.KeyQ=k.KeyZ=0
+  if(p.tipo==='pie')k.KeyW=k.KeyS=k.ShiftLeft=0
+ }
+ const pos=new T.Vector3(),objetivo=new T.Vector3()
+ function ubicar(dt){
+  const pie=p.tipo==='pie',avion=p.tipo==='avion',bus=p.tipo==='bus',v=abs(p.v)
+  if((libre-=dt)<0&&!dedo&&!panorama&&v>1&&!pie){orbita*=Math.exp(-dt*4);elevacion+=(.05-elevacion)*dt*3}
+  if(panorama&&!dedo)orbita+=dt*.08
+  const a=p.a+orbita,primera=camara===2&&!panorama
+  let l=panorama?132:primera?0:pie?4.1:avion?18:bus?15.5:8.2
+  if(camara===1&&!panorama)l*=1.64
+  const h=pie?1.6:bus?2.45:avion?1.83:p.tipo==='auto'?1.31:1.54
+  const altura=panorama?92:primera?h:pie?2.08:avion?5:bus?6:3.12
+  const pendiente=primera?0:Math.max(0,altura+l*(elevacion-.05)+(camara===1?3:0))
+  const f=primera?(bus?5.95:avion?2.8:pie?0:1.6):0
+  pos.set(p.x+sin(a)*(f-l),p.y+(primera?h:pendiente),p.z-cos(a)*(f-l))
+  objetivo.set(p.x+sin(a)*(primera?18:panorama?0:6),p.y+(primera?h+(.05-elevacion)*18:panorama?1:pie?1.32:bus?2.84:avion?1.74:1.58),p.z-cos(a)*(primera?18:panorama?0:6))
+  if(pie&&!primera&&!panorama){
+   for(let t=.2;t<1;t+=.12)if(mundo.bloqueo(p.x-sin(a)*l*t,p.z+cos(a)*l*t,.12,2)){
+    pos.x=p.x-sin(a)*l*(t-.14);pos.z=p.z+cos(a)*l*(t-.14);break
+   }
+  }
+  cam.position.copy(pos);cam.lookAt(objetivo)
+  if(avion)cam.rotateZ(-p.inclinacion*.35)
+  if(auto){
+   const q=estacionado||p
+   auto.visible=!primera||pie;auto.position.set(q.x,.045+q.y,q.z);auto.rotation.set(q.cabeceo||0,-q.a,avion?-p.inclinacion:0,'YXZ')
+   auto.userData.animar?.(tiempo,q.v,!!(k.Space||k.KeyS))
+  }
+  cuerpo.visible=pie&&!primera
+  if(pie){
+   cuerpo.position.set(p.x,p.y+.08,p.z);cuerpo.rotation.y=-p.cuerpo
+   fase+=dt*v*2.5;cuerpo.userData.animar(fase,v)
+  }
+  sombra.position.set(p.x,.096,p.z);sombra.rotation.y=-p.a
+  sombra.scale.set(pie?1.5:bus?4.4:avion?10:3.85,1,pie?1.3:bus?16:avion?10:7)
+  sombra.visible=p.y<4
+  faros.visible=!pie&&!avion&&(perfil.hora>=18||perfil.hora<=6)
+  if(faros.visible){faros.intensity=96;faros.position.set(p.x+sin(p.a)*2,1.1,p.z-cos(p.a)*2);faros.target.position.set(p.x+sin(p.a)*15,0,p.z-cos(p.a)*15)}
+ }
+ let antes=0,ciclo=0
+ function cuadro(t){
+  const ms=t-antes,dt=Math.min(.06,ms*.001);antes=t
+  if(!modo){
+   plan.empezar(t);regla.cuadro(ms);tiempo+=dt;plan.vuelo=p.y>35
+   let resto=dt
+   while(resto>.00001){
+    const paso=min(1/65,resto)
+    mover(p,paso,k,mundo,trafico,sonido.golpe)
+    resto-=paso
+   }
+   trafico.actualizar(dt,p);ubicar(dt);mundo.actualizar(p,cam,dt)
+   rio.userData.actualizar?.(tiempo,perfil.hora>18||perfil.hora<6?1:0)
+   sala.actualizar(dt);atlas.actualizar(dt)
+   if((ciclo+=dt)>.07){
+    ciclo=0;actualizarDestino()
+    const km=Math.round(abs(p.v)*3.6)
+    $('#km').textContent=km;$('#arco').style.strokeDasharray=Math.min(100,2+km/(p.tipo==='pie'?.3:p.tipo==='bici'?.5:p.tipo==='avion'?3:1.65))+' 100'
+    $('#dinero').textContent=fmt(perfil.dinero)
+    $('#cambio').textContent=p.v<-.15?'R':tr(nombres[p.tipo]).toUpperCase()
+   }
+   render.render(escena,cam);plan.terminar()
+  }
+  sonido.actualizar(p,modo)
+  requestAnimationFrame(cuadro)
+ }
+ const id=parametros.get('lugar')||'ventana'
+ colocar(red.inicio(id),id==='pista'?'avion':'taxi');ubicar(.01)
+ $('progress').value=100
+ render.render(escena,cam);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
+ requestAnimationFrame(cuadro)
+}
+iniciar().catch(e=>{
+ console.error(e);$('#carga').hidden=false;$('#estado').textContent=tr('No se pudo cargar la ciudad')+' · '+e.message
+})

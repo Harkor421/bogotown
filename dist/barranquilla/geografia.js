@@ -36,6 +36,7 @@ export function lotes(m,lejos=false){
   if(lejos&&h<12&&d.getUint16(k+4,true)<210)continue
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
+  if(Math.abs(x-438.3)+Math.abs(z+2550.1)<1||Math.abs(x-1200.2)+Math.abs(z+1745.8)<1)continue
   lista.push({x,z,w,d:l,h,a,tipo:tipos[d.getUint8(k+10)],semilla:((x*10|0)*73856093^(z*10|0)*19349663)>>>0})
  }
  return lista

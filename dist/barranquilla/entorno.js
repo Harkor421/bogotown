@@ -1,0 +1,296 @@
+// Texturas a escala de calle. El alpha del plano guarda agua, asfalto y tierra.
+import * as T from '../three.module.min.js'
+import {clave,celdas,lotes,lugares} from './geografia.js'
+import {plan} from '../planificador.js'
+import {R} from '../nivelGrafico.js'
+import {crearFachadas} from './fachadas.js'
+import {crearHito} from './hitos.js'
+import {mobiliario} from './mobiliario.js'
+const {sin,cos,max,min,hypot,PI}=Math
+export function lienzo(n,h=n){
+ const c=document.createElement('canvas');c.width=n;c.height=h
+ return c.getContext('2d')
+}
+const trazar=(g,p)=>{
+ g.moveTo(p[0],p[1])
+ for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1])
+ g.closePath()
+}
+function capa(g,areas){
+ const tintes=['','#317d89','#84a14e','#609355','#aca79c','#77965c']
+ for(const k of [1,5,2,4,3]){
+  g.fillStyle=tintes[k]
+  for(const {t,p} of areas)if(t===k){g.beginPath();trazar(g,p);g.fill()}
+ }
+}
+function raya(g,s,lateral=0,recorte=0){
+ const x=-s.dz*lateral,z=s.dx*lateral
+ g.moveTo(s.a.x+x+s.dx*recorte,s.a.z+z+s.dz*recorte)
+ g.lineTo(s.b.x+x-s.dx*recorte,s.b.z+z-s.dz*recorte)
+}
+function pintar(g,red,x,z,l,detalle,lista){
+ g.save()
+ const escala=g.canvas.width/l
+ g.scale(escala,escala);g.translate(-x,-z)
+ g.fillStyle='#8d9f54';g.fillRect(x,z,l,l)
+ let calles,areas
+ if(l===256){
+  const k=clave(x,z)
+  calles=red.calles.get(k)||[];areas=red.areas.get(k)||[]
+ }else{
+  calles=red.segmentos;areas=red.base.zonas.map(([t,p])=>({t,p}))
+  g.fillStyle='#7e8e51';g.fillRect(x,z,l,l)
+  for(const m of red.manzanas.values())if(m.n>5){
+   g.fillStyle=m.n>75?'#ad9f8a':'#969675';g.fillRect(m.i*256,m.j*256,256,256)
+  }
+ }
+ capa(g,areas)
+ if(l!==256)calles=calles.filter(s=>s.clase>=2)
+ else if(lista){
+  g.fillStyle='#3a382c40'
+  for(const b of lista){
+   g.save();g.translate(b.x,b.z);g.rotate(-b.a)
+   g.fillRect(-b.w/2-.8,-b.d/2-.8,b.w+1.6,b.d+1.6)
+   g.restore()
+  }
+ }
+ g.lineCap='round'
+ for(const [extra,color] of [[5.8,'#b9afa0'],[1.05,'#e3dcca'],[.55,'#373733'],[0,'#54555a']]){
+  if(l!==256&&extra)continue
+  for(const s of calles){
+   if(!s.clase&&extra!==0||s.clase>=5&&extra!==0)continue
+   g.beginPath();raya(g,s);g.lineWidth=s.an+extra
+   g.strokeStyle=s.clase===0?'#d4c7ad':s.clase>=5?'#6c6d70':color;g.stroke()
+  }
+ }
+ if(l===256){
+  // Las sendas detrás de una intersección no deben tapar el pavimento.
+  for(const s of calles)if(s.clase){
+   g.strokeStyle=s.clase>=5?'#68696c':'#55565a';g.lineWidth=s.an
+   g.beginPath();raya(g,s);g.stroke()
+  }
+ }
+ if(detalle){
+  g.lineCap='butt'
+  for(const s of calles){
+   if(s.clase<2||s.l<2)continue
+   const cruce=n=>n.salidas.filter(q=>q.clase>=2).length>2
+   const entrar=cruce(s.a)?3.8:0,salir=cruce(s.b)?3.8:0
+   if(s.l<entrar+salir+1)continue
+   g.save()
+   g.translate(s.a.x,s.a.z);g.rotate(Math.atan2(s.dz,s.dx))
+   const marca=(y,grueso,c,patron=[])=>{
+    g.strokeStyle=c;g.lineWidth=grueso;g.setLineDash(patron)
+    g.beginPath();g.moveTo(entrar,y);g.lineTo(s.l-salir,y);g.stroke()
+   }
+   const ancho=s.an*.5,carriles=max(1,Math.round(s.an/3.32))
+   for(const lado of [-1,1]){
+    marca(lado*(ancho-.28),s.clase>=5?.75:.18,lado<0&&s.flags&1?'#e7b641':'#e5dec7')
+    if(s.clase<5)marca(lado*(ancho-.08),.15,'#343434')
+   }
+   if(s.clase===5){
+    marca(0,1,'#f6f6ed',[30,18]);for(const sign of [-1,1])marca(sign*9,2,'#e5e0da',[40,240])
+   }else if(s.clase!==6){
+    for(let j=1;j<carriles;j++){
+     const doble=!(s.flags&1)&&j*2===carriles
+     marca(j*s.an/carriles-ancho,.18,doble?'#e5b348':'#f5f3de',doble?[]:[3.6,5])
+    }
+    for(let j=0;j<carriles;j++)for(const h of [-.77,.77])marca((j+.5)*s.an/carriles-ancho+h,.42,'#17192715')
+    if(salir&&s.clase>=3&&!(s.flags&4)&&s.l>18){
+     g.fillStyle='#e6e6d6'
+     for(let u=-ancho+.42;u<ancho-.42;u+=.92)g.fillRect(s.l-7.5,u,3,.46)
+     g.fillRect(s.l-9,s.flags&1?-ancho:0,.36,s.flags&1?s.an:ancho)
+    }
+   }
+   g.restore()
+  }
+ }
+ g.restore()
+}
+function textura(ctx,aniso=4){
+ const t=new T.CanvasTexture(ctx.canvas)
+ t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso
+ return t
+}
+function suelo(tiempo){
+ const g=lienzo(512),img=g.createImageData(512,512)
+ let semilla=78982
+ for(let i=0;i<img.data.length;i+=4){
+  semilla=(Math.imul(semilla,1664525)+1013904223)>>>0
+  const v=semilla>>>24
+  img.data.set([v,v,v,255],i)
+ }
+ g.putImageData(img,0,0)
+ const ruido=new T.CanvasTexture(g.canvas);ruido.wrapS=ruido.wrapT=T.RepeatWrapping;ruido.anisotropy=4
+ return function mapa(tex){
+  const m=new T.MeshLambertMaterial({map:tex})
+  m.onBeforeCompile=s=>{
+   s.uniforms.grano={value:ruido};s.uniforms.t=tiempo
+   s.vertexShader='varying vec3 sueloP;\n'+s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n sueloP=(modelMatrix*vec4(position,1.)).xyz;')
+   s.fragmentShader='varying vec3 sueloP;uniform sampler2D grano;uniform float t;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+    #include <map_fragment>
+    vec2 p=sueloP.xz;
+    float a=texture2D(grano,p*.045).r-.5;
+    float b=texture2D(grano,p*.32).r-.5;
+    float c=texture2D(grano,p*.0035).r-.5;
+    if(diffuseColor.b>diffuseColor.r*2.25&&diffuseColor.g>diffuseColor.r*2.0){
+     float w=texture2D(grano,p*vec2(.001,.024)+vec2(t*.001,t*.009)).r;
+     float brillo=smoothstep(.68,.95,w+c*.37);
+     diffuseColor.rgb=mix(vec3(.043,.225,.225),vec3(.18,.39,.40),w)+brillo*.42;
+    }else{
+     diffuseColor.rgb*=.98+.27*a+.31*b+.14*c;
+    }`)
+  }
+  return m
+ }
+}
+function cielo(escena,tiempo,sol){
+ const mat=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:false,
+  uniforms:{hora:{value:16},tiempo,dir:{value:sol.position.clone()}},
+  vertexShader:`varying vec3 pos;void main(){pos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 pos;
+   uniform float hora,tiempo;uniform vec3 dir;
+   float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+   float fb(vec2 p){
+    mat2 r=mat2(1.61,1.21,-1.21,1.61);
+    return n(p)*.5+n(p*r)*.25+n(p*r*r)*.125+n(p*r*r*r)*.07+n(p*r*r*r*r)*.045;
+   }
+   void main(){
+    vec3 v=normalize(pos);
+    float h=max(v.y,0.),di=clamp(sin((hora-6.)*.261799)*3.+.4,0.,1.);
+    float at=pow(1.-max(0.,sin((hora-6.)*.261799)),3.)*di;
+    vec3 arriba=mix(vec3(.006,.012,.05),vec3(.075,.34,.75),di);
+    vec3 abajo=mix(vec3(.045,.075,.13),vec3(.88,.87,.72),di)+at*vec3(.19,-.27,-.35);
+    vec3 co=mix(abajo,arriba,pow(h,.55));
+    float a=clamp(dot(v,dir),0.,1.);
+    co+=vec3(1.,.66,.3)*(pow(a,12.)*.27+pow(a,110.)*.85+smoothstep(.99968,.9998,a)*2.)*di;
+    if(h>.008){
+     vec2 uv=v.xz/(h+.055)*1.55+vec2(tiempo*.003,0.);
+     float nube=fb(uv)+fb(uv*3.)*.18;
+     float luz=smoothstep(.52,.79,nube);
+     co=mix(co,mix(vec3(.57,.63,.68),vec3(1.14,1.08,.95),luz)*(.11+.89*di),.88*smoothstep(.52,.69,nube)*smoothstep(.008,.12,h));
+     co+=(1.-di)*step(.9989,hash(floor(v.xz/max(h,.08)*470.)))*.34;
+    }
+    gl_FragColor=vec4(co,1.);
+    #include <colorspace_fragment>
+   }`})
+ const mesh=new T.Mesh(new T.SphereGeometry(6000,30,18),mat)
+ mesh.renderOrder=-20;mesh.frustumCulled=false;escena.add(mesh)
+ return mesh
+}
+export function entorno(escena,red,calidad=1){
+ const luz=new T.HemisphereLight(0xd3ecff,0xf2c795,1.7),sol=new T.DirectionalLight(0xffe6bf,2)
+ escena.add(luz,sol,sol.target)
+ sol.castShadow=true;sol.shadow.mapSize.set(2048,2048)
+ Object.assign(sol.shadow.camera,{left:-64,right:64,top:64,bottom:-64,near:1,far:395})
+ sol.shadow.normalBias=.035;sol.shadow.bias=-.00023;sol.shadow.radius=2
+ const tiempo={value:0},mundo=cielo(escena,tiempo,sol),mg=suelo(tiempo)
+ const plano=new T.PlaneGeometry(256,256).rotateX(-PI/2)
+ const horizonte=lienzo(3072)
+ pintar(horizonte,red,-12800,-11008,27648,false)
+ const lejos=new T.Mesh(plano,mg(textura(horizonte)));lejos.scale.setScalar(108)
+ lejos.position.set(1024,-.075,2816);escena.add(lejos)
+ const hitos=lugares.filter(l=>l.length>=6).map(([id,,x,z,a,r])=>{
+  const h=crearHito(T,id);h.rotation.y=a;h.position.set(x,0,z);escena.add(h)
+  return {h,x,z,r,id}
+ })
+ const fachadas=crearFachadas(T),moviles=mobiliario(red),activos=new Map,cola=[]
+ const cubo=new T.BoxGeometry(),pintura=new T.MeshLambertMaterial()
+ const matriz=new T.Matrix4(),color=new T.Color()
+ const siluetas=new Map
+ for(const [k,m] of red.manzanas){
+  const edificios=lotes(m,true).filter(b=>b.h>12||b.w>27)
+  if(!edificios.length)continue
+  const grupo=Math.floor(m.i/4)*1000+Math.floor(m.j/4)
+  if(!siluetas.has(grupo))siluetas.set(grupo,[])
+  siluetas.get(grupo).push(...edificios)
+ }
+ for(const edificios of siluetas.values()){
+  const inst=new T.InstancedMesh(cubo,pintura,edificios.length)
+  edificios.forEach((b,i)=>{
+   matriz.makeRotationY(b.a).scale(new T.Vector3(b.w*.88,b.h*.89,b.d*.88)).setPosition(b.x,b.h*.43,b.z)
+   inst.setMatrixAt(i,matriz);inst.setColorAt(i,color.set([0xb4a697,0xc9bcb1,0xa4acb2,0xcead8e][b.semilla%4]))
+  })
+  escena.add(inst)
+ }
+ function liberar(obj){
+  escena.remove(obj)
+  obj.traverse(o=>{if(o.isInstancedMesh)o.dispose();else if(o.geometry&&o.geometry!==plano&&!o.userData.compartida)o.geometry.dispose()})
+  obj.userData.mapa?.dispose();obj.userData.mat?.dispose()
+ }
+ function construir({i,j,k,nivel}){
+  const previo=activos.get(k)
+  if(previo){liberar(previo);activos.delete(k)}
+  const lista=lotes(red.manzanas.get(k),nivel===0),g=new T.Group()
+  if(nivel>0){
+   const ctx=lienzo(nivel===2?(calidad===2?2048:calidad===0?768:1536):384)
+   pintar(ctx,red,i*256,j*256,256,nivel===2,lista)
+   const tex=textura(ctx,8),mat=mg(tex),m=new T.Mesh(plano,mat)
+   m.position.set(i*256+128,0,j*256+128);m.receiveShadow=true
+   g.add(m);g.userData.mapa=tex;g.userData.mat=mat
+   if(nivel===2)g.add(moviles.crear(i,j,lista))
+  }
+  if(lista.length)g.add(fachadas.crear(lista,nivel===2))
+  g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
+ }
+ let previa='',noche=0
+ function actualizar(p,cam,dt,forzar=false){
+  tiempo.value+=dt;mundo.position.copy(cam.position)
+  const dx=mundo.material.uniforms.dir.value
+  sol.target.position.set(Math.round(p.x),0,Math.round(p.z));sol.position.copy(sol.target.position).addScaledVector(dx,176)
+  for(const {h,x,z,id} of hitos){
+   h.visible=hypot(p.x-x,p.z-z)<(id==='puente'?3700:2700)
+   if(h.visible)h.userData.actualizar?.(tiempo.value)
+  }
+  moviles.actualizar(tiempo.value,noche)
+  const id=Math.round(p.x/45)+'_'+Math.round(p.z/45)+'_'+(p.y>80)
+  if(id!==previa||forzar){
+   previa=id;cola.length=0
+   const solicitadas=new Set
+   const lejos=calidad===0?440:calidad===1?670:940
+   celdas(p.x,p.z,lejos+190,(k,i,j)=>{
+    const d=hypot(max(0,Math.abs(i*256+128-p.x)-128),max(0,Math.abs(j*256+128-p.z)-128))
+    if(d>lejos)return
+    const nivel=d<(p.y>80?25:calidad===0?68:calidad===1?128:193)?2:d<min(lejos,calidad===0?310:475)?1:0
+    if(!nivel&&!red.manzanas.has(k))return
+    solicitadas.add(k)
+    if(activos.get(k)?.userData.nivel!==nivel)cola.push({k,i,j,d,nivel})
+   })
+   for(const [k,o] of activos)if(!solicitadas.has(k)){liberar(o);activos.delete(k)}
+   cola.sort((a,b)=>b.d-a.d)
+  }
+  const inicio=performance.now(),presupuesto=forzar?75:plan.turno(4,1)
+  while(cola.length&&(performance.now()-inicio<presupuesto||forzar&&cola.at(-1).d<48))construir(cola.pop())
+  plan.gastar(performance.now()-inicio)
+ }
+ function hora(h){
+  const ang=(h-6)*PI/12,di=min(1,max(0,sin(ang)*3+.4))
+  noche=1-di
+  const at=max(0,1-sin(ang))**3*di
+  mundo.material.uniforms.hora.value=h
+  mundo.material.uniforms.dir.value.set(cos(ang),max(.12,sin(ang)),.34).normalize()
+  sol.color.set(0xffe6c8).lerp(new T.Color(0xff9252),at)
+  sol.intensity=di*2.08;luz.intensity=.34+di*1.49
+  luz.color.set(0x7391e3).lerp(new T.Color(0xd0e6ff),di)
+  escena.fog=new T.FogExp2(new T.Color(0x293752).lerp(new T.Color(0xe9e4d4),di),.00079)
+  fachadas.hora(h);moviles.iluminar(noche)
+  for(const {h} of hitos)h.userData.iluminar?.(noche)
+ }
+ function bloqueo(x,z,r,y=0){
+  if(y<1&&red.agua(x,z))return true
+  for(const h of hitos)if(h.r&&y<(h.id==='estadio'?33:48)&&hypot(h.x-x,h.z-z)<h.r+r)return true
+  let choca=false
+  celdas(x,z,126,k=>{
+   const a=activos.get(k)?.userData.lista
+   if(!a||choca)return
+   for(const b of a){
+    if(b.h<y||Math.abs(b.x-x)>b.d+r||Math.abs(b.z-z)>b.d+r)continue
+    const u=x-b.x,v=z-b.z,c=cos(b.a),s=sin(b.a)
+    if(Math.abs(u*c-v*s)<b.w*.5+r&&Math.abs(u*s+v*c)<b.d*.5+r){choca=true;return}
+   }
+  })
+  return choca
+ }
+ return {actualizar,hora,bloqueo,calidad(c){calidad=c;for(const [,o] of activos)liberar(o);activos.clear();previa=''},get pendientes(){return cola.length}}
+}

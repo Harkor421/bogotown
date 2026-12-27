@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Barranquilla · Brisa del Río</title>
+<meta name="theme-color" content="#132022">
+<link rel="stylesheet" href="./juego.css">
+</head><body>
+<canvas id="vista" aria-label="Barranquilla en 3D" tabindex="0"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><defs>
+<symbol id="s-sonido" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="s-silencio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="s-pausa" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="s-mapa" viewBox="0 0 24 24"><path d="M2.5 6l6-3 7 3 6-3v15l-6 3-7-3-6 3zM8.5 3v15m7-12v15"/></symbol>
+<symbol id="s-camara" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="s-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="s-lugar" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="s-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="s-volante" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 11q9-4 18 0M3 12q7 0 8 9m2 0q1-9 8-9"/></symbol>
+<symbol id="s-casa" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/></symbol>
+<symbol id="s-maleta" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 5 18 0m-9 1v3"/></symbol>
+<symbol id="solBaq" viewBox="0 0 48 48">
+<path fill="#ffce4e" stroke="none" d="M3 26a21 21 0 0 1 42 0L35 24Q28 22 20 26T3 26Z"/>
+<path d="M4 31q8 4 18-1t21 0M9 38q7 2 15-2t15-1M16 43q3 1 10-2t6-1" stroke="#80e6e5" stroke-width="3.8"/>
+</symbol>
+</defs></svg>
+<div id="hud" hidden>
+ <header>
+  <div class="marca sombra"><svg><use href="#solBaq"/></svg><div><strong>Barranquilla</strong><span id="sector"></span></div></div>
+  <div class="botonera">
+   <div class="hora cristal"><svg><use href="#s-sol"/></svg><span id="reloj">16:30</span><b id="dinero">$ 0</b></div>
+   <button class="redondo" data-accion="KeyM" aria-label="Sonido" title="Sonido (M)"><svg><use id="audio" href="#s-silencio"/></svg></button>
+   <button class="redondo" data-accion="KeyC" aria-label="Cámara" title="Cámara (C)"><svg><use href="#s-camara"/></svg></button>
+   <button class="redondo" data-accion="Escape" aria-label="Pausa" title="Pausa (Esc)"><svg><use href="#s-pausa"/></svg></button>
+  </div>
+ </header>
+ <button id="encargo" class="cristal" hidden></button><div id="destino" hidden></div>
+ <div id="aviso" role="status" hidden></div>
+ <div id="radar"><button id="mini" data-accion="KeyG" title="Mapa (G)" aria-label="Mapa"><canvas id="mapita" width="380" height="380"></canvas></button>
+  <div class="via sombra"><svg><use href="#s-lugar"/></svg><span id="calle"></span></div>
+ </div>
+ <div id="acciones">
+  <button data-accion="KeyE"><kbd>E</kbd><span id="puerta">Bajarse</span></button>
+  <button data-accion="KeyG"><kbd>G</kbd><span>Mapa</span></button>
+  <button data-accion="KeyK"><kbd>K</kbd><span>Trabajo</span></button>
+  <button data-accion="KeyT"><kbd>T</kbd><span>Garaje</span></button>
+ </div>
+ <button class="sombra" id="velocimetro" data-accion="KeyC" aria-label="Cambiar cámara">
+  <svg viewBox="0 0 188 140"><path d="M19 128A81 81 0 1 1 169 128" opacity=".35"/><path id="arco" d="M19 128A81 81 0 1 1 169 128" pathLength="100"/><path d="M25 125A74 74 0 1 1 163 125" stroke-dasharray="1 8" stroke-width="5" opacity=".76"/></svg>
+  <div><b id="km">0</b><small>KM/H</small></div><span id="cambio">TAXI</span>
+ </button>
+ <div id="tactil">
+ <div id="pad"><i></i></div>
+ <div id="pedales"><button data-tecla="Space" aria-label="Freno">P</button><button data-tecla="KeyS">−</button><button data-tecla="KeyW">+</button></div>
+ </div>
+</div>
+<div class="cortina" id="modal" hidden>
+ <section id="mapa" hidden>
+  <div id="lista"><div class="sub">Barranquilla</div><h2>Mapa</h2>
+   <input id="buscar" type="search" placeholder="Busca un sitio, barrio o vía" autocomplete="off">
+   <div id="resultados"></div>
+  </div>
+  <div id="visor"><canvas id="atlas"></canvas>
+   <div id="zoom"><button data-zoom="1.5">+</button><button data-zoom=".667">−</button></div>
+   <div id="elegido"><strong id="punto"></strong><div><button id="marcar">Ruta</button><button class="primario" id="viajar">Viajar</button></div></div>
+   <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a>
+  </div>
+ </section>
+ <section id="pausa" hidden>
+  <div class="sub">Barranquilla</div><h2 id="titulo">Pausa</h2>
+  <div id="opciones">
+   <label for="hora"><span>Hora del día</span><b id="horaValor"></b></label>
+   <input id="hora" type="range" min="0" max="23.75" value="16.5" step=".25">
+   <div class="fila"><label for="calidad">Gráficos</label><select id="calidad"><option value="0">Fluida</option><option value="1" selected>Equilibrada</option><option value="2">Alta</option></select></div>
+   <div class="fila"><span>Idioma</span><div><button data-idioma="es">ES</button><button data-idioma="en">EN</button></div></div>
+   <div class="op"><button data-accion="KeyG">Mapa</button><button data-accion="KeyT">Garaje</button><button data-accion="KeyH">Controles</button><button data-accion="KeyR">Volver a la vía</button><button data-accion="KeyP">Mi casa</button><button data-accion="KeyL">Sala</button></div>
+   <button class="primario ancho" data-accion="Escape">Continuar</button>
+   <div class="creditos"><a id="bogota" href="../index.html">Bogotá</a> · <a href="https://github.com/Harkor421/bogotown/tree/feat/barranquilla" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a></div>
+  </div>
+  <div id="detalle" hidden></div>
+ </section>
+ <button class="redondo" id="cerrar" data-accion="Escape" aria-label="Cerrar"><svg><use href="#s-cerrar"/></svg></button>
+</div>
+<div id="carga"><svg><use href="#solBaq"/></svg><h1>Barranquilla</h1><div class="sub" id="estado">Brisa del Río</div><progress max="100" value="8"></progress><small>© OpenStreetMap contributors · ODbL</small></div>
+<script type="module" src="./juego.js"></script>
+</body></html>
