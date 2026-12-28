@@ -1,0 +1,29 @@
+# Calle 98 y carreras 52 y 53
+
+Cinco destinos de `dist/barranquilla/buenaDos.js` cubren seis plantas de la base local. Las imágenes se consultaron como referencias. Las ventanas, los rótulos, las barandas y los cerramientos se construyen en el navegador. El juego no descarga las fotos para dibujar la escena.
+
+## Altos del Parque
+
+La [vista de la entrada](https://cf.bstatic.com/xdata/images/hotel/max1024x768/768629670.jpg?k=a2e9e56c01c1c3fcb6c548fc48d521e0bc8e6e6c58e2f7806fad3b40b0f0b9c1&o=) del [alojamiento próximo a Buenavista](https://www.booking.com/hotel/co/apto-next-to-mallplaza-y-buenavista.es-ar.html) muestra el nombre sobre la reja blanca, antepechos en arco, baldosas azules, muros crema, palmas y setos. Se ubicó el acceso de `buena-altos-parque` en la abertura registrada del conjunto 683340793, sobre la [carrera 53](https://www.waze.com/live-map/directions/altos-del-parque-conjunto-residencial-carrera-53-96-126-barranquilla?to=place.w.186908782.1868891213.15765500). La forma y la dirección permiten distinguirlo del homónimo de Villa Carolina.
+
+Las plantas 1342572737 y 1342572736 tienen cuatro salientes cada una. Se conserva el corredor intermedio. El terreno varía casi cinco metros de un extremo al otro de las alas, por lo que cada tramo se apoya sobre su propia cota. Se estimaron cuatro pisos sobre la base y se repitió la modulación visible para el ala posterior. La imagen no cubre toda la cubierta ni permite comprobar todos los balcones.
+
+## Carrera 52
+
+La [fotografía frontal de la manzana](https://cf.bstatic.com/xdata/images/hotel/max1024x768/599271991.jpg?hp=1&k=46abb367f348a82f783350579c09a56c6e6d3d78d396885604557d1489145d96&o=) permite localizar las tres piezas con relación a Buenavista y entre sí.
+
+| Destino | Planta OSM | Detalles y alcance |
+| --- | --- | --- |
+| `buena-atlantis` | 683447531 | La [foto de Atlantis Suites](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/8b/13/ce/atlantis-suites.jpg?h=-1&s=1&w=700) y la [vista al nivel de la entrada](https://estructurar.co/products/atlantis-suites) muestran el zócalo blanco, acceso acristalado, escalera lateral, jardinera elevada, bandas grises y divisor blanco de las terrazas. Se distinguen doce franjas de apartamentos en la vista frontal. Los costados y la cubierta son aproximados. |
+| `buena-luxury` | 677562763 | [Luxury Plaza](https://www.waze.com/es/live-map/directions/centro-comercial-luxury-plaza-calle-98-52-12-barranquilla?to=place.w.186908782.1868891213.17676741) queda a la izquierda de Atlantis. La cámara de la carrera 52 muestra la estructura liviana, cubierta clara, marquesina negra, ventanal, banda roja y jardín. Hacia la calle 98 se interpretó una sucesión de vitrinas. El [directorio del comercio](https://downloads.ctfassets.net/mr49qqx0ivmr/3eQ9Fl4HlrgnUa6vqZh2lw/c5d7b0ec6ba8feb5735327f2486c27a5/BROCHURE-CLUB-DISLICORES-2025.pdf#page=15) da los locales 4 y 5. El ancho de los módulos y la posición del aviso son estimados. |
+| `buena-casas52` | 683447530 | Se recreó únicamente la primera huella residencial a la derecha de Atlantis. En la toma se distinguen dos niveles, fachadas crema, cubierta rojiza, marcos claros, portones y palmas. La división en cuatro módulos y los detalles ocultos por árboles son aproximaciones. No se asignó el nombre de un conjunto ni se replicó la tipología sobre el siguiente predio. |
+
+## Alkosto Buenavista
+
+Para `buena-alkosto` se usaron la [galería del constructor Coninsa](https://www.coninsa.co/arquitectura/proyectos/productivo-comercio/alkosto-barranquilla/), la [foto de la esquina](https://d2xt7650da4t25.cloudfront.net/s3fs-public/2021-04/coninsa-construccion-diseno-alkosto-barranquilla.jpg) y la [dirección del almacén](https://www.alkosto.com/nuestra-compania/tiendas). Sobre la planta 444793276 se modelaron las dos caras de la esquina, la base arena, las franjas roja y azul, el aviso de dos líneas, las lamas del frente comercial y las rejillas de instalaciones. La parte posterior de la nave se resolvió por tramos siguiendo el lindero oblicuo. Su altura y los detalles de servicio son aproximados.
+
+## Comprobación
+
+Desde la raíz del repositorio se ejecuta `node source/barranquilla/norte/buenaDos.mjs`. Se comprueban las seis correspondencias con las plantas, las llegadas a pie, las matrices de ambos niveles de detalle y las visuales con el terreno activo. Para cada destino se lanzan tres rayos hacia la fachada. También se contrastan cinco puntos de cada uno de los cinco rótulos, tanto en la geometría del modelo como frente a la capa de sectores. La proyección de esos puntos debe caber en una cámara vertical con proporción de 9 a 19,5 y campo de visión de 59 grados.
+
+El recuento es de 5.103 instancias en detalle cercano y 1.047 en intermedio. La prueba de geometría no mide la frecuencia de cuadros de un teléfono, la apariencia del material final ni la legibilidad tipográfica en cada pantalla. Los interiores no se modelaron en este bloque.

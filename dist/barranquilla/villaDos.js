@@ -1,0 +1,409 @@
+// Villa Santos. Las cotas de cada vivienda se toman por separado. Las
+// fotografías solo sirven de referencia, la geometría se instancia por celda.
+import {cota} from './terreno.js'
+const {sin,cos,sqrt,atan2}=Math
+const blanco=0xf3f1ea,gris=0xc4c0b5,azul=0x517da1,marino=0x263b4c,cristal=0x59727c,
+ metal=0xbac5c7,antracita=0x2a3035,marfil=0xe4dace,terracota=0xb4573d
+function base(d,x,z,a){
+ d.orientar(x,z,a)
+ const b=(u,y,v,w,h,f,t=blanco)=>d.caja(u,y,v,w,h,f,0,t)
+ const nivel=(u,v)=>cota(x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v)-cota(x,z)
+ function rotulo(u,y,v,w,t,color='#fff9ee',peso=550){
+  d.panel(u,y,v,0,w,w*.14,'v2-'+t,g=>{
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle=color
+   g.font=peso+' 102px system-ui';g.fillText(t,512,67,990)
+  })
+ }
+ function gradas(u,v,w,y,n,t){
+  for(let i=0;i<n;i++){
+   const h=y-i*(y-nivel(u,v+.36*n))/n
+   b(u,h*.5-.9,v+.36*(i+.5),w,h+1.8,.363,t)
+  }
+ }
+ function seto(u,v,w,y){
+  b(u,y-.75,v,w,1.35,.72,antracita)
+  b(u,y+.1,v,w-.11,.41,.6,0x496532)
+  if(d.detalle)for(let i=.18;i<w;i+=.34)
+   d.esfera(u+i-w*.5,y+.37,v,.19,.26+.17*cos(i*9),.26,cos(i*14)>.4?0x789842:0x375832)
+ }
+ function ventana(u,y,v,w,h,t=cristal,n=2){
+  b(u,y,v,w,h,.1,t)
+  if(d.detalle)for(let i=1;i<n;i++)b(u+w*(i/n-.5),y,v+.058,.045,h,.035,metal)
+ }
+ return {b,nivel,rotulo,gradas,seto,ventana}
+}
+
+// Calle 102. El volumen alto tiene dos vanos de balcones y dos alas
+// retranqueadas. La derecha termina en dos terrazas a alturas diferentes.
+function soho(d){
+ const {b,rotulo,gradas,seto,ventana}=base(d,-3789.29,-1323.56,1.129)
+ function ala(u,v,w,f,p){
+  const h=4.7+p*3
+  b(u,h*.5-1,v-f*.5-1.45,w,h+2,f)
+  b(u,h+.16,v-f*.5-.8,w+.05,.32,f+1.5,marfil)
+  for(const s of [-1,1]){
+   b(u+s*(w*.5-.42),h*.5+2.3,v-.74,.84,h-4.6,1.62)
+   if(d.detalle)for(let i=0;i<p;i++){
+    b(u+s*w*.5,6.16+i*3,v-6.8,.13,1.7,2.64,cristal)
+    b(u+s*w*.27,6.16+i*3,v-f-1.45,w*.24,1.8,.1,marino)
+   }
+  }
+  for(let i=0;i<p;i++){
+   const y=4.7+i*3
+   b(u,y+.03,v-.7,w,.55,1.53)
+   b(u,y+.84,v,w-1.41,1.09,.064,i%3===1?0x6595be:azul)
+   if(!d.detalle)continue
+   for(const s of [-1,1]){
+    ventana(u+s*w*.225,y+1.35,v-1.42,w*.315,2.24,(s+i)%3?cristal:marino,3)
+    for(const m of [.126,.283])b(u+s*w*m,y+.85,v+.05,.038,1.08,.041,metal)
+   }
+   b(u,y+1.4,v+.035,w-1.25,.05,.05,metal)
+   b(u,y+.84,v+.04,.042,1.12,.05,metal)
+  }
+  if(p<11)b(u,h+.84,v-.2,w-1,1,.064,azul)
+ }
+ ala(-17.45,-3.11,9.38,8.05,7)
+ ala(-6.71,-.09,12.55,12.7,11)
+ ala(5.61,0,12.08,12.79,11)
+ ala(17.09,-2.62,10.77,12.47,5)
+ ala(16.8,-9.94,10.2,5.13,9)
+ // Planta baja de piedra oscura y vestíbulo en sombra bajo la marquesina.
+ b(-.65,2,-.94,24.54,6,1.34,antracita)
+ ventana(-1.79,2.32,-.25,7.97,3,marino,5)
+ b(-1.66,4,.71,13,.37,2.36,gris)
+ for(const x of [-8,3.75])b(x,2.07,1.53,.39,4,.42)
+ gradas(-1.58,.1,5.29,.996,6,gris)
+ for(const x of [-4.05,-1.58,.89]){
+  for(let i=0;i<=2;i++)b(x,1.48-i*.23,.24+i*.94,.046,.93,.046,metal)
+  d.viga(x,1.94,.24,x,1.49,2.12,.033,metal)
+ }
+ rotulo(7.88,2.77,-.225,5.2,'SOHO 102','#e0ded2',400)
+ rotulo(9.27,2.14,-.225,2.07,'49E-89','#e0ded2',400)
+ seto(-9.54,1.78,7.25,.85);seto(8.19,1.79,9.12,.76)
+ seto(14.49,.06,3.39,.53)
+ for(const x of [-16,12.99]){
+  d.arbol(x,3.92,8.38,'palma')
+  d.arbol(x+1.58,3.76,5.84,'palma')
+ }
+ if(d.detalle)for(const x of [-9.03,-5.31]){
+  b(x,5.79,.13,3.61,1.96,.11,antracita)
+  for(let k=0;k<7;k++)b(x,4.94+k*.264,.21,3.59,.039,.065,0x747e80)
+ }
+}
+
+// Frente a la calzada oriental de la 106. Arco, retranqueo, montantes
+// y coronamiento son volúmenes distintos para conservar relieve lateral.
+function teresita(d){
+ const {b,rotulo,gradas,seto}=base(d,-4061.4,-1264.3,-Math.PI/2)
+ b(0,5.22,-12.45,20.3,14.38,21.41)
+ b(0,10.26,-1.03,15.3,5.63,1.52)
+ b(0,12.76,-.9,15.64,.26,1.68,gris)
+ b(0,10.54,-.97,15.6,.14,1.53,gris)
+ // Dos hojas y el travesaño de la vidriera.
+ for(const s of [-1,1]){
+  b(s*1.98,2.73,-1.68,3.17,4.45,.19,0x302925)
+  b(s*6.26,4.05,-.84,2.84,9.15,1.68)
+  b(s*6.42,6.86,.028,2.58,.126,.136,gris)
+  b(s*8.64,5.55,-2.32,4.4,12.28,2.93)
+  b(s*8.93,7.38,-.782,1.35,4.71,.105,0x949ea5)
+  if(d.detalle)for(let k=0;k<15;k++)
+   b(s*8.93,5.22+k*.31,-.72,1.4,.069,.079,gris)
+  for(let i=0;i<3;i++)b(s*9.14,6.58+i*2.14,-.86,3.45,.119,.2,gris)
+  if(d.detalle)for(let i=0;i<6;i++){
+   b(s*10.17,6.41,-5.34-i*2.68,.18,4.6,1.56,cristal)
+   b(s*10.27,6.41,-5.34-i*2.68,.12,4.8,.09,gris)
+  }
+ }
+ // Los tramos horizontales de la vidriera siguen un semicírculo.
+ for(let i=-18;i<=18;i++){
+  const x=i*.26,h=4.81+sqrt(4.83**2-x*x)
+  b(x,(h+10.46)*.5,-.75,.266,10.54-h,1.48)
+  b(x,12.8+sqrt(5.09**2-x*x)*.35,-1.11,.266,sqrt(5.09**2-x*x)*.7,1.74)
+  if(Math.abs(i)<=15)b(x,(4.9+h-.29)*.5,-1.66,.267,h-5.19,.16,marino)
+ }
+ if(d.detalle){
+  for(let i=-5;i<=5;i++){
+   const h=4.81+sqrt(4.83**2-(i*.72)**2)-.29
+   b(i*.72,(4.85+h)*.5,-1.55,.056,h-4.85,.08,metal)
+  }
+  for(let i=0;i<7;i++){
+   const y=4.93+i*.642
+   b(0,y,-1.54,Math.min(8.06,sqrt(4.51**2-(y-4.81)**2)*2),.061,.07,metal)
+  }
+ }
+ b(0,16.47,-1,.145,2.04,.195,gris)
+ b(0,16.85,-1,1.21,.15,.195,gris)
+ b(0,.04,-.54,16,1.37,3.62,gris)
+ gradas(0,1.23,13.1,.72,6,gris)
+ b(7.91,1.23,1.98,4.17,1.64,.51,0x464442)
+ for(const [i,t] of ['PARROQUIA','SANTA TERESITA','DEL NIÑO JESÚS'].entries())
+  rotulo(7.91,1.73-i*.456,2.255,3.84,t)
+ for(const x of [-9.88,10.74]){
+  seto(x,1.26,2,.64)
+  d.arbol(x,2.41,7.7,'arbol')
+ }
+ d.farol(8.45,1.07)
+}
+
+
+// Los 93 cuerpos cartográficos no equivalen a 93
+// apartamentos. Cada tupla representa una pieza de la planta existente.
+// Centro, ancho y fondo en metros y ángulo del frente hacia la vía interna.
+const piezas=[
+ [-4204.1,-1282.9,7.1,7.8,1.7],[-4201.1,-1290.6,7.8,6,1.7],[-4206.6,-1307.9,6.2,4.3,1.7],
+ [-4209,-1320.5,4.4,4.8,1.7],[-4207.5,-1314.7,7.5,10.4,1.7],[-4143.4,-1320.1,4.6,6,3.262],
+ [-4147.6,-1318.2,4,3.2,3.262],[-4153.4,-1318.9,7.1,5.8,3.262],[-4159.4,-1317,4.7,3.1,3.262],
+ [-4166.4,-1317.4,8.9,5.3,3.262],[-4173.3,-1315,4.9,4.1,3.262],[-4180.3,-1315.3,8.5,6.1,3.262],
+ [-4186.4,-1312.8,3.9,5.1,3.262],[-4140.8,-1310.2,10.2,6.5,0.12],[-4124.7,-1311.9,7.1,5.9,0.12],
+ [-4132.4,-1313.4,6.5,5.4,0.12],[-4151.3,-1308.3,10.4,7.8,0.12],[-4159.5,-1309.5,5.3,3.9,0.12],
+ [-4165.7,-1306.4,7.4,6.4,0.12],[-4173.2,-1306.3,7,7.4,0.12],[-4180.1,-1304.8,6.7,6,0.12],
+ [-4185.9,-1306,4.3,5.3,0.12],[-4143.9,-1291,10.9,6.3,3.262],[-4132.4,-1292.3,11.4,6.8,3.262],
+ [-4113.1,-1298.4,4.8,7.1,1.67],[-4156,-1290.3,12.6,4.5,3.262],[-4165.3,-1287.4,5.8,3.8,3.262],
+ [-4173.9,-1286.6,11,6.8,3.262],[-4111.8,-1291.5,4.4,5.7,1.67],[-4112.7,-1286.2,5.6,4.9,1.67],
+ [-4111.3,-1281.2,4.3,7.2,1.67],[-4122.3,-1284.9,7.2,5.5,0.12],[-4131.6,-1284,10.9,7.1,0.12],
+ [-4143.5,-1280.7,11.4,7,0.12],[-4203.3,-1299.9,7.5,9,1.67],[-4104.9,-1263.8,7.7,9.6,-1.45],
+ [-4151.8,-1209.6,4.1,4,0.12],[-4143.2,-1210,5.1,4,0.12],[-4147.7,-1209,4.2,5.3,0.12],
+ [-4155.9,-1208.2,4.6,6.5,0.12],[-4099.7,-1225,3.5,5.6,3.245],[-4115.7,-1213.6,3.1,3.6,0.12],
+ [-4100.7,-1215.5,3.2,3.9,0.12],[-4104.4,-1214.5,4.5,5.6,0.12],[-4110.3,-1212.8,7.8,5.8,0.12],
+ [-4122,-1207.7,4.6,5.9,-1.45],[-4120.9,-1213.5,5.3,5.3,-1.45],[-4122.4,-1217.9,3.9,6.1,-1.45],
+ [-4123.3,-1221.5,3,3.7,-1.45],[-4124.1,-1225.4,5,6.2,-1.45],[-4103.8,-1223,5.2,4.2,3.245],
+ [-4110.7,-1223.6,8.4,5.9,3.245],[-4112.2,-1241.3,3.4,6.3,0.12],[-4115.5,-1240.5,4.1,7.7,0.12],
+ [-4119.8,-1240.4,5.5,7.8,0.12],[-4124.6,-1240.3,5.3,7.8,0.12],[-4129.3,-1240.2,5.3,7.8,0.12],
+ [-4117.1,-1253.1,5.2,7.8,3.245],[-4127.3,-1253.7,6.7,10.8,3.245],[-4145.8,-1249.5,6.2,4.3,1.69],
+ [-4156.7,-1248.9,7.1,4.9,-1.45],[-4145.5,-1242.7,4.7,6.3,1.69],[-4155.3,-1241.9,5.1,6.1,-1.45],
+ [-4145.2,-1236,7,7.4,1.69],[-4155,-1234.8,6.8,6.4,-1.45],[-4145.8,-1228.3,5.9,6.2,1.69],
+ [-4154.9,-1227.4,6,8,-1.45],[-4145,-1219.9,9.1,6.5,1.69],[-4153.2,-1219,9.5,8,-1.45],
+ [-4176.3,-1222,10.4,12.1,1.93],[-4179,-1233.1,11.4,12.9,1.93],[-4185.4,-1245.7,10.4,12.2,1.93],
+ [-4118.6,-1258.6,3.4,2.9,3.245],[-4195.3,-1272.5,10.1,8.3,2],[-4189.5,-1262.9,10.5,7.7,2],
+ [-4168.3,-1278.1,11.4,7,0.12],[-4115.6,-1266.8,4.7,4.4,3.245],[-4119.9,-1264.7,4,3.4,3.245],
+ [-4124.2,-1265.3,4.2,3.9,3.245],[-4128.2,-1263.8,3.6,3.9,3.245],[-4132.6,-1264.3,4.9,5.6,3.245],
+ [-4144.3,-1262.4,3.5,5,3.245],[-4149,-1261,5.7,2.9,3.245],[-4153.9,-1261.7,3.6,5,3.245],
+ [-4157.1,-1260,3,3.6,3.245],[-4160.9,-1260.6,4.1,5.4,3.245],[-4155.8,-1279.4,11.4,7,0.12],
+ [-4085.7,-1300.4,4.8,6.3,2.63],[-4094.2,-1301.7,8.8,11,2.63],[-4092.5,-1211.4,5,6.5,-1.57],
+ [-4094.2,-1217.3,5.3,6.1,-1.57],[-4093.8,-1222.2,4.1,6.8,-1.57],[-4093.8,-1229.2,5.6,7,-1.57],
+]
+const altos=new Set([0,7,13,16,18,20,22,23,27,31,32,33,39,44,45,46,47,54,55,56,58,62,66,75,86,89,90,91])
+function quintas(d){
+ const rosa=0xe7beba,rosado=0xdeb1ac
+ piezas.forEach(([x,z,w,f,a],i)=>{
+  // La garita del costado oriental de la puerta tiene su propia planta.
+  const {b}=base(d,x,z,a),v=f*.5,t=i%3===0?rosado:rosa
+  if(i===87){
+   b(0,.66,0,w,4.79,f,marfil)
+   b(0,1.72,v,w*.7,1.29,.1,cristal)
+   b(w*.5,1.72,0,.14,1.29,f*.74,cristal)
+   b(0,3.18,0,w+.36,.3,f+.48,terracota)
+   return
+  }
+  b(0,2,0,w,8,f,blanco)
+  b(w*.192,4.59,v,w*.556,3.06,1.05,t)
+  b(0,6.16,0,w+.23,.26,f+.61,terracota)
+  b(w*.192,4.63,v+.533,w*.238,1.34,.115,cristal)
+  b(-w*.29,4.4,v,w*.282,2.35,.1,marino)
+  b(-w*.265,3.32,v+.39,w*.45,.75,.66,marfil)
+  b(-w*.23,1.45,v+.04,.94,2.37,.14,0x734731)
+  b(w*.204,1.65,v+.03,w*.419,1.56,.15,i%4?cristal:marino)
+  if(altos.has(i)){
+   b(0,7.35,-f*.108,w*.98,2.57,f*.7,marfil)
+   b(0,8.72,-f*.108,w+.12,.21,f*.76,terracota)
+   b(.03,7.45,f*.24,w*.51,1.34,.115,cristal)
+  }
+  if(!d.detalle)return
+  b(w*.192,4.63,v+.617,.06,1.35,.045)
+  b(w*.204,1.65,v+.13,.072,1.59,.068)
+  b(w*.204,1.65,v+.13,w*.421,.072,.07)
+  b(-w*.26,3.44,v+.732,w*.437,.082,.036,antracita)
+  b(0,.045,v+.48,w,.56,1.13,terracota)
+  b(-w*.24,.003,v+1.21,1.47,.33,.37,terracota)
+  b(-w*.43,1.58,v+.53,.17,2.76,.17)
+  b(w*.192,6.068,v+.388,w*.602,.18,.79)
+  // Faldones escalonados y canalones del saliente rosa.
+  for(let k=0;k<4;k++)b(w*.192,6.245+k*.15,v+.26,w*(.57-k*.14),.167,1.11,t)
+  for(const s of [-1,1])
+   d.viga(w*.192,6.88,v+.854,w*(.192+.302*s),6.158,v+.854,.095,terracota)
+  if(i%2===0){
+   d.esfera(w*.23,.52,v+.97,w*.21,.33,.28,i%4?0x44682d:0x56783e)
+   if(i%4===0)d.arbol(w*.33,v+1.19,3.28,'palma')
+  }
+ })
+ const {b,rotulo,gradas,seto}=base(d,-4101.51,-1312.89,2.66)
+ // Tanto la portería como el ancho del acceso siguen la boca de la vía
+ // de servicio. La placa se coloca junto al tramo peatonal.
+ for(const u of [-4.1,4.1]){
+  b(u,.97,-.34,.64,4.33,.89,marfil)
+  b(u,3.29,-.33,.81,.24,1.18,terracota)
+  seto(u*1.61,.09,4.17,.51)
+ }
+ b(0,3.62,-.52,9.45,.61,2.65,rosa)
+ b(0,3.98,-.52,9.78,.22,2.87,terracota)
+ b(0,3.28,.84,7.7,.94,.176,0x6d4942)
+ rotulo(0,3.29,.96,7.36,'QUINTAS DE BELLAVISTA')
+ for(const u of [-6.38,6.38])d.arbol(u,-1.19,5.4,'palma')
+ for(const p of [-3.73,-2.23,0,2.23,3.73])b(p,1.41,-.02,.09,2.89,.123,antracita)
+ for(const y of [.31,1.56,2.52])b(0,y,-.02,7.58,.065,.11,antracita)
+ if(d.detalle)for(let j=0;j<28;j++)b(-3.62+j*.267,1.39,-.02,.036,2.41,.052,antracita)
+ gradas(-5.32,.09,1.26,.45,3,marfil)
+}
+
+// Gran Logia. El eje de la reja y de la vidriera queda desplazado a la
+// izquierda del centro del bloque. La columnata está entre ésta y el ala baja.
+function logia(d){
+ const {b,rotulo,ventana,gradas,seto}=base(d,-3847.27,-1255.72,-.421)
+ const caliza=0xe3dccc,bronce=0xad9565
+ b(-12.72,5.07,-10.23,12.42,13.87,20.42)
+ b(-9.32,12.93,-10.55,5.54,2.51,20.91)
+ b(10.74,3.94,-11.52,21.27,11.57,18.02)
+ b(14.48,6.03,-1.78,13.26,7.07,2.92)
+ b(-2.78,2.98,-11.57,7.52,9.6,16.62,marino)
+ b(-12.72,11.92,-.14,12.74,.39,.47,marfil)
+ b(-9.3,14.19,-.15,5.8,.22,.4,caliza)
+ for(const y of [2.83,3.17,10.43])b(-12.72,y,.065,12.51,.142,.28,marfil)
+ ventana(-15.16,6.77,.087,3.16,6.63,marino,3)
+ for(const i of [-3,-2,-1,0,1,2,3])b(-15.16,6.77+i*.97,.17,3.25,.075,.11,metal)
+ // Compás y escuadra sobre el pretil escalonado.
+ for(const s of [-1,1]){
+  d.viga(-9.34,13.48,.136,-9.34+s*.94,12.01,.136,.073,metal)
+  d.viga(-9.34,12.11,.17,-9.34+s*1.15,12.97,.17,.087,gris)
+ }
+ for(const u of [3.17,6.42]){
+  d.tronco(u,4.97,-.23,.39,.39,7.79,blanco)
+  for(const y of [1.03,5.1,8.62,8.86])d.tronco(u,y,-.23,.49,.49,.18,marfil)
+  b(u,8.98,-.23,1.17,.27,1.17,caliza)
+ }
+ b(4.79,9.64,-1.21,7.41,1.13,4.04)
+ b(14.4,9.62,-1.63,13.94,.8,3.76)
+ for(let i=0;i<3;i++){
+  b(14.42,8.91+i*.179,-.027,13.97,.124,.38,marfil)
+  b(4.75,9.15+i*.188,.853,7.55,.118,.31,marfil)
+ }
+ for(const x of [10.18,12.47,17.35,19.64]){
+  ventana(x,7.05,-.282,1.91,1.83,marino,3)
+  b(x,7.28,-.19,1.94,.079,.1,metal)
+  b(x,2.56,-.286,1.99,1.9,.17,cristal)
+ }
+ // Lucernario azul curvo. Las teselas se modelan en vez de desplegar una foto.
+ for(let i=-13;i<=13;i++){
+  const x=i*.28,h=sqrt(3.795**2-x*x)*.85
+  b(x-2.76,7.68+h*.5,-1.88,.29,h+.11,3.51,Math.abs(i)>9?0x18356d:0x2f68a4)
+  if(d.detalle&&i%6===0)b(x-2.76,7.68+h*.5,-.087,.081,h+.1,.141,metal)
+ }
+ const tonos=[0x254d70,0x97464a,0x995539,0x335779,0xb98f42,0xc6bb83,0x18374c]
+ for(let i=-3;i<=3;i++){
+  b(i*1.08-2.78,4.45,-.33,.078,6.63,.11,metal)
+  if(d.detalle)for(let j=0;j<6;j++)
+   b(i*1.08-2.78,7.27-j*.77,-.45,1.05,.75,.13,tonos[(Math.abs(i)*j+2*j+3)%7])
+ }
+ for(let j=0;j<7;j++)b(-2.78,7.68-j*.775,-.244,7.43,.067,.11,metal)
+ b(-2.78,1.95,-.77,4.95,3.6,.27,marino)
+ gradas(-2.78,1.82,8.94,.56,4,caliza)
+ // Cerramiento calado, con una arquería de paso y columnas de sillar.
+ for(const s of [-1,1]){
+  b(-2.78+s*2.16,1.73,2.18,.46,3.56,.65)
+  for(let i=0;i<4;i++){
+   const u=-2.78+s*(4.55+4.13*i)
+   b(u,0,2.18,4.16,2.45,.44,caliza)
+   b(u,2.94,2.18,4.15,.22,.54)
+   b(u+s*1.98,1.28,2.19,.43,3.48,.6)
+   b(u+s*1.98,3.14,2.19,.58,.23,.69)
+   if(d.detalle)for(const h of [-1,1])for(let j=-1;j<=1;j++)
+    d.viga(u+j*1.09-h*.55,1.23,2.18,u+j*1.09+h*.55,2.86,2.18,.109,blanco)
+  }
+ }
+ if(d.detalle)for(let i=0;i<=16;i++){
+  const p=Math.PI*i/17,q=Math.PI*(i+1)/17
+  d.viga(-2.78+2.16*cos(p),3.44+1.78*sin(p),2.18,-2.78+2.16*cos(q),3.44+1.78*sin(q),2.18,.224,blanco)
+ }
+ for(let i=0;i<=17;i++)b(-4.67+i*.223,1.94,2.23,.054,2.99,.078,antracita)
+ for(const y of [.64,2.5,3.44])b(-2.78,y,2.23,4.19,.105,.105,antracita)
+ for(const u of [-10.91,4.93])seto(u,3.36,4.12,.45)
+ b(-6.71,1.38,2.5,3.28,1.08,.24,0x595148)
+ rotulo(-6.71,1.56,2.638,3.08,'GRAN LOGIA')
+ rotulo(-6.71,1.14,2.638,2.93,'NACIONAL DE COLOMBIA')
+}
+
+
+// Lanzerotti 2. Las dos caras de la planta no comparten el eje de la
+// calle. Se giran por separado sobre los dos tramos de la huella de OSM.
+function lanzerotti(d){
+ const x=-3761.31,z=-1031.87,a=-.231
+ const ladrillo=0xb5694c,barro=0xa85e43,aluminio=0x83979e
+ const {b,rotulo,ventana,gradas,seto}=base(d,x,z,a)
+ b(1,17.07,-14.12,8.17,37.21,21.42,barro)
+ b(1,5.35,-10.68,7.1,14.5,20.6,antracita)
+ b(.69,2.23,.24,6.28,4.67,1.32,antracita)
+ ventana(.46,2.06,.95,4.48,3.2,cristal,4)
+ b(.63,4.19,1.54,7,.84,1.8,gris)
+ rotulo(.63,4.17,2.462,6.39,'LANZEROTTI 2','#393733')
+ gradas(.64,1.21,4.91,.52,4,marfil)
+ b(.68,36.02,-12.52,7.4,.51,10.19,marfil)
+ b(.79,36.33,-12,5.68,.17,8.62,0x6fbbca)
+ b(-.4,37.35,-19.7,5.3,3.62,5.4,ladrillo)
+ for(const s of [-1,1]){
+  const u=s<0?-2.65:4.55,v=s<0?-.77:-1.05
+  const {b,ventana}=base(d,x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v,a+(s<0?.191:-.12))
+  b(0,16.93,-12.68,7.08,37.78,23.32,ladrillo)
+  b(0,35.95,-12.03,7.46,.46,24.2,marfil)
+  b(0,36.76,-.37,7.13,1.1,.11,azul)
+  b(s*2.21,20.48,-.58,2.66,30.5,1.13,barro)
+  b(-s*3.3,19.62,-.57,.36,32.03,1.11,ladrillo)
+  // Balcón junto al vano de la alcoba. El último par de niveles aloja
+  // las unidades dúplex y tiene retornos adicionales en las caras cortas.
+  for(let i=0;i<8;i++){
+   const y=11.82+3*i
+   ventana(-s*1.25,y+1.26,-.98,3.48,2.36,i%4?cristal:marino,3)
+   ventana(s*2.24,y+1.57,.009,1.74,1.6,cristal)
+   b(-s*1.18,y,-.43,4.22,.24,1.42,marfil)
+   b(-s*1.18,y+.64,.229,4.07,.97,.061,0x73989e)
+   b(s*3.52,y+1.57,-5.62,.1,1.52,2.56,marino)
+   b(s*3.52,y+1.57,-17.6,.1,1.73,2.15,cristal)
+   if(!d.detalle)continue
+   b(-s*1.17,y+1.146,.26,4.14,.057,.068,metal)
+   for(const k of [-1.49,.015,1.49])b(-s*1.17+k,y+.62,.256,.047,1.055,.056,metal)
+   for(const p of [-9.12,-12.32,-21])b(s*3.52,y+1.36,p,.1,1.48,1.17,cristal)
+   for(const p of [-1.83,1.45])b(p,y+1.52,-24.33,1.96,1.71,.11,marino)
+   b(s*3.55,y+.08,-12.42,.08,.068,23.8,0x8f4e39)
+   b(2.2*s,y+.08,.04,2.58,.063,.042,0x8f4e39)
+   if(i>=6){
+    b(s*3.86,y,-4.72,.86,.23,4.46,marfil)
+    b(s*4.23,y+.63,-4.72,.065,1.03,4.41,0x70989a)
+   }
+  }
+  for(let j=0;j<2;j++){
+   const y=6.99+j*2.9
+   b(0,y,-.184,6.28,2.13,.22,antracita)
+   if(d.detalle)for(let i=0;i<9;i++)
+    b(0,y-.9+i*.222,-.051,6.34,.072,.108,aluminio)
+   b(0,y-1.27,-.43,7.13,.28,1.51,marfil)
+  }
+  b(s*2.18,1.98,-.11,2.51,4.43,.16,cristal)
+  b(s*3.17,2.02,.06,.63,4.51,.7,ladrillo)
+ }
+ d.orientar(x,z,a)
+ seto(-4.45,1.7,3.98,.7)
+ seto(5.82,1.59,3.83,.66)
+ for(const u of [-5.3,6.9])d.arbol(u,2.07,6.51,'palma')
+}
+
+function ficha(id,n,dir,fuente,[x,z,elevacion],[u,v],ocultar,dibujo,residenciaPropia){
+ return {id:'villa-'+id,n,dir,fuente,x,z,elevacion,a:atan2(u-x,z-v),radio:96,ocultar,residenciaPropia,
+  dibujar(d){dibujo(d);d.orientar()}}
+}
+export const villaDos=[
+ {...ficha('quintas-bellavista','Quintas de Bellavista','Carrera 49D #106-17',
+  'https://cdn2.infocasas.com.uy/repo/img/68f147ee803ae_infocdn__gr89698620251007022159jpeg.jpeg',
+  [-4095,-1321,-.115],[-4112,-1292],piezas.map(([x,z])=>[x,z]),quintas,814812906),
+  radio:206,alcance:'Casa de referencia'},
+ ficha('gran-logia','Gran Logia Nacional de Colombia','Carrera 49E #102-30',
+  'https://granlogianacionaldecolombia.com/Images/GLNC03.jpeg',
+  [-3839,-1239,-.198],[-3851,-1257],[[-3843,-1265.2]],logia),
+ {...ficha('lanzerotti-2','Lanzerotti 2','Carrera 48 #100-102',
+  'https://www.metrocuadrado.com/m2-content/microsites/proyectos/temp/lanzeroty2/img/listGallery/plantaph.jpg',
+  [-3753,-1015,-.283],[-3760,-1033],[[-3756.1,-1044.1]],lanzerotti),
+  alcance:'Planos del proyecto'},
+ ficha('soho-102','Soho 102','Calle 102 #49E-89',
+  'https://cdn2.infocasas.com.uy/repo/img/698b61d41f14b_infocdn__142b4e42-da18-41fc-b7cd-fb6c3a87b947.jpeg',
+  [-3769,-1335,-.27],[-3790,-1325],[[-3796.7,-1327.1]],soho,1244655616),
+ ficha('santa-teresita','Parroquia Santa Teresita del Niño Jesús','Calle 106 #49C-28',
+  'https://i0.wp.com/agendacolombia.com/wp-content/uploads/2022/08/santa-teresita-barranquilla.jpg?resize=768%2C480&ssl=1',
+  [-4089,-1264,-.207],[-4058,-1262],[[-4048.7,-1265.1]],teresita)
+]

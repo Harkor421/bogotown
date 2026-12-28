@@ -1,0 +1,315 @@
+// Calles 96–98, frente a Buenavista. Se usaron las fotos enlazadas en
+// source/barranquilla/norte/buenaDos.md para diseñar volúmenes y materiales.
+const {sin,cos,PI,atan2}=Math
+const cal=0xf5f5ed,crema=0xeee5ce,acero=0xb9c2c1,antracita=0x353536,sombra=0x242a2a
+const vidrios=[0x526e7d,0x375760,0x709096,0x627b89,0x49727b,0x334955]
+const pares=[-1,1]
+const mundo=([x,z,a],u,v)=>[x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a)]
+function camara(p,u,v,U,V,elevacion){
+ const [x,z]=mundo(p,u,v),[X,Z]=mundo(p,U,V)
+ return {x,z,a:atan2(X-x,z-Z),elevacion,radio:200}
+}
+function taller(d,p){
+ d.orientar(...p)
+ const alta=d.detalle
+ const b=(x,y,z,w,h,f,c,a=0)=>d.caja(x,y,z,w,h,f,a,c)
+ function jardin(x,z,w,h=0){
+  b(x,.17+h,z,w,.82,.76,0x476532)
+  if(alta)for(let j=.4;j<w;j+=.81)
+   d.esfera(x+j-w*.5,h+.52,z,.61,.36+.04*sin(j*7),.47,j%2<1?0x778f33:0x4b7627)
+ }
+ function vidrio(x,y,z,w,h,n,c=0){
+  b(x,y,z,w+.05,h+.04,.13,acero)
+  if(!alta){b(x,y,z+.06,w-.04,h,.09,vidrios[c%6]);return}
+  for(let t=0;t<n;t++)
+   b(x+w*((t+.5)/n-.5),y,z+.07,w/n-.06,h-.06,.105,vidrios[(c+t)%6])
+ }
+ function gradas(x,z,w,h,n,color){
+  for(let i=0;i<n;i++){
+   const y=(n-i)*h/n
+   b(x,(y-.95)*.5,z+i*.32,w,y+.95,.33,color)
+  }
+  if(!alta)return
+  for(const r of pares){
+   const u=x+r*(w*.5-.07)
+   for(const i of [0,n-1])b(u,h*(1-i/n)+.4,z+i*.32,.054,.88,.064,acero)
+   d.viga(u,h+.84,z,u,h/n+.84,z+.32*(n-1),.037,acero)
+  }
+ }
+ return {b,alta,vidrio,jardin,gradas}
+}
+
+const altos=[[-2790.5,-1513.3,-.344],[-2786.4,-1524,PI-.344]]
+// Cuatro salientes por ala, calculados desde los vértices del contorno.
+// Las fachadas se miran en sentidos opuestos, con un corredor entre ellas.
+function parque(d){
+ const huecos=[[-38.27,20.90],[-13.03,21.78],[13.29,20.69],[40,21.03]]
+ for(const [j,p] of altos.entries()){
+  const {b,alta,gradas}=taller(d,p)
+  const marfil=0xf1eed9,maiz=0xd9bb78,azul=0x1947a5
+  for(const [i,[u,w]] of huecos.entries()){
+   // El terreno baja casi cinco metros. Cada crujía tiene su propia
+   // cota y la medianera absorbe el salto entre secciones.
+   const x=j?-u:u
+   const {b,vidrio,jardin}=taller(d,[...mundo(p,x,0),p[2]])
+   const l=[-52.12,-25.88,.44,26.52][i],r=[-25.88,.44,26.52,52.12][i]
+   const m=((l+r)*.5-u)*(j?-1:1)
+   b(m,6.77,-1.48,r-l,16.84,5.35,crema)
+   b(m,15.32,-1.48,r-l,.27,5.82,cal)
+   b(0,6.73,2.52,w,16.82,2.86,marfil)
+   b(0,15.32,2.57,w+.33,.28,3.07,cal)
+   b(0,1.27,3.96,w-.32,3.55,.16,azul)
+   if(alta){
+    for(let y=.23;y<3;y+=.25)b(0,y,4.049,w-.36,.012,.025,0x32609f)
+    for(let t=-w*.5+.54;t<w*.5;t+=.54)b(t,1.5,4.044,.017,3,.026,0x3868b5)
+   }
+   for(const s of [-.48,0,.48])b(s*w,1.41,4.06,.43,3.37,.4,0x5ca8b8)
+   for(const s of pares)b(s*w*.233,9.08,4,.81,12.18,.26,maiz)
+   for(let k=0;k<4;k++){
+    const y=3.06+k*3
+    for(const [t,r] of [[-.372,.19],[0,.412],[.372,.19]]){
+     const X=t*w,W=w*r
+     vidrio(X,y+1.34,4.013,W,2.23,t?3:6,i+k)
+     b(X,y,4.35,W+.21,.185,.96,cal)
+     b(X,y+1.04,4.78,W+.13,.098,.103,cal)
+     if(!alta){b(X,y+.48,4.745,W,.86,.06,acero);continue}
+     const n=Math.ceil(W/((k>1||j) ? .6 : .415))
+     for(let l=0;l<=n;l++){
+      const h=X+W*(l/n-.5)
+      b(h,y+.44,4.78,.061,.79,.063,cal)
+      if(k>1||j)b(h,y+.89,4.78,.059,.24,.067,cal)
+      else if(l<n)for(const a of pares){
+       const m=h+W/(2*n)
+       d.viga(m+a*W/(2*n),y+.774,4.78,m,y+1.02,4.78,.031,cal)
+      }
+     }
+    }
+    for(const s of pares)b(s*w*.225,y+1.34,-4.168,w*.307,1.44,.102,vidrios[(i+k)%6])
+   }
+   if(!j){
+    jardin(0,5.45,w-2.92)
+    for(const s of pares)d.arbol(s*6.4,5.23,7.43+.6*sin(i+s),'palma')
+   }
+  }
+  // Portería con reja blanca, placa a dos líneas y peldaños en piedra.
+  d.orientar(...mundo(p,j?-53:53,0),p[2])
+  b(0,1.26,2.25,4.26,3.81,2.19,marfil)
+  b(0,1.61,3.41,3.2,2.67,.18,sombra)
+  if(alta)for(let i=-10;i<=10;i++)b(i*.153,1.57,3.53,.05,2.62,.107,cal)
+  b(0,2.87,3.57,3.24,.086,.1,cal)
+  b(0,3.53,3.63,5.16,1.15,.78,marfil)
+  if(!j){
+   d.panel(0,3.52,4.053,0,4.88,.88,'ap53',g=>{
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#523f36'
+    g.font='italic 61px Georgia';g.fillText('Conjunto Residencial',512,31,933)
+    g.font='bold 58px Arial';g.fillText('A L T O S  D E L  P A R Q U E',512,94,957)
+   })
+   gradas(0,3.78,3.44,.51,4,0xb5a699)
+  }
+ }
+ d.orientar()
+}
+
+// Carrera 52. La misma vista permite leer la cubierta clara del centro
+// comercial, el alzado completo de Atlantis y las casas a su derecha.
+const torre=[-2975.1,-1334.4,-.39],locales=[-2988.6,-1357.4,-.39]
+const foto52='https://cf.bstatic.com/xdata/images/hotel/max1024x768/599271991.jpg?hp=1&k=46abb367f348a82f783350579c09a56c6e6d3d78d396885604557d1489145d96&o='
+function atlantis(d){
+ const {b,alta,vidrio,gradas,jardin}=taller(d,torre)
+ const gris=0x898884,cemento=0xa8a49c
+ b(0,18.3,-1,11.05,40.92,19.6,cal)
+ b(-4.95,20.62,9.8,1.17,33.86,2.2,gris)
+ b(5.4,22.08,9.72,.27,36.48,2.25,cal)
+ b(0,39.94,-.05,11.26,.28,22.45,cal)
+ b(0,39.49,-1.08,5.24,2.3,5.99,cemento)
+ for(let k=0;k<12;k++){
+  const y=4.14+k*2.97
+  b(0,y-.1,9.79,11.03,.224,2.35,cal)
+  b(-.4,y+.557,10.81,9.87,1.265,.262,gris)
+  b(.08,y+1.5,9.91,.183,2.86,2.05,cal)
+  b(4.92,y+.26,10.76,.87,.62,.28,cal)
+  for(const s of pares){
+   vidrio(s*2.16,y+1.32,8.85,3.94,2.39,4,k+(s+1)*2)
+   b(s*5.552,y+1.38,-5.71,.149,1.47,4.39,vidrios[(k+3)%6])
+   b(s*2.68,y+1.38,-10.81,3.52,1.55,.115,vidrios[(k+1)%6])
+  }
+  if(!alta)continue
+  b(-.42,y+.284,10.95,9.83,.024,.028,0x64615d)
+  b(-.42,y+.512,10.95,9.83,.022,.028,0x64615d)
+  for(let i=0;i<3;i++)b(4.93,y+.66+i*.19,10.88,.86,.04,.062,acero)
+  for(let i=0;i<2;i++){
+   b(4.77,y+.9+i*.68,9.38,.78,.63,.46,0xd7d4ca)
+   b(4.75,y+.9+i*.68,9.626,.54,.46,.054,0x555451)
+   d.esfera(4.75,y+.9+i*.68,9.675,.19,.19,.042,acero)
+  }
+ }
+ b(-2.12,2,9.78,6.82,3.94,2.04,cal)
+ vidrio(-3.04,3.41,10.845,4.41,.62,4)
+ vidrio(3.04,2.55,10.58,4.1,2.89,4,1)
+ b(0,2.95,10.862,2.23,1.53,.28,cal)
+ d.panel(0,2.95,11.03,0,2.14,.42,'at52',g=>{
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#343633'
+  g.font='bold 86px Georgia';g.fillText('A t l a n t i s',514,44,996)
+  g.font='bold 38px Arial';g.fillText('S U I T E S',685,107)
+ })
+ gradas(2.96,10.89,3.5,1.26,7,0x805647)
+ b(-2.14,.16,11.49,6.27,1.93,1.39,0x997964)
+ jardin(-2.14,11.51,6.16,.97)
+ d.arbol(5.05,12.34,4.04,'palma')
+ b(-6.98,1.03,8.82,2.89,3.36,.25,0x99999a)
+ if(alta)for(let y=.27;y<2.7;y+=.18)b(-6.98,y,8.977,2.87,.05,.048,acero)
+ d.orientar()
+}
+
+function luxury(d){
+ const {b,alta,vidrio,jardin}=taller(d,locales)
+ // Las dos alineaciones no son paralelas. La de la calle 98 converge
+ // hacia la medianera trasera. El local de esquina abre a la carrera.
+ const negro=0x333335
+ const borde=v=>-7.56-.19*v
+ for(let j=0;j<10;j++){
+  const v=-23.58+5.22*j,x=borde(v)+.5,w=12.41-x
+  b(x+w*.5,2.18,v,w,8.04,5.24,0xbebcb5)
+  b(x+w*.5,6.25,v,w+.08,.16,5.22,cal)
+  if(alta)for(let t=0;t<7;t++)b(x+w*.5,6.35,v-.39*t,w,.052,.05,0xd2d0c9)
+ }
+ b(2.23,2.62,26.11,16.17,6.11,.44,negro)
+ vidrio(1.95,2.08,26.35,14.76,3.95,10)
+ b(1.95,4.18,26.46,14.76,.58,.15,0xad392a)
+ b(-.11,5.92,26.41,20.49,2.24,.93,negro)
+ b(-2.4,4.94,27.42,21,.195,4.84,antracita)
+ if(alta)for(let i=0;i<5;i++)b(-.11,5.03+.423*i,26.887,20.21,.039,.066,0x171d1f)
+ for(const u of [-11.72,-6,9.15])b(u,2.33,29.51,.2,5.06,.18,acero)
+ jardin(-5.7,30.19,13)
+ d.arbol(-10.44,30.17,5.31,'palma')
+ d.arbol(8.74,29.64,4.66,'palma')
+ // Ocho módulos visibles desde la calle. Los locales 4 y 5 comparten marca.
+ const a=-PI/2-.1877
+ for(let i=0;i<8;i++){
+  const v=22.83-6.5*i,x=borde(v)
+  b(x,1.74,v,6.67,5.94,.64,negro,a)
+  b(x-.31,2.13,v-.059,6.22,4.23,.112,vidrios[i%6],a)
+  b(x-.16,5.84,v-.035,6.709,2.17,.48,negro,a)
+  b(x-1.4,4.72,v-.26,6.67,.16,3.63,negro,a)
+  if(alta)for(let t=-3;t<=3;t++)b(x+.187*t-.387,2.18,v-.982*t-.071,.08,4.2,.066,acero,a)
+ }
+ const v=22.83-6.5*3.5
+ d.panel(borde(v)-.52,5.99,v-.095, a,9.7,1.1,'dl98',g=>{
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f6f4ee'
+  g.font='bold 98px Arial';g.fillText('D I S L I C O R E S',512,67,968)
+ })
+ d.orientar()
+}
+
+// La cubierta de teja a la derecha de Atlantis corresponde a la primera
+// planta contigua de la 52. No se propaga a las demás casas sin fotografía.
+const casas=[-2943.7,-1326.1,-.388]
+function casas52(d){
+ const {b,alta,vidrio,jardin}=taller(d,casas)
+ const yeso=0xffefd6,teja=0xca725c
+ b(0,2.22,-1,29.24,7.57,24.36,yeso)
+ b(0,6.03,-.48,29.63,.25,25.85,cal)
+ b(0,6.24,-.48,29.57,.24,25.8,teja)
+ b(0,6.48,-.64,27.55,.29,22.16,0xd58669)
+ for(const s of pares){
+  b(14.36*s,2.99,12.26,.34,5.99,2.35,cal)
+  b(13.33*s,3.05,-1.4,1.32,6.93,21.5,cal)
+  for(let i=0;i<8;i++)b(14.64*s,4.59,7.95-i*2.76,.12,1.48,1.38,vidrios[i%5])
+ }
+ for(let j=0;j<4;j++){
+  const x=(j-1.5)*7.18
+  b(x,2.45,11.94,6.46,6.93,1.85,yeso)
+  b(x,6.05,12.39,7.16,.188,2.11,cal)
+  b(x,6.21,12.39,7.17,.175,2.04,teja)
+  vidrio(x-.98,4.47,12.94,2.71,1.63,3,j+1)
+  vidrio(x+1.82,4.47,12.94,1.31,1.65,2,j)
+  b(x-.97,1.34,12.99,3.63,2.95,.18,cal)
+  b(x+1.84,1.35,12.99,1.03,2.92,.18,antracita)
+  b(x,3.09,13.07,6.46,.21,.46,cal)
+  if(!alta)continue
+  for(let k=0;k<13;k++)b(x-2.59+.27*k,1.48,13.106,.056,2.5,.086,0x6f706c)
+  for(let k=0;k<21;k++)b(x-3.3+.33*k,6.342,12.37,.09,.088,2.08,0xda8e70)
+  for(const t of [-.98,1.82]){
+   const w=t<0?2.88:1.45
+   for(const s of pares)b(x+t+s*w*.5,4.45,13.048,.08,1.73,.092,cal)
+   b(x+t,4.42,13.061,w,.062,.097,cal)
+   b(x+t,3.62,13.08,w+.27,.11,.23,cal)
+  }
+ }
+ for(const x of [-11,10.36]){
+  jardin(x,14.06,4)
+  d.arbol(x,14.22,6.42,'palma')
+ }
+ d.orientar()
+}
+
+const esquina=[-3058.8,-1326.6,.963]
+function alkosto(d){
+ const {b,alta,jardin}=taller(d,esquina)
+ const rojo=0xd93128,azul=0x173583,arena=0xc9b28c
+ // La nave se estrecha hacia la carrera 51B. Cada tramo sigue el sesgo
+ // del lindero. La pared sobre la 52 se gira en la misma esquina.
+ const m=1.7646
+ for(let i=0;i<17;i++){
+  const u=-15.3-5.36*i,L=66.5+(u+13)*.223,V=u< -79?-3.8:0
+  b(u,5.94,(V-L)/2-.1,5.39,14.64,L+V-.2,cal)
+ }
+ for(const [u,w,v] of [[-39.03,78,-.04],[-92.03,26,-3.81]]){
+  b(u,2.08,v-.1,w,6.53,.34,arena)
+  b(u,9.84,v-.07,w,9.14,.47,cal)
+  b(u,12.13,v+.18,w,.66,.093,azul)
+  b(u,13.7,v+.18,w,1.32,.093,rojo)
+ }
+ // Tramo diagonal. Su espesor decrece en el vértice.
+ for(let i=0;i<13;i++){
+  const l=-(i+.5),prof=-l*5.08
+  b(l,6.03,-prof*.5-.14,1.02,14.56,prof,cal)
+ }
+ function lado(x,y,z,w,h,f,c){b(x*cos(m)+z*sin(m),y,-x*sin(m)+z*cos(m),w,h,f,c,m)}
+ lado(33.78,2.02,-.24,67.6,6.78,.47,arena)
+ lado(33.78,9.81,-.115,67.6,9.16,.67,cal)
+ lado(33.78,12.13,.26,67.6,.67,.167,azul)
+ lado(33.78,13.7,.26,67.6,1.32,.167,rojo)
+ lado(50,2.31,.045,12,6.14,.25,sombra)
+ for(const y of [7.14,10.41]){
+  lado(40,y,.22,43.8,1.08,.24,0x635e57)
+  if(alta)for(let i=0;i<90;i++)lado(18.23+i*.485,y,.54,.084,1.08,.53,acero)
+ }
+ lado(12,2.39,.033,5.13,1.91,.144,rojo)
+ if(alta)for(let i=0;i<12;i++)lado(12,1.49+i*.162,.115,5.06,.024,.047,0x9e2e1e)
+ // Cerramiento de vidrio oscuro y quiebrasoles horizontales a calle 98.
+ b(-35.86,4.14,.186,57.13,10.36,.39,sombra)
+ for(let k=0;k<19;k++){
+  b(-62.86+k*3,3.92,.407,2.92,8.79,.15,vidrios[k%3===0?1:5])
+  if(alta)b(-61.36+k*3,4.16,.519,.089,9.33,.187,antracita)
+ }
+ for(let j=0;j<7;j++)b(-35.86,3.08+j*1.036,.719,57.13,.128,.772,0x595b5b)
+ b(-35.86,3.12,1.48,17.01,.185,2.49,acero)
+ for(const x of [-43.66,-28.06])b(x,1.45,2.41,.163,3.46,.168,acero)
+ lado(8.13,8.52,.395,11.43,4.85,.49,cal)
+ lado(8.13,9.37,.649,10.87,2.56,.17,rojo)
+ lado(8.13,7.18,.649,10.87,1.54,.17,azul)
+ for(const [y,h,t] of [[9.37,2.36,'ALKOSTO'],[7.18,1.34,'multiahorro']])
+  d.panel(8.13*cos(m)+.776*sin(m),y,-8.13*sin(m)+.776*cos(m),m,10.52,h,t,g=>{
+   g.fillStyle='#fbfbf7';g.textAlign='center';g.textBaseline='middle'
+   g.font='900 119px Arial';g.fillText(t,512,67,984)
+  })
+ jardin(-6.14,1.51,9.77)
+ for(const x of [-14.71,-21.14,-51.25,-67.15])d.arbol(x,2.55,5.7,'palma')
+ d.orientar()
+}
+
+export const buenaDos=[
+ {id:'buena-altos-parque',n:'Altos del Parque',dir:'Carrera 53 · Altos del Parque',
+  fuente:'https://cf.bstatic.com/xdata/images/hotel/max1024x768/768629670.jpg?k=a2e9e56c01c1c3fcb6c548fc48d521e0bc8e6e6c58e2f7806fad3b40b0f0b9c1&o=',
+  residenciaPropia:683340793,...camara(altos[0],60.5,22,52.4,3.63,-.213),
+  ocultar:altos.map(([x,z])=>[x,z]),dibujar:parque},
+ {id:'buena-atlantis',n:'Atlantis Suites',dir:'Carrera 52 #94-318',fuente:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/8b/13/ce/atlantis-suites.jpg?h=-1&s=1&w=700',
+  ...camara(torre,-2.1,40,0,10.9,-.348),ocultar:[torre.slice(0,2)],dibujar:atlantis},
+ {id:'buena-luxury',n:'Luxury Plaza',dir:'Calle 98 #52-12',fuente:foto52,alcance:'Vista desde la carrera 52',
+  ...camara(locales,-44,16,-8,3,-.025),ocultar:[locales.slice(0,2)],dibujar:luxury},
+ {id:'buena-casas52',n:'Casas de la carrera 52',dir:'Junto a Atlantis Suites',fuente:foto52,alcance:'A la derecha de la torre',
+  ...camara(casas,-2,30.2,0,13,-.018),ocultar:[casas.slice(0,2)],dibujar:casas52},
+ {id:'buena-alkosto',n:'Alkosto Buenavista',dir:'Calle 98 #51B-91',fuente:'https://www.coninsa.co/arquitectura/proyectos/productivo-comercio/alkosto-barranquilla/',
+  ...camara(esquina,30,18,-1,-2.7,-.127),ocultar:[[-3110.8,-1292.6]],dibujar:alkosto}
+]

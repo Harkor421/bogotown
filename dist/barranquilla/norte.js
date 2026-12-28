@@ -1,3 +1,6 @@
+import {villaDos} from './villaDos.js'
+import {rioDos} from './rioDos.js'
+import {buenaDos} from './buenaDos.js'
 import {villaFotos} from './villaFotos.js'
 import {riomarFotos} from './riomarFotos.js'
 import {buenaFotos} from './buenaFotos.js'
@@ -98,7 +101,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -106,10 +109,14 @@ export function prepararNorte(red,lotes){
    if(q.id==='buena-reserva')q.alcance='Referencia del sector'
    if(q.id==='riomar-encanto')q.alcance='Casa de referencia'
    if(q.id==='villa-skorpio')q.alcance='Buscar fotos'
+   if(q.id==='riomar-wynwood'||q.id==='riomar-lunique')q.alcance='Vista de proyecto'
+   if(q.id==='riomar-puerta-sol')q.alcance='Ventanales'
+   if(q.id==='riomar-laureles')q.alcance='Barandas'
    if(norte.has(q.id))throw Error('Destino repetido '+q.id)
    norte.set(q.id,q)
    if(q.residenciaPropia){
     const acceso=red.residencias.get('residencia-'+q.residenciaPropia)
+    if(acceso&&q.id==='villa-soho-102')acceso.n=q.n
     if(acceso)Object.assign(acceso,{accesoPropio:true,vistaAcceso:undefined,fuente:q.fuente,alcance:q.alcance,x:q.x,z:q.z,a:q.a,elevacion:q.elevacion})
    }
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
