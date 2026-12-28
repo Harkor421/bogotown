@@ -32,8 +32,8 @@ function bulevar(d){
   }
  }
  if(!d.detalle)return
- for(const s of [8.7,34,58,84,108]){
-  const [x,z]=punto(s,s===8.7?-1.96:1.43)
+ for(const s of [17.7,34,58,84,108]){
+  const [x,z]=punto(s,s===17.7?2.61:1.43)
   tronco(x,3.23,z,.113,.082,6.88,0x27343b)
   for(const j of [-1,1]){
    viga(x,5.8,z,x+j*1.7,6.5,z+j*1.06,.046,0x36414a)
@@ -56,7 +56,7 @@ function bulevar(d){
  for(const [i,t] of ['Calle 99','Carrera 53'].entries()){
   const a=eje+1.571*i
   caja(x,3.61-.41*i,z,2.25,.38,.097,a,0x236269)
-  d.aviso(x+sin(a)*.06,z+cos(a)*.06,a,t,3.61-.41*i,2.19)
+  for(const b of [a,a+Math.PI])d.aviso(x+sin(b)*.06,z+cos(b)*.06,b,t,3.61-.41*i,2.19)
  }
 }
 const miradores=[
