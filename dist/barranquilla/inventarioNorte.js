@@ -6,7 +6,7 @@ import {codigo,frenteDe} from './visita.js'
 import {ocupa} from './huellas.js'
 import {coordenadas,enlacePanorama} from './callejero.js'
 export const zonas=['Villa Santos','Riomar','Altos De Riomar','Buenavista']
-export function inventarioNorte(red){
+export function inventarioNorte(red,conPlano=false){
  const poligonos=red.base.pot.filter(q=>zonas.includes(q[0]))
  const sector=indiceBarrios(poligonos)
  const celdas=new Set()
@@ -30,7 +30,7 @@ export function inventarioNorte(red){
   const m=p?.mirar||b
   const enlace=c?enlacePanorama(c.x,c.z,modelo?c.a:Math.atan2(m.x-c.x,c.z-m.z)):''
   const [lat,lon]=coordenadas(b.x,b.z)
-  filas.push({id,barrio,nombre,direccion,modelo:modelo?.id||'',x:b.x,z:b.z,lat,lon,
+  filas.push({id,barrio,nombre,direccion,huella:conPlano?b.huella:undefined,modelo:modelo?.id||'',x:b.x,z:b.z,lat,lon,
    pisos:b.pisos||0,alto:+b.h.toFixed(2),tipo:b.tipo,material:b.materiales?.slice(1)||[],enlace})
  }
  return filas.sort((a,b)=>zonas.indexOf(a.barrio)-zonas.indexOf(b.barrio)||b.alto-a.alto||a.id.localeCompare(b.id))
