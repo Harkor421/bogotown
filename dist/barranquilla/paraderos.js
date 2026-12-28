@@ -105,6 +105,12 @@ export function paraderos(k,red,libre,reservar,m,placas,sombra,informar){
    const esquinas=[[-1,0],[1,0],[1,1],[-1,1]].map(([s,t])=>punto(poste-.08,y+h*t,frente+s*l/2))
    placas.cuadro(...esquinas,0xffffff,U+.0007,V+.0006,U+1/columnas-.0007,V+1/filas-.0006)
   }
+  // Una cara paralela a la calzada, legible desde la puerta de un bus.
+  function lateral(index,u,v,y,l,h){
+   const U=(index%columnas)/columnas,V=1-(floor(index/columnas)+1)/filas
+   const cara=[[-1,0],[1,0],[1,1],[-1,1]].map(([s,t])=>punto(u-s*l/2,y+t*h,v))
+   placas.cuadro(...cara,0xffffff,U+.0007,V+.0006,U+1/columnas-.0007,V+1/filas-.0006)
+  }
   caja(poste,0,frente,.069,2.41,.068,metal)
   caja(poste,.074,frente,.16,.09,.16,gris)
   aviso(icono,1.88,.604,.604)
@@ -127,7 +133,19 @@ export function paraderos(k,red,libre,reservar,m,placas,sombra,informar){
      m.cuadro(cara(u,v),cara(u,V),cara(u,V,.066),cara(u,v,.066),gris)
     }
    }
-   for(const s of [-1,1])caja(0,2.515,s*r,2*a,.07,.045,metal)
+   for(const s of [-1,1]){
+    caja(0,2.515,s*r,2*a,.07,.045,metal)
+    caja(s*.74*a,.06,.79*r,.19,.13,.2,oscuro)
+    m.barra(...punto(s*.74*a,2.09,.79*r),...punto(s*.74*a,2.49,-.19*r),.035,.031,gris,6)
+   }
+   caja(0,2.286,-r,2*a,.236,.067,0x144885)
+   caja(0,2.262,-r,2*a,.033,.072,marfil)
+   caja(0,2.262,-r,.984,.272,.082,0x144885)
+   lateral(icono,.298,-r-.049,2.289,.212,.212)
+   lateral(i,-.108,-r-.049,2.289,.537,.212)
+   // Guía de borde y junta de la plataforma de espera.
+   caja(0,.099,-.812*r,1.93*a,.024,.132,0xe2ba38)
+   for(const s of [-1,1])caja(s*.628*a,.103,.022*r,.016,.01,1.54*r,gris)
    sombra(x,z,4.07*w,2.68*w,.109,Math.atan2(-dz,dx))
   }
   if(f&2){

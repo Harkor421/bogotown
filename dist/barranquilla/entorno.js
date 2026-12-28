@@ -212,7 +212,9 @@ function suelo(tiempo){
   const u=x&15,w=y&31,d=min(u,15-u,w,31-w)
   const borde=d===0?((u===0||w===0) ? .44 : .64):d===1?((u===1||w===1) ? .85 : 1.09):1
   img.data[i]=v;img.data[i+1]=(179+tono*.25+(v-128)*.14)*borde
-  img.data[i+2]=v;img.data[i+3]=255
+  // Canal azul para áridos y raíces. Las motas se reducen a gris en la distancia.
+  const q=(Math.imul((x>>2)+509*(z>>2),0x85ebca6b)>>>24)
+  img.data[i+2]=min(255,max(0,124+(v-127)*.47+(q-127)*.63+(v>244?52:0)));img.data[i+3]=255
  }
  g.putImageData(img,0,0)
  const ruido=new T.CanvasTexture(g.canvas);ruido.wrapS=ruido.wrapT=T.RepeatWrapping;ruido.anisotropy=4
@@ -242,7 +244,16 @@ function suelo(tiempo){
      float brillo=smoothstep(.68,.95,w+c*.37);
      diffuseColor.rgb=mix(vec3(.043,.225,.225),vec3(.18,.39,.40),w)+brillo*.42;
     }else{
-     diffuseColor.rgb*=.98+.27*a+.31*b+.14*c;
+     float distP=1.-smoothstep(.034,.179,max(length(pasoX),length(pasoZ)));
+     float fino=textureGrad(grano,p*.159,pasoX*.159,pasoZ*.159).b-.5;
+     float veta=textureGrad(grano,p*.024,pasoX*.024,pasoZ*.024).b-.5;
+     float brotes=smoothstep(1.12,1.42,tinta.g/max(.005,tinta.r));
+     float gris=1.-smoothstep(.025,.083,abs(tinta.r-tinta.b)+abs(tinta.r-tinta.g));
+     float piedra=gris*(1.-smoothstep(.22,.44,tinta.r));
+     diffuseColor.rgb*=.975+.265*a+.305*b+.16*c+(.49+.28*brotes)*fino*distP+.143*veta;
+     diffuseColor.rgb+=vec3(.029,.021,.011)*piedra*smoothstep(.17,.37,fino)*distP;
+     diffuseColor.rgb*=1.+brotes*(.22*veta+.14*c);
+     diffuseColor.rgb+=vec3(.054,.035,.002)*brotes*max(0.,fino+.2*veta);
     }`)
   }
   return m

@@ -43,6 +43,7 @@ function bloqueo(x,z,r){
 const {portico,ocupaPortico}=await modulo('laderas')
 const {obstaculos30}=await modulo('calle30')
 const {puntoCalle}=await modulo('callejero')
+const {paraAuto,paraPeaton}=await modulo('restricciones')
 const finitos=(valores,id)=>assert(valores.every(Number.isFinite),'Valor no finito en '+id)
 const cerca=(a,b,id)=>assert(Math.abs(a-b)<.002,id+' · '+a+' ≠ '+b)
 const nivel=b=>cota(b.x,b.z)+(b.y??0)
@@ -60,7 +61,52 @@ assert.equal(lista.length,365)
 assert.equal(red.residencias.size,lista.length)
 const fichas=new Map(lista.map(q=>[q[0],q]))
 assert.equal(fichas.size,lista.length)
-const manuales=[]
+const manuales=[],traslados=[]
+// Dos puntos de una cuadra pueden estar en barrios administrativos distintos.
+// Desde la nueva llegada no se debe atravesar otro eje de circulación
+// pública para alcanzar la posición anterior ni el punto de mira original.
+function mismaCuadra(q,x,z){
+ const u=x-q.x,v=z-q.z,l2=u*u+v*v
+ assert.ok(l2>0)
+ for(const s of red.segmentos){
+  if(s===q.tramo.s||!paraAuto(s)&&!s.soloBus)continue
+  const a=s.a.x-q.x,b=s.a.z-q.z,det=u*s.dz-v*s.dx
+  const mensaje='Senza · otra vía pública entre llegada y destino '+s.id
+  if(Math.abs(det)<1e-9){
+   if(Math.abs(a*v-b*u)>1e-7)continue
+   const t=a*u+b*v,T=t+s.l*(s.dx*u+s.dz*v)
+   assert.ok(Math.max(t,T)<=0||Math.min(t,T)>l2,mensaje)
+   continue
+  }
+  const t=(a*s.dz-b*s.dx)/det,l=(a*v-b*u)/det
+  assert.ok(t<=0||t>1||l<0||l>s.l,mensaje)
+ }
+}
+function accesoPublico(q,codigo,u,v){
+ const f=puntoCalle(red,codigo)
+ if(f)return f
+ // Solo Senza tiene un código histórico perteneciente a una vía interna.
+ assert.equal(q.residencia,1578104558)
+ assert.equal(q.n,'Senza')
+ assert.equal(codigo,'116245_761')
+ const anterior=red.segmentos[116245],avance=76.1
+ assert.ok(anterior.interno&&anterior.privado&&anterior.sinMotor&&anterior.sinPie)
+ assert.ok(!paraAuto(anterior)&&!paraPeaton(anterior)&&avance<=anterior.l)
+ const x=anterior.a.x+anterior.dx*avance,z=anterior.a.z+anterior.dz*avance
+ const c=red.cerca(x,z,1,300)
+ assert.ok(c&&paraAuto(c.s)&&paraPeaton(c.s))
+ assert.equal(c.s.id,97603)
+ assert.equal(c.s.nombre,'Calle 98')
+ assert.equal(Math.round(c.l*10),757)
+ assert.equal(q.tramo.s,c.s)
+ assert.ok(Math.hypot(q.x-c.x,q.z-c.z)<=.051,'Senza lejos de la proyección pública')
+ cerca(c.d,130.859,'Senza · distancia a la vía pública')
+ assert.ok(ocupa(q.contorno,u,v,0),'Senza · punto de mira fuera del conjunto')
+ mismaCuadra(q,x,z)
+ mismaCuadra(q,u,v)
+ traslados.push(q.residencia)
+ return puntoCalle(red,'97603_757')
+}
 for(const [id,q] of red.residencias){
  const {x,z,a,contorno,edificio:b}=q
  const [,nombre,,codigo,u,v,p]=fichas.get(q.residencia)
@@ -73,11 +119,12 @@ for(const [id,q] of red.residencias){
  const bloqueos=bloqueo(x,z,.7)
  assert.deepEqual(bloqueos,[],id+' con obstrucción en '+bloqueos)
  if(q.tramo){
-  const f=puntoCalle(red,codigo)
+  const f=accesoPublico(q,codigo,u,v)
   assert(f&&f.s===q.tramo.s,id)
   cerca(x,f.x,id);cerca(z,f.z,id);cerca(a,Math.atan2(u-x,z-v),id)
  }else manuales.push(id)
 }
+assert.deepEqual(traslados,[1578104558])
 assert.deepEqual(manuales.sort(),['barcelona','brisas-del-mar','horizontes','montreal','residencia-948301982','residencia-968843054','tarragona'])
 console.log('Accesos despejados',lista.length,'· en tramos',lista.length-manuales.length,'· manuales',manuales.length)
 cache.clear()

@@ -1,5 +1,6 @@
 // Cortes históricos de prensa. El cruce y el tipo de daño están documentados.
 // La planta, la sección y la posición en el carril son interpretaciones. Ver CALZADA.md.
+import {reportes} from './reportesViales.js'
 import {celdaRefinada} from './terreno.js'
 const {hypot,abs,min,max,cos,sin,PI,floor}=Math
 const limite=t=>min(1,max(0,t))
@@ -25,7 +26,8 @@ export const huecos=[
   posterior:{fecha:'2025-08-31',estado:'Ampliación del tramo terminada',fuente:'https://prod.zonacero.com/generales/con-ampliacion-3-carriles-se-ha-mejorado-movilidad-en-5-kilometros-de-en-4-obras-en-el'},
   x:-1979.222,z:-452.497,dx:-.916912,dz:-Math.sqrt(1-.916912**2),l:1.069,r:.463,h:.106,
   perfil:[.15,.56,.74,.84,.97,1,.91,.81,.67,.6,.16],borde:[-.21,-.15,-.078,-.066,-.023,0,-.035,-.06,-.105,-.12,-.165],
-  camara:[-1981.709,-453.624],via:[-.906649,-.421886],lado:1}
+  camara:[-1981.709,-453.624],via:[-.906649,-.421886],lado:1},
+ ...reportes
 ]
 // Al visitar una calzada con obras posteriores se reconstruye solo ese corte.
 // Cambiar de lugar invalida la geometría y la pintura en el entorno.
@@ -40,9 +42,9 @@ export function seleccionarCalzada(id){
 export function fechaCalzada(x,z){
  return activos.find(b=>abs(x-b.x)<20&&abs(z-b.z)<20)?.fecha
 }
-export const visitasPavimento=huecos.map(({id,n,alias,dir,x,z,camara:[u,v],via:[dx,dz],fuente,fecha,posterior,lado=1})=>{
+export const visitasPavimento=huecos.map(({id,n,alias,dir,x,z,camara:[u,v],via:[dx,dz],fuente,fecha,historico,posterior,lado=1})=>{
  const a=Math.atan2(dx,-dz)
- return {id,n,alias,dir,x:u,z:v,a:Math.atan2(x-u,v-z),elevacion:.48,aPie:true,pavimento:true,fuente,fecha,posterior,
+ return {id,n,alias,dir,x:u,z:v,a:Math.atan2(x-u,v-z),elevacion:.48,aPie:true,pavimento:true,fuente,fecha,historico,posterior,
   conduciendo:{id,n,x:x-dx*12-lado*dz*.869,z:z-dz*12+lado*dx*.869,a}}
 })
 for(const [id,n,x,z,a,elevacion] of [

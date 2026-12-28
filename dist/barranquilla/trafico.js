@@ -228,9 +228,8 @@ export function crearTrafico(T,escena,red){
   c.espera=0;c.semaforo=false;c.parada=0;c.cruce=null
   if(!t)return
   if(!(s.flags&4)){
-   for(const [tipo,x,z] of red.uniones?.get(clave(fin.x,fin.z))||[]){
-    if(tipo==='luz'&&(x-fin.x)**2+(z-fin.z)**2<67){c.semaforo=true;break}
-   }
+   // La regulación se aplica únicamente al nodo geográfico confirmado.
+   c.semaforo=red.transito?.semaforizados.has(Math.round(fin.x*10)*1e6+Math.round(fin.z*10))??false
    if(cruces>1||c.semaforo){
     c.cruce=fin
     c.parada=cruce*.5+c.largo+1.2

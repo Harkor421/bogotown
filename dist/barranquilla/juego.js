@@ -686,7 +686,7 @@ async function iniciar(){
  else if(parametros.get('interior')==='1'&&interiores.has(id))visitar(id,entradaLocal(id,parametros.get('local'))||galerias.get(id)?.inicios[galerias.get(id).niveles.indexOf(parametros.get('planta'))])
  else {
   const punto=porDireccion(red,parametros.get('direccion')||'')||porCenso(red,Number(parametros.get('censo')))
-  const q=punto&&llegadaDireccion(red,punto)||porLugar.get(id)||red.residencias.get(id)||red.parques.get(id)||red.norte.get(id)||visita(red,id)||{...red.inicio(id),id}
+  const q=punto&&llegadaDireccion(red,punto)||porLugar.get(id)||red.residencias.get(id)||red.parques.get(id)||red.norte.get(id)||red.movilidad.get(id)||visita(red,id)||{...red.inicio(id),id}
   const prueba=q.conduciendo&&parametros.get('vehiculo')==='auto'
   aparecer(prueba?q.conduciendo:parametros.get('vista')==='calle'?{...q,aPie:true,recorrer:true}:q,'auto')
  }

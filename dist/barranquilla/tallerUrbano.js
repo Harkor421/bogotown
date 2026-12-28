@@ -1,10 +1,40 @@
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
 import {acabadoLocal} from './vidrios.js'
 import * as T from '../three.module.min.js'
-import {cota} from './terreno.js'
+import {cota,cabeceoVial,peralte} from './terreno.js'
+import {crearVehiculo} from './vehiculos.js'
 const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
+// Setos recortados del separador. Se comparte el material e iluminan las
+// hojas hacia la copa, con variación por planta de la misma especie.
+const seto=new T.MeshLambertMaterial()
+seto.customProgramCacheKey=()=>'hoja-bulevar'
+seto.onBeforeCompile=s=>{
+ const vars='varying vec3 hojaP; varying float alturaHoja;\n'
+ s.vertexShader=vars+s.vertexShader.replace('#include <begin_vertex>',`
+  #include <begin_vertex>
+  vec3 posPlanta=instanceMatrix[3].xyz;
+  float brote=sin(dot(floor(position*18.),vec3(7.4,5.8,1.3))+posPlanta.x*2.);
+  transformed*=1.+brote*.085;
+  hojaP=(instanceMatrix*vec4(transformed,1.)).xyz;
+  alturaHoja=position.y;
+ `)
+ s.fragmentShader=vars+`
+  float semillaHoja(vec3 p){
+   vec3 q=fract(p*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);
+  }
+ `+s.fragmentShader.replace('#include <color_fragment>',`
+  #include <color_fragment>
+  float grado=1.-smoothstep(.025,.14,length(fwidth(hojaP)));
+  vec3 eje=hojaP*vec3(29.,39.,29.);
+  float grupo=semillaHoja(floor(hojaP*7.4));
+  float mota=semillaHoja(floor(eje));
+  float brillo=mix(.89, .36+.88*mota+.52*grupo,grado);
+  diffuseColor.rgb*=brillo*(.84+.41*alturaHoja);
+  diffuseColor.rgb+=vec3(.12,.104,.022)*step(.88,mota)*grado;
+ `)
+}
 const superficies=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8)]
 // Los paños de fachada comparten una lámina por manzana. La función de
@@ -59,7 +89,7 @@ function rotulos(filas,grupo){
 }
 // +Z mira al visitante. En las porterías se fija la cota en el centro del vano.
 export function tallerUrbano(i,j,detalle){
- const grupo=new T.Group(),filas=[],panos=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
+ const autos=new Map(),grupo=new T.Group(),filas=[],panos=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
  grupo.userData.vegetacion=[]
  grupo.name='Espacio público y límites residenciales'
  const q=new T.Quaternion(),u=new T.Vector3(),v=new T.Vector3(),dir=new T.Vector3()
@@ -141,10 +171,42 @@ export function tallerUrbano(i,j,detalle){
    viga(x+l*1.77,f,z+g*1.77,x+l*2.1,f-.062*h,z+g*2.1,h*.012,verde)
   }
  }
+ // Los autos aparcados comparten carrocería y sombras con el parque móvil.
+ function estacionado(x,z,a,tono){
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(!detalle||!pertenece(m,n))return
+  const o=crearVehiculo(T,'auto',tono)
+  o.position.set(m,cota(m,n)+.015,n)
+  o.rotation.set(cabeceoVial(m,n,-A-a),A+a,peralte(m,n,-A-a),'YXZ')
+  o.updateMatrixWorld(true)
+  o.traverseVisible(p=>{
+   if(!p.isMesh)return
+   if(!autos.has(p.geometry))autos.set(p.geometry,{p,matrices:[]})
+   autos.get(p.geometry).matrices.push(p.matrixWorld)
+  })
+ }
+ function losa(x,y,z,w,l,dibujar){
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(!detalle||!pertenece(m,n))return
+  const c=document.createElement('canvas')
+  c.width=2048;c.height=640
+  dibujar(c.getContext('2d'),c.width,c.height)
+  const map=new T.CanvasTexture(c)
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+  const p=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-PI/2),new T.MeshBasicMaterial({map}))
+  p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A
+  p.userData.rotulos=true;p.name='Piso de galería';grupo.add(p)
+ }
  function terminar(){
+  for(const {p,matrices} of autos.values()){
+   const o=new T.InstancedMesh(p.geometry,p.material,matrices.length)
+   matrices.forEach((m,i)=>o.setMatrixAt(i,m))
+   o.name='Parqueo · '+p.name;o.castShadow=p.castShadow;o.receiveShadow=true
+   o.userData.compartida=true;grupo.add(o)
+  }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===0&&detalle?superficies:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===0&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
    o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos'][k]
@@ -153,5 +215,5 @@ export function tallerUrbano(i,j,detalle){
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,esfera,viga,tronco,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {caja,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

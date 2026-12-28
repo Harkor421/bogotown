@@ -38,7 +38,7 @@ export function prepararTransito(red){
 // derecho hasta el centro del carril. Las alturas de caja se miden desde la base.
 function cabina(m,led,x,z,dx,dz,y,factor,modo){
  const ux=dz,uz=-dx,eje=abs(dx)<abs(dz)?0:255
- const w=factor,fondo=.16*w
+ const w=factor
  function pieza(v,h,l,a,b,color){
   m.caja(x-dx*v*w,y+h*w,z-dz*v*w,l*w,a*w,b*w,color,ux,uz)
  }
@@ -62,6 +62,28 @@ function cabina(m,led,x,z,dx,dz,y,factor,modo){
   }
  }
 }
+function peaton(m,led,x,z,dx,dz){
+ // El frente del módulo mira al andén opuesto. El peatón cruza durante
+ // la fase de detención vehicular. La sincronización pertenece al juego.
+ const a=x-dx*.235,b=z-dz*.235
+ m.caja(a,2.07,b,.339,.916,.196,0x182327,dx,dz)
+ for(const alto of [2.51,2.963])m.caja(a+dz*.066,alto,b-dx*.066,.373,.034,.337,0x202828,dx,dz)
+ const eje=abs(dx)<abs(dz)?255:0
+ for(const paso of [false,true]){
+  const y=paso?2.254:2.706,color=(paso?0x00ff00:0xff0000)+eje
+  const p=(u,h)=>[a+dx*u+dz*.123,y+h,b+dz*u-dx*.123]
+  function barra(u,h,U,H,r=.017){led.barra(...p(u,h),...p(U,H),r,r,color,6)}
+  const t=paso?.063:0
+  barra(0,.103,0,.134,.032)
+  barra(0,.075,0,-.04,.035)
+  for(const lado of [-1,1]){
+   barra(0,.064,lado*(.057+t*.6),paso?lado*.04:-.043)
+   barra(lado*.019,-.035,lado*(.022+t),-.142)
+  }
+ }
+ m.caja(x-dz*.156,1.035,z+dx*.156,.117,.262,.183,0xe7b62f,dz,-dx)
+ m.barra(x-dz*.218,1.173,z+dx*.218,x-dz*.242,1.173,z+dx*.242,.053,.05,0x1b232a)
+}
 function poste(p,x,z,m,led,sombra){
  const {s,dx,dz,tipo}=p,ux=dz,uz=-dx
  const acero=0x929d9b,negro=0x263134,blanco=0xf0ebd9
@@ -81,12 +103,8 @@ function poste(p,x,z,m,led,sombra){
   m.barra(x,5.18,z,x+ux*1.16,5.9,z+uz*1.16,.053,.044,acero)
   m.barra(X,5.57,Z,X,5.97,Z,.067,.067,negro)
   cabina(m,led,X,Z,dx,dz,5.071,1,tipo)
-  if(tipo===1){
-   // Pulsador de la fase peatonal, montado hacia el andén.
-   m.caja(x-ux*.156,1.035,z-uz*.156,.117,.262,.183,0xe7b62f,ux,uz)
-   m.barra(x-ux*.218,1.173,z-uz*.218,x-ux*.242,1.173,z-uz*.242,.053,.05,negro)
-  }
  }
+ if(tipo===1)peaton(m,led,x,z,dx,dz)
  sombra(x,z,1.12,1.12,.112)
 }
 export function semaforos(k,red,libre,reservar,m,led,sombra,informar){
@@ -95,8 +113,8 @@ export function semaforos(k,red,libre,reservar,m,led,sombra,informar){
  for(const p of entradas){
   const {x,z,dx,dz,retiro,lateral}=p
   let ubicado=false
-  for(const a of [0,.62,1.28,-.24]){
-   for(const r of [retiro,retiro+1.9,retiro+4,retiro-1.54,retiro+6.48,3.19,1.23]){
+  for(const a of [0,.62,1.28,-.24,1.89,2.45]){
+   for(const r of [retiro,retiro+1.9,retiro+4,retiro-1.54,retiro+6.48,3.19,1.23,14.6,16.2,17.8]){
     const X=x-dx*r-dz*(lateral+a),Z=z-dz*r+dx*(lateral+a)
     if(!libre(X,Z,.37)||red.sectores?.bloqueo(X,Z,.21,0,'pie')||!reservar(X,Z,1.35,.37))continue
     poste(p,X,Z,m,led,sombra)

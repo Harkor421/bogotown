@@ -278,7 +278,7 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
 #claveCotas small{font-size:11px;color:#dfeef3}
 @media(max-width:370px){#claveCotas i{width:42px}#verCotas{padding:8px}}
 
-#filtros{display:flex;align-items:center;gap:5px;margin:9px 0 0;flex-shrink:0}
+#filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:5px;margin:9px 0 0;flex-shrink:0}
 #filtros button{font-size:13px;padding:9px 5px;flex:1 1 auto;border-radius:20px;min-width:0}
 #filtros [aria-pressed=true]{background:var(--t);color:#1a112d}
 #contrastar{display:inline-flex;color:#97f5e3;font-size:13px;align-items:center;padding:8px 2px;white-space:nowrap;text-decoration:none}
@@ -294,3 +294,7 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
  #resultados button{padding:8px}
 }
 @media(max-height:500px) and (orientation:landscape){#lista{width:34%;padding:8px}#lista h2,#lista .sub{display:none}#filtros button{font-size:11px}}
+
+#filtros button{white-space:nowrap}
+@media(max-height:500px) and (orientation:landscape){#filtros button{font-size:10px;padding:5px 1px}}
+@media(max-width:359px){#filtros button{font-size:11px}}

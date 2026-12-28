@@ -1,3 +1,4 @@
+import {castellana} from './castellana.js'
 import {plazaParque} from './plazaParque.js'
 import {paseo99} from './paseo99.js'
 import {torresPlaza} from './torresPlaza.js'
@@ -74,7 +75,7 @@ const token=b=>b.osm?'o'+b.osm:b.catastro?'c'+b.catastro+'_'+b.pieza:b.x+'_'+b.z
 export function prepararNorte(red,lotes){
  const frentes=new Map(),reemplazos=new Map(),vistas=new Map(),solidos=new Map(),norte=new Map()
  const lotesPorClave=new Map()
- for(const grupo of [plazaParque,paseo99,torresPlaza,miradores,villaSantos,riomar,corredor]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor]){
   for(const v of grupo){
    const q={elevacion:-.194,...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255

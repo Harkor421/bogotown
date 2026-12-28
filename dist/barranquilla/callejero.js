@@ -121,6 +121,8 @@ export function recorrido(red,p,desplazar,avisar,visitarFachada){
     fuente.append(enlace(q.fuente,q.dir+' · '+q.fecha+' ↗'))
     if(q.posterior){
      fuente.append(enlace(q.posterior.fuente,tr('Obras posteriores')+' · '+q.posterior.fecha+' ↗'))
+    }
+    if(q.historico){
      if(visitarFachada){
       const boton=document.createElement('button')
       boton.textContent=tr('Ver calzada')+' · '+q.fecha.slice(0,4)

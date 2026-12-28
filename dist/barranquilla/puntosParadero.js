@@ -939,5 +939,11 @@ export const tiposHoja=[
 ]
 
 // Las adiciones llevan ID negativo para distinguirlas de los nodos de OSM.
-import {adicionales} from './transitoDatos.js'
+import {adicionales,ajustes} from './transitoDatos.js'
 export const paradas=paradasOSM.concat(adicionales)
+
+// Reubicar únicamente el símbolo, conservar arriba las coordenadas de origen.
+for(const [i,x,z] of ajustes){
+ const [id,,,f,n,r]=paradasOSM[i]
+ paradas[i]=[id,x,z,f,n,r]
+}

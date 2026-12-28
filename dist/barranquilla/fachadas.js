@@ -64,10 +64,14 @@ function pintarAtlas(T) {
     const c = typeof document !== 'undefined'
       ? document.createElement('canvas') : new OffscreenCanvas(lado, lado);
     c.width = c.height = lado;
-    return c.getContext('2d', {alpha:false});
+    return c.getContext('2d', {alpha:lado===2048});
   }
   const p = lienzo(2048), luz = lienzo(1024);
-  const azar = dados(8019);
+  // El alfa del color se dedica al pulido. Se comienza opaco incluso
+  // en los bordes de los recortes. La emisión conserva su lienzo opaco.
+  p.fillStyle='#ffffff'
+  p.fillRect(0,0,2048,2048)
+  const azar = dados(8019), grano=dados(380953);
   const uno = lista => lista[(azar()*lista.length)|0];
   function rect(x,y,w,h,color,ctx=p) {
     ctx.fillStyle = color;
@@ -93,6 +97,29 @@ function pintarAtlas(T) {
     rect(-1,-1,2,2,d,luz);
     luz.restore();
   }
+  // El vidrio, sus perfiles y sus persianas comparten una sola textura.
+  // El color del paño se mantiene. La carpintería opaca que pintamos
+  // después anula la reflectancia precisamente donde cubre el vidrio.
+  function pulido(x,y,w,h,cantidad){
+    p.save()
+    p.globalCompositeOperation='destination-out'
+    rect(x,y,w,h,'rgba(0,0,0,'+cantidad+')')
+    p.restore()
+  }
+  function veta(x,y,w,h){
+    for(let k=0;k<18;k++){
+      const a=x+grano()*w
+      rect(a,y+grano()*h*.26,.55+grano()*.82,h*(.45+grano()*.24),k%2?'#21140b28':'#e9c99824')
+    }
+  }
+  function mancha(x,y,w,h,alpha=.15){
+    degradar(x,y,w,h,['rgba(46,37,28,0)','rgba(46,37,28,'+alpha+')'])
+    for(let i=0;i<Math.ceil(w/9);i++){
+      const b=grano()*w
+      const k=h*(.03+grano()*.78)
+      rect(x+b,y+h-k,Math.min(w-b,grano()*5+.3),k,'#5534180e')
+    }
+  }
   function sombra(x,y,w,h,alpha=.47) {
     degradar(x,y,w,h,['rgba(21,18,19,'+alpha+')','rgba(38,24,15,0)']);
   }
@@ -108,7 +135,11 @@ function pintarAtlas(T) {
       rect(x,y+j,w,1,'#faefcf6e');
       for(let i=(j%20?15:0); i<w; i+=30) {
         rect(x+i,y+j,1,10,'#fbf3daa1');
-        rect(x+i,y+j+1,Math.min(29,w-i),8,uno(['#22160d14','#fff0c810','#0b0c1109','#160f0b1c']));
+        const a=Math.min(29,w-i)
+        rect(x+i,y+j+1,a,8,uno(['#22160d14','#fff0c810','#0b0c1109','#160f0b1c']))
+        rect(x+i+1,y+j+1,a-.8,.65,'#ffe4ba47')
+        rect(x+i+1,y+j+8.5,a-.8,.63,'#411f1637')
+        if(grano()>.73)rect(x+i+2,y+j+2,a*.49,1.37,'#5c312325')
       }
     }
   }
@@ -162,8 +193,13 @@ function pintarAtlas(T) {
           rect(X+W*.2,y+h*.74,W*.77,h*.23,'#251f247f',luz);
         }
       }
+      // La sombra en las jambas se desvanece hacia el centro.
+      degradar(X,y,Math.min(6,W*.18),h,['#0d1c28a6','#111e2d00'],true)
+      rect(X,y+h-3,W,3,'#17243776')
+      pulido(X+1,y+.6,W-1.5,h-1.5,vidrio ? .69 : .45)
       rect(X,y,2,h,'#15253299');
       rect(X+W,y,2,h,marco);
+      rect(X+W-.5,y,.6,h,'#f1fffc77')
       sombra(X,y,W,15,.49);
     }
     if(protegida) {
@@ -224,6 +260,33 @@ function pintarAtlas(T) {
     rect(256,133,1,33,'#fcfcfa');
     rect(274,82,24,12,'#214657');
 
+    // Cierres y desgaste en la zona que se reutiliza en las casas 3D.
+    for(const a of [25,102])veta(a,94,69,122)
+    for(const a of [20,171])for(const b of [101,157,200]){
+      rect(a,b,6,9,'#323434');rect(a+1,b+1,4,6,'#929491')
+    }
+    for(const a of [92,102]){
+      rect(a,141,4,21,'#151e27');rect(a,142,1.6,17,'#b1b7af')
+    }
+    mancha(20,190,157,32)
+    veta(196,99,69,121)
+    for(const a of [199,230]){
+      rect(a,104,30,103,'#271f1b57')
+      rect(a+1,106,27,100,'#d59f672e')
+      rect(a+2,107,24,98,'#291b14a6')
+      rect(a+3,109,22,95,i%3===1?'#794f34':'#594034')
+      veta(a+4,110,19,93)
+    }
+    rect(252,138,10,30,'#292720')
+    rect(253,139,8,26,'#a99166')
+    circulo(256.5,147,3.91,'#423b33')
+    circulo(256,146,2.68,'#e7d4ae')
+    rect(256,155,1.37,4.46,'#1f211f')
+    // Citófono, pulsador y rejilla, sin números de puerta inventados.
+    rect(278,124,12,21,'#615f53')
+    rect(279,125,10,18,'#b0aea3')
+    for(let j=0;j<4;j++)rect(281,127+2*j,6,.84,'#383e40')
+    circulo(284,139,1.88,'#2d393b')
     ventana(309,65,150,91,3,true);
     if(i%3===0) aire(408,24);
     if(i%3===1) {
@@ -318,6 +381,14 @@ function pintarAtlas(T) {
           rect(inicio+60,102,17,57,'#91ffe4',ctx);
         }
       }
+      // Vidrio delante de los productos y marcos oscuros independientes.
+      pulido(inicio+1,78,137,93,.49)
+      for(let j=0;j<3;j++){
+        rect(inicio+46*j,78,2.4,94,'#37484c')
+        rect(inicio+46*j+1,78,.9,94,'#a7b8b8')
+      }
+      rect(inicio,167,138,3,'#c8cdc9')
+      rect(inicio,170,138,2,'#323d40')
       if(i===6) for(let k=0;k<4;k++) mata(inicio+17+k*31,207,.75);
     }
     rect(170,78,6,148,'#ece5d8');
@@ -327,6 +398,42 @@ function pintarAtlas(T) {
     rect(187,87,124,4,'#e2e4db');
     resplandor(248,95,83,91,acento);
     rect(187,87,124,4,'#fffbd4',luz);
+    // Local visto a través de una doble puerta. El pavimento converge
+    // hacia el mostrador. Las baldosas siguen visibles al anochecer.
+    for(const ctx of [p,luz]){
+      const dia=ctx===p
+      degradar(178,163,140,58,dia?['#413c36','#85796b','#a99277']:['#49392e','#755036','#211d17'],false,ctx)
+      for(const a of [177,201,224,248,272,295,318]){
+        for(let j=0;j<15;j++){
+          const x=248+(a-248)*(.28+j*.048)
+          rect(x,162+j*4,1.44,4.2,'#302d2a69',ctx)
+        }
+      }
+      for(const y of [164,168,175,185,201,218])rect(178,y,141,1.3,'#37322d96',ctx)
+      rect(188,125,83,39,dia?'#3e3028':'#392321',ctx)
+      rect(190,130,79,29,dia?'#76513a':'#483124',ctx)
+      for(let k=0;k<8;k++)rect(194+k*10,130,1.3,29,'#2019157c',ctx)
+      rect(184,123,90,4,dia?'#c2b69c':'#e5b97c',ctx)
+      rect(205,114,20,9,'#1e2828',ctx)
+      rect(207,115,16,5,dia?'#3c605c':'#70b3a0',ctx)
+      for(const x of [197,246,292]){
+        rect(x,92,1.6,14,'#201e1a',ctx)
+        rect(x-6,105,13,5,dia?fondo:'#ead19f',ctx)
+        rect(x-4,110,9,1.8,'#ffe8ae',ctx)
+      }
+    }
+    rect(178,92,141,130,'#1935423e')
+    pulido(179,93,138,128,.58)
+    for(const a of [178,247,315]){
+      rect(a,91,3.6,131,'#42494b')
+      rect(a,91,1.14,131,'#dce3db')
+      rect(a,91,3.6,131,'#11171f',luz)
+    }
+    for(const a of [238,256]){
+      rect(a,143,3.38,31,'#d4d5ca')
+      rect(a+2,143,1.12,31,'#434d51')
+      rect(a,143,3.38,31,'#18232b',luz)
+    }
     rect(167,222,161,6,'#cac6b9');
     rect(0,0,ANCHO,70,'#dad7d0');
     sombra(0,70,ANCHO,45,.71);
@@ -340,6 +447,9 @@ function pintarAtlas(T) {
     else rect(-8,-8,512,256,'#dddcd2');
     rect(55,26,386,204,'#46515a');
     ventana(64,38,367,181,7,false,true);
+    // Guarda horizontal esmerilada y franjas de señalización del paño.
+    rect(66,142,362,14,'#c3d5d499')
+    rect(66,159,362,2,'#eeefe58e')
     rect(198,33,103,192,'#6c7778');
     ventana(204,44,91,174,2,false,true);
     rect(244,114,3,49,'#e4dfcf');
@@ -407,7 +517,19 @@ function pintarAtlas(T) {
     sombra(0,0,ANCHO,19,.36);
   }
   function acabado(i) {
-    if(i===0) {rect(-8,-8,512,256,'white'); return;}
+    if(i===0) {
+      // La primera celda guarda revoque de grano fino. Los identificadores
+      // 0 y 32 siguen devolviendo blanco en el shader para colores macizos.
+      rect(-8,-8,512,256,'#faf9f7')
+      for(let j=0;j<5100;j++){
+        const u=grano()*496,v=grano()*240
+        rect(u,v,grano()*1.8+.6,grano()*1.5+.6,j%2?'#ffffff7f':'#6547362d')
+      }
+      for(let j=0;j<46;j++)sombra(492*grano(),0,1+grano()*3,7+grano()*62,.061)
+      sombra(0,0,496,15,.145)
+      mancha(0,189,496,51,.174)
+      return
+    }
     if(i===7){
       // Lámina ondulada neutra para las categorías mixtas del registro municipal.
       rect(-8,-8,512,256,'#c3bab0')
@@ -425,6 +547,16 @@ function pintarAtlas(T) {
         rect(j*124,0,2,ALTO,'#5b5e612e');
         rect(j*124+2,0,2,ALTO,'#ffffff36');
       }
+      for(let j=0;j<16;j++){
+        const a=14+31*j
+        const u=a+grano()*8
+        sombra(u,0,2+grano()*3,15+grano()*99,.14)
+        for(const b of [20,207]){
+          circulo(a,b,1.56,'#f0ebdf')
+          circulo(a,b-.62,1.36,'#837e7690')
+        }
+      }
+      mancha(0,187,496,39,.19)
       rect(0,225,ANCHO,15,'#898e8a');
       sombra(0,0,ANCHO,25,.31);
     } else if(i===2) {
@@ -507,19 +639,28 @@ function materialCompartido(T) {
     ...pintarAtlas(T), vertexColors:true, emissive:0xffffff, emissiveIntensity:0
   });
   mat.name = 'Barranquilla · fachadas';
+  // El atlas guarda color y brillo, de forma que no se añade otra
+  // textura ni una llamada de dibujo para la capa reflectante.
+  const hora={value:new T.Vector2(1,0)}
+  mat.userData.cieloBAQ=hora
+  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-1'
   mat.onBeforeCompile = programa => {
+    programa.uniforms.cieloBAQ=hora
     programa.vertexShader = 'attribute vec2 panoBAQ; varying vec2 vPanoBAQ;\n'
       + programa.vertexShader.replace('#include <uv_vertex>',
         '#include <uv_vertex>\n vPanoBAQ = panoBAQ;');
-    programa.fragmentShader = 'varying vec2 vPanoBAQ;\n' + programa.fragmentShader
+    programa.fragmentShader = 'uniform vec2 cieloBAQ; varying vec2 vPanoBAQ;\n' + programa.fragmentShader
       .replace('#include <map_fragment>', `
         float numeroBAQ = floor(vPanoBAQ.x + .5);
-        vec2 moduloBAQ = numeroBAQ == 32. ? vec2(0.) : vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
+        vec2 moduloBAQ = numeroBAQ >= 32. ? vec2(0.) : vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
         vec2 escalaBAQ = vec2(496., 240.) / 2048.;
         vec2 origenBAQ = vec2(moduloBAQ.x * .25, .875 - moduloBAQ.y * .125) + vec2(8./2048.);
         vec2 atlasBAQ = origenBAQ + fract(vMapUv) * escalaBAQ;
         vec2 dxBAQ = dFdx(vMapUv) * escalaBAQ, dyBAQ = dFdy(vMapUv) * escalaBAQ;
-        diffuseColor *= textureGrad(map, atlasBAQ, dxBAQ, dyBAQ);
+        vec4 muestraBAQ = textureGrad(map, atlasBAQ, dxBAQ, dyBAQ);
+        if(numeroBAQ!=0. && numeroBAQ!=32.) diffuseColor.rgb *= muestraBAQ.rgb;
+        float brilloBAQ = max(0.,1.0-muestraBAQ.a);
+
       `)
       .replace('#include <emissivemap_fragment>', `
         vec2 piezaBAQ = floor(vMapUv);
@@ -532,6 +673,30 @@ function materialCompartido(T) {
         } else {
           totalEmissiveRadiance = iluminacionBAQ * (ventanaBAQ * totalEmissiveRadiance + .43 * rotuloBAQ);
         }
+      `)
+      .replace('#include <opaque_fragment>', `
+        // Los marcos, las cubiertas y los rótulos no usan el reflejo.
+        // El cálculo se atenúa a distancia y comparte la luz del reloj.
+        if(brilloBAQ>.046 && vViewPosition.z<290.){
+          vec3 vistaBAQ = normalize(vViewPosition);
+          vec3 rayoBAQ = inverseTransformDirection(reflect(-vistaBAQ,normal),viewMatrix);
+          float frenteBAQ = 1.-clamp(dot(vistaBAQ,normal),0.,1.);
+          float giroBAQ = rayoBAQ.x*4.89 + rayoBAQ.z*7.11;
+          float sectorBAQ = floor(giroBAQ);
+          float semillaBAQ = fract(sectorBAQ*.713 + vPanoBAQ.y*.067);
+          float perfilBAQ = .025 + .176*semillaBAQ;
+          float reflejoBAQ = smoothstep(perfilBAQ-.017,perfilBAQ+.017,rayoBAQ.y);
+          float alturaBAQ = smoothstep(.025,.67,rayoBAQ.y);
+          vec3 cieloFachada = mix(vec3(.59,.78,.94),vec3(.075,.29,.59),alturaBAQ);
+          cieloFachada = mix(cieloFachada,mix(vec3(1.,.43,.23),vec3(.15,.18,.49),alturaBAQ),cieloBAQ.y);
+          vec3 ciudadBAQ = vec3(.067,.115,.13)*(.52+.51*semillaBAQ);
+          vec3 entornoBAQ = mix(ciudadBAQ,cieloFachada,reflejoBAQ);
+          float fresnelBAQ = .173 + .59*frenteBAQ*frenteBAQ*frenteBAQ;
+          float cercaBAQ = 1.-smoothstep(130.,290.,vViewPosition.z);
+          float kBAQ = brilloBAQ*fresnelBAQ*cercaBAQ*(.08+.92*cieloBAQ.x);
+          outgoingLight = mix(outgoingLight,entornoBAQ*vec3(.69,.86,1.),kBAQ);
+        }
+        #include <opaque_fragment>
       `);
   };
   return mat;
@@ -563,7 +728,9 @@ export function crearFachadas(T) {
     torres.hora(horas)
     // Los interiores empiezan a leerse durante la hora dorada.
     const t = Math.max(0, Math.min(1, (Math.abs(horas-12)-4.52)/2.18));
-    material.emissiveIntensity = 1.34*t*t*(3-2*t);
+    const noche=t*t*(3-2*t)
+    material.emissiveIntensity = 1.34*noche;
+    material.userData.cieloBAQ.value.set(1-noche,4*noche*(1-noche))
   }
 
   function crear(lotes, detalle=true) {
@@ -574,9 +741,16 @@ export function crearFachadas(T) {
       placas.push([cx+cos*u+sin*d,cy+y,cz-sin*u+cos*d,cos,-sin,n,paso])
     }
     const posiciones=[],normales=[],tintes=[],uv=[],panos=[],indices=[];
-    let cx,cz,cy,cos,sin,variacion;
+    let cx,cz,cy,cos,sin,variacion,ordinario=false;
     // Origen en la esquina inferior izquierda, dos vectores para cada rectángulo.
     function plano(x,y,z, ax,ay,az, bx,by,bz, id, u=1,v=1, color=NEUTRO, oclusion=1, u0=0,v0=0) {
+      // Solo el revoque de planos amplios y verticales de casas comunes
+      // usa la textura de grano. Vigas pequeñas, cubiertas y placas quedan lisas.
+      if(ordinario&&id===0&&ax>1.83&&by>1.25&&ay===0&&az===0&&bx===0&&bz===0){
+        id=33
+        u=repeticiones(ax,5.6)
+        v=1
+      }
       const i=posiciones.length/3;
       const nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
       const l=127/Math.sqrt(nx*nx+ny*ny+nz*nz);
@@ -679,7 +853,12 @@ export function crearFachadas(T) {
         if(l<.01)continue
         const frente=b.frente===j/2,principal=frente&&l>1.6
         cx=(p[k]+p[j])*.5;cz=(p[k+1]+p[j+1])*.5;cos=dx/l;sin=-dz/l
-        if(detalle&&principal&&casa&&!formato&&detalleCasa(b,l,pisos,bajo,plano,caja,tint,pared,inscribir))continue
+        if(detalle&&principal&&casa&&!formato){
+          ordinario=true
+          const hecho=detalleCasa(b,l,pisos,bajo,plano,caja,tint,pared,inscribir)
+          ordinario=false
+          if(hecho)continue
+        }
         const bajoId=principal?(nave?5:vidrioBajo?(ESCAPARATE.get(f.giro)??23):ladrillo?22:casa?8+(b.osm??b.catastro)%6:23):pared
         const tramos=repeticiones(l,nave?13:vidrioBajo?9:7.4)
         if(visto&&!principal)paredVista(plano,b,visto,l,bajo,tint)

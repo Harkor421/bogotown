@@ -65,7 +65,7 @@ for(const [id,X,Z,modo] of oficial){
 // No se emplaza un segundo poste entre las mitades del mismo cruce.
 function interno(s,p){
  let actual=p,e=s
- for(let l=0;l+e.l<19;){
+ for(let l=0;l+e.l<24;){
   l+=e.l
   actual=actual===e.a?e.b:e.a
   if(senales.has(actual))return true
@@ -104,6 +104,30 @@ function libre(x,z,r){
   cache.set(k,limites(red,i,j,lotes(red.manzanas.get(k)),red.calles.get(k)||[]))
  }
  return cache.get(k)(x,z,r)&&!red.sectores?.bloqueo(x,z,r,0,'pie')
+}
+// Ajustar al borde de la calzada simulada sin cambiar de lado de la vía.
+const ajustes=[]
+for(const [i,[,X,Z]] of paradasOSM.entries()){
+ const x=X*.1,z=Z*.1
+ if(libre(x,z,.65))continue
+ const c=red.cerca(x,z,2,19)||red.cerca(x,z,1,11)
+ if(!c)continue
+ const {s}=c,lado=(z-c.z)*s.dx-(x-c.x)*s.dz
+ if(abs(lado)<.14&&!(s.flags&1))continue
+ const signo=Math.sign(lado||1)
+ let mejor=5.05,q
+ for(const extra of [.79,1.19,1.65,2.18,2.8,3.5,4.1]){
+  for(const v of [0,1,-1,2,-2,3,-3,4,-4]){
+   const d=(s.an*.5+extra)*signo-lado
+   if(hypot(v,d)>mejor)continue
+   const a=round(10*(x-s.dz*d+s.dx*v)),b=round(10*(z+s.dx*d+s.dz*v))
+   if(!libre(a*.1,b*.1,.66))continue
+   if(paradasOSM.some(([,m,n],j)=>j!==i&&hypot(m-a,n-b)<48))continue
+   if(ajustes.some(([,m,n])=>hypot(m-a,n-b)<48))continue
+   mejor=hypot(v,d);q=[i,a,b]
+  }
+ }
+ if(q&&mejor>1.75)ajustes.push(q)
 }
 const adicionales=[],plantillas=[]
 function direccion(i){
@@ -165,6 +189,7 @@ for(let i=0;i<transmetro.length;i++){
    const a=round((u-dz*distancia+dx*avance)*10),b=round((v+dx*distancia+dz*avance)*10)
    if(hypot(x-a*.1,z-b*.1)>10.1||!libre(a*.1,b*.1,.64))continue
    if(paradasOSM.some(([,X,Z])=>hypot(X-a,Z-b)<57))continue
+   if(ajustes.some(([,X,Z])=>hypot(X-a,Z-b)<57))continue
    if(plantillas.some(p=>hypot(p.a-a,p.b-b)<57))continue
    posible={i,x,z,dx,dz,a,b,rutas:new Set([ruta]),orden}
    break
@@ -179,7 +204,7 @@ const lista=(nombre,v)=>'export const '+nombre+'=[\n'+v.map(a=>JSON.stringify(a)
 const salida='// Archivo generado por source/barranquilla/transito/generar.mjs. No editar a mano.\n'+
  '// © OpenStreetMap contributors, Alcaldía de Barranquilla y Transmetro S.A.S.\n'+
  '// X,Z en decímetros, clase (0 normal, 1 peatonal, 2 preventiva), accesos ±(segmento+1).\n'+
- lista('cruces',cruces)+'// Fila de Transmetro negativa, X,Z en decímetros, equipamiento, ruta, secuencia.\n'+lista('adicionales',adicionales)
+ lista('cruces',cruces)+'// Fila de Transmetro negativa, X,Z en decímetros, equipamiento, ruta, secuencia.\n'+lista('adicionales',adicionales)+lista('ajustes',ajustes)
 const archivo=new URL('transitoDatos.js',raiz)
 if(process.argv.includes('--verificar')){
  if(salida!==readFileSync(archivo,'utf8'))throw Error('Cambios en el mapa o las fuentes, revisar la diferencia')
@@ -187,4 +212,4 @@ if(process.argv.includes('--verificar')){
  writeFileSync(archivo,salida)
  writeFileSync(new URL('enlaces.csv',import.meta.url),'fila,estado,X_dm,Z_dm\n'+registro.map(a=>a.join(',')).join('\n')+'\n')
 }
-console.log({cuenta,nodos:cruces.length,accesos:accesos.length,adicionales:adicionales.length,paradas:paradasOSM.length+adicionales.length})
+console.log({cuenta,nodos:cruces.length,accesos:accesos.length,adicionales:adicionales.length,ajustes:ajustes.length,paradas:paradasOSM.length+adicionales.length})

@@ -21,8 +21,8 @@ function pintar(g,id){
    g.beginPath();g.arc(x,y,7.3,0,PI*2);g.stroke()
   }
   g.restore()
-  g.scale(2.14,1);g.font='bold 140px Georgia,serif';g.fillText('P',122,74)
-  g.font='800 40px Arial,sans-serif';g.fillText('L A Z A   D E L',293,30,249)
+  g.scale(2.14,1);g.font='bold 140px Georgia,serif';g.fillText('P',116,74)
+  g.font='800 40px Arial,sans-serif';g.fillText('L A Z A   D E L',297,30,243)
   g.font='bold 86px Georgia,serif';g.fillText('ARQUE',297,89,301)
  }else if(id==='celosia'||id==='faroles'){
   // El mismo motivo perforado se repite a escala más pequeña en los pilares.
@@ -71,18 +71,63 @@ for(let i=0;i<56;i++){
 const zonas=[[[0,0],[32.2,0],[32.2,-3.12],[80.7,-3.12],[80.7,-15.9],[47,-15.9],[47,-37],[119,-37],
  [119,-15.9],[90.4,-15.9],[90.4,-3.12],[119.5,-3.12],[119.5,1.23],[155.5,1.23],[155.14,-51.76],[73,-52.2],[73,-58.2],[18.34,-58.2],[18.34,-53],[-12.97,-53]]]
 function rect(x,z,w,l){zonas.push([[x-w,z-l],[x+w,z-l],[x+w,z+l],[x-w,z+l]])}
-for(const [x,z] of coches)rect(x,z,.9,2.1)
+for(const [x,z] of coches)rect(x,z,.98,2.28)
 for(const x of [51,60,69,78,93,102,111])for(const z of [-20,-33])rect(x,z,.51,.51)
+for(const x of [52,61,70,78,93,102,111])for(const z of [-21,-32])rect(x,z,.91,.36)
+for(let i=0;i<19;i++){
+ const x=49.72+i*3.53
+ if(abs(x-85.55)>=5)for(let z of [-22.44,-30.65])rect(x,z,1.14,.58)
+}
 for(let i=0;i<16;i++)if(i!==8)rect((columnas[i]+columnas[i+1])*.5,frente(i)+.68,(columnas[i+1]-columnas[i])*.5,.65)
 function camara(u,v,U,V){
  const [x,z]=punto(u,v),[X,Z]=punto(U,V)
  return {x,z,a:atan2(X-x,z-Z)}
 }
 export const plazaParque=[
- {id:'plaza-del-parque',n:'Plaza del Parque',dir:'Calle 99 #53-40 · Frente a Mallplaza',alias:'Centro comercial Plaza del Parque Buenavista',...camara(94,32.8,83,-3),elevacion:-.114,
+ {id:'plaza-del-parque',n:'Plaza del Parque',dir:'Calle 99 #53-40 · Frente a Mallplaza',alias:'Centro comercial Plaza del Parque Buenavista',...camara(96.1,32.8,84,-3),elevacion:-.114,
   radio:185,ocultar:[[-2895.5,-1683.9]],solidos:zonas.map(p=>new Float32Array(p.flatMap(q=>punto(...q)))),alto:13.4,dibujar:plaza},
- {id:'plaza-galeria',n:'Plaza del Parque · Galería',dir:'Plazoleta interior · Calle 99 #53-40',...camara(84,-18.5,58,-30),elevacion:-.097}
+ {id:'plaza-galeria',n:'Plaza del Parque · Galería',dir:'Plazoleta interior · Calle 99 #53-40',...camara(86,-26.1,52,-24.6),elevacion:-.063}
 ]
+// Luz difusa, juntas, sombras de apoyo y reflejos de columnas horneados
+// en la propia planta una vez al cargar la celda, incluso sin sombras WebGL.
+function mosaico(g,w,h){
+ g.scale(w/72,h/21);g.translate(-83,26.5)
+ g.fillStyle='#8b8176';g.fillRect(47,-37,72,21)
+ for(let i=0;i<96;i++)for(let j=0;j<28;j++){
+  const x=47+.75*i,z=-37+.75*j
+  const k=sin(27*i+61*j)*4+sin(17*i+23*j)*2+(j<5||j>=23?14:0)-(i%4===0?28:0)
+  g.fillStyle='rgb('+(177+k)+','+(162+k)+','+(145+k)+')'
+  g.fillRect(x,z,.737,.737)
+ }
+ function sombra(x,z,r,l,c){
+  g.save();g.translate(x,z);g.scale(r,l)
+  const halo=g.createRadialGradient(0,0,.01,0,0,1)
+  halo.addColorStop(0,c);halo.addColorStop(1,'rgba(0,0,0,0)')
+  g.fillStyle=halo;g.fillRect(-1,-1,2,2);g.restore()
+ }
+ for(const z of [-20,-33]){
+  for(const x of [51,60,69,78,93,102,111]){
+   sombra(x,z,4.12,3.63,'rgba(255,224,132,.64)')
+   sombra(x,z,1.63,1.58,'rgba(35,18,4,.92)')
+   sombra(x,z,1,.95,'rgba(23,12,5,.85)')
+   sombra(x,z,1.16,5,'rgba(255,224,166,.42)')
+  }
+ }
+ for(let j=0;j<8;j++)for(let z of [-21,-26.4,-31.8])sombra(51.27+9*j,z,4.42,3.38,'rgba(255,234,196,.72)')
+ for(let i=0;i<19;i++){
+  const x=49.72+i*3.53
+  if(abs(x-85.55)<5)continue
+  for(let z of [-22.44,-30.65]){
+   sombra(x,z,2.55,1.44,'rgba(41,24,12,.65)')
+   for(let s of [-1,0,1])sombra(x+s*.93,z,.64,.54,'rgba(29,18,6,.93)')
+  }
+ }
+ for(const z of [-37,-15.96]){
+  const v=g.createLinearGradient(0,z,0,z+(z< -26?2:-2))
+  v.addColorStop(0,'rgba(29,19,13,.65)');v.addColorStop(1,'rgba(29,19,13,0)')
+  g.fillStyle=v;g.fillRect(47,z,72,z< -26?2:-2)
+ }
+}
 function plaza(d){
  const {detalle,caja:b,tronco:t,panel,viga}=d
  const caja=(x,y,z,w,h,f,c,a=0)=>b(x,y,z,w,h,f,a,c)
@@ -165,7 +210,7 @@ function plaza(d){
   B(x,5.62,(z-3.12)/2,.446,10.01,z+3.47,cal)
   B(x,11.94,(z-3.12)/2,1.036,3.11,z+4,crema)
  }
- P(85.55,11.98,-.895,13.28,2.91,'plaza')
+ P(85.55,11.98,-.895,12.56,2.91,'plaza')
  P(75.86,8.18,-2.761,8.85,1.76,'GYM')
  P(95.28,8.17,-2.761,8.97,2.22,'Playground')
  P(66.1,8.18,-2.76,8.7,2.39,'Zamba')
@@ -242,31 +287,38 @@ function plaza(d){
   for(let z of [-22.44,-30.65]){
    T(x,1.35,z,.076,.89,hierro);T(x,1.799,z,.744,.091,0x965830)
    for(let s of [-1,1]){
-    B(x+s*.935,1.18,z,.4,.54,.496,i%2?0xa74724:0x45362b)
-    B(x+s*1.161,1.647,z,.074,.624,.518,i%2?0xc65b27:0x45362b)
+    B(x+s*.935,1.422,z,.466,.074,.5,i%2?0xa74724:0x45362b)
+    B(x+s*1.161,1.711,z,.068,.489,.5,i%2?0xc65b27:0x45362b)
+    for(const q of [-1,1])for(const j of [-1,1])T(x+s*.935+q*.185,1.164,z+j*.184,.028,.47,oscuro)
+    T(x+s*.46,1.925,z,.081,.17,marfil)
    }
   }
  }
- // Coordenadas de cada vehículo relativas al terreno en el centro de la plaza.
+ // Jardineras, rieles y luminarias de la galería.
+ d.losa(83,y0+.934,-26.5,72,21,mosaico)
+ for(const x of [47.23,118.79]){
+  B(x,5.49,-26.5,.28,9.38,20.92,0x273b41)
+  for(let j=0;j<14;j++)B(x+(x>80?-.19:.19),5.56,-36.3+j*1.49,.124,9.56,.074,0x222225)
+  B(x+(x>80?-.29:.29),5.7,-26.5,.56,.59,20.99,0xab8c6b)
+ }
+ for(const z of [-18,-35])for(const s of [1,-1]){
+  for(let j=0;j<20;j++)B(49+j*3.55,5.446,z+s*.95,.179,.044,.179,0xfff4cd)
+ }
+ for(const x of [52,61,70,78,93,102,111])for(const z of [-21,-32]){
+  B(x,1.241,z,1.81,.604,.711,0x77533a)
+  for(const dy of [1,1.18,1.36,1.54])B(x,dy,z,1.818,.045,.724,0x4d3629)
+  for(let n=0;n<18;n++){
+   const u=x+.72*sin(n*1.978)
+   const dx=u+.29*cos(n),dz=z+.34*sin(3.34*n)
+   const h=1.8+.189*cos(4*n)
+   V(u,1.45,z,dx,h,dz,.052,n%4?0x64833c:0x414d1a)
+   V(dx,h,dz,dx+.18*cos(n),h-.105,dz+.11*sin(n),.029,0x788036)
+  }
+ }
+ // Modelos de la flota con neumáticos, parabrisas, placas y sombra de contacto.
  for(const [u,v,i] of coches){
   d.orientar(...punto(u,v),A+(i%3===0?PI:0))
-  const alto=i%3===1?.205:0,c=[0xe6e5dc,0x27262a,0xbec1c4,0xf9f7ec,0xb72222,0x1e2b39,0x665447][i%7]
-  caja(0,.622,0,1.825,.712,4.286,c)
-  caja(0,1.108+alto/2,-.137,1.691,.623+alto,2.466,0x23303a)
-  caja(0,1.435+alto,-.185,1.633,.085,2.344,c)
-  caja(0,.399,0,1.847,.131,4.38,0x272727)
-  for(let s of [-1,1]){
-   caja(0,.512,s*2.203,.41,.198,.028,0xe7b932)
-   caja(0,.751,s*2.15,.86,.198,.019,0x171917)
-   caja(s*.843,1.218+alto/2,0,.041,.48+alto,.112,oscuro)
-   caja(s*.984,1.07,.839,.222,.153,.155,c)
-   for(let j of [-1,1]){
-    caja(.649*s,.747,j*2.162,.439,.174,.059,j<0?0xaa1415:0xede9d8)
-    viga(.799*s,.332,1.348*j,.964*s,.332,1.348*j,.321,0x1b1a1c)
-    viga(.965*s,.332,1.348*j,.984*s,.332,1.348*j,.19,0x979999)
-    viga(.814*s,1.442+alto,1.119*j-.125,.847*s,.94,1.429*j-.125,.062,c)
-   }
-  }
+  d.estacionado(0,0,.018*sin(i*2.87),[0xf6f4ed,0x23476c,0x7e919b,0xf6f4ed,0xcd3727,0x232329,0x7e919b][i%7])
   caja(1.34,.057,.012,.081,.034,4.64,0xe6bd59)
  }
 }
