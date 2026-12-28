@@ -22,6 +22,7 @@ const licencia=texto('../../LICENSE')+'\n'+texto('../three.txt')+
  '\nOverture Maps Foundation 2026-12-16.0. Meta, Microsoft, PinMeTo, DAC, OpenTravel (CDLA Permissive 2.0) y AllThePlaces (CC0 1.0). https://docs.overturemaps.org/attribution/\n'+texto('datos/CDLA-Permissive-2.0.txt')+
  '\nRelieve produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.'+
  '\nCorrección local de Circunvalar con el control vertical del IGAC y perfiles de NASA NSIDC DAAC vía OpenAltimetry. https://nsidc.org/data/atl03/versions/7 y https://nsidc.org/data/atl08/versions/7'+
+ '\nSemaforización de Barranquilla https://www.datos.gov.co/d/xknx-agu2 y Paraderos del Sistema de Transmetro https://www.datos.gov.co/d/hxy3-94yh. Cortes 2026 y 2020. Geometría y operación simuladas.'+
  '\nFuentes: https://github.com/Harkor421/bogotown/tree/feat/barranquilla'
 const marcas=['MARCAS','LOCALES','MODA','SUPERMERCADOS','CENTROS','BUENAVISTA_I','BUENAVISTA_II','VILLA_COUNTRY']
  .map(f=>texto('../../source/barranquilla/marcas/'+f+'.md')).join('\n')

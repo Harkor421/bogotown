@@ -285,7 +285,10 @@ export function mapa(red,p,viajar,marcar){
    lista.append(b)
   }
  }
- busca.oninput=buscar
+ busca.oninput=()=>{
+  buscar()
+  if(capas[filtro]&&lista.children.length)lista.firstElementChild?.click()
+ }
  function zoom(m){escala=Math.max(.012,Math.min(5,escala*m));pintar()}
  for(const b of document.querySelectorAll('[data-zoom]'))b.onclick=()=>zoom(+b.dataset.zoom)
  atlas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.22:.82)}

@@ -213,7 +213,8 @@ function suelo(tiempo){
   const borde=d===0?((u===0||w===0) ? .44 : .64):d===1?((u===1||w===1) ? .85 : 1.09):1
   img.data[i]=v;img.data[i+1]=(179+tono*.25+(v-128)*.14)*borde
   // Canal azul para áridos y raíces. Las motas se reducen a gris en la distancia.
-  const q=(Math.imul((x>>2)+509*(z>>2),0x85ebca6b)>>>24)
+  const sem=Math.imul((x>>2)+509*(z>>2),0x85ebca6b)
+  const q=Math.imul(sem^(sem>>>16),0xc2b2ae35)>>>24
   img.data[i+2]=min(255,max(0,124+(v-127)*.47+(q-127)*.63+(v>244?52:0)));img.data[i+3]=255
  }
  g.putImageData(img,0,0)

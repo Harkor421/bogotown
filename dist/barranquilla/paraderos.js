@@ -81,7 +81,7 @@ function posicion(red,x,z,flags,libre,reservar){
     for(const v of [-fondo+.18,0,fondo-.18])if(!cabe(u,v,.235)){ok=false;break}
    }
    if(!ok||!reservar(a,b,ancho+.2,.26))continue
-   return {x:a,z:b,dx,dz,ux,uz,f,escala,ancho,fondo}
+   return {x:a,z:b,dx,dz,ux,uz,f,escala,ancho,fondo,hastaVia:d+margen}
   }
  }
 }
@@ -118,6 +118,15 @@ export function paraderos(k,red,libre,reservar,m,placas,sombra,informar){
   if(f&1){
    // Faldón curvo de lámina translúcida sobre dos soportes posteriores.
    caja(0,.014,0,2*a,.084,2*r,0xbeb9ac)
+   // Conectar el borde de la cubierta al andén, sin prolongarlo sobre la calzada.
+   if(q.hastaVia>r+.21&&q.hastaVia<7){
+    const l=q.hastaVia-r-.12,n=Math.ceil(l/.86)
+    for(let j=0;j<n;j++){
+     const v=-r-l*(j+.5)/n
+     caja(0,.004,v,2*a,.048,l/n-.014,0xbcb7a9)
+     caja(0,.054,v,.381,.021,l/n-.018,0xc9a147)
+    }
+   }
    for(const s of [-1,1]){
     caja(s*.74*a,.085,r*.79,.081,2.468,.092,gris)
     caja(s*.74*a,2.497,0,.084,.081,1.935*r,metal)

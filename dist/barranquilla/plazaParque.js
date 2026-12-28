@@ -15,20 +15,20 @@ function pintar(g,id){
  if(id==='plaza'){
   g.fillStyle='#34271f';g.shadowColor='#32200ca0';g.shadowBlur=4;g.shadowOffsetY=3
   // Composición escalonada con inicial capitular y rombo calado.
-  g.save();g.translate(126,64);g.scale(1.62,1);g.rotate(Math.PI/4)
+  g.save();g.translate(106,64);g.scale(1.62,1);g.rotate(Math.PI/4)
   g.strokeStyle='#382a20';g.lineWidth=6;g.strokeRect(-28,-28,56,56)
   for(const x of [-11,11])for(const y of [-11,11]){
    g.beginPath();g.arc(x,y,7.3,0,PI*2);g.stroke()
   }
   g.restore()
-  g.scale(2.14,1);g.font='bold 140px Georgia,serif';g.fillText('P',116,74)
+  g.scale(2.14,1);g.font='bold 140px Georgia,serif';g.fillText('P',121,74)
   g.font='800 40px Arial,sans-serif';g.fillText('L A Z A   D E L',297,30,243)
   g.font='bold 86px Georgia,serif';g.fillText('ARQUE',297,89,301)
  }else if(id==='celosia'||id==='faroles'){
   // El mismo motivo perforado se repite a escala más pequeña en los pilares.
   const p=id==='faroles'
   g.fillStyle=p?'#eac456':'#52514d';g.fillRect(0,0,1024,128)
-  const w=1024/(p?5:26),h=128/12
+  const w=1024/(p?4:26),h=128/12
   for(let y=0;y<12;y++)for(let i=0;i<1024/w;i++){
    const u=w*(i+.5),v=(y+.5)*h
    g.fillStyle=p?'#322b21':'#222221';g.fillRect(u-w*.47,v-h*.47,w*.94,h*.94)
@@ -69,7 +69,7 @@ for(let i=0;i<56;i++){
  coches.push([x,12.28+.12*cos(i),i])
 }
 const zonas=[[[0,0],[32.2,0],[32.2,-3.12],[80.7,-3.12],[80.7,-15.9],[47,-15.9],[47,-37],[119,-37],
- [119,-15.9],[90.4,-15.9],[90.4,-3.12],[119.5,-3.12],[119.5,1.23],[155.5,1.23],[155.14,-51.76],[73,-52.2],[73,-58.2],[18.34,-58.2],[18.34,-53],[-12.97,-53]]]
+ [119,-15.9],[90.4,-15.9],[90.4,-3.12],[119.5,-3.12],[119.5,1.23],[155.5,1.23],[155.14,-51.76],[73,-52.2],[18.34,-53],[-12.97,-53]]]
 function rect(x,z,w,l){zonas.push([[x-w,z-l],[x+w,z-l],[x+w,z+l],[x-w,z+l]])}
 for(const [x,z] of coches)rect(x,z,.98,2.28)
 for(const x of [51,60,69,78,93,102,111])for(const z of [-20,-33])rect(x,z,.51,.51)
@@ -91,7 +91,7 @@ export const plazaParque=[
 // Luz difusa, juntas, sombras de apoyo y reflejos de columnas horneados
 // en la propia planta una vez al cargar la celda, incluso sin sombras WebGL.
 function mosaico(g,w,h){
- g.scale(w/72,h/21);g.translate(-83,26.5)
+ g.scale(w/72,h/21);g.translate(-47,37)
  g.fillStyle='#8b8176';g.fillRect(47,-37,72,21)
  for(let i=0;i<96;i++)for(let j=0;j<28;j++){
   const x=47+.75*i,z=-37+.75*j
@@ -140,7 +140,15 @@ function plaza(d){
  const T=(x,y,z,r,al,c)=>t(x,y+y0,z,r,r,al,c)
  // Los dos cuerpos laterales encierran la galería central.
  B(77.7,2.3,-44.5,155.4,16.2,15,marfil)
- B(45.68,2.2,-55.1,54.7,16.3,6.2,marfil)
+ // La saliente posterior cubre la vía de servicio 99359 y la senda de la 98.
+ B(45.68,7.065,-55.1,54.7,6.57,6.2,marfil)
+ B(45.68,3.82,-55.1,54.7,.26,6.22,cal)
+ for(let i=0;i<6;i++){
+  const u=23.1+i*9.07
+  B(u,6.92,-58.24,8.69,4.58,.16,0x364e56)
+  B(u,4.25,-58.31,9.05,.57,.24,crema)
+  if(detalle)for(let j=-3;j<=3;j++)B(u+j*1.34,6.91,-58.38,.061,4.61,.113,hierro)
+ }
  B(23.5,2.2,-23,47,16.3,28,marfil)
  B(137.25,2.2,-23,36.5,16.3,28,marfil)
  for(let i=0;i<13;i++)B(-i-.5,2.2,-26.5-2.04*(i+.5),1.009,16.23,53-4.08*(i+.5),marfil)
