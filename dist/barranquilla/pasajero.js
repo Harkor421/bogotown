@@ -291,7 +291,7 @@ export function andenes(T,red){
     geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     geo.setIndex(ind);geo.computeVertexNormals()
     const estacion=new T.Group()
-    estacion.name=a.n;estacion.position.set(x,0,z);estacion.rotation.y=atan2(-s,c)
+    estacion.name=a.n;estacion.position.set(x,red.altura?.(x,z)||0,z);estacion.rotation.y=atan2(-s,c)
     estacion.add(m,new T.Mesh(geo,placa));grupo.add(estacion)
     volumenes.push({x,z,c,s,semiancho})
   }

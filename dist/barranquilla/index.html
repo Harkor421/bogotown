@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es"><head>
+<link rel="icon" href="data:,">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Quilla Vice · Barranquilla</title>
 <meta name="theme-color" content="#20102d">
@@ -50,7 +51,7 @@
 </symbol></defs></svg>
 <div id="hud" hidden>
  <header>
-  <div class="marca sombra"><svg role="img" aria-label="Quilla Vice"><use href="#solBaq"/></svg><span id="sector"></span></div>
+  <div class="marca sombra"><svg role="img" aria-label="Quilla Vice"><use href="#solBaq"/></svg><span id="sector"></span><small id="rasante" hidden></small></div>
   <div class="botonera">
    <div class="hora cristal"><svg><use href="#s-sol"/></svg><span id="reloj">17:30</span><b id="dinero">$ 0</b></div>
    <button class="redondo" data-accion="KeyM" aria-label="Sonido" title="Sonido (M)"><svg><use id="audio" href="#s-silencio"/></svg></button>
@@ -62,6 +63,30 @@
  <div id="aviso" role="status" hidden></div>
  <div id="radar"><button id="mini" data-accion="KeyG" title="Mapa (G)" aria-label="Mapa"><canvas id="mapita" width="380" height="380"></canvas></button>
   <div class="via sombra"><svg><use href="#s-lugar"/></svg><span id="calle"></span></div>
+ </div>
+ <div id="recorrido" hidden>
+  <div id="fuentesCalle" class="cristal" hidden>
+   <strong id="posicionCalle"></strong>
+   <a id="enlaceCalle" target="_blank" rel="noopener noreferrer">Google Street View ↗</a>
+   <small>Wikimedia Commons · 200 m</small>
+   <div id="serieCalle" hidden>
+    <button id="tomaAnterior" aria-label="Foto anterior">←</button>
+    <span><b>Ruta de fotos</b> <span id="ordenCalle"></span></span>
+    <button id="tomaSiguiente" aria-label="Siguiente foto">→</button>
+   </div>
+   <div id="imagenesCalle"></div>
+  </div>
+  <div class="cristal" id="pasosCalle">
+   <div><small><span>Recorrido 3D</span> · <span id="orientacion"></span></small><strong id="tituloCalle"></strong></div>
+   <div>
+    <button data-girar="-1" aria-label="Mirar a la izquierda">↶</button>
+    <button data-paso="-1" aria-label="Retroceder">↓</button>
+    <button data-paso="1" aria-label="Avanzar">↑</button>
+    <button data-girar="1" aria-label="Mirar a la derecha">↷</button>
+    <button id="abrirFuentes"><span>Fotos</span> · <b id="cantidadCalle"></b></button>
+    <button id="salirCalle" aria-label="Salir">×</button>
+   </div>
+  </div>
  </div>
  <div id="acciones">
   <button data-accion="KeyE"><kbd>E</kbd><svg><use href="#s-puerta"/></svg><span id="puerta">Bajarse</span></button>
@@ -89,12 +114,17 @@
 <div class="cortina" id="modal" hidden>
  <section id="mapa" hidden>
   <div id="lista"><div class="sub">Quilla Vice · Barranquilla</div><h2>Mapa</h2>
-   <input id="buscar" type="search" placeholder="Busca un sitio, barrio o vía" autocomplete="off">
+   <input id="buscar" type="search" placeholder="Sitio, barrio o dirección" autocomplete="off">
+   <div id="filtros"><button id="norte" aria-pressed="false">Norte</button><button id="parques" aria-pressed="false">Parques</button><button id="conjuntos" aria-pressed="false">Conjuntos</button></div>
    <div id="resultados"></div>
   </div>
   <div id="visor"><canvas id="atlas"></canvas>
+   <div id="cotas" hidden>
+    <button id="verCotas" aria-pressed="false" aria-controls="atlas"><svg viewBox="0 0 24 20" width="22" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m1 17 8-14 8 14H1Zm13-7 3-5 6 12h-6M6 9l3 2 3-2"/></svg><span>Relieve</span></button>
+    <div id="claveCotas" hidden><div><span>0</span><i></i><span>150 m+</span></div><small></small></div>
+   </div>
    <div id="zoom"><button data-zoom="1.5">+</button><button data-zoom=".667">−</button></div>
-   <div id="elegido"><strong id="punto"></strong><div><button id="marcar">Ruta</button><button class="primario" id="viajar">Viajar</button></div></div>
+   <div id="elegido"><strong id="punto"></strong><a id="contrastar" target="_blank" rel="noopener noreferrer">Street View ↗</a><div><button id="recorrer">Recorrer</button><button id="marcar">Ruta</button><button class="primario" id="viajar">Viajar</button></div></div>
    <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a>
   </div>
  </section>
@@ -108,7 +138,7 @@
    <div class="fila"><span>Idioma</span><div><button data-idioma="es">ES</button><button data-idioma="en">EN</button></div></div>
    <div class="op"><button data-accion="KeyI">Interiores</button><button data-accion="KeyK">Trabajo</button><button data-accion="KeyG">Mapa</button><button data-accion="KeyT">Garaje</button><button data-accion="KeyH">Controles</button><button data-accion="KeyR">Volver a la vía</button><button data-accion="KeyP">Mi casa</button><button data-accion="KeyL">Sala</button><button data-accion="KeyF">Tomar foto</button><button data-accion="KeyJ">Postales</button><button data-accion="KeyU">Ir en Transmetro</button><button data-accion="KeyX">Vía 40 · Contrarreloj</button></div>
    <button class="primario ancho" data-accion="Escape">Continuar</button>
-   <div class="creditos"><a id="bogota" data-ciudad href="../index.html">Bogotá</a> · <a href="https://github.com/Harkor421/bogotown/tree/feat/barranquilla" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a></div>
+   <div class="creditos"><a id="bogota" data-ciudad href="../index.html">Bogotá</a> · <a href="https://github.com/Harkor421/bogotown/tree/feat/barranquilla" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a> · <a href="https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer" target="_blank" rel="noopener">Gerencia de Gestión Catastral de Barranquilla</a> · <a href="https://www.datos.gov.co/d/qui6-qeux" target="_blank" rel="noopener">Barrios POT · Alcaldía de Barranquilla</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a> · <a href="./datos/CDLA-Permissive-2.0.txt" target="_blank" rel="noopener">CDLA 2.0</a></div>
   </div>
   <div id="detalle" hidden></div>
  </section>

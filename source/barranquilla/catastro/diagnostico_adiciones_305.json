@@ -1,0 +1,73 @@
+{
+  "sha256_huellas_sin_comprimir": "ad7a0d1d895f15078ed12c3e9b16fb80135fc186b4eddd68703e3aec6766d463",
+  "huellas_juego": 369386,
+  "segmentos_viales": 123191,
+  "sha256_extracto": "b55523074295c429bf174568bda3b0ff52868cf7694dbcb346d48de1e1f92afb",
+  "piscinas_osm": 433,
+  "capa_310": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310",
+  "sha256_310": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+  "fuente_primera": {
+    "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+    "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion=1",
+    "campos": "objectid,planta_ubicacion",
+    "cantidad": 385789,
+    "inicio": "2026-12-28T00:02:26.502384+00:00",
+    "sha256": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+    "en_rasante": 385526,
+    "validos_en_rasante": 375163,
+    "sha256_rasante": "dc6d5661e0c795256ce6c77b1d6a57b8f539bbb4040a6b50220384b28792a459"
+  },
+  "licencia": "Gerencia de Gestión Catastral de Barranquilla · CC BY-SA 4.0. Comprobación sobre © colaboradores de OpenStreetMap, ODbL. Barrios POT del Distrito de Barranquilla y límite distrital del IGAC.",
+  "alcance": "Contornos de la capa 310 contrastados con las unidades de todos los pisos de la 305. Frentes orientativos, sin inferencia de marcas ni de altura métrica.",
+  "sha256_superiores": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+  "muestra": 202131,
+  "libres": 6342,
+  "vías": 4902,
+  "usos": 3206,
+  "formas": 2547,
+  "validadas": 2193,
+  "objetos_consultados": 2190,
+  "rechazos_por_relacion": {
+    "superpuestas": 13,
+    "sin_enlace": 21,
+    "faltan_pisos": 3,
+    "cobertura_insuficiente": 1
+  },
+  "sha256_relacion_310_305": "7731f87c5104b351c34c4f3b6f0471d2440dc213b007b132c85044b3a70cf061",
+  "en_barrio_y_sin_fragmentos": 1621,
+  "cuerpos_separados": 1354,
+  "directos_preliminares": 639,
+  "validacion": {
+    "celdas": 509,
+    "unidades_305": 996,
+    "superficie_total_m2": 53400.78,
+    "areas_min_mediana_max_m2": [
+      18.92,
+      33.54,
+      2115.22
+    ],
+    "distancia_minima_cuerpo_anterior_m": 0.3519,
+    "distancia_minima_borde_vial_m": 1.2555,
+    "centros_a_mas_de_10_m_de_huella_anterior": 126,
+    "centros_a_mas_de_20_m_de_huella_anterior": 25,
+    "fraccion_cubierta_primer_piso": [
+      0.85127,
+      1.0,
+      1.0
+    ],
+    "minima_cobertura_de_planta": 0.85127
+  },
+  "volumenes": 882,
+  "barrios_con_nombre": 130,
+  "sin_nombre_pot": 22,
+  "pisos": {
+    "1": 851,
+    "2": 23,
+    "3": 5,
+    "5": 3
+  },
+  "directas": 627,
+  "bytes_gzip": 39040,
+  "sha256_auditoria": "841e86840f07adc8e71fd2acebd8c5575b7fe1f2519b578f8fa23dfbf5890fd0",
+  "sha256_json": "837f014d246386f80d762afb8106376c8893351f81dff8893b9301127deb5339"
+}

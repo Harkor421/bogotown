@@ -1,4 +1,5 @@
 // Las pruebas no abren sockets ni descargan nada. Geometría real de Three, lienzo en memoria sin píxeles.
+import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import * as T from '../dist/three.module.min.js'
@@ -13,12 +14,31 @@ import {crearVehiculo,crearPersona} from '../dist/barranquilla/vehiculos.js'
 import {crearTrafico} from '../dist/barranquilla/trafico.js'
 import {entorno} from '../dist/barranquilla/entorno.js'
 import {ribera} from '../dist/barranquilla/ribera.js'
+import {probarPlantas} from './barranquilla/prueba_plantas.mjs'
 import './barranquilla/prueba_partida.mjs'
 import './barranquilla/prueba_sala.mjs'
 import './barranquilla/prueba_tactil.mjs'
 const dir=new URL('../dist/barranquilla/datos/',import.meta.url)
 globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(s=>s.endsWith('.bin')).map(f=>[f.slice(0,-4),readFileSync(new URL(f,dir)).toString('base64')]))
 const red=await cargar(()=>{})
+const previos=JSON.parse(gunzipSync(readFileSync(new URL('accesos.bin',dir))))
+assert.equal(previos.length,1062)
+assert.equal(red.sucursalesCalle.size,71)
+assert.equal(red.accesos.size,1062+15)
+for(const [id,,frente,,,clave] of previos){
+ assert.equal(red.accesos.get(id).frente,frente)
+ assert.equal(red.accesos.get(id).id,clave)
+}
+assert.equal(red.fotos.length,358)
+assert.equal(red.fotos.filter(f=>f.autor==='kaartcam').length+red.secuencias.length,500)
+const paginas=new Set(red.secuencias.map(f=>f.id))
+for(const f of red.fotos){
+ assert.ok(!paginas.has(f.id)&&f.autor&&f.fecha&&f.licencia&&f.ficha.startsWith('https://commons.wikimedia.org/'))
+ paginas.add(f.id)
+ assert.ok(red.cerca(f.x,f.z,1,220)||red.cerca(f.x,f.z,0,30),'Foto sin vía o sendero '+f.id)
+ const bloque=await red.miniaturas(f.bloque)
+ assert.ok(bloque[f.id]?.startsWith('data:image/jpeg;base64,/9j/'))
+}
 delete globalThis.BAQ_DATOS
 let total=0
 for(const m of red.manzanas.values()){
@@ -28,7 +48,8 @@ for(const m of red.manzanas.values()){
 assert.ok(total>300000&&red.segmentos.length>100000)
 assert.ok(red.agua(4600,3700),'Magdalena')
 function lienzo(){
- const c={width:390,height:390,clientWidth:900,clientHeight:620,replaceChildren(){},append(){}},grad={addColorStop(){}}
+ const c={width:390,height:390,clientWidth:900,clientHeight:620,children:[],setAttribute(k,v){this[k]=v},get firstElementChild(){return this.children[0]},
+  replaceChildren(){this.children.length=0},append(v){this.children.push(v)},querySelector(){return null},click(){this.onclick?.()}},grad={addColorStop(){}}
  const g=new Proxy({canvas:c,arc(x,y,r,a,b){
    assert.ok(r>=0&&[x,y,r,a,b].every(Number.isFinite),'Arco inválido en el mapa o en la textura')
   },createLinearGradient:()=>grad,createRadialGradient:()=>grad,createPattern:()=>grad,measureText:t=>({width:t.length*10}),
@@ -43,7 +64,8 @@ assert.equal(red.cerca(origen.x,origen.z).s.nombre,'Avenida Circunvalar')
 const nodos=new Map()
 document.querySelector=s=>{if(!nodos.has(s))nodos.set(s,lienzo());return nodos.get(s)}
 document.querySelectorAll=()=>[]
-const viajero={...origen,v:13,tipo:'auto',y:0},atlas=mapa(red,viajero,()=>{},()=>{})
+let destinoNorte,metaNorte
+const viajero={...origen,v:13,tipo:'auto',y:0},atlas=mapa(red,viajero,v=>destinoNorte=v,v=>metaNorte=v)
 atlas.actualizar(.25)
 assert.equal(nodos.get('#calle').textContent,'Avenida Circunvalar')
 atlas.fijar(red.inicio('estadio'));atlas.abrir();atlas.actualizar(.2)
@@ -56,6 +78,27 @@ for(const [type,pointerId,offsetX] of [['down',1,300],['down',2,560],['move',2,7
  mapaGrande['onpointer'+type]({type:'pointer'+type,pointerId,offsetX,offsetY:230})
 }
 assert.equal(nodos.get('#punto').textContent,desde)
+// El visor tiene que distinguir la vía de acceso de la ubicación del peatón.
+const dom=id=>nodos.get('#'+id)
+for(const [id,n] of [['parques',338],['conjuntos',365],['norte',11]]){
+ dom(id).click()
+ assert.equal(dom(id)['aria-pressed'],'true')
+ assert.equal(dom('resultados').children.length,n)
+ dom('viajar').click();dom('marcar').click()
+ assert.ok(metaNorte&&Number.isFinite(metaNorte.x+metaNorte.z))
+ if(id==='parques')assert.equal(metaNorte.x,destinoNorte.calle.x)
+ assert.ok(dom('contrastar').href.startsWith('https://www.google.com/maps/@?api=1&map_action=pano&'))
+}
+const reemplazos=[...red.reemplazosNorte.values()].reduce((s,v)=>s+v.size,0)
+console.log('Huellas sustituidas en el norte',reemplazos)
+for(const b of dom('resultados').children){
+ b.click();dom('viajar').click()
+ const q=destinoNorte
+ assert.ok(q.norte&&q.aPie&&Number.isFinite(q.x+q.z+q.a+q.elevacion),q.id)
+ const p={...q,tipo:'pie',v:0,y:0,giro:0,salto:0,cabeceo:0,inclinacion:0}
+ mundo.actualizar(p,cam,.016,true)
+ assert.ok(!mundo.bloqueo(q.x,q.z,.38,0,'pie'),'Llegada bloqueada '+q.id)
+}
 let rutas=0
 for(const [id] of lugares){
  const p={...red.inicio(id),tipo:id==='pista'?'avion':'taxi',v:0,y:0,giro:0,salto:0,cabeceo:0,inclinacion:0}
@@ -68,7 +111,9 @@ for(const [id] of lugares){
  for(let i=0;i<70;i++){
   trafico.actualizar(.016,p);rio.userData.actualizar(i/60,.3)
  }
- assert.ok(trafico.autos.some(a=>a.activo),id)
+ // La pista del aeropuerto no es una calle para el tráfico general.
+ if(id!=='pista')assert.ok(trafico.autos.some(a=>a.activo),id)
+ assert.ok(trafico.autos.every(a=>!a.activo||!a.s.privado&&!a.s.interno),'Acceso del tráfico en '+id)
 }
 assert.equal(rutas,lugares.length)
 for(const [x,z] of [[miradorLuna.x,miradorLuna.z],[376.89,-2593.21],[2480,2211],[-5352.19,-3841.63]]){
@@ -88,7 +133,7 @@ assert.ok(mundo.bloqueo(-2259.6,-1025.5,.6),'Viva')
 assert.ok(mundo.bloqueo(1248,1157.7,.6),'Portal del Prado')
 const visitas=new Map(mundo.interiores)
 visitas.set('malecon',rio.userData)
-assert.equal(visitas.size,7)
+assert.equal(visitas.size,9)
 for(const [id,v] of visitas){
  const p={...v.interior,tipo:'pie',v:0,y:0,salto:0}
  mundo.actualizar(p,cam,0,true)
@@ -176,3 +221,5 @@ escena.updateMatrixWorld()
 escena.traverse(o=>{if(o.geometry){o.geometry.computeBoundingSphere();assert.ok(Number.isFinite(o.geometry.boundingSphere.radius))}})
 fiesta.userData.liberar()
 console.log({total,rutas,paradas:paradas.size,puertas:carrera.indice,segmentos:red.segmentos.length,barrios:red.base.barrios.length})
+
+probarPlantas(red,mundo,T,cam)

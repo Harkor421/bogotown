@@ -1,0 +1,73 @@
+{
+  "total": {
+    "casos": 2652,
+    "estados": {
+      "coincidencia_parcial": 1221,
+      "revisar": 86,
+      "coincidencia_amplia": 1345
+    },
+    "cobertura_principales_menor_40": 83,
+    "unidad_dentro_menor_80": 3,
+    "superior_fuera_huella_mayor_5": 2,
+    "otras_huellas": 985,
+    "diferencia_con_otras_huellas": 0
+  },
+  "uno": {
+    "casos": 2589,
+    "estados": {
+      "coincidencia_parcial": 1194,
+      "revisar": 83,
+      "coincidencia_amplia": 1312
+    },
+    "cobertura_principales_menor_40": 81,
+    "unidad_dentro_menor_80": 1,
+    "superior_fuera_huella_mayor_5": 2,
+    "otras_huellas": 958,
+    "diferencia_con_otras_huellas": 0
+  },
+  "dos": {
+    "casos": 63,
+    "estados": {
+      "coincidencia_parcial": 27,
+      "revisar": 3,
+      "coincidencia_amplia": 33
+    },
+    "cobertura_principales_menor_40": 2,
+    "unidad_dentro_menor_80": 2,
+    "superior_fuera_huella_mayor_5": 0,
+    "otras_huellas": 27,
+    "diferencia_con_otras_huellas": 0
+  },
+  "compactas": {
+    "casos": 1853,
+    "estados": {
+      "coincidencia_amplia": 1345,
+      "coincidencia_parcial": 480,
+      "revisar": 28
+    },
+    "cobertura_principales_menor_40": 26,
+    "unidad_dentro_menor_80": 2,
+    "superior_fuera_huella_mayor_5": 1,
+    "otras_huellas": 846,
+    "diferencia_con_otras_huellas": 0
+  },
+  "otras": {
+    "casos": 799,
+    "estados": {
+      "coincidencia_parcial": 741,
+      "revisar": 58
+    },
+    "cobertura_principales_menor_40": 57,
+    "unidad_dentro_menor_80": 1,
+    "superior_fuera_huella_mayor_5": 1,
+    "otras_huellas": 139,
+    "diferencia_con_otras_huellas": 0
+  },
+  "construcciones_310": 2582,
+  "unidades_305_primera": 2586,
+  "unidades_305_primera_con_pisos_distintos": 0,
+  "otras_huellas_unicas": {
+    "municipal": 1116
+  },
+  "discrepancias_otras_huellas": {}
+}

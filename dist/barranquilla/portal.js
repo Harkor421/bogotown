@@ -1,3 +1,4 @@
+import {emblema} from './marcas.js'
 // Centro Comercial Portal del Prado · Carrera 50 con Calle 53.
 // Planta de la vía OSM 409939006. Se retranquean los muros frente a las
 // rampas de parqueo para conservar el ancho completo de las vías de servicio.
@@ -74,6 +75,12 @@ function acabados(T){
   }
  })
  const placa=textura(1024,320,g=>{
+  if(emblema(g,'portal',0,0,320,320)){
+   g.shadowColor='#321b19';g.shadowOffsetX=2;g.shadowOffsetY=3;g.shadowBlur=4
+   g.fillStyle='#fff7eb';g.font='bold 98px Arial,sans-serif';g.fillText('Portal del Prado',333,172,670)
+   g.fillStyle='#fff7eb';g.font='bold 42px Arial';g.fillText('CENTRO COMERCIAL',338,237,648)
+   return
+  }
   g.lineWidth=26;g.lineCap='round';g.shadowColor='#221709a8';g.shadowOffsetX=8;g.shadowOffsetY=8;g.shadowBlur=5
   for(const [x,y,l,t] of [[83,77,-1,'#0086ba'],[175,118,1,'#ff9a15'],[75,173,-1,'#83b82c'],[135,161,1,'#ec3029']]){
    g.strokeStyle=t;g.beginPath();g.moveTo(x,259);g.lineTo(x,y)

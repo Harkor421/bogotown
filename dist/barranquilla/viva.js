@@ -1,3 +1,4 @@
+import {emblema} from './marcas.js'
 import {atrioViva} from './vivaInterior.js'
 // Viva Barranquilla, esquina de la Calle 90 y la Carrera 51B.
 // Huella del edificio en OpenStreetMap (vía 1076158347). Las alturas, los
@@ -99,6 +100,7 @@ function acabados(T){
    g.font='900 '+f+'px Arial,sans-serif';g.fillStyle=c;g.fillText(t,x,y,w)
   }
   function viva(x,y){
+   if(emblema(g,'viva',x-133,y-123,266,246,null))return
    g.save();g.translate(x,y);g.scale(.81,1)
    g.font='900 300px Arial,sans-serif';g.lineWidth=10;g.lineJoin='round'
    g.fillStyle=g.strokeStyle='#ffde11';g.strokeText('vıva',0,-7,590);g.fillText('vıva',0,-7,590)
@@ -107,7 +109,7 @@ function acabados(T){
   viva(256,132)
   rect(512,0,512,256,'#291f23');viva(768,120)
   rotulo('Barranquilla',824,226,259,31,'#fff3dd')
-  rect(0,256,512,256,'#ffdd18');rotulo('éxito',256,390,468,205,'#252328')
+  rect(0,256,512,256,'#ffdd18');if(!emblema(g,'exito',0,256,512,256,null))rotulo('éxito',256,390,468,205,'#252328')
   rect(512,256,512,256,'#1a292b');rotulo('Bienvenidos',768,353,475,81,'#fff9ee')
   rotulo('Welcome',768,442,410,43,'#e3d8cc')
   rect(0,768,512,256,'#263136');rotulo('P',85,894,123,187,'#fad038')

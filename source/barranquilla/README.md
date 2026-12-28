@@ -2,6 +2,18 @@
 
 Barranquilla y parte de su área metropolitana, en 3D para navegador. La partida comienza en la Circunvalar, mirando hacia la Ventana al Mundo. El acceso a Bogotá está en la pausa. En la portada original de Bogotá, pausa y elige **Quilla Vice · Barranquilla** para volver.
 
+## El norte, los parques y los conjuntos
+
+Abre el mapa con **G** o toca el minimapa. En **Norte** hay [once vistas de Villa Santos, Riomar y Buenavista](norte/README.md). **Street View** permite contrastar el lugar en una pestaña externa. La cobertura depende de Google.
+
+El mapa distingue 338 parques y 365 zonas residenciales. En 264 recintos hay indicios directos de cerramiento. Otros 47 tienen límites estimados a partir de accesos restringidos. Los 54 restantes conservan su contorno sin añadir un muro. Los trazos discontinuos indican vías internas, privadas o peatonales. La ruta hacia un parque termina en una calle pública próxima. **Viajar** permite comenzar el recorrido a pie en el interior. Consulta las [referencias de parques](parques/ARTE.md) y [porterías](conjuntos/PORTERIAS.md).
+
+## Miramar
+
+Usa **G** o toca el minimapa y busca **Barcelona**, **Tarragona**, **Brisas del Mar**, **Torres de Montreal** u **Horizontes de Miramar**. El mapa marca el conjunto y la salida hacia la calle. En la galería hay 365 zonas residenciales con enlaces a pie y desde el aire. En el juego pulsa **V** para cambiar la vista. Las [plantas y fachadas de Miramar](miramar/MIRAMAR.md), los [adoquines](entorno/ADOQUINES.md) y el [relieve](relieve/RELIEVE.md) tienen controles independientes.
+
+Para ver las seis torres de Barcelona usa `?idioma=es&lugar=barcelona&vista=aerea`. Para volver al nivel de la calle abre `?idioma=es&lugar=barcelona`. El perfil de elevación en el recorrido permite escoger el metro de salida en los primeros 120 m de seis tramos.
+
 ## Abrir la ciudad
 
 Para probar la rama desde cero, clona el fork y entra en su carpeta.
@@ -19,6 +31,30 @@ Usa un navegador reciente con WebGL 2 y descompresión gzip mediante Decompressi
 
 El servidor propio admite hasta doce participantes por sala y sincroniza alias, posición, vehículo, color y chat. El tráfico y el avance del juego se calculan en cada equipo. En alojamiento estático se usa BroadcastChannel entre pestañas del mismo origen. La disponibilidad entre archivos abiertos desde disco depende del navegador.
 
+## Recorrer las lomas y las vitrinas
+
+Pulsa **G** o toca el minimapa, busca **Subida de Miramar** o **Bajada de Miramar** y elige **Viajar** para arrancar en carro. Con **Recorrer** puedes explorar a pie. Busca **Lomas de Miramar** para encontrar otras cuatro salidas.
+
+Para subir por Miramar, abre `?idioma=es&calle=15047_1064&vehiculo=auto&relieve=1`. Para bajar por la otra calzada usa `?idioma=es&calle=41840_275&vehiculo=auto&relieve=1`. En las pendientes del 3 % o más se ven altitud y pendiente aproximadas. La opción `relieve=1` mantiene el indicador al circular por tramos llanos. El terreno está activo en toda la ciudad. Consulta el [método y los controles](relieve/RELIEVE.md).
+
+Prueba `?idioma=es&lugar=hueco-69&vehiculo=auto` o `?idioma=es&lugar=hueco-35d&vehiculo=auto` y acelera en línea recta. Los [daños históricos](calzadas/CALZADA.md) no acreditan la situación actual de esas calles.
+
+Las fichas de [marcas](marcas/MARCAS.md) distinguen los gráficos de la rama del catálogo de uso personal. En [Portal y Viva](camaras/CAMARAS_ATRIOS.md) se puede viajar al encuadre de 83 negocios.
+
+## Buscar una casa o comparar una fachada
+
+En el mapa escribe **Carrera 53 #48-154**, selecciona la dirección y toca **Recorrer**. Prueba también **Drogas Azteca** para ver sedes del censo de septiembre de 2025. El [índice de numeración](direcciones/NUMERACION.md) describe la precisión de las posiciones.
+
+Para conocer el aspecto histórico de una calle, abre `?idioma=es&foto=189328035` y toca **Ver fachada** en la ficha. Puedes comparar el [pasaje de la calle 53](FRENTES_CENTRO.md), [la calle 47](CRUCE_47.md), [la carrera 50B](BARRIO_ABAJO.md) y [El Rosario](ROSARIO.md). Las [casas de una y dos plantas](CASAS.md) combinan geometría cartográfica con acabados aproximados. Para las cifras del distrito consulta [Fidelidad](FIDELIDAD.md).
+
+## Edificios y locales
+
+Abre el mapa con **G** o tocando el minimapa. Escribe `mcdonalds`, `Único`, `Parque Alegra`, `Mirage 57` o el nombre de una tienda. Selecciona la sede y elige **Viajar**. **Ruta** traza el camino hasta el acceso vial. Acerca el mapa para ver las plantas y nombres.
+
+La URL admite `?idioma=es&lugar=mcdonalds-93` y los demás identificadores de [sucursales.js](../../dist/barranquilla/sucursales.js). En la copia portátil se puede optar por una vista inicial con `node source/barranquilla/portatil.mjs Quilla-Vice.html mcdonalds-93`.
+
+En Buenavista I las escaleras del centro comunican la planta baja y el piso superior. En las galerías de Buenavista I y El Mercado se puede viajar directamente a los 50 módulos con nombre. Los 91 resultados de Viva y Portal del Prado llevan al atrio correspondiente. En Villa Country otros 64 destinos reparten las llegadas entre P1, P2, P3, S1 y S2. Cambia de planta con **Visitas**. Las 41 referencias del Americano, siete de Miramar y Smart Fit de Villa Country se visitan desde la calle. Los planos y la vigencia de las tiendas tienen diferentes grados de certeza.
+
 ## Interiores y patio del hotel
 
 Selecciona **Interiores** en pausa o en Postales. Cerca de una visita aparece **Entrar** en la barra de acciones. Pulsa **Visitas** para cambiar de lugar o **Salir** para volver al exterior. La cámara comienza a la altura de los ojos. Arrastra la escena para mirar hacia arriba o cambiar de rumbo. Usa la palanca izquierda para caminar.
@@ -27,6 +63,7 @@ Puedes entrar directamente desde el enlace añadiendo `&interior=1` al destino, 
 
 | Clave | Visita | Acceso |
 | --- | --- | --- |
+| `villa-country` | Galería principal, pisos superiores y sótanos | Menú o botón Entrar y después Visitas |
 | `portal` | Atrio, fuente y corredor del Portal del Prado | Menú o puerta de la carrera 50 |
 | `viva` | Atrio y galería de Viva | Menú o entrada principal |
 | `buenavista` | Galería bajo la bóveda de Buenavista I | Menú o botón Entrar |
@@ -54,6 +91,7 @@ El [registro de referencias visuales](REFERENCIAS.md) detalla las fotos de cada 
 | G, T | Mapa y garaje. El Transmetro del garaje se conduce manualmente |
 | K | Trabajo de taxi, servicio de bus, domicilio o mandado a pie. Repite para ver o cancelar |
 | C, V, arrastrar | Cambiar cámara, vista aérea y giro libre |
+| Y | Activar el [recorrido de calle y fotos](CALLES.md). En el mapa, toca Recorrer y luego Fotos. Las flechas laterales giran la vista y las verticales desplazan la cámara por la vía |
 | P | Comprar una casa por $15.000 del juego, regresar o cambiar de camiseta |
 | M, B | Activar sonido y usar el pito |
 | L, Enter | Sala y chat |
@@ -69,9 +107,9 @@ Al cambiar el idioma en un paseo, se recuperan el lugar, la hora y la cámara si
 
 El recorte proviene de [Colombia en Geofabrik](https://download.geofabrik.de/south-america/colombia.html) del 26 de diciembre de 2026, 21:21 UTC. La base derivada se distribuye en `dist/barranquilla/datos/` bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) con atribución a [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). El código, las texturas procedurales y los modelos originales siguen la licencia MIT del repositorio. Ver [créditos](../../CREDITS.md).
 
-Los 27 archivos gzip ocupan 4.167.914 bytes. La fuente comprende 28.868 trazas de vías, 123.191 segmentos, 369.386 volúmenes de edificios, 439 referencias de barrios y poblaciones, 2.963 sitios y 2.456 polígonos de agua y usos del suelo. Incluye localidades vecinas. Las cifras corresponden al recorte completo, no solo al distrito. Se sustituyen algunos bloques genéricos por modelos propios. El motor carga las manzanas próximas en celdas de 256 metros y agrupa geometría y texturas para reducir llamadas de dibujo.
+El recorte contiene 28.868 trazas de vías, 123.191 segmentos, 369.386 contornos OSM, 439 topónimos de barrios y poblaciones, 4.394 sitios OSM y 2.456 polígonos de agua y usos del suelo. Se añaden por separado 2.416 construcciones de Catastro, 86 piezas adicionales con pisos contrastados, [882 construcciones con todas las plantas contrastadas](catastro/ADICIONES_305.md), los recuentos de pisos y 181 polígonos con nombre del POT. Del total de 372.770 volúmenes, 250.038 tienen el centro dentro del perímetro del IGAC. El juego retira 49 volúmenes OSM y seis municipales y suma 27 piezas singulares. El [informe de cobertura](FIDELIDAD.md) detalla las sustituciones y las inferencias de altura. El detalle se carga en celdas de 256 metros. El horizonte usa cajas orientadas simplificadas.
 
-La proyección aproximada usa metros, con `x = (longitud + 74.8) × 109288` y `z = (11 − latitud) × 110615`. El eje Y es vertical. Los datos geográficos se almacenan en decímetros. Los edificios se aproximan por rectángulos orientados. Solo 1.113 alturas se obtuvieron de etiquetas de altura o de número de pisos. Las demás se estiman con el uso, el tamaño y la ubicación de la huella. El terreno es plano y los desniveles, las uniones viales y las colisiones se simplifican.
+La proyección usa metros, con `x = (longitud + 74.8) × 109288` y `z = (11 − latitud) × 110615`. El eje Y es vertical. Las huellas se guardan en decímetros. El suelo es plano. Los contornos cóncavos se usan para las cubiertas, el mapa, las fachadas y los choques. Las plantas superiores, los puentes y los desniveles conservan simplificaciones. Véase [cobertura y límites](FIDELIDAD.md).
 
 La geometría de Transmetro se apoya en las relaciones OSM [S1](https://www.openstreetmap.org/relation/2382290) y [R1](https://www.openstreetmap.org/relation/2382291). Se recorren 24,57 km incluyendo ambos sentidos. Las 28 paradas corresponden a 15 estaciones físicas. Los tiempos y las maniobras son simulados. El evento de Carnaval es ficticio y se activa únicamente durante la carrera.
 
@@ -87,7 +125,9 @@ node source/barranquilla/compilar.mjs /tmp/baq.ndjson
 node source/probar.mjs barranquilla
 ```
 
-Al cambiar la fecha del extracto revisa los ramales de Transmetro y las huellas que sustituyen los monumentos. La prueba incluye la llegada a siete espacios visitables, el campo de visión inicial, el recorrido peatonal hacia el mercado, los 20 puntos de llegada a la ciudad, rutas A*, minimapa, desplazamiento y despegue, puentes, paradas, control de postales, escena del Carnaval y un muestreo cada dos metros de la vía de competencia. Las pruebas de salas ejercitan mensajes en memoria. Las pruebas de geometría usan Three.js y lienzos sin píxeles. Complementa con una prueba visual en navegador. Antes de enviar una contribución desde una copia completa del proyecto, sigue [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Al cambiar la fecha del extracto revisa los ramales de Transmetro y las huellas que sustituyen los monumentos. La prueba incluye la llegada a ocho espacios visitables, el campo de visión inicial, el recorrido peatonal hacia el mercado, los 20 puntos de llegada a la ciudad, rutas A*, minimapa, desplazamiento y despegue, puentes, paradas, control de postales, escena del Carnaval y un muestreo cada dos metros de la vía de competencia. Las pruebas de salas ejercitan mensajes en memoria. Las pruebas de geometría usan Three.js y lienzos sin píxeles. Complementa con una prueba visual en navegador. Antes de enviar una contribución desde una copia completa del proyecto, sigue [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+Las capas de [Catastro](catastro/CATASTRO.md) se generan aparte. Sigue [las instrucciones del complemento](catastro/COMPLEMENTO.md), del [segundo cruce](catastro/TORRES_EXTRA.md) y de [los materiales](catastro/MATERIALES.md). Ejecuta `python3 source/barranquilla/catastro/barrios.py /ruta/al/informe/barrios.geojson` para compilar los límites del POT. El paquete de [comercios adicionales](overture/COMERCIOS.md) usa Overture Places. Las copias comprimidas están incluidas en el juego.
 
 ## Edición portátil
 

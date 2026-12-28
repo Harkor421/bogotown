@@ -1,7 +1,9 @@
+import {suelo} from './suelos.mjs'
 // Prepara el mapa a partir del recorte de extraer.mjs. Coordenadas en decímetros.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {anillo,preparar,registrarPunto,empaquetar} from './plantas.mjs'
 import {gzipSync} from 'node:zlib'
-const vias=[],zonas=[],barrios=[],sitios=[],luces=[],palmas=[],costa=[],bloques=new Map()
+const suelos=[],vias=[],zonas=[],barrios=[],sitios=[],luces=[],palmas=[],costa=[],bloques=new Map()
 const paso=2560, minX=-98500,maxX=80500,minZ=-88000,maxZ=142000
 const enZona=(x,z)=>x>=minX&&x<=maxX&&z>=minZ&&z<=maxZ
 function unir(partes){
@@ -59,7 +61,10 @@ for(const linea of readFileSync(process.argv[2],'utf8').trim().split('\n')){
   if(t.place&&t.name&&['neighbourhood','quarter','suburb','town','village'].includes(t.place))barrios.push([t.name,...p])
   if(t.highway==='traffic_signals')luces.push(...p)
   if(t.natural==='tree')palmas.push(...p)
-  if(t.name&&(t.amenity||t.tourism))sitios.push([t.name,...p])
+  if((t.name||t.brand)&&(t.amenity||t.tourism||t.shop||t.office||t.craft)){
+   sitios.push([t.name||t.brand,...p,id,t['addr:street']||'',t['addr:housenumber']||''])
+   registrarPunto(id,t,p)
+  }
   continue
  }
  const h=t.highway?.replace('_link',''),pista=t.aeroway==='runway'
@@ -72,7 +77,12 @@ for(const linea of readFileSync(process.argv[2],'utf8').trim().split('\n')){
   continue
  }
  if(p.length<6)continue
- if(t.name&&(t.leisure||t.tourism||t.amenity||t.shop||t.building))sitios.push([t.name,p[0],p[1]])
+ const recinto=suelo(id,t,p,caja)
+ if(recinto)suelos.push(recinto)
+ if((t.name||t.brand)&&(t.leisure||t.tourism||t.amenity||t.shop||t.building||t.office||t.craft)){
+  const [x,z]=t.building&&p.length<=1500?caja(p)||p:p
+  sitios.push([t.name||t.brand,x,z,id,t['addr:street']||'',t['addr:housenumber']||''])
+ }
  let categoria=t.natural==='water'||t.water?1:t.leisure==='pitch'?3:t.amenity==='parking'||t.man_made==='pier'?4:
   t.leisure==='park'||t.leisure==='garden'||['grass','forest','recreation_ground'].includes(t.landuse)||['wood','scrub','wetland'].includes(t.natural)?2:0
  if(categoria)zonas.push([categoria,p])
@@ -80,18 +90,20 @@ for(const linea of readFileSync(process.argv[2],'utf8').trim().split('\n')){
  const c=caja(p);if(!c)continue
  let [x,z,w,d,a]=c
  if(w<21||d<23||d>4000||excluidos.some(([u,v,r])=>Math.hypot(x*.1-u,z*.1-v)<r))continue
- let alt=parseFloat(t.height)||parseFloat(t['building:levels'])*3.12
+ let alt=Number(t.height)||Number(t['building:levels'])*3.12
  if(alt>0)alturas++
  const norte=z<13000&&x>-54000&&x<4500&&z>x*.48-17800
  const puerto=(z<x*1.03-14400&&x>-36500&&x<40000)||(x>26000&&z<60000)
- const azar=(Math.imul(id,2654435761)>>>0)/4294967296
  const tipo=t.building==='industrial'||t.building==='warehouse'||(puerto&&w*d>75000)?3:
-  alt>21||t.building==='apartments'||(norte&&w>147&&d<570&&azar<.46)?1:
-  t.shop||['commercial','retail','supermarket'].includes(t.building)?2:w>125||alt>7.8?4:0
- if(!(alt>0))alt=tipo===3?7+azar*5:tipo===1?14+azar*(norte?54:20):tipo===4?5+azar*(norte?11:6):azar<.6?3.5:6.5
+  alt>21||t.building==='apartments'?1:
+  t.shop||['restaurant','fast_food','bank','pharmacy','cafe'].includes(t.amenity)||['commercial','retail','supermarket'].includes(t.building)?2:w>125||alt>7.8?4:0
+ // Estimaciones conservadoras solo cuando el edificio no tiene altura ni pisos.
+ if(!(alt>0))alt=tipo===3?8:tipo===1?(norte?16:12):tipo===4?(w*d>75000?8:6):tipo===2?(w*d>40000?6:4):w*d>13000?6:3.5
  const i=Math.floor(x/paso),j=Math.floor(z/paso),k=i*1000+j
  if(!bloques.has(k))bloques.set(k,[i,j,[]])
- bloques.get(k)[2].push([x-i*paso,z-j*paso,w,d,Math.round(a*256/Math.PI)&255,Math.min(255,Math.round(alt*1.5)),tipo])
+ const b=[x-i*paso,z-j*paso,w,d,Math.round(a*256/Math.PI)&255,Math.min(255,Math.round(alt*1.5)),tipo]
+ b.id=id;b.p=anillo(p);if(Object.keys(t).length>1)b.t=t
+ bloques.get(k)[2].push(b)
 }
 for(const pol of unir(costa)){
  if(pol.length>500){
@@ -106,6 +118,8 @@ function comprimir(nombre,datos){
  const gz=gzipSync(datos,{level:9})
  writeFileSync(new URL(nombre+'.bin',dir),gz);bytes+=gz.length
 }
+comprimir('suelos',JSON.stringify(suelos))
+const fichas=preparar(vias,bloques)
 let parte=0,registros=[],total=0
 function emitir(){
  const buf=Buffer.alloc(registros.length*4+registros.reduce((s,l)=>s+l[2].length*11,0))
@@ -117,6 +131,7 @@ function emitir(){
    for(let n=4;n<7;n++)buf[k++]=m[n]
   }
  }
+ comprimir('huellas'+parte,empaquetar(registros))
  comprimir('casas'+parte++,buf);registros=[]
 }
 for(const b of Array.from(bloques.values()).sort((a,b)=>a[0]-b[0]||a[1]-b[1])){
@@ -126,5 +141,5 @@ for(const b of Array.from(bloques.values()).sort((a,b)=>a[0]-b[0]||a[1]-b[1])){
 if(registros.length)emitir()
 const n=Math.ceil(vias.length/4000)
 for(let i=0;i<n;i++)comprimir('vias'+i,JSON.stringify(vias.slice(i*4000,i*4000+4000)))
-comprimir('base',JSON.stringify({zonas,barrios,sitios,luces,palmas,n,parte}))
-console.log({edificios:total,alturas,celdas:bloques.size,zonas:zonas.length,barrios:barrios.length,sitios:sitios.length,vias:vias.length,bytes})
+comprimir('base',JSON.stringify({zonas,barrios,sitios,luces,palmas,n,parte,huellas:1,fichas}))
+console.log({suelos:suelos.length,edificios:total,alturas,celdas:bloques.size,zonas:zonas.length,barrios:barrios.length,sitios:sitios.length,vias:vias.length,bytes})

@@ -1,0 +1,60 @@
+{
+  "sha256Terreno": "e23c9792a94694706c62d4855dc887288af1b56851f8e0927b149d9b0e3a55cd",
+  "recorte": {
+    "n": 22,
+    "dsm": {
+      "sesgoMedio_m": 0.218,
+      "medianaDiferencia_m": 0.046,
+      "medianaAbsoluta_m": 1.023,
+      "mediaAbsoluta_m": 1.309,
+      "p90Absoluto_m": 2.624,
+      "maximoAbsoluto_m": 4.772
+    },
+    "juego": {
+      "sesgoMedio_m": 0.051,
+      "medianaDiferencia_m": 0.36,
+      "medianaAbsoluta_m": 0.919,
+      "mediaAbsoluta_m": 1.348,
+      "p90Absoluto_m": 2.103,
+      "maximoAbsoluto_m": 6.339
+    }
+  },
+  "distrito": {
+    "n": 13,
+    "dsm": {
+      "sesgoMedio_m": 0.318,
+      "medianaDiferencia_m": 0.177,
+      "medianaAbsoluta_m": 1.141,
+      "mediaAbsoluta_m": 1.617,
+      "p90Absoluto_m": 3.428,
+      "maximoAbsoluto_m": 4.772
+    },
+    "juego": {
+      "sesgoMedio_m": 0.227,
+      "medianaDiferencia_m": 0.804,
+      "medianaAbsoluta_m": 1.479,
+      "mediaAbsoluta_m": 1.523,
+      "p90Absoluto_m": 2.076,
+      "maximoAbsoluto_m": 6.339
+    }
+  },
+  "distritoPrimerOrden2024": {
+    "n": 11,
+    "dsm": {
+      "sesgoMedio_m": 0.251,
+      "medianaDiferencia_m": 0.177,
+      "medianaAbsoluta_m": 1.141,
+      "mediaAbsoluta_m": 1.75,
+      "p90Absoluto_m": 3.719,
+      "maximoAbsoluto_m": 4.772
+    },
+    "juego": {
+      "sesgoMedio_m": 0.133,
+      "medianaDiferencia_m": 0.804,
+      "medianaAbsoluta_m": 1.483,
+      "mediaAbsoluta_m": 1.666,
+      "p90Absoluto_m": 2.095,
+      "maximoAbsoluto_m": 6.339
+    }
+  }
+}

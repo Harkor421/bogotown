@@ -1,0 +1,50 @@
+{
+  "cantidad": 126,
+  "correccion": 4.909086967958146,
+  "margenMin": 1.399997066007927,
+  "verificados": 50,
+  "tipos": {
+    "catastro": 4,
+    "comercio": 10,
+    "numerada": 9,
+    "retranqueos": 3,
+    "margen": 25,
+    "cubierta": 6,
+    "miramar": 1,
+    "local": 5,
+    "hampton": 2,
+    "museo/unico/ibis": 3,
+    "americano": 12,
+    "torre": 4,
+    "parqueadero-villa": 1,
+    "oficina": 3,
+    "villa-country": 4,
+    "hotel": 2,
+    "otro": 2,
+    "censo": 1,
+    "centro": 13,
+    "calle30": 2,
+    "barrio": 4,
+    "rosario": 2,
+    "aduana": 6,
+    "intendencia": 1,
+    "previa": 1
+  },
+  "vertices": 643764,
+  "rot": 137,
+  "plac": 38,
+  "perfs": [
+    [
+      "previo",
+      329,
+      66532,
+      3.24
+    ],
+    [
+      "actual",
+      329,
+      69068,
+      3.3
+    ]
+  ]
+}

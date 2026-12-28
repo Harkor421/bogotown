@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Barranquilla · Fotos de calle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181f;color:#f6faf8;font:15px/1.46 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main,header,footer{width:min(94%,1440px);margin:auto}header,nav,aside,.linea,.controles,#buscador{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding:23px 0}h1,h2,p{margin:0}h1{letter-spacing:-.044em;font-size:clamp(28px,3.2vw,45px);line-height:1.15}h2{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+small{color:#90f3dc;letter-spacing:.12em;font-size:11px;text-transform:uppercase;font-weight:720}
+a{color:#90f3dc;text-decoration:none}button,input,a.pill{font:inherit;background:#253341;color:white;border:0;padding:11px 15px;border-radius:12px;cursor:pointer}
+button:hover,a.pill:hover,button[aria-pressed=true]{background:#435261}button:disabled{opacity:.45;cursor:default}a:hover{text-decoration:underline}
+a.primario{background:#a7f2d9;color:#0f2827;font-weight:680}a.primario:hover{background:#dbffef}input{cursor:text;flex:1;min-width:0;background:#10181f;outline-color:#93efd8}
+:focus-visible{outline:2px solid #8bf3d5}#buscador{position:relative;background:#1b2935;border-radius:15px;padding:8px;margin-bottom:16px}
+#buscador>span{color:#bfccd5;font-size:13px;padding:0 9px}#coincidencias{position:absolute;z-index:5;left:0;top:100%;width:min(98%,610px);max-height:46vh;overflow:auto;background:#141d26;padding:6px;border:1px solid #344550;border-radius:14px;box-shadow:0 22px 55px #0009}
+#coincidencias button{display:block;width:100%;text-align:left;margin-bottom:3px}
+#lienzo{display:grid;grid-template-columns:1.03fr 1fr;gap:15px}
+#visor,#foto{border-radius:18px;overflow:hidden;background:#1b2935;position:relative;min-width:0}
+#mapa{display:block;width:100%;height:clamp(375px,52vh,660px);touch-action:none;cursor:crosshair}
+#mapa:active{cursor:grabbing}.controles{position:absolute;right:11px;top:12px;gap:7px}.controles button{font-size:18px;font-weight:700;background:#111c26db;border:1px solid #7290a444}
+.pie{padding:17px 19px}.pie p,footer{color:#bdcbd4;font-size:13px;margin:6px 0 12px}
+#imagen{height:clamp(375px,52vh,660px);display:block;background:#0a1115}img{display:block;width:100%;height:100%;object-fit:contain}
+#auto{font-size:14px;min-height:38px;padding:5px 10px}#auto[aria-pressed=true]{background:#a7f2d9;color:#0e2c32}#nota{border-left:2px solid #a7f2d9;padding-left:9px;color:#e1fffa}#ficha,#autor{overflow-wrap:anywhere}.linea{justify-content:space-between}.linea div{flex-shrink:0}.linea button{font-size:21px;padding:5px 13px}
+nav,aside{flex-wrap:wrap;gap:8px}nav a.pill{font-size:14px}
+aside{margin:22px 0 12px}aside span{flex:1;font-size:13px;color:#c3d0d7}
+#tira{display:flex;overflow-x:auto;gap:9px;padding:2px 2px 15px}#tira button{flex:0 0 142px;padding:0 0 7px;text-align:left;overflow:hidden;font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+#tira img{height:91px;object-fit:cover;margin-bottom:5px}#tira button[aria-pressed=true]{outline:2px solid #a2f9db}#tira span{margin-left:8px}
+#cercanas{margin-top:12px}#cercanas a{display:block;font-size:13px;padding:4px 0}
+footer{margin:15px auto 36px;line-height:1.6}footer p{margin:7px 0}#credito{color:#bed2da;font-size:13px}
+#vacio{position:absolute;top:80px;left:8%;right:8%;font-size:19px}#vacio p{font-size:15px;color:#bbcdd5}
+[hidden]{display:none!important}
+@media(max-width:850px){#lienzo{grid-template-columns:1fr}header{padding:15px 0}header a{font-size:12px!important}#buscador>span{display:none}#mapa{height:31vh;min-height:230px}#imagen{height:38vh;min-height:245px}.pie{padding:12px 14px}#titulo,#via{font-size:19px}#buscador{margin-bottom:12px}#buscador button{padding:10px}.pie p{margin:4px 0 9px}nav a.pill{padding:8px 10px}#lienzo{gap:12px}aside span{flex-basis:100%}}
+</style></head><body>
+<header><div><small>Quilla Vice &nbsp; / &nbsp; Barranquilla</small><h1>Fotos de calle</h1></div><a class="pill" href="Quilla-Vice-Recorrido.html">Volver al juego ↗</a></header>
+<main>
+<div id="buscador"><input id="q" placeholder="Buscar dirección, calle o lugar" type="search" autocomplete="off" aria-label="Calle, barrio o lugar"><button id="todo">Ver ciudad</button><span id="cuenta">Preparando el mapa…</span><div id="coincidencias" hidden></div></div>
+<div id="lienzo">
+<div id="visor">
+<canvas id="mapa" aria-label="Vías de Barranquilla y referencias fotográficas"></canvas>
+<div class="controles"><button id="acercar" aria-label="Acercar">+</button><button id="alejar" aria-label="Alejar">−</button></div>
+<div class="pie"><small id="zona"></small><h2 id="via"></h2><p id="estado">Toca una vía o elige un punto verde para ver una foto.</p>
+<nav><a id="juego" class="pill primario">Recorrer en 3D ↗</a><a class="pill" id="panorama" target="_blank" rel="noopener noreferrer">Street View ↗</a><a class="pill" id="mapillary" target="_blank" rel="noopener noreferrer">Mapillary ↗</a></nav>
+<details id="cercanas" hidden><summary>Otras referencias en esta zona</summary><div id="externas"></div></details></div>
+</div>
+<div id="foto">
+<a id="imagen" target="_blank" rel="noopener noreferrer"><img id="toma" alt="Fotografía de calle"></a>
+<div id="vacio" hidden><h2>Sin foto en este tramo</h2><p>Elige un punto verde, busca otro lugar o abre el panorama externo para consultar su disponibilidad.</p></div>
+<div class="pie" id="leyenda">
+<div class="linea"><small id="nueva"></small><div><button id="auto" aria-pressed="false">Reproducir</button> <button id="antes" aria-label="Foto anterior">←</button> <button id="despues" aria-label="Siguiente foto">→</button></div></div>
+<h2 id="titulo"></h2><p id="autor"></p><p id="nota" hidden></p>
+<div id="credito"><a id="guardar" download>Guardar foto ↓</a> · <a id="ficha" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a> · <a id="licencia" target="_blank" rel="noopener noreferrer"></a></div>
+</div></div>
+</div>
+<aside><span id="ley"></span><button id="lugares" aria-pressed="true">Lugares</button><button id="serie" aria-pressed="false">Recorrido fotográfico</button></aside>
+<div id="tira"></div>
+</main>
+<footer><p>Prueba una dirección completa como «Carrera 53 #48-154». El censo comercial de 2025 indica la ubicación de referencia y no garantiza que un negocio siga abierto. Los puntos verdes marcan referencias fotográficas y el amarillo indica la selección. Las fotos corresponden a fechas distintas y pueden mostrar una calle cercana. La ubicación puede ser la de la cámara o la del lugar fotografiado. Pulsa una foto para consultar su original y sus créditos. Al guardar una miniatura, conserva su autor, enlace y licencia. Los letreros fotografiados identifican lo que se veía en la fecha de la toma.</p>
+<p>El mapa y las miniaturas funcionan sin conexión. Los enlaces a Street View y Mapillary consultan visores externos, cuya cobertura varía según el sitio. Para viajar en 3D, guarda los archivos del juego y del visor en la misma carpeta.</p>
+<p>Vías y fondo © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap, ODbL</a>. Numeración de Catastro 105 y sectores del POT de Barranquilla, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Cada foto conserva la licencia indicada junto a la imagen.</p></footer>
+<script type="application/json" id="recursos">@@MINIATURAS@@</script>
+<script type="module">
+const $=id=>document.getElementById(id)
+const base='Quilla-Vice-Barranquilla-Real.html?idioma=es&calle='
+const datos=Uint8Array.from(atob('@@CARTOGRAFIA@@'),c=>c.charCodeAt(0))
+const [segmentos,sectores,zonas,fotos,secuencia,fuentes,numeracion,censo]=await new Response(new Blob([datos]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+/*@@DIRECCIONES@@*/
+const datosCenso={numeracion,censo:new Map(censo.map(q=>[q[0],q]))}
+const recursos=JSON.parse($('recursos').textContent)
+$('recursos').remove()
+const num=n=>n.toLocaleString('es-CO'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const {hypot,min,max,round,PI,atan2}=Math,m=$('mapa'),g=m.getContext('2d')
+const vias=[],puntos=[],nombres=new Map()
+const nombre=(texto,q)=>{if(texto&&!nombres.has(texto))nombres.set(texto,q)}
+for(const [i,n,t,a,b,u,v,puestos] of segmentos){
+ const l=hypot(u-a,v-b),dx=(u-a)/l,dz=(v-b)/l
+ vias.push([a/10,b/10,u/10,v/10,t])
+ for(let k=0;k<puestos.length;k+=2){
+  const d=puestos[k],barrio=sectores[puestos[k+1]],x=(a+d*dx)/10,z=(b+d*dz)/10
+  const q={x,z,n,barrio,codigo:i+'_'+d,rumbo:(round(atan2(dx,-dz)*180/PI)+360)%360}
+  puntos.push(q)
+  if(n)nombre(n+(barrio?' · '+barrio:''),q)
+  if(barrio)nombre(barrio,q)
+ }
+}
+const lista=[...nombres].map(([s,q])=>[norm(s),s,q])
+for(const num of datosCenso.censo.keys()){
+ const q=porCenso(datosCenso,num)
+ lista.push([norm(q.n+' '+q.dir+' '+q.barrio),q.n+' · '+q.dir+' · 2025',q])
+}
+const orden=fotos.filter(f=>f.autor==='kaartcam')
+const lugares=fotos.filter(f=>f.autor!=='kaartcam')
+for(const f of fotos){
+ const texto=(f.nota?f.nota[0]+' · ':'')+f.lugar
+ lista.push([norm(texto+' '+f.barrio),texto+' · '+f.fecha,f])
+}
+$('cuenta').textContent=num(fotos.length)+' fotos · '+num(puntos.length)+' puntos de recorrido'
+$('ley').textContent=num(lugares.length)+' fotos de lugares y '+num(orden.length)+' tomas de calle de kaartcam'
+let x=0,z=0,e=.08,w,h,actual,seleccion,coleccion=lugares,arrastre
+const trazos=[0,1,2,3,4].map(()=>new Path2D())
+for(const [a,b,u,v,t] of vias){trazos[t].moveTo(a,b);trazos[t].lineTo(u,v)}
+const areas=zonas.map(([t,p])=>{
+ const path=new Path2D()
+ for(let j=0;j<p.length;j+=2)path.lineTo(p[j]/10,p[j+1]/10)
+ return [t,path]
+})
+function pintar(){
+ const ratio=min(2,devicePixelRatio||1)
+ w=m.clientWidth;h=m.clientHeight
+ m.width=round(w*ratio);m.height=round(h*ratio)
+ g.setTransform(ratio,0,0,ratio,0,0);g.fillStyle='#17222e';g.fillRect(0,0,w,h)
+ g.translate(w/2,h/2);g.scale(e,e);g.translate(-x,-z)
+ for(const [t,path] of areas){g.fillStyle=t===1?'#154760':t===2?'#21463e':'#293947';g.fill(path)}
+ g.lineCap='round'
+ for(const i of [1,2,3,4]){
+  g.strokeStyle=['','#354552','#485b6a','#607482','#8b9299'][i]
+  g.lineWidth=max((i===1?.5:i===2?.7:i===3?1:1.5)/e,[0,4,6,10,14][i]);g.stroke(trazos[i])
+ }
+ if(e>.11){
+  const visitadas=new Set(),cajas=[]
+  g.save();g.setTransform(ratio,0,0,ratio,0,0)
+  g.font='600 11px system-ui';g.textAlign='center';g.lineWidth=3.2;g.strokeStyle='#182430';g.fillStyle='#c4d1d9'
+  for(const [i,n,t,a,b,u,v] of segmentos){
+   if(!n||visitadas.has(n)||t<2)continue
+   const X=w/2+((a+u)/20-x)*e,Y=h/2+((b+v)/20-z)*e
+   if(X<52||X>w-52||Y<55||Y>h-47||hypot(X-w/2,Y-h/2)<58||cajas.some(([j,k])=>Math.abs(j-X)<119&&Math.abs(k-Y)<55))continue
+   const l=hypot(u-a,v-b)
+   if(l*e<225)continue
+   visitadas.add(n);cajas.push([X,Y]);g.save()
+   g.translate(X,Y);g.rotate(atan2(v-b,u-a)+(u<a?PI:0));g.strokeText(n,0,-3,120);g.fillText(n,0,-3,120);g.restore()
+  }
+  g.restore()
+ }
+ function marca(q,r,c){g.beginPath();g.arc(q.x,q.z,r/e,0,2*PI);g.fillStyle=c;g.fill()}
+ for(const f of fotos){marca(f,4.7,'#0e2c32');marca(f,3.2,'#6be6c3')}
+ if(actual){marca(actual,10,'#172127');marca(actual,7,'#ffce67');marca(actual,3,'#182435')}
+ if(seleccion){g.strokeStyle='#ffc85f';g.lineWidth=1.8/e;g.beginPath();g.arc(seleccion.x,seleccion.z,10/e,0,2*PI);g.stroke()}
+ const metros=[20,50,100,200,500,1000,2000,5000].find(v=>v*e>=46)||5000
+ g.setTransform(ratio,0,0,ratio,0,0)
+ g.fillStyle='#0e1a22de';g.fillRect(8,h-39,metros*e+20,31);g.fillStyle='#fcf7ef';g.font='600 11px system-ui'
+ g.fillText(metros>=1000?metros/1000+' km':metros+' m',18,h-23);g.fillRect(18,h-17,metros*e,2)
+}
+const distancia=(q,r)=>hypot(q.x-r.x,q.z-r.z)
+function masCerca(datos,q,d){
+ let encontrado
+ for(const r of datos){const a=distancia(q,r);if(a<d){d=a;encontrado=r}}
+ return encontrado
+}
+function tira(){
+ const t=$('tira');t.replaceChildren()
+ const i=max(0,coleccion.indexOf(seleccion)),j=max(0,min(i-5,coleccion.length-18))
+ for(const f of coleccion.slice(j,j+18)){
+  const b=document.createElement('button'),img=new Image(),s=document.createElement('span')
+  img.src=recursos[f.id];img.alt=f.lugar;b.setAttribute('aria-pressed',f===seleccion)
+  s.textContent=f.lugar;b.append(img,s);t.append(b);b.onclick=()=>elegir(f)
+ }
+ const activo=t.querySelector('[aria-pressed=true]')
+ if(activo)t.scrollLeft=activo.offsetLeft-t.offsetLeft-t.clientWidth/2+activo.clientWidth/2
+}
+let temporizador
+function pausa(){
+ clearInterval(temporizador);temporizador=null
+ $('auto').setAttribute('aria-pressed','false');$('auto').textContent='Reproducir'
+}
+function elegir(q,centrar=true,continuar=false){
+ if(!continuar)pausa()
+ const f=q.id?q:masCerca(fotos,q,50)
+ actual=q.codigo?q:masCerca(puntos,q,Infinity)
+ if(q.clave)actual={...actual,...q}
+ seleccion=f
+ if(centrar){x=q.x;z=q.z;e=max(.31,e)}
+ const a=actual,lat=(11-a.z/110615).toFixed(6),lon=(-74.8+a.x/109288).toFixed(6)
+ $('zona').textContent=a.barrio||'Barranquilla'
+ $('via').textContent=a.n||'Vía sin nombre registrado'
+ $('estado').textContent=lat+', '+lon+' · '+(f?round(distancia(a,f))+' m hasta la referencia':'Sin fotos del álbum a 50 m')
+ $('juego').href=q.clave?'Quilla-Vice-Barranquilla-Real.html?idioma=es&vista=calle&'+(q.censo?'censo='+q.censo:'direccion='+encodeURIComponent(q.clave)):(f?.visita?'Quilla-Vice-Barranquilla-Real.html?idioma=es&lugar='+f.visita+'&vista=calle':base+a.codigo)+(f?'&ref='+f.id:'')
+ $('panorama').href='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+lat+'%2C'+lon+'&heading='+a.rumbo
+ $('mapillary').href='https://www.mapillary.com/app/?lat='+lat+'&lng='+lon+'&z=17'
+ const refs=$('externas');refs.replaceChildren()
+ for(const [X,Z,n,url] of fuentes)if(hypot(X-a.x,Z-a.z)<=250){
+  const l=document.createElement('a');l.textContent=n+' · '+(url.includes('mapillary.com')?'Mapillary':'Alcaldía')+' ↗'
+  l.href=url;l.target='_blank';l.rel='noopener noreferrer';refs.append(l)
+ }
+ $('cercanas').hidden=refs.childElementCount===0
+ $('vacio').hidden=!!f;$('leyenda').hidden=!f;$('toma').hidden=!f
+ $('imagen').removeAttribute('href')
+ if(f){
+  coleccion=f.autor==='kaartcam'?orden:lugares
+  $('toma').src=recursos[f.id];$('toma').alt=f.titulo
+  $('guardar').href=recursos[f.id]
+  $('guardar').download=f.id+'.'+recursos[f.id].split(';')[0].split('/')[1].replace('jpeg','jpg')
+  $('nota').hidden=!f.nota
+  $('nota').textContent=f.nota?'En la foto de '+f.fecha.slice(0,4)+' · '+f.nota.join('. '):''
+  $('imagen').href=$('ficha').href=f.ficha;$('titulo').textContent=f.lugar
+  $('nueva').textContent=(coleccion.indexOf(f)+1)+' / '+coleccion.length+' · '+(f.fechaCarga?'Subida ':'')+f.fecha
+  $('autor').textContent=f.autor+' · '+(f.barrio||'Barranquilla')+' · Referencia de '+f.ubicacion
+  $('licencia').href=f.enlaceLicencia;$('licencia').textContent=f.licencia+' ↗'
+  $('serie').setAttribute('aria-pressed',coleccion===orden);$('lugares').setAttribute('aria-pressed',coleccion===lugares)
+ }
+ pintar();tira()
+}
+function mover(d){elegir(coleccion[(coleccion.indexOf(seleccion)+d+coleccion.length)%coleccion.length])}
+$('antes').onclick=()=>mover(-1);$('despues').onclick=()=>mover(1)
+$('serie').onclick=()=>elegir(orden[0]);$('lugares').onclick=()=>elegir(lugares[0])
+$('serie').disabled=!orden.length
+$('auto').onclick=()=>{
+ if(temporizador)return pausa()
+ if(seleccion===coleccion.at(-1))elegir(coleccion[0])
+ $('auto').setAttribute('aria-pressed','true');$('auto').textContent='Pausar'
+ temporizador=setInterval(()=>{
+  const i=coleccion.indexOf(seleccion)+1
+  if(i>=coleccion.length)return pausa()
+  elegir(coleccion[i],true,true)
+ },1800)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pausa()})
+const q=$('q'),c=$('coincidencias')
+q.oninput=()=>{
+ pausa()
+ const s=norm(q.value);c.replaceChildren();c.hidden=!s
+ if(!s)return
+ const palabras=s.split(' ')
+ const a=lista.filter(([n])=>palabras.every(t=>n.split(' ').some(v=>/^\d+$/.test(t)?v===t:v.startsWith(t))))
+  .sort((a,b)=>(a[0]===s?-1000:a[0].startsWith(s)?-1:0)-(b[0]===s?-1000:b[0].startsWith(s)?-1:0))
+ const dire=porDireccion(datosCenso,q.value)
+ if(dire)a.unshift([s,dire.n,dire])
+ for(const [,n,f] of a.slice(0,60)){
+  const b=document.createElement('button');b.textContent=(f.id?'Foto · ':'')+n
+  b.onclick=()=>{c.hidden=true;q.value=n;elegir(f)};c.append(b)
+ }
+ if(!a.length)c.textContent='No se encontraron coincidencias.'
+}
+q.onkeydown=ev=>{if(ev.key==='Enter')c.querySelector('button')?.click()}
+document.addEventListener('click',ev=>{if(!ev.target.closest('#buscador'))c.hidden=true})
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Escape')c.hidden=true
+ if(ev.target===q)return
+ if(ev.key==='ArrowRight')mover(1)
+ if(ev.key==='ArrowLeft')mover(-1)
+})
+$('todo').onclick=()=>{pausa();x=-1000;z=1600;e=min(m.clientWidth/15500,m.clientHeight/15500);q.value='';c.hidden=true;pintar()}
+function zoom(factor){e=max(.012,min(4,e*factor));pintar()}
+$('acercar').onclick=()=>zoom(1.7);$('alejar').onclick=()=>zoom(.59)
+m.onwheel=ev=>{ev.preventDefault();zoom(ev.deltaY<0?1.3:.77)}
+m.onpointerdown=ev=>{pausa();m.setPointerCapture(ev.pointerId);arrastre={u:ev.clientX,v:ev.clientY,x,z}}
+m.onpointermove=ev=>{
+ if(!arrastre)return
+ const d=arrastre
+ if(hypot(ev.clientX-d.u,ev.clientY-d.v)>4)d.movido=true
+ if(d.movido){x=d.x-(ev.clientX-d.u)/e;z=d.z-(ev.clientY-d.v)/e;pintar()}
+}
+m.onpointercancel=()=>{arrastre=null}
+m.onpointerup=ev=>{
+ if(arrastre&&!arrastre.movido){
+  const p={x:x+(ev.offsetX-w/2)/e,z:z+(ev.offsetY-h/2)/e}
+  const f=masCerca(fotos,p,13/e)||masCerca(puntos,p,Infinity)
+  elegir(f,false)
+ }
+ arrastre=null
+}
+addEventListener('resize',pintar)
+elegir(fotos.find(f=>f.id===Number(location.hash.slice(1)||20387075))||lugares[0])
+</script></body></html>

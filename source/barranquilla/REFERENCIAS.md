@@ -10,13 +10,13 @@ En **Pausa → Interiores** se puede elegir una visita. La tecla **I** abre el m
 
 - La [vista del complejo](https://ccbuenavista.com/) y la [pasarela de la carrera 53](https://www.larepublica.co/mallplaza) permiten comparar las conexiones. Las huellas de Buenavista I y II y la pasarela sobre la calle 99 se trazaron a partir de los contornos OSM.
 - La [fotografía de julio de 2005](https://commons.wikimedia.org/wiki/File%3ABarranquilla_-_Buena_Vista%2C_centro_comercial_-_200507.jpg) sirve para identificar la galería longitudinal, los cruces elevados, el contraste entre piso claro y franja oscura y las jardineras. La [vista de la bóveda](https://www.elheraldo.co/barranquilla/2016/11/26/el-buenavista-un-icono-moderno-que-se-reinventa-en-barranquilla-305888/) da la forma del lucernario y el luneto. Las [fotos de visitantes](https://www.tripadvisor.es/Attraction_Review-g297473-d6952309-Reviews-Centro_Comercial_Buenavista_L-Barranquilla_Atlantico_Department.html) orientan las curvas de las galerías, los perfiles de vidrio y las columnas.
-- Se puede recorrer un sector de la planta baja de Buenavista I. El atrio reúne elementos observados en diferentes épocas. Los escaparates y nombres de sus tiendas son ficticios. Buenavista II y las pasarelas se ven desde afuera.
+- Se recorren dos plantas de Buenavista I. El atrio reúne elementos observados en diferentes épocas. Los [módulos con nombre y número](INTERIORES.md) proceden de planos y directorios. Buenavista II y las pasarelas se ven desde afuera.
 
 ## Mallplaza Buenavista
 
-- Las [vistas de la fachada](https://www.icsc.com/news-and-views/sct-iberoamerica/el-comercio-florece-en-barranquilla-colombia) se compararon con la huella del centro sobre la carrera 53. La cartelera de Quilla Vice es propia del juego.
+- Las [vistas de la fachada](https://www.icsc.com/news-and-views/sct-iberoamerica/el-comercio-florece-en-barranquilla-colombia) se compararon con la huella del centro sobre la carrera 53. Se sustituyó la cartelera ficticia por el rótulo del centro.
 - La [foto de la plazoleta publicada por la Alcaldía](https://aotronivel.barranquilla.gov.co/gastronomia/plazoleta-mall-plaza) muestra el mobiliario de colores, mesas compartidas, lámparas suspendidas y plantas. La [vista de El Mercado](https://www.elespectador.com/cromos/estilo-de-vida/cartagena-y-barranquilla-dos-grandes-ciudades-con-un-centro-comercial-unico/) y la [vista frontal de la zona de comidas](https://mallplaza-buenavista-centro-comercial.wheree.com/) orientan el acabado del cielo raso y el letrero iluminado sobre follaje.
-- Se recorre la plazoleta. La escena concentra la zona de mesas, el paso y los mostradores en una sola cota jugable. Los nombres, el mobiliario y los locales del fondo son interpretaciones.
+- Se recorre la plazoleta. La escena concentra la zona de mesas, el paso y los mostradores en una sola cota jugable. El [directorio](INTERIORES.md) respalda los nombres. El orden y el mobiliario son aproximados.
 
 ## Catedral Metropolitana María Reina
 
@@ -52,7 +52,7 @@ Los volúmenes del hotel y las alturas de sus galerías son aproximados. La fach
 
 ### Fotografías de referencia
 
-Consulté las fotografías para interpretar el edificio y dibujé la geometría y las texturas en código. El juego no contiene las fotografías ni las descarga al ejecutarse.
+Consulté las fotografías para interpretar el edificio y dibujé la geometría y las texturas en código. Estas fotografías no se distribuyen como texturas. Las imágenes del recorrido tienen [un catálogo propio](CALLES.md).
 
 | Fuente | Detalles usados |
 | --- | --- |
@@ -99,10 +99,20 @@ El modelo se limita al exterior. La separación de los dos edificios dentro de l
 
 El plano publicado es esquemático. La planta del modelo tiene 27 espacios numerados, con puestos simplificados y circulación pública. El comedor de Cucayo se puede recorrer. Las zonas de cocina tras los mostradores y las dependencias de servicio no se abren al jugador. Las cotas, la ubicación de los mostradores dentro de cada isla, las luminarias y las distancias entre muebles son aproximadas. Las imágenes corresponden a fechas distintas y los locales pueden cambiar. No hay verificación de campo ni se afirma que el interior sea idéntico al actual.
 
-Las mallas y texturas se generaron con código del proyecto. Las referencias sólo se usaron para observación. No se descargan imágenes al jugar y el atlas no contiene fotos o logotipos copiados.
+Las mallas se generan en código. Las referencias de este apartado se usaron para observación. El atlas también emplea [gráficos originales de marcas](marcas/MARCAS.md) con condiciones propias. La partida no requiere descargar imágenes de sus sitios de origen.
 
 ### Comprobación
 
 Se muestreó la colisión del mundo con un peatón de radio 0,33 m en una cuadrícula de 0,25 m. Las 9.852 posiciones libres interiores quedaron comunicadas con la plaza exterior por recorridos en cuatro direcciones. También se verificó el acceso por los dos extremos, el frente de la avenida y la terraza, y el desplazamiento desde el inicio de la visita.
 
 La sala se agrupa en seis mallas cercanas y cuatro lejanas. El cambio de nivel de detalle se sitúa a 145 m del centro del mercado. La comprobación en Node y Three.js mide geometría y circulación. No se midieron los cuadros por segundo en un teléfono físico.
+
+## Panorama y Parque Alegra en la calle 30
+
+Los modelos usan las huellas de [Panorama](https://www.openstreetmap.org/way/237856375) y [Parque Alegra](https://www.openstreetmap.org/way/1058210444). El punto del [complejo](https://www.openstreetmap.org/way/743074363) y el volumen edificado de Parque Alegra tienen identificadores diferentes.
+
+La [vista de Panorama](https://www.sociedadfondoinmobiliario.com/arriendo-venta-/local-comercial-centro-comercial-panorama) y las [referencias del centro](https://ccpanorama.co/visitanos/) orientan la posición del vestíbulo, ventanales curvos, rótulo, cancha y marquesinas fotovoltaicas. El número de paneles, la modulación de los accesos, las puertas de servicio y la altura del cuerpo principal de 10,5 m son estimaciones.
+
+El [portafolio de Tamayo Montilla](https://tamayomontilla.com/portfolio-item/parque-alegra-2/) muestra los paños cálidos, ranuras horizontales, vidrio y terrazas. Se modelaron esas características a lo largo del costado de la calle 30. La altura de 22 m, las dimensiones, el degradado y los rótulos son aproximados. Ambos modelos se recorren desde el exterior.
+
+Las paletas de rótulos genéricos toman como referencia imágenes de [Ara, D1 y Éxito](https://www.tropicanafm.com/2025/horarios-del-exito-ara-d1-y-mas-supermercados-y-plazas-en-semana-santa-2025-433271.html) y [Olímpica](https://emisoraatlantico.com.co/destacado/vandalizadas-y-saqueadas-las-olimpica-de-la-calle-82-con-46-y-la-de-la-carrera-51b-con-84/). El color de la marca no acredita las dimensiones de esa sede. Las vitrinas de establecimientos con giro conocido muestran mobiliario ilustrativo según su actividad.

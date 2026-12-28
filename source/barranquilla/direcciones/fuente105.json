@@ -1,0 +1,8 @@
+{
+  "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105",
+  "filtro": "estado_direccion=1 AND tipo_direccion='Estructurada'",
+  "campos": "objectid,clase_via_principal,valor_via_principal,letra_via_principal,valor_via_generadora,letra_via_generadora,numero_predio,sector_predio,sector_ciudad",
+  "cantidad": 492320,
+  "inicio": "2026-12-28T01:17:35.743970+00:00",
+  "sha256": "438efefb8b494e8dff258e741cb9ef615e20f6fdfbf46a18ae2712fbccbadccf"
+}

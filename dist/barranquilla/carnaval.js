@@ -1,3 +1,5 @@
+import {cota} from './terreno.js'
+import {ocupa} from './huellas.js'
 // Decoración temporal de la Vía 40. Cada pórtico usa coordenadas de la
 // calzada de avance. Sus piezas se agrupan por material al construirlo.
 import {celdas,lotes} from './geografia.js'
@@ -156,7 +158,7 @@ function terreno(red,q){
   }
   for(const b of edificios){
    const u=X-b.x,v=Z-b.z
-   if(abs(u*b.co-v*b.si)<b.w*.5+r+.3&&abs(u*b.si+v*b.co)<b.d*.5+r+.3)return false
+   if(b.huella?ocupa(b.huella,X,Z,r+.3):abs(u*b.co-v*b.si)<b.w*.5+r+.3&&abs(u*b.si+v*b.co)<b.d*.5+r+.3)return false
   }
   for(const [,u,v] of postes)if((X-u)**2+(Z-v)**2<(r+.64)**2)return false
   return !red.agua?.(X,Z)
@@ -260,7 +262,7 @@ function pendones(m,luces,a,b,z,y,numero,semilla){
 function portico(T,red,q,i,n,materiales){
  const inicio=i===0,meta=i===n-1,grande=inicio||meta
  const g=new T.Group(),m=lote(T),l=lote(T),letras=lote(T)
- g.position.set(q.x,0,q.z);g.rotation.y=-q.a
+ g.position.set(q.x,cota(q.x,q.z),q.z);g.rotation.y=-q.a
  g.name=inicio?'Salida de Carnaval':meta?'Meta de Carnaval':'Pórtico de la Vía 40'
  const zona=terreno(red,q)
  const apoyos=zona.pareja()

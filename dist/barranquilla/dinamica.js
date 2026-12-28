@@ -1,3 +1,5 @@
+import {rasante,cota} from './terreno.js'
+import {rodar,cotaVial} from './suspension.js'
 import {limites} from './geografia.js'
 const {abs,sin,cos,min,max,hypot,PI}=Math
 const cifras={taxi:[43,7,2.68,.9],auto:[69,11,2.69,.98],bus:[28,3.2,6.4,1.3],moto:[52,10,1.8,.46],bici:[12,3.8,1.3,.39]}
@@ -7,11 +9,13 @@ export function acortar(a){return Math.atan2(sin(a),cos(a))}
 export function mover(p,dt,k,entorno,trafico,avisar){
  const gas=(k.KeyW||0)-(k.KeyS||0),giro=(k.KeyD||0)-(k.KeyA||0),freno=k.Space,antes=p.v
  const avion=p.tipo==='avion',pie=p.tipo==='pie'
+ const x0=p.x,z0=p.z
  let r=.33,x=p.x,z=p.z,a=p.a
  if(pie){
   const avance=k.ShiftLeft||k.ShiftRight?6.9:3.25,m=avance/max(1,hypot(gas,giro))
   p.v=hypot(gas,giro)*m;p.salto-=18*dt
-  p.y=max(0,p.y+p.salto*dt);if(p.y===0)p.salto=freno?6.7:0
+  const piso=p.suelo?.(p.x,p.z,p.piso)??cotaVial(p.x,p.z)
+  p.piso=piso;p.y=max(piso,p.y+p.salto*dt);if(p.y===piso)p.salto=freno?6.7:0
   a+=((k.ArrowRight||0)-(k.ArrowLeft||0))*dt*1.9
   if(p.v>0)p.cuerpo=a+Math.atan2(giro,gas)
   x+=(gas*sin(a)+giro*cos(a))*m*dt;z+=(-gas*cos(a)+giro*sin(a))*m*dt
@@ -26,7 +30,9 @@ export function mover(p,dt,k,entorno,trafico,avisar){
   x+=sin(a)*p.v*dt;z-=cos(a)*p.v*dt;r=1.8
  }else{
   const [tope,acc,entre,radio]=cifras[p.tipo];r=radio
+  const pendiente=rasante(x,z,a,3)
   p.v+=gas*(gas*p.v<0?15:acc)*dt
+  if(gas||abs(p.v)>.06)p.v-=dt*9.81*pendiente/Math.sqrt(1+pendiente*pendiente)
   p.v-=Math.sign(p.v)*min(abs(p.v),dt*((freno?23:gas?.24:1.25)+.0025*p.v*p.v))
   p.v=acotar(p.v,-min(12,tope*.4),tope)
   p.giro+=(giro-p.giro)*min(1,dt*8)
@@ -35,7 +41,7 @@ export function mover(p,dt,k,entorno,trafico,avisar){
   x+=sin(a)*p.v*dt;z-=cos(a)*p.v*dt
  }
  const bloqueado=(u,v)=>u<limites[0]||v<limites[1]||u>limites[2]||v>limites[3]||
-   entorno.bloqueo(u,v,r,p.y)||(p.y<2&&trafico.choque(u,v,r))
+   entorno.bloqueo(u,v,r,p.y,p.tipo)||(p.y<2&&trafico.choque(u,v,r))
  const frente=pie||avion?0:Math.sign(p.v)*(p.tipo==='bus'?4.65:p.tipo==='moto'||p.tipo==='bici'?.45:1.12)
  if(bloqueado(x,z)||(frente&&bloqueado(x+sin(a)*frente,z-cos(a)*frente))){
   if(pie){
@@ -44,7 +50,11 @@ export function mover(p,dt,k,entorno,trafico,avisar){
    p.a=acortar(a)
   }else if(avion&&p.y>1){p.a=a;p.v=max(0,p.v-20*dt);p.y+=min(1,dt*20)}
   else{p.v=abs(antes)>2?-antes*.18:0;if(abs(antes)>8)avisar('golpe')}
- }else{p.x=x;p.z=z;p.a=acortar(a)}
+ }else{
+  if(avion&&p.y>0)p.y=max(0,p.y+cota(x0,z0)-cota(x,z))
+  p.x=x;p.z=z;p.a=acortar(a)
+ }
+ if(!pie&&!avion)rodar(p,dt,x0,z0,true)
 }
 export function efectos(){
  let audio,motor,volumen,activo=false

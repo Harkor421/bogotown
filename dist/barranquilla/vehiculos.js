@@ -203,6 +203,7 @@ function acabados(T,taxi) {
 }
 
 function rueda(q,x,y,z,ancho,bus=false,deportivo=false) {
+  if(q.separar)return q.separar(x,y,z,ancho,bus,deportivo)
   const s=Math.sign(x), r=y;
   const parte=(c,d,f,radio,n=16)=>q.tubo(c,[x+s*d,y,z],[x+s*f,y,z],radio,n);
   const a=ancho/2;
@@ -624,8 +625,18 @@ function avioneta(q) {
 
 // Cada prototipo queda inmutable. Solo cambia la orientación de las partes móviles
 // y la visibilidad de las luces. La geometría no se reconstruye al acelerar.
-function prototipo(T,tipo,color) {
-  const q=lote(T);
+function prototipo(T,tipo,color,articulado) {
+  const q=lote(T),neumaticos=[]
+  if(articulado)q.separar=(x,y,z,...resto)=>{
+    const parte=lote(T)
+    rueda(parte,x,y,z,...resto)
+    const grupo=parte.grupo()
+    for(const hijo of grupo.children)hijo.geometry.translate(-x,-y,-z)
+    grupo.name='Neumático '+neumaticos.length
+    grupo.position.set(x,y,z)
+    grupo.userData.eje=[x,y,z,(z<0?0:2)+(x>0?1:0)]
+    neumaticos.push(grupo)
+  }
   switch(tipo) {
     case 'bus': transmetro(q); break;
     case 'bici': case 'moto': ciclista(q,tipo==='moto'); break;
@@ -633,6 +644,7 @@ function prototipo(T,tipo,color) {
     default: carro(q,tipo==='taxi',color);
   }
   const g=q.grupo();
+  for(const h of neumaticos)g.add(h)
   if(tipo==='auto'||tipo==='taxi')g.add(acabados(T,tipo==='taxi').clone());
   if(tipo==='avion') {
     const pala=lote(T);
@@ -660,9 +672,17 @@ function copia(T,clave,crear) {
   return modelos.get(clave).clone();
 }
 
-export function crearVehiculo(T,tipo='auto',color=0xec4322) {
+export function crearVehiculo(T,tipo='auto',color=0xec4322,articulado=false) {
   const esmalte=tipo==='taxi'?0xffbe07:tipo==='auto'?color:0;
-  const g=copia(T,'v/'+tipo+'/'+esmalte,()=>prototipo(T,tipo,esmalte));
+  const g=copia(T,'v/'+tipo+'/'+esmalte+(articulado?'/ejes':''),()=>prototipo(T,tipo,esmalte,articulado));
+  const ruedas=g.children.filter(o=>o.userData.eje)
+  if(ruedas.length)g.userData.apoyo=(estado,distancia)=>{
+    for(const rueda of ruedas){
+      const [x,y,z,i]=rueda.userData.eje
+      rueda.position.y=y+estado.ruedas[i]-estado.y+z*estado.cabeceo-x*estado.balanceo
+      rueda.rotation.x=(rueda.rotation.x-distancia/y)%(PI*2)
+    }
+  }
   g.name=tipo;
   const helice=g.getObjectByName('hélice'),freno=g.getObjectByName('freno');
   g.userData.animar=(fase,velocidad=0,frenando=false)=>{

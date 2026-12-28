@@ -1,10 +1,49 @@
+import {marcaLocal,acabadoMarca} from './marcas.js'
 // Vestíbulo de triple altura y tramo comercial de Portal del Prado.
 // Coordenadas en metros, con origen en la vertical del lucernario.
 const {PI,cos,sin,abs,hypot,max,min}=Math
 const tau=2*PI,prof=22.6,marfil=0xf5f0dd,laton=0xc7a377,piedra=0xe5d9be,
  acero=0x9ca6a7,marco=0x504039,led=0xfffce8,verde=0x23545b
-const tiendas=['ARTURO CALLE','Bata','NAF NAF','KOAJ','Chevignon','ELA','Calzatodo','Americanino','Quest','PatPrimo','Leonisa','SAO']
-const fondos=['#201c19','#b62428','#faf1e8','#16191a','#193449','#f6ead1','#a12828','#162837','#aa291c','#244133','#f4dccf','#d41828']
+// Según el directorio oficial. Los dos tramos de la planta baja comparten la cota de acceso.
+// Para los paños tapados por el ascensor no se asigna un comercio. Ver VIVA_PORTAL.md.
+const anillo=[
+ ['L1-00','SAO','#bf2236','estantes'],['L1-01','Bancolombia','#353340','estantes'],
+ ['L1-06','Claro','#bd241e','estantes'],['L1-18','Cromantic','#3a2533','estantes'],
+ ['L1-19-20','VÉLEZ','#46291e','calzado'],['L1-23-24','La Cabaña del Jean','#233c4f'],
+ ['L1-27','Leonisa','#52344e'],['L1-28','Movies','#29283d'],
+ ['L1-51','ALFORD','#542822','calzado'],['L1-52','Lafam','#36697b','estantes'],
+ ['L1-53','MOMA','#362c32'],['L1-54-55-56','calzatodo','#931522','calzado'],
+ ['L1-57-58-59','Bata','#f4e4c8','calzado','#c42318'],['L1-60','GMO','#17212a','estantes'],
+ ['L1-61','Chevignon','#19344c'],['L1-62','JOSH','#19252d'],['L1-63','STOP JEANS','#354962'],
+ ['L1-66-67-71','SEVEN • SEVEN','#313538'],['L1-76','MINISO','#b82b35','estantes'],
+ ['L1-77-78','TOTTO','#a32622','estantes']
+]
+const pasillo=[
+ ['L1-29-30-31','QUEST','#c72921'],['L1-32-33','ELA','#ecdfc6','moda','#3b2723'],
+ ['L1-34','NAF NAF','#faf1e8','moda','#332620'],['L1-37-38-43-44-45','STUDIO F','#202120'],['L1-39','KOAJ','#16191a'],
+ ['L1-46','Calzabella','#482935','calzado'],['L1-42','BUZIOS','#1b1c22'],
+ ['L1-41','Renzo','#273344'],['L1-40','Cáñamo','#50362b'],['L1-82','Americanino','#142637']
+]
+const alta=[
+ ['L2-01','Sándwich Qbano','#8f2925','comida'],['L2-02','Sr. Wok','#76251b','comida'],
+ ['L2-03','Presto','#b42419','comida'],['L2-06','Piko Riko','#b2321e','comida'],
+ ['L2-08','MR CHUZZ','#933322','comida'],['L2-10','Frisby','#ffbc1d','comida','#a22323'],
+ ['L2-13','El Churrasquito','#ae251f','comida'],['L2-14-15','McDonald’s','#ad241b','comida'],
+ ['L2-17','La Herradura','#583119','comida'],['L2-19','LA GLORIOSA','#334228','comida'],
+ ['L2-23','MACAAM','#273842'],['L2-30','Yirle Glam Boutique','#412232','estantes'],
+ ['L2-31-32','MIC','#337b8c'],['L2-33-34','YOYO','#792330'],['L2-40','GLAM','#4e3140'],
+ ['L2-41-42-43-47-48-49','Sportline America','#1e253a'],
+ ['L2-53-54-55-56-57-58-59','ARTURO CALLE','#1f1c1a'],
+ ['L2-62-63-64','KOAJ','#1d2127'],['L2-67','Las Rocas','#1c554d','comida'],
+ ['L2-79','Panamericana','#b04921','estantes'],['L2-84','KFC','#ac182b','comida']
+]
+const tiendas=[...anillo,...pasillo,...alta,['Isla piso 1','Postres McDonald’s','#a52922']]
+export const comerciosPortal=tiendas.map(([n,nombre])=>[n,nombre])
+const filas=Math.ceil(tiendas.length/4)
+function uv(i){
+ const l=i%4/4,b=1-Math.floor(i/4)/filas
+ return [l+.001,b-1/filas+.001,l+.249,b-1/filas+.001,l+.249,b-.001,l+.001,b-.001]
+}
 const palmas=[[-9.34,3.51,10.8],[-7.3,7.1,8.91],[9.56,3.68,10.32],[9.3,-4.65,8.72],[4.2,-9.01,10.77]]
 const columnas=Array.from({length:12},(_,i)=>[10.91*cos(tau*(i+.5)/12),10.91*sin(tau*(i+.5)/12)])
 const corredor=(x,z)=>x>11.8&&x<38.9&&abs(z)<4.59
@@ -36,15 +75,17 @@ function materiales(T){
    g.fillStyle=i%2?'#61260e12':'#ffffff52';g.fillRect(rnd()*512,rnd()*512,rnd()*2.4,rnd()*2.2)
   }
  },true)
- // Rótulos tipográficos propios. Las marcas corresponden al directorio
+ // Rótulos comerciales. Las marcas corresponden al directorio
  // del centro y la secuencia es ilustrativa, no un plano de locales.
- const letreros=mapa(1024,768,g=>{
-  for(let i=0;i<tiendas.length;i++){
-   const x=i%2*512,y=Math.floor(i/2)*128
-   g.fillStyle=fondos[i];g.fillRect(x,y,512,128)
-   g.font=(i%3===1?'italic bold 74px Georgia':'bold 64px Arial')
-   g.fillStyle=[2,5,10].includes(i)?'#35251f':'#fff9e6'
-   g.textAlign='center';g.textBaseline='middle';g.fillText(tiendas[i],x+256,y+68,454)
+ const letreros=mapa(2048,128*filas,g=>{
+  for(const [i,[numero,nombre,fondo,tipo,tinta='#fff9e6']] of tiendas.entries()){
+   const x=i%4*512,y=Math.floor(i/4)*128
+   const pared=acabadoMarca(nombre,fondo)
+   g.fillStyle=pared;g.fillRect(x,y,512,128)
+   g.font=(nombre==='Bata'||nombre==='El Churrasquito'?'italic bold 73px Georgia':'bold 65px Arial')
+   g.fillStyle=pared===fondo?tinta:pared==='#faf7f1'?'#211d1b':'#faf7f1';g.textAlign='center';g.textBaseline='middle';if(!marcaLocal(g,nombre,x+8,y+3,496,81))g.fillText(nombre,x+256,y+49,475)
+   g.font='600 27px sans-serif';g.fillText(numero,x+256,y+103,475)
+   g.fillStyle='#ffe497';g.fillRect(x,y+124,512,4)
   }
  })
  const basico=o=>new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,...o})
@@ -141,13 +182,13 @@ export function plazoleta(T,local,c,s){
  cilindro(led,0,0,15.59,.17,.41,18)
  // Cada vitrina se construye con fondo, escaparate, estantes y marco
  // en planos sucesivos. Los paños transparentes dejan ver el mobiliario.
- function tienda(x,z,a,w,y,id,exhibir){
-  const u=sin(a),v=cos(a),i=id%tiendas.length
+ function tienda(x,z,a,w,y,id){
+  const u=sin(a),v=cos(a),i=id
   const q=(l,h,d)=>[x+l*v+d*u,y+h,z-l*u+d*v]
   const panel=(t,l,h,d,W,H,m='base',uv)=>cara(t,[q(l-W/2,h,d),q(l+W/2,h,d),q(l+W/2,h+H,d),q(l-W/2,h+H,d)],m,uv)
   const pisoAlto=y>10
-  if(pisoAlto){
-   panel([0x15505b,0x176065,0x1e6164][id%3],0,0,0,w+.035,5.72)
+  if(pisoAlto||id<0){
+   panel([0x15505b,0x176065,0x1e6164][Math.abs(id)%3],0,0,0,w+.035,5.72)
    for(const l of [-w*.48,0])panel(acero,l,0,.04,.067,5.55)
    panel(0x418586,0,3.26,.05,w,.07)
    panel(0x2c6e74,0,.4,.05,w,.45)
@@ -157,7 +198,42 @@ export function plazoleta(T,local,c,s){
   for(const l of [-w*.5,w*.5])cara(0x98866d,[q(l,0,0),q(l,0,-.7),q(l,5.41,-.7),q(l,5.41,0)])
   panel(0xefdbaf,0,3.36,-.62,w,.14)
   panel(0xc3b39a,0,.03,-.51,w,.34)
-  if(exhibir){
+  const [numero,,fondo,tipo='moda']=tiendas[i]
+  if(tipo==='comida'){
+   const mc=numero==='L2-14-15',tono=parseInt(fondo.slice(1),16)
+   panel(mc?0xe8d1a7:0x342420,0,.02,-.63,w,3.3)
+   for(let j=0;j<5;j++){
+    const m=(j-2)*w*.18
+    if(mc&&j<2){
+     panel(0x453327,m,.28,-.23,w*.185,1.93)
+     for(let k=-1;k<=1;k++)panel(0xc18d58,m+k*w*.05,.71,-.22,w*.044,1.35)
+    }else{
+     panel(led,m,2.31,-.49,w*.17,.86)
+     panel(tono,m,2.55,-.47,w*.16,.06)
+     for(let k=0;k<4;k++)panel(0x644227,m,2.7+k*.09,-.47,w*(.13-k*.013),.03)
+     panel(j%2?0xbdac97:0x584c43,m,1.24,-.55,w*.17,.62)
+    }
+   }
+   panel(mc?0x6c3b25:tono,mc?w*.17:0,.09,-.1,mc?w*.49:w*.94,1.14)
+   panel(mc?0x341f19:0xffc74a,mc?w*.17:0,.12,-.09,mc?w*.49:w*.94,.28)
+   panel(0x37302e,mc?w*.17:0,1.23,-.06,mc?w*.52:w*.97,.14)
+   if(mc)panel(0xf2debd,0,3,-.08,w*.96,.49)
+  }else if(tipo==='calzado'){
+   for(const lado of [-1,1]){
+    const x=lado*w*.31
+    panel(0xffefd7,x,.14,-.49,w*.31,2.48)
+    for(let j=0;j<5;j++){
+     const y=.26+j*.47
+     panel(0x774a36,x,y,-.33,w*.34,.055)
+     for(let k=-1;k<=1;k++){
+      const m=x+w*.10*k
+      panel([0x3a2c29,0xb75735,0x293644,0xb99667][(i+k+j)%4],m,y+.08,-.28,w*.084,.13)
+      panel(0x5a372c,m-.08,y+.2,-.28,w*.042,.074)
+      panel(0xffecd5,m,y+.052,-.27,w*.089,.04)
+     }
+    }
+   }
+  }else if(tipo==='moda'){
    const colores=[0xdb543c,0xfce8d1,0x238a89,0xe1b952,0x273b58,0xb77c85]
    for(let j=0;j<5;j++){
     const h=1.6-.13*cos(j+i),m=(j-2)*w*.18,r=w*.12,t=colores[(i+j)%6]
@@ -175,20 +251,23 @@ export function plazoleta(T,local,c,s){
     panel(j%2?0x998770:0xc8bca1,0,.47+j*.6,-.38,w*.74,.36)
    }
   }
-  panel(0xa3c6cc,0,.12,.04,w-.09,3.45,'vidrio')
+  if(tipo!=='comida')panel(0xa3c6cc,0,.12,.04,w-.09,3.45,'vidrio')
   panel(0x413833,0,3.51,.07,w+.04,1.31)
-  const l=i%2*.5,b=1-Math.floor(i/2)/6
-  panel(0xffffff,0,3.57,.09,w-.16,1.17,'letreros',[l+.002,b-.163,l+.498,b-.163,l+.498,b-.003,l+.002,b-.003])
+  panel(0xffffff,0,3.57,.09,w-.16,1.17,'letreros',uv(i))
   panel(piedra,0,4.8,.06,w+.06,.65)
   for(const h of [.1,3.4])panel(acero,0,h,.08,w,.065)
   for(const l of [-w*.49,w*.49,0])panel(aluminio,l,0,.081,.079,3.53)
  }
  const aluminio=0xd7d8ca
+ let bajo=0
  for(let i=0;i<24;i++){
   const a=(i+.5)*tau/24
   for(let j=0;j<3;j++){
    if(!j&&[0,5,6,23].includes(i))continue
-   tienda(15*cos(a),15*sin(a),-PI/2-a,3.98,j*5.87,i+j*3,!j)
+   // Se ordena la plazoleta a partir del arco visible desde la entrada.
+   const n=(i+7)%24
+   const id=!j?bajo++:j===1&&n<alta.length?anillo.length+pasillo.length+(n+6)%alta.length:-1
+   tienda(15*cos(a),15*sin(a),-PI/2-a,3.98,j*5.87,id)
   }
  }
  // Vestíbulo retranqueado y paso de entrada, sin peldaño en la franja central.
@@ -203,7 +282,7 @@ export function plazoleta(T,local,c,s){
  caja(led,0,4.45,21.91,2.68,.04,.14)
  // Corredor del ala de la 53 con bandas de terracota y luminarias.
  for(let i=0;i<5;i++)for(const dir of [-1,1]){
-  tienda(16.73+i*4.96,4.61*dir,dir>0?PI:0,5.01,0,i+(dir>0?5:0),true)
+  tienda(16.73+i*4.96,4.61*dir,dir>0?PI:0,5.01,0,anillo.length+i+(dir>0?5:0))
   const x=16.93+i*4.98
   caja(led,x,5.23,dir*2.58,1.34,.11,.45)
   cara(0xc29a70,rect(x,dir*3.22,4.96,.16,.069))
@@ -222,6 +301,26 @@ export function plazoleta(T,local,c,s){
    cara(0x66a9b1,[[33,.06,z],[38.7,4.62,z],[38.7,5.34,z],[33,.93,z]],'vidrio')
    cara(0x182c32,[[33,.93,z],[38.7,5.34,z],[38.7,5.46,z],[33,1.06,z]])
   }
+ }
+ // Isla de postres del primer piso. La ficha no precisa el pasillo.
+ const ix=5.38,iz=4.76
+ caja(marco,ix,.16,iz,3.57,.2,2.13)
+ caja(0xa72b22,ix,.68,iz,3.5,.91,2.05)
+ caja(marfil,ix,1.16,iz,3.62,.1,2.19)
+ for(const d of [-1,1]){
+  caja(marco,ix+d*1.55,1.89,iz,.085,1.55,.14)
+  caja(0x614e41,ix+d*.78,1.49,iz,.72,.61,.85)
+  caja(acero,ix+d*.78,1.72,iz+.42,.69,.13,.03)
+  for(let k=-1;k<=1;k++)cilindro(0xeeb261,ix+d*.78+.16*k,iz+.77,1.21,.25,.066,8)
+ }
+ caja(0xa52a22,ix,2.88,iz,3.76,.81,2.21)
+ for(const [x,z,w,d] of [[1.89,1.115,1.89,0],[-1.89,-1.115,-1.89,0],[-1.89,1.115,0,1.115],[1.89,-1.115,0,-1.115]]){
+  const X=ix+x,Z=iz+z
+  cara(0xffffff,[[X-2*w,2.48,Z-2*d],[X,2.48,Z],[X,3.29,Z],[X-2*w,3.29,Z-2*d]],'letreros',uv(tiendas.length-1))
+ }
+ for(let j=0;j<48;j++)for(const d of [-1,1]){
+  const x=14.93+j*.5
+  cara(0x433632,rect(x,4.21*d,.5,j%2?.49:.76,.073))
  }
  // Ascensor panorámico y dos tramos de escalera, tras la fuente.
  const ex=-5,ez=-9
@@ -311,7 +410,7 @@ export function plazoleta(T,local,c,s){
   const z=v+prof
   if(z>=23.35)return abs(x)<1.56-r&&r<.37
   if(z>19&&r>=.37)return false
-  if(!contiene(x,z,r))return false
+  if(!contiene(x,z,r)||abs(x-ix)<1.82+r&&abs(z-iz)<1.11+r)return false
   if(z<ez&&abs(x-ex)<5.31+r||z>=ez&&hypot(x-ex,z-ez)<6.12+r)return false
   if(x>32.95-r&&abs(z)<2.05+r||abs(x-22)<1.29+r&&abs(abs(z)-2.71)<.33+r)return false
   for(const [u,w] of columnas)if((x-u)**2+(z-w)**2<(.35+r)**2)return false

@@ -1,0 +1,44 @@
+{
+  "sha256_305": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+  "sha256_primera": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+  "sha256_310": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+  "sha256_distrito": "125a6d5d7c476fd9d936cb9c85380e834238a9babf0a1f10226a1f90c4192794",
+  "edificios_con_unidades_proximas": 36549,
+  "registros": 2421,
+  "con_retranqueo": 1402,
+  "con_pisos_previos": 707,
+  "pisos_nuevos": 1714,
+  "distribucion_nuevos": {
+    "2": 1273,
+    "3": 186,
+    "4": 85,
+    "5": 95,
+    "6": 9,
+    "7": 7,
+    "8": 13,
+    "9": 10,
+    "10": 6,
+    "11": 13,
+    "12": 14,
+    "15": 2,
+    "16": 1
+  },
+  "con_mas_de_un_cambio": 13,
+  "con_cuerpos_separados": 42,
+  "con_retranqueo_y_cinco_pisos_o_mas": 14,
+  "sha256_ensayo": "e79c71def614e5ee66007b1ea9413e2afcaf6da2e26030c67985bac1b54ac7a4",
+  "controles_osm": {
+    "cinco_o_mas": {
+      "cantidad": 58,
+      "exactos": 17,
+      "hasta_un_piso": 34
+    },
+    "dos_a_cuatro": {
+      "cantidad": 19,
+      "exactos": 12,
+      "hasta_un_piso": 15
+    }
+  },
+  "sha256_json": "4717341e22ad624d67db371f3b9d5d844bac5990ebcb902df6e013bf2db864ea",
+  "bytes_gzip": 63672
+}

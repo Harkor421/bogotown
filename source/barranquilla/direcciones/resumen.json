@@ -1,0 +1,16 @@
+{
+  "total_censo": 1502,
+  "estados": {
+    "punto de Catastro": 499,
+    "posible_duplicado": 52,
+    "sin_coincidencia_vial": 774,
+    "rótulo aproximado": 43,
+    "barrio_sin_confirmar": 133,
+    "Biosanar · foto y censo": 1
+  },
+  "ubicados": 543,
+  "frentes": 45353,
+  "reorientados": 4525,
+  "unicos": 41420,
+  "barrios_censo": 107
+}

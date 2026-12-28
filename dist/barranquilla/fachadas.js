@@ -1,21 +1,53 @@
+import {alzadoPorteria} from './porteriaFirenze.js'
+import {alzadoMirador} from './miradorCaribe.js'
+import {alzadoFirenze} from './firenze.js'
+import {alzadoPlaza} from './miramarPlaza.js'
+import {vestirSucursal} from './sucursalesCalle.js'
+import {alzadoMakro} from './makro.js'
+import {alzadoBanco,bancoRepublica} from './bancoRepublica.js'
+import {alzadoLadera} from './alzadoLadera.js'
+import {cota,pasoBorde} from './terreno.js'
+import {materialPlacas,mallaPlacas} from './placas.js'
+import {detalleCasa,materialVisto,paredVista} from './casas.js'
+import {dosAguas} from './cubiertas.js'
+import {crearRosario,alturaRosario} from './rosario.js'
+import {alzadoCentro,edificioCentro} from './frentesCentro.js'
+import {alzadoBarrioAbajo,alturaBarrioAbajo} from './barrioAbajo.js'
+import {crearMuseoCaribe} from './museoCaribe.js'
+import {alzadoOficina} from './oficinas.js'
+import {formatoTienda,supermercado} from './supermercados.js'
+import {crearAduana} from './aduana.js'
+import {crearParqueaderoVilla} from './parqueaderoVilla.js'
+import {crearIbis} from './ibis.js'
+import {crearPlazaIntendencia} from './plazaIntendencia.js'
+import {crearHotelesColombia,alturaHotel} from './hotelesColombia.js'
+import {crearAmericano} from './americano.js'
+import {crearVillaCountry} from './villaCountry.js'
+import {crearMiramar} from './miramar.js'
+import {crearHotel} from './hampton.js'
+import {crearOtros,alturaOtro} from './masCentros.js'
+import {esTorre,crearTorres} from './torres.js'
+import {crearUnico} from './unico.js'
+import {alturaCentro,revestir} from './calle30.js'
+import {paleta,rotulos} from './avisos.js'
+import {crearLocales,esLocal} from './locales.js'
 // El atlas y las mallas se dibujan aquí, sin bajar fotos, modelos ni fuentes.
 // 32 paños de 512 × 256. El borde de 8 px evita que se mezclen en los mipmaps.
 const ANCHO = 496, ALTO = 240;
 const PINTURAS = ['#a5dccc','#ffe2b6','#f1e9d8','#efabab','#95d3d3','#f7dfcb'];
 const ZOCALOS = ['#40867d','#b86b53','#798d96','#a35062','#397987','#ad755d'];
-// Esmalte del aviso, tubo de neón y segundo color en la marquesina.
-const NEGOCIOS = [
-  ['Tienda La Arenosa', 'VÍVERES   •   ABARROTES   •   HIELO', '#76234f','#ff74bc','#48ffea'],
-  ['DROGUERÍA DEL RÍO', 'SERVICIO A DOMICILIO', '#125766','#58ffdc','#a7f4ff'],
-  ['Panadería El Prado', 'PANDEBONO    •    CAFÉ    •    DESAYUNOS', '#853849','#ffc578','#ff73b2'],
-  ['Ferretería 72', 'PINTURAS   /   HERRAMIENTAS', '#31385f','#ffd666','#ff7a53'],
-  ['AREPAS DE HUEVO', 'FRITOS     •     JUGOS NATURALES', '#136967','#ffdf80','#71ffdf'],
-  ['BARBERÍA LA 84', 'CORTE     /     BARBA     /     ESTILO', '#2c275b','#54ecff','#ff5c96'],
-  ['Fruver del Caribe', 'FRUTAS   Y   VERDURAS', '#306145','#beff74','#ffdb6e'],
-  ['La Esquinita', 'HELADOS    •    RASPADOS    •    MALTEADAS', '#543a80','#ff86d4','#66ecff']
-];
-const BANDEROLAS = ['TIENDA','DROGUERÍA','PAN CALIENTE','FERRETERÍA','FRITOS','BARBERÍA','FRUVER','HELADOS'];
-const LUCES = [0x64f9df,0xff78ae,0xffc776,0x76e5f0,0xffb095];
+// Los paños identifican la actividad. Cada rótulo procede de una ficha real.
+const INTERIORES = [
+ ['#76234f','#ff74bc','#48ffea'],['#125766','#58ffdc','#a7f4ff'],
+ ['#853849','#ffc578','#ff73b2'],['#31385f','#ffd666','#ff7a53'],
+ ['#136967','#ffdf80','#71ffdf'],['#2c275b','#54ecff','#ff5c96'],
+ ['#306145','#beff74','#ffdb6e'],['#543a80','#ff86d4','#66ecff']
+]
+const ESCAPARATE = new Map(Object.entries({
+ convenience:14,supermarket:14,kiosk:14,pharmacy:15,chemist:15,bakery:16,
+ hardware:17,doityourself:17,fast_food:18,cafe:18,restaurant:18,
+ hairdresser:19,greengrocer:20,florist:20,ice_cream:21
+}))
 
 function dados(semilla) {
   let estado = semilla | 0;
@@ -51,13 +83,6 @@ function pintarAtlas(T) {
     ctx.beginPath();
     ctx.arc(x,y,r,0,Math.PI*2);
     ctx.fill();
-  }
-  function letras(x,y,tam,texto,color,ancho,estilo='bold',ctx=p) {
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = estilo+' '+tam+'px Arial, sans-serif';
-    ctx.fillStyle = color;
-    ctx.fillText(texto,x,y,ancho);
   }
   // Las penumbras se hornean en la misma textura de las ventanas.
   function resplandor(x,y,rx,ry,color) {
@@ -198,7 +223,7 @@ function pintarAtlas(T) {
     rect(255,131,3,33,'#efe8d4');
     rect(256,133,1,33,'#fcfcfa');
     rect(274,82,24,12,'#214657');
-    letras(286,89,8,(51+i*3)+'–'+(24+i*9),'#fbf8e9',22);
+
     ventana(309,65,150,91,3,true);
     if(i%3===0) aire(408,24);
     if(i%3===1) {
@@ -223,48 +248,8 @@ function pintarAtlas(T) {
     rect(207,40,26,5,'#ffe4a0',luz);
     if(i%2)degradar(204,65,56,28,['#d49350','#654737'],false,luz);
   }
-  function banderolas(){
-    // Ocho avisos en el paño 7. Se ven de perfil al pasar por una cuadra.
-    NEGOCIOS.forEach(([, ,fondo,tubo,acento],i)=>{
-      const izq=(i%2)*248,arriba=Math.floor(i/2)*60;
-      rect(izq,arriba,248,60,'#211b32');
-      degradar(izq+4,arriba+4,240,52,['#1d1d32',fondo,'#241e34'],true);
-      for(const ctx of [p,luz]){
-        ctx.save();
-        ctx.shadowColor=acento;ctx.shadowBlur=ctx===p?6:3;
-        for(const y of [arriba+7,arriba+50])rect(izq+12,y,224,3,acento,ctx);
-        ctx.shadowColor=tubo;
-        letras(izq+124,arriba+31,33,BANDEROLAS[i],ctx===p?'#fff5e3':tubo,208,'italic 900',ctx);
-        ctx.restore();
-      }
-    });
-  }
-  function aviso(i){
-    const [nombre,subtitulo,fondo,tubo,acento]=NEGOCIOS[i];
-    const estilo = [0,2,6,7].includes(i)?'italic 900':'900';
-    degradar(0,0,ANCHO,70,['#22223f',fondo,'#252138']);
-    // El halo se pinta de una vez en los dos atlas, sin posprocesado por cuadro.
-    for(const ctx of [p,luz]){
-      ctx.save();
-      ctx.shadowColor=tubo;
-      ctx.shadowBlur=ctx===p?11:6;
-      letras(248,28,39,nombre,tubo,408,estilo,ctx);
-      ctx.shadowBlur=ctx===p?4:2;
-      letras(248,27,37,nombre,ctx===p?'#fff4e3':tubo,405,estilo,ctx);
-      ctx.shadowColor=acento;
-      for(const lado of [-1,1]){
-        for(let j=0;j<3;j++){
-          const largo=30-j*6;
-          rect(lado<0?6:490-largo,19+j*7,largo,3,acento,ctx);
-        }
-        rect(lado<0?12:390,53,94,2.5,acento,ctx);
-      }
-      letras(248,55,12,subtitulo,ctx===p?'#fff4dc':acento,264,'bold',ctx);
-      ctx.restore();
-    }
-  }
   function tienda(i) {
-    const [, ,fondo,letra,acento]=NEGOCIOS[i];
+    const [fondo,letra,acento]=INTERIORES[i];
     rect(-8,-8,512,256,'#ddd5c5');
     rect(0,168,ANCHO,68,fondo);
     rect(22,65,452,160,'#202529');
@@ -342,26 +327,12 @@ function pintarAtlas(T) {
     rect(187,87,124,4,'#e2e4db');
     resplandor(248,95,83,91,acento);
     rect(187,87,124,4,'#fffbd4',luz);
-    if(i===0||i===5||i===7){
-      for(const ctx of [p,luz]){
-        rect(197,111,103,33,'#291935',ctx);
-        ctx.save();ctx.shadowColor=letra;ctx.shadowBlur=ctx===p?7:4;
-        letras(248,129,20,'ABIERTO',letra,94,'italic 900',ctx);
-        ctx.restore();
-      }
-    }
     rect(167,222,161,6,'#cac6b9');
-    aviso(i);
+    rect(0,0,ANCHO,70,'#dad7d0');
     sombra(0,70,ANCHO,45,.71);
     for(let j=0;j<6;j++) {
       rect(j*3,74,1,144,'#62676a');
       rect(ANCHO-j*3,74,1,144,'#62676a');
-    }
-    if(i%2===0) {
-      rect(386,147,62,68,'#f4dfb2');
-      rect(390,151,54,60,fondo);
-      letras(417,170,12,'¡HOY!',letra,49);
-      letras(417,194,15,'$ '+(2+i)+'.000',letra,49);
     }
   }
   function lobby(i) {
@@ -437,7 +408,17 @@ function pintarAtlas(T) {
   }
   function acabado(i) {
     if(i===0) {rect(-8,-8,512,256,'white'); return;}
-    if(i===7) {banderolas();return;}
+    if(i===7){
+      // Lámina ondulada neutra para las categorías mixtas del registro municipal.
+      rect(-8,-8,512,256,'#c3bab0')
+      for(let j=-8;j<504;j+=16)
+        degradar(j,-8,16,256,['#999594','#d4d0c9','#d2cdc7','#a5a39c'],true)
+      for(let j=0;j<240;j+=80){
+        rect(-8,j,512,3,'#261f1838')
+        for(let x=5;x<496;x+=80)circulo(x,j+8,1.75,'#574e4c')
+      }
+      return
+    }
     rect(-8,-8,512,256,'#dddcd3');
     if(i===1) {
       for(let j=0;j<4;j++) {
@@ -545,7 +526,7 @@ function materialCompartido(T) {
         float azarBAQ = fract(dot(piezaBAQ, vec2(.673, .417)) + piezaBAQ.x * piezaBAQ.y * .131 + vPanoBAQ.y * .073);
         float ventanaBAQ = numeroBAQ >= 24. ? smoothstep(.18, .68, azarBAQ) : .92;
         vec3 iluminacionBAQ = textureGrad(emissiveMap, atlasBAQ, dxBAQ, dyBAQ).rgb;
-        float rotuloBAQ = numeroBAQ == 7. ? 1. : (numeroBAQ >= 14. && numeroBAQ < 22.) ? smoothstep(.685,.74,fract(vMapUv.y)) : 0.;
+        float rotuloBAQ = (numeroBAQ >= 14. && numeroBAQ < 22.) ? smoothstep(.685,.74,fract(vMapUv.y)) : 0.;
         if(numeroBAQ == 32.) {
           totalEmissiveRadiance = diffuseColor.rgb * (.45 + 1.15 * totalEmissiveRadiance);
         } else {
@@ -556,15 +537,17 @@ function materialCompartido(T) {
   return mat;
 }
 
-const TIPOS = ['casa','torre','comercio','bodega','edificio'];
 const REVESTIMIENTO = [0xfff4e2,0xffe3c8,0xc0eee2,0xfff2d9,0xd1eff0,0xffd1d5,0xf4dcd5,0xfffbef];
-const DETALLE = [0x689f98,0xb77c67,0x6e8393,0xffecd8,0xb57d82,0x72b5b7];
 const CUBIERTA = [0xe8e5e0,0xffebcd,0xe4e6de,0xffdfc4,0xdce5ed];
 const NEUTRO = 0xffffff;
 const repeticiones = (largo,unidad) => Math.max(1,Math.round(largo/unidad));
 
 export function crearFachadas(T) {
-  const material = materialCompartido(T), colores = new Map();
+  let numeracion
+  const material = materialCompartido(T), colores = new Map(),locales=crearLocales(T),torres=crearTorres(T),unico=crearUnico(T),otros=crearOtros(T);
+  const hotelesColombia=crearHotelesColombia(T),ibis=crearIbis(T)
+  const museoCaribe=crearMuseoCaribe(T),rosario=crearRosario(T)
+  const singulares={aduana:crearAduana(T),intendencia:crearPlazaIntendencia(T),americano:crearAmericano(T),hampton:crearHotel(T),'villa-country':crearVillaCountry(T),miramar:crearMiramar(T),'parqueadero-villa':crearParqueaderoVilla(T)}
   function colorLineal(rgb) {
     let c = colores.get(rgb);
     if (!c) {
@@ -577,6 +560,7 @@ export function crearFachadas(T) {
   // La luz se regula sin redibujar las fachadas ni regenerar texturas.
   function hora(valor) {
     const horas = ((valor%24)+24)%24;
+    torres.hora(horas)
     // Los interiores empiezan a leerse durante la hora dorada.
     const t = Math.max(0, Math.min(1, (Math.abs(horas-12)-4.52)/2.18));
     material.emissiveIntensity = 1.34*t*t*(3-2*t);
@@ -585,10 +569,14 @@ export function crearFachadas(T) {
   function crear(lotes, detalle=true) {
     const grupo = new T.Group();
     grupo.name = detalle?'Barranquilla · manzanas':'Barranquilla · horizonte';
+    const avisos=[],placas=[];
+    function inscribir(u,y,d,n,paso){
+      placas.push([cx+cos*u+sin*d,cy+y,cz-sin*u+cos*d,cos,-sin,n,paso])
+    }
     const posiciones=[],normales=[],tintes=[],uv=[],panos=[],indices=[];
     let cx,cz,cy,cos,sin,variacion;
     // Origen en la esquina inferior izquierda, dos vectores para cada rectángulo.
-    function plano(x,y,z, ax,ay,az, bx,by,bz, id, u=1,v=1, color=NEUTRO, oclusion=1) {
+    function plano(x,y,z, ax,ay,az, bx,by,bz, id, u=1,v=1, color=NEUTRO, oclusion=1, u0=0,v0=0) {
       const i=posiciones.length/3;
       const nx=ay*bz-az*by, ny=az*bx-ax*bz, nz=ax*by-ay*bx;
       const l=127/Math.sqrt(nx*nx+ny*ny+nz*nz);
@@ -604,7 +592,7 @@ export function crearFachadas(T) {
         const f=k<2?oclusion:1;
         tintes.push(Math.round(c.r*f),Math.round(c.g*f),Math.round(c.b*f));
       }
-      uv.push(0,0,u,0,u,v,0,v);
+      uv.push(u0,v0,u0+u,v0,u0+u,v0+v,u0,v0+v);
       indices.push(i,i+1,i+2,i,i+2,i+3);
     }
     // Volúmenes auxiliares. La cara inferior solo es visible en marquesinas y balcones.
@@ -617,128 +605,289 @@ export function crearFachadas(T) {
       plano(x0,y+h,z1, w,0,0, 0,0,-d, techo,1,1,color);
       if(base) plano(x0,y,z0, w,0,0, 0,0,d, 0,1,1,0xbcb9ae);
     }
-    function banderola(x,y,z,signo,indice){
-      const l=1.24,alto=.32;
-      const u=(indice%2)*.5,v=.75-Math.floor(indice/2)*.25;
-      // Los textos a cada lado se leen en el mismo sentido de izquierda a derecha.
-      for(const lado of [-1,1]){
-        plano(x+lado*signo*.034,y,z+signo*(lado>0?l:0),0,0,-signo*lado*l,0,alto,0,7);
-        const n=uv.length-8;
-        for(let b=n;b<n+8;b+=2){
-          uv[b]=u+.008+.484*uv[b];uv[b+1]=v+.012+.226*uv[b+1];
+    function techo(b,material,color){
+      const huecos=b.huecos?.length?b.huecos:null
+      const p=huecos?[...b.huella,...huecos.flatMap(p=>Array.from(p))]:b.huella
+      const n=p.length/2,primero=posiciones.length/3,tono=colorLineal(color)
+      const ca=Math.cos(b.a||0),sa=Math.sin(b.a||0)
+      // Todos los triángulos comparten los vértices del perímetro, incluso en L y U.
+      const puntos=[]
+      for(let j=0;j<p.length;j+=2){
+        const x=p[j],z=p[j+1]
+        posiciones.push(x,cy+b.h,z);normales.push(0,127,0)
+        tintes.push(Math.round(tono.r),Math.round(tono.g),Math.round(tono.b))
+        panos.push(material,variacion);uv.push(((x-b.x)*ca-(z-b.z)*sa)/9,((x-b.x)*sa+(z-b.z)*ca)/6)
+        if(n!==4)puntos.push(new T.Vector2(x,z))
+      }
+      const cara=(a,c,d)=>{
+        const cruz=(p[c*2]-p[a*2])*(p[d*2+1]-p[a*2+1])-(p[c*2+1]-p[a*2+1])*(p[d*2]-p[a*2])
+        if(cruz<0)indices.push(primero+a,primero+c,primero+d)
+        if(cruz>0)indices.push(primero+a,primero+d,primero+c)
+      }
+      if(n===4){
+        const lado=(a,c,d)=>(p[c]-p[a])*(p[d+1]-p[a+1])-(p[c+1]-p[a+1])*(p[d]-p[a])
+        if(lado(0,2,4)<=0&&lado(0,4,6)<=0){cara(0,1,2);cara(0,2,3)}
+        else{cara(1,2,3);cara(1,3,0)}
+      }else if(huecos){
+        const contorno=puntos.splice(0,b.huella.length/2)
+        const patios=huecos.map(h=>puntos.splice(0,h.length/2))
+        for(const [a,c,d] of T.ShapeUtils.triangulateShape(contorno,patios))cara(a,c,d)
+      }else for(const [a,c,d] of T.ShapeUtils.triangulateShape(puntos,[]))cara(a,c,d)
+    }
+    function marco(x,z,dx,dz){
+      cx=x;cz=z;cos=dx;sin=-dz
+    }
+    function planta(b,tint,cubierta){
+      if(b.porteria)return alzadoPorteria(b,detalle,marco,plano,caja,techo,cy,avisos)
+      if(b.miradorCaribe)return alzadoMirador(b,detalle,marco,plano,caja,techo,cy,avisos)
+      if(b.firenze)return alzadoFirenze(b,detalle,marco,plano,caja,techo,cy)
+      if(b.plazaMiramar)return alzadoPlaza(b,detalle,marco,plano,caja,techo,cy,avisos)
+      if(b.osm===624138795)return alzadoMakro(b,detalle,marco,plano,caja,techo,cy,avisos)
+      if(b.osm===bancoRepublica)return alzadoBanco(b,detalle,marco,plano,caja,techo,cy)
+      if(b.perfil&&b.perfil!=='secuencia'){
+        alzadoLadera(b,detalle,marco,plano,caja,techo,cy,avisos,(pieza,y)=>
+          dosAguas(T,{...pieza,y:cy+y},3,0xffdfc7,0xf2d5a9,detalle,{posiciones,normales,tintes,uv,panos,indices,variacion,colorLineal}))
+        return
+      }
+      if(alzadoCentro(b,detalle,marco,plano,caja,techo,avisos))return
+      if(alzadoBarrioAbajo(b,detalle,marco,plano,caja,techo,avisos))return
+      if(b.oficina)return alzadoOficina(b,detalle,marco,plano,caja,techo,avisos)
+      if(alturaCentro(b.osm)){
+        revestir(b,detalle,marco,plano,caja,avisos)
+        techo(b,4,0xf6eee0)
+        return
+      }
+      const p=b.huella,f=b.censo?{giro:'pharmacy',nombre:b.censo[1].replace(/ *\(ANTES.*$/,'')}:(b.ficha||{}),partes=b.retranqueos,h=partes?partes[0].y:b.h
+      const nave=b.tipo==='bodega',torre=b.tipo==='torre',casa=b.tipo==='casa'&&!f.nombre
+      const formato=formatoTienda(b)
+      const pisos=partes?partes[0].desde-1:b.pisos||(nave||formato&&h<=8?1:repeticiones(h,3.2)),bajo=pisos===1?h:h/pisos
+      // Las categorías municipales agrupan varios materiales. Prima la etiqueta específica.
+      const visto=materialVisto(b),mat=b.materiales,grupo=mat?.[1],muros=mat?.[2],acabado=mat?.[4]
+      const ladrillo=f.material==='brick'||(!f.material&&muros===5&&acabado===1)
+      const madera=f.material==='wood'||(!f.material&&muros===3&&acabado===1)
+      const vidrio=f.material==='glass',metal=f.material==='metal'
+      const panel=grupo===2||grupo===4
+      const texturaTecho=grupo?(panel?7:grupo===1?1:2):nave||metal?4:2
+      if(!f.colorTecho&&grupo)cubierta=[0,0x777575,0xb7bbba,0xcac4bb,0xe9dcd1,0xe1e0db,0xfcf9ef][grupo]
+      const alto=vidrio?30:ladrillo?25:torre?((b.osm??b.catastro)%2?28:26):madera?29:24
+      const pared=metal?6:ladrillo?25:madera?29:nave?6:1
+      const vidrioBajo=f.nombre||b.tipo==='comercio'||vidrio
+      const colores=b.censo?[0x216154,0xf1f1f0,'#ffffff']:f.nombre?paleta(f.nombre):null
+      const aDosAguas=!partes&&b.ficha?.techo==='gabled'
+      for(let j=0;j<p.length;j+=2){
+        const k=(j+2)%p.length,dx=p[k]-p[j],dz=p[k+1]-p[j+1],l=Math.hypot(dx,dz)
+        if(l<.01)continue
+        const frente=b.frente===j/2,principal=frente&&l>1.6
+        cx=(p[k]+p[j])*.5;cz=(p[k+1]+p[j+1])*.5;cos=dx/l;sin=-dz/l
+        if(detalle&&principal&&casa&&!formato&&detalleCasa(b,l,pisos,bajo,plano,caja,tint,pared,inscribir))continue
+        const bajoId=principal?(nave?5:vidrioBajo?(ESCAPARATE.get(f.giro)??23):ladrillo?22:casa?8+(b.osm??b.catastro)%6:23):pared
+        const tramos=repeticiones(l,nave?13:vidrioBajo?9:7.4)
+        if(visto&&!principal)paredVista(plano,b,visto,l,bajo,tint)
+        else plano(-l/2,-.1,0,l,0,0,0,bajo+.1,0,bajoId,tramos,1,tint,.64)
+        if(pisos>1)plano(-l/2,bajo,0,l,0,0,0,h-bajo,0,l<2.6?1:alto,tramos,pisos-1,tint,.86)
+        if(!principal)continue
+        if(detalle&&acabado>=2&&!nave&&!vidrioBajo&&!f.material){
+          const zocalo=acabado===4?0xa18671:acabado===5?0xede6da:acabado===3?0xd7c5b6:0xb7ac9b
+          const altoZ=Math.min(.56,bajo*.13),margen=Math.min(1.05,l*.21)
+          for(const s of [-1,1]){
+            const ancho=l*.5-margen
+            caja(s*(margen+ancho*.5),0,.025,ancho,altoZ,.05,zocalo)
+            if(acabado>=3)for(let k=.58;k<ancho;k+=.58)
+              caja(s*(margen+k),0,.054,.018,altoZ,.01,0x87786c)
+          }
+        }
+        if(b.sucursal&&vestirSucursal(b.sucursal,l,bajo,detalle,caja,plano,avisos,cx,cz,cos,sin))continue
+        if(formato&&bajo>2.1){
+          supermercado(formato,l,bajo,detalle,caja,plano,(nombre,u,y,w,h,d,letra)=>{
+            avisos.push({x:cx+cos*u+sin*d,z:cz-sin*u+cos*d,dx:cos,dz:-sin,w,y,h,nombre,colores:[null,0,letra]})
+          })
+          continue
+        }
+        if(colores){
+          const altoAviso=Math.min(bajo*.3,1.52,Math.max(.62,l*.145)),y=bajo-altoAviso
+          const ancho=Math.min(14,l*.94)
+          caja(0,y,.085,l,altoAviso,.18,colores[0])
+          plano(-l/2,y-.105,.181,l,0,0,0,.105,0,0,1,1,colores[1])
+          avisos.push({x:cx+sin*.195,z:cz+cos*.195,dx:cos,dz:-sin,w:ancho,
+            y:y+.032,h:altoAviso-.065,nombre:f.nombre,colores})
+          if(detalle){
+            caja(0,y-.17,.45,l*.997,.105,.94,colores[1],0,true)
+            for(const lado of [-1,1])caja(lado*(l*.5-.11),0,.10,.22,y-.15,.22,colores[0])
+            for(let v=1;v<tramos;v++)caja(l*(v/tramos-.5),0,.055,.14,y-.17,.12,0xe1e1d9)
+          }
+        }else if(detalle&&!nave){
+          caja(0,bajo*.9,.18,l,.12,.42,0xf5f2e7,0,true)
+          if(torre&&alto===28)for(let j=1;j<pisos;j++){
+            const y=j*bajo
+            caja(0,y-.1,.29,l*.96,.15,.6,0xf0ebe3,0,true)
+            plano(-l*.48,y,.59,l*.96,0,0,0,.66,0,0,1,1,0x6996a2,.55)
+            plano(-l*.48,y+.66,.59,l*.96,0,0,0,.05,0,0,1,1,0xdde6e8)
+          }
         }
       }
-      plano(x-signo*.034,y,z+signo*l,signo*.068,0,0,0,alto,0,0,1,1,0x3c3752);
+      // Las paredes interiores se orientan hacia el patio. Se prolongan hasta
+      // el terreno bajo el muro para cerrar también la cara que da a la loma.
+      if(b.huecos)for(const p of b.huecos)for(let j=0;j<p.length;j+=2){
+        const k=(j+2)%p.length,x=p[j],z=p[j+1],dx=p[k]-x,dz=p[k+1]-z
+        const l=Math.hypot(dx,dz)
+        if(l<.01)continue
+        marco(x,z,dx/l,dz/l)
+        const m=pasoBorde(x,z,dx,dz)
+        let pie=Math.min(cy,cota(x,z),cota(p[k],p[k+1]))
+        pie=cruce(pie,x,z,dx,dz,x,dx,m)
+        pie=cruce(pie,x,z,dx,dz,z,dz,m)
+        pie=cruce(pie,x,z,dx,dz,x+z,dx+dz,m)-cy-.22
+        plano(0,pie,0,l,0,0,0,-pie,0,0,1,1,0x92877b,.61)
+        const ventanas=l>=3.35&&!nave
+        plano(0,0,0,l,0,0,0,h,0,ventanas?24:pared,repeticiones(l,7.1),pisos,tint,.6)
+        if(detalle)plano(0,h-.13,.013,l,0,0,0,.13,0,0,1,1,0xd1c7af,.82)
+      }
+      if(aDosAguas){
+        const salida={posiciones,normales,tintes,uv,panos,indices,variacion,colorLineal}
+        if(!dosAguas(T,{...b,y:cy},grupo?texturaTecho:4,cubierta,tint,detalle,salida))techo(b,texturaTecho,cubierta)
+      }else if(partes){
+        // Las superficies de las terrazas siguen la planta inmediatamente inferior.
+        // Rematar los cantos de las placas expuestas. Los vierteaguas y
+        // el acabado son aproximados, se conserva el perímetro medido.
+        function canto(p,y){
+          if(!detalle||!b.osm)return
+          for(let j=0;j<p.length;j+=2){
+            const k=(j+2)%p.length,dx=p[k]-p[j],dz=p[k+1]-p[j+1],l=Math.hypot(dx,dz)
+            if(l<.23)continue
+            marco(p[j],p[j+1],dx/l,dz/l)
+            caja(l/2,y-.115,-.043,l,.248,.124,0xddd4c4,0,true)
+            plano(0,y-.156,.012,l,0,0,0,.05,0,0,1,1,0x948377)
+          }
+        }
+        techo({...b,h},2,0xc2b9ab)
+        canto(p,h)
+        for(const seccion of partes)for(const paño of seccion.anillos){
+          const rep=seccion.hasta-seccion.desde+1
+          for(let j=0;j<paño.length;j+=2){
+            const k=(j+2)%paño.length,dx=paño[k]-paño[j],dz=paño[k+1]-paño[j+1]
+            const l=Math.hypot(dx,dz)
+            if(l<.01)continue
+            marco(paño[j],paño[j+1],dx/l,dz/l)
+            plano(0,seccion.y,0,l,0,0,0,seccion.h-seccion.y,0,l<2.6?pared:alto,repeticiones(l,7.4),rep,tint,.83)
+          }
+          const ultimo=seccion.hasta===b.pisos
+          if(!ultimo)canto(paño,seccion.h)
+          techo({...b,h:seccion.h,huella:paño},ultimo?texturaTecho:2,ultimo?cubierta:0xc2b9ab)
+        }
+      }else techo(b,texturaTecho,cubierta)
+    }
+    // Zócalo continuo. Las caras comparten los dos anillos. La cota de la
+    // planta se conserva por completo y solo el anillo inferior se ensancha.
+    // En terreno.js los triángulos de suelo cambian de plano en las rectas
+    // x=8k, z=8k y x+z=8k (2k junto a las piscinas). Se evalúan sus cruces con cada arista para no
+    // perder un mínimo que esté entre vértices de una fachada larga.
+    function cruce(fondo,x,z,dx,dz,inicio,paso,m){
+      if(!paso)return fondo
+      const fin=inicio+paso
+      for(let s=m*(Math.floor(Math.min(inicio,fin)/m)+1);s<Math.max(inicio,fin);s+=m){
+        const f=(s-inicio)/paso
+        fondo=Math.min(fondo,cota(x+dx*f,z+dz*f))
+      }
+      return fondo
+    }
+    let fondo,area
+    function apoyar(b){
+      const p=b.huella,n=p?.length
+      fondo=cy;area=0
+      if(!n||n<6)return
+      let superior=-Infinity
+      for(let j=0;j<n;j+=2){
+        const k=(j+2)%n,x=p[j],z=p[j+1],dx=p[k]-x,dz=p[k+1]-z
+        area+=x*dz-z*dx
+        const h=cota(x,z)
+        superior=Math.max(superior,h)
+        fondo=Math.min(fondo,h)
+        const m=pasoBorde(x,z,dx,dz)
+        fondo=cruce(fondo,x,z,dx,dz,x,dx,m)
+        fondo=cruce(fondo,x,z,dx,dz,z,dz,m)
+        fondo=cruce(fondo,x,z,dx,dz,x+z,dx+dz,m)
+      }
+      // Una sola traslación para toda la construcción. El margen se exige
+      // en los vértices originales de la planta, sin alterar el terreno.
+      if(superior>cy+b.h-1.4)cy=superior-b.h+1.4
+    }
+    function cimentar(b,especial){
+      const p=b.huella,n=p?.length
+      if(!n||n<6)return
+      // Los muros ordinarios ya llegan a −10 cm bajo su nivel de piso.
+      if(cy-fondo<(especial?.004:.075)||!Number.isFinite(fondo))return
+      const s=area>0?-1:1
+      const primero=posiciones.length/3,color=colorLineal(0x93877b)
+      fondo-=.34
+      for(let j=0;j<n;j+=2){
+        const a=(j+n-2)%n,k=(j+2)%n,x=p[j],z=p[j+1]
+        const u=x-p[a],v=z-p[a+1],U=p[k]-x,V=p[k+1]-z
+        const anterior=Math.hypot(u,v)||1,proximo=Math.hypot(U,V)||1
+        const X=-s*(v/anterior+V/proximo),Z=s*(u/anterior+U/proximo)
+        const largo=Math.hypot(X,Z)||1,nx=X/largo,nz=Z/largo
+        // Arriba coincide exactamente con el contorno, abajo el pequeño
+        // talud evita superponer el zócalo con los muros semienterrados.
+        posiciones.push(x+nx*.036,fondo,z+nz*.036, x,cy,z)
+        const N=Math.round(127*nx),M=Math.round(127*nz)
+        normales.push(N,0,M,N,0,M)
+        tintes.push(Math.round(color.r*.68),Math.round(color.g*.68),Math.round(color.b*.68),
+                    Math.round(color.r),Math.round(color.g),Math.round(color.b))
+        panos.push(0,variacion,0,variacion);uv.push(0,0,0,1)
+        const i=primero+j,h=primero+k
+        if(s>0)indices.push(i,h,h+1,i,h+1,i+1)
+        else indices.push(i,h+1,h,i,i+1,h+1)
+      }
+      // Las piezas especiales pueden tener soportales y escaleras abiertos.
+      if(especial)techo({...b,h:-.005},0,0x9d9084)
+    }
+    function dibujar(b,tinte,color){
+      apoyar(b)
+      const inicio=avisos.length
+      planta(b,tinte,color)
+      for(let j=inicio;j<avisos.length;j++)avisos[j].y+=cy
+      cimentar(b,!!(b.osm===bancoRepublica||b.perfil||b.oficina||alturaCentro(b.osm)||alturaBarrioAbajo(b.osm)||edificioCentro(b.osm)))
+    }
+    // Un único desplazamiento del grupo, incluidos carteles, luces y
+    // geometrías instanciadas. Torres y locales conservan el material común.
+    function singular(b){
+      if(alturaRosario(b.osm))return rosario(b,detalle)
+      if(b.osm===790712093)return museoCaribe(b,detalle)
+      if(b.especial)return singulares[b.especial](b,detalle)
+      if(b.osm===697040425)return ibis(b,detalle)
+      if(alturaHotel(b.osm))return hotelesColombia(b,detalle)
+      if(alturaOtro(b.osm))return otros(b,detalle)
+      if(b.osm===1089191676)return unico(b,detalle)
+      if(esTorre(b.osm))return torres([b],detalle)
+      if(esLocal(b.osm))return locales([b],detalle)
     }
     for(const lote of lotes) {
-      const {x,z,w,d,h,a=0,semilla}=lote;
-      if(!(w>.1 && d>.1 && h>.1 && Number.isFinite(x+z+w+d+h+a))) continue;
-      const tipo=TIPOS[lote.tipo] || lote.tipo;
-      const casa=tipo==='casa',torre=tipo==='torre',nave=tipo==='bodega',comercio=tipo==='comercio';
-      cx=x; cz=z; cy=lote.y||0; cos=Math.cos(a); sin=Math.sin(a);
-      const sem = Number.isFinite(semilla)?semilla:Math.imul(x*10,71173)^Math.imul(z*10,37277);
-      const azar=dados(sem),elige=lista=>lista[(azar()*lista.length)|0];
-      variacion = (azar()*255)|0;
-      const A=w/2,B=d/2;
-      const pisos=nave?1:repeticiones(h,torre?3.16:3.38);
-      const bajo=pisos===1?h:Math.min(h*.61,h/pisos*1.1);
-      const alto=pisos===1?0:(h-bajo)/(pisos-1);
-      const tint=elige(REVESTIMIENTO), acento=elige(DETALLE), cubierta=elige(CUBIERTA);
-      const frente=casa?8+Math.floor(azar()*6):nave?5:comercio?14+Math.floor(azar()*8):
-        torre?elige([22,23]):elige([8,9,10,13,14,16,20,22,23]);
-      const costado=nave?6:casa?elige([1,1,24,31]):elige([24,25,27,31,31]);
-      const piso=torre?elige([26,27,28,28,29,30,31]):casa?elige([24,24,25,31]):elige([24,25,26,27,28,31]);
-      const balcon=torre&&pisos>2&&[27,28,29,31].includes(piso);
-      const teja=(casa&&azar()<.57)||nave;
-      const colorFrente=frente>=14&&frente<22?NEUTRO:tint;
-      // Las huellas geográficas no siempre indican qué costado da a la calle.
-      for(const signo of [1,-1]) {
-        const n=repeticiones(w,nave?14:torre?12:8.6), m=repeticiones(d,nave?13:8.5);
-        if(frente>=14&&frente<22&&n>1&&n<9&&detalle) {
-          for(let j=0;j<n;j++) {
-            const local=14+(frente-14+j*3)%8;
-            plano(signo*(-A+w*j/n),-.12,signo*B, signo*w/n,0,0, 0,bajo+.12,0, local,1,1,NEUTRO,.62);
-          }
-        } else {
-          plano(-signo*A,-.12,signo*B, signo*w,0,0, 0,bajo+.12,0, frente,n,1,colorFrente,.62);
-        }
-        plano(signo*A,-.12,signo*B, 0,0,-signo*d, 0,bajo+.12,0, costado,m,1,tint,.58);
-        if(pisos>1) {
-          plano(-signo*A,bajo,signo*B, signo*w,0,0, 0,h-bajo,0, piso,repeticiones(w,8.6),pisos-1,tint,.83);
-          plano(signo*A,bajo,signo*B, 0,0,-signo*d, 0,h-bajo,0, torre&&piso===30?30:costado,m,pisos-1,tint,.83);
-        }
+      const {x,z,w,d,h,a=0,semilla}=lote
+      if(!Number.isFinite(x+z))continue
+      // La caja orientada de la huella proporciona el centro que también
+      // usan el mapa y las siluetas. lote.y reserva el desplazamiento local.
+      cy=cota(x,z)+(lote.y||0)
+      const id=lote.osm??lote.catastro??semilla
+      variacion=id&255
+      const modelo=singular(lote)
+      if(modelo){
+        apoyar(lote)
+        modelo.position.y+=cy
+        grupo.add(modelo)
+        if(modelo.children.length)cimentar(lote,true)
+        continue
       }
-      if(teja) {
-        // Cubierta inclinada con dos aguas. La cumbrera sigue el lado largo.
-        const subida=Math.min(nave?2.1:.96,w*.115);
-        for(const signo of [1,-1]) {
-          plano(signo*(A+.055),h,signo*(B+.06), 0,0,-signo*(d+.12), -signo*(A+.055),subida,0,
-            nave?4:3,repeticiones(d,7),repeticiones(A,4),cubierta);
-          // Triángulo del hastial: se hace coincidir el último vértice con el ápice.
-          plano(-signo*A,h,signo*B, signo*w,0,0, 0,subida,0, 0,1,1,tint);
-          const i=posiciones.length;
-          for(const j of [i-6,i-3]) {
-            posiciones[j]=cx+signo*B*sin;
-            posiciones[j+2]=cz+signo*B*cos;
-          }
-          indices.length-=3;
-        }
-      } else {
-        plano(-A,h,B, w,0,0, 0,0,-d,2,repeticiones(w,10),repeticiones(d,5),cubierta);
+      if(!(w>.1 && d>.1 && h>.1 && Number.isFinite(w+d+h+a)))continue
+      if(!lote.huella){
+        // Compatibilidad con los recortes que aún no incluyen contornos.
+        const c=Math.cos(a),s=Math.sin(a),p=[]
+        for(const [u,v] of [[-w/2,d/2],[w/2,d/2],[w/2,-d/2],[-w/2,-d/2]])p.push(x+u*c+v*s,z-u*s+v*c)
+        dibujar({...lote,huella:p,frente:0,osm:id},REVESTIMIENTO[id%REVESTIMIENTO.length],CUBIERTA[id%CUBIERTA.length])
+        continue
       }
-      if(!detalle) continue;
-
-      // La calle se lee por los salientes, aun con luz rasante.
-      if(!nave) for(const signo of [1,-1]) {
-        const tienda=frente>=14&&frente<22;
-        const vuelo=tienda?.58:casa?.31:.48;
-        const nivel=bajo*(tienda?.68:casa?.915:.88);
-        caja(0,nivel,signo*(B+vuelo*.45),w*.992,.125,vuelo,tienda?0xebe2cb:0xf7f5ed,0,true);
-        if(tienda) {
-          const n=repeticiones(w,8.6),locales=n<9?n:1;
-          const tramo=w*.992/locales;
-          for(let j=0;j<locales;j++){
-            const id=(frente-14+j*3)%8,aviso=NEGOCIOS[id];
-            const cenefa=parseInt(aviso[2].slice(1),16),neon=parseInt(aviso[4].slice(1),16);
-            const x=signo*(-A*.992+j*tramo), z=signo*(B+vuelo*.95);
-            plano(x,nivel-.16,z,signo*tramo,0,0,0,.16,0,0,1,1,cenefa);
-            plano(x,nivel-.119,z+signo*.016,signo*tramo,0,0,0,.047,0,32,1,1,neon);
-            if(tramo>4.4&&bajo>2.92)banderola(x+signo*.25,nivel+.16,signo*B,signo,id);
-          }
-        }
-        if(balcon) {
-          const largo=w*(piso===29?.74:.92), centro=piso===29?w*.105*signo:0;
-          for(let k=1;k<pisos;k++) {
-            const yl=bajo+(k-1)*alto;
-            caja(centro,yl-.12,signo*(B+.31),largo,.18,.65,0xf8f6ed,0,true);
-            // Baranda frontal de vidrio ahumado, con un remate metálico.
-            const X=centro-signo*largo*.5, Z=signo*(B+.608);
-            plano(X,yl+.06,Z,signo*largo,0,0,0,.72,0,0,1,1,0x78a0a9,.38);
-            plano(X,yl+.78,Z,signo*largo,0,0,0,.048,0,0,1,1,0xd5d9d9);
-          }
-        }
-        if(torre) {
-          const ancho=Math.min(1.18,w*.085);
-          caja(signo*(-A+ancho*.53),bajo-.04,signo*(B+.086),ancho,h-bajo+.35,.22,acento);
-          // Solo algunas torres llevan una línea de luz en el acceso o en la cornisa.
-          if(w>7&&variacion%3!==0){
-            const luz=LUCES[variacion%LUCES.length];
-            plano(-signo*A*.72,nivel+.033,signo*(B+vuelo*.95+.012),signo*w*.72,0,0,0,.043,0,32,1,1,luz);
-            if(pisos>5&&variacion%4===1){
-              plano(-signo*A*.96,h+.09,signo*(B*.97+.014),signo*w*.96,0,0,0,.084,0,32,1,1,luz);
-            }
-          }
-        }
-      }
-      if(!teja) {
-        if(torre || h>9) {
-          caja(0,h,0,w*.97,.24,d*.97,0xe4dfd2,2);
-          caja(-w*.12,h+.24,d*.09,w*.33,Math.min(h*.16,3.05),d*.34,0xd4d1c8,2);
-          caja(w*.25,h+.24,-d*.19,w*.23,1.27,d*.22,0xabb3b2,4);
-        } else if(azar()<.54 && w>4 && d>4) {
-          caja(w*.17,h,-d*.27,1.59,.81,1.13,0xc8c9c1,4);
-        }
-      }
+      const ficha=lote.ficha
+      const tinte=ficha?.color?new T.Color(ficha.color).getHex():REVESTIMIENTO[id%REVESTIMIENTO.length]
+      const color=ficha?.colorTecho?new T.Color(ficha.colorTecho).getHex():CUBIERTA[id%CUBIERTA.length]
+      dibujar(lote,tinte,color)
     }
     if(indices.length) {
       const geo=new T.BufferGeometry();
@@ -755,9 +904,12 @@ export function crearFachadas(T) {
       malla.name='Barranquilla · edificios';
       grupo.add(malla);
     }
+    if(placas.length)grupo.add(mallaPlacas(T,numeracion??=materialPlacas(T),placas))
+    if(avisos.length)rotulos(T,grupo,avisos)
     return grupo;
   }
   function liberar() {
+    numeracion?.map.dispose();numeracion?.dispose()
     material.map.dispose();
     material.emissiveMap.dispose();
     material.dispose();

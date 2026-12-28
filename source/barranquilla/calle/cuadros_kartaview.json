@@ -1,0 +1,122 @@
+[
+ {
+  "id": "00",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0779370&nwLng=-74.8883080&seLat=11.0370348&seLng=-74.8483859&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "01",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0370348&nwLng=-74.8883080&seLat=10.9961325&seLng=-74.8483859&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "02",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9961325&nwLng=-74.8883080&seLat=10.9552303&seLng=-74.8483859&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "03",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9552303&nwLng=-74.8883080&seLat=10.9143281&seLng=-74.8483859&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "04",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9143281&nwLng=-74.8883080&seLat=10.8734258&seLng=-74.8483859&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "10",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0779370&nwLng=-74.8483859&seLat=11.0370348&seLng=-74.8084639&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "11",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0370348&nwLng=-74.8483859&seLat=10.9961325&seLng=-74.8084639&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "12",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9961325&nwLng=-74.8483859&seLat=10.9552303&seLng=-74.8084639&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "13",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9552303&nwLng=-74.8483859&seLat=10.9143281&seLng=-74.8084639&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "14",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9143281&nwLng=-74.8483859&seLat=10.8734258&seLng=-74.8084639&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "20",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0779370&nwLng=-74.8084639&seLat=11.0370348&seLng=-74.7685418&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "21",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0370348&nwLng=-74.8084639&seLat=10.9961325&seLng=-74.7685418&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "22",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9961325&nwLng=-74.8084639&seLat=10.9552303&seLng=-74.7685418&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "23",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9552303&nwLng=-74.8084639&seLat=10.9143281&seLng=-74.7685418&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "24",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9143281&nwLng=-74.8084639&seLat=10.8734258&seLng=-74.7685418&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "30",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0779370&nwLng=-74.7685418&seLat=11.0370348&seLng=-74.7286198&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "31",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=11.0370348&nwLng=-74.7685418&seLat=10.9961325&seLng=-74.7286198&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "32",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9961325&nwLng=-74.7685418&seLat=10.9552303&seLng=-74.7286198&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "33",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9552303&nwLng=-74.7685418&seLat=10.9143281&seLng=-74.7286198&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ },
+ {
+  "id": "34",
+  "url": "https://api.kartaview.org/2.0/photo/?nwLat=10.9143281&nwLng=-74.7685418&seLat=10.8734258&seLng=-74.7286198&itemsPerPage=50",
+  "cantidad": 0,
+  "mas": false
+ }
+]

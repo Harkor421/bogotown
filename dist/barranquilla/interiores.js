@@ -1,3 +1,4 @@
+import {marcaLocal,acabadoMarca} from './marcas.js'
 // Recintos visitables dentro de las huellas exteriores. Dimensiones de trabajo en metros.
 // Los paños, mosaicos, vitrinas y acabados son originales. Ver REFERENCIAS.md.
 import {taller,textura} from './buenavista.js'
@@ -5,9 +6,10 @@ const {sin,cos,PI,hypot,abs,max,min}=Math
 const marfil=0xfff9ed,nieve=0xffffff,acero=0xa7b0b9,metal=0x2d3037,carbon=0x191d26,laton=0xb98849
 const lados=[-1,1]
 const ficha={
- buenavista:[-3027,-1445,-.594,14,35,26,-.127],
+ // El frente del segundo piso se ajusta a los puntos OSM de 201E y 203–204.
+ buenavista:[-2999.28,-1486.09,-.594,28,35,10,-.176],
  mallplaza:[-3057,-1709,1.133,16,35,14,-.109],
- catedral:[1028,1272,1.18,16,35,18,-.132]
+ catedral:[1050.3,1281.9,1.282,16,35,18,-.132]
 }
 export function ambientar(T,h,id){
  if(!ficha[id])return
@@ -29,17 +31,40 @@ export function ambientar(T,h,id){
   obra.cerrar()
   for(const m of g.children){m.castShadow=false;m.receiveShadow=false}
  }
- h.userData.interior={x:X+s*inicio,z:Z+c*inicio,a:-a,elevacion}
+ // Desde el pasillo occidental se ve la plazoleta que queda encima de Éxito.
+ const lateral=id==='buenavista'?-1.6:0
+ h.userData.interior={x:X+s*inicio+c*lateral,z:Z+c*inicio-s*lateral,a:(lateral?PI+.6:0)-a,elevacion}
  h.userData.dentro=dentro
+ // En Buenavista se puede subir por la escalera central y recorrer la galería.
+ // El suelo anterior distingue el puente del pasillo que pasa por debajo.
+ if(id==='buenavista')h.userData.suelo=(x,z,anterior)=>{
+  const u=abs(c*(x-X)-s*(z-Z)),v=s*(x-X)+c*(z-Z)
+  if(u<=2.14&&v< -7.19&&v>=-18.4)return min(5.6,(-v-7.19)*.5)
+  return anterior>5.3?5.6:0
+ }
  h.userData.mostrar=(x,z,pie)=>{
   g.visible=pie&&dentro(x,z)
   if(g.visible)preparar()
  }
  h.userData.bloqueo=(x,z,r=0,y=0)=>{
-  if(y>3.6||!dentro(x,z))return previo(x,z,r,y)
+  if(!dentro(x,z)||y>(id==='buenavista'?8.8:3.6))return previo(x,z,r,y)
   preparar()
   const u=abs(c*(x-X)-s*(z-Z)),v=s*(x-X)+c*(z-Z)
   if(u+r>W-.32||abs(v)+r>L-.35)return true
+  if(id==='buenavista'){
+   if(v>=-18.4&&v< -7.19&&u<2.16+r){
+    if(u>1.96-r||u<.16+r)return true
+    return false
+   }
+   if(y>=5.35){
+    if(v>33.9-r)return true
+    if(v>30.1+r||abs(v+20)<1.79-r||abs(v-13)<1.79-r)return false
+    if(abs(v+18.4)<1&&u<1.96-r&&u>.16+r)return false
+    const j=(v+35)/7,k=Math.floor(j),t=j-k
+    const borde=i=>6.5+.85*cos(.9*i)+min(1,max(0,(i-6)/2))*10
+    return u<borde(k)*(1-t)+borde(k+1)*t+r
+   }
+  }
   return cajas.some(([a,b,w,d])=>abs(u-a)<w+r&&abs(v-b)<d+r)
  }
 }
@@ -100,49 +125,155 @@ function pavimento({mapa,suelo},w,d,color){
  })
  suelo(0,0,.081,2*w,2*d,nieve,'baldosa',w/3.2,d/3.2)
 }
-function comercio({mapa},mercado){
- // Atlas de escaparates con percheros, estanterías, maniquíes y reflejos.
- const marcas=mercado?['SALINA','Café del Sol','B A H Í A','COSTA','ARENA','Brisa','LINO','PACÍFICO']:['M A R E A','AUREA','Nácar','BAZAR','MARINA','Trópico','BRUMA','ORO']
- mapa('local',2048,1024,g=>{
-  for(let j=0;j<8;j++){
-   g.save();g.translate(j%4*512,Math.floor(j/4)*512)
-   const color=['#272433','#b26b44','#49747f','#c98563','#444145','#bb7655','#536860','#9a6456'][j]
-   const fondo=g.createLinearGradient(0,0,0,512)
-   for(const [a,c] of [[0,'#231f29'],[.29,'#6b534b'],[.58,'#ebbd89'],[.89,'#efcd9c'],[1,'#796256']])fondo.addColorStop(a,c)
-   g.fillStyle=fondo;g.fillRect(0,0,512,512);g.fillStyle=color;g.fillRect(0,0,512,104)
-   g.shadowColor='#fff3cd';g.shadowBlur=8;g.fillStyle='#fff8e5';g.textAlign='center';g.font=(j%3?'bold 54px Georgia':'500 55px system-ui')
-   g.fillText(marcas[j],256,75,440);g.shadowBlur=0
-   for(let k=0;k<7;k++){
-    g.fillStyle='#fff3c9';g.fillRect(33+k*72,115,12,4)
-    g.fillStyle='#3e262842';g.fillRect(32+k*72,175,65,228)
-    for(let i=0;i<6;i++){
-     g.fillStyle='#543c36';g.fillRect(32+k*72,192+i*38,68,4)
-     g.fillStyle='#ffe4a9';g.fillRect(32+k*72,196+i*38,68,2)
-     for(let n=0;n<4;n++){
-      g.fillStyle=[color,'#f5ddac','#734233','#1b2939','#b93e36','#dedbd2'][(i*13+3*k+n+j)%6]
-      const h=9+(j*27+i*k+n*4)%16
-      g.fillRect(36+k*72+n*15,192+i*38-h,13,h)
+// El orden de los locales sigue los dos planos de Buenavista I, visto desde el extremo de Éxito.
+// El Mercado corresponde al nivel 4 de Mallplaza. Los módulos sin un ocupante documentado
+// conservan la numeración del plano o quedan sin rótulo. Véase INTERIORES.md.
+const bv1=[
+ [['124'],['125','THE COLOR WEAR','#2a333d'],['126–127','ROLEX','#174435','joyas'],['128'],['129'],
+  ['130','REVIEW','#462927'],['131','NEOGOLD','#342f2b','joyas'],['132','GINO PASCALLI','#192630'],['133–134','Spring Step','#772332','calzado'],['135']],
+ [['120–122','ARTURO CALLE','#15191f'],['119','TALL','#573d38'],['118','Leonisa','#20385b'],['116–117','Calvin Klein','#252327'],['115'],
+  ['114','ILOT','#233e37'],['112A','Touché','#6d503e'],['112'],['111',"Levi’s",'#92223b'],['110','STIK','#373230']]
+]
+const bv2=[
+ [['226'],['227'],['228','Magic Nails','#9a475d','joyas'],['229'],['230–231'],
+  ['232','CHEVIGNON','#1a2730'],['233','Magdalena’s','#6d3c41'],['234','Comodísimos','#214778','hogar'],['235','TOTTO','#ad322b'],['236']],
+ [['223'],['221–222'],['220','Health Company','#17616c','salud'],['219'],['218'],
+  ['217'],['216'],['215','BMARKET','#303536'],['214','ElDorado','#522e2e','hogar'],['212A','HOT PUNTO MÚLTIPLE','#912b2a','comida']]
+]
+// Las dos primeras cifras son los extremos en el eje transversal del modelo.
+const fondoBV=[
+ [[-28,-20,'101'],[-20,-15,'102'],[-15,-9,'103'],[-9,-3,'104','SPEEDO','#991f2a'],[-3,5,'105'],[5,11,'106','VÉLEZ','#472b23','calzado'],[11,18,'107'],[18,28,'108–109','Banco de Bogotá','#183773','banco']],
+ [[-28,-24.6,'201D'],[-24.6,-20.5,'201E',"McDonald’s",'#272829'],[-20.5,-17.5,'202'],[-17.5,-11.1,'203–204','KFC','#ac2532'],
+  [-11.1,-6,'205'],[-6,-1,'206'],[-1,7,'207–208','EL CORRAL','#41402f'],[7,13,'209','KOKORIKO','#b43822'],[13,19,'210'],[19,28,'211']]
+]
+const mp4=[
+ [['','ARCHIES','#6a221f'],['','HARISSA','#224241'],['','BRISKET','#482825'],['','CHINA FOOD','#8a231e'],['A-4001','CUCAYO','#22534d'],
+  ['','BURGER STOCK','#202b2d'],['','L’AMÉRICA','#263852'],['','SAN WITCHES','#305149'],['','OLIVIA','#243830'],['','TRES FUEGOS','#773120']],
+ [['','BENITO JUÁREZ','#29483e'],['','PORTHOS','#3c2823'],['','FIORDI','#613846'],['','EL CELLER','#342727'],['','CHUZITOS GOURMET','#984222'],
+  ['','GENTE DE PASTA','#27474b'],['','BENDITO BURRITO','#a54928'],['4003','HOT PUNTO MÚLTIPLE','#922225'],['','UMI','#24252b'],['','MIMI','#624b45']]
+]
+// Viajes directos a los mismos módulos que se dibujan, con la misma numeración.
+export function tiendasInteriores(){
+ const tiendas=[]
+ function incluir(id,numero,nombre,u,v,rumbo,piso){
+  if(!nombre)return
+  const [X,Z,a]=ficha[id]
+  const n=nombre+' · '+(id==='mallplaza'?'Mallplaza':'Buenavista I')+(numero?' · '+numero:'')+(numero==='201E'?' (2018)':'')
+  tiendas.push({id,n,puesto:{x:X+u*cos(a)+v*sin(a),z:Z+v*cos(a)-u*sin(a),a:rumbo-a,piso}})
+ }
+ for(const [k,nivel] of [bv1,bv2,mp4].entries()){
+  const mp=k===2
+  for(const [l,lado] of nivel.entries())for(const [j,[numero,nombre]] of lado.entries()){
+   const s=l?1:-1
+   incluir(mp?'mallplaza':'buenavista',numero,nombre,s*(mp?9:20),7*j-31.5,s*PI*.5,k===1?5.6:0)
+  }
+ }
+ for(const [k,nivel] of fondoBV.entries())for(const [a,b,numero,nombre] of nivel)
+  incluir('buenavista',numero,nombre,numero==='104'?-3.2:(a+b)*.5,k?30.92:27,PI,5.6*k)
+ return tiendas
+}
+function comercio({mapa,cara},mercado){
+ // Una textura por visita. El número y la vitrina pertenecen al mismo paño.
+ const franjas=mercado?16:8, fichas=[], indice=new Map()
+ function agregar(ficha){
+  const clave=ficha.join('|')
+  if(!indice.has(clave)){indice.set(clave,fichas.length);fichas.push(ficha)}
+  return indice.get(clave)
+ }
+ const anonimo=agregar([])
+ const galerias=(mercado?[mp4]:[bv1,bv2]).map(nivel=>nivel.map(lado=>lado.map(f=>agregar(mercado?[...f,'comida']:f))))
+ const muros=mercado?[]:fondoBV.map((nivel,k)=>nivel.map(([a,b,...f])=>[a,b,agregar(k?[f[0],f[1],f[2],'comida']:f)]))
+ const filas=Math.ceil(fichas.length/8)
+ const anchos=new Map(muros.flat().map(([a,b,n])=>[n,b-a]))
+ mapa('local',2048,filas*256,g=>{
+  for(const [j,[numero,nombre,color='#393836',tipo='moda']] of fichas.entries()){
+   g.save();g.translate(j%8*256,Math.floor(j/8)*256);g.scale(.5,.5)
+   const comida=tipo==='comida',joyas=tipo==='joyas',muebles=tipo==='hogar'
+   const fondo=g.createLinearGradient(0,85,0,512)
+   for(const [a,c] of [[0,'#17171c'],[.38,comida?'#5e4132':'#b49879'],[.76,'#f4d8b1'],[1,'#85624a']])fondo.addColorStop(a,c)
+   g.fillStyle=fondo;g.fillRect(0,0,512,512)
+   function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+   function texto(txt,x,y,fuente,ancho,tinta){g.font=fuente;g.fillStyle=tinta;g.fillText(txt,x,y,ancho)}
+   g.textAlign='center'
+   for(let k=0;k<7;k++)rect(34+72*k,124,14,4,'#fff2cb')
+   if(comida){
+    // Menús retroiluminados, luminarias, alicatado y mostrador de cada restaurante.
+    for(let k=0;k<4;k++){
+     const x=18+120*k
+     rect(x,164,116,87,'#16151a');rect(x+4,168,108,79,k%2?color:'#efe7d6')
+     for(let n=0;n<3;n++)rect(x+11,178+12*n,78-n*13,4,k%2?'#fae7ce':'#584635')
+     for(let n=0;n<3;n++){
+      g.fillStyle=['#9e3830','#e2ac55','#64925c'][(k+n+j)%3];g.beginPath();g.ellipse(x+46+20*n,225,17,12,0,0,PI*2);g.fill()
      }
     }
+    for(let k=0;k<14;k++)rect(36*k,263,31,103,k%3?'#46342f':'#58453a')
+    rect(0,366,512,146,color);rect(0,364,512,13,'#eadac1');rect(0,378,512,13,'#302426')
+    for(let k=0;k<franjas;k++)rect(k*512/franjas,391,3,105,'#ffffff24')
+    for(const x of [91,368]){rect(x,338,12,28,'#27262d');rect(x-22,315,58,32,'#2b272d');rect(x-18,319,50,24,'#8faaa8')}
+   }else if(nombre){
+    for(let k=0;k<5;k++){
+     const x=13+98*k
+     rect(x,165,93,209,'#32161254')
+     for(let n=0;n<4;n++){
+      const y=215+50*n
+      rect(x,y,93,5,'#5b3e31');rect(x,y+5,93,2,'#fff3c3')
+      for(let v=0;v<3;v++)rect(x+4+29*v,y-14-3*v,25,14+3*v,[color,'#b98862','#f5e7cc'][(j+v+n)%3])
+     }
+    }
+    if(joyas||tipo==='calzado'||tipo==='salud'||tipo==='banco'){
+     for(const x of [22,288]){
+      rect(x,331,201,120,color);rect(x,291,201,74,'#d6e4deb8');rect(x,349,201,6,'#fffede')
+      for(let n=0;n<4;n++){
+       rect(x+14+46*n,310,31,32,'#413333')
+       if(joyas){g.strokeStyle='#edd69d';g.lineWidth=3;g.beginPath();g.arc(x+30+46*n,325,9,0,PI);g.stroke()}
+      }
+     }
+    }else if(muebles){
+     rect(49,294,413,135,color);rect(34,355,444,78,'#eee6e1')
+     rect(84,313,152,45,'#fff2e2');rect(265,313,163,45,'#fff2e2');rect(34,390,444,28,'#c4ad9e')
+    }else for(const x of [80,394]){
+     g.fillStyle='#f6d9b8';g.beginPath();g.ellipse(x,237,14,20,0,0,PI*2);g.fill()
+     for(const s of lados){g.fillRect(x+11*s-6,323,12,106);g.fillRect(x+32*s-5,269,10,89)}
+     g.fillStyle=j%2?'#e8dcc4':color;g.beginPath();g.moveTo(x-39,264);g.lineTo(x+39,264);g.lineTo(x+24,321);g.lineTo(x+44,383);g.lineTo(x-44,383);g.lineTo(x-24,321);g.closePath();g.fill()
+     rect(x-48,426,96,20,'#402e28')
+    }
+   }else{
+    rect(0,150,512,362,'#454448')
+    for(let k=0;k<37;k++)rect(0,150+k*10,512,2,'#a4a3a3')
    }
-   for(const x of [78,396]){
-    g.fillStyle='#f6d9b8';g.beginPath();g.ellipse(x,237,14,20,0,0,PI*2);g.fill()
-    for(const s of lados){g.fillRect(x+11*s-6,323,12,106);g.fillRect(x+32*s-5,269,10,89)}
-    g.fillStyle=j%2?'#ddd7ba':color;g.beginPath();g.moveTo(x-39,264);g.lineTo(x+39,264);g.lineTo(x+24,321);g.lineTo(x+44,383);g.lineTo(x-44,383);g.lineTo(x-24,321);g.closePath();g.fill()
-    g.fillStyle='#402e28';g.fillRect(x-48,426,96,20)
+   if(!comida){
+    rect(0,104,512,408,'#b7e5e928')
+    for(let k=0;k<5;k++){
+     g.fillStyle='#b7eaf22b';g.beginPath();g.moveTo(145*k,104);g.lineTo(145*k+56,104);g.lineTo(145*k-77,512);g.lineTo(145*k-133,512);g.fill()
+    }
    }
-   g.fillStyle='#b7e5e935';g.fillRect(0,104,512,408)
-   for(let k=0;k<5;k++){
-    g.fillStyle='#b7eaf22b';g.beginPath();g.moveTo(145*k,104);g.lineTo(145*k+56,104);g.lineTo(145*k-77,512);g.lineTo(145*k-133,512);g.fill()
+   rect(0,0,512,104,acabadoMarca(nombre,color));rect(0,100,512,4,'#ffefb8')
+   if(nombre&&!marcaLocal(g,nombre,8,3,496,95,(anchos.get(j)||7)/5.2)){
+    g.shadowColor='#fff3cd';g.shadowBlur=5
+    texto(nombre,256,77,(joyas?'bold 56px Georgia':'bold 59px system-ui'),447,nombre==='McDonald’s'?'#ffc633':'#fff8e5');g.shadowBlur=0
+   }
+   if(numero){
+    if(nombre){rect(12,122,115,41,'#1e2228');texto(numero,69,153,'600 29px system-ui',106,'#ffe8bd')}
+    else texto(numero,256,77,'500 51px system-ui',420,'#f4efe9')
    }
    g.restore()
   }
  })
+ function vitrina(p,n){
+  const u=n%8/8+.001,v=1-(Math.floor(n/8)+1)/filas+.001,U=u+1/8-.002,V=v+1/filas-.002
+  cara(nieve,p,'local',[u,v,U,v,U,V,u,V])
+ }
+ return {galerias,muros,vitrina,anonimo}
 }
 function galeria(o,mp,W,L){
  const {mapa,caja,cara,panel,suelo,torno,sombra,fijo}=o
  pavimento(o,W,L,mp?'#a08c80':'#e5dace')
- comercio(o,mp)
+ const {galerias,muros,vitrina,anonimo}=comercio(o,mp)
+ if(!mp)mapa('guia',1024,256,g=>{
+  g.fillStyle='#243e43';g.fillRect(0,0,1024,256);g.textAlign='center'
+  g.fillStyle='#ffebad';g.font='bold 83px Georgia';g.fillText('Buenavista I',512,109)
+  g.fillStyle='#fff8dc';g.font='500 43px system-ui';g.fillText('Éxito    ·    100             Comidas    ·    Piso 2',512,195,936)
+ })
  const alto=5.6,hueco=mp?9:6.5,pisos=mp?2:3
  for(const s of lados){
   for(let i=0;i<70;i++){
@@ -154,13 +285,14 @@ function galeria(o,mp,W,L){
    const y=k*alto
    for(let j=0;j<10;j++){
     const z=j*7-L,pt=(v,h)=>[s*(W-.1),y+h,z+v*s+3.5]
-    const n=(3*j+k+(s+1)*2)%8,u=(n%4)*.25+.001,v=.5-(n>>2)*.5+.001
-    cara(nieve,[pt(-3.5,0),pt(3.5,0),pt(3.5,5.2),pt(-3.5,5.2)],'local',[u,v,u+.248,v,u+.248,v+.498,u,v+.498])
+    const n=galerias[k]?.[s<0?0:1][j]??anonimo
+    vitrina([pt(-3.5,0),pt(3.5,0),pt(3.5,5.2),pt(-3.5,5.2)],n)
     for(let i=0;i<4;i++)caja(s*(W-.15),y+2.09,z+i*1.75,i?.12:.32,4.16,i?.048:.32,i?metal:marfil)
     caja(s*(W-.18),y+4.18,z+3.5,.17,.15,7,metal)
     caja(s*(W-.3),y+5.08,z+3.5,.22,.061,7,0xffeb9f)
-    const b=hueco+(mp?0:.85*cos(.9*j))
-    const e=hueco+(mp?0:.85*cos(.9*(j+1)))
+    // El atrio se ensancha junto a la plazoleta y deja ver el frente desde el piso inferior.
+    const radio=i=>hueco+(mp?0:.85*cos(.9*i)+(k?0:min(1,max(0,(i-6)/2))*10))
+    const b=radio(j),e=radio(j+1)
     const borde=(r,h,d=0)=>[s*((r?e:b)+d),y+alto+h,z+7*r]
     for(const [a,f,t] of [[-.54,0,marfil],[-.44,-.39,laton],[.01,.93,0x8cccdc],[.92,1,metal]]){
      const d=f<0?-.015:0
@@ -175,7 +307,7 @@ function galeria(o,mp,W,L){
      for(const n of [1.16,4.14])suelo(s*(d+n),z+i*1.4,y+alto-.55,.19,.19,0xffffdd)
     }
     if(!mp&&j%2===0){
-     const x=s*9.42
+     const x=s*(j===8&&!k?18.72:9.42)
      torno(x,y,z,.48,.48,5.12,0x36343b);torno(x,y,z,.55,.55,.29,acero)
      torno(x,y+4.62,z,.5,.7,.42,0xe1ded8)
      if(!k){sombra(x,z,2.7,2.7);fijo(x,z,1.05,1.05)}
@@ -183,6 +315,31 @@ function galeria(o,mp,W,L){
    }
   }
   caja(0,9.9,s*L,2*W,20,.31,mp?0x493734:0xe7daca)
+  if(!mp&&s===1){
+   // Muro de Éxito y, un piso arriba, la plazoleta de comidas. El número
+   // del local queda independiente de la anchura de su módulo.
+   for(const [k,fila] of muros.entries()){
+    const y=alto*k,z=L-.25
+    for(const [a,b,n] of fila){
+     vitrina([[b,y,z],[a,y,z],[a,y+5.2,z],[b,y+5.2,z]],n)
+     caja(a+.055,y+2.61,z-.03,.11,5.2,.09,metal)
+     if(!k)for(let i=1;i<4;i++)caja(a+(b-a)*i/4,2.08,z-.05,.05,4.12,.09,acero)
+     if(k){
+      caja((a+b)/2,y+.69,z-.32,b-a-.15,1.35,.58,0x583e36)
+      caja((a+b)/2,y+1.39,z-.37,b-a-.04,.095,.71,marfil)
+     }
+    }
+   }
+   for(const y of [alto,2*alto]){
+    caja(0,y-.25,L-2.5,2*W,.49,5,marfil)
+    caja(0,y-.11,L-5.025,2*W,.048,.051,laton)
+    caja(0,y+.94,L-5,33,.08,.08,acero)
+    cara(0x93bec6,[[-16.5,y,L-5],[16.5,y,L-5],[16.5,y+.93,L-5],[-16.5,y+.93,L-5]],'vidrio')
+    for(let i=-8;i<=8;i++)caja(i*2,y+.47,L-5,.07,.94,.07,acero)
+   }
+   continue
+  }
+  if(!mp)panel([[-6,4.32,-L+.28],[6,4.32,-L+.28],[6,7.32,-L+.28],[-6,7.32,-L+.28]],'guia')
   for(let i=-3;i<=3;i++){
    caja(i*2,2.03,s*(L-.21),1.97,4,.13,metal)
    caja(i*2,2.04,s*(L-.29),1.83,3.75,.05,i%2?0x426375:0x71868c)
@@ -206,12 +363,13 @@ function galeria(o,mp,W,L){
   }
  }
  for(const z of [-20,13])for(const y of [5.6,11.2]){
-  caja(0,y-.23,z,15,.46,3.65,marfil)
+  const radio=z>0&&y===5.6?13:7.5
+  caja(0,y-.23,z,radio*2,.46,3.65,marfil)
   for(const s of lados){
    const v=z+s*1.8
-   cara(0x86b4c8,[[-7,y,v],[7,y,v],[7,y+1,v],[-7,y+1,v]],'vidrio')
+   cara(0x86b4c8,[[-radio,y,v],[radio,y,v],[radio,y+1,v],[-radio,y+1,v]],'vidrio')
    caja(0,y+1,v,14,.09,.12,metal)
-   for(let i=-5;i<=5;i++)caja(i*1.32,y+.5,v,.047,1,.053,acero)
+   for(let i=-9;i<=9;i++)if(abs(i*1.32)<radio)caja(i*1.32,y+.5,v,.047,1,.053,acero)
   }
   for(let i=-3;i<=3;i++)suelo(2*i,z,y-.47,.25,.25,nieve)
  }
@@ -224,7 +382,7 @@ function galeria(o,mp,W,L){
  // Dos bandas de peldaños entre el primer paso elevado y la plaza.
  for(const s of lados){
   const x=s*1.08
-  fijo(x,-13,2.15,11.7);sombra(x,-8,3,6)
+  sombra(x,-8,3,6)
   for(let i=0;i<32;i++){
    const z=-7.38-i*.35,y=.1+(i+1)*.172
    caja(x,y-.1,z,1.7,.2,.35,0x555860);caja(x,y+.002,z+.15,1.65,.012,.032,0xf5c33e)

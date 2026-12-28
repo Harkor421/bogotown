@@ -1,0 +1,121 @@
+// Modelos propios del norte. El mapa, las colisiones y la vista lejana
+// siguen utilizando la cartografía del lote. No desplazar el resto de la manzana.
+import {ocupa} from './huellas.js'
+import {villaSantos} from './villaSantos.js'
+import {riomar} from './riomar.js'
+import {corredor} from './corredor.js'
+const {cos,sin,hypot,atan2,floor,abs}=Math
+const paso=[-.5361,.8442]
+const punto=(s,t=0)=>[-3011.0+s*paso[0]+t*paso[1],-1590.25+s*paso[1]-t*paso[0]]
+const eje=atan2(-paso[1],paso[0])
+const palmas=[...[11,19,30,42,51,60,80,93,102].flatMap((s,i)=>[-1,1].map(j=>[...punto(s,j*3.6),.7+.17*cos(s+j+i)])),
+ ...[[-3033,-1586,.98],[-3039,-1577,.75],[-3044,-1569,.84],[-3050,-1560,.77],[-2994,-1562,.89],[-2985,-1562,.92],[-2979,-1559,.84]]]
+function bulevar(d){
+ // Jardín sobre el polígono 405245838. Se reservan la vuelta peatonal
+ // del extremo norte y los cruces bajo el puente sobre la calle 99.
+ const {esfera,caja,tronco,viga}=d
+ for(let j of [-1,1]){
+  for(let s=1;s<113;s+=2){
+   const [x,z]=punto(s,j*4.36)
+   if(s>8&&s<13||s>65&&s<72||s>104)continue
+   caja(x,.021,z,2.025,.232,.19,eje,0xe0daca)
+  }
+  for(let [a,b] of [[1,8],[14,26],[38,48],[55,63],[76,86],[94,103]]){
+   const [x,z]=punto((a+b)*.5,3.37*j)
+   caja(x,.13,z,b-a,.58,1.08,eje,0x507336)
+   if(!d.detalle)continue
+   for(let u=a;u<b;u+=.61){
+    const [m,n]=punto(u,3.4*j)
+    esfera(m,.41,n,.49,.31+.09*cos(u),.48,u%2<1?0x667c28:0x496635)
+    for(let f=0;f<3;f++)esfera(m+.21*sin(u+f*2.4),.66+.09*cos(u),n+.31*cos(u+f*2.4),.113,.121,.113,f===1?0xef6943:0xb82c26)
+   }
+  }
+ }
+ if(!d.detalle)return
+ for(const s of [8.7,34,58,84,108]){
+  const [x,z]=punto(s,s===8.7?-1.96:1.43)
+  tronco(x,3.23,z,.113,.082,6.88,0x27343b)
+  for(const j of [-1,1]){
+   viga(x,5.8,z,x+j*1.7,6.5,z+j*1.06,.046,0x36414a)
+   caja(x+j*1.7,6.49,z+j*1.06,.9,.13,.41,eje+1.57,0x333e45)
+   caja(x+j*1.7,6.411,z+j*1.06,.76,.04,.3,eje+1.57,0xfff6d6)
+  }
+ }
+ for(const [x,z] of [[-3010.52,-1586.24],[-3014.26,-1588.6],[-2997.14,-1585.51],[-2987.6,-1585],[-3020.7,-1605]]){
+  for(let i=0;i<8;i++)tronco(x,.15+.34*i,z,i<2?.128:.078,.076,.344,i%2?0xf3f0e5:0x2c3031)
+  caja(x,2.86,z,.355,.44,.21,eje,0x1d2728)
+ }
+ for(let i=0;i<9;i++){
+  const [x,z]=punto(7.3+i*1.66,-14.63)
+  tronco(x,.33,z,.088,.085,.87,0x36393b)
+  tronco(x,.59,z,.09,.09,.062,0xfff1bc)
+ }
+ // Señal en la intersección con la carrera 53.
+ const [x,z]=punto(2,.6)
+ tronco(x,1.85,z,.065,.065,3.92,0x788386)
+ for(const [i,t] of ['Calle 99','Carrera 53'].entries()){
+  const a=eje+1.571*i
+  caja(x,3.61-.41*i,z,2.25,.38,.097,a,0x236269)
+  d.aviso(x+sin(a)*.06,z+cos(a)*.06,a,t,3.61-.41*i,2.19)
+ }
+}
+const miradores=[
+ {id:'buenavista-99',n:'Buenavista II · Calle 99',dir:'Carrera 53 con calle 99',x:-2998.24,z:-1584.45,a:atan2(-44.1,-6.69),elevacion:-.208,dibujar:bulevar},
+ {id:'pasarela-99',n:'Pasarela de Buenavista',dir:'Calle 99 · Buenavista I y II',x:-3027.13,z:-1571.34,a:atan2(-20.52,-46.85),elevacion:-.146}
+]
+function inscribir(m,k,v){
+ if(!m.has(k))m.set(k,[])
+ m.get(k).push(v)
+}
+function celdas(x,z,r,fn){
+ for(let i=floor((x-r)/256);i<=floor((x+r)/256);i++)
+ for(let j=floor((z-r)/256);j<=floor((z+r)/256);j++)fn(i*1000+j)
+}
+const token=b=>b.osm?'o'+b.osm:b.catastro?'c'+b.catastro+'_'+b.pieza:b.x+'_'+b.z
+export function prepararNorte(red,lotes){
+ const frentes=new Map(),reemplazos=new Map(),vistas=new Map(),solidos=new Map(),norte=new Map()
+ const lotesPorClave=new Map()
+ for(const grupo of [miradores,villaSantos,riomar,corredor]){
+  for(const v of grupo){
+   const q={elevacion:-.194,...v,norte:true,aPie:true,portada:v===grupo[0]}
+   norte.set(q.id,q)
+   if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
+   celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))
+   if(q.huella)celdas(q.x,q.z,260,k=>inscribir(solidos,k,q))
+   for(const [u,w] of q.ocultar||[]){
+    // Un punto interior identifica una pieza, incluso en manzanas partidas
+    // entre celdas y conjuntos con varias torres sobre el mismo predio.
+    const candidatos=[]
+    celdas(u,w,172,k=>{
+     if(!lotesPorClave.has(k))lotesPorClave.set(k,lotes(red.manzanas.get(k)))
+     for(const b of lotesPorClave.get(k))if(b.huella&&ocupa(b.huella,u,w,.024))candidatos.push([k,b])
+    })
+    candidatos.sort(([,a],[,b])=>hypot(u-a.x,w-a.z)-hypot(u-b.x,w-b.z))
+    if(candidatos.length){
+     const [k,b]=candidatos[0]
+     if(!reemplazos.has(k))reemplazos.set(k,new Set)
+     reemplazos.get(k).add(token(b))
+    }
+   }
+  }
+ }
+ for(const q of red.residencias.values())if(q.residencia>=1159178233&&q.residencia<=1159178235)q.accesoPropio=true
+ red.solidosNorte=(x,z,r,y)=>{
+  const a=solidos.get(floor(x/256)*1000+floor(z/256))
+  return !!a&&a.some(q=>y<(q.alto||26)&&ocupa(q.huella,x,z,r))
+ }
+ red.norte=norte;red.frentesNorte=frentes;red.reemplazosNorte=reemplazos
+ red.filtrarNorte=(k,lista)=>lista.filter(b=>!reemplazos.get(k).has(token(b)))
+ red.palmasNorte=palmas
+ red.despejarNorte=(k,x,z)=>{
+  if(abs(x+3042)<48&&abs(z+1542)<69){
+   const u=x+3011,w=z+1590.25
+   if(abs(u*paso[1]-w*paso[0])<7)return true
+  }
+  for(const q of vistas.get(k)||[]){
+   const u=x-q.x,w=z-q.z,v=u*sin(q.a)-w*cos(q.a)
+   if(v> -3&&v<52&&abs(u*cos(q.a)+w*sin(q.a))<2.9+v*.105)return true
+  }
+  return false
+ }
+}

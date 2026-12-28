@@ -1,0 +1,212 @@
+[
+ {
+  "archivo": "obs/2019-09-10-1132.csv.gz",
+  "fecha": "2019-09-10",
+  "rgt": 1132,
+  "granulo": "ATL03_20190910044103_11320401_007_01.h5",
+  "referencia": "G3456822730-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 1,
+  "sha256": "d00a349c353c8543bb3c848b64920e3ef271a8e6f1b6ef6487f305d9083c0998"
+ },
+ {
+  "archivo": "obs/2019-12-10-1132.csv.gz",
+  "fecha": "2019-12-10",
+  "rgt": 1132,
+  "granulo": "ATL03_20191210002051_11320501_007_01.h5",
+  "referencia": "G3459151677-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 18779,
+  "sha256": "0795410c072662fe34ef88c0d36f6847aca8afb3f446b0fced9b2dd9372e5804"
+ },
+ {
+  "archivo": "obs/2020-08-05-621.csv.gz",
+  "fecha": "2020-08-05",
+  "rgt": 621,
+  "granulo": "ATL03_20200805005812_06210807_007_01.h5",
+  "referencia": "G3468131862-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 5,
+  "sha256": "451cf52e3585cda3e243bc081f1ef55a068c11ca041f2a4ed50a249573b7b047"
+ },
+ {
+  "archivo": "obs/2022-06-05-1132.csv.gz",
+  "fecha": "2022-06-05",
+  "rgt": 1132,
+  "granulo": "ATL03_20220605045925_11321501_007_01.h5",
+  "referencia": "G3491541257-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 18419,
+  "sha256": "776e48ebdfc3f6fbaba3432548109d5dbac9873d118fe6de3f9d51006262de09"
+ },
+ {
+  "archivo": "obs/2023-03-04-1132.csv.gz",
+  "fecha": "2023-03-04",
+  "rgt": 1132,
+  "granulo": "ATL03_20230304155854_11321801_007_01.h5",
+  "referencia": "G3499928592-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 218,
+  "sha256": "16a2c6808bede720d7abbf71f7c10785746f2b32d65ee53f12ce5068109822ac"
+ },
+ {
+  "archivo": "obs/2023-07-30-621.csv.gz",
+  "fecha": "2023-07-30",
+  "rgt": 621,
+  "granulo": "ATL03_20230730205544_06212007_007_01.h5",
+  "referencia": "G3503630271-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 0,
+  "sha256": "857fc5e3a209a87fe475abb8a8fe3568d4d1c3b7b6044e6bba269dcb17d44fe5"
+ },
+ {
+  "archivo": "obs/2025-10-25-621.csv.gz",
+  "fecha": "2025-10-25",
+  "rgt": 621,
+  "granulo": "ATL03_20251025055142_06212907_007_01.h5",
+  "referencia": "G3984732209-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 17745,
+  "sha256": "53a88a122297052eaedfaabd52fe4d7ed26a855d8503dc9921a8f14c95e4ea62"
+ },
+ {
+  "archivo": "obs/2026-07-29-690.csv.gz",
+  "fecha": "2026-07-29",
+  "rgt": 690,
+  "granulo": "ATL03_20260729043741_06903201_007_01.h5",
+  "referencia": "G4408597508-NSIDC_CPRD",
+  "bbox": [
+   -74.836,
+   -74.803,
+   10.974,
+   11.016
+  ],
+  "fotones": 3503,
+  "sha256": "fc0bc071510e111a163d6783d86d81b6722fc8d9959acd2e3a173e4a896f20d6"
+ },
+ {
+  "archivo": "control/2020-02-05-621.csv.gz",
+  "fecha": "2020-02-05",
+  "rgt": 621,
+  "granulo": "ATL03_20200205093837_06210607_007_01.h5",
+  "referencia": "G3461245035-NSIDC_CPRD",
+  "bbox": [
+   -74.832,
+   -74.827,
+   11.006,
+   11.014
+  ],
+  "fotones": 617,
+  "sha256": "afb24c2409304c4cac797bab30b2e51443350af489e03473308e96f659efefcb"
+ },
+ {
+  "archivo": "control/2021-02-07-690.csv.gz",
+  "fecha": "2021-02-07",
+  "rgt": 690,
+  "granulo": "ATL03_20210207040354_06901001_007_01.h5",
+  "referencia": "G3472129917-NSIDC_CPRD",
+  "bbox": [
+   -74.832,
+   -74.827,
+   11.006,
+   11.014
+  ],
+  "fotones": 0,
+  "sha256": "857fc5e3a209a87fe475abb8a8fe3568d4d1c3b7b6044e6bba269dcb17d44fe5"
+ },
+ {
+  "archivo": "control/2021-11-06-690.csv.gz",
+  "fecha": "2021-11-06",
+  "rgt": 690,
+  "granulo": "ATL03_20211106150336_06901301_007_01.h5",
+  "referencia": "G3483962000-NSIDC_CPRD",
+  "bbox": [
+   -74.832,
+   -74.827,
+   11.006,
+   11.014
+  ],
+  "fotones": 0,
+  "sha256": "857fc5e3a209a87fe475abb8a8fe3568d4d1c3b7b6044e6bba269dcb17d44fe5"
+ },
+ {
+  "archivo": "control/2022-01-31-621.csv.gz",
+  "fecha": "2022-01-31",
+  "rgt": 621,
+  "granulo": "ATL03_20220131225727_06211407_007_01.h5",
+  "referencia": "G3486945794-NSIDC_CPRD",
+  "bbox": [
+   -74.832,
+   -74.827,
+   11.006,
+   11.014
+  ],
+  "fotones": 0,
+  "sha256": "857fc5e3a209a87fe475abb8a8fe3568d4d1c3b7b6044e6bba269dcb17d44fe5"
+ },
+ {
+  "archivo": "control/2022-10-31-621.csv.gz",
+  "fecha": "2022-10-31",
+  "rgt": 621,
+  "granulo": "ATL03_20221031095704_06211707_007_01.h5",
+  "referencia": "G3496687276-NSIDC_CPRD",
+  "bbox": [
+   -74.832,
+   -74.827,
+   11.006,
+   11.014
+  ],
+  "fotones": 0,
+  "sha256": "857fc5e3a209a87fe475abb8a8fe3568d4d1c3b7b6044e6bba269dcb17d44fe5"
+ },
+ {
+  "archivo": "control/2024-10-31-690.csv.gz",
+  "fecha": "2024-10-31",
+  "rgt": 690,
+  "granulo": "ATL03_20241031105934_06902501_007_01.h5",
+  "referencia": "G3514599946-NSIDC_CPRD",
+  "bbox": [
+   -74.832,
+   -74.827,
+   11.006,
+   11.014
+  ],
+  "fotones": 0,
+  "sha256": "857fc5e3a209a87fe475abb8a8fe3568d4d1c3b7b6044e6bba269dcb17d44fe5"
+ }
+]

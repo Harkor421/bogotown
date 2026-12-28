@@ -1,0 +1,41 @@
+{
+  "sha256_huellas_sin_comprimir": "ad7a0d1d895f15078ed12c3e9b16fb80135fc186b4eddd68703e3aec6766d463",
+  "huellas_juego": 369386,
+  "segmentos_viales": 123191,
+  "sha256_extracto": "b55523074295c429bf174568bda3b0ff52868cf7694dbcb346d48de1e1f92afb",
+  "piscinas_osm": 433,
+  "capa_310": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310",
+  "sha256_310": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+  "sha256_complemento": "55e07d2a2be65c6934f729d581a3ab539d6d694e4aaed691ad1f40b9da3717fa",
+  "edificios_primer_complemento": 2416,
+  "candidatas_2_o_mas_pisos": 45799,
+  "separadas_edificios": 614,
+  "separadas_vias": 479,
+  "separadas_obstaculos": 212,
+  "contorno_delimitado": 170,
+  "capa_305": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+  "sha256_305": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+  "todas_las_plantas_2_hasta_n_contrastadas": 121,
+  "celdas": 22,
+  "volumenes": 86,
+  "objetos_catastro_distintos": 79,
+  "piezas_de_objetos_multiples": 14,
+  "cinco_o_mas_pisos": 78,
+  "pisos": {
+    "2": 5,
+    "4": 3,
+    "5": 66,
+    "8": 6,
+    "12": 3,
+    "16": 2,
+    "17": 1
+  },
+  "intervalo_areas_m2": [
+    58.25,
+    175.38,
+    820.22
+  ],
+  "sha256_json": "e0aad74d5098fc8aa227ac7a18cbef60cfc67c71a091e15b66f4786e82a7ec30",
+  "licencia": "Gerencia de Gestión Catastral de Barranquilla · CC BY-SA 4.0. Comparación espacial con cartografía de © colaboradores de OpenStreetMap, ODbL.",
+  "alcance": "Piezas de la capa 310, contrastadas individualmente con las plantas de la capa 305. Se excluye el complejo 40423. Las alturas métricas y las fachadas son aproximadas."
+}

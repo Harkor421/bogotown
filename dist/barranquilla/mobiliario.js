@@ -1,3 +1,10 @@
+import {andenesRotos,tramoRoto} from './andenesRotos.js'
+import {drenajes} from './drenajes.js'
+import {fisuras} from './fisuras.js'
+import {senalesDano} from './pavimento.js'
+import {tipoPalma,paraderos,rotulosParada} from './paraderos.js'
+import {entradas} from './aceras.js'
+import {ocupa} from './huellas.js'
 // Mobiliario y vegetación del Caribe. Todo se construye localmente, en metros.
 import * as T from '../three.module.min.js'
 import {lugares,lotes} from './geografia.js'
@@ -6,6 +13,7 @@ const vuelta=2*PI
 function azar(sem){
  return ()=>((sem=Math.imul(sem,1664525)+1013904223|0)>>>0)/4294967296
 }
+import {cota,apoyarMalla} from './terreno.js'
 function lienzo(w,h){
  const e=document.createElement('canvas');e.width=w;e.height=h
  return e.getContext('2d')
@@ -248,7 +256,7 @@ function limites(red,i,j,lista,calles){
   for(const b of ed){
    const c=cos(b.a),s=sin(b.a),u=(abs(c)*b.w+abs(s)*b.d)*.5+3.2,v=(abs(s)*b.w+abs(c)*b.d)*.5+3.2
    if(b.x+u<X||b.x-u>X+256||b.z+v<Z||b.z-v>Z+256)continue
-   colocar(b.x-u,b.z-v,b.x+u,b.z+v,{x:b.x,z:b.z,w:b.w*.5,d:b.d*.5,c,s})
+   colocar(b.x-u,b.z-v,b.x+u,b.z+v,{x:b.x,z:b.z,w:b.w*.5,d:b.d*.5,c,s,huella:b.huella})
   }
  }
  edificios(lista)
@@ -267,7 +275,7 @@ function limites(red,i,j,lista,calles){
     if(a*a+b*b<(s.an*.5+r)**2)return false
    }else if(!soloCalle){
     const u=x-s.x,v=z-s.z
-    if(abs(u*s.c-v*s.s)<s.w+r && abs(u*s.s+v*s.c)<s.d+r)return false
+    if(s.huella?ocupa(s.huella,x,z,r):abs(u*s.c-v*s.s)<s.w+r && abs(u*s.s+v*s.c)<s.d+r)return false
    }
   }
   if(soloCalle)return true
@@ -294,6 +302,7 @@ function mancha(){
 
 export function mobiliario(red){
  const tiempo={value:0}
+ let placaBus
  const hojas=new T.MeshLambertMaterial({map:atlas(),vertexColors:true,side:T.DoubleSide,alphaTest:.36})
  hojas.onBeforeCompile=s=>{
   s.uniforms.brisaTiempo=tiempo
@@ -343,6 +352,11 @@ export function mobiliario(red){
   const calles=red.calles.get(k)||[],puntos=red.uniones.get(k)||[]
   const libre=limites(red,i,j,lista,calles)
   const m=lote(),placas=lote(),lamparas=lote(),senales=lote()
+  entradas(m,lista,red)
+  senalesDano(m,i,j)
+  andenesRotos(m,i,j)
+  drenajes(m,i,j)
+  fisuras(m,i,j)
   const inst={palma:[],arbol:[],jardin:[],sombra:[],halo:[]},usados=[]
   const r=azar(k^89437)
   function colocar(tipo,x,y,z,w,h,d,a=0,c=0xffffff){
@@ -355,9 +369,19 @@ export function mobiliario(red){
    usados.push([x,z,radio]);return true
   }
   function plantar(x,z,palmera,alto=1,anden=false){
+   // Dejar despejadas las tomas y las líneas de árboles diseñadas a mano.
+   if(red.despejarNorte?.(k,x,z))return
+   // Portería vehicular y peatonal de Firenze.
+   if(x> -3870&&x< -3858&&z>86&&z<94)return
    if(inst.palma.length+inst.arbol.length>=90)return
+   // Paso peatonal frente a la escalera del Banco de la República.
+   if(x>1617&&x<1668&&z>1408&&z<1431)return
    // Mantén despejado el eje de la entrada al Hotel El Prado.
    if(abs(x-8)<6&&z>170&&z<205)return
+   // En la cuadra de Barahona hay jardineras bajas bajo los balcones.
+   if(abs(x+486.6)<14&&abs(z-357.15)<15&&abs((z-357.15)*.866-(x+486.6)*.50-3)<3)return
+   // Acceso de Miramar desde la glorieta de la Transversal 44.
+   if(x> -3829&&x< -3795&&z> -348+(x+3796)*1.38&&z< -338+(x+3796)*.23)return
    // Franjas de acceso de la 51B y la 53. Dejamos las palmas laterales.
    if(x< -2391&&x> -2459&&abs(z+904)<10)return
    if(z> -1656&&z< -1571&&abs(x+3002-(z+1642)*.38)<10)return
@@ -376,6 +400,15 @@ export function mobiliario(red){
     sombra(x,z,1.5,1.5,.131)
    }
   }
+  if(i===6&&j===5){
+   plantar(1604,1428,true,.75,true)
+   plantar(1610.3,1426.5,true,.84,true)
+  }
+  // Palmas de la acera de Parque Alegra. Se omiten donde hay una calzada o una entrada.
+  if(i===6||i===7)if(j===23||j===24)for(const u of [12,29,58,72,110,128,151,170,188]){
+   const x=1760.2+.2904*u-.9569*6.5,z=6030.7+.9569*u+.2904*6.5
+   if(x>=X&&x<X+256&&z>=Z&&z<Z+256)plantar(x,z,true,.94,true)
+  }
   function jardin(x,z,dx,dz){
    if(!reservar(x,z,1.82,.76))return
    if(!libre(x+dx*1.63,z+dz*1.63,.53)||!libre(x-dx*1.63,z-dz*1.63,.53)){
@@ -385,6 +418,8 @@ export function mobiliario(red){
    sombra(x,z,4.74,2.2,.111,Math.atan2(-dz,dx))
   }
   function farol(x,z,ux,uz,grande){
+   // El poste decorativo de la esquina de la 50 quedaba en mitad del frente de Checho.
+   if(x>1191&&x<1217&&z>991&&z<1026)return
    if(!reservar(x,z,1.12,.4))return
    const h=grande?8.2:5.45,l=grande?2.48:1.31
    m.caja(x,.07,z,.39,.24,.39,0x837e70)
@@ -434,7 +469,7 @@ export function mobiliario(red){
    const n=max(1,Math.ceil(l/3.14)),paso=l/n
    for(let b=max(0,floor(ini/paso));b<min(n,Math.ceil(fin/paso));b++){
     const t=paso*(b+.5),x=a.x+dx*t+ux*(an+1.39),z=a.z+dz*t+uz*(an+1.39)
-    if(!libre(x,z,1.05,s,true))continue
+    if(!libre(x,z,1.05,s,true)||tramoRoto(s.id,lado,b))continue
     const w=paso-.025,d=2.21
     const C=[0xcac1b4,0xccc5b8,0xd5cbbd,0xd2c6b6][(s.id+b)&3]
     const x0=x-dx*w*.5,z0=z-dz*w*.5,x1=x+dx*w*.5,z1=z+dz*w*.5
@@ -445,6 +480,12 @@ export function mobiliario(red){
     m.cuadro(A,B,[B[0],0,B[2]],[A[0],0,A[2]],color)
     m.cuadro(A,B,[B[0]+ux*.22,.082,B[2]+uz*.22],[A[0]+ux*.22,.082,A[2]+uz*.22],color)
    }
+  }
+  // Jardín de la calle 99 y palmas junto a la entrada de Buenavista.
+  for(const [x,z,h] of red.palmasNorte||[])if(x>=X&&x<X+256&&z>=Z&&z<Z+256){
+   colocar('palma',x,0,z,.83,h,.83,x*3.46)
+   sombra(x,z,3.6,2.63,.117,x)
+   usados.push([x,z,2.5])
   }
   // La Circunvalar llega en curva, no en línea recta. Enmarcar la vista del taxi.
   if(abs(X+3435)<520&&abs(Z+3668)<520){
@@ -478,9 +519,11 @@ export function mobiliario(red){
     }
    }
   }
-  for(const [tipo,x,z] of puntos)if(tipo==='arbol')plantar(x,z,r()<.62,1)
+  const placasBus=lote()
+  paraderos(k,red,libre,reservar,m,placasBus,sombra)
+  for(const [tipo,x,z] of puntos)if(tipo==='arbol')plantar(x,z,tipoPalma(x,z,r()<.62),1)
   for(const s of calles){
-   if(s.clase<2||s.clase>4||s.flags&2||s.l<2)continue
+   if((s.privado||s.interno||s.peatonal)&&!s.soloBus||s.clase<2||s.clase>4||s.flags&2||s.l<2)continue
    const {a,dx,dz,l}=s,principal=s.clase>=3
    const glorieta=s.flags&4
    if(l>2.75){anden(s,1);anden(s,-1)}
@@ -516,15 +559,26 @@ export function mobiliario(red){
     let dentro=false
     for(let a=0,b=p.length-2;a<p.length;b=a,a+=2)
      if((p[a+1]>z)!==(p[b+1]>z)&&x<(p[b]-p[a])*(z-p[a+1])/(p[b+1]-p[a+1])+p[a])dentro=!dentro
-    if(dentro)plantar(x,z,r()<.32,.95)
+    // Conservar libre el paso y la tarima de la plaza frente al Museo del Caribe.
+    // Este filtro solo rige para la vegetación generada sin ubicación documentada.
+    if(x>2360&&x<2410&&z>1497&&z<1545){
+     const u=(x-2358.7)*.18304-(z-1515.9)*.9831,v=(x-2358.7)*.9831+(z-1515.9)*.18304
+     if(u> -17&&u<16.5&&v>7&&v<45)continue
+    }
+    if(dentro&&!red.sectores?.en(x,z,true)?.propio)plantar(x,z,r()<.32,.95)
    }
   }
   function agregar(geo,mat,nombre,sombra=true){
    if(!geo)return
-   const mesh=new T.Mesh(geo,mat)
+   const mesh=new T.Mesh(apoyarMalla(geo),mat)
    mesh.name=nombre;mesh.castShadow=sombra;mesh.receiveShadow=sombra;grupo.add(mesh)
   }
   agregar(m.terminar(),materiales.piedra,'Andenes y postes')
+  const geoBus=placasBus.terminar()
+  if(geoBus){
+   placaBus??=new T.MeshLambertMaterial({map:textura(rotulosParada(lienzo(1,1))),side:T.DoubleSide})
+   agregar(geoBus,placaBus,'Paraderos · nombres y referencias',false)
+  }
   agregar(placas.terminar(),materiales.panel,'Señales')
   agregar(lamparas.terminar(),materiales.led,'Luminarias',false)
   agregar(senales.terminar(),materiales.semaforo,'Semáforos',false)
@@ -535,7 +589,7 @@ export function mobiliario(red){
    malla.name=tipo;malla.userData.compartida=true
    malla.castShadow=malla.receiveShadow=!!especies[tipo]
    lista.forEach(([x,y,z,w,h,d,a,c],n)=>{
-    matriz.makeRotationY(a).scale(escala.set(w,h,d)).setPosition(x,y,z)
+    matriz.makeRotationY(a).scale(escala.set(w,h,d)).setPosition(x,y+cota(x,z),z)
     malla.setMatrixAt(n,matriz);if(mat===hojas)malla.setColorAt(n,color.setHex(c))
    })
    grupo.add(malla)

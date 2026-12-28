@@ -1,0 +1,13 @@
+{
+  "registros": 492320,
+  "incompletos": 4124,
+  "agrupadas": 42909,
+  "claves_ambiguas": 16272,
+  "claves_distintas": 212445,
+  "fuera_del_distrito": 1321,
+  "en_distrito": 194852,
+  "confirmadas_con_eje": 164753,
+  "ejes_con_numeracion": 956,
+  "a_15m": 156995,
+  "sur": 11752
+}

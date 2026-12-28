@@ -1,0 +1,190 @@
+﻿fila_pot,barrio,localidad,pieza_urbana,volumenes,con_pisos_referencia,solo_metros_osm,con_pisos_o_metros,sin_pisos_ni_metros,osm_metros,osm_pisos,catastro_pisos,catastro_cruce,catastro_area,catastro_inferencia,catastro_nucleo,catastro_secuencia,patrimonio,catastro_altos,porteria_firenze,plaza_miramar,catastro_local,catastro_margen,catastro_miramar,fotos_y_plantas,contraste_miramar,diseno_aproximado,tipo_y_tamano
+4,20 DE JULIO,Metropolitana,Suroccidental 1,938,755,0,755,183,0,0,12,31,630,44,12,6,0,0,0,0,2,18,0,0,0,0,183
+3,7 DE ABRIL,Metropolitana,Suroccidental 1,5683,4437,0,4437,1246,0,0,62,189,3290,654,95,22,0,0,0,0,30,95,0,0,0,0,1246
+53,7 DE AGOSTO,Suroccidente,Suroccidental 2,852,613,0,613,239,0,0,0,14,446,92,23,3,0,0,0,0,10,25,0,0,0,0,239
+67,ALFONSO LOPEZ,Suroccidente,"Centro - Carrera 38, Suroriental",1115,743,0,743,372,0,0,7,24,594,87,9,6,0,0,0,0,5,11,0,0,0,0,372
+129,ALTAMIRA,Riomar,Riomar,100,46,0,46,54,0,4,3,17,12,6,0,4,0,0,0,0,0,0,0,0,0,0,54
+132,ALTO PRADO,Norte - Centro Historico,Prado Norte,1194,559,0,559,635,5,134,51,114,142,67,4,39,0,1,0,0,0,1,0,0,0,1,635
+142,ALTOS DE RIOMAR,Riomar,Riomar,612,317,0,317,295,0,5,18,72,173,22,2,24,0,1,0,0,0,0,0,0,0,0,295
+143,ALTOS DEL LIMON,Riomar,Riomar,274,155,0,155,119,1,6,9,49,73,2,0,15,0,0,0,0,0,0,0,0,0,1,118
+119,AMERICA,Norte - Centro Historico,Prado Norte,147,89,0,89,58,0,0,3,13,57,14,0,2,0,0,0,0,0,0,0,0,0,0,58
+140,ANDALUCIA,Riomar,Riomar,381,202,0,202,179,0,2,12,41,126,6,0,13,0,0,0,0,2,0,0,0,0,0,179
+70,ATLANTICO,Suroriental,Suroriental,739,429,0,429,310,1,0,5,18,332,65,3,1,0,0,0,0,0,4,0,0,0,0,310
+106,BARLOVENTO,Norte - Centro Historico,Ribera Occidental,329,211,0,211,118,0,0,2,18,169,14,5,1,0,0,0,0,0,1,0,0,0,1,118
+113,BARRIO ABAJO,Norte - Centro Historico,Centro Metropolitano,2462,1353,0,1353,1109,0,0,10,116,951,213,20,16,0,0,0,0,1,5,0,0,0,26,1104
+5,BELLA ARENA,Suroriental,Suroriental,616,513,0,513,103,0,0,4,69,281,106,6,23,0,0,0,0,22,2,0,0,0,0,103
+186,BELLAVISTA,Norte - Centro Historico,Prado Norte,572,342,0,342,230,0,2,9,24,250,49,2,4,0,0,0,0,0,2,0,0,0,0,230
+110,BERNARDO HOYOS,Suroccidente,Suroccidental 2,241,191,0,191,50,0,0,0,8,165,4,3,3,0,0,0,0,4,4,0,0,0,0,50
+108,BETANIA,Norte - Centro Historico,Centro - Carrera 38,419,311,0,311,108,0,7,2,47,214,34,0,4,0,0,0,0,2,0,0,0,0,1,108
+116,BOSTON,Norte - Centro Historico,Prado Norte,2978,1729,0,1729,1249,0,3,13,116,1222,315,22,20,0,0,0,0,5,13,0,0,0,0,1249
+51,BOYACA,Suroriental,Suroriental,420,268,0,268,152,0,0,11,22,199,27,1,2,0,0,0,0,6,0,0,0,0,0,152
+181,BUENA ESPERANZA,Suroccidente,Centro - Carrera 38,1527,1116,0,1116,411,0,0,6,91,827,147,13,7,0,0,0,0,8,17,0,0,0,0,411
+141,BUENAVISTA,Riomar,Riomar,204,125,0,125,79,0,4,2,34,83,0,0,2,0,0,0,0,0,0,0,0,0,0,79
+16,BUENOS AIRES,Metropolitana,"Suroccidental 1, Suroriental",1057,880,0,880,177,0,0,8,179,613,42,13,16,0,0,0,0,4,5,0,0,0,0,177
+24,CALIFORNIA,Suroccidente,Suroccidental 2,333,289,0,289,44,0,0,0,35,239,4,3,6,0,0,0,0,2,0,0,0,0,0,44
+112,CAMPO ALEGRE,Norte - Centro Historico,Riomar,1068,659,0,659,409,0,0,42,53,539,16,3,5,0,0,0,0,1,0,0,0,0,0,409
+82,CARLOS MEISEL,Suroccidente,Suroccidental 2,1506,942,0,942,564,0,0,8,32,719,109,34,1,0,0,0,0,4,35,0,0,0,0,564
+15,CARRIZAL,Metropolitana,Suroccidental 1,4891,3877,0,3877,1014,0,0,63,599,2833,212,90,28,0,0,0,0,11,41,0,0,0,0,1014
+47,CENTRO,Norte - Centro Historico,"Centro Metropolitano, Ribera Occidental",1394,535,0,535,859,0,19,16,98,270,90,3,34,0,0,0,0,3,1,0,0,0,1,859
+56,CEVILLAR,Metropolitana,Centro - Carrera 38,1543,1060,0,1060,483,0,0,4,101,824,102,8,10,0,0,0,0,7,4,0,0,0,0,483
+94,CHIQUINQUIRA,Suroriental,Centro Metropolitano,2796,1781,0,1781,1015,0,1,20,96,1311,273,38,10,0,0,0,0,10,22,0,0,0,0,1015
+179,CIUDAD JARDIN,Norte - Centro Historico,Riomar,2568,1454,0,1454,1114,0,44,10,194,978,171,8,27,0,0,0,0,18,4,0,0,0,0,1114
+65,CIUDAD MODESTO,Suroccidente,Suroccidental 2,1777,1331,0,1331,446,0,0,16,50,953,214,50,5,0,0,0,0,7,36,0,0,0,0,446
+189,CIUDADELA 20 DE JULIO,Metropolitana,"Suroccidental 1, Suroriental",7170,6005,0,6005,1165,0,0,19,667,4187,907,63,73,0,0,0,0,71,18,0,0,0,1,1164
+72,CIUDADELA DE LA SALUD,Suroccidente,Centro - Carrera 38,156,84,0,84,72,0,0,0,5,72,2,3,1,0,0,0,0,0,1,0,0,0,0,72
+96,COLINA CAMPESTRE,Suroccidente,Suroccidental 2,221,134,0,134,87,0,0,4,9,111,0,1,3,0,6,0,0,0,0,0,0,0,0,87
+118,COLOMBIA,Norte - Centro Historico,Prado Norte,1344,659,0,659,685,0,8,18,81,346,168,11,20,0,0,0,0,2,5,0,0,0,2,683
+23,CORDIALIDAD,Suroccidente,Suroccidental 2,1007,828,0,828,179,0,0,7,74,697,23,11,9,0,0,0,0,1,6,0,0,0,0,179
+168,CORREGIMIENTO JUAN MINA,,,18,13,0,13,5,0,0,1,1,10,0,1,0,0,0,0,0,0,0,0,0,0,0,5
+167,CORREGIMIENTO LA PLAYA,,,6260,4344,0,4344,1916,0,10,95,224,3312,497,106,18,0,0,0,0,7,75,0,0,0,0,1916
+172,CUCHILLA DE VILLATE,Suroccidente,Suroccidental 2,932,453,0,453,479,0,0,14,10,233,134,30,0,0,0,0,0,1,31,0,0,0,0,479
+55,EL BOSQUE,Suroccidente,Suroccidental 2,9882,6705,0,6705,3177,0,0,99,410,5060,751,180,23,0,0,0,0,6,176,0,0,0,0,3177
+36,EL CAMPITO,Suroriental,Suroriental,882,488,0,488,394,0,0,1,24,426,29,0,5,0,0,0,0,0,3,0,0,0,0,394
+68,EL CARMEN,Suroccidente,Centro - Carrera 38,1881,1257,0,1257,624,0,36,11,56,1033,90,7,2,0,0,0,0,14,8,0,0,0,0,624
+150,EL CASTILLO,Norte - Centro Historico,Ribera Occidental,468,259,0,259,209,0,0,3,27,208,14,1,3,0,0,0,0,2,1,0,0,0,0,209
+158,EL EDEN 2000,Suroccidente,Suroccidental 2,505,409,0,409,96,0,0,0,9,352,27,10,1,0,0,0,0,0,10,0,0,0,0,96
+157,EL EDEN I,Suroccidente,Suroccidental 2,218,170,0,170,48,0,0,0,6,135,17,4,8,0,0,0,0,0,0,0,0,0,0,48
+134,EL GOLF,Norte - Centro Historico,Prado Norte,219,117,0,117,102,1,10,2,37,33,17,2,15,0,0,0,0,0,0,0,0,0,0,102
+154,EL GOLFO,Suroccidente,Suroccidental 2,775,527,0,527,248,0,0,2,12,429,36,13,5,0,0,0,0,3,27,0,0,0,0,248
+30,EL LIMONCITO,Riomar,Riomar,605,468,0,468,137,0,1,7,35,385,27,1,7,0,0,0,0,0,5,0,0,0,0,137
+6,EL MILAGRO,Suroriental,Suroriental,493,458,0,458,35,0,0,0,90,332,14,0,18,0,0,0,0,4,0,0,0,0,0,35
+133,EL POBLADO,Riomar,Riomar,467,301,0,301,166,0,8,10,107,146,19,1,9,0,0,0,0,0,0,0,0,0,2,165
+123,EL PORVENIR,Norte - Centro Historico,Prado Norte,1220,690,0,690,530,0,10,21,169,297,158,5,20,0,0,0,0,8,2,0,0,0,0,530
+128,EL PRADO,Norte - Centro Historico,Prado Norte,2118,875,0,875,1243,0,36,40,104,380,272,9,25,0,1,0,0,2,4,0,0,0,2,1243
+60,EL PUEBLO,Suroccidente,Suroccidental 2,1516,1270,0,1270,246,0,0,2,33,665,495,41,4,0,0,0,0,3,27,0,0,0,0,246
+105,EL RECREO,"Norte - Centro Historico, Suroccidente",Centro - Carrera 38,2899,1819,0,1819,1080,0,4,16,236,1235,263,12,36,0,0,0,0,10,7,0,0,0,0,1080
+27,EL ROMANCE,Suroccidente,Suroccidental 2,507,429,0,429,78,0,0,0,31,359,18,2,11,0,0,0,0,7,1,0,0,0,0,78
+104,EL ROSARIO,Norte - Centro Historico,Centro Metropolitano,1735,790,0,790,945,0,3,16,71,454,206,8,20,1,0,0,0,3,8,0,0,0,2,943
+156,EL RUBI,Suroccidente,Suroccidental 2,482,69,0,69,413,0,0,3,11,47,4,0,3,0,0,0,0,0,1,0,0,0,0,413
+28,EL SANTUARIO,Metropolitana,Suroccidental 1,1953,1632,0,1632,321,0,0,11,260,1181,125,15,17,0,0,0,0,11,12,0,0,0,0,321
+98,EL SILENCIO,Suroccidente,Centro - Carrera 38,1724,1281,0,1281,443,0,0,1,49,1186,19,8,5,0,0,0,0,6,7,0,0,0,0,443
+127,EL TABOR,Norte - Centro Historico,Riomar,424,256,0,256,168,0,8,4,81,151,7,0,5,0,0,0,0,0,0,0,0,0,0,168
+182,EL VALLE,Suroccidente,Centro - Carrera 38,1392,1022,0,1022,370,0,0,11,96,718,154,17,5,0,0,0,0,9,12,0,0,0,0,370
+62,EVARISTO SOURDIS,Suroccidente,Suroccidental 2,4320,3082,0,3082,1238,0,0,24,90,2227,515,110,7,0,0,0,0,13,96,0,0,0,0,1238
+124,GRANADILLO,Norte - Centro Historico,Prado Norte,310,151,0,151,159,0,7,4,66,45,17,3,7,0,1,0,0,1,0,0,0,0,0,159
+40,INDUSTRIAL NORTE,Riomar,Ribera Occidental,482,100,0,100,382,0,7,39,48,0,2,1,2,0,0,0,0,1,0,0,0,0,0,382
+148,INDUSTRIAL VIA 40,Norte - Centro Historico,Ribera Occidental,449,131,0,131,318,0,12,12,43,23,35,0,5,0,0,0,0,0,1,0,0,0,0,318
+165,JOSE ANTONIO GALAN,Suroriental,Suroriental,1480,1193,0,1193,287,0,0,8,77,892,146,19,11,0,0,0,0,31,9,0,0,0,0,287
+90,KALAMARY,Suroccidente,Suroccidental 2,586,424,0,424,162,0,0,1,11,342,30,17,7,0,0,0,0,1,15,0,0,0,0,162
+37,KENNEDY,Metropolitana,Suroccidental 1,1068,845,0,845,223,0,0,3,72,675,67,13,5,0,0,0,0,6,4,0,0,0,0,223
+31,LA ALBORAYA,Suroriental,"Suroccidental 1, Suroriental",1124,896,0,896,228,0,0,3,141,661,58,3,15,0,0,0,0,10,5,0,0,0,0,228
+126,LA CAMPIÑA,Norte - Centro Historico,Riomar,307,170,0,170,137,0,22,3,40,72,19,4,8,0,0,0,0,2,0,0,0,0,0,137
+57,LA CEIBA,Suroccidente,Suroccidental 2,1420,1063,0,1063,357,0,0,6,98,719,197,10,10,0,0,0,0,7,16,0,0,0,0,357
+43,LA CHINITA,Suroriental,Suroriental,2532,1886,0,1886,646,0,0,4,36,1574,210,36,1,0,0,0,0,5,20,0,0,0,0,646
+184,LA CONCEPCION,Norte - Centro Historico,Prado Norte,1084,647,0,647,437,0,17,18,110,442,40,4,13,0,0,0,0,2,1,0,0,0,0,437
+163,LA CUMBRE,Norte - Centro Historico,Riomar,462,312,0,312,150,0,2,8,69,199,24,0,10,0,0,0,0,0,0,0,0,0,0,150
+69,LA ESMERALDA,Suroccidente,Suroccidental 2,3568,1890,0,1890,1678,0,0,79,76,1193,357,96,1,0,0,0,0,3,85,0,0,0,0,1678
+122,LA FLORESTA,Riomar,Riomar,451,375,0,375,76,0,0,1,84,259,16,2,8,0,0,0,0,2,3,0,0,0,0,76
+175,LA FLORIDA,Suroccidente,Centro - Carrera 38,183,123,0,123,60,0,0,0,14,102,5,0,1,0,0,0,0,1,0,0,0,0,0,60
+33,LA GLORIA,Suroccidente,Suroccidental 2,441,348,0,348,93,0,0,0,5,305,16,7,3,0,0,0,0,2,10,0,0,0,0,93
+84,LA LIBERTAD,Suroccidente,Suroccidental 2,241,184,0,184,57,0,0,1,8,135,29,1,2,0,0,0,0,6,2,0,0,0,0,57
+54,LA LUZ,Suroriental,Suroriental,3656,2629,0,2629,1027,0,0,25,95,1819,566,66,5,0,0,0,0,10,43,0,0,0,0,1027
+19,LA MAGDALENA,Suroriental,Suroriental,1493,1152,0,1152,341,0,0,8,154,832,99,8,23,0,0,0,0,20,8,0,0,0,0,341
+83,LA MANGA,Suroccidente,Suroccidental 2,2254,1422,0,1422,832,0,0,17,66,968,260,57,3,0,0,0,0,7,44,0,0,0,0,832
+71,LA PAZ,Suroccidente,Suroccidental 2,3255,2319,0,2319,936,0,0,29,115,1683,330,65,17,0,0,0,0,15,65,0,0,0,0,936
+97,LA PRADERA,Suroccidente,Suroccidental 2,4375,2752,0,2752,1623,0,1,31,143,2124,268,58,47,0,0,0,0,9,71,0,0,0,0,1623
+46,LA SIERRA,Metropolitana,Suroccidental 1,1335,921,0,921,414,0,0,9,73,734,64,13,7,0,0,0,0,11,10,0,0,0,0,414
+41,LA SIERRITA,Metropolitana,Suroccidental 1,3037,2230,0,2230,807,0,0,20,105,1760,235,60,7,0,0,0,0,5,38,0,0,0,0,807
+44,LA UNION,Suroriental,Suroriental,1158,746,0,746,412,0,0,6,62,576,70,9,17,0,0,0,0,5,1,0,0,0,0,412
+45,LA VICTORIA,Suroriental,"Centro - Carrera 38, Suroriental",2193,1644,0,1644,549,0,0,9,156,1280,147,13,11,0,0,0,0,22,6,0,0,0,0,549
+22,LAS AMERICAS,Metropolitana,Suroccidental 1,3430,2435,0,2435,995,0,0,71,101,1853,251,88,2,0,0,0,0,5,64,0,0,0,0,995
+188,LAS CAYENAS,Metropolitana,Suroccidental 1,133,79,0,79,54,0,0,28,2,0,48,0,1,0,0,0,0,0,0,0,0,0,0,54
+177,LAS COLINAS,Suroccidente,Centro - Carrera 38,258,156,0,156,102,0,0,2,8,121,14,3,0,0,0,0,0,5,3,0,0,0,0,102
+109,LAS DELICIAS,Norte - Centro Historico,Centro - Carrera 38,1631,1002,0,1002,629,0,4,50,157,661,110,7,12,0,0,0,0,0,1,0,0,0,1,628
+13,LAS DUNAS,Suroriental,Suroriental,244,161,0,161,83,0,0,0,6,125,21,0,2,0,0,0,0,5,2,0,0,0,0,83
+100,LAS ESTRELLAS,Suroccidente,Suroccidental 2,684,443,0,443,241,0,0,17,33,327,47,4,6,0,0,0,0,6,3,0,0,0,0,241
+146,LAS FLORES,Riomar,Ribera Occidental,1575,1111,0,1111,464,1,48,41,56,831,75,23,2,0,0,0,0,1,33,0,0,0,0,464
+11,LAS GARDENIAS,Metropolitana,Suroccidental 1,146,80,0,80,66,0,0,47,9,0,10,1,11,0,0,0,0,0,2,0,0,0,0,66
+1,LAS GRANJAS,Metropolitana,Suroccidental 1,286,142,0,142,144,0,0,15,9,85,23,4,5,0,0,0,0,0,1,0,0,0,0,144
+48,LAS MALVINAS,Suroccidente,Suroccidental 2,3880,3146,0,3146,734,0,1,34,174,2574,198,76,16,0,0,0,0,4,69,0,0,0,0,734
+107,LAS MERCEDES,Norte - Centro Historico,Centro - Carrera 38,278,220,0,220,58,0,0,1,45,128,42,0,2,0,0,0,0,1,1,0,0,0,0,58
+50,LAS NIEVES,Suroriental,Suroriental,4877,3108,0,3108,1769,0,0,32,106,2224,619,46,18,0,0,0,0,16,47,0,0,0,0,1769
+35,LAS PALMAS,Suroriental,Suroriental,1874,1482,0,1482,392,0,0,15,204,1072,131,9,15,0,0,0,0,27,9,0,0,0,0,392
+153,LAS PALMERAS,Suroriental,Suroriental,666,466,0,466,200,0,0,2,31,354,65,1,3,0,0,0,0,10,0,0,0,0,0,200
+176,LAS TERRAZAS,Suroccidente,Suroccidental 2,459,252,0,252,207,0,0,7,6,154,68,9,0,0,0,0,0,0,8,0,0,0,0,207
+49,LAS TRES AVE MARIAS,"Riomar, Norte - Centro Historico",Riomar,631,432,0,432,199,0,0,6,59,334,18,4,1,0,0,0,0,3,7,0,0,0,0,199
+101,LIMON,Suroriental,Suroriental,345,240,0,240,105,0,0,0,9,136,90,0,1,0,0,0,0,4,0,0,0,0,0,105
+59,LIPAYA,Suroccidente,Suroccidental 2,2198,1499,0,1499,699,0,1,15,64,1053,249,49,15,0,0,0,0,5,48,0,0,0,0,699
+74,LOMA FRESCA,Suroccidente,Centro - Carrera 38,443,335,0,335,108,0,0,1,31,244,46,4,3,0,0,0,0,1,5,0,0,0,0,108
+121,LOS ALPES,Norte - Centro Historico,Riomar,487,345,0,345,142,1,10,3,93,227,8,0,2,0,0,0,0,1,0,0,0,0,0,142
+80,LOS ANDES,Suroccidente,Centro - Carrera 38,1090,814,0,814,276,0,0,5,205,483,99,7,10,0,0,0,0,3,2,0,0,0,0,276
+76,LOS ANGELES I,Suroccidente,Suroccidental 2,749,553,0,553,196,0,0,1,9,458,28,17,4,0,0,0,0,4,32,0,0,0,0,196
+61,LOS ANGELES II,Suroccidente,Suroccidental 2,1517,1188,0,1188,329,0,0,6,48,974,33,28,23,0,0,0,0,24,52,0,0,0,0,329
+155,LOS ANGELES III,Suroccidente,Suroccidental 2,896,682,0,682,214,0,0,2,19,608,23,8,5,0,0,0,0,7,10,0,0,0,0,214
+38,LOS CONTINENTES,Metropolitana,Suroccidental 1,673,521,0,521,152,0,0,3,44,431,31,5,1,0,0,0,0,3,3,0,0,0,0,152
+187,LOS GIRASOLES,Metropolitana,Suroccidental 1,1050,873,0,873,177,0,0,2,85,744,11,7,15,0,0,0,0,6,3,0,0,0,0,177
+178,LOS JOBOS,Norte - Centro Historico,Centro - Carrera 38,366,281,0,281,85,0,2,0,36,232,11,0,0,0,0,0,0,0,0,0,0,0,0,85
+7,LOS LAURELES,Suroriental,Suroriental,249,207,0,207,42,0,0,2,26,140,23,2,10,0,0,0,0,4,0,0,0,0,0,42
+114,LOS NOGALES,Norte - Centro Historico,Riomar,900,585,0,585,315,1,0,2,39,480,52,1,3,0,0,0,0,7,0,0,0,0,0,315
+79,LOS OLIVOS I,Suroccidente,Suroccidental 2,2246,1645,0,1645,601,0,0,5,58,1338,153,26,8,0,0,0,0,25,32,0,0,0,0,601
+147,LOS OLIVOS II,Suroccidente,Suroccidental 2,1641,1246,0,1246,395,0,0,17,73,1003,89,22,12,0,0,0,0,10,20,0,0,0,0,395
+81,LOS PINOS,Suroccidente,Centro - Carrera 38,508,373,0,373,135,0,0,4,71,275,14,2,6,0,0,0,0,0,1,0,0,0,0,135
+58,LOS ROSALES,Suroccidente,Suroccidental 2,639,462,0,462,177,0,0,4,13,359,57,13,3,0,0,0,0,1,12,0,0,0,0,177
+52,LOS TRUPILLOS,Suroriental,Suroriental,498,240,0,240,258,0,0,0,16,187,30,3,1,0,0,0,0,0,3,0,0,0,0,258
+93,LUCERO,Suroccidente,Centro - Carrera 38,1810,1179,0,1179,631,0,0,4,82,890,162,11,5,0,0,0,0,8,17,0,0,0,0,631
+92,ME QUEJO,Suroccidente,Suroccidental 2,1753,1069,0,1069,684,0,0,22,29,774,139,54,1,0,0,0,0,2,48,0,0,0,0,684
+103,MERCEDES SUR,Suroccidente,Centro - Carrera 38,295,220,0,220,75,0,0,1,11,185,17,0,1,0,0,0,0,5,0,0,0,0,0,75
+131,MIRAMAR,Norte - Centro Historico,Riomar,397,262,0,262,135,0,29,24,12,142,1,1,18,0,5,1,0,1,0,17,9,1,1,135
+125,MODELO,Norte - Centro Historico,Centro Metropolitano,667,378,0,378,289,0,2,4,29,304,21,4,9,0,0,0,0,3,2,0,0,0,0,289
+120,MONTECRISTO,Norte - Centro Historico,Centro Metropolitano,877,511,0,511,366,0,0,7,27,409,39,8,10,0,0,0,0,3,8,0,0,0,0,366
+64,MONTES,Suroriental,Suroriental,2536,1677,0,1677,859,0,0,24,63,1249,268,42,8,0,0,0,0,6,17,0,0,0,0,859
+73,NUEVA COLOMBIA,Suroccidente,Suroccidental 2,1940,1170,0,1170,770,0,0,18,35,930,106,41,0,0,0,0,0,1,39,0,0,0,0,770
+95,NUEVA GRANADA,Suroccidente,Centro - Carrera 38,911,630,0,630,281,0,0,4,76,453,79,4,5,0,0,0,0,6,3,0,0,0,0,281
+77,NUEVO HORIZONTE,Norte - Centro Historico,Riomar,619,336,0,336,283,0,6,5,51,209,48,6,8,0,0,0,0,1,2,0,0,0,0,283
+102,OLAYA,Suroccidente,Centro - Carrera 38,2619,1768,0,1768,851,0,0,70,169,1244,220,8,21,0,0,0,0,11,13,0,0,0,12,851
+149,PALMAS DEL RIO,Riomar,Riomar,36,0,0,0,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36
+144,PARAISO,Norte - Centro Historico,Prado Norte,1749,1346,0,1346,403,0,6,9,250,962,72,3,31,0,0,0,0,12,1,0,0,0,0,403
+166,PASADENA,Suroriental,Suroriental,312,186,0,186,126,0,0,11,12,131,19,8,1,0,0,0,0,0,4,0,0,0,0,126
+171,PASEO DE LA CASTELLANA,Riomar,Riomar,471,375,0,375,96,0,16,7,51,274,17,9,0,0,0,0,0,0,1,0,0,0,0,96
+89,POR FIN,Suroccidente,Suroccidental 2,2669,1933,0,1933,736,0,0,18,85,1447,236,60,16,0,0,0,0,12,59,0,0,0,0,736
+26,PRIMERO DE MAYO,Suroriental,Ribera Occidental,1105,873,0,873,232,0,0,17,24,655,145,24,0,0,0,0,0,1,7,0,0,0,0,232
+66,PUMAREJO,Suroccidente,Centro - Carrera 38,871,562,0,562,309,0,1,6,39,410,80,8,6,0,0,0,0,3,9,0,0,0,0,309
+78,REBOLO,Suroriental,Suroriental,5841,4023,0,4023,1818,0,7,57,123,2916,740,90,7,0,0,0,0,2,81,0,0,0,0,1818
+136,RIOMAR,Riomar,Riomar,358,176,0,176,182,0,6,14,51,75,8,0,21,0,1,0,0,0,0,0,0,0,0,182
+86,SAN FELIPE,Suroccidente,Centro - Carrera 38,3403,2444,0,2444,959,0,0,9,206,1823,294,24,29,0,0,0,0,33,26,0,0,0,0,959
+185,SAN FRANCISCO,Norte - Centro Historico,Prado Norte,941,640,0,640,301,0,4,9,50,495,58,4,8,0,0,0,0,6,6,0,0,0,0,301
+75,SAN ISIDRO,Suroccidente,Centro - Carrera 38,2265,1449,0,1449,816,0,2,24,62,1112,192,21,3,0,0,0,0,12,21,0,0,0,0,816
+63,SAN JOSE,Suroriental,"Centro - Carrera 38, Suroriental",2973,1838,0,1838,1135,0,0,22,165,1276,299,8,35,0,0,0,0,23,10,0,0,0,0,1135
+17,SAN LUIS,Metropolitana,Suroccidental 1,1162,876,0,876,286,0,0,9,119,685,35,12,8,0,0,0,0,3,5,0,0,0,0,286
+159,SAN MARINO,Riomar,Riomar,224,124,0,124,100,0,0,0,25,98,1,0,0,0,0,0,0,0,0,0,0,0,0,100
+12,SAN NICOLAS,"Suroriente, Metropolitana",Suroriental,553,451,0,451,102,0,0,8,74,316,38,3,7,0,0,0,0,2,3,0,0,0,0,102
+21,SAN PEDRO,Suroccidente,Suroccidental 2,385,341,0,341,44,0,0,1,21,299,6,3,5,0,0,0,0,6,0,0,0,0,0,44
+42,SAN PEDRO ALEJANDRINO,Suroccidente,Suroccidental 2,929,828,0,828,101,0,0,0,76,727,2,1,15,0,0,0,0,5,2,0,0,0,0,101
+88,SAN ROQUE,Suroriental,Centro Metropolitano,4390,2627,0,2627,1763,0,1,75,147,1766,532,43,8,0,0,0,0,6,49,0,0,0,0,1763
+34,SAN SALVADOR,Riomar,Ribera Occidental,772,572,0,572,200,0,1,13,72,454,12,7,8,0,0,0,0,3,2,0,0,0,0,200
+135,SAN VICENTE,Riomar,Riomar,299,142,0,142,157,0,12,13,55,39,10,2,9,0,0,0,0,0,0,0,0,0,2,157
+85,SANTA ANA,Norte - Centro Historico,Prado Norte,487,287,0,287,200,0,2,11,40,201,26,1,4,0,0,0,0,1,1,0,0,0,0,200
+25,SANTA HELENA,Suroriental,Suroriental,254,202,0,202,52,0,0,0,6,155,35,1,0,0,0,0,0,4,0,0,0,0,1,52
+9,SANTA MARIA,Metropolitana,Suroccidental 1,3037,2171,0,2171,866,0,0,28,120,1713,162,79,13,0,0,0,0,12,44,0,0,0,0,866
+117,SANTA MONICA,Riomar,Riomar,103,66,0,66,37,0,5,2,12,44,0,0,3,0,0,0,0,0,0,0,0,0,0,37
+18,SANTO DOMINGO DE GUZMAN,Metropolitana,Suroccidental 1,5358,3825,0,3825,1533,0,0,53,241,2973,364,94,8,0,0,0,0,3,89,0,0,0,0,1533
+91,SANTODOMINGO,Suroccidente,Centro - Carrera 38,630,432,0,432,198,0,0,2,27,321,62,8,1,0,0,0,0,4,7,0,0,0,0,198
+39,SIAPE,Riomar,Ribera Occidental,273,212,0,212,61,0,3,9,44,135,19,0,0,0,0,0,0,1,1,0,0,0,0,61
+180,SIMON BOLIVAR,Suroriental,Suroriental,2876,2125,0,2125,751,0,0,20,160,1642,215,27,20,0,0,0,0,22,19,0,0,0,0,751
+139,SOLAIRE NORTE,Riomar,Riomar,120,95,0,95,25,0,2,0,15,66,10,0,0,0,0,0,0,2,0,0,0,0,0,25
+20,TAYRONA,Suroriental,Suroriental,656,472,0,472,184,0,0,0,25,388,39,1,10,0,0,0,0,7,1,0,0,0,1,184
+164,UNIVERSAL,Suroriental,Suroriental,925,727,0,727,198,0,0,3,45,564,79,9,7,0,0,0,0,16,4,0,0,0,0,198
+10,VILLA BLANCA,"Suroriente, Metropolitana",Suroriental,1174,1021,0,1021,153,0,0,2,232,666,82,3,23,0,0,0,0,10,3,0,0,0,0,153
+145,VILLA CAROLINA,Riomar,Riomar,910,541,0,541,369,0,7,17,54,431,14,3,14,0,0,0,0,0,1,0,0,0,0,369
+130,VILLA COUNTRY,Norte - Centro Historico,Prado Norte,144,54,0,54,90,1,19,4,5,17,1,0,1,0,0,0,0,0,0,0,0,0,6,90
+2,VILLA DEL CARMEN,Suroriental,Suroriental,192,178,0,178,14,0,0,0,56,92,23,0,4,0,0,0,0,1,2,0,0,0,0,14
+137,VILLA DEL ESTE,Riomar,Riomar,93,58,0,58,35,0,10,11,7,13,13,0,4,0,0,0,0,0,0,0,0,0,0,35
+99,VILLA DEL ROSARIO,Suroccidente,Suroccidental 2,781,541,0,541,240,0,1,14,39,366,82,15,0,0,0,0,0,0,24,0,0,0,0,240
+29,VILLA FLOR,Suroccidente,Suroccidental 2,353,314,0,314,39,0,0,0,11,273,17,5,5,0,0,0,0,1,2,0,0,0,0,39
+8,VILLA SAN CARLOS,Metropolitana,Suroccidental 1,794,712,0,712,82,0,0,1,50,611,28,9,6,0,0,0,0,3,4,0,0,0,0,82
+111,VILLA SAN CARLOS II,Suroccidente,Suroccidental 2,93,73,0,73,20,0,0,0,3,61,4,4,0,0,0,0,0,0,1,0,0,0,0,20
+14,VILLA SAN PEDRO II,Metropolitana,Suroccidental 1,630,541,0,541,89,0,0,8,37,458,14,9,7,0,0,0,0,3,5,0,0,0,0,89
+138,VILLA SANTOS,Riomar,Riomar,827,484,0,484,343,0,47,4,73,328,19,1,6,0,0,0,0,0,0,6,0,0,0,343
+170,VILLA SEVILLA,Metropolitana,Suroccidental 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+115,VILLANUEVA,Norte - Centro Historico,Ribera Occidental,1961,466,0,466,1495,0,2,47,48,286,64,11,3,0,0,0,0,0,5,0,0,0,0,1495
+174,VILLAS DE SAN PABLO,,,350,301,0,301,49,0,0,6,8,132,148,5,0,0,0,0,0,2,0,0,0,0,0,49
+183,VILLATE,Suroccidente,Suroccidental 2,896,686,0,686,210,0,0,5,54,505,88,5,5,0,0,0,0,10,14,0,0,0,0,210
+87,ZONA FRANCA,"Suroriente, Norte - Centro Historico",Ribera Occidental,638,143,0,143,495,0,1,33,78,0,27,4,0,0,0,0,0,0,0,0,0,0,0,495
+32,,Suroriental,Ribera Occidental,70,24,0,24,46,0,0,0,10,3,8,3,0,0,0,0,0,0,0,0,0,0,0,46
+151,,Riomar,Riomar,35,6,0,6,29,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29
+152,,Norte - Centro Historico,Ribera Occidental,568,53,0,53,515,0,2,29,12,2,6,1,1,0,0,0,0,0,0,0,0,0,0,515
+160,,,Ribera Occidental,56,18,0,18,38,0,3,6,1,3,4,1,0,0,0,0,0,0,0,0,0,0,0,38
+161,,,,352,129,0,129,223,0,0,27,19,32,43,5,1,0,0,0,0,0,2,0,0,0,0,223
+162,,,,118,25,0,25,93,0,0,16,4,0,5,0,0,0,0,0,0,0,0,0,0,0,0,93
+169,,Norte - Centro Historico,Riomar,31,7,0,7,24,0,0,3,0,0,1,0,0,0,0,0,3,0,0,0,0,0,0,24
+173,,,Riomar,75,34,0,34,41,0,1,17,12,2,1,0,1,0,0,0,0,0,0,0,0,0,0,41

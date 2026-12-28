@@ -15,6 +15,8 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.85;strok
 #hud button,#pad{pointer-events:auto}header,.marca,.botonera,.hora,.redondo,.via,#acciones,#acciones button,kbd,.fila,label,#elegido,#carga,.cortina{display:flex;align-items:center}
 header{position:absolute;left:var(--m);right:var(--m);top:var(--m);justify-content:space-between;gap:12px}
 .sombra{text-shadow:var(--s)}.sombra svg{filter:drop-shadow(0 2px 3px #14263183)}
+#rasante{font:700 12px/1.4 system-ui;color:#e0fff9;text-shadow:0 1px 4px #14132d;margin:4px 0 0 5px;white-space:pre;background:#191931b0;padding:2px 8px;border-radius:6px}
+#hud:has(#encargo:not([hidden])) #rasante{display:none}
 .marca{gap:12px}.marca svg{width:54px;height:54px}.marca strong,.marca span{display:block}
 .marca strong,h1{font-size:clamp(25px,2.65vw,42px);font-weight:950;letter-spacing:-1.6px;line-height:1.08;transform:skewX(-8deg);font-family:'Arial Black',system-ui,sans-serif}
 .marca span{font-size:15px;font-weight:600;letter-spacing:.1px;margin-top:4px}
@@ -221,3 +223,74 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
  #zoom{top:55px}
  .hora{top:49px;right:0;position:absolute}
 }
+
+.enCalle #tactil,.enCalle #acciones,.enCalle #velocimetro,.enCalle #encargo,.enCalle #destino{display:none!important}
+#recorrido{position:absolute;left:50%;transform:translateX(-50%);bottom:max(var(--m),env(safe-area-inset-bottom));pointer-events:auto;width:max-content;max-width:96vw}
+#pasosCalle,#pasosCalle>div:last-child{display:flex;align-items:center;gap:5px}
+#pasosCalle{padding:8px;border-radius:18px;gap:14px}
+#pasosCalle>div:first-child{padding:0 7px;max-width:min(220px,22vw)}
+#tituloCalle{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#recorrido small{display:block;color:#8afbe8;font-size:11px;letter-spacing:.075em;font-weight:700;text-transform:uppercase}
+#pasosCalle button{font-size:21px;padding:0;min-width:42px;height:42px}
+#pasosCalle #abrirFuentes{font-size:14px;color:#23152f;background:var(--t);padding:0 12px}
+#fuentesCalle{padding:15px 18px;border-radius:18px;margin:0 0 9px auto;width:min(355px,93vw);font-size:14px;background:#1d112ff5}
+#posicionCalle{font-size:13px;color:#e1cedf;user-select:text}
+#fuentesCalle a{display:block;padding:11px 0;line-height:1.25}
+#fuentesCalle #enlaceCalle{color:#7cffe0;font-weight:bold;margin-bottom:5px}
+#serieCalle{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+#serieCalle[hidden]{display:none}
+#serieCalle button{min-width:41px;padding:4px 9px;font-size:20px}
+#serieCalle button:disabled{opacity:.35}
+#serieCalle span{font-size:12px}
+#serieCalle b{display:block;color:var(--t)}
+#imagenesCalle{margin-top:8px;overflow-y:auto;max-height:min(230px,31vh);touch-action:pan-y}
+#imagenesCalle a{border-top:1px solid #ffffff29}
+#imagenesCalle a:hover{color:var(--t)}
+#imagenesCalle article{border-top:1px solid #ffffff24;padding:7px 4px 12px 0;color:#c2bdd3;font-size:12px}
+#imagenesCalle article a{border-top:0}
+#imagenesCalle article a:first-child{padding:1px 0 4px;color:white;font-size:14px;font-weight:600}
+#imagenesCalle article a:last-child{display:inline;padding:0;color:var(--t)}
+#imagenesCalle article:has(button) img{max-height:clamp(65px,calc(25vh - 77px),146px)}
+#imagenesCalle img{display:block;margin-bottom:6px;width:100%;height:auto;max-height:23vh;object-fit:contain;border-radius:7px;background:#140d25}
+#imagenesCalle article button{width:100%;padding:7px 8px;margin:0 0 6px;font-size:13px;background:#a7f2d9;color:#241533;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#imagenesCalle small{margin-top:7px}
+@media(max-height:510px){#imagenesCalle{max-height:23vh}#fuentesCalle{padding:6px 11px}#fuentesCalle #enlaceCalle{padding:4px 0}}
+@media(min-width:911px) and (pointer:fine){#fuentesCalle{position:fixed;bottom:76px;left:calc(50% + min(15vw,240px));width:min(32vw,355px)}}
+@media(max-width:910px),(pointer:coarse){
+ .enCalle #radar{display:none}
+ #pasosCalle{flex-direction:column;gap:8px}
+ #pasosCalle>div:first-child{display:flex;gap:10px;align-items:center;max-width:85vw}
+ #pasosCalle small{flex-shrink:0;font-size:10px}
+ #tituloCalle{font-size:14px}
+ #pasosCalle button{min-width:min(11vw,42px)}
+ #pasosCalle #abrirFuentes{padding:0 7px;font-size:13px}
+ #pasosCalle>div:last-child{gap:4px}
+ #imagenesCalle{max-height:25vh}
+ #elegido div{gap:4px}#elegido button{padding:8px 10px}
+}
+
+#cotas{position:absolute;left:13px;top:16px;display:flex;align-items:center;gap:6px}
+#verCotas{display:flex;align-items:center;gap:7px;background:#0c1828ed;font-size:14px;min-height:42px;padding:9px 12px}
+#verCotas[aria-pressed=true]{background:#7bf3db;color:#0c1828}
+#claveCotas{border-radius:12px;background:#0c1828ed;color:white;font:600 12px/1.35 system-ui;padding:6px 12px}
+#claveCotas div{display:flex;align-items:center;gap:6px}
+#claveCotas i{width:73px;height:8px;border-radius:7px;background:linear-gradient(90deg,#205270,#308875,#978e50,#c26550)}
+#claveCotas small{font-size:11px;color:#dfeef3}
+@media(max-width:370px){#claveCotas i{width:42px}#verCotas{padding:8px}}
+
+#filtros{display:flex;align-items:center;gap:5px;margin:9px 0 0;flex-shrink:0}
+#filtros button{font-size:13px;padding:9px 5px;flex:1 1 auto;border-radius:20px;min-width:0}
+#filtros [aria-pressed=true]{background:var(--t);color:#1a112d}
+#contrastar{display:inline-flex;color:#97f5e3;font-size:13px;align-items:center;padding:8px 2px;white-space:nowrap;text-decoration:none}
+#elegido{flex-wrap:wrap;row-gap:3px}
+#elegido strong{flex:1;min-width:100px}
+#resultados{margin-top:6px;overscroll-behavior:contain}
+@media(max-width:680px),(max-height:520px){
+ #lista #buscar{min-height:36px;height:36px;font-size:16px}
+ #filtros{margin-top:5px}
+ #filtros button{font-size:12px;padding:8px 3px}
+ #elegido strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ #elegido div{width:100%;justify-content:center}#elegido div button{flex:1;font-size:13px}
+ #resultados button{padding:8px}
+}
+@media(max-height:500px) and (orientation:landscape){#lista{width:34%;padding:8px}#lista h2,#lista .sub{display:none}#filtros button{font-size:11px}}

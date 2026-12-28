@@ -1,15 +1,31 @@
+import {marcaLocal,acabadoMarca} from './marcas.js'
 // Atrio de Viva. El eje d se mide desde la esquina de la cubierta hacia
 // adentro. Las referencias de las galerías y el comercio están documentadas
 // en work/fuentes-viva.md. Es una reconstrucción visual, no un plano catastral.
 const {sin,cos,hypot,abs,max,min,PI}=Math,TAU=2*PI
 const origenX=-2399,origenZ=-905.9,a=Math.atan2(.969,.247),c=cos(a),s=sin(a)
+// Las posiciones 0–10, 11–19, 20–28 y 29–37 corresponden a los pisos 1–4.
+// El mirador de la segunda claraboya alberga el módulo 302Z. Ver VIVA_PORTAL.md.
 const locales=[
- 'MNG','PILATOS','AMERICAN EAGLE','STIRPE','VÉLEZ',
- 'RAGGED','CHEVIGNON','ARTURO CALLE','AMERICANINO','BATH & BODY WORKS','H&M',
- 'TOTTO','iShop','BUZIOS','adidas','PATPRIMO','SEVEN • SEVEN','MATTELSA','MINISO','DECATHLON',
- 'Lili Pink','FDS','Home Sentry','BODYTECH','Smart Fit','Farmatodo','ROYAL FILMS','éxito','Crepes & Waffles',
- 'SUBWAY','Frisby','IL FORNO','El Corral','KFC','TERIYAKI','Presto','Sr. Wok','PORTHOS'
+ ['110A','Bath & Body Works','#274465','belleza'],['112','VÉLEZ','#3e261d','cuero'],
+ ['114','BOSI','#282326','cuero'],['115','STUDIO F'],['118','H&M','#dfdfd6','ropa','#c22a26'],
+ ['108','Columbia Sportswear','#243754'],['107','PILATOS'],['106','PUNTO BLANCO ATHLETIC'],
+ ['105D','LOTO DEL SUR','#352621','belleza'],['105','adidas'],['101','DECATHLON','#1868a1'],
+ ['225','ARTURO CALLE'],['228','TOTTO','#a6282e','cuero'],['232','CHEVIGNON','#1d2633'],['233','RAGGED'],
+ ['212','LÍNEA ESTÉTICA','#27363b','belleza'],['211','BUZIOS','#0d0f16'],['208','Librería Nacional','#5b2a28','libros'],
+ ['205','LEGO','#b32328','juegos'],['202','Atmos','#443c36'],
+ ['303','Frisby','#ecae14','comida','#aa1327'],['304','BENDITO BURRITO','#a74827','comida'],
+ ['305','MR CHUZZ','#8e2b26','comida'],['305A','Maema','#6b3723','comida'],
+ ['312','MAX GORDOS','#1c3437','comida'],['311','AL CARBÓN','#432925','comida'],
+ ['308','Danny Fast Food','#b52521','comida'],['323','Juan Valdez','#761623','comida'],
+ ['358','Fiorella Pizza','#842025','comida'],
+ ['405','IL FORNO','#45291e','bistró'],['406','EL CORRAL','#31402d','bistró'],
+ ['406A','Benito Juárez','#126457','bistró'],['409A','Crepes & Waffles','#39271b','bistró'],
+ ['415','Heladería Americana','#952123','bistró'],['414','TERIYAKI','#171c21','bistró'],
+ ['413','RAGHBE','#564529','bistró'],['411','Olivia','#314332','bistró'],
+ ['410','BUFFALO GRILL','#4b211e','bistró'],['302Z','McDonald’s','#ad2220','isla']
 ]
+export const comerciosViva=locales.map(([n,nombre])=>[n,nombre])
 const blanco=0xfff8ec,borde=0xded1bd,bronce=0x93724f,negro=0x242120,acero=0x928a7b
 const C=43.2,H=5.52,F=86
 const ovalos=[[C,10.75,13.7],[70.8,5.65,10.76]]
@@ -59,7 +75,33 @@ function texturas(T){
    rect(126,65,69,37,'#ffefce');rect(130,69,61,29,objeto())
    rect(112,90,96,18,fondo);rect(112,90,96,2,'#fff3cc')
    for(const x of [48,217])rect(x,124,57,4,'#f3e5c7')
-   if(i<20){
+   const [num,nombre,rotulo='#1b191b',tipo='ropa',tinta='#fffaf0']=locales[i]
+   if(tipo==='comida'||tipo==='isla'){
+    rect(0,28,320,116,'#766146')
+    for(let k=0;k<6;k++){
+     const x=4+52*k
+     rect(x,36,49,40,'#f3eee6');rect(x,56,49,5,rotulo)
+     for(let n=0;n<4;n++)rect(x+4,40+4*n,23-2*n,1,'#705047')
+     for(let n=0;n<3;n++){
+      g.fillStyle=['#b13823','#d9934e','#80a249'][n];g.beginPath();g.ellipse(x+35,52-3*n,10,3,0,0,TAU);g.fill()
+     }
+     rect(x+2,76,42,46,k%2?'#372e2d':'#747668')
+    }
+    rect(0,115,320,29,num==='303'?'#bb2926':rotulo);rect(0,108,320,10,'#211e20')
+    for(const x of [61,155,246]){rect(x,101,6,7,'#221812');rect(x-9,89,25,13,'#252323');rect(x-7,91,21,9,'#688b8a')}
+   }else if(tipo==='bistró'){
+    rect(0,28,320,116,'#493628')
+    for(let k=0;k<6;k++){
+     const x=25+54*k
+     rect(x,28,1,28,'#222021')
+     forma('#ffe7a1',x-6,52,x+6,52,x+12,64,x-12,64)
+     rect(x-3,93,6,32,'#1a1615');rect(x-20,91,40,4,'#d4a679')
+     for(const d of [-18,18]){
+      rect(x+d-6,106,14,5,'#af783e');rect(x+d-6,111,3,19,'#261a17');rect(x+d+5,111,3,19,'#261a17')
+      rect(x+d-6,98,14,8,k%2?rotulo:'#a4784b')
+     }
+    }
+   }else if(tipo==='ropa'){
     for(const x of [58,88,229,252]){
      const color=objeto()
      g.beginPath();g.ellipse(x,73,4.5,5.5,0,0,TAU);g.fillStyle='#eee1c6';g.fill()
@@ -79,13 +121,12 @@ function texturas(T){
     forma('#effaff20',x,29,x+22,29,x-12,144,x-27,144)
    }
    rect(0,127,320,17,'#54473a1c')
-   const rotulo={2:'#e3d8c4',10:'#eeeae1',11:'#293346',18:'#da202c',19:'#007bac',20:'#d63281',26:'#161624',27:'#fcdd14',29:'#1c6842',33:'#b4262b'}[i]||'#241f20'
-   rect(0,0,320,28,rotulo);rect(0,27,320,1,'#efce9a')
-   g.textBaseline='middle';g.textAlign='center'
-   g.fillStyle=i===10?'#d21f37':i===2||i===27?'#221e20':'#fffaf0'
-   g.font=(i===10?'italic ':'')+(i===2||i===28?'bold 20px serif':'900 24px sans-serif')
-   g.shadowBlur=3;g.shadowColor=i===10?'#feddb6':'#fff6dc66'
-   g.fillText(locales[i],160,14,259)
+   const pared=acabadoMarca(nombre,rotulo)
+   rect(0,0,320,28,pared);rect(0,27,320,1,'#efce9a')
+   g.textBaseline='middle';g.textAlign='center';g.fillStyle=pared===rotulo?tinta:pared==='#faf7f1'?'#211d1b':'#faf7f1'
+   g.font=(num==='118'?'italic ':'')+(tipo==='bistró'||num==='105D'?'bold 20px serif':'900 23px sans-serif')
+   g.shadowBlur=3;g.shadowColor='#fff6dc66';if(!marcaLocal(g,nombre,49,1,260,25))g.fillText(nombre,174,14,247)
+   g.shadowBlur=0;g.font='bold 12px sans-serif';g.fillText(num,24,13,41)
    g.restore()
   }
  })
@@ -230,6 +271,7 @@ export function atrioViva(T){
    if(!ultimo){
     // Los puentes de desembarque de las escaleras abren dos pasos.
     if(k===0&&A[0]>4.88&&A[0]<9.5&&abs(A[1]-C)>7.1)continue
+    if(k===1&&nivel===2&&j>=1&&j<=5)continue
     baranda(A,B,y,j)
    }
    const [x,d]=A
@@ -305,6 +347,28 @@ export function atrioViva(T){
   panel([-14.6,F],[-6.8,F],y,H,0xbfaa94)
   panel([6.8,F],[14.6,F],y,H,0xbfaa94)
   local([-6.83,F],[6.83,F],y,id++)
+ }
+ // Módulo de la tercera planta. La plataforma ocupa un sector del ojo de la galería.
+ // Se ajusta el centro del módulo a OSM 7660025859 y se devuelve la baranda al borde.
+ {
+  const x=74.5*c-15.1*s,d=74.5*s+15.1*c,y=2*H
+  const [xl,dl]=vacios[1][6],[xr,dr]=vacios[1][1]
+  caja((xl+6.25)/2,y-.365,(dl+dr)/2,6.25-xl,.72,dl-dr,blanco,borde)
+  baranda([xl,dl],[xl,dr],y,0)
+  baranda([xl,dr],[xr,dr],y,0)
+  caja(x,y+.53,d,3.2,1.05,2.55,0xb62926)
+  caja(x,y+1.1,d,3.35,.095,2.68,blanco)
+  for(const k of [-1,1]){
+   caja(x+k*1.44,y+1.91,d,.1,1.66,.11,acero)
+   caja(x+k*.86,y+1.42,d,.59,.58,.68,0x503f38)
+   for(let j=-2;j<=2;j++)cilindro(x+k*.86+.1*j,y+1.7,d,.043,.24,0xffecd9,7)
+  }
+  caja(x,y+2.99,d,3.9,.7,2.94,0x9f211e)
+  // El frente hacia el vacío se lee desde la planta baja.
+  const uv=[.501,.082,.749,.082,.749,.099,.501,.099]
+  panel([x-1.95,d-1.48],[x+1.95,d-1.48],y+2.64,.7,0xffffff,'tiendas',uv)
+  panel([x-1.96,d+1.47],[x-1.96,d-1.47],y+2.64,.7,0xffffff,'tiendas',uv)
+  panel([x+1.95,d+1.48],[x-1.95,d+1.48],y+2.64,.7,0xffffff,'tiendas',uv)
  }
  // Reverso de los paneles curvos del vestíbulo y portal abierto.
  for(let i=-6;i<6;i++){

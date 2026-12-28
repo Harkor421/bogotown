@@ -1,0 +1,78 @@
+<style>
+#perfil-vial{padding:clamp(15px,3vw,30px);border:1px solid #44435e;border-radius:16px;background:#222139;margin:1.8rem 0}
+#perfil-vial h2{margin:0;line-height:1.2}
+#perfil-vial p{font-size:.9em;margin:.65em 0 .95em}
+#perfiles{display:flex;flex-wrap:wrap;gap:.42rem}
+#perfiles button{background:#292840;color:#f2f1ff;border:1px solid #54536b;border-radius:1.3em;font:inherit;font-size:.91em;padding:.51em .93em;cursor:pointer}
+#perfiles button[aria-pressed=true],#conducir-perfil{background:#81efda;color:#161c31;border-color:transparent}
+#perfiles button:hover{border-color:#81efda}
+#indicadores{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-top:1em}
+#indicadores b{display:block;font-size:clamp(1rem,2.5vw,1.4rem);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+#indicadores em{font-size:.8rem;font-style:normal;color:#c0c0d5}
+#grafica-vial{position:relative;display:block;margin:.8em 0 0 3rem;touch-action:pan-y;cursor:crosshair}
+#grafica-vial svg{display:block;width:100%;height:clamp(112px,16vw,178px);overflow:visible}
+#grafica-vial span{position:absolute;left:-3rem;color:#d7d8eb;font-size:.8em;width:2.6rem;text-align:right;transform:translateY(-50%)}
+#indicador-movil{position:absolute;width:12px;height:12px;box-sizing:border-box;background:#172234;border-radius:50%;border:3px solid #fff;pointer-events:none;transform:translate(-50%,-50%)}
+#senda{display:flex;align-items:center;gap:1em;margin:.2em 0 .8em 3rem;color:#d7d8eb;font-size:.8em}
+#senda input{width:100%;accent-color:#71efd4;height:26px;cursor:pointer;margin:0}
+#senda label,#senda span{white-space:nowrap;color:inherit}
+#conducir-perfil{display:inline-block;padding:.65em 1em;text-decoration:none;font-weight:700;border-radius:10px}
+#pie-perfil{display:flex;align-items:center;gap:.6rem 1.4rem;flex-wrap:wrap}
+#pie-perfil i{max-width:59ch;color:#c7c7de;font-size:.82em;font-style:normal}
+@media(max-width:510px){#indicadores>div{width:46%}#perfiles button{font-size:.82em}#pie-perfil a{text-align:center;width:100%}#senda{margin-left:0}}
+</style>
+<div id="perfil-vial">
+<h2>Las lomas de Miramar</h2>
+<p>Elige una calle y mueve el punto para empezar a conducir desde ahí. La línea muestra la altitud estimada a lo largo de 120 metros de vía.</p>
+<div id="perfiles" role="group" aria-label="Calles de Miramar"></div>
+<div id="indicadores">
+<div><em>Desde el inicio</em><b id="perfil-m"></b></div><div><em>Altitud</em><b id="perfil-alt"></b></div>
+<div><em>Pendiente local</em><b id="perfil-p"></b></div><div><em>Desnivel total</em><b id="perfil-total"></b></div>
+</div>
+<div id="grafica-vial" aria-hidden="true">
+<span id="maximo-vial" style="top:0"></span><span id="medio-vial" style="top:50%"></span><span id="minimo-vial" style="top:100%"></span>
+<svg viewBox="0 0 600 140" preserveAspectRatio="none">
+<defs><linearGradient id="sombreado" x2="0" y2="1"><stop stop-color="#77edd7" stop-opacity=".48"/><stop offset="1" stop-color="#77edd7" stop-opacity=".04"/></linearGradient></defs>
+<path d="M0 0H600M0 70H600M0 140H600" stroke="#ffffff30" stroke-dasharray="3 4"/>
+<path id="perfil-area" fill="url(#sombreado)"/><path id="perfil-linea" stroke="#77efd4" stroke-width="3" vector-effect="non-scaling-stroke" fill="none"/>
+<path id="guia-vial" stroke="#fff" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+</svg><div id="indicador-movil"></div>
+</div>
+<div id="senda"><label for="metro">0 m</label><input id="metro" type="range" step="1" min="0" max="120" value="0" aria-label="Punto de partida en metros"><span>120 m</span></div>
+<div id="pie-perfil"><a id="conducir-perfil" href="#">Conducir desde aquí ↗</a><i>Las cotas corresponden al eje de la calle del juego. En el carril pueden variar. La pendiente se calcula sobre 18 metros en la dirección del recorrido.</i></div>
+</div>
+<script>
+(()=>{
+ const curvas=__DATOS__,nombres=['Transversal 44 ↑','Transversal 44 ↓','Carrera 43A','Calle 99B','Carrera 44B','Avenida Carrera 46']
+ const el=id=>document.getElementById(id),r=el('metro'),c=el('grafica-vial'),p=el('indicador-movil')
+ const cifra=n=>n.toFixed(1).replace('.',','),signo=n=>(n>0?'+':'')+cifra(n)
+ let datos,lo,alto
+ const altura=y=>140*(1-(y-lo)/(alto-lo))
+ function mover(){
+  const [m,y,pend,clave,dir]=datos[+r.value]
+  el('perfil-m').textContent=m+' m'
+  el('perfil-alt').textContent=cifra(y)+' m'
+  el('perfil-p').textContent=signo(pend)+' %'
+  r.setAttribute('aria-valuetext',m+' metros, altitud '+cifra(y)+' metros, pendiente '+cifra(pend)+' %')
+  p.style.left=(m/1.2)+'%';p.style.top=(altura(y)/1.4)+'%'
+  el('guia-vial').setAttribute('d','M'+(5*m)+' 0V140')
+  el('conducir-perfil').href='Quilla-Vice-Barranquilla-Real.html?idioma=es&calle='+clave+'&vehiculo=auto&relieve=1'+(dir<0?'&sentido=inverso':'')
+ }
+ function elegir(i){
+  for(const [j,b] of Array.from(el('perfiles').children).entries())b.setAttribute('aria-pressed',i===j)
+  datos=curvas[i].puntos
+  const ys=datos.map(q=>q[1])
+  lo=5*Math.floor((Math.min(...ys)-1)/5);alto=lo+30
+  el('maximo-vial').textContent=alto+' m';el('medio-vial').textContent=(lo+15)+' m';el('minimo-vial').textContent=lo+' m'
+  el('perfil-total').textContent=signo(ys.at(-1)-ys[0])+' m'
+  const d='M'+datos.map(([m,y])=>(5*m)+' '+altura(y).toFixed(2)).join('L')
+  el('perfil-area').setAttribute('d',d+'L600 140L0 140Z')
+  el('perfil-linea').setAttribute('d',d);mover()
+ }
+ nombres.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>elegir(i);el('perfiles').append(b)})
+ function tocar(e){const a=c.getBoundingClientRect();r.value=Math.round(120*(e.clientX-a.left)/a.width);mover()}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);tocar(e)}
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))tocar(e)}
+ r.oninput=mover;elegir(0)
+})()
+</script>

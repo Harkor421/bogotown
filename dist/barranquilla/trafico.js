@@ -1,3 +1,7 @@
+import {paraAuto,paraPeaton} from './restricciones.js'
+import {cabeceoVial,peralte} from './terreno.js'
+import {postura,rodar} from './suspension.js'
+import {ocupa} from './huellas.js'
 // Tráfico local sobre el grafo de la ciudad. La escena solo conserva instancias
 // de los vehículos y peatones próximos, incluso al cambiar de barrio.
 import {crearVehiculo, crearPersona} from './vehiculos.js'
@@ -14,7 +18,7 @@ const fueraDeHitos=(x,z,r)=>{
  for(const h of hitos)if((h[2]-x)**2+(h[3]-z)**2<(h[5]+r)**2)return false
  return true
 }
-const esVia=s=>s.clase>0&&s.clase<=4
+const esVia=paraAuto
 const distancia2=(a,b)=>(a.x-b.x)**2+(a.z-b.z)**2
 const rumbo=(s,dir)=>Math.atan2(dir*s.dx,-dir*s.dz)
 const angular=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a))
@@ -88,8 +92,9 @@ function dibujante(T,escena,actores){
   for(const a of actores){
    if(!a.activo)continue
    const o=a.modelo
-   o.position.set(a.x,a.y,a.z)
-   o.rotation.y=-a.a
+   const apoyo=postura(a)
+   o.position.set(a.x,a.y+apoyo.y,a.z)
+   o.rotation.set(a.peaton?0:apoyo.cabeceo+cabeceoVial(a.x,a.z,a.a),-a.a,a.peaton?0:apoyo.balanceo+peralte(a.x,a.z,a.a),'YXZ')
    o.userData.animar(a.peaton?a.fase:t,a.v,a.frenando)
    o.updateMatrixWorld(true)
    for(const {m,grupo} of a.partes){
@@ -123,7 +128,7 @@ function ocupacion(red){
    const c=Math.cos(l.a),s=Math.sin(l.a)
    const a=l.w/2+.42,b=l.d/2+.42
    const rx=Math.abs(a*c)+Math.abs(b*s),rz=Math.abs(b*c)+Math.abs(a*s)
-   const q={x:l.x,z:l.z,c,s,a,b}
+   const q={x:l.x,z:l.z,c,s,a,b,huella:l.huella}
    for(let i=Math.floor((l.x-rx)/24);i<=Math.floor((l.x+rx)/24);i++)
    for(let j=Math.floor((l.z-rz)/24);j<=Math.floor((l.z+rz)/24);j++)agregar(q,i*10000+j)
   }
@@ -139,11 +144,16 @@ function ocupacion(red){
   const lista=indice.get(Math.floor(x/24)*10000+Math.floor(z/24))
   if(lista)for(const q of lista){
    const u=x-q.x,v=z-q.z
-   if(Math.abs(u*q.c-v*q.s)<q.a&&Math.abs(u*q.s+v*q.c)<q.b)return false
+   if(q.huella?ocupa(q.huella,x,z,.42):Math.abs(u*q.c-v*q.s)<q.a&&Math.abs(u*q.s+v*q.c)<q.b)return false
   }
   return true
  }
  return {libre,limpiar(){if(recibidas.size>52){indice.clear();recibidas.clear()}}}
+}
+
+export function centroCarril(s,lado=1){
+ if(!(s.flags&5))return Math.min(2.32,s.an*.244)
+ return s.an>=5.87?lado*Math.min(3.34,s.an*.5-1.703):0
 }
 
 export function crearTrafico(T,escena,red){
@@ -188,16 +198,13 @@ export function crearTrafico(T,escena,red){
     const x=s.a.x+l*s.dx-p.x,z=s.a.z+l*s.dz-p.z
     const d=Math.hypot(x,z)
     if(d>272)continue
-    if(s.clase>=1&&s.l>5.3&&s.an>2.75)candidatos.push(s)
-    if(s.l>13&&d<176&&!(s.flags&4)&&s.an<=15)sendas.push(s)
+    if(esVia(s)&&s.l>5.3&&s.an>2.75)candidatos.push(s)
+    if(paraPeaton(s)&&s.l>13&&d<176&&!(s.flags&4)&&s.an<=15)sendas.push(s)
    }
   })
  }
 
- function carril(c,s){
-  if(!(s.flags&5))return Math.min(2.32,s.an*.244)
-  return s.an>=5.87?c.carril*Math.min(3.34,s.an*.5-1.703):0
- }
+ const carril=(c,s)=>centroCarril(s,c.carril)
  function proximo(c){
   const s=c.s,fin=c.dir===1?s.b:s.a
   let mejor=-Infinity,t=null,dir=1,cruces=0,cruce=0
@@ -237,6 +244,7 @@ export function crearTrafico(T,escena,red){
   c.oz1=(s.dx*c.dir*c.lado+t.dx*dir*lado)*.5
  }
  function situar(c,dt){
+  const x0=c.x,z0=c.z
   const s=c.s,dir=c.dir,u=dir>0?c.l:s.l-c.l
   const longitud=Math.min(s.l*.5,5.5)
   const a=Math.max(0,1-c.l/longitud),b=c.prox?Math.max(0,1-(s.l-c.l)/longitud):0
@@ -248,9 +256,10 @@ export function crearTrafico(T,escena,red){
   c.a=dt>0?c.a+angular(c.a,hacia)*(1-Math.exp(-11*dt)):hacia
   c.fx=Math.sin(c.a);c.fz=-Math.cos(c.a)
   c.y=altura(c.x,c.z)+.03
+  rodar(c,dt,x0,z0)
  }
  function salir(c,s,l,dir,p){
-  if(!s||s.clase<1||s.clase>4||s.an<c.ancho*2+.48||s.l<4.5)return false
+  if(!esVia(s)||s.an<c.ancho*2+.48||s.l<4.5)return false
   if(s.nombre==='Transmetro'&&c.tipo!=='bus')return false
   if(c.tipo==='bus'&&(s.clase<3||s.an<5.8||s.l<14))return false
   c.s=s;c.dir=s.flags&5?1:dir;c.l=c.dir>0?l:s.l-l;c.lado=carril(c,s)
@@ -307,7 +316,7 @@ export function crearTrafico(T,escena,red){
  function ubicarPeaton(a,p,inicio){
   for(let i=0;i<38&&sendas.length;i++){
    const s=sendas[Math.floor(azar()*sendas.length)]
-   const lado=s.clase===0?(azar()-.5)*.52:(azar()>.5?1:-1)*(s.an*.5+1.06+azar()*.56)
+   const lado=s.peatonal||s.clase===0?(azar()-.5)*.52:(azar()>.5?1:-1)*(s.an*.5+1.06+azar()*.56)
    const l=3+azar()*(s.l-6),dir=azar()>.5?1:-1
    const x=s.a.x+s.dx*l-s.dz*lado,z=s.a.z+s.dz*l+s.dx*lado
    const d=(p.x-x)**2+(p.z-z)**2
@@ -464,7 +473,7 @@ export function crearTrafico(T,escena,red){
   for(const c of autos)if(c.activo&&toca(c,x,z,.74)){a.v=0;a.pausa=.22;return}
   a.v=velocidad;a.l+=paso*a.dir;a.x=x;a.z=z;a.fase+=paso*4.41
  }
- function actualizar(dt,p){
+ function actualizar(dt,p,reubicar=false){
   dt=limite(dt,0,.115)
   tiempo+=dt
   conductor=p
@@ -472,7 +481,7 @@ export function crearTrafico(T,escena,red){
   jugador.enSuelo=!(p.y>2.4);jugador.v=p.v||0
   const tam=medidas[p.tipo]||medidas.auto
   jugador.largo=tam[0];jugador.ancho=tam[1]
-  const inicio=!origen||distancia2(origen,p)>99**2
+  const inicio=reubicar||!origen||distancia2(origen,p)>99**2
   if(!origen)origen={x:0,z:0}
   origen.x=p.x;origen.z=p.z
   if(!centro||distancia2(centro,p)>58**2)catalogo(p)

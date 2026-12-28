@@ -1,0 +1,29 @@
+{
+  "capa_310": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310",
+  "sha256_310": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+  "capa_305": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+  "sha256_305_superiores": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+  "sha256_305_primero": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+  "unidades_primera_vigentes": 385789,
+  "primera_validas": 349958,
+  "sha256_extracto": "b55523074295c429bf174568bda3b0ff52868cf7694dbcb346d48de1e1f92afb",
+  "sha256_json": "414b54dbc8472fae88d12c8663e43e906cbdc88c5a3628e78feff8c6110512a0",
+  "bytes_gzip": 54747,
+  "estimaciones": 20261,
+  "tipos_osm": {
+    "yes": 20139,
+    "house": 121,
+    "detached": 1
+  },
+  "distribucion": {
+    "1": 18780,
+    "2": 1481
+  },
+  "niveles_osm_control": 36,
+  "niveles_exactos": 33,
+  "diferencia_maxima_un_piso": 36,
+  "mediana_superficie_primera_planta_305": 0.74564,
+  "mediana_superficie_niveles_310": 0.72456,
+  "metodo": "Inferencia de una o dos plantas por cobertura de construcciones 310 y unidades por piso 305. No se usan valores de altura satelital.",
+  "licencia": "Gerencia de Gestión Catastral de Barranquilla, CC BY-SA 4.0. Comparación con © colaboradores de OpenStreetMap, ODbL 1.0."
+}

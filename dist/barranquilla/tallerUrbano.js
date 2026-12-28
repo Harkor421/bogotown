@@ -1,0 +1,120 @@
+// Instancias por celda y una única lámina de texto para todos los letreros cercanos.
+import * as T from '../three.module.min.js'
+import {cota} from './terreno.js'
+const {sin,cos,PI,min,max,hypot}=Math
+const color=new T.Color(),arriba=new T.Vector3(0,1,0)
+const material=new T.MeshLambertMaterial({flatShading:true})
+const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8)]
+function rotulos(filas,grupo){
+ if(!filas.length)return
+ const lienzo=document.createElement('canvas'),n=Math.min(filas.length,32)
+ lienzo.width=512;lienzo.height=n*64
+ const g=lienzo.getContext('2d')
+ g.textAlign='center';g.textBaseline='middle';g.font='bold 36px system-ui'
+ const pos=[],uv=[],idx=[]
+ for(let i=0;i<n;i++){
+  const [x,y,z,a,t,w,h,parque]=filas[i]
+  g.fillStyle=parque?'#105447':'#263242';g.fillRect(0,64*i,512,64)
+  g.fillStyle=parque?'#d3e46a':'#e8b467';g.fillRect(2,64*i,9,64)
+  g.fillStyle='#fffbec';g.fillText(t,259,64*i+32,474)
+  const ex=cos(a)*w*.5,ez=-sin(a)*w*.5
+  for(const [s,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+   pos.push(x+ex*s,y+h*.5*b,z+ez*s)
+   uv.push(.5+s*.499,1-(i+.5-b*.472)/n)
+  }
+  const j=4*i;idx.push(j,j+1,j+2,j,j+2,j+3)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx)
+ const map=new T.CanvasTexture(lienzo);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const letreros=new T.Mesh(geo,new T.MeshBasicMaterial({map}))
+ letreros.name='Nombres de los parques y conjuntos';letreros.userData.rotulos=true;grupo.add(letreros)
+}
+// +Z mira al visitante. En las porterías se fija la cota en el centro del vano.
+export function tallerUrbano(i,j,detalle){
+ const grupo=new T.Group(),filas=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
+ grupo.name='Espacio público y límites residenciales'
+ const q=new T.Quaternion(),u=new T.Vector3(),v=new T.Vector3(),dir=new T.Vector3()
+ let X=0,Z=0,A=0,C=1,S=0,fija=null
+ function orientar(x=0,z=0,a=0){
+  X=x;Z=z;A=a;C=cos(a);S=sin(a);fija=x||z?cota(x,z):null
+ }
+ function pertenece(x,z){return x>=i*256&&x<(i+1)*256&&z>=j*256&&z<(j+1)*256}
+ function anotar(k,x,y,z,w,h,f,a,c){
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(!pertenece(m,n)||!(w>0&&h>0&&f>0))return
+  q.setFromAxisAngle(arriba,a+A);u.set(m,(fija??cota(m,n))+y,n);v.set(w,h,f)
+  listas[k].push(mat.compose(u,q,v).clone(),c)
+ }
+ function caja(x,y,z,w,h,f,a,c){anotar(0,x,y,z,w,h,f,a,c)}
+ function esfera(x,y,z,w,h,f,c){anotar(1,x,y,z,w,h,f,0,c)}
+ function tronco(x,y,z,r,b,h,c){
+  if(r<b){caja(x,y,z,b*1.45,h,b*1.45,0,c);return}
+  anotar(b<r*.44?3:b<r*.87?4:2,x,y,z,r,h,r,0,c)
+ }
+ function viga(x,y,z,a,b,f,r,c){
+  const m=X+C*x+S*z,n=Z-S*x+C*z,M=X+C*a+S*f,N=Z-S*a+C*f
+  const px=(m+M)/2,pz=(n+N)/2
+  if(!pertenece(px,pz))return
+  y+=fija??cota(m,n);b+=fija??cota(M,N)
+  dir.set(M-m,b-y,N-n);const h=dir.length()
+  if(h<.001)return
+  q.setFromUnitVectors(arriba,dir.normalize())
+  listas[2].push(mat.compose(u.set(px,(y+b)*.5,pz),q,v.set(r,h,r)).clone(),c)
+ }
+ function aviso(x,z,a,t,altura,ancho){
+  if(!detalle)return
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(!pertenece(m,n))return
+  const h=altura??1.62,an=ancho??min(5.25,max(2.4,t.length*.159)),al=min(.67,max(.34,an*.139))
+  if(!altura){
+   for(const s of [-1,1])tronco(x+s*cos(a)*an*.38,h*.5-.12,z-s*sin(a)*an*.38,.051,.051,h+.38,0x283637)
+   caja(x,h,z,an+.1,al+.1,.11,a,0x253c37)
+  }
+  filas.push([m+sin(A+a)*(altura?.02:.064),(fija??cota(m,n))+h,n+cos(A+a)*(altura?.02:.064),A+a,t,an,al,!altura])
+ }
+ function banca(x,z,a){
+  if(!detalle)return
+  const m=cos(a),n=sin(a)
+  for(const s of [-.73,.73])caja(x+s*m,.201,z-s*n,.11,.57,.51,a,0x4f575a)
+  for(const k of [-1,0,1])caja(x+k*.176*n,.498,z+k*.176*m,1.88,.071,.158,a,0xaf6438)
+  for(const s of [-.73,.73])caja(x+s*m-.242*n,.73,z-s*n-.242*m,.06,.56,.06,a,0x475158)
+  for(const y of [.731,.921])caja(x-.19*n,y,z-.19*m,1.85,.156,.06,a,0xba7741)
+ }
+ function farol(x,z){
+  if(!detalle)return
+  tronco(x,1.93,z,.082,.057,4.18,0x263a44)
+  tronco(x,4,z,.3,.28,.14,0xfff6cd);tronco(x,4.14,z,.35,.08,.19,0x243a40)
+ }
+ function arbol(x,z,h,tipo){
+  const palma=tipo==='palma',e=h*(palma?.87:.57)
+  tronco(x,e*.5-.15,z,h*.026,h*.017,e+.4,palma?0x976946:0x72543c)
+  const verde=sin(x*z)>0?0x517d39:0x366731
+  if(!detalle)esfera(x,e,z,h*.31,h*.27,h*.31,verde)
+  else if(!palma){
+   esfera(x,e+.09*h,z,h*.3,h*.28,h*.32,verde)
+   for(let k=0;k<4;k++){
+    const a=1.57*k+x
+    esfera(x+cos(a)*h*.16,e+.192*h+sin(a)*h*.045,z+sin(a)*h*.16,h*.2,h*.19,h*.21,k%2?verde:0x62853a)
+   }
+  }else for(let k=0;k<10;k++){
+   const a=k*2.4+x,r=h*.16,f=h*(k%2?.94:.86),l=sin(a)*r,g=cos(a)*r
+   viga(x,e,z,x+l,f,z+g,.049,0x476729)
+   anotar(1,x+l,f,z+g,h*.046,.13,r*1.09,a,k%2?0x618232:0x3b722f)
+   viga(x+l*1.77,f,z+g*1.77,x+l*2.1,f-.062*h,z+g*2.1,h*.012,verde)
+  }
+ }
+ function terminar(){
+  for(let k=0;k<listas.length;k++){
+   const a=listas[k];if(!a.length)continue
+   const o=new T.InstancedMesh(formas[k],material,a.length/2)
+   o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
+   for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos'][k]
+   grupo.add(o)
+  }
+  rotulos(filas,grupo)
+  return grupo
+ }
+ return {caja,esfera,viga,tronco,aviso,banca,farol,arbol,orientar,terminar,detalle,piso(){}}
+}

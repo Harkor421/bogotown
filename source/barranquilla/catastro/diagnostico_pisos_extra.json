@@ -1,0 +1,115 @@
+{
+  "sha256_pisos": "0f8d42bc3a4f0b7a49d8eed97b174511931e53cd2ddb8609fd7ffc1ad64f1e63",
+  "sha256_pisos_bajos": "ecd8a0067df726ff4774e3db76ce6036816d639f9ed307a57128b947b0964c82",
+  "sha256_pisos_305": "414b54dbc8472fae88d12c8663e43e906cbdc88c5a3628e78feff8c6110512a0",
+  "sha256_retranqueos": "4717341e22ad624d67db371f3b9d5d844bac5990ebcb902df6e013bf2db864ea",
+  "sha256_materiales": "ebef81eb6a4f6e0900fefb28725a8d049225464f3c94608a53dfc4719fdedb4a",
+  "sha256_distrito": "125a6d5d7c476fd9d936cb9c85380e834238a9babf0a1f10226a1f90c4192794",
+  "sin_informacion_inicial": 88095,
+  "sha256_extracto": "b55523074295c429bf174568bda3b0ff52868cf7694dbcb346d48de1e1f92afb",
+  "primero": {
+    "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+    "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion=1",
+    "campos": "objectid,planta_ubicacion",
+    "cantidad": 385789,
+    "inicio": "2026-12-28T00:02:26.502384+00:00",
+    "sha256": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+    "sha256_ids_rasante": "dc6d5661e0c795256ce6c77b1d6a57b8f539bbb4040a6b50220384b28792a459",
+    "validas": 375163
+  },
+  "superiores": {
+    "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+    "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion>1",
+    "campos": "objectid,planta_ubicacion",
+    "cantidad": 199678,
+    "inicio": "2026-12-27T23:21:24.184369+00:00",
+    "sha256": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+    "validas": 194756
+  },
+  "construccion": {
+    "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310",
+    "filtro": "estado_construccion=1 AND total_pisos>0",
+    "campos": "objectid,total_pisos,altura_total_construccion",
+    "cantidad": 296692,
+    "inicio": "2026-12-27T23:18:42.108022+00:00",
+    "sha256": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+    "sha256_ids_rasante": "5533d7d3275679a278a25adb46104b5ce75fa368be0c365e506831a5216cab89",
+    "validas": 230306
+  },
+  "licencia": "Gerencia de Gestión Catastral de Barranquilla, capas 305 y 310, CC BY-SA 4.0. Contraste con © colaboradores de OpenStreetMap y Open Buildings 2.5D Temporal V1 de Google Research, ODbL 1.0.",
+  "consulta_colombia": "2026-12-27",
+  "sha256_json": "967b8dfab1c9133696717b927f21a95ba8d7cb67786e170826244b88c970471b",
+  "bytes_gzip": 11394,
+  "sha256_auditoria": "78fa6450b067ab7065b157968aa829c6d0d41ef1c18b938505e78718b989c2b1",
+  "sha256_control": "b0d62861ffc414772ba1a6854aa43199411aaeeccff8a72b82c005d3063d19c0",
+  "huellas_con_cobertura": 3560,
+  "vetadas_por_altura_satelital": 40,
+  "previas_a_desplazamiento": 3520,
+  "inestables": 441,
+  "conflicto_otra_huella_municipal": 0,
+  "estimaciones": 3079,
+  "sin_informacion_restante": 85016,
+  "pisos": {
+    "1": 2960,
+    "2": 119
+  },
+  "tipos": {
+    "yes": 3032,
+    "house": 47
+  },
+  "grupos": {
+    "principal": {
+      "cantidad": 1998,
+      "un_piso": 1920,
+      "dos_pisos": 78,
+      "mediana_cobertura": 0.537183,
+      "mediana_nucleo": 0.652085
+    },
+    "compacta": {
+      "cantidad": 1002,
+      "un_piso": 980,
+      "dos_pisos": 22,
+      "mediana_cobertura": 0.934971,
+      "mediana_nucleo": 1.0
+    },
+    "borde": {
+      "cantidad": 79,
+      "un_piso": 60,
+      "dos_pisos": 19,
+      "mediana_cobertura": 0.768749,
+      "mediana_nucleo": 0.910226
+    }
+  },
+  "mediana_conjunta": 0.548432,
+  "mediana_nucleo": 0.708597,
+  "con_mas_de_una_pieza_en_alguna_capa": 1495,
+  "con_310_principal_compartida_con_otra_nueva": 92,
+  "con_310_compartida_con_fuente_municipal_previa": 755,
+  "con_material_previo": 11,
+  "contraste_satelital_disponible": 884,
+  "control_osm": {
+    "n": 35,
+    "exactas": 32,
+    "diferencia_maxima_un_piso": 35,
+    "error_medio_absoluto": 0.0857,
+    "estimacion_generica_exactas": 18,
+    "por_grupo": {
+      "principal": {
+        "cantidad": 34,
+        "un_piso": 30,
+        "dos_pisos": 4,
+        "mediana_cobertura": 0.731564,
+        "mediana_nucleo": 0.826323,
+        "exactas": 31
+      },
+      "compacta": {
+        "cantidad": 1,
+        "un_piso": 1,
+        "dos_pisos": 0,
+        "mediana_cobertura": 0.875718,
+        "mediana_nucleo": 1.0,
+        "exactas": 1
+      }
+    }
+  }
+}

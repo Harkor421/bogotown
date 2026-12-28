@@ -1,3 +1,4 @@
+import {emblema} from './marcas.js'
 // Centro Comercial Buenavista I y II. Plantas y pasarela sobre la Calle 99
 // a partir de las vías 48959779, 211551494 y 1088946872 de OpenStreetMap.
 const {sin,cos,PI,hypot,ceil,min,max,abs}=Math
@@ -53,6 +54,7 @@ function acabados(T){
   }
  }))
  const marca=mate(textura(T,1024,256,g=>{
+  if(emblema(g,'buenavista',0,0,1024,256))return
   g.textAlign='center';g.textBaseline='middle'
   g.strokeStyle='#fff9ec';g.lineWidth=6;g.fillStyle='#fff9ec'
   g.beginPath();g.arc(782,121,104,PI+.09,2*PI+.17);g.stroke()
@@ -125,6 +127,62 @@ function ventanal(f,a,b,h,k,d,fila){
  }
  for(let j=1;j<=2;j++)panel(a,b,h+j*(k-h)/3,h+j*(k-h)/3+.064,d+.042,0x9dadb5)
 }
+// Acceso de la calle 99. El paño saliente de ladrillo tiene un vano
+// central libre sobre las puertas y queda adelantado al vidrio continuo.
+function entrada99(t,f){
+ const {l,panel,caja,p}=f
+ panel(0,l,-1.45,26.9,0,travertino)
+ caja(0,l,-1.45,1.05,0,.22,0x90847c)
+ for(let i=0;i<4;i++){
+  const y=1+i*5.65
+  ventanal(f,0,l,y,y+5.57,.09,i)
+  caja(0,l,y+5.57,y+5.65,.09,.25,acero)
+ }
+ // Gaveta granate de la puerta, peto bajo, zócalo oscuro y bandas de piedra.
+ function gres(x,X,y,Y,d){
+  caja(x,X,y,Y,.12,d,0x964d37)
+  panel(x,X,y,Y,d+.03,0xfde2cc,'ladrillo')
+  caja(x,X,Y-.09,Y,.12,d+.1,0x78483b)
+ }
+ gres(.14,12.4,2.12,15,.87)
+ gres(12.55,22.95,12.24,23.69,1.83)
+ gres(14.47,26.38,2.31,6.09,1.08)
+ gres(26.5,35.4,7.31,14.86,.59)
+ panel(26.85,35.07,9.7,11.98,.65,marfil,'marca')
+ caja(22.95,26.52,1,24,.12,.8,travertino)
+ for(const x of [1,12.4,35.45])caja(x-.16,x+.16,1,24,0,.83,travertino)
+ for(const y of [6.22,15.13,19.06]){
+  caja(26.5,l,y-.69,y+.36,0,.95,travertino)
+  panel(26.5,l,y-.68,y-.57,.97,0xc9aa82)
+ }
+ // Cuatro piezas facetadas de color en el coronamiento.
+ for(let j=0;j<4;j++){
+  const x=15.5+1.46*j,y=17.43+sin(j*.97)*1.45
+  const c=[0xb53848,0xefab32,0x579758,0x4ba4ac][j]
+  t.cara(c,[p(x-.72,y,1.94),p(x+.3,y-1.33,1.94),p(x+.8,y+.55,1.94),p(x-.2,y+1.68,1.94)])
+  t.cara(0x40312f,[p(x-.72,y,1.945),p(x+.3,y-1.33,1.945),p(x+.03,y+.18,1.96)])
+ }
+ // Pórtico en sombra, puertas individuales y escalinata en abanico.
+ panel(3.4,12.14,.52,5.16,1.08,oscuro)
+ caja(2.93,12.42,4.85,5.21,.13,3.62,0x34424d)
+ panel(3.33,12.15,4.86,4.94,3.64,luz,'led')
+ for(let j=0;j<7;j++){
+  const x=3.52+j*1.21
+  panel(x,x+1.14,.81,4.04,1.115,0x243945,'vidrio')
+  caja(x,x+.07,.7,4,.98,1.16,0xadbbc1)
+  caja(x+.18,x+.212,1.84,2.46,1.12,1.25,0xbcb6ae)
+ }
+ for(let j=0;j<6;j++)caja(2.57+j*.11,13.2-j*.11,-.7,.14*(j+1),0,4.48-.38*j,0xc6b2a3)
+ for(let j=0;j<3;j++){
+  const x=3.14+j*4.74
+  caja(x-.037,x+.037,.1,1.08,4.42,4.49,acero)
+  caja(x-.037,x+.037,.84,1.87,2.26,2.34,acero)
+  t.cara(acero,[p(x,1.06,4.51),p(x,1.14,4.51),p(x,1.94,2.26),p(x,1.86,2.26)])
+ }
+ caja(0,l,23.69,26.91,0,.97,travertino)
+ panel(0,l,23.74,23.85,1,0xceb997)
+ for(let i=1.42;i<l;i+=2.43)panel(i,i+.028,23.7,26.9,.98,0xb6a28b)
+}
 function bloque(t,pol,segundo){
  const alto=segundo?26.9:25.8
  t.planta(pol,alto,0xc4b9a8)
@@ -132,11 +190,12 @@ function bloque(t,pol,segundo){
   const a=pol[i],b=pol[(i+1)%pol.length]
   const f=segundo?t.fachada(a,b):t.fachada(b,a)
   const {l,caja,panel}=f
+  if(segundo&&i===27){entrada99(t,f);continue}
   const calle=segundo?[14,23,27].includes(i):[2,6].includes(i)
   const curva=segundo?(i<=6||i>=16&&i<=22):(i>=7&&i<=31)
   const carga=segundo?i>=7&&i<=13:i===1
   const banda=segundo?1.1:.91
-  panel(0,l,0,alto,0,travertino)
+  panel(0,l,-2,alto,0,travertino)
   caja(0,l,0,1.23,0,.15,0x9f998b)
   if(carga){
    panel(0,l,3.37,alto-3.9,.053,0xffffff,'ladrillo')
@@ -165,6 +224,13 @@ function bloque(t,pol,segundo){
      tramo(u-5.13,u+5.13,10.17,22.92,.93)
     }
     for(const x of [1.5,l-1.5])caja(x-.44,x+.44,0,alto,0,.59,travertino)
+   }
+   if(segundo&&i<=2){
+    for(const h of [6.22,15.13,19.06])caja(0,l,h-.69,h+.36,0,1.01,travertino)
+    if(i===1){
+     caja(0,l,2.04,14.3,.4,.93,madera)
+     panel(0,l,2.04,14.3,.96,0xffffff,'ladrillo')
+    }
    }
    if(curva&&l>3){
     panel(.08,l-.08,22.96,23.08,.72,luz,'led')

@@ -1,0 +1,35 @@
+{
+  "candidatas_sin_cruce_principal": 274718,
+  "excluidas_conflictos_con_plantas": 231,
+  "solo_para_comparacion_con_niveles_osm": 98,
+  "igual": 50,
+  "diferencia_maxima_un_piso": 88,
+  "estimaciones": 123061,
+  "usos_residenciales_explicitos": 2133,
+  "usos_residenciales_inferidos": 120928,
+  "usos_en_zona_residencial_o_explicitos": 3821,
+  "varias_construcciones": 72908,
+  "distribucion": {
+    "1": 98363,
+    "2": 22249,
+    "3": 1848,
+    "4": 601
+  },
+  "percentiles_area_cubierta_0_25_50_75_100": [
+    0.6,
+    0.721,
+    0.8038,
+    0.8928,
+    1.0
+  ],
+  "percentiles_rivales_0_25_50_75_100": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+  ],
+  "sha256_osm": "2190cee5efbf729a62a563854f1594a5ed072bd637cb22b70913d6bc852d89fe",
+  "sha256_json": "ecd8a0067df726ff4774e3db76ce6036816d639f9ed307a57128b947b0964c82",
+  "bytes_gzip": 283577
+}

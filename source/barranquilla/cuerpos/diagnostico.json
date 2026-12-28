@@ -1,0 +1,38 @@
+{
+  "activas": 1073,
+  "control": 23,
+  "muestras": 33781,
+  "rechazos": {
+    "apenas roza": 266,
+    "cruce 310": 10,
+    "margen insuficiente": 6,
+    "nucleo": 24,
+    "piezas": 15989,
+    "plantas distintas": 100,
+    "primer piso": 3259,
+    "primera planta parcial": 15,
+    "satelite": 195,
+    "sin apoyo 310": 36,
+    "sin mover": 834,
+    "sin planta": 337,
+    "sin unidad": 4107,
+    "superior": 362,
+    "unidad vecina": 288,
+    "vecino": 4450,
+    "voladizo": 404
+  },
+  "sha256": {
+    "a.npy": "9bae58379d911f35061058f3b8582416f1eb9d24cfa7d95ac0bf9f2e9adff5a6",
+    "activas.csv": "e8d23f92edab13d578bf3972743b8b09935cf55c71cce084ac4a867f91bdc3a0",
+    "cat.npy": "1c50438845171085366985fd5ea22fc006fb259654e049a09af17e484b725c46",
+    "cuerpos.bin": "3b8006667cd7089cfa66af6b6d7e331172f9f30f2d91b3079aec73e8dbabc650",
+    "edificios.npy": "14fbb9e877aaac0d07cbfe92b13630528503882e0e9998d8ecb4ccf70b4e6f25",
+    "ensayo.npz": "e79c71def614e5ee66007b1ea9413e2afcaf6da2e26030c67985bac1b54ac7a4",
+    "ids.npy": "f9d35473f2737308b188f4068e0c72d2c680decd0affaa859d5efe0c65bfc21b",
+    "n.npy": "a51a2343fe64468f95dd6bec964f33f7730d99d20e78eb4e6763807ad3976ec4",
+    "p.npy": "ebc98f9163b6f06df9f4553aef83caa8361acd78548a5a21364096d3926252ba",
+    "pisos.npy": "60ef7b080721a36f43ea72b7b09ffcb2039193131684d826cc44f91880c3beaa",
+    "sobre.npy": "7f0155d31ce5298c0ac39b24c0e59f7df7e56abdeed162e5b49339dd96799b30",
+    "v.npy": "8f3d149a5f8ce84a2338b798c4460d252842a76ef623e9befef33e72ca0251a0"
+  }
+}

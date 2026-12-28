@@ -1,3 +1,5 @@
+import {catedral,bloqueoCatedral,sueloCatedral} from './catedral.js'
+import {sanNicolas,bloqueoSanNicolas} from './sanNicolas.js'
 // Barranquilla · modelos paramétricos originales. Metros, Y hacia arriba, frente +Z.
 // La geometría se agrupa por acabado, sin una llamada de dibujo por pieza.
 const { PI, sin, cos, sqrt, abs, min, max } = Math;
@@ -343,77 +345,6 @@ function rueda(T,grupo,luces,{caja,viga}) {
   grupo.userData.actualizar(0);
 }
 
-function catedral({caja,cara,viga}) {
-  const piedra=0xdbcdb2,arenisca=0xe9e0cb;
-  // Planta acampanada. El cuerpo central remata en una cresta de 38 metros.
-  const ancho=t=>17.4+13.9*t**1.8;
-  const z=t=>-47+85*t;
-  const alto=t=>21.5+10.4*t;
-  const vert=(t,s,y)=>[s*ancho(t),y,z(t)];
-  for(let i=0;i<15;i++) {
-    const a=i/15,b=(i+1)/15;
-    for(const s of [-1,1]) {
-      cara(arenisca,[vert(a,s,.1),vert(b,s,.1),vert(b,s,alto(b)),vert(a,s,alto(a))]);
-      cara(0xb4aea2,[vert(a,s,alto(a)),vert(b,s,alto(b)),vert(b,0,alto(b)+6.1),vert(a,0,alto(a)+6.1)]);
-      viga(vert(a,s,alto(a)),vert(a,0,alto(a)+6.1),.25,claro);
-      const h=alto(a)-2;
-      viga(vert(a,s,0),vert(a,s,alto(a)),.76,piedra,1.12);
-      for(let j=1;j<=3;j++) {
-        const t=a+j/60;
-        viga(vert(t,s,6.2),vert(t,s,h),.24,0x31545e,1.03,'cristal');
-        viga(vert(t,s*1.01,6.1),vert(t,s*1.01,h),.54,marfil,.21);
-      }
-    }
-  }
-  for (const t of [0,1]) {
-    const h=alto(t);
-    cara(arenisca,[vert(t,-1,0),vert(t,1,0),vert(t,1,h),vert(t,-1,h)]);
-    cara(0x344453,[vert(t,-1,h),vert(t,1,h),vert(t,0,h+6.1)]);
-    for(const s of [-1,1]) {
-      viga(vert(t,s,h),vert(t,0,h+6.1),.44,claro);
-      const n=t===1?12:7;
-      for(let i=0;i<n;i++) {
-        const a=vert(t,i*s/n,h),b=vert(t,(i+1)*s/n,h);
-        const c=vert(t,(i+1)*s/n,h+6.1*(1-(i+1)/n));
-        viga(a,c,.085,metal);if(i<n-1)viga(c,b,.085,metal);
-      }
-    }
-  }
-  // Los siete vitrales facetados se elevan sobre el pórtico curvo.
-  const frente=x=>40.95-.00286*x*x;
-  const punto=(x,y,extra=0)=>[x,y,frente(x)+extra];
-  for(let i=-4;i<4;i++){
-    const a=i*7.86,b=(i+1)*7.86;
-    cara(arenisca,[punto(a,6),punto(b,6),punto(b,31.95),punto(a,31.95)]);
-    viga(punto(a,6.17,1.9),punto(b,6.17,1.9),4.2,piedra,.74);
-    viga(punto(a,6.51,4),punto(b,6.51,4),.2,marfil,.26);
-    viga(punto(a,31.99),punto(b,31.99),.48,piedra,.29);
-    caja(a,3.35,frente(a)+2.61,.5,5.64,.53,marfil);
-    caja(a,31.97,frente(a)+.4,.53,.18,.58,0xffcc7c,'led');
-  }
-  caja(31.44,3.35,frente(31.44)+2.61,.5,5.64,.53,marfil);
-  for(let i=-3;i<=3;i++) {
-    const x=i*7.08,h=24.2-.21*abs(i)**1.65;
-    const A=punto(x-3.54,h-.4,.46),B=punto(x,h+1.72,1.93),C=punto(x+3.54,h-.4,.46),D=punto(x,8.37,.5);
-    for(const [l,r] of [[A,B],[B,C]]) {
-      cara(0x234755,[l,r,D],'cristal');
-      viga(l,r,.16,marfil);viga(l,D,.105,marfil);viga(D,r,.11,marfil);
-      for(let j=1;j<7;j++) {
-        const t=j/7;
-        viga(mezclar(l,r,t),mezclar(D,r,t),.043,0xb9bcae);
-        viga(mezclar(r,l,t),mezclar(D,l,t),.043,0xb9bcae);
-      }
-    }
-    const P=punto(x-3.54,6.34,1.36),Q=punto(x+3.54,6.34,1.36);
-    cara(marfil,[A,D,P]);cara(0xf6edd7,[P,D,Q]);cara(marfil,[D,C,Q]);
-    caja(x,3.56,38.18,5.8,4.42,.25,0x50423a);
-    for(let j=-2;j<=2;j++)caja(x+.97*j,3.56,38.35,.065,4.42,.076,0xab844d);
-  }
-  for(let i=0;i<9;i++)caja(0,.08+(9-i)*.072,44+i*.61,67.4,(9-i)*.144,.64,piedra);
-  caja(0,.71,40.8,66,1.39,5.8,0xc8bba5);
-  caja(0,10.5,-47.72,35.5,21.1,2.4,arenisca);
-}
-
 function estadio({cara,viga,caja,disco}) {
   // Tribunas y cubierta ovalada con cerchas exteriores. Graderías bicolor.
   const rojo=0xc63440,azul=0x3963a4,acero=0x9eabb5;
@@ -478,56 +409,6 @@ function estadio({cara,viga,caja,disco}) {
   }
 }
 
-function aduana({caja,viga,cara}) {
-  const ocre=0xf2ae35,mostaza=0xe79a24,caoba=0x392e2a;
-  caja(0,7,0,81.2,14,21.8,ocre);
-  caja(0,14.2,0,82,.66,22.6,marfil);
-  caja(0,14.57,0,80,.18,20.6,metal);
-  caja(0,14.83,0,67,.25,3.4,0xb6c5cb);
-  for(let lado of [-1,1]){
-    const z=lado*10.94;
-    for(const h of [.42,6.68,7.1,12.69,13.74])caja(0,h,z,81.5,.27,.52,marfil);
-    for(let i=-7;i<=7;i++) {
-      const x=i*5.29;
-      for(const j of [0,1]) {
-        const y=3.51+j*6.21;
-        caja(x,y,z,2.67,4.48,.24,marfil);
-        caja(x,y,z+lado*.15,2.31,4.22,.19,caoba);
-        caja(x,y+.28,z+lado*.27,1.98,3.49,.08,0x2b4351,'cristal');
-        caja(x,y,z+lado*.36,.13,4.14,.12,caoba);
-        caja(x,y+1.08,z+lado*.36,2.24,.12,.12,caoba);
-        caja(x,y-2.22,z+lado*.28,2.95,.23,.59,marfil);
-        caja(x,y+2.24,z+lado*.29,2.93,.19,.64,claro);
-        if(j===1)caja(x,y+1.77,z+lado*.53,2.53,.21,1.1,0x4d443b);
-      }
-      if(abs(i)<2) {
-        caja(x,3.1,z+lado*.5,2.85,5.08,.35,caoba);
-        caja(x,3.2,z+lado*.7,.09,4.96,.06,0xb08548);
-      }
-    }
-    for(let i=-8;i<8;i++){
-      const x=(i+.5)*5.29;
-      const fondo=lado===-1||abs(x)<9?13.32:11.36;
-      const alto=abs(x)<9?12.65:lado===-1?6.45:12.1;
-      caja(x,alto/2,lado*fondo,.82,alto,.86,mostaza);
-      for(const h of [.61,alto-.23])caja(x,h,lado*fondo,1.14,.48,1.12,marfil);
-      if(lado===-1&&i<7){
-        for(let j=0;j<8;j++){
-          const punto=t=>[x+.4+4.49*t,5.1+1.15*sin(t*PI),-13.32];
-          const a=punto(j/8),b=punto((j+1)/8);
-          cara(ocre,[a,b,[b[0],6.7,-13.32],[a[0],6.7,-13.32]]);
-          viga(a,b,.27,marfil,.23);
-        }
-      }
-    }
-    if(lado===-1)caja(0,6.71,-12.2,81.4,.42,3.16,marfil);
-    const f=13.74*lado;
-    cara(ocre,[[-9,13.48,f],[9,13.48,f],[0,17.59,f]]);
-    caja(0,13.67,lado*12.29,18.9,.61,3.1,marfil);
-    for(let s of [-1,1])viga([s*9.4,13.74,f],[0,17.64,f],.52,marfil,.52);
-  }
-}
-
 function puente({caja,viga}) {
   // Tramo central, 380 m de luz y dos pilonos de 80 m sobre el tablero.
   caja(0,-.5025,0,1000,1.135,38.1,0x646b73);
@@ -571,22 +452,23 @@ export function crearHito(T,id) {
   const piezas=taller(T,grupo,luces);
   if(id==='rueda')rueda(T,grupo,luces,piezas);
   else {
-    const armar={zoo,ventana,aleta,catedral,estadio,aduana,puente,romelio,abajo,'san-nicolas':sanNicolas,estacion}[id];
+    const armar={zoo,ventana,aleta,catedral,estadio,puente,romelio,abajo,'san-nicolas':sanNicolas,estacion}[id];
     if(!armar) throw new RangeError('Hito desconocido: '+id);
     armar(piezas);
   }
   piezas.finalizar();
   const volumen={
-    zoo:[4.9,3.5,5.9],romelio:[56.2,63.2,12.7],abajo:[16.45,11.12,19.6],
+    catedral:[28,48,38],zoo:[4.9,3.5,5.9],romelio:[56.2,63.2,12.7],abajo:[16.45,11.12,19.6],
     'san-nicolas':[13.1,30.55,14.5],estacion:[7.72,57.76,5.6]
   }[id];
+  if(id==='catedral')grupo.userData.atrio=(x,z)=>sueloCatedral(grupo,x,z)
   if(volumen)grupo.userData.bloqueo=(x,z,r=0,y=0)=>{
+    if(id==='catedral')return bloqueoCatedral(grupo,x,z,r,y)
+    if(id==='san-nicolas')return bloqueoSanNicolas(grupo,x,z,r,y)
     const dx=x-grupo.position.x,dz=z-grupo.position.z;
     if(abs(dx)>90+r||abs(dz)>90+r)return false;
     const c=cos(grupo.rotation.y),s=sin(grupo.rotation.y);
     const u=abs(dx*c-dz*s),v=dx*s+dz*c;
-    if(id==='san-nicolas'&&y>=14.5)
-      return y<35&&(abs(u-9.62)<2.85+r&&abs(v-26.92)<3.17+r||u<3+r&&abs(v+19)<3+r&&y<23);
     if(id==='romelio'){
       // La cabecera sur es más angosta. La Calle 72 pasa junto a esa esquina.
       const lateral=u<volumen[0]+r&&abs(v)<53+r&&y<volumen[2];
@@ -911,167 +793,6 @@ function romelio({caja,cara,viga,disco}) {
   for(const x of [22.37,32.18])caja(x,3.98,59.67,.45,7.96,.43,metal);
   caja(27.29,9.47,59.38,13.7,6.63,.72,pizarra);
   rotulo(cara,'0   0',27.3,9.56,59.78,9.26,0xffd043);
-}
-
-// San Nicolás de Tolentino. Iglesia de cinco vanos sobre la plaza peatonal.
-function sanNicolas({caja,cara,viga}){
-  const coral=0xcd6954,rosa=0xe08a68,ocre=0xe8ce9b,crema=0xffefd5;
-  const madera=0x522821,vidrio=0x344768,teja=0xb86544,cobre=0x91523a;
-  const xy=(x,y,z)=>[x,y,z];
-  // Plazoleta, juntas de las losas y bancas a los lados del atrio.
-  for(let i=0;i<26;i++)for(let j=0;j<27;j++){
-    const x=(i-12.5)*1.35,z=29+j*1.45;
-    caja(x,.025,z,1.341,.051,1.442,i%6===1||j%6===1?0xc6a584:[0xe0c6a4,0xdac4a9,0xe8d4b7][(i*29+j*13)%3]);
-  }
-  for(const s of [-1,1])for(let j=0;j<4;j++){
-    const x=s*12.87,z=35.5+j*8;
-    for(const a of [-1,1])caja(x,.26,z+a*.85,.61,.46,.22,0x838381);
-    for(let k=0;k<5;k++)caja(x+(k-2)*.123,.5,z,.11,.068,2.44,0x904e2b);
-    caja(s*15.48,2.46,z,.123,4.92,.123,0x253c3d);
-    caja(s*15.48,4.88,z,.41,.37,.41,marfil,'led');
-    caja(s*15.48,5.12,z,.59,.11,.59,0x283937);
-  }
-  // Ventana ojival y arquivoltas en un plano local, reutilizada en fachadas
-  // laterales y en los campanarios octogonales.
-  function arco(P,x,y,w,h,z,color,marco=ocre){
-    const r=w/2,m=y+h-.59*w,p=(s,t,d=0)=>P(x+s*(r+d)*(1-t*t),m+t*(.59*w+d),z+.017);
-    cara(color,[P(x-r,y,z),P(x+r,y,z),P(x+r,m,z),P(x-r,m,z)],color===vidrio?'cristal':'obra');
-    for(const s of [-1,1]){
-      const u=x+s*r;
-      cara(marco,[P(u,y,z+.02),P(u+.14*s,y,z+.02),P(u+.14*s,m,z+.02),P(u,m,z+.02)]);
-      for(let k=0;k<5;k++){
-        const a=k/5,b=(k+1)/5;
-        cara(color,[P(x,m,z),p(s,a),p(s,b)],color===vidrio?'cristal':'obra');
-        cara(marco,[p(s,a),p(s,b),p(s,b,.14),p(s,a,.14)]);
-      }
-    }
-  }
-  function roseton(P,x,y,z,r){
-    const p=(j,d,a=0)=>P(x+d*r*cos(j*PI/12),y+d*r*sin(j*PI/12),z+a);
-    for(let i=0;i<24;i++){
-      cara(i%2?vidrio:0x537092,[P(x,y,z),p(i,1),p(i+1,1)],'cristal');
-      cara(crema,[p(i,1),p(i+1,1),p(i+1,1.18),p(i,1.18)]);
-      if(i%2===0)cara(marfil,[P(x,y,z+.02),p(i-.16,1,.02),p(i+.16,1,.02)]);
-    }
-  }
-  // Atrio, bandas de piedra, pavimento ocre y bolardos de la plaza.
-  caja(0,.046,58.2,43.2,.092,56.8,0xc39075);
-  for(let j=-2;j<=2;j++)caja(j*9.4,.108,58.2,.34,.034,56.8,0xecd8bd);
-  for(let k=0;k<6;k++)caja(0,.11,34+10*k,43.19,.03,.26,0xe2cfb8);
-  for(let i=0;i<3;i++)caja(0,.1+i*.135,31-i*.42,26.32,.22,1.16,ocre);
-  for(const s of [-1,1])for(let k=0;k<4;k++){
-    const z=39+k*14;
-    caja(s*18.19,2.68,z,.16,5.22,.16,sombra);
-    caja(s*18.19,5.4,z,.55,.54,.55,0xffdfa8,'led');
-    caja(s*17.6,.36,z+3,.63,.5,3.84,0xe9d5bc);
-  }
-  caja(0,4.96,-1.1,25.48,9.89,57.9,crema);
-  caja(0,11,-1,11.84,3.85,56.56,crema);
-  for(const s of [-1,1]){
-    const lateral=(u,y,d)=>[s*d,y,-s*u];
-    caja(12.78*s,9.76,-1.64,.51,.36,56.67,coral);
-    caja(12.81*s,.43,-1.64,.51,.67,56.76,rosa);
-    cara(teja,[[s*12.58,9.9,-30.1],[s*12.58,9.9,25],[s*5.86,11.33,25],[s*5.86,11.33,-30.1]]);
-    cara(teja,[[s*6.08,12.84,-30.1],[s*6.08,12.84,28],[0,14.81,28],[0,14.81,-30.1]]);
-    for(let j=0;j<16;j++){
-      const x=j*.395;
-      viga([s*x,14.85-x*.324,-30],[s*x,14.85-x*.324,25],.062,0xd6815b);
-    }
-    for(let i=0;i<10;i++){
-      const z=-27.39+5.22*i;
-      arco(lateral,-s*z,1.61,2.48,5.59,12.78,vidrio,rosa);
-      caja(s*12.84,4.69,z-2.61,.34,9.12,.44,rosa);
-      caja(s*12.89,4.45,z,.17,4.74,.11,cobre);
-      caja(s*12.96,1.51,z,.54,.2,3.18,ocre);
-      caja(s*12.9,9.15,z,.13,.13,3.01,0xffd395,'led');
-    }
-  }
-  // Fachada principal y puertas talladas.
-  caja(0,7.05,26.45,25.95,14.13,6.05,crema);
-  caja(0,13.52,26.5,26.41,.37,6.57,coral);
-  caja(0,14.04,26.5,26.66,.23,6.74,rosa);
-  for(let i=-2;i<=2;i++){
-    const x=i*4.93,central=i===0,exterior=abs(i)===2;
-    const inicio=exterior?3.04:.38,h=central?9.13:exterior?6.2:5.67;
-    arco(xy,x,inicio,central?3.45:2.12,h,29.512,exterior?vidrio:madera);
-    if(abs(i)===1)arco(xy,x,6.8,2.03,2.58,29.56,vidrio);
-    for(let j=-2;j<=2;j++)caja(x+j*(central?.56:.34),inicio+.43*h,29.55,.043,.81*h,.069,cobre);
-    roseton(xy,x,central?11.04:11.81,29.6,central?.7:.79);
-    for(const s of [-1,1]){
-      const v=x+s*(central?1.9:1.46);
-      caja(v,4.11,29.67,.18,7.73,.34,ocre);
-      caja(v,7.95,29.7,.52,.33,.48,marfil);
-      for(let j=0;j<6;j++){
-        const p=t=>[x+(v-x)*(1-t*t),8.1+2.61*t,29.78];
-        viga(p(j/6),p((j+1)/6),.18,ocre);
-      }
-    }
-    if(!central){
-      const p=t=>[x+2.19*t,14.16+(1-abs(t))*1.79,29.72];
-      for(const s of [-1,1]){
-        viga(p(0),p(s),.27,coral);
-        cara(crema,[p(0),p(s),[x,14.13,29.72]]);
-      }
-    }
-  }
-  for(const x of [-12.48,-7.39,-2.7,2.7,7.39,12.48]){
-    caja(x,6.97,29.69,.6,13.31,.61,coral);
-    for(const h of [.68,12.87,13.27])caja(x,h,29.77,.94,.32,.86,h<2?coral:ocre);
-    caja(x,1.17,30.04,.49,.12,.18,0xffd288,'led');
-  }
-  for(const s of [-1,1]){
-    const p=t=>[s*3.21*(1-t*t),13.44+5.19*t,29.98];
-    for(let i=0;i<8;i++){
-      const a=p(i/8),b=p((i+1)/8);
-      cara(crema,[[0,13.44,29.98],a,b]);
-      viga(a,b,.31,coral,.47);
-    }
-  }
-  arco(xy,0,13.47,1.74,3.6,30.03,0xd9c5aa);
-  const cruz=(x,y,z,r)=>{
-    caja(x,y,z,.12,1.64*r,.12,cobre);caja(x,y+.16*r,z,1.13*r,.11,.12,cobre);
-  };
-  cruz(0,19.42,29.94,1.12);
-  function torre(x,z,base,f){
-    const p=(i,h,r)=>[x+sin(i*PI/4)*r*f,base+h*f,z+cos(i*PI/4)*r*f];
-    const anillo=(a,b,r,R,c)=>{
-      for(let i=0;i<8;i++)cara(c,[p(i-.5,a,r),p(i+.5,a,r),p(i+.5,b,R),p(i-.5,b,R)]);
-    };
-    anillo(0,10,2.59,2.59,crema);
-    anillo(10,15.41,2.36,2.36,crema);
-    anillo(15.41,18.73,1.14,1.14,crema);
-    anillo(18.73,19.25,1.29,.99,marfil);anillo(19.25,20.1,.99,.15,marfil);
-    for(const [h,r] of [[7.1,2.67],[9.97,2.86],[10.48,2.59],[15.3,2.61],[15.8,2.47],[18.64,1.33]]){
-      anillo(h,h+.16,r-.25,r,ocre);anillo(h+.16,h+.39,r,r,coral);
-    }
-    for(let j=0;j<8;j++){
-      const a=j*PI/4;
-      const P=(u,y,d)=>[x+(sin(a)*d+cos(a)*u)*f,base+y*f,z+(cos(a)*d-sin(a)*u)*f];
-      viga(p(j+.5,0,2.58),p(j+.5,10.24,2.58),.29*f,coral);
-      viga(p(j+.5,10.23,2.35),p(j+.5,16.79,2.35),.21*f,rosa);
-      viga(p(j+.5,15.65,1.14),p(j+.5,18.64,1.14),.14*f,coral);
-      if(j%2===0){
-        arco(P,0,1.68,1,1.85,2.42,ocre,coral);
-        arco(P,0,3.91,1,2.43,2.42,vidrio,coral);
-        roseton(P,0,8.61,2.42,.84);
-        arco(P,0,10.98,1.08,3.44,2.21,vidrio,coral);
-      } else arco(P,0,10.93,.92,3.76,2.21,ocre,coral);
-      arco(P,0,16.25,.37,1.78,1.08,vidrio,coral);
-    }
-    cruz(x,base+20.52*f,z,.64*f);
-  }
-  for(const s of [-1,1])torre(s*9.66,26.79,14.06,1);
-  torre(0,-19,13.52,.52);
-  // Contrafachada visible desde la Calle 34.
-  const reves=(x,y,d)=>[-x,y,-d];
-  for(let j=-2;j<=2;j++){
-    arco(reves,j*4.71,2.08,2.2,5.52,30.09,j===0?madera:vidrio,rosa);
-    caja(j*4.71+2.26,4.84,-30.09,.36,9.7,.33,rosa);
-  }
-  caja(0,9.83,-30.21,26,.33,.54,coral);
-  cara(crema,[[-6,12.83,-30.07],[0,14.83,-30.07],[6,12.83,-30.07]]);
-  caja(0,11.11,-29.52,11.83,3.47,1.08,crema);
-  roseton(reves,0,11.68,30.12,1);
 }
 
 // Acceso de la Calle 77. El perímetro corresponde a la vía 50548263 de OSM.

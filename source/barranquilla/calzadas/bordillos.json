@@ -1,0 +1,74 @@
+[
+  {
+    "tipo": "Pieza desplazada y dos fracturas en el borde de concreto",
+    "ref": 189328118,
+    "otra": 189328121,
+    "viaOSM": 107368462,
+    "segmento": 16474,
+    "lado": 1,
+    "division": 4,
+    "x": 1285.949,
+    "z": 951.981,
+    "radio": 0.36,
+    "semiancho": 0.12,
+    "angulo": -0.282,
+    "yMin": 0.025,
+    "yMax": 0.103,
+    "incertidumbre_m": 2.8,
+    "certeza": "alta",
+    "camara": {
+      "x": 1285.759,
+      "z": 949.85,
+      "a": 3.053,
+      "elevacion": 0.688
+    }
+  },
+  {
+    "tipo": "Desgranamiento junto al andén rojo",
+    "ref": 189328135,
+    "otra": 189328137,
+    "viaOSM": 107368462,
+    "segmento": 16475,
+    "lado": 1,
+    "division": 6,
+    "x": 1315.075,
+    "z": 942.706,
+    "radio": 0.4,
+    "semiancho": 0.115,
+    "angulo": -0.323,
+    "yMin": 0.03,
+    "yMax": 0.082,
+    "incertidumbre_m": 3.1,
+    "certeza": "media",
+    "camara": {
+      "x": 1314.798,
+      "z": 940.584,
+      "a": 3.012,
+      "elevacion": 0.688
+    }
+  },
+  {
+    "tipo": "Pérdida de arista bajo el recubrimiento rojo",
+    "ref": 189328283,
+    "otra": 189328285,
+    "viaOSM": 107368462,
+    "segmento": 16477,
+    "lado": 1,
+    "division": 9,
+    "x": 1419.772,
+    "z": 920.881,
+    "radio": 0.43,
+    "semiancho": 0.096,
+    "angulo": 0.004,
+    "yMin": 0.038,
+    "yMax": 0.082,
+    "incertidumbre_m": 2.4,
+    "certeza": "alta",
+    "camara": {
+      "x": 1420.191,
+      "z": 918.782,
+      "a": -2.945,
+      "elevacion": 0.688
+    }
+  }
+]

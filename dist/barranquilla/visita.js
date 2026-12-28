@@ -1,0 +1,53 @@
+import {visitaFirenze} from './firenze.js'
+import {visitaPlaza} from './miramarPlaza.js'
+// El inventario y el mapa comparten la misma posición de visita y miran el frente.
+import {bancoRepublica,vistaBanco} from './bancoRepublica.js'
+import {numeroVisible} from './direcciones.js'
+import {lotes,celdas} from './geografia.js'
+import {ocupa} from './huellas.js'
+
+export function frenteDe(b){
+ const p=b.huella,j=b.frente*2,l=(j+2)%p.length
+ const dx=p[l]-p[j],dz=p[l+1]-p[j+1],d=6/Math.hypot(dx,dz)
+ const mirar={x:(p[l]+p[j])/2,z:(p[l+1]+p[j+1])/2}
+ return {x:mirar.x-dz*d,z:mirar.z+dx*d,mirar}
+}
+export const codigo=(k,b)=>(b.osm?'osm':'cat')+'_'+k+'_'+(b.osm||b.catastro)+(b.pieza?'_'+b.pieza:'')
+export function visita(red,id){
+ const m=/^(osm|cat)_(-?\d+)_(\d+)(?:_\d+)?$/.exec(id)
+ if(!m)return
+ let b=lotes(red.manzanas.get(Number(m[2]))).find(b=>codigo(Number(m[2]),b)===id)
+ if(!b&&m[1]==='osm')b=red.sustituciones?.get(Number(m[3]))
+ if(!b)return
+ return acceso(red,b,id)
+}
+function acceso(red,b,id){
+ if(b.firenze===1||b.firenze===3)return visitaFirenze(b,id)
+ if(b.plazaMiramar)return visitaPlaza(b,id)
+ if(b.osm===bancoRepublica)return {...vistaBanco,id}
+ const makro=b.osm===624138795
+ const q=makro?{x:-4023.16,z:-1662.23,mirar:{x:-4024.81,z:-1691.4}}:frenteDe(b)
+ const c=red.accesos?.get(b.osm)||red.cerca(q.x,q.z,1,120)
+ const {x,z}=makro?q:c||q
+ const tienda=makro?'Makro Villa Santos':b.sucursal?.n
+ const anchoAviso=makro?18:b.sucursal?Math.min(b.sucursal.largo*.1,10+2*Math.abs(b.sucursal.u)):0
+ const encuadre=anchoAviso*.55/Math.max(1,Math.hypot(x-q.mirar.x,z-q.mirar.z)-.26)
+ return {id,x,z,tienda,a:Math.atan2(q.mirar.x-x,z-q.mirar.z),aPie:true,elevacion:makro?-.118:b.ficha?.nombre?-.047:-.08,mirar:q.mirar,
+  edificio:{encuadre,x:b.x,z:b.z,h:b.h,y:b.y||0,ancho:Math.max(b.w,b.d),nombre:b.ficha?.nombre||b.censo?.[1]||(b.numeracion?numeroVisible(b.numeracion[2]):red.barrio(b.x,b.z))}}
+}
+
+// En el mapa ampliado se puede seleccionar la planta completa, aun sin un local.
+export function edificioEn(red,cache,x,z){
+ let q
+ celdas(x,z,220,k=>{
+  if(q)return
+  const arr=cache.get(k)||lotes(red.manzanas.get(k))
+  for(const b of arr){
+   if(!b.huella||Math.abs(x-b.x)>b.w+b.d||Math.abs(z-b.z)>b.w+b.d||!ocupa(b.huella,x,z,0)||b.huecos?.some(p=>ocupa(p,x,z,0)))continue
+   const accesoVial=acceso(red,b,codigo(k,b))
+   q={...accesoVial,n:accesoVial.edificio.nombre+' · '+(b.osm?'OSM '+b.osm:'Cat. '+b.catastro),aerea:true,contorno:b.huella,huecos:b.huecos}
+   break
+  }
+ })
+ return q
+}

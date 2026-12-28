@@ -1,0 +1,36 @@
+// Generado por source/barranquilla/conjuntos/clasificar.py a partir de OSM.
+// Intervalos [inicio,fin), bits de acceso, polígono residencial o cero.
+// Datos © colaboradores de OpenStreetMap. ODbL 1.0.
+const tramos=[
+RANGOS
+]
+export const paraAuto=s=>!!s&&s.clase>0&&s.clase<=4&&!s.privado&&!s.interno&&!s.peatonal&&!s.sinMotor
+export const paraPeaton=s=>!!s&&s.clase<=4&&!s.sinPie&&(!s.privado||s.pasoPie)
+
+// No se reasignan índices si se vuelve a generar la red con una geometría distinta.
+export function clasificarRestricciones(red){
+ const lista=red.segmentos
+ if(lista.length!==TAMANO){
+  if(lista.length>10000)throw Error('Regenera las restricciones de acceso para esta red')
+  return red
+ }
+ let firma=0
+ for(const s of lista){
+  firma=31*firma+Math.round(s.a.x*10)|0;firma=31*firma+Math.round(s.a.z*10)|0
+  firma=31*firma+Math.round(s.b.x*10)|0;firma=31*firma+Math.round(s.b.z*10)|0
+  firma=31*firma+s.clase|0
+ }
+ if((firma>>>0)!==FIRMA)throw Error('Cambió la red. Regenera las restricciones de acceso')
+ let j=0
+ for(let i=0;i<lista.length;i++){
+  const s=lista[i]
+  if(i===tramos[j+1])j+=4
+  const en=i>=tramos[j],f=en?tramos[j+2]:0
+  s.privado=!!(f&1);s.interno=!!(f&2);s.sinPie=!!(f&8)
+  s.pasoPie=s.privado&&!s.sinPie;s.sinMotor=!!(f&4)
+  s.peatonal=(!s.clase||!!(f&4))&&!s.sinPie
+  s.parque=!!(f&16);s.barrera=!!(f&32);s.soloBus=!!(f&64)
+  s.recinto=en?tramos[j+3]:0
+ }
+ return red
+}

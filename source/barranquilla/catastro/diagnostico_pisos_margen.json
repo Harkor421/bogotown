@@ -1,0 +1,155 @@
+{
+  "fuentes": {
+    "sha256_pisos": "0f8d42bc3a4f0b7a49d8eed97b174511931e53cd2ddb8609fd7ffc1ad64f1e63",
+    "sha256_pisos_bajos": "ecd8a0067df726ff4774e3db76ce6036816d639f9ed307a57128b947b0964c82",
+    "sha256_pisos_305": "414b54dbc8472fae88d12c8663e43e906cbdc88c5a3628e78feff8c6110512a0",
+    "sha256_retranqueos": "4717341e22ad624d67db371f3b9d5d844bac5990ebcb902df6e013bf2db864ea",
+    "sha256_distrito": "125a6d5d7c476fd9d936cb9c85380e834238a9babf0a1f10226a1f90c4192794",
+    "sha256_extracto": "b55523074295c429bf174568bda3b0ff52868cf7694dbcb346d48de1e1f92afb",
+    "primero": {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+      "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion=1",
+      "campos": "objectid,planta_ubicacion",
+      "cantidad": 385789,
+      "inicio": "2026-12-28T00:02:26.502384+00:00",
+      "sha256": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+      "sha256_ids_rasante": "dc6d5661e0c795256ce6c77b1d6a57b8f539bbb4040a6b50220384b28792a459",
+      "validas": 375163
+    },
+    "superiores": {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+      "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion>1",
+      "campos": "objectid,planta_ubicacion",
+      "cantidad": 199678,
+      "inicio": "2026-12-27T23:21:24.184369+00:00",
+      "sha256": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+      "validas": 194756
+    },
+    "construccion": {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310",
+      "filtro": "estado_construccion=1 AND total_pisos>0",
+      "campos": "objectid,total_pisos,altura_total_construccion",
+      "cantidad": 296692,
+      "inicio": "2026-12-27T23:18:42.108022+00:00",
+      "sha256": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+      "sha256_ids_rasante": "5533d7d3275679a278a25adb46104b5ce75fa368be0c365e506831a5216cab89",
+      "validas": 230306
+    },
+    "sha256_activas": "6c795cabbd7be85d3069bdec2ce7c68394f1c7210bdab04115568f6e9da3ddad",
+    "sha256_muestreo_satelital": "ae77ba07ce337c342d9fa1c37cbadaa2edc0bc0b7d80d4b148730fb855c10f86",
+    "sha256_pisos_extra": "967b8dfab1c9133696717b927f21a95ba8d7cb67786e170826244b88c970471b",
+    "sha256_miramar": "cc6a90cdeddf3e7d0a7bbfd46cf6e1b3f333b599d2ab6c4b925fa6d2393cc5bd"
+  },
+  "sha256_json": "af3593c3d9ea2097eec34276485b7b7b6d4e0a8a7c6bb917b7f2768f683b3567",
+  "bytes_gzip": 9721,
+  "sha256_auditoria": "f9b02c42cad6eba2b03a3c9d812ffd27958923bdeac77ff786787f0e0ed15252",
+  "sha256_control": "0efe965cf919acd9560b8f912a996da07b7eeaf7bcbfb4f87276f83105519d3b",
+  "sha256_reserva": "a284392b1cea977ea4274ee3078316f3aa38fe5d107df7d7d788c0ac7edb7c7e",
+  "reserva_no_activa": {
+    "casos": 973,
+    "pisos": {
+      "1": 973
+    },
+    "tipos_osm": {
+      "yes": 938,
+      "house": 35
+    },
+    "compactas": 0,
+    "con_contraste_satelital": 461,
+    "construccion_compartida_con_previas": 118,
+    "mediana_cobertura": 0.48468
+  },
+  "reserva_cobertura_inferior_a_mitad": 862,
+  "estimaciones": {
+    "casos": 2652,
+    "pisos": {
+      "1": 2589,
+      "2": 63
+    },
+    "tipos_osm": {
+      "yes": 2626,
+      "house": 26
+    },
+    "compactas": 1853,
+    "con_contraste_satelital": 438,
+    "construccion_compartida_con_previas": 985,
+    "mediana_cobertura": 0.70014
+  },
+  "grupos": {
+    "dominante": {
+      "casos": 1323,
+      "pisos": {
+        "1": 1288,
+        "2": 35
+      },
+      "tipos_osm": {
+        "yes": 1321,
+        "house": 2
+      },
+      "compactas": 1323,
+      "con_contraste_satelital": 0,
+      "construccion_compartida_con_previas": 728,
+      "mediana_cobertura": 0.83535
+    },
+    "margen": {
+      "casos": 1329,
+      "pisos": {
+        "1": 1301,
+        "2": 28
+      },
+      "tipos_osm": {
+        "yes": 1305,
+        "house": 24
+      },
+      "compactas": 530,
+      "con_contraste_satelital": 438,
+      "construccion_compartida_con_previas": 257,
+      "mediana_cobertura": 0.53937
+    }
+  },
+  "ensayo_antes_del_recorte": 4628,
+  "vetadas_satelite_dentro_recorte": 45,
+  "control_exploratorio_osm": {
+    "casos": 36,
+    "diferencia_en_pisos": {
+      "1": 5,
+      "0": 29,
+      "4": 2
+    },
+    "control_anterior": 31,
+    "compactas": 1,
+    "grupos": {
+      "dominante": 27,
+      "margen": 8,
+      "aislada": 1
+    }
+  },
+  "control_exploratorio_sin_repetidos": {
+    "casos": 5,
+    "diferencia_en_pisos": {
+      "4": 2,
+      "1": 3
+    },
+    "control_anterior": 0,
+    "compactas": 0,
+    "grupos": {
+      "dominante": 4,
+      "aislada": 1
+    }
+  },
+  "control_osm_dentro_del_recorte": {
+    "casos": 31,
+    "diferencia_en_pisos": {
+      "1": 2,
+      "0": 29
+    },
+    "control_anterior": 31,
+    "compactas": 1,
+    "grupos": {
+      "dominante": 23,
+      "margen": 8
+    }
+  },
+  "limites": "Inferencias, sin medición directa. Muestra pequeña y sesgada. El recorte sigue a la revisión de errores de control. Ver PISOS_MARGEN.md.",
+  "creditos": "Gerencia de Gestión Catastral de Barranquilla, CC BY-SA 4.0. © colaboradores de OpenStreetMap, ODbL. Veto de contradicciones con Open Buildings Temporal 2023 de Google Research, ODbL."
+}

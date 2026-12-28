@@ -1,0 +1,1464 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-28T00:46:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1664610313,
+  "lat": 10.9846706,
+  "lon": -74.7760177
+},
+{
+  "type": "node",
+  "id": 5412890484,
+  "lat": 10.9749687,
+  "lon": -74.7751650
+},
+{
+  "type": "node",
+  "id": 5413111866,
+  "lat": 10.9971845,
+  "lon": -74.7828543,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 5417175982,
+  "lat": 10.9281860,
+  "lon": -74.7863447,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 7391114767,
+  "lat": 10.9968459,
+  "lon": -74.8098992,
+  "tags": {
+    "addr:city": "Barranquilla",
+    "addr:full": "Calle 76# 46c local 6 y 7, Barranquilla",
+    "addr:street": "Carrera 46 - Avenida Olaya Herrera",
+    "brand": "Albatros",
+    "contact:facebook": "https://www.facebook.com/albatrosairlines/",
+    "contact:instagram": "https://www.instagram.com/albatrosairve/",
+    "contact:twitter": "https://twitter.com/Albatrosairve",
+    "contact:youtube": "https://www.youtube.com/channel/UCRr74v5bg_yaLQaLSSCHvrQ?view_as=subscriber",
+    "currency:BsF": "yes",
+    "currency:EUR": "yes",
+    "currency:USD": "yes",
+    "currency:others": "yes",
+    "date": "2010-05-13",
+    "email": "ventas.barranquilla@albatrosair.aero",
+    "image": "https://es-la.facebook.com/aerotuy/photos/pb.1702711696642821.-2207520000../1702717649975559/?type=3&eid=ARCqSFFgicmwyBHHzDe2zpJMWln5rt0_qypSBVmWsb2w7gKeBCS1g-GByNLP8osZFnY14OlTJ7S2uy6W",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Aloha Viajes",
+    "note": "Aerolíneas Venezolanas con Rutas Internacionales",
+    "opening_hours": "Mo-Su 07:00-17:00",
+    "operator": "Alianza Glancelot, C.A.",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:diners_club": "yes",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:notes": "yes",
+    "payment:visa": "yes",
+    "phone": "+57 605 3855222",
+    "phone:call_center": "0501-2522876",
+    "shop": "travel_agency",
+    "short_name": "Albatros",
+    "smoking": "no",
+    "surveillance": "indoor",
+    "website": "https://albatrosair.aero/",
+    "wheelchair": "yes",
+    "wikidata": "Q20721701",
+    "wikipedia": "en:Albatros Airlines (Venezuela)"
+  }
+},
+{
+  "type": "node",
+  "id": 8430697469,
+  "lat": 10.9517592,
+  "lon": -74.7737799
+},
+{
+  "type": "node",
+  "id": 8485385768,
+  "lat": 10.9233159,
+  "lon": -74.7992652
+},
+{
+  "type": "node",
+  "id": 9272312210,
+  "lat": 10.9900373,
+  "lon": -74.7796723,
+  "tags": {
+    "access": "permissive",
+    "historic": "locomotive",
+    "locomotive:type": "steam",
+    "name": "Locomotora",
+    "wikimedia_commons": "File:Barranquilla plaza de la locomotora.jpg"
+  }
+},
+{
+  "type": "node",
+  "id": 11969466527,
+  "lat": 10.9937895,
+  "lon": -74.7865830,
+  "tags": {
+    "addr:city": "Barranquilla",
+    "addr:housenumber": "#48-81",
+    "addr:postcode": "80002",
+    "addr:street": "Carrera 55",
+    "contact:facebook": "https://www.facebook.com/xiaomishopbaq",
+    "image": "https://mishopcol.com/wp-content/uploads/2024/05/LogoMiShop-48x50.webp",
+    "name": "Mi Shop",
+    "opening_hours": "Mo-Sa 10:00-18:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+57 319 2733875",
+    "shop": "mobile_phone",
+    "website": "https://mishopcol.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 362973178,
+  "bounds": {
+    "minlat": 11.0206019,
+    "minlon": -74.8403464,
+    "maxlat": 11.0213873,
+    "maxlon": -74.8392604
+  },
+  "nodes": [
+    5410360977,
+    6386635164,
+    6386635165,
+    5189007021,
+    5189006120,
+    597621347,
+    2240499563
+  ],
+  "geometry": [
+    { "lat": 11.0206019, "lon": -74.8392604 },
+    { "lat": 11.0207846, "lon": -74.8395959 },
+    { "lat": 11.0209927, "lon": -74.8399798 },
+    { "lat": 11.0211229, "lon": -74.8401808 },
+    { "lat": 11.0211816, "lon": -74.8402537 },
+    { "lat": 11.0212563, "lon": -74.8403068 },
+    { "lat": 11.0213873, "lon": -74.8403464 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxheight": "30",
+    "name": "Carrera 23",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 558587137,
+  "bounds": {
+    "minlat": 10.9858052,
+    "minlon": -74.7788576,
+    "maxlat": 10.9860642,
+    "maxlon": -74.7771302
+  },
+  "nodes": [
+    8751301892,
+    12191259316,
+    12191259315,
+    12191259313,
+    11753614429,
+    5265277300
+  ],
+  "geometry": [
+    { "lat": 10.9860326, "lon": -74.7771399 },
+    { "lat": 10.9859258, "lon": -74.7771330 },
+    { "lat": 10.9858639, "lon": -74.7771302 },
+    { "lat": 10.9858310, "lon": -74.7771398 },
+    { "lat": 10.9858052, "lon": -74.7771540 },
+    { "lat": 10.9860642, "lon": -74.7788576 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Olaya Herrera",
+    "bicycle": "yes",
+    "highway": "primary",
+    "lanes": "1",
+    "name": "Avenida Carrera 46",
+    "oneway": "yes",
+    "source": "NGA / BING",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 561363258,
+  "bounds": {
+    "minlat": 10.9962993,
+    "minlon": -74.7833367,
+    "maxlat": 10.9969347,
+    "maxlon": -74.7831669
+  },
+  "nodes": [
+    5413111864,
+    9996043217,
+    9033478149,
+    6384269777,
+    9033478148,
+    13473405729,
+    5427927920,
+    9996043260,
+    9033478147,
+    5427927921,
+    5413111857
+  ],
+  "geometry": [
+    { "lat": 10.9969347, "lon": -74.7832396 },
+    { "lat": 10.9968870, "lon": -74.7832735 },
+    { "lat": 10.9968313, "lon": -74.7833065 },
+    { "lat": 10.9967620, "lon": -74.7833298 },
+    { "lat": 10.9967569, "lon": -74.7833323 },
+    { "lat": 10.9966925, "lon": -74.7833367 },
+    { "lat": 10.9966359, "lon": -74.7833320 },
+    { "lat": 10.9965597, "lon": -74.7833129 },
+    { "lat": 10.9964802, "lon": -74.7832851 },
+    { "lat": 10.9963932, "lon": -74.7832396 },
+    { "lat": 10.9962993, "lon": -74.7831669 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Carrera 54",
+    "highway": "secondary",
+    "lanes": "3",
+    "name": "Avenida 11 de Noviembre",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 561369758,
+  "bounds": {
+    "minlat": 10.9963466,
+    "minlon": -74.7828543,
+    "maxlat": 10.9971845,
+    "maxlon": -74.7823507
+  },
+  "nodes": [
+    1157734522,
+    9279433860,
+    11728186097,
+    9766853592,
+    5413111866
+  ],
+  "geometry": [
+    { "lat": 10.9963466, "lon": -74.7823507 },
+    { "lat": 10.9966564, "lon": -74.7825408 },
+    { "lat": 10.9967656, "lon": -74.7826072 },
+    { "lat": 10.9970047, "lon": -74.7827451 },
+    { "lat": 10.9971845, "lon": -74.7828543 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "40",
+    "name": "Vía 40",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete",
+    "turn:lanes": "left;through|through|through"
+  }
+},
+{
+  "type": "way",
+  "id": 561370909,
+  "bounds": {
+    "minlat": 10.9233023,
+    "minlon": -74.7994804,
+    "maxlat": 10.9233663,
+    "maxlon": -74.7987501
+  },
+  "nodes": [
+    2549310384,
+    8485385768,
+    5413186574
+  ],
+  "geometry": [
+    { "lat": 10.9233023, "lon": -74.7994804 },
+    { "lat": 10.9233159, "lon": -74.7992652 },
+    { "lat": 10.9233663, "lon": -74.7987501 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Circunvalar Alberto Pumarejo",
+    "bicycle": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "maxspeed": "80",
+    "name": "Avenida Circunvalar",
+    "oneway": "yes",
+    "ref": "90",
+    "smoothness": "good",
+    "source": "Bing",
+    "surface": "concrete",
+    "turn:lanes": "through|through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 562054712,
+  "bounds": {
+    "minlat": 11.0194681,
+    "minlon": -74.8375987,
+    "maxlat": 11.0196351,
+    "maxlon": -74.8373076
+  },
+  "nodes": [
+    2239793419,
+    5410361000
+  ],
+  "geometry": [
+    { "lat": 11.0194681, "lon": -74.8373076 },
+    { "lat": 11.0196351, "lon": -74.8375987 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxheight": "30",
+    "name": "Carrera 23",
+    "oneway": "yes",
+    "surface": "concrete",
+    "turn:lanes": "through|through;right"
+  }
+},
+{
+  "type": "way",
+  "id": 885187300,
+  "bounds": {
+    "minlat": 10.9253332,
+    "minlon": -74.7990374,
+    "maxlat": 10.9256376,
+    "maxlon": -74.7990372
+  },
+  "nodes": [
+    1879820644,
+    2116428268
+  ],
+  "geometry": [
+    { "lat": 10.9253332, "lon": -74.7990372 },
+    { "lat": 10.9256376, "lon": -74.7990374 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Calle 45",
+    "bicycle": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "name": "Avenida Murillo",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 907206888,
+  "bounds": {
+    "minlat": 10.9281736,
+    "minlon": -74.7859762,
+    "maxlat": 10.9284142,
+    "maxlon": -74.7854577
+  },
+  "nodes": [
+    950524189,
+    8636683370
+  ],
+  "geometry": [
+    { "lat": 10.9281736, "lon": -74.7854577 },
+    { "lat": 10.9284142, "lon": -74.7859762 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lanes": "2",
+    "name": "Calle 43",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 907335831,
+  "bounds": {
+    "minlat": 10.9753956,
+    "minlon": -74.7761313,
+    "maxlat": 10.9757286,
+    "maxlon": -74.7752628
+  },
+  "nodes": [
+    619331174,
+    9277256164,
+    9163074533,
+    624998343
+  ],
+  "geometry": [
+    { "lat": 10.9757286, "lon": -74.7761313 },
+    { "lat": 10.9755587, "lon": -74.7756973 },
+    { "lat": 10.9754374, "lon": -74.7753803 },
+    { "lat": 10.9753956, "lon": -74.7752628 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "name": "Avenida Carrera 38",
+    "oneway": "no",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 907335833,
+  "bounds": {
+    "minlat": 10.9739602,
+    "minlon": -74.7751650,
+    "maxlat": 10.9749687,
+    "maxlon": -74.7749521
+  },
+  "nodes": [
+    1158578080,
+    10746553113,
+    5412890484
+  ],
+  "geometry": [
+    { "lat": 10.9739602, "lon": -74.7749521 },
+    { "lat": 10.9742059, "lon": -74.7750080 },
+    { "lat": 10.9749687, "lon": -74.7751650 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Soledad",
+    "bicycle": "yes",
+    "bus:lanes": "yes|designated",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Avenida Calle 17",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete",
+    "vehicle:lanes": "yes|no"
+  }
+},
+{
+  "type": "way",
+  "id": 907612043,
+  "bounds": {
+    "minlat": 10.9971845,
+    "minlon": -74.7837217,
+    "maxlat": 10.9991858,
+    "maxlon": -74.7828543
+  },
+  "nodes": [
+    5413111866,
+    8756210177,
+    9717267928,
+    1157734545,
+    8756210176,
+    8756210169
+  ],
+  "geometry": [
+    { "lat": 10.9971845, "lon": -74.7828543 },
+    { "lat": 10.9984284, "lon": -74.7834689 },
+    { "lat": 10.9987430, "lon": -74.7836083 },
+    { "lat": 10.9989036, "lon": -74.7836646 },
+    { "lat": 10.9990523, "lon": -74.7836995 },
+    { "lat": 10.9991858, "lon": -74.7837217 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "Vía 40",
+    "oneway": "yes",
+    "smoothness": "intermediate",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 907949958,
+  "bounds": {
+    "minlat": 10.9517592,
+    "minlon": -74.7738494,
+    "maxlat": 10.9539696,
+    "maxlon": -74.7737799
+  },
+  "nodes": [
+    8430697469,
+    9238484772,
+    9243703739,
+    9243703737,
+    9238484771,
+    1183082635
+  ],
+  "geometry": [
+    { "lat": 10.9517592, "lon": -74.7737799 },
+    { "lat": 10.9520927, "lon": -74.7737929 },
+    { "lat": 10.9529277, "lon": -74.7738247 },
+    { "lat": 10.9532306, "lon": -74.7738319 },
+    { "lat": 10.9535698, "lon": -74.7738399 },
+    { "lat": 10.9539696, "lon": -74.7738494 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Soledad",
+    "bicycle": "yes",
+    "bus:lanes": "no|designated",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "30",
+    "name": "Avenida Calle 17",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 907960067,
+  "bounds": {
+    "minlat": 10.9848896,
+    "minlon": -74.7760357,
+    "maxlat": 10.9853974,
+    "maxlon": -74.7760082
+  },
+  "nodes": [
+    3788021451,
+    6338083960,
+    9193759816,
+    6387752854,
+    1929303383
+  ],
+  "geometry": [
+    { "lat": 10.9848896, "lon": -74.7760339 },
+    { "lat": 10.9849370, "lon": -74.7760353 },
+    { "lat": 10.9850592, "lon": -74.7760357 },
+    { "lat": 10.9851984, "lon": -74.7760252 },
+    { "lat": 10.9853974, "lon": -74.7760082 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Boyacá",
+    "bicycle": "yes",
+    "hgv": "no",
+    "highway": "trunk",
+    "lanes": "3",
+    "lit": "yes",
+    "local_name": "Vía 40",
+    "maxspeed": "40",
+    "name": "Avenida Calle 30",
+    "official_name": "name",
+    "oneway": "yes",
+    "ref": "25",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 908632600,
+  "bounds": {
+    "minlat": 10.9955365,
+    "minlon": -74.7823490,
+    "maxlat": 10.9961396,
+    "maxlon": -74.7818346
+  },
+  "nodes": [
+    7316397467,
+    11728186059,
+    9033478121,
+    9923420851,
+    1174042646
+  ],
+  "geometry": [
+    { "lat": 10.9961396, "lon": -74.7823490 },
+    { "lat": 10.9959889, "lon": -74.7822230 },
+    { "lat": 10.9958293, "lon": -74.7820623 },
+    { "lat": 10.9955538, "lon": -74.7818463 },
+    { "lat": 10.9955365, "lon": -74.7818346 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "90",
+    "name": "Vía 40",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 908632602,
+  "bounds": {
+    "minlat": 10.9953721,
+    "minlon": -74.7828092,
+    "maxlat": 10.9961233,
+    "maxlon": -74.7827138
+  },
+  "nodes": [
+    7316397447,
+    6384269769,
+    11728186094,
+    11728186093,
+    6384269770,
+    6384269768
+  ],
+  "geometry": [
+    { "lat": 10.9953721, "lon": -74.7828092 },
+    { "lat": 10.9957528, "lon": -74.7827929 },
+    { "lat": 10.9958664, "lon": -74.7827795 },
+    { "lat": 10.9959349, "lon": -74.7827688 },
+    { "lat": 10.9960110, "lon": -74.7827457 },
+    { "lat": 10.9961233, "lon": -74.7827138 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Carrera 54",
+    "highway": "secondary",
+    "lanes": "2",
+    "maxspeed": "40",
+    "mechanical": "yes",
+    "name": "Avenida 11 de Noviembre",
+    "oneway": "yes",
+    "source": "bing;NGA",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 913450144,
+  "bounds": {
+    "minlat": 10.9235041,
+    "minlon": -74.7971250,
+    "maxlat": 10.9235996,
+    "maxlon": -74.7963048
+  },
+  "nodes": [
+    1879820437,
+    9277042547,
+    9277042541,
+    8485385767
+  ],
+  "geometry": [
+    { "lat": 10.9235041, "lon": -74.7971250 },
+    { "lat": 10.9235183, "lon": -74.7969814 },
+    { "lat": 10.9235739, "lon": -74.7965069 },
+    { "lat": 10.9235996, "lon": -74.7963048 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Circunvalar Alberto Pumarejo",
+    "bicycle": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "maxspeed": "40",
+    "name": "Avenida Circunvalar",
+    "oneway": "yes",
+    "ref": "90",
+    "smoothness": "good",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 945845449,
+  "bounds": {
+    "minlat": 10.9994571,
+    "minlon": -74.7841158,
+    "maxlat": 11.0010595,
+    "maxlon": -74.7837578
+  },
+  "nodes": [
+    8756210168,
+    9219726569,
+    2328994961,
+    9283016788,
+    5265277259,
+    4820666202,
+    5413111854
+  ],
+  "geometry": [
+    { "lat": 10.9994571, "lon": -74.7837578 },
+    { "lat": 10.9997094, "lon": -74.7837796 },
+    { "lat": 10.9998118, "lon": -74.7837989 },
+    { "lat": 10.9999442, "lon": -74.7838196 },
+    { "lat": 11.0004320, "lon": -74.7839266 },
+    { "lat": 11.0007651, "lon": -74.7840214 },
+    { "lat": 11.0010595, "lon": -74.7841158 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "40",
+    "name": "Vía 40",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 945845450,
+  "bounds": {
+    "minlat": 10.9991858,
+    "minlon": -74.7837578,
+    "maxlat": 10.9994571,
+    "maxlon": -74.7837217
+  },
+  "nodes": [
+    8756210169,
+    8756210168
+  ],
+  "geometry": [
+    { "lat": 10.9991858, "lon": -74.7837217 },
+    { "lat": 10.9994571, "lon": -74.7837578 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "40",
+    "name": "Vía 40",
+    "oneway": "yes",
+    "source": "Bing",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1065840320,
+  "bounds": {
+    "minlat": 10.9516578,
+    "minlon": -74.7737799,
+    "maxlat": 10.9517592,
+    "maxlon": -74.7737791
+  },
+  "nodes": [
+    9787734305,
+    8430697469
+  ],
+  "geometry": [
+    { "lat": 10.9516578, "lon": -74.7737791 },
+    { "lat": 10.9517592, "lon": -74.7737799 }
+  ],
+  "tags": {
+    "alt_name": "Avenida Soledad",
+    "bicycle": "yes",
+    "bridge": "yes",
+    "bus:lanes": "no|designated",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "30",
+    "name": "Avenida Calle 17",
+    "oneway": "yes",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1272216926,
+  "bounds": {
+    "minlat": 10.9317903,
+    "minlon": -74.8050107,
+    "maxlat": 10.9320521,
+    "maxlon": -74.8047671
+  },
+  "nodes": [
+    11813805085,
+    11813805086,
+    11813805087,
+    11813805088,
+    11813805089,
+    11813805085
+  ],
+  "geometry": [
+    { "lat": 10.9320005, "lon": -74.8050107 },
+    { "lat": 10.9320521, "lon": -74.8049120 },
+    { "lat": 10.9318381, "lon": -74.8047671 },
+    { "lat": 10.9317903, "lon": -74.8048325 },
+    { "lat": 10.9319967, "lon": -74.8049620 },
+    { "lat": 10.9320005, "lon": -74.8050107 }
+  ],
+  "tags": {
+    "addr:city": "Barranquilla",
+    "addr:street": "Carrera 1B # 46",
+    "image": "https://drive.google.com/file/d/1_xsAh-DFeQITv-gEQSQX1XJpfdZgIiRI/view?usp=drive_link",
+    "leisure": "park",
+    "name": "Mercado campesino",
+    "opening_hours": "Sa 05:00-12:00",
+    "operator": "Asomeca_JAC",
+    "operator:type": "community"
+  }
+},
+{
+  "type": "relation",
+  "id": 12317273,
+  "bounds": {
+    "minlat": 10.9281736,
+    "minlon": -74.7863447,
+    "maxlat": 10.9284142,
+    "maxlon": -74.7854577
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 907206888,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9281736, "lon": -74.7854577 },
+         { "lat": 10.9284142, "lon": -74.7859762 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 5417175982,
+      "role": "sign",
+      "lat": 10.9281860,
+      "lon": -74.7863447
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "La Arboleda",
+    "mapillary": "460106941745993",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12317274,
+  "bounds": {
+    "minlat": 10.9281860,
+    "minlon": -74.7863447,
+    "maxlat": 10.9281860,
+    "maxlon": -74.7863447
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 5417175982,
+      "role": "sign",
+      "lat": 10.9281860,
+      "lon": -74.7863447
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Colegio Itida;Hospital Uninorte",
+    "mapillary": "460106941745993",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12319086,
+  "bounds": {
+    "minlat": 10.9739602,
+    "minlon": -74.7761313,
+    "maxlat": 10.9757286,
+    "maxlon": -74.7749521
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 907335833,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9739602, "lon": -74.7749521 },
+         { "lat": 10.9742059, "lon": -74.7750080 },
+         { "lat": 10.9749687, "lon": -74.7751650 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 907335831,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9757286, "lon": -74.7761313 },
+         { "lat": 10.9755587, "lon": -74.7756973 },
+         { "lat": 10.9754374, "lon": -74.7753803 },
+         { "lat": 10.9753956, "lon": -74.7752628 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 5412890484,
+      "role": "sign",
+      "lat": 10.9749687,
+      "lon": -74.7751650
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Cartagena;Puerto Colombia",
+    "mapillary": "1385164075216247",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12322592,
+  "bounds": {
+    "minlat": 10.9963466,
+    "minlon": -74.7841158,
+    "maxlat": 11.0010595,
+    "maxlon": -74.7823507
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 561369758,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9963466, "lon": -74.7823507 },
+         { "lat": 10.9966564, "lon": -74.7825408 },
+         { "lat": 10.9967656, "lon": -74.7826072 },
+         { "lat": 10.9970047, "lon": -74.7827451 },
+         { "lat": 10.9971845, "lon": -74.7828543 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 907612043,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9971845, "lon": -74.7828543 },
+         { "lat": 10.9984284, "lon": -74.7834689 },
+         { "lat": 10.9987430, "lon": -74.7836083 },
+         { "lat": 10.9989036, "lon": -74.7836646 },
+         { "lat": 10.9990523, "lon": -74.7836995 },
+         { "lat": 10.9991858, "lon": -74.7837217 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 945845450,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9991858, "lon": -74.7837217 },
+         { "lat": 10.9994571, "lon": -74.7837578 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 945845449,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9994571, "lon": -74.7837578 },
+         { "lat": 10.9997094, "lon": -74.7837796 },
+         { "lat": 10.9998118, "lon": -74.7837989 },
+         { "lat": 10.9999442, "lon": -74.7838196 },
+         { "lat": 11.0004320, "lon": -74.7839266 },
+         { "lat": 11.0007651, "lon": -74.7840214 },
+         { "lat": 11.0010595, "lon": -74.7841158 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Las Flores;Puerta de Oro",
+    "destination:street": "Calle 72",
+    "mapillary": "3282837995151897",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12327174,
+  "bounds": {
+    "minlat": 10.9516578,
+    "minlon": -74.7738494,
+    "maxlat": 10.9539696,
+    "maxlon": -74.7737791
+  },
+  "members": [
+    {
+      "type": "node",
+      "ref": 8430697469,
+      "role": "sign",
+      "lat": 10.9517592,
+      "lon": -74.7737799
+    },
+    {
+      "type": "way",
+      "ref": 907949958,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9517592, "lon": -74.7737799 },
+         { "lat": 10.9520927, "lon": -74.7737929 },
+         { "lat": 10.9529277, "lon": -74.7738247 },
+         { "lat": 10.9532306, "lon": -74.7738319 },
+         { "lat": 10.9535698, "lon": -74.7738399 },
+         { "lat": 10.9539696, "lon": -74.7738494 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 1065840320,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9516578, "lon": -74.7737791 },
+         { "lat": 10.9517592, "lon": -74.7737799 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Cartagena;Puerto Colombia",
+    "mapillary": "489277515653831",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12327419,
+  "bounds": {
+    "minlat": 10.9846706,
+    "minlon": -74.7788576,
+    "maxlat": 10.9860642,
+    "maxlon": -74.7760082
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 907960067,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9848896, "lon": -74.7760339 },
+         { "lat": 10.9849370, "lon": -74.7760353 },
+         { "lat": 10.9850592, "lon": -74.7760357 },
+         { "lat": 10.9851984, "lon": -74.7760252 },
+         { "lat": 10.9853974, "lon": -74.7760082 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 558587137,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9860326, "lon": -74.7771399 },
+         { "lat": 10.9859258, "lon": -74.7771330 },
+         { "lat": 10.9858639, "lon": -74.7771302 },
+         { "lat": 10.9858310, "lon": -74.7771398 },
+         { "lat": 10.9858052, "lon": -74.7771540 },
+         { "lat": 10.9860642, "lon": -74.7788576 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 1664610313,
+      "role": "sign",
+      "lat": 10.9846706,
+      "lon": -74.7760177
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Cartagena;Puerto Colombia",
+    "mapillary": "4123661001024614",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12337030,
+  "bounds": {
+    "minlat": 10.9953721,
+    "minlon": -74.7828543,
+    "maxlat": 10.9971845,
+    "maxlon": -74.7823507
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 908632602,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9953721, "lon": -74.7828092 },
+         { "lat": 10.9957528, "lon": -74.7827929 },
+         { "lat": 10.9958664, "lon": -74.7827795 },
+         { "lat": 10.9959349, "lon": -74.7827688 },
+         { "lat": 10.9960110, "lon": -74.7827457 },
+         { "lat": 10.9961233, "lon": -74.7827138 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 561369758,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9963466, "lon": -74.7823507 },
+         { "lat": 10.9966564, "lon": -74.7825408 },
+         { "lat": 10.9967656, "lon": -74.7826072 },
+         { "lat": 10.9970047, "lon": -74.7827451 },
+         { "lat": 10.9971845, "lon": -74.7828543 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Las Flores",
+    "mapillary": "165653435562045",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12337031,
+  "bounds": {
+    "minlat": 10.9953721,
+    "minlon": -74.7828092,
+    "maxlat": 10.9961396,
+    "maxlon": -74.7818346
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 908632602,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9953721, "lon": -74.7828092 },
+         { "lat": 10.9957528, "lon": -74.7827929 },
+         { "lat": 10.9958664, "lon": -74.7827795 },
+         { "lat": 10.9959349, "lon": -74.7827688 },
+         { "lat": 10.9960110, "lon": -74.7827457 },
+         { "lat": 10.9961233, "lon": -74.7827138 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 908632600,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9961396, "lon": -74.7823490 },
+         { "lat": 10.9959889, "lon": -74.7822230 },
+         { "lat": 10.9958293, "lon": -74.7820623 },
+         { "lat": 10.9955538, "lon": -74.7818463 },
+         { "lat": 10.9955365, "lon": -74.7818346 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination:street": "Calle 30",
+    "mapillary": "165653435562045",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12350722,
+  "bounds": {
+    "minlat": 11.0194681,
+    "minlon": -74.8403464,
+    "maxlat": 11.0213873,
+    "maxlon": -74.8373076
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 562054712,
+      "role": "from",
+      "geometry": [
+         { "lat": 11.0194681, "lon": -74.8373076 },
+         { "lat": 11.0196351, "lon": -74.8375987 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 362973178,
+      "role": "to",
+      "geometry": [
+         { "lat": 11.0206019, "lon": -74.8392604 },
+         { "lat": 11.0207846, "lon": -74.8395959 },
+         { "lat": 11.0209927, "lon": -74.8399798 },
+         { "lat": 11.0211229, "lon": -74.8401808 },
+         { "lat": 11.0211816, "lon": -74.8402537 },
+         { "lat": 11.0212563, "lon": -74.8403068 },
+         { "lat": 11.0213873, "lon": -74.8403464 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Puerto Colombia;Universidades",
+    "mapillary": "3919899904796646",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12355469,
+  "bounds": {
+    "minlat": 10.9962993,
+    "minlon": -74.7833367,
+    "maxlat": 10.9971845,
+    "maxlon": -74.7823507
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 561369758,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9963466, "lon": -74.7823507 },
+         { "lat": 10.9966564, "lon": -74.7825408 },
+         { "lat": 10.9967656, "lon": -74.7826072 },
+         { "lat": 10.9970047, "lon": -74.7827451 },
+         { "lat": 10.9971845, "lon": -74.7828543 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 5413111866,
+      "role": "sign",
+      "lat": 10.9971845,
+      "lon": -74.7828543
+    },
+    {
+      "type": "node",
+      "ref": 5413111866,
+      "role": "intersection",
+      "lat": 10.9971845,
+      "lon": -74.7828543
+    },
+    {
+      "type": "way",
+      "ref": 561363258,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9969347, "lon": -74.7832396 },
+         { "lat": 10.9968870, "lon": -74.7832735 },
+         { "lat": 10.9968313, "lon": -74.7833065 },
+         { "lat": 10.9967620, "lon": -74.7833298 },
+         { "lat": 10.9967569, "lon": -74.7833323 },
+         { "lat": 10.9966925, "lon": -74.7833367 },
+         { "lat": 10.9966359, "lon": -74.7833320 },
+         { "lat": 10.9965597, "lon": -74.7833129 },
+         { "lat": 10.9964802, "lon": -74.7832851 },
+         { "lat": 10.9963932, "lon": -74.7832396 },
+         { "lat": 10.9962993, "lon": -74.7831669 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination:street": "Avenida Murillo",
+    "mapillary": "326167132234573",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12396784,
+  "bounds": {
+    "minlat": 10.9233023,
+    "minlon": -74.7994804,
+    "maxlat": 10.9235996,
+    "maxlon": -74.7963048
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 561370909,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9233023, "lon": -74.7994804 },
+         { "lat": 10.9233159, "lon": -74.7992652 },
+         { "lat": 10.9233663, "lon": -74.7987501 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 913450144,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9235041, "lon": -74.7971250 },
+         { "lat": 10.9235183, "lon": -74.7969814 },
+         { "lat": 10.9235739, "lon": -74.7965069 },
+         { "lat": 10.9235996, "lon": -74.7963048 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 8485385768,
+      "role": "sign",
+      "lat": 10.9233159,
+      "lon": -74.7992652
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Santa Marta",
+    "destination:street": "Calle 17",
+    "mapillary": "885981238646369",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12396785,
+  "bounds": {
+    "minlat": 10.9233023,
+    "minlon": -74.7994804,
+    "maxlat": 10.9235996,
+    "maxlon": -74.7963048
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 561370909,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9233023, "lon": -74.7994804 },
+         { "lat": 10.9233159, "lon": -74.7992652 },
+         { "lat": 10.9233663, "lon": -74.7987501 }
+      ]
+    },
+    {
+      "type": "way",
+      "ref": 913450144,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9235041, "lon": -74.7971250 },
+         { "lat": 10.9235183, "lon": -74.7969814 },
+         { "lat": 10.9235739, "lon": -74.7965069 },
+         { "lat": 10.9235996, "lon": -74.7963048 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 8485385768,
+      "role": "sign",
+      "lat": 10.9233159,
+      "lon": -74.7992652
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Soledad;Aeropuerto",
+    "mapillary": "885981238646369",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+},
+{
+  "type": "relation",
+  "id": 12396786,
+  "bounds": {
+    "minlat": 10.9233023,
+    "minlon": -74.7994804,
+    "maxlat": 10.9256376,
+    "maxlon": -74.7987501
+  },
+  "members": [
+    {
+      "type": "way",
+      "ref": 561370909,
+      "role": "from",
+      "geometry": [
+         { "lat": 10.9233023, "lon": -74.7994804 },
+         { "lat": 10.9233159, "lon": -74.7992652 },
+         { "lat": 10.9233663, "lon": -74.7987501 }
+      ]
+    },
+    {
+      "type": "node",
+      "ref": 8485385768,
+      "role": "sign",
+      "lat": 10.9233159,
+      "lon": -74.7992652
+    },
+    {
+      "type": "way",
+      "ref": 885187300,
+      "role": "to",
+      "geometry": [
+         { "lat": 10.9253332, "lon": -74.7990372 },
+         { "lat": 10.9256376, "lon": -74.7990374 }
+      ]
+    }
+  ],
+  "tags": {
+    "colour:arrow": "white",
+    "colour:back": "green",
+    "colour:text": "white",
+    "destination": "Estadio M/no",
+    "destination:street": "Murillo Calle 45",
+    "mapillary": "885981238646369",
+    "source:destination": "mapillary",
+    "type": "destination_sign"
+  }
+}
+
+  ]
+}

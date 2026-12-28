@@ -1,0 +1,81 @@
+{
+  "vertices": 2603,
+  "antes": {
+    "senal": 42.405,
+    "eje": 41.824,
+    "residuo": 5.792,
+    "vias": {
+      "accesos": {
+        "ejes": 52,
+        "n": 538,
+        "max18": 8.701,
+        "max4": 9.193,
+        "transversal": 6.465,
+        "quiebre": 2.277
+      },
+      "Carrera 43C": {
+        "ejes": 3,
+        "n": 64,
+        "max18": 4.819,
+        "max4": 4.851,
+        "transversal": 2.361,
+        "quiebre": 0.625
+      },
+      "circunvalar": {
+        "ejes": 23,
+        "n": 722,
+        "max18": 6.573,
+        "max4": 6.692,
+        "transversal": 8.104,
+        "quiebre": 2.793
+      },
+      "ramal": {
+        "ejes": 1,
+        "n": 8,
+        "max18": 4.376,
+        "max4": 4.77,
+        "transversal": 2.546,
+        "quiebre": 0.958
+      }
+    }
+  },
+  "despues": {
+    "senal": 37.418,
+    "eje": 36.824,
+    "residuo": 0.804,
+    "vias": {
+      "accesos": {
+        "ejes": 52,
+        "n": 538,
+        "max18": 10.657,
+        "max4": 10.653,
+        "transversal": 6.138,
+        "quiebre": 2.688
+      },
+      "Carrera 43C": {
+        "ejes": 3,
+        "n": 64,
+        "max18": 5.058,
+        "max4": 5.148,
+        "transversal": 1.288,
+        "quiebre": 2.463
+      },
+      "circunvalar": {
+        "ejes": 23,
+        "n": 722,
+        "max18": 6.629,
+        "max4": 6.898,
+        "transversal": 8.101,
+        "quiebre": 2.807
+      },
+      "ramal": {
+        "ejes": 1,
+        "n": 8,
+        "max18": 4.937,
+        "max4": 5.318,
+        "transversal": 2.338,
+        "quiebre": 1.192
+      }
+    }
+  }
+}

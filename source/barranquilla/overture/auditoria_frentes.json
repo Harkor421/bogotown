@@ -1,0 +1,197 @@
+{
+  "filtros_iniciales": {
+    "una_huella": 330,
+    "area_y_confianza": 223,
+    "sin_conflictos": 138,
+    "direccion_completa": 123,
+    "frente_correcto": 88,
+    "vista_y_placa": 74
+  },
+  "seleccion": [
+    {
+      "oid": 697040425,
+      "gers": "6639ac64-c834-48bc-9532-5747e2f6b81f",
+      "nombre": "Ibis Budget Barranquilla",
+      "giro": "Hotel",
+      "direccion": "Cra. 50 #84 - 82",
+      "confianza": 0.999923,
+      "x": -20365,
+      "z": -4930,
+      "area": 758.4,
+      "interior": 2.14,
+      "via": "Carrera 50",
+      "eje": 7.49,
+      "coseno": 1.0,
+      "cruce": "Calle 84",
+      "distancia_cruce": 84.42,
+      "placa": 82,
+      "frente": 2,
+      "ancho": 17.5,
+      "centro_frente": [
+        -2042.35,
+        -493.3
+      ],
+      "centro_via": [
+        -2045.57,
+        -486.53
+      ],
+      "etiquetas": {
+        "building": "yes"
+      },
+      "margen_lateral_m": 3.27,
+      "rango_distancias_desde_cruce_m": [
+        81.1,
+        98.55
+      ],
+      "lugares_originales_con_confianza_superior_a_065_en_1m": 1
+    },
+    {
+      "oid": 685076676,
+      "gers": "e4921bee-3a8c-4521-8a60-cbbaa6a82a50",
+      "nombre": "Summit Adventure Park",
+      "giro": "Parque de atracciones",
+      "direccion": "Cra. 74 #76-110",
+      "confianza": 0.997163,
+      "x": 4823,
+      "z": -15789,
+      "area": 1158.0,
+      "interior": 5.47,
+      "via": "Carrera 74",
+      "eje": 10.97,
+      "coseno": 1.0,
+      "cruce": "Calle 76",
+      "distancia_cruce": 101.5,
+      "placa": 110,
+      "frente": 1,
+      "ancho": 17.9,
+      "centro_frente": [
+        474.1,
+        -1574.05
+      ],
+      "centro_via": [
+        467.41,
+        -1565.35
+      ],
+      "etiquetas": {
+        "building": "yes"
+      },
+      "margen_lateral_m": 5.4,
+      "rango_distancias_desde_cruce_m": [
+        96.35,
+        114.24
+      ],
+      "lugares_originales_con_confianza_superior_a_065_en_1m": 1
+    },
+    {
+      "oid": 732268600,
+      "gers": "8e3148ea-f03e-496c-8969-e0a2070f1e42",
+      "nombre": "Hotel Costa Linda",
+      "giro": "Hotel",
+      "direccion": "Cl. 70 #No. 47-37",
+      "confianza": 0.996026,
+      "x": -3195,
+      "z": 6315,
+      "area": 805.0,
+      "interior": 1.43,
+      "via": "Calle 70",
+      "eje": 8.05,
+      "coseno": 1.0,
+      "cruce": "Carrera 47",
+      "distancia_cruce": 43.56,
+      "placa": 37,
+      "frente": 11,
+      "ancho": 17.0,
+      "centro_frente": [
+        -316.25,
+        628.4
+      ],
+      "centro_via": [
+        -309.08,
+        632.06
+      ],
+      "etiquetas": {
+        "building": "yes"
+      },
+      "margen_lateral_m": 4.22,
+      "rango_distancias_desde_cruce_m": [
+        39.34,
+        56.29
+      ],
+      "lugares_originales_con_confianza_superior_a_065_en_1m": 1
+    },
+    {
+      "oid": 778607867,
+      "gers": "05844dcf-7d1a-43a7-b2fe-ef21d2c7a47d",
+      "nombre": "Barahona 72",
+      "giro": "Hotel",
+      "direccion": "Carrera 49 No 72 - 19",
+      "confianza": 0.968271,
+      "x": -4830,
+      "z": 3560,
+      "area": 272.6,
+      "interior": 2.82,
+      "via": "Carrera 49",
+      "eje": 8.79,
+      "coseno": 1.0,
+      "cruce": "Avenida Calle 72",
+      "distancia_cruce": 19.86,
+      "placa": 19,
+      "frente": 0,
+      "ancho": 21.1,
+      "centro_frente": [
+        -486.6,
+        357.15
+      ],
+      "centro_via": [
+        -491.16,
+        364.67
+      ],
+      "etiquetas": {
+        "building": "yes"
+      },
+      "margen_lateral_m": 8.04,
+      "rango_distancias_desde_cruce_m": [
+        11.85,
+        32.96
+      ],
+      "lugares_originales_con_confianza_superior_a_065_en_1m": 1
+    },
+    {
+      "oid": 674047985,
+      "gers": "760cb5f8-0177-4d0f-8644-bc5cd86f31be",
+      "nombre": "Restaurante La Casa De Doris",
+      "giro": "Restaurante",
+      "direccion": "Cra 45 # 60 - 14",
+      "confianza": 0.960073,
+      "x": 4309,
+      "z": 11531,
+      "area": 210.6,
+      "interior": 2.4,
+      "via": "Carrera 45",
+      "eje": 6.3,
+      "coseno": 1.0,
+      "cruce": "Calle 60",
+      "distancia_cruce": 19.73,
+      "placa": 14,
+      "frente": 4,
+      "ancho": 14.7,
+      "centro_frente": [
+        431.05,
+        1159.75
+      ],
+      "centro_via": [
+        429.37,
+        1165.82
+      ],
+      "etiquetas": {
+        "building": "yes"
+      },
+      "margen_lateral_m": 5.34,
+      "rango_distancias_desde_cruce_m": [
+        10.35,
+        25.03
+      ],
+      "lugares_originales_con_confianza_superior_a_065_en_1m": 1
+    }
+  ]
+}

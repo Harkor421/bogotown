@@ -14,7 +14,7 @@ for(const nombre of readdirSync(origen)){
  else if(nombre.endsWith('.js'))s=s.replaceAll("from '../","from './")
  writeFileSync(join(destino,nombre),s)
 }
-for(const f of readdirSync(new URL('datos/',origen)))if(f.endsWith('.bin'))
+for(const f of readdirSync(new URL('datos/',origen)))if(f.endsWith('.bin')||f.endsWith('.txt'))
  copyFileSync(new URL('datos/'+f,origen),join(destino,'datos',f))
 for(const nombre of ['three.module.min.js','three.core.min.js','idioma.js','ingles.js','planificador.js','nivelGrafico.js','three.txt']){
  copyFileSync(new URL('dist/'+nombre,raiz),join(destino,nombre))

@@ -1,3 +1,4 @@
+import {emblema} from './marcas.js'
 // Planta del centro comercial y conexión curva sobre la carrera 53.
 // OpenStreetMap, vías 742976149 y 1088941142. Las cotas verticales son estimadas.
 import {taller,obstaculo,textura} from './buenavista.js'
@@ -24,17 +25,23 @@ function acabados(T){
   }
  }))
  const cartel=mate(textura(T,512,512,g=>{
-  const s=g.createLinearGradient(0,0,450,490)
-  for(const [a,c] of [[0,'#051754'],[.5,'#1f66bf'],[1,'#962585']])s.addColorStop(a,c)
-  g.fillStyle=s;g.fillRect(0,0,512,512)
-  for(let i=0;i<9;i++){g.fillStyle=['#ffc252','#ff8587','#f9548e'][i%3];g.fillRect(70-i*8,62+i*14,380+i*16,10)}
-  g.fillStyle='#ffffff';g.textAlign='center';g.font='italic 900 88px system-ui';g.fillText('QUILLA',256,262,460)
-  g.font='italic 900 111px system-ui';g.fillStyle='#ffb9d5';g.fillText('VICE',256,364,456)
-  g.font='700 28px system-ui';g.fillStyle='#85fff6';g.fillText('CARNAVAL    /    VÍA 40',256,432)
+  // Cartel de orientación original. El directorio del centro sitúa El Mercado en el nivel 4.
+  g.fillStyle='#17251f';g.fillRect(0,0,512,512)
+  for(let i=0;i<1250;i++){
+   const x=i*167.7%512,y=i*31.7%512
+   if(x>44&&x<468&&y>48&&y<464)continue
+   g.fillStyle=['#386c41','#598047','#233b27','#587047'][i%4]
+   g.beginPath();g.ellipse(x,y,6,19,cos(i)*1.5,0,2*Math.PI);g.fill()
+  }
+  g.strokeStyle='#dfc78d';g.lineWidth=3;g.strokeRect(42,45,428,422)
+  g.fillStyle='#fff9db';g.textAlign='center';g.font='500 52px system-ui';g.fillText('el mercado',256,150,391)
+  g.fillStyle='#ffcd79';g.font='600 32px system-ui';g.fillText('N I V E L',256,231)
+  g.font='bold 160px system-ui';g.fillText('4',256,390)
  }))
  function letrero(n,fondo,color){
   const m=mate(textura(T,768,192,g=>{
    g.fillStyle=fondo;g.fillRect(0,0,768,192);g.fillStyle=color
+   if(n==='Mallplaza'&&emblema(g,'mallplaza',0,0,768,192,null))return
    g.font=(n==='falabella'?'700 158px':'800 145px')+' system-ui'
    g.textAlign='center';g.textBaseline='middle';g.fillText(n,384,97,726)
   }))

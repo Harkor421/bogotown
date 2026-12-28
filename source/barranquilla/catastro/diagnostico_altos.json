@@ -1,0 +1,66 @@
+{
+  "osm_distrito_con_interseccion": 3365,
+  "activos": 3335,
+  "genericos": 2297,
+  "total": 16,
+  "por_barrio": {
+    "ALTOS DE RIOMAR": 1,
+    "MIRAMAR": 5,
+    "ALTO PRADO": 1,
+    "RIOMAR": 1,
+    "GRANADILLO": 1,
+    "COLINA CAMPESTRE": 6,
+    "EL PRADO": 1
+  },
+  "por_metodo": {
+    "directa": 5,
+    "serie": 10,
+    "revisión individual de Riomar": 1
+  },
+  "controles_osm": 14,
+  "controles_osm_pisos_5_o_mas": 13,
+  "error_absoluto_plantas_histograma": {
+    "1": 2,
+    "0": 3,
+    "2": 3,
+    "3": 2,
+    "10": 1,
+    "8": 1,
+    "4": 1,
+    "5": 1
+  },
+  "error_medio_plantas": 2.9285714285714284,
+  "testigos_previos": 67,
+  "procedencia": [
+    {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310",
+      "filtro": "estado_construccion=1 AND total_pisos>0",
+      "campos": "objectid,total_pisos,altura_total_construccion",
+      "cantidad": 296692,
+      "inicio": "2026-12-27T23:18:42.108022+00:00",
+      "sha256": "3c21328813e849567b6976514f6e96c1946c9ab7afc72b80a3489dd9b38c653f",
+      "sha256_ids_rasante": "5533d7d3275679a278a25adb46104b5ce75fa368be0c365e506831a5216cab89",
+      "validas": 230306
+    },
+    {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+      "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion=1",
+      "campos": "objectid,planta_ubicacion",
+      "cantidad": 385789,
+      "inicio": "2026-12-28T00:02:26.502384+00:00",
+      "sha256": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+      "sha256_ids_rasante": "dc6d5661e0c795256ce6c77b1d6a57b8f539bbb4040a6b50220384b28792a459",
+      "validas": 375163
+    },
+    {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+      "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion>1",
+      "campos": "objectid,planta_ubicacion",
+      "cantidad": 199678,
+      "inicio": "2026-12-27T23:21:24.184369+00:00",
+      "sha256": "0b2f9f89e777973c7272e16d7f8ae8a3a1cc6ce24f175673cbea9204b0c62ae1",
+      "validas": 194756
+    }
+  ],
+  "sha256_json_descomprimido": "7e30d7adda78ea244f77f2c27930b85bfb2af7e9056c5b9fffdaf54727928257"
+}

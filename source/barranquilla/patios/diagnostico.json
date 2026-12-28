@@ -1,0 +1,26 @@
+{
+  "volumenes": 1990,
+  "patios": 131,
+  "entrantes": 2002,
+  "cuerpos_con_patio": 89,
+  "cuerpos_con_entrante": 1908,
+  "area_abierta_m2": 25457.43,
+  "anclajes_preservados": 532,
+  "candidatos": 6477,
+  "sin_interferencias": 6164,
+  "descartes": {
+    "ocupado": 127,
+    "frente": 760,
+    "proporcion": 63,
+    "otro_edificio": 4,
+    "residual": 46,
+    "fuera_de_margen": 59,
+    "concordancia": 1938,
+    "topologia": 190,
+    "primera_incompleta": 480,
+    "pared_estrecha": 141,
+    "cambio_frente": 8,
+    "paso": 10,
+    "cuello": 2
+  }
+}

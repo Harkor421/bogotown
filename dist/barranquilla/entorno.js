@@ -1,4 +1,12 @@
-// Texturas a escala de calle. El alpha del plano guarda agua, asfalto y tierra.
+import {apoyarMalla,cota,superficie,lejano} from './terreno.js'
+import {relieve,fondoLejano,cortesPintura} from './pavimento.js'
+import {galerias} from './galerias.js'
+import {pintarSuelos} from './suelos.js'
+import {obstaculos30} from './calle30.js'
+import {ocupaEdificio,silueta} from './retranqueos.js'
+import {obstaculoFirenze} from './patioFirenze.js'
+import {ocupaPortico} from './laderas.js'
+import {tramosAdoquin} from './viasAdoquin.js'
 import * as T from '../three.module.min.js'
 import {clave,celdas,lotes,lugares} from './geografia.js'
 import {plan} from '../planificador.js'
@@ -16,6 +24,18 @@ import {aeropuerto} from './aeropuerto.js'
 import {crearHito} from './hitos.js'
 import {mobiliario} from './mobiliario.js'
 const {sin,cos,max,min,hypot,PI}=Math
+// Reservar dos tintes para las vías adoquinadas. En el mapa cercano la relación
+// azul/verde señala ocho direcciones de junta, con el eje de Miramar como origen.
+// El shader cambia la tinta por la piedra antes de iluminar el terreno.
+const pavimentos=new Map(tramosAdoquin.map(k=>k<0?[-k-1,2]:[k,1]))
+const tintas=[128,134,140,145,151,155,160,165].map(b=>['','rgb(134,116,'+b+')','rgb(162,116,'+b+')'])
+function acabado(s,detalle,fondo){
+ const f=pavimentos.get(s.id)
+ if(!f)return fondo
+ if(!detalle)return f===2?'#986e64':'#817973'
+ const k=Math.round((Math.atan2(s.dx,s.dz)-.22)*8/Math.PI)&7
+ return tintas[k][f]
+}
 export function lienzo(n,h=n){
  const c=document.createElement('canvas');c.width=n;c.height=h
  return c.getContext('2d')
@@ -53,11 +73,33 @@ function pintar(g,red,x,z,l,detalle,lista){
    g.fillStyle=m.n>75?'#ad9f8a':'#969675';g.fillRect(m.i*256,m.j*256,256,256)
   }
  }
+ const zonas=l===256?red.suelos?.get(clave(x,z)):null
+ pintarSuelos(g,zonas,detalle,false,trazar)
  capa(g,areas)
+ if(l===256)red.sectores?.textura(g,clave(x,z),trazar)
+ pintarSuelos(g,zonas,detalle,true,trazar)
+ if(l===256&&x===1536&&z===1280){
+  // Atrio de la esquina del Banco de la República, entre las dos alas.
+  g.fillStyle='#b8ac97';g.beginPath()
+  trazar(g,[1591,1412,1623,1415,1614,1447,1585,1438]);g.fill()
+  if(detalle){
+   g.save();g.clip();g.translate(1597,1434);g.rotate(.289);g.fillStyle='#a49781'
+   for(let d=-27;d<=27;d+=1.65){g.fillRect(d,-28,.036,57);g.fillRect(-28,d,57,.036)}
+   g.restore()
+  }
+ }
  if(l!==256)calles=calles.filter(s=>s.clase>=2)
  else if(lista){
   g.fillStyle='#3a382c40'
   for(const b of lista){
+   if(b.parcela){
+    g.fillStyle='#988e82';g.beginPath();trazar(g,b.parcela);g.fill();g.fillStyle='#3a382c40'
+   }
+   if(b.huella){
+    g.beginPath();trazar(g,b.huella)
+    if(b.huecos)for(const p of b.huecos)trazar(g,p)
+    g.fill();continue
+   }
    g.save();g.translate(b.x,b.z);g.rotate(-b.a)
    g.fillRect(-b.w/2-.8,-b.d/2-.8,b.w+1.6,b.d+1.6)
    g.restore()
@@ -67,15 +109,20 @@ function pintar(g,red,x,z,l,detalle,lista){
  for(const [extra,color] of [[5.8,'#b9afa0'],[1.05,'#e3dcca'],[.55,'#373733'],[0,'#54555a']]){
   if(l!==256&&extra)continue
   for(const s of calles){
-   if(!s.clase&&extra!==0||s.clase>=5&&extra!==0)continue
+   if((s.privado||s.interno||s.peatonal)&&!s.soloBus||!s.clase&&extra!==0||s.clase>=5&&extra!==0)continue
    g.beginPath();raya(g,s);g.lineWidth=s.an+extra
-   g.strokeStyle=s.clase===0?'#d4c7ad':s.clase>=5?'#6c6d70':color;g.stroke()
+   g.strokeStyle=extra?color:acabado(s,detalle,s.clase===0?'#d4c7ad':s.clase>=5?'#6c6d70':color);g.stroke()
   }
  }
  if(l===256){
   // Las sendas detrás de una intersección no deben tapar el pavimento.
-  for(const s of calles)if(s.clase){
-   g.strokeStyle=s.clase>=5?'#68696c':'#55565a';g.lineWidth=s.an
+  for(const s of calles)if(!s.soloBus&&(s.privado||s.interno||s.peatonal)){
+   const senda=s.peatonal||!s.clase
+   g.beginPath();raya(g,s);g.lineWidth=senda?Math.min(2.5,s.an):Math.min(4.6,s.an)
+   g.strokeStyle=senda?s.parque?'#ebd5a8':'#c4b8a3':s.recinto?'#b59c86':'#918b84';g.stroke()
+  }
+  for(const s of calles)if(s.clase&&(s.soloBus||!s.privado&&!s.interno&&!s.peatonal)){
+   g.strokeStyle=acabado(s,detalle,s.clase>=5?'#68696c':'#55565a');g.lineWidth=s.an
    g.beginPath();raya(g,s);g.stroke()
   }
  }
@@ -83,7 +130,7 @@ function pintar(g,red,x,z,l,detalle,lista){
   // Las rodadas suaves sí se pintan en la textura. Las líneas finas van en 3D.
   g.lineCap='butt';g.lineWidth=.46;g.strokeStyle='#17192719'
   for(const s of calles){
-   if(s.clase<2||s.clase>=5||s.l<4)continue
+   if((s.privado||s.interno||s.peatonal)&&!s.soloBus||s.clase<2||s.clase>=5||s.l<4)continue
    const n=max(1,Math.round(s.an/3.32))
    g.beginPath()
    for(let j=0;j<n;j++)for(const h of [-.77,.77])raya(g,s,(j+.5)*s.an/n-s.an*.5+h,.65)
@@ -99,7 +146,7 @@ function demarcacion(calles,i,j){
  const pos=[],col=[],ix=[],blanco=new T.Color(0xebe6d3),amarillo=new T.Color(0xfac448)
  const cruce=n=>n.salidas.filter(q=>q.clase>=2).length>2
  for(const s of calles){
-  if(s.clase<2||s.clase>=5||s.l<1)continue
+  if((s.privado||s.interno||s.peatonal)&&!s.soloBus||s.clase<2||s.clase>=5||s.l<1||pavimentos.has(s.id))continue
   const a=cruce(s.a)?4.1:0,b=s.l-(cruce(s.b)?4.1:0)
   if(b-a<1)continue
   const {dx,dz}=s,mitad=s.an*.5,n=max(1,Math.round(s.an/3.32))
@@ -115,10 +162,15 @@ function demarcacion(calles,i,j){
    for(let u=tira?ini+Math.floor((lo-ini)/periodo)*periodo:lo;u<hi;u+=periodo||s.l+1){
     const q=max(lo,u),r=tira?min(u+tira,hi):hi
     if(r<=q)continue
-    const left=x+dx*q,right=x+dx*r,v=z+dz*q,w=z+dz*r,k=pos.length/3
+    for(const [inicio,fin] of cortesPintura(x,z,dx,dz,q,r,g)){
+    for(let a=inicio;a<fin;a+=2){
+    const b=min(fin,a+2)
+    const left=x+dx*a,right=x+dx*b,v=z+dz*a,w=z+dz*b,k=pos.length/3
     pos.push(left+ex,.009,v+ez,left-ex,.009,v-ez,right-ex,.009,w-ez,right+ex,.009,w+ez)
     for(let c=0;c<4;c++)col.push(color.r,color.g,color.b)
     ix.push(k,k+1,k+2,k,k+2,k+3)
+    }
+    }
    }
   }
   for(const lado of [-1,1])franja(lado*(mitad-.28),.145,lado<0&&s.flags&1?amarillo:blanco)
@@ -136,7 +188,7 @@ function demarcacion(calles,i,j){
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
  geo.setAttribute('color',new T.Float32BufferAttribute(col,3))
- geo.setIndex(ix);geo.computeVertexNormals()
+ geo.setIndex(ix);apoyarMalla(geo);geo.computeVertexNormals()
  const m=new T.Mesh(geo,pinturaVial);m.receiveShadow=true
  return m
 }
@@ -147,11 +199,19 @@ function textura(ctx,aniso=4){
 }
 function suelo(tiempo){
  const g=lienzo(512),img=g.createImageData(512,512)
+ // Se conserva el ruido original en rojo. El verde comparte sus mipmaps
+ // y anisotropía para un mosaico de 32 x 16 piezas de 14 x 28 cm con bisel.
  let semilla=78982
  for(let i=0;i<img.data.length;i+=4){
   semilla=(Math.imul(semilla,1664525)+1013904223)>>>0
   const v=semilla>>>24
-  img.data.set([v,v,v,255],i)
+  const x=(i>>2)&511,z=i>>11,fila=x>>4,y=(z+16*(fila&1))&511
+  const k=fila*16+(y>>5),mezcla=Math.imul(k+803,0x9e3779b1)
+  const tono=(Math.imul(mezcla^(mezcla>>>16),0x85ebca6b)>>>24)-128
+  const u=x&15,w=y&31,d=min(u,15-u,w,31-w)
+  const borde=d===0?((u===0||w===0) ? .44 : .64):d===1?((u===1||w===1) ? .85 : 1.09):1
+  img.data[i]=v;img.data[i+1]=(179+tono*.25+(v-128)*.14)*borde
+  img.data[i+2]=v;img.data[i+3]=255
  }
  g.putImageData(img,0,0)
  const ruido=new T.CanvasTexture(g.canvas);ruido.wrapS=ruido.wrapT=T.RepeatWrapping;ruido.anisotropy=4
@@ -166,7 +226,17 @@ function suelo(tiempo){
     float a=texture2D(grano,p*.045).r-.5;
     float b=texture2D(grano,p*.32).r-.5;
     float c=texture2D(grano,p*.0035).r-.5;
-    if(diffuseColor.b>diffuseColor.r*2.25&&diffuseColor.g>diffuseColor.r*2.0){
+    vec3 tinta=diffuseColor.rgb;
+    vec2 pasoX=dFdx(p),pasoZ=dFdy(p);
+    if(tinta.r>tinta.g*1.19&&tinta.b>tinta.g*1.12){
+     float clase=smoothstep(1.46,1.92,tinta.r/tinta.g);
+     float rumbo=.22+.39269908*clamp(floor((tinta.b/tinta.g-1.175)/.13),0.,7.);
+     float co=cos(rumbo),se=sin(rumbo);
+     mat2 baldosas=mat2(co,se,-se,co)/4.48;
+     float piedra=textureGrad(grano,baldosas*p,baldosas*pasoX,baldosas*pasoZ).g;
+     vec3 tono=mix(vec3(.226,.191,.164),vec3(.329,.184,.147),clase);
+     diffuseColor.rgb=tono*piedra*1.6*(1.+.16*a+.10*b+.12*c)*clamp(tinta.g*5.78,.68,1.);
+    }else if(diffuseColor.b>diffuseColor.r*2.25&&diffuseColor.g>diffuseColor.r*2.0){
      float w=texture2D(grano,p*vec2(.001,.024)+vec2(t*.001,t*.009)).r;
      float brillo=smoothstep(.68,.95,w+c*.37);
      diffuseColor.rgb=mix(vec3(.043,.225,.225),vec3(.18,.39,.40),w)+brillo*.42;
@@ -231,46 +301,69 @@ export function entorno(escena,red,calidad=1){
  const plano=new T.PlaneGeometry(256,256).rotateX(-PI/2)
  const horizonte=lienzo(3072)
  pintar(horizonte,red,-12800,-11008,27648,false)
- const lejos=new T.Mesh(plano,mg(textura(horizonte)));lejos.scale.setScalar(108)
- lejos.position.set(1024,-.075,2816);escena.add(lejos)
- const hitos=lugares.filter(l=>l.length>=6).map(([id,,x,z,a,r])=>{
+ const lejos=new T.Mesh(lejano(T,fondoLejano(T)),mg(textura(horizonte)))
+ escena.add(lejos)
+ const hitos=lugares.filter(l=>l.length>=6&&l[0]!=='aduana').map(([id,,x,z,a,r])=>{
   const propio={buenavista,prado,mallorquin,mallplaza,viva,portal}[id]
   const h=propio?propio(T,red):crearHito(T,id)
   if(!propio){h.rotation.y=a;h.position.set(x,0,z)}
   ambientar(T,h,id)
+  h.position.y+=cota(x,z)
   escena.add(h)
   return {h,x,z,r,id}
  })
  const interiores=new Map(hitos.filter(o=>o.h.userData.interior).map(o=>[o.id,o.h.userData]))
+ const plantas=[]
+ for(const [id,g] of galerias){
+  const h=g.crear(T)
+  escena.add(h);interiores.set(id,h.userData);plantas.push(h)
+ }
  const recintos=hitos.filter(o=>interiores.has(o.id))
  red.recinto=(x,z)=>recintos.some(o=>Math.abs(x-o.x)<240&&Math.abs(z-o.z)<260&&o.h.userData.dentro(x,z))
  const parque=hitos.find(o=>o.id==='mallorquin').h
  const terminal=aeropuerto(T,red)
+ terminal.position.y=cota(2220,12060)
+ red.altura=cota
  const estaciones=andenes(T,red)
  escena.add(terminal,estaciones)
  hitos.push({h:terminal,id:'pista',x:2220,z:12060,r:0})
  const fachadas=crearFachadas(T),moviles=mobiliario(red),activos=new Map,cola=[]
  const cubo=new T.BoxGeometry(),pintura=new T.MeshLambertMaterial()
  const matriz=new T.Matrix4(),color=new T.Color()
- const siluetas=new Map
+ const siluetas=new Map,porCelda=new Map
  for(const [k,m] of red.manzanas){
-  const edificios=lotes(m,true).filter(b=>b.h>12||b.w>27)
+  const edificios=lotes(m,true,true).filter(b=>b.h>12||b.w>27).flatMap(silueta)
   if(!edificios.length)continue
   const grupo=Math.floor(m.i/4)*1000+Math.floor(m.j/4)
   if(!siluetas.has(grupo))siluetas.set(grupo,[])
-  siluetas.get(grupo).push(...edificios)
+  const lote=siluetas.get(grupo)
+  porCelda.set(k,{grupo,inicio:lote.length,n:edificios.length})
+  lote.push(...edificios)
  }
- for(const edificios of siluetas.values()){
+ for(const [id,edificios] of siluetas){
   const inst=new T.InstancedMesh(cubo,pintura,edificios.length)
   edificios.forEach((b,i)=>{
-   matriz.makeRotationY(b.a).scale(new T.Vector3(b.w*.88,b.h*.89,b.d*.88)).setPosition(b.x,b.h*.43,b.z)
+   matriz.makeRotationY(b.a).scale(new T.Vector3(b.w*.88,b.h,b.d*.88)).setPosition(b.x,cota(b.baseX??b.x,b.baseZ??b.z)+(b.baseY||0)+(b.y||0)+b.h*.5,b.z)
    inst.setMatrixAt(i,matriz);inst.setColorAt(i,color.set([0xb4a697,0xc9bcb1,0xa4acb2,0xcead8e][b.semilla%4]))
   })
   escena.add(inst)
+  siluetas.set(id,{inst,original:inst.instanceMatrix.array.slice()})
+ }
+ // Oculta la caja lejana solo cuando la celda de detalle está lista.
+ function sustituir(k,visible){
+  const tramo=porCelda.get(k)
+  if(!tramo)return
+  const {inst,original}=siluetas.get(tramo.grupo)
+  const ini=tramo.inicio*16,fin=ini+tramo.n*16
+  for(let j=ini+13;j<fin;j+=16)inst.instanceMatrix.array[j]=visible?original[j]:-500
+  inst.instanceMatrix.needsUpdate=true
  }
  function liberar(obj){
+  sustituir(obj.userData.clave,true)
   escena.remove(obj)
-  obj.traverse(o=>{if(o.isInstancedMesh)o.dispose();else if(o.geometry&&o.geometry!==plano&&!o.userData.compartida)o.geometry.dispose()})
+  obj.traverse(o=>{
+   if(o.userData.rotulos){o.material.map.dispose();o.material.dispose()}
+   if(o.isInstancedMesh)o.dispose();else if(o.geometry&&o.geometry!==plano&&!o.userData.compartida)o.geometry.dispose()})
   obj.userData.mapa?.dispose();obj.userData.mat?.dispose()
  }
  function construir({i,j,k,nivel}){
@@ -280,19 +373,28 @@ export function entorno(escena,red,calidad=1){
   if(nivel>0){
    const ctx=lienzo(nivel===2?(calidad===2?2048:calidad===0?768:1536):384)
    pintar(ctx,red,i*256,j*256,256,nivel===2,lista)
-   const tex=textura(ctx,8),mat=mg(tex),m=new T.Mesh(plano,mat)
+   const tex=textura(ctx,8),mat=mg(tex),terreno=superficie(T,plano,nivel===2?relieve(T,plano,i,j):plano,i,j)
+   mat.vertexColors=!!terreno.attributes.color
+   const m=new T.Mesh(terreno,mat)
    m.position.set(i*256+128,0,j*256+128);m.receiveShadow=true
    g.add(m);g.userData.mapa=tex;g.userData.mat=mat
+   const sector=red.sectores?.crear(i,j,nivel===2)
+   if(sector)g.add(sector)
    if(nivel===2)g.add(moviles.crear(i,j,lista),demarcacion(red.calles.get(k)||[],i,j))
   }
-  if(lista.length)g.add(fachadas.crear(lista,nivel===2))
-  g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
+  const visibles=nivel&&red.reemplazosNorte?.has(k)?red.filtrarNorte(k,lista):lista
+  if(visibles.length)g.add(fachadas.crear(visibles,nivel===2))
+  sustituir(k,false);g.userData.clave=k;g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
  }
  let previa='',noche=0
  function actualizar(p,cam,dt,forzar=false){
+  for(const h of plantas)h.userData.mostrar(p)
+  const interior=plantas.some(h=>h.visible)
+  cam.layers.set(interior?1:0)
+  if(interior)return
   tiempo.value+=dt;mundo.position.copy(cam.position)
   const dx=mundo.material.uniforms.dir.value
-  sol.target.position.set(Math.round(p.x),0,Math.round(p.z));sol.position.copy(sol.target.position).addScaledVector(dx,176)
+  sol.target.position.set(Math.round(p.x),Math.round(cota(p.x,p.z)),Math.round(p.z));sol.position.copy(sol.target.position).addScaledVector(dx,176)
   for(const {h,x,z,id} of hitos){
    h.visible=hypot(p.x-x,p.z-z)<(id==='puente'?3700:2700)
    if(h.visible)h.userData.mostrar?.(p.x,p.z,p.tipo==='pie')
@@ -334,8 +436,9 @@ export function entorno(escena,red,calidad=1){
   fachadas.hora(h);moviles.iluminar(noche)
   for(const {h} of hitos)h.userData.iluminar?.(noche)
  }
- function bloqueo(x,z,r,y=0){
-  if(estaciones.userData.bloqueo(x,z,r,y))return true
+ function bloqueo(x,z,r,y=0,tipo){
+  for(const h of plantas)if(h.visible&&Math.abs(x-h.position.x)<145&&Math.abs(z-h.position.z)<145)return h.userData.bloqueo(x,z,r)
+  if(red.sectores?.bloqueo(x,z,r,y,tipo)||obstaculoFirenze(x,z,r,y)||ocupaPortico(x,z,r,y)||obstaculos30(x,z,r,y)||estaciones.userData.bloqueo(x,z,r,y))return true
   if(red.bloqueoRibera?.(x,z,r,y))return true
   if(x>4270&&x<5270){
    const d=Math.abs(z-5493+(x-4770)*.012)
@@ -348,13 +451,15 @@ export function entorno(escena,red,calidad=1){
   if(y<1&&red.agua(x,z)&&!parque.userData.pasarela(x,z,r))return true
   for(const h of hitos)if(h.h.userData.bloqueo?h.h.userData.bloqueo(x,z,r,y):h.r&&y<(h.id==='estadio'?33:48)&&hypot(h.x-x,h.z-z)<h.r+r)return true
   let choca=false
-  celdas(x,z,126,k=>{
+  celdas(x,z,234+r,k=>{
    const a=activos.get(k)?.userData.lista
    if(!a||choca)return
    for(const b of a){
-    if(b.h<y||Math.abs(b.x-x)>max(b.w,b.d)+r||Math.abs(b.z-z)>max(b.w,b.d)+r)continue
+    if(Math.abs(b.x-x)>max(b.w,b.d)+r||Math.abs(b.z-z)>max(b.w,b.d)+r)continue
+    const altura=y+cota(x,z)-cota(b.x,b.z)-(b.y||0)
+    if(b.h<altura)continue
     const u=x-b.x,v=z-b.z,c=cos(b.a),s=sin(b.a)
-    if(Math.abs(u*c-v*s)<b.w*.5+r&&Math.abs(u*s+v*c)<b.d*.5+r){choca=true;return}
+    if(b.huella?ocupaEdificio(b,x,z,r,max(0,altura)):Math.abs(u*c-v*s)<b.w*.5+r&&Math.abs(u*s+v*c)<b.d*.5+r){choca=true;return}
    }
   })
   return choca

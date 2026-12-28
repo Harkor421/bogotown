@@ -1,5 +1,6 @@
 // La sala estática une pestañas del mismo origen. Solo el servidor de
 // desarrollo inserta la marca que permite usar la conexión de red local.
+import {cota} from './terreno.js'
 import {tr} from '../idioma.js'
 import {crearVehiculo,crearPersona} from './vehiculos.js'
 
@@ -195,7 +196,7 @@ export function crearSala(T,escena,p,avisar){
    o.color=m.color;o.tipo=m.tipo
   }
   if(!o.estado||Math.hypot(o.estado.x-m.x,o.estado.z-m.z)>28){
-   o.g.position.set(m.x,m.y,m.z)
+   o.g.position.set(m.x,m.y+cota(m.x,m.z),m.z)
    o.modelo.rotation.y=-m.a
   }
   o.estado=m
@@ -308,7 +309,7 @@ export function crearSala(T,escena,p,avisar){
    // mismo punto de partida. La etiqueta sigue identificando al compañero.
    o.modelo.visible=d>(p.tipo==='pie'?.5:1.65)||Math.abs((p.y||0)-e.y)>2.3
    const v=o.g.position
-   v.x+=(e.x-v.x)*f;v.y+=(e.y-v.y)*f;v.z+=(e.z-v.z)*f
+   v.x+=(e.x-v.x)*f;v.y+=(e.y+cota(e.x,e.z)-v.y)*f;v.z+=(e.z-v.z)*f
    o.modelo.rotation.y+=rumbo(-e.a-o.modelo.rotation.y)*f
    o.nombre.visible=d<105
    if(o.nombre.visible){const k=Math.max(1,d/16);o.nombre.scale.set(2.9*k,.544*k,1)}

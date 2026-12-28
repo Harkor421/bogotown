@@ -1,0 +1,159 @@
+{
+  "bachesFisicos": [],
+  "detallesVisuales": [
+    {
+      "sitio": "Avenida Murillo con carrera 52, calzada occidental",
+      "tipo": "Encuentro de losas",
+      "via": 80911,
+      "centro": [
+        1813.99,
+        950.99
+      ],
+      "eje": 1.90619,
+      "largos": [
+        3.74,
+        5.8
+      ],
+      "camara": [
+        1815.67,
+        945.47,
+        -2.8462,
+        0.327
+      ],
+      "calle": "31164_465",
+      "fotos": [
+        189329007,
+        189329009,
+        189329013
+      ],
+      "certeza": "Alta para las juntas en el cruce, media para el trazado. Se omitió una mancha oscura cerca del separador."
+    },
+    {
+      "sitio": "Carrera 50B al occidente de calle 43",
+      "tipo": "Juntas y bordes irregulares del paño",
+      "via": 80793,
+      "centro": [
+        1898.83,
+        1116.3
+      ],
+      "eje": 0.14323,
+      "largos": [
+        2.63,
+        1.62,
+        1.62
+      ],
+      "camara": [
+        1895.02,
+        1115.87,
+        1.6844,
+        0.467
+      ],
+      "calle": "80793_467",
+      "fotos": [
+        189329155,
+        189329157
+      ],
+      "certeza": "Alta para la esquina, media para el encuentro de losas. La 155 muestra un fragmento y la 157 muestra el cruce. Se omitieron las manchas posiblemente húmedas."
+    },
+    {
+      "sitio": "Calle 42, andén occidental junto al árbol",
+      "tipo": "Grieta transversal en andén",
+      "via": 61392,
+      "centro": [
+        1915.99,
+        1437.8
+      ],
+      "eje": 1.75541,
+      "largos": [
+        1.21
+      ],
+      "camara": [
+        1920.95,
+        1436.4,
+        -1.847,
+        0.36
+      ],
+      "calle": "61392_2356",
+      "fotos": [
+        189329396,
+        189329402,
+        189329406
+      ],
+      "certeza": "Alta para la grieta junto al tronco. Media para la posición longitudinal, interpolada en la acera renderizada. Girar a la derecha 64° para verla."
+    }
+  ],
+  "fuentes": [
+    {
+      "id": 189329007,
+      "titulo": "Mapillary (1482702045402553, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H27M40S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(1482702045402553,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H27M40S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329009,
+      "titulo": "Mapillary (482808249624268, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H27M41S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(482808249624268,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H27M41S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329013,
+      "titulo": "Mapillary (4285587601504220, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H27M51S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(4285587601504220,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H27M51S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329155,
+      "titulo": "Mapillary (315861260066516, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H28M37S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(315861260066516,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H28M37S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329157,
+      "titulo": "Mapillary (488408039044788, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H28M39S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(488408039044788,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H28M39S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329396,
+      "titulo": "Mapillary (370058167777487, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H31M09S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(370058167777487,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H31M09S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329402,
+      "titulo": "Mapillary (940662756684353, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H31M10S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(940662756684353,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H31M10S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "id": 189329406,
+      "titulo": "Mapillary (496614154868872, 2vQE1ErrjWBSrl9fg-QHqw) (kaartcam) 2018-02-05 12H31M11S000.jpg",
+      "ficha": "https://commons.wikimedia.org/wiki/File:Mapillary_(496614154868872,_2vQE1ErrjWBSrl9fg-QHqw)_(kaartcam)_2018-02-05_12H31M11S000.jpg",
+      "fecha": "2018-02-05",
+      "autor": "kaartcam",
+      "licencia": "CC BY-SA 4.0",
+      "enlaceLicencia": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  ]
+}

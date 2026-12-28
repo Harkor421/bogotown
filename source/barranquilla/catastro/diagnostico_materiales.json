@@ -1,0 +1,132 @@
+{
+  "fuente": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/",
+  "licencia": "Gerencia de Gestión Catastral de Barranquilla · CC BY-SA 4.0. Comparación espacial con cartografía de © colaboradores de OpenStreetMap, ODbL.",
+  "fecha": "2026-12-27",
+  "objetivo": 14788,
+  "revisadas": 14788,
+  "conteos": {
+    "osm": 10875,
+    "catastro": 845
+  },
+  "cruces_con_discrepancia_de_pisos": 195,
+  "dominios": {
+    "muros": [
+      "Materiales_Desecho_Esterilla",
+      "Bahareque_Adobe_Tapia",
+      "Madera",
+      "Concreto_Prefabricado",
+      "Bloque_Ladrillo"
+    ],
+    "cubierta": [
+      "Materiales_Desecho_Telas_Asfalticas",
+      "Zinc_Teja_De_Barro_Eternit_Rustico",
+      "Entrepiso_Cubierta_Provisional_Prefabricado",
+      "Eternit_O_Teja_De_Barro_Cubierta_Sencilla",
+      "Azotea_Aluminio_Placa_Sencilla_Con_Eternit",
+      "Placa_Impermeabilizada_Cubierta_Lujosa_U_Ornamental"
+    ],
+    "cubrimiento_muros": [
+      "Sin_Cubrimiento",
+      "Paniete_Papel_Comun_Ladrillo_Prensado",
+      "Estuco_Ceramica_Papel_Fino",
+      "Madera_Piedra_Ornamental",
+      "Marmol_Lujosos_Otros"
+    ]
+  },
+  "frecuencias": {
+    "cubierta": {
+      "4": 1499,
+      "5": 367,
+      "3": 69,
+      "0": 6775,
+      "2": 2961,
+      "6": 41,
+      "1": 8
+    },
+    "muros": {
+      "5": 11410,
+      "4": 64,
+      "0": 53,
+      "1": 134,
+      "3": 55,
+      "2": 4
+    },
+    "cubrimiento_muros": {
+      "3": 4296,
+      "4": 178,
+      "1": 553,
+      "0": 257,
+      "2": 6432,
+      "5": 4
+    }
+  },
+  "sha256": "ebef81eb6a4f6e0900fefb28725a8d049225464f3c94608a53dfc4719fdedb4a",
+  "ampliacion_305": {
+    "primeras": {
+      "capa": "https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/305",
+      "filtro": "estado_unidad_construccion=1 AND tipo_planta='Piso' AND planta_ubicacion=1",
+      "campos": "objectid,planta_ubicacion",
+      "cantidad": 385789,
+      "inicio": "2026-12-28T00:02:26.502384+00:00",
+      "sha256": "43acc4f5651cc08885e8b160947c1ee9fbbe92251b1f52479944de3297f5c712",
+      "en_rasante": 385526,
+      "validos_en_rasante": 375163,
+      "sha256_rasante": "dc6d5661e0c795256ce6c77b1d6a57b8f539bbb4040a6b50220384b28792a459"
+    },
+    "candidatas": 30399,
+    "confirmadas": 30192,
+    "unidades_305_consultadas": 34415,
+    "unidades_305_con_enlace": 34183,
+    "caracteristicas_505": 33620,
+    "caracteristicas_505_con_calificacion": 32117,
+    "calificaciones_con_material": 11653,
+    "caracteristicas_505_con_reverso": 11653,
+    "controles_previos": {
+      "con_material": 2783,
+      "inverso_505_305_no_exclusivo": 247,
+      "sin_material": 12
+    },
+    "comparacion_con_310": {
+      "muros": {
+        "concuerda": 2780
+      },
+      "cubrimiento_muros": {
+        "concuerda": 2765
+      }
+    },
+    "adicionales": 6586,
+    "resultados": {
+      "sin_material": 18536,
+      "sin_535_unica": 1232,
+      "sin_505_unica": 180,
+      "inverso_505_305_no_exclusivo": 606,
+      "unidad_unica": 6041,
+      "varias_unidades": 545,
+      "material_explicito_osm": 1,
+      "sin_unanimidad_o_codigo_valido": 9
+    },
+    "medianas": {
+      "cobertura_osm": 0.79822,
+      "min_cobertura_305": 0.776311,
+      "iou": 0.65573
+    },
+    "frecuencias_adicionales": {
+      "muros": {
+        "5": 6460,
+        "4": 21,
+        "3": 29,
+        "1": 68,
+        "0": 8
+      },
+      "cubrimiento_muros": {
+        "3": 2149,
+        "4": 90,
+        "2": 3947,
+        "0": 102,
+        "1": 298
+      }
+    },
+    "sha256_auditoria": "ecf3ded5ce0cf06467708326e52d9b3f3fe802f4a4ef5c4316e47d14bacd5920",
+    "sha256_anterior": "41444baa574ec5e786461bce8e3c27b50786dadcf5201e20b4596cac33ffd7c4"
+  }
+}

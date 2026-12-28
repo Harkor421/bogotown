@@ -1,0 +1,61 @@
+{
+  "sha256_json": "d8010424dd1d919ff9bed05a3a0ee9b188d99b57e6fec9f7c048c5f0faf03e7c",
+  "seleccion": {
+    "casos": 2566,
+    "pisos": {
+      "1": 2506,
+      "2": 60
+    },
+    "grupo": {
+      "margen": 1245,
+      "dominante": 1321
+    },
+    "estados": {
+      "coincidencia_parcial": 1221,
+      "coincidencia_amplia": 1345
+    },
+    "compactas": 1825,
+    "vecinas": 967,
+    "contraste_satelital": 407
+  },
+  "reserva": {
+    "casos": 86,
+    "pisos": {
+      "1": 83,
+      "2": 3
+    },
+    "grupo": {
+      "margen": 84,
+      "dominante": 2
+    },
+    "estados": {
+      "revisar": 86
+    },
+    "compactas": 28,
+    "vecinas": 18,
+    "contraste_satelital": 31
+  },
+  "control": {
+    "casos": 29,
+    "pisos": {
+      "1": 27,
+      "2": 2
+    },
+    "grupo": {
+      "dominante": 21,
+      "margen": 8
+    },
+    "estados": {
+      "coincidencia_amplia": 21,
+      "coincidencia_parcial": 8
+    },
+    "compactas": 1,
+    "vecinas": 0,
+    "contraste_satelital": 14
+  },
+  "error_control": {
+    "1": 2,
+    "0": 27
+  },
+  "controles_anteriores": 29
+}

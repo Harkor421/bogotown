@@ -1,3 +1,4 @@
+import {porLugar} from './sucursales.js'
 import {lugares} from './geografia.js'
 import {tr} from '../idioma.js'
 
@@ -5,6 +6,7 @@ import {tr} from '../idioma.js'
 // no lo es. Se comprueban las dos para aceptar también las fotos desde la acera.
 export function postales(red,perfil,salvar){
  const sitios=lugares.map(([id,n,x,z])=>({id,n,x,z,via:red.inicio(id)}))
+ for(const via of porLugar.values())if(!sitios.some(s=>s.id===via.id))sitios.push({...via,via})
  if(!Array.isArray(perfil.fotos))perfil.fotos=[]
  function lugar(p){
   if(p.y>140)return
@@ -42,9 +44,9 @@ export function postales(red,perfil,salvar){
   detalle.append(texto)
   const lista=document.createElement('div');lista.className='album';detalle.append(lista)
   for(const s of sitios){
-   const b=boton(lista,s.n,()=>viajar({...s.via,id:s.id,n:s.n}))
+   const b=boton(lista,s.n,()=>viajar(porLugar.get(s.id)||{...s.via,id:s.id,n:s.n}))
    b.dataset.lista=perfil.fotos.includes(s.id)
   }
  }
- return {tomar,album,lugar}
+ return {tomar,album,lugar,total:sitios.length}
 }

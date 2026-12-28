@@ -5,7 +5,7 @@ import {inflateSync} from 'node:zlib'
 const contornos=new Map
 const archivo=readFileSync(process.argv[2]), nodos=new Map
 const origen=[11,-74.8]
-const etiquetas=new Set('name highway lanes width bridge oneway landuse building building:levels height water waterway natural leisure aeroway amenity sport place junction surface man_made shop tourism railway'.split(' '))
+import {conservarEtiqueta,conservarNodo} from './etiquetas.mjs'
 class Lector{
  constructor(b){this.b=b;this.i=0}
  get hay(){return this.i<this.b.length}
@@ -47,12 +47,12 @@ function densos(b){
   while(tags.hay){
    const k=tags.entero();if(!k)break
    const v=tags.entero()
-   if(dentro&&etiquetas.has(textos[k]))(t??={})[textos[k]]=textos[v]
+   if(dentro&&conservarEtiqueta(textos[k]))(t??={})[textos[k]]=textos[v]
   }
   if(!dentro)continue
   const p=[Math.round((lon*1e-7-origen[1])*1092880),Math.round((origen[0]-lat*1e-7)*1106150)]
   nodos.set(id,p)
-  if(t&&(t.place||t.tourism||t.highway==='traffic_signals'||t.natural==='tree'||t.amenity==='fuel'))guardar(-id,t,p)
+  if(t&&conservarNodo(t))guardar(-id,t,p)
  }
 }
 function via(b){
@@ -62,7 +62,7 @@ function via(b){
  let t={},id=0,p=[]
  while(k.hay){
   const e=textos[k.entero()],valor=textos[v.entero()]
-  if(etiquetas.has(e))t[e]=valor
+  if(conservarEtiqueta(e))t[e]=valor
  }
  while(r.hay){
   id+=r.delta()
@@ -80,7 +80,7 @@ function relacion(b){
  const k=new Lector(f[2]),v=new Lector(f[3]),t={}
  while(k.hay){
   const e=textos[k.entero()],valor=textos[v.entero()]
-  if(etiquetas.has(e))t[e]=valor
+  if(conservarEtiqueta(e))t[e]=valor
  }
  if(!t.water&&t.natural!=='water')return
  const ids=new Lector(f[9]),roles=new Lector(f[8]),tipos=new Lector(f[10])

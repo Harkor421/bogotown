@@ -1,5 +1,6 @@
 // El progreso pertenece al perfil. La vuelta de Bogotá y el cambio de idioma
 // solo guardan una posición temporal en esta pestaña.
+import {porLugar} from './sucursales.js'
 import {limites,lugares} from './geografia.js'
 
 const partida='quilla-vice.1',regreso='quilla-vice.regreso'
@@ -22,7 +23,7 @@ export function leerPerfil(calidad){
  if(ubicado(o.casa)&&typeof o.casa.n==='string'){
   const {x,z,a,n}=o.casa;p.casa={x,z,a,n}
  }
- if(Array.isArray(o.fotos))p.fotos=lugares.map(q=>q[0]).filter(id=>o.fotos.includes(id))
+ if(Array.isArray(o.fotos))p.fotos=[...new Set([...lugares.map(q=>q[0]),...porLugar.keys()])].filter(id=>o.fotos.includes(id))
  return p
 }
 export function guardarPerfil(perfil){
@@ -30,14 +31,14 @@ export function guardarPerfil(perfil){
 }
 
 function origen(url){
- return [url.get('lugar')||'',url.get('interior')||''].join('/')
+ return [url.get('lugar')||'',url.get('interior')||''].join('/')+(url.get('planta')?'/'+url.get('planta'):'')+(url.get('local')?'/'+url.get('local'):'')
 }
 export function recordar(p,camara,orbita,elevacion,hora,url,cambio){
  try{
   sessionStorage.removeItem(regreso)
   if(!terrestre(p))return
   const {x,z,a,tipo}=p
-  sessionStorage.setItem(regreso,JSON.stringify({x,z,a,tipo,camara,orbita,elevacion,hora,
+  sessionStorage.setItem(regreso,JSON.stringify({x,z,a,tipo,recinto:p.recinto,planta:p.planta,piso:tipo==='pie'?p.piso:undefined,camara,orbita,elevacion,hora,
    origen:cambio?origen(url):'/',fecha:Date.now()}))
  }catch{}
 }
@@ -48,6 +49,13 @@ export function recuperar(url){
   const o=JSON.parse(s)
   if(!terrestre(o)||o.origen!==origen(url)||!Number.isFinite(o.fecha)||
      Math.abs(Date.now()-o.fecha)>86400000)return
+  if(o.recinto){
+   if(o.tipo!=='pie'||!o.planta)return
+   if(o.recinto==='villa-country'){
+    if(!entero(o.planta,5)||Math.hypot(o.x+681,o.z+466)>52)return
+   }else if(o.recinto!=='buenavista-2'||!entero(o.planta,4)||Math.hypot(o.x+3115.844,o.z+1519.204)>145)return
+  }
+  if(o.piso!==undefined&&(!Number.isFinite(o.piso)||o.piso<0||o.piso>5.6||o.tipo!=='pie'))return
   if(!entero(o.camara,2)||!Number.isFinite(o.orbita)||!Number.isFinite(o.elevacion)||
      o.elevacion< -1.79||o.elevacion>1.04||!Number.isFinite(o.hora)||o.hora<0||o.hora>=24)return
   return o

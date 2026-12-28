@@ -1,0 +1,457 @@
+origen,identificador,clave_candidata,giro_fuente,primer_contorno,dictamen
+osm,-2362570425,olimpica,supermarket,764423521,fuera del distrito
+osm,-2456992813,exito,supermarket,237856375,modelo especial o reservado
+osm,-4358160637,olimpica,supermarket,782455374,ya tenía marca
+osm,-4813415789,olimpica,supermarket,,fuera del distrito
+osm,-4816085056,jumbo,supermarket,,sin huella demostrada
+osm,-4816091867,exito,department_store,,sin huella demostrada
+osm,-5412713286,bbva,bank,677487046,sin huella demostrada
+osm,-5413593335,supergiros,bank,561416735,sin huella demostrada
+osm,-5414611052,bancodebogota,bank,561561416,asociación no confirmada
+osm,-5415611956,bancolombia,bank,561665012,soporte existente
+osm,-5422653025,bancolombia,bank,730829847,ya tenía marca
+osm,-5422742379,bbva,bank,562517461,más de un uso o punto candidato
+osm,-5897077843,bancolombia,bank,765451156,fuera del distrito
+osm,-6273396372,farmatodo,pharmacy,,sin huella demostrada
+osm,-6341494363,olimpica,supermarket,677255068,logo nuevo
+osm,-6402566330,supergiros,fast_food,683565939,nombre o giro contradictorio
+osm,-6431828461,davivienda,bank,697408877,soporte existente
+osm,-6431829411,bbva,bank,697087744,logo nuevo
+osm,-6516856847,jumbo,supermarket,-278795,modelo especial o reservado
+osm,-6564214041,burgerking,fast_food,,fuera del distrito
+osm,-6564214047,bancodebogota,bank,,fuera del distrito
+osm,-6564214048,davivienda,bank,,fuera del distrito
+osm,-6564214050,drogueriainglesa,pharmacy,,fuera del distrito
+osm,-6564214054,losdibujantes,craft,,fuera del distrito
+osm,-6564214056,bancolombia,bank,,fuera del distrito
+osm,-6564214068,subway,fast_food,,fuera del distrito
+osm,-6565959780,drogueriainglesa,chemist,,fuera del distrito
+osm,-6856507033,olimpica,supermarket,935618680,sin huella demostrada
+osm,-6856507034,olimpica,pharmacy,,sin huella demostrada
+osm,-6856507039,davivienda,bank,,sin huella demostrada
+osm,-6856507042,supergiros,money_transfer,,sin huella demostrada
+osm,-7319893092,olimpica,supermarket,,sin huella demostrada
+osm,-7600899418,carulla,supermarket,-40527,modelo especial o reservado
+osm,-7610890165,carulla,supermarket,,sin huella demostrada
+osm,-7610890166,bancodebogota,bank,,sin huella demostrada
+osm,-7610890169,bbva,bank,,sin huella demostrada
+osm,-7610890170,burgerking,fast_food,,sin huella demostrada
+osm,-7610890171,subway,fast_food,,sin huella demostrada
+osm,-7610890172,bancolombia,bank,,sin huella demostrada
+osm,-7610890174,davivienda,bank,,sin huella demostrada
+osm,-7610890176,panamericana,stationery,,sin huella demostrada
+osm,-7610890177,kfc,fast_food,,sin huella demostrada
+osm,-7610890178,mcdonalds,fast_food,,sin huella demostrada
+osm,-7610890180,velez,leather,,sin huella demostrada
+osm,-7610890181,samsonite,bag,,sin huella demostrada
+osm,-7610890182,samsung,electronics,,sin huella demostrada
+osm,-7610937507,tigo,mobile_phone,,sin huella demostrada
+osm,-7610937508,zara,clothes,,sin huella demostrada
+osm,-7610937510,zara,interior_decoration,,sin huella demostrada
+osm,-7610937511,adidas,sports,,sin huella demostrada
+osm,-7611083587,cromantic,cosmetics,,sin huella demostrada
+osm,-7611083589,pepeganga,toys,,sin huella demostrada
+osm,-7611083593,levis,clothes,,sin huella demostrada
+osm,-7611083594,speedo,sports,,sin huella demostrada
+osm,-7611083595,springstep,shoes,,sin huella demostrada
+osm,-7611210603,velez,leather,,sin huella demostrada
+osm,-7611210604,velez,leather,,sin huella demostrada
+osm,-7611210611,dunkin,fast_food,444793276,local dentro de otro edificio
+osm,-7611210684,bbva,bank,697025096,logo nuevo
+osm,-7613953835,subway,fast_food,,sin huella demostrada
+osm,-7613953837,bancolombia,atm,,cajero o corresponsal
+osm,-7613953838,bbva,atm,,cajero o corresponsal
+osm,-7660025838,kfc,fast_food,,sin huella demostrada
+osm,-7660025839,subway,fast_food,,sin huella demostrada
+osm,-7660025840,bancolombia,bank,,sin huella demostrada
+osm,-7660025842,diesel,clothes,,sin huella demostrada
+osm,-7660025843,adidas,sports,,sin huella demostrada
+osm,-7660025844,adidas,sports,,sin huella demostrada
+osm,-7660025845,davivienda,bank,,sin huella demostrada
+osm,-7660025853,dunkin,fast_food,,sin huella demostrada
+osm,-7660025854,farmatodo,pharmacy,,sin huella demostrada
+osm,-7660025857,velez,leather,,sin huella demostrada
+osm,-7660025858,levis,clothes,,sin huella demostrada
+osm,-7660025859,mcdonalds,fast_food,,sin huella demostrada
+osm,-7674871988,mrbono,fast_food,,sin huella demostrada
+osm,-7692609920,d1,supermarket,670008910,fuera del distrito
+osm,-7692834491,subway,fast_food,814812899,fuera del distrito
+osm,-7752785834,palatsi,hairdresser_supply,,fuera del distrito
+osm,-7752785861,bancolombia,atm,211551019,fuera del distrito
+osm,-7752785863,bancodebogota,atm,211551019,fuera del distrito
+osm,-7752785864,davivienda,atm,211551019,fuera del distrito
+osm,-7776370560,bbva,atm,,fuera del distrito
+osm,-7897281633,tigo,telephone,,sin huella demostrada
+osm,-7897281635,bancolombia,bank,,sin huella demostrada
+osm,-8192677620,hm,clothes,,sin huella demostrada
+osm,-8192677621,tigo,mobile_phone,,sin huella demostrada
+osm,-8430507059,supergiros,money_transfer,698370287,más de un uso o punto candidato
+osm,-8572833914,drogueriainglesa,pharmacy,-40423,modelo especial o reservado
+osm,-8572840920,mrbono,bakery,697026377,sin huella demostrada
+osm,-8572840925,mrbono,bakery,-300645,modelo especial o reservado
+osm,-8579488620,bancolombia,atm,787939161,cajero o corresponsal
+osm,-8579488621,mrbono,bakery,787939161,soporte existente
+osm,-8613101428,subway,fast_food,698372416,soporte existente
+osm,-9469483517,d1,supermarket,674500256,ya tenía marca
+osm,-9470359420,d1,supermarket,,fuera del distrito
+osm,-9526094694,bancolombia,bank,1034028610,fuera del distrito
+osm,-9526094695,bancodebogota,bank,1034049256,fuera del distrito
+osm,-9867677235,bancolombia,atm,786562528,cajero o corresponsal
+osm,-10098636565,d1,supermarket,1119495420,fuera del distrito
+osm,-10099186942,bancolombia,atm,1119495430,fuera del distrito
+osm,-10099186944,davivienda,atm,1119495430,fuera del distrito
+osm,-10099186945,bancodebogota,atm,1119495430,fuera del distrito
+osm,-10099186949,davivienda,atm,763751156,fuera del distrito
+osm,-10099186950,bancolombia,atm,941064090,fuera del distrito
+osm,-10239297598,dollarcity,general,1119495430,fuera del distrito
+osm,-10239297600,supergiros,payment_centre,1119495430,fuera del distrito
+osm,-10239297601,bancolombia,payment_centre,1119495430,fuera del distrito
+osm,-11218287722,farmatodo,pharmacy,1210804859,fuera del distrito
+osm,-11218287730,bancolombia,bank,1210804859,fuera del distrito
+osm,-11218287733,palatsi,hairdresser_supply,1210804860,fuera del distrito
+osm,-11273520663,farmatodo,pharmacy,788130779,soporte existente
+osm,-11393491573,maccenter,electronics,-40527,modelo especial o reservado
+osm,-11393491606,maccenter,electronics,,sin huella demostrada
+osm,-11393491607,maccenter,electronics,,sin huella demostrada
+osm,-11563720250,bancodebogota,atm,,fuera del distrito
+osm,-11563720251,bbva,atm,,fuera del distrito
+osm,-11563720252,davivienda,atm,,fuera del distrito
+osm,-11569959541,d1,supermarket,,sin huella demostrada
+osm,-11682993969,davivienda,bank,677473566,dirección discordante
+osm,-11686369971,kfc,fast_food,697652567,soporte existente
+osm,-11725250023,ara,supermarket,675447224,logo nuevo
+osm,-11989201955,kfc,fast_food,780625177,logo nuevo
+osm,-12009795070,bbva,bank,764423521,fuera del distrito
+osm,-12134272192,d1,supermarket,679099328,ya tenía marca
+osm,-12167238712,davivienda,atm,556944912,fuera del distrito
+osm,-12323923208,bancolombia,atm,698071097,cajero o corresponsal
+osm,-12323923209,davivienda,atm,698193533,cajero o corresponsal
+osm,-12421946232,d1,supermarket,675045817,ya tenía marca
+osm,-12449650886,d1,supermarket,675260082,ya tenía marca
+osm,-12534673189,dunkin,fast_food,,fuera del distrito
+osm,-12534703727,velez,leather,,fuera del distrito
+osm,-12610105222,bancolombia,bank,675716094,local dentro de otro edificio
+osm,-12677446838,supergiros,money_transfer,775992975,otra ficha en el inmueble
+osm,-12726048727,bancolombia,bank,679835878,soporte existente
+osm,-12778962223,d1,supermarket,1213964533,fuera del distrito
+osm,-12812168259,supergiros,money_transfer,697945234,más de un uso o punto candidato
+osm,-13103965571,olimpica,supermarket,776566700,soporte existente
+osm,-13195505820,bancolombia,bank,783266923,sin huella demostrada
+osm,-13373191716,bancolombia,bank,699515989,soporte existente
+osm,-13373206360,davivienda,bank,787100802,logo nuevo
+osm,-13379817714,ara,supermarket,,sin huella demostrada
+osm,-13427588820,d1,supermarket,720630506,ya tenía marca
+osm,-13544198591,d1,supermarket,671566352,fuera del distrito
+osm,-13547366122,ara,supermarket,679835877,logo nuevo
+osm,-13596556930,bancolombia,atm,726054260,cajero o corresponsal
+osm,-13662125228,supergiros,payment_centre,675454978,cajero o corresponsal
+osm,-14106452050,d1,supermarket,685839779,logo nuevo
+osm,-14277548553,olimpica,supermarket,939417192,otra ficha en el inmueble
+osm,-14363310726,d1,supermarket,1577244812,logo nuevo
+osm,-14363310727,farmatodo,pharmacy,1577244812,logo nuevo
+osm,100845111,olimpica,supermarket,100845111,fuera del distrito
+osm,111830353,olimpica,supermarket,111830353,ya tenía marca
+osm,141085150,ara,supermarket,,fuera del distrito
+osm,205301401,olimpica,supermarket,,fuera del distrito
+osm,211551019,olimpica,supermarket,211551019,fuera del distrito
+osm,212883986,olimpica,supermarket,212883986,soporte existente
+osm,214373191,olimpica,supermarket,,fuera del distrito
+osm,214491478,olimpica,supermarket,214491478,ya tenía marca
+osm,227603883,ara,supermarket,227603883,fuera del distrito
+osm,338010134,carulla,supermarket,338010134,logo nuevo
+osm,409804228,bancodebogota,bank,409804228,ya tenía marca
+osm,411829516,olimpica,supermarket,411829516,soporte existente
+osm,445125344,olimpica,supermarket,445125344,soporte existente
+osm,453085579,olimpica,supermarket,453085579,soporte existente
+osm,458598000,olimpica,supermarket,458598000,soporte existente
+osm,521571221,olimpica,supermarket,521571221,soporte existente
+osm,537039010,dollarcity,variety_store,537039010,fuera del distrito
+osm,543966031,exito,supermarket,543966031,soporte existente
+osm,544437787,exito,department_store,544437787,soporte existente
+osm,549495248,olimpica,supermarket,549495248,soporte existente
+osm,551092258,olimpica,supermarket,551092258,soporte existente
+osm,552837499,olimpica,supermarket,552837499,soporte existente
+osm,559965785,bancodebogota,bank,559965785,soporte existente
+osm,560799554,mcdonalds,fast_food,560799554,modelo especial o reservado
+osm,561041903,bbva,bank,561041903,soporte existente
+osm,561041906,bancodebogota,bank,561041906,soporte existente
+osm,561377937,olimpica,supermarket,561377937,soporte existente
+osm,561419755,drogueriainglesa,pharmacy,561419755,soporte existente
+osm,561568188,dunkin,fast_food,561568188,soporte existente
+osm,561581548,bbva,bank,561581548,ya tenía marca
+osm,562505088,bbva,bank,562505088,ya tenía marca
+osm,669870420,olimpica,supermarket,669870420,fuera del distrito
+osm,669870421,ara,supermarket,750421242,fuera del distrito
+osm,670036434,ara,supermarket,670036434,ya tenía marca
+osm,674203417,ara,supermarket,674203417,ya tenía marca
+osm,674203761,carulla,supermarket,674203761,logo nuevo
+osm,674483761,ara,supermarket,674483761,ya tenía marca
+osm,674500263,olimpica,supermarket,674500263,soporte existente
+osm,674502057,ara,supermarket,674502057,ya tenía marca
+osm,674635262,d1,supermarket,674635262,ya tenía marca
+osm,675654983,olimpica,supermarket,675654983,fuera del distrito
+osm,675705082,ara,supermarket,675705082,ya tenía marca
+osm,675712613,exito,department_store,675712613,soporte existente
+osm,675720729,ara,supermarket,675720729,ya tenía marca
+osm,677021632,ara,supermarket,677021632,ya tenía marca
+osm,677481293,supergiros,lottery,677481293,soporte existente
+osm,677851396,bancolombia,bank,677851396,soporte existente
+osm,677990585,ara,supermarket,677990585,ya tenía marca
+osm,678018340,olimpica,supermarket,678018340,fuera del distrito
+osm,678503085,olimpica,supermarket,678503085,fuera del distrito
+osm,678851307,dollarcity,variety_store,678851307,soporte existente
+osm,678851308,d1,supermarket,678851308,ya tenía marca
+osm,681055109,ara,supermarket,,fuera del distrito
+osm,683583666,olimpica,supermarket,683583666,soporte existente
+osm,684049281,davivienda,bank,684049281,ya tenía marca
+osm,684049283,olimpica,supermarket,684049283,ya tenía marca
+osm,684049291,elcorral,fast_food,684049291,soporte existente
+osm,684609009,olimpica,supermarket,684609009,soporte existente
+osm,686237170,olimpica,supermarket,686237170,soporte existente
+osm,686351048,olimpica,supermarket,686351048,logo nuevo
+osm,687296895,olimpica,supermarket,687296895,soporte existente
+osm,687619366,ara,supermarket,687619366,ya tenía marca
+osm,691271621,mcdonalds,fast_food,691271621,fuera del distrito
+osm,694006135,subway,fast_food,694006135,soporte existente
+osm,694123076,jumbo,supermarket,694123076,logo nuevo
+osm,694199678,exito,supermarket,694199678,soporte existente
+osm,695758827,olimpica,supermarket,695758827,ya tenía marca
+osm,695758838,bancolombia,bank,695758838,ya tenía marca
+osm,697025102,olimpica,supermarket,697025102,soporte existente
+osm,697087737,elcorral,fast_food,697087737,soporte existente
+osm,697282349,mcdonalds,fast_food,697282349,modelo especial o reservado
+osm,697462426,farmatodo,pharmacy,697462426,soporte existente
+osm,697652579,olimpica,supermarket,697652579,modelo especial o reservado
+osm,697797702,ara,supermarket,697797702,ya tenía marca
+osm,698054445,ara,supermarket,698054445,ya tenía marca
+osm,698198463,ara,supermarket,698198463,fuera del distrito
+osm,698209574,ara,supermarket,698209574,ya tenía marca
+osm,698372405,d1,supermarket,698372405,ya tenía marca
+osm,706050586,ara,supermarket,706050586,ya tenía marca
+osm,706158577,olimpica,supermarket,706158577,soporte existente
+osm,710531651,ara,supermarket,710531651,ya tenía marca
+osm,733174247,olimpica,supermarket,,fuera del distrito
+osm,734434210,ara,supermarket,734434210,fuera del distrito
+osm,735424403,olimpica,supermarket,735424403,soporte existente
+osm,741725805,kfc,fast_food,741725805,soporte existente
+osm,748932588,ara,supermarket,748932588,fuera del distrito
+osm,751074124,d1,supermarket,751074124,ya tenía marca
+osm,763121480,ara,supermarket,763121480,fuera del distrito
+osm,763337404,olimpica,supermarket,763337404,fuera del distrito
+osm,763751156,olimpica,supermarket,763751156,fuera del distrito
+osm,763955269,ara,supermarket,763955269,fuera del distrito
+osm,765372244,davivienda,bank,765372244,fuera del distrito
+osm,765424666,ara,supermarket,765424666,fuera del distrito
+osm,766498672,olimpica,supermarket,766498672,soporte existente
+osm,769948678,olimpica,supermarket,769948678,fuera del distrito
+osm,770405026,olimpica,supermarket,770405026,fuera del distrito
+osm,770614200,ara,supermarket,770614200,fuera del distrito
+osm,772371778,olimpica,supermarket,772371778,fuera del distrito
+osm,775731142,ara,supermarket,775731142,ya tenía marca
+osm,776243199,ara,supermarket,776243199,ya tenía marca
+osm,777095302,olimpica,supermarket,777095302,soporte existente
+osm,777942245,ara,supermarket,777942245,ya tenía marca
+osm,778256509,ara,supermarket,778256509,ya tenía marca
+osm,779998213,ara,supermarket,779998213,ya tenía marca
+osm,780297985,d1,supermarket,780297985,ya tenía marca
+osm,780578056,olimpica,supermarket,780578056,ya tenía marca
+osm,780889924,olimpica,supermarket,780889924,soporte existente
+osm,781514180,ara,supermarket,781514180,ya tenía marca
+osm,781764726,ara,supermarket,781764726,ya tenía marca
+osm,781766180,olimpica,supermarket,781766180,fuera del distrito
+osm,782092409,ara,supermarket,782092409,fuera del distrito
+osm,782366272,kfc,fast_food,782366272,soporte existente
+osm,782366273,ara,supermarket,782366273,ya tenía marca
+osm,782455354,bancolombia,bank,782455354,ya tenía marca
+osm,782455374,olimpica,department_store,782455374,ya tenía marca
+osm,782543561,davivienda,bank,782543561,ya tenía marca
+osm,784187434,ara,supermarket,784187434,ya tenía marca
+osm,784216310,ara,supermarket,784216310,fuera del distrito
+osm,784783850,olimpica,supermarket,784783850,fuera del distrito
+osm,785118262,ara,supermarket,785118262,ya tenía marca
+osm,785839969,ara,supermarket,785839969,ya tenía marca
+osm,786528191,davivienda,bank,786528191,soporte existente
+osm,786530904,ara,supermarket,786530904,ya tenía marca
+osm,786562557,ara,house,786562557,nombre o giro contradictorio
+osm,787104142,tigo,mobile_phone,787104142,ya tenía marca
+osm,787511157,davivienda,bank,787511157,soporte existente
+osm,788122258,d1,supermarket,788122258,ya tenía marca
+osm,790240239,ara,supermarket,790240239,ya tenía marca
+osm,791048608,d1,supermarket,791048608,ya tenía marca
+osm,791286264,ara,supermarket,791286264,ya tenía marca
+osm,792537889,ara,supermarket,792537889,ya tenía marca
+osm,793140326,ara,supermarket,793140326,ya tenía marca
+osm,793175066,ara,supermarket,793175066,ya tenía marca
+osm,793412317,d1,supermarket,793412317,ya tenía marca
+osm,796585466,ara,supermarket,796585466,ya tenía marca
+osm,797518270,mcdonalds,fast_food,797518270,modelo especial o reservado
+osm,833019889,carulla,supermarket,,fuera del distrito
+osm,881598148,ara,supermarket,881598148,fuera del distrito
+osm,881598149,d1,supermarket,881598149,fuera del distrito
+osm,896265525,d1,supermarket,896265525,fuera del distrito
+osm,898016995,d1,supermarket,898016995,fuera del distrito
+osm,920981949,ara,supermarket,920981949,ya tenía marca
+osm,921446754,amatista,,1567703000,sin huella demostrada
+osm,940591099,ara,supermarket,940591099,fuera del distrito
+osm,940623636,d1,supermarket,940623636,fuera del distrito
+osm,945322836,olimpica,convenience,945322836,nombre o giro contradictorio
+osm,946155257,ara,supermarket,946155257,ya tenía marca
+osm,963997179,olimpica,supermarket,1425617468,polígono de la misma sede
+osm,969908336,ara,supermarket,969908336,fuera del distrito
+osm,989178731,ara,supermarket,989178731,fuera del distrito
+osm,989200628,ara,supermarket,989200628,fuera del distrito
+osm,1002707828,carulla,supermarket,1002707828,soporte existente
+osm,1076228166,olimpica,supermarket,1076228166,ya tenía marca
+osm,1103636599,d1,supermarket,1103636599,fuera del distrito
+osm,1103700656,d1,supermarket,1103700656,fuera del distrito
+osm,1203110781,ara,supermarket,,fuera del distrito
+osm,1212355940,ara,supermarket,1212355940,fuera del distrito
+osm,1213685540,olimpica,supermarket,698196616,logo nuevo
+osm,1275816989,mccafe,cafe,1275816989,modelo especial o reservado
+osm,1302163257,olimpica,supermarket,1302163257,fuera del distrito
+osm,1309504269,olimpica,supermarket,,fuera del distrito
+osm,1331648014,ara,supermarket,,fuera del distrito
+osm,1331975781,d1,supermarket,1331975781,ya tenía marca
+osm,1342572772,ara,supermarket,1342572772,ya tenía marca
+osm,1425617468,olimpica,retail,1425617468,logo nuevo
+osm,1462986080,villa,house,,fuera del distrito
+osm,1470118123,olimpica,supermarket,,fuera del distrito
+osm,1580682271,dollarcity,variety_store,1580682271,fuera del distrito
+ov,d2616010-f99a-4617-8942-51a9886abe96,exito,,,sin huella demostrada
+ov,33d5fa4c-e75b-46fe-9c65-15198caf15c2,dollarcity,,920981954,asociación no confirmada
+ov,6d0e02be-3330-4e34-b94e-a24e247e5c76,dollarcity,,-40638,modelo especial o reservado
+ov,34f468e9-a8b9-487c-81a1-17ef04ebfebb,dollarcity,,677926673,otra ficha en el inmueble
+ov,3e40c7b3-bf80-454f-b229-1501cb8028f4,diesel,fashion_and_apparel_store,,sin huella demostrada
+ov,ab773b4d-28b5-430c-a2d8-0cc40b3bd50c,kfc,fast_food_restaurant,,sin huella demostrada
+ov,3b393a69-97d7-4d40-ba30-ca9893d98f91,oysho,fashion_and_apparel_store,,sin huella demostrada
+ov,1f386677-ab03-42ee-99a1-59f22bc268f1,crepeswaffles,restaurant,,sin huella demostrada
+ov,d5c39d2f-cb94-4a7a-871a-92adcd91f416,mcdonalds,fast_food_restaurant,,sin huella demostrada
+ov,928fddc9-bcfb-436f-b518-42986246cc9a,puntoblanco,fashion_and_apparel_store,,sin huella demostrada
+ov,4cda7032-cbcb-4a47-aa40-c7e1e0611a94,healthcompany,fashion_and_apparel_store,,sin huella demostrada
+ov,e5da917e-1559-40fd-ba80-cb2bf81230be,smartfit,gym,,sin huella demostrada
+ov,cea7627c-344b-42ad-86a9-41b33fc511ed,westernunion,bank_or_credit_union,,sin huella demostrada
+ov,834346d4-a382-4d97-81fa-c31dec1e8ae8,carulla,food_and_beverage_store,,sin huella demostrada
+ov,16f4b856-2566-4e12-b658-f783fe7232a9,burgerking,fast_food_restaurant,,sin huella demostrada
+ov,39a1a1ff-987e-4d78-9955-e2322d32c518,dollarcity,,,sin huella demostrada
+ov,ce7f1a48-d8f0-4075-b0ac-98b7d50a63df,mcdonalds,fast_food_restaurant,560799554,modelo especial o reservado
+ov,24d32aed-cdd5-49ca-ba82-748f9adb71f7,zara,fashion_and_apparel_store,,sin huella demostrada
+ov,eac2ad22-efa6-4b76-a226-41151c664762,farmatodo,pharmacy_and_drug_store,,sin huella demostrada
+ov,fd40cb19-e27f-41d6-92d3-65e552c8ae3b,samsonite,shopping,1342572745,más de un uso o punto candidato
+ov,a1fa6b0c-c72c-44df-b7ce-e3a28e926e31,olimpica,shopping,453085579,ya tenía marca
+ov,1e3a5000-82a7-47f1-b12b-7d17a86b46f1,spinningcenterclub,sport_league,,sin huella demostrada
+ov,cbbf2794-ae5f-47c9-aa5a-34670af5c0ae,westernunion,bank_or_credit_union,,sin huella demostrada
+ov,3043a5d7-391c-4343-a039-7599afeeea4b,subway,fast_food_restaurant,,sin huella demostrada
+ov,11d58624-acd5-464e-b847-0c47c5aa5a27,dollarcity,,,sin huella demostrada
+ov,62211d0b-505a-4b27-8243-9f4cc2890dc5,adidas,sporting_goods_store,,sin huella demostrada
+ov,f494b5d4-61d8-4692-b35c-84a9fb8e2d35,exito,food_and_beverage_store,,sin huella demostrada
+ov,6c1bb733-163b-4be1-9c90-05370c1c0238,totto,fashion_and_apparel_store,,sin huella demostrada
+ov,3dd8da66-55c4-45b8-8253-da93584d8390,lilipink,fashion_and_apparel_store,,sin huella demostrada
+ov,1aa7fa96-826b-4030-9862-b5aa9cfadc71,westernunion,financial_service,779113711,sin huella demostrada
+ov,a535cf75-0b90-4e50-b44c-9854e9bdd9ee,subway,fast_food_restaurant,,sin huella demostrada
+ov,9e7dc107-fbe4-439f-945e-d5a34f3a27bc,olimpica,food_and_beverage_store,,sin huella demostrada
+ov,69260c18-0da1-44fc-9bc2-e184be62d6f4,dunkin,coffee_shop,561568188,ya tenía marca
+ov,ed7f7f16-17c3-4122-91ec-6fbb22f55b3a,carulla,food_and_beverage_store,338010134,otra ficha en el inmueble
+ov,9fe100ac-0fd1-4f25-8234-e76750bab186,olimpica,department_store,,sin huella demostrada
+ov,b994a1df-cf74-4310-b931-6253b4b53c41,farmatodo,pharmacy_and_drug_store,697284350,logo nuevo
+ov,e07999c2-808c-47aa-b471-d592f3d8d8e4,carulla,food_and_beverage_store,674203761,sin huella demostrada
+ov,d1284065-57a8-458a-825b-6117203b57d4,farmatodo,pharmacy_and_drug_store,674318844,logo nuevo
+ov,053908cf-65ad-42c5-bbe6-0c1d2ef82c26,subway,casual_eatery,697087734,sin huella demostrada
+ov,afcd69e4-8ab4-466b-ad4c-9db959b2e4ec,mcdonalds,fast_food_restaurant,697282349,modelo especial o reservado
+ov,eab3c2c1-e4e1-4b47-af33-e5da56610931,smartfit,gym,697240424,otra ficha en el inmueble
+ov,c08244ff-583a-4c33-b5c8-fa28cd1e6d85,smartfit,gym,1089191676,modelo especial o reservado
+ov,a6161bc6-eab0-4ad1-ba1c-dcdc3185bb7a,dollarcity,,710390669,asociación no confirmada
+ov,1a788cf2-05b9-470c-96c4-ce4a1a365af1,kfc,fast_food_restaurant,1089191676,modelo especial o reservado
+ov,a02388ff-6406-4306-85b8-d5353ffa57be,lilipink,fashion_and_apparel_store,1089191676,modelo especial o reservado
+ov,b301fcc2-0eed-4ba3-ade4-d4296b0583cb,subway,fast_food_restaurant,,sin huella demostrada
+ov,03e6e0f6-33b7-4744-b462-e1f130dc759d,tigo,electronics_store,1089191676,modelo especial o reservado
+ov,e678183e-6dea-4526-bedb-634edf91f22b,bbva,bank_or_credit_union,697240434,asociación no confirmada
+ov,75efa0e5-1e49-4551-a864-cd115c3e32f5,dollarcity,,698854314,sin huella demostrada
+ov,b7cdc249-0f19-4bd8-9fd6-fb6fd66765d9,dollarcity,,544437787,otra ficha en el inmueble
+ov,fcfca6e7-8354-4685-80cf-5ae89da12c40,farmatodo,pharmacy_and_drug_store,,sin huella demostrada
+ov,87929e50-1c66-4999-8c6d-c722ca6bf8d1,olimpica,shopping_mall,1165418985,más de un uso o punto candidato
+ov,6dc299fd-e563-4d2e-be35-6b60dc49a62f,crepeswaffles,restaurant,,sin huella demostrada
+ov,6c3ef92b-4b48-4aa2-913e-6b344f09fca9,olimpica,food_and_beverage_store,561377937,ya tenía marca
+ov,7bbb77f7-7285-4183-9fa3-57faca24fc13,pepeganga,department_store,698847975,logo nuevo
+ov,1189efbe-248b-4443-8b9b-7e91bad0f9dd,olimpica,food_and_beverage_store,549495248,ya tenía marca
+ov,f0f555f2-f99c-43a5-97e9-296653960bf6,olimpica,food_and_beverage_store,549495248,ya tenía marca
+ov,37f8abe9-a500-47ee-8cac-97cbe04185a3,diesel,fashion_and_apparel_store,,sin huella demostrada
+ov,f934b994-9149-4806-9d6c-f35c1717a3e3,smartfit,gym,-26822,modelo especial o reservado
+ov,f2a36575-0dde-4b1d-b441-1791ac528a27,carulla,food_and_beverage_store,-40525,modelo especial o reservado
+ov,2db89a3d-c1c2-4647-b77c-d324658c0d81,westernunion,financial_service,,sin huella demostrada
+ov,9369a3c6-5e39-4b4d-8995-4d501d9e9187,dollarcity,,-40525,modelo especial o reservado
+ov,857bacaa-c328-47e7-bc04-5a09ae399ee0,lilipink,fashion_and_apparel_store,-40525,modelo especial o reservado
+ov,b9bb176c-b829-492e-982b-76b03347f032,westernunion,bank_or_credit_union,675487625,sin huella demostrada
+ov,6ca13868-5323-4f52-9615-6b904c4d9eb7,subway,fast_food_restaurant,,sin huella demostrada
+ov,ad566928-6d42-4d3e-89af-9b57aad2957e,olimpica,food_and_beverage_store,782455375,asociación no confirmada
+ov,4994ec9d-abb7-446d-933e-fd7421686106,olimpica,food_and_beverage_store,782455374,ya tenía marca
+ov,6d5ef83a-d7fc-449c-87ae-bb75baed518d,mcdonalds,fast_food_restaurant,797518272,sin huella demostrada
+ov,83093151-cad4-4ab4-a785-58b03e3943da,kfc,fast_food_restaurant,780625177,sin huella demostrada
+ov,ded331b6-d457-4a4f-b747-a877ef752ece,ara,food_and_beverage_store,679835877,sin huella demostrada
+ov,ddba2535-fafd-4928-a614-98507e24fd14,dollarcity,,788884538,asociación no confirmada
+ov,7d8b4ac7-1505-494e-925c-5011f821e603,subway,casual_eatery,788898943,sin huella demostrada
+ov,7563bb35-6cb3-45c1-9048-1c22f01a6bbf,kfc,fast_food_restaurant,788923130,más de un uso o punto candidato
+ov,6d35afef-89aa-43d9-9d4c-3572e297cc85,lilipink,fashion_and_apparel_store,779985115,sin huella demostrada
+ov,fcee2c1e-f1d4-44e2-a2ad-1ecf497f7970,jumbo,food_and_beverage_store,694123076,otra ficha en el inmueble
+ov,2f5d9f50-40f3-4a10-94b2-c59761dca03c,carulla,food_and_beverage_store,,sin huella demostrada
+ov,f92f9f5b-8b2a-4aab-8edf-7d22f2663103,dollarcity,,779960492,logo nuevo
+ov,87cb4118-e0ea-4967-97d4-1e6a43580b6e,kfc,fast_food_restaurant,741725811,sin huella demostrada
+ov,470e0cca-ed5e-46c5-b354-91c0eafb454a,elcorral,restaurant,782686482,nombre o giro contradictorio
+ov,d135bdf1-9220-4ef5-8724-67e7c257e04a,olimpica,food_and_beverage_store,,sin huella demostrada
+ov,456bd9c9-4664-48f5-8bcb-94ebb1cc27d8,dollarcity,,205720094,modelo especial o reservado
+ov,9cdd0bf4-7253-4061-991e-e23c688a0f60,dollarcity,,786202781,asociación no confirmada
+ov,8a895a60-98b6-4ba1-953b-39bfcdfaaa1b,olimpica,department_store,684463053,asociación no confirmada
+ov,90faa92b-4086-4752-bc7d-f63686da634f,exito,coffee_shop,694199678,ya tenía marca
+ov,ba9d958d-7237-47ca-a84b-3f6ed5da00e2,smartfit,gym,779238635,más de un uso o punto candidato
+ov,94ac6a7d-4c48-4e28-8863-61a3ca7b92f2,mcdonalds,restaurant,,sin huella demostrada
+ov,b3b855f9-6e8c-4afb-94d7-488cdc57607d,bancolombia,bank_or_credit_union,1318007092,sin huella demostrada
+ov,57fde760-aff6-418a-b8ff-ff16ac80e043,mpm,fashion_and_apparel_store,,sin huella demostrada
+ov,0eb7af06-03e6-4f73-8627-8bee3d97b7a2,dollarcity,,767382061,asociación no confirmada
+ov,924b3704-fc26-405c-a30f-d36cf7b36b4a,olimpica,department_store,458598000,ya tenía marca
+ov,13474079-73ae-4f18-a677-b7e6afdf672a,exito,food_and_beverage_store,543966031,ya tenía marca
+ov,50ffbcbc-985f-431e-97c3-335bf55c4c75,westernunion,financial_service,,sin huella demostrada
+ov,e7ed1cd9-d320-4032-97d1-dfe2af0f457c,subway,fast_food_restaurant,1318007066,sin huella demostrada
+ov,2f16d8d3-51ef-4abe-bef6-ac35570a074b,subway,casual_eatery,783031473,sin huella demostrada
+ov,2884c90f-f32b-486c-97ab-13b269de297a,smartfit,gym,,sin huella demostrada
+ov,5ca26ce1-2fb7-4992-874b-375bdb1f6a65,smartfit,gym,,sin huella demostrada
+ov,4239b907-0d78-4e23-8464-1602b38fc5e1,lilipink,fashion_and_apparel_store,,sin huella demostrada
+ov,20960aea-3b30-4856-8583-9fda6ec92589,westernunion,financial_service,,sin huella demostrada
+ov,629f92a5-2545-4ebc-bc77-8df09d91c6f1,smartfit,gym,785627059,local dentro de otro edificio
+ov,71cf106c-065e-4c31-b2de-b700cc8b1450,totto,fashion_and_apparel_store,,sin huella demostrada
+ov,31023ba7-f6ee-4ed4-be34-f132ee575493,totto,fashion_and_apparel_store,,sin huella demostrada
+ov,6f3cb16c-67ae-4688-aeb4-90eca507bb6e,buenavista,fast_food_restaurant,777095313,nombre o giro contradictorio
+ov,de206577-6100-4b2c-9239-b13fdebd8c16,adidas,fashion_and_apparel_store,,sin huella demostrada
+ov,254b9d6a-88da-4999-8424-f4b3bdbfc3d6,smartfit,gym,685421293,sin huella demostrada
+ov,57966f43-f2a4-433a-91ee-cb935abfd0ea,ara,food_and_beverage_store,776233145,logo nuevo
+ov,12cae166-38c6-4141-a50d-8e6e054a749b,smartfit,gym,,sin huella demostrada
+ov,faa0a50b-4983-451a-98b8-b804c867bec1,totto,fashion_and_apparel_store,683616060,sin huella demostrada
+ov,b0a12c28-2aaa-4dcb-9be0-de091ebe20f2,dollarcity,,1058210444,modelo especial o reservado
+ov,17fbb25f-73de-45fa-a749-c4697687111c,exito,department_store,745154268,sin huella demostrada
+ov,bfaa8f76-a4cd-4189-9b4e-2827a2fe6c65,lilipink,fashion_and_apparel_store,,sin huella demostrada
+ov,f3339bfd-f2ea-430c-b923-9350d770ee43,scalajoyeria,fashion_and_apparel_store,782444239,sin huella demostrada
+ov,fb0fa7f6-c333-4add-843a-084ef2582a78,dollarcity,,,sin huella demostrada
+ov,75638453-ff1d-4d0a-babb-0c71c9dc64a5,ara,food_and_beverage_store,335229013,sin huella demostrada
+ov,436eb380-3481-4f71-ab49-69735b469914,totto,fashion_and_apparel_store,674836658,dirección discordante
+ov,cbcd6783-a3e1-49b9-94d6-87ac4be09ed1,exito,department_store,675712613,ya tenía marca
+ov,df713e9e-db37-4192-abb3-8367431f0f6d,dollarcity,,675712613,otra ficha en el inmueble
+ov,58970ef7-bcbd-4cec-a795-20f6025e3c55,dollarcity,,675716548,sin huella demostrada
+ov,8d1a45ca-40f3-4bb6-a9d2-d7cb1fa7de56,mcdonalds,restaurant,,sin huella demostrada
+censo,177,olimpica,Minorista,787511167,censo sin vínculo inequívoco
+censo,178,olimpica,Minorista,699045797,censo sin vínculo inequívoco
+censo,218,olimpica,Minorista,458598000,censo sin vínculo inequívoco
+censo,252,olimpica,Minorista,,censo sin vínculo inequívoco
+censo,343,drogueriainglesa,Minorista,786491374,censo sin vínculo inequívoco
+censo,445,drogueriainglesa,Minorista,781582019,censo sin vínculo inequívoco
+censo,585,drogueriainglesa,Minorista,,censo sin vínculo inequívoco
+censo,647,farmatodo,Minorista,,censo sin vínculo inequívoco
+censo,652,olimpica,Minorista,686351048,censo sin vínculo inequívoco
+censo,656,olimpica,Minorista,787928483,censo sin vínculo inequívoco
+censo,663,olimpica,Minorista,781511621,censo sin vínculo inequívoco
+censo,832,olimpica,Minorista,779870650,censo sin vínculo inequívoco
+censo,855,drogueriainglesa,Minorista,684619275,censo sin vínculo inequívoco
+censo,1002,olimpica,Minorista,783649615,censo sin vínculo inequívoco
+censo,1003,olimpica,Minorista,767828316,censo sin vínculo inequívoco
+censo,1225,farmatodo,Minorista,698071105,censo sin vínculo inequívoco
+censo,1243,drogueriainglesa,Minorista,710531653,censo sin vínculo inequívoco
+censo,1280,drogueriainglesa,Minorista,791833466,censo sin vínculo inequívoco
+censo,1383,farmatodo,Minorista,,censo sin vínculo inequívoco
+censo,1496,drogueriainglesa,Minorista,686351048,censo sin vínculo inequívoco

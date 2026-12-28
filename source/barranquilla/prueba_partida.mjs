@@ -35,6 +35,11 @@ try{
  for(const k of ['x','z','a','tipo'])assert.equal(vuelta[k],p[k])
  assert.equal(vuelta.hora,17.35);assert.equal(vuelta.camara,2)
  assert.equal(recuperar(idiomaNuevo),undefined)
+ salir({...p,tipo:'pie',piso:5.6});assert.equal(recuperar(idiomaNuevo).piso,5.6)
+ const villa={x:-681,z:-465,a:1,tipo:'pie',recinto:'villa-country',planta:3}
+ salir(villa);assert.equal(recuperar(idiomaNuevo).planta,3)
+ salir({...villa,planta:7});assert.equal(recuperar(idiomaNuevo),undefined)
+ salir({...villa,tipo:'auto'});assert.equal(recuperar(idiomaNuevo),undefined)
  salir(p);assert.equal(recuperar(portal),undefined)
  salir(p,false);assert.equal(recuperar(portal),undefined)
  salir({...p,tipo:'auto'},false);assert.equal(recuperar(raiz).tipo,'auto')

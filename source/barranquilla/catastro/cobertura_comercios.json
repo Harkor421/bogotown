@@ -1,0 +1,48 @@
+{
+  "sha256_json": {
+    "comercios": "aba4aaee0e6c0cdc619e07cd244059e71deef3b1d5a78bf4b2e023fccaa924f4",
+    "huellas_binarias_descomprimidas": "ad7a0d1d895f15078ed12c3e9b16fb80135fc186b4eddd68703e3aec6766d463",
+    "complemento": "2fe83c8b73b56d99451abadb239c245164233924834c90cf6d95c876ba6f9c42",
+    "torres_extra": "e0aad74d5098fc8aa227ac7a18cbef60cfc67c71a091e15b66f4786e82a7ec30"
+  },
+  "etapas": {
+    "huellas": {
+      "total_huellas_acumuladas": 369386,
+      "dentro_o_sobre_borde": 331,
+      "a_distancia_maxima_m": {
+        "3": 512,
+        "12": 811,
+        "25": 854,
+        "45": 866,
+        "60": 872
+      },
+      "distancia_maxima_m": 56.81
+    },
+    "complemento": {
+      "total_huellas_acumuladas": 371802,
+      "dentro_o_sobre_borde": 336,
+      "a_distancia_maxima_m": {
+        "3": 518,
+        "12": 820,
+        "25": 857,
+        "45": 868,
+        "60": 872
+      },
+      "distancia_maxima_m": 56.81
+    },
+    "torres_extra": {
+      "total_huellas_acumuladas": 371888,
+      "dentro_o_sobre_borde": 336,
+      "a_distancia_maxima_m": {
+        "3": 518,
+        "12": 820,
+        "25": 857,
+        "45": 868,
+        "60": 872
+      },
+      "distancia_maxima_m": 56.81
+    }
+  },
+  "metodo": "Distancia horizontal mínima al contorno o al interior de una huella compilada, en metros. Se excluyen los modelos especiales añadidos en ejecución, incluido el del Hampton. La proximidad a una construcción no identifica el local, su entrada ni una fachada concreta.",
+  "puntos": 872
+}
