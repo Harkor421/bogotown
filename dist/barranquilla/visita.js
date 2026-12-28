@@ -49,7 +49,7 @@ function acceso(red,b,id){
  const dist=Math.max(1,Math.hypot(x-q.mirar.x,z-q.mirar.z)-.26)
  const encuadre=portal?Math.min(.617,Math.max(.421,.57*Math.max(b.w,b.d)/dist)):anchoAviso*.55/dist
  const angulo=portal?-Math.max(.087,Math.min(.298,Math.atan2(.38*b.h-1,dist))):-.08
- return {id,x,z,tienda,n:portal?.n,dir:portal?.dir,a:Math.atan2(q.mirar.x-x,z-q.mirar.z),aPie:true,elevacion:makro?-.118:b.ficha?.nombre?-.047:angulo,mirar:q.mirar,
+ return {id,x,z,tienda,n:portal?.n,dir:portal?.dir,norte:!!portal,a:Math.atan2(q.mirar.x-x,z-q.mirar.z),aPie:true,elevacion:makro?-.118:b.ficha?.nombre?-.047:angulo,mirar:q.mirar,
   edificio:{encuadre,x:b.x,z:b.z,h:b.h,y:b.y||0,ancho:Math.max(b.w,b.d),nombre:portal?.n||b.ficha?.nombre||b.censo?.[1]||(b.numeracion?numeroVisible(b.numeracion[2]):red.barrio(b.x,b.z))}}
 }
 
@@ -61,8 +61,14 @@ export function edificioEn(red,cache,x,z){
   const arr=cache.get(k)||lotes(red.manzanas.get(k))
   for(const b of arr){
    if(!b.huella||Math.abs(x-b.x)>b.w+b.d||Math.abs(z-b.z)>b.w+b.d||!ocupa(b.huella,x,z,0)||b.huecos?.some(p=>ocupa(p,x,z,0)))continue
-   const accesoVial=acceso(red,b,codigo(k,b))
-   q={...accesoVial,n:accesoVial.edificio.nombre+' · '+(b.osm?'OSM '+b.osm:'Cat. '+b.catastro),aerea:true,contorno:b.huella,huecos:b.huecos}
+   const clave=codigo(k,b),accesoVial=acceso(red,b,clave)
+   const casa=vistasPatio[clave]?visita(red,'patio_'+clave):undefined
+   const conjunto=red.modeloNorte?.(b)
+   const fachada=casa||conjunto||(b.portalNorte?accesoVial:undefined)
+   const nombre=fachada?.n||accesoVial.edificio.nombre
+   q={...accesoVial,n:nombre+' · '+(b.osm?'OSM '+b.osm:'Cat. '+b.catastro),
+    aerea:true,contorno:b.huella,huecos:b.huecos,fachada,
+    fuente:conjunto?.fuente,alcance:conjunto?.alcance,exterior:conjunto}
    break
   }
  })

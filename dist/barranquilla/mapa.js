@@ -1,4 +1,4 @@
-import {vistasPorConjunto} from './vistasPatio.js'
+import {vistasPatio,vistasPorConjunto} from './vistasPatio.js'
 import {nivelCurvas,pintarCurvas} from './curvas.js'
 import {buscarSucursales} from './sucursalesCalle.js'
 import {enlacePanorama,puntoCalle} from './callejero.js'
@@ -6,7 +6,7 @@ import {cota,rasante,hayTerreno} from './terreno.js'
 import {porDireccion,porCenso,llegadaDireccion} from './direcciones.js'
 import {destinosComerciales} from './destinos.js'
 import {galerias} from './galerias.js'
-import {frenteDe,edificioEn,visita} from './visita.js'
+import {frenteDe,edificioEn,visita,codigo} from './visita.js'
 import {porOsm,porLugar,porOverture} from './sucursales.js'
 import {trazarHuella} from './huellas.js'
 import {lugares,celdas,ruta,lotes} from './geografia.js'
@@ -104,7 +104,7 @@ export function mapa(red,p,viajar,marcar){
   destinos.push({n:s.nombre,x:s.a.x,z:s.a.z});vistos.add(norm(s.nombre))
  }
  for(const q of destinos)q.busqueda=norm([q.n,q.dir,q.giro,q.alias,q.barrio,q.clave,q.id,q.residencia?'Conjunto':q.parque?'Parque':q.norte?'Norte':q.movilidad==='paraderos'?'Bus Paradero Parada':q.movilidad==='semaforos'?'Semáforo':q.pavimento?'Bache Hueco':'',(q.residencia||q.norte)&&red.barrio(q.x,q.z)].filter(Boolean).join(' '))
- function dibujarManzanas(g,centro,r){
+ function dibujarManzanas(g,centro,r,verFachadas){
   const nuevas=new Map
   g.fillStyle='#545067';g.strokeStyle='#292943';g.lineWidth=.45;g.beginPath()
   celdas(centro.x,centro.z,r+120,k=>{
@@ -118,6 +118,17 @@ export function mapa(red,p,viajar,marcar){
   })
   g.fill();g.stroke();cache.clear()
   for(const [k,v] of nuevas)cache.set(k,v)
+  if(!verFachadas)return
+  // Marcar solo las plantas con acceso frontal, sin señalar una ruta para carros.
+  for(const [k,v] of nuevas)for(const b of v){
+   if(!b.huella||!b.relieveNorte&&!red.modeloNorte?.(b))continue
+   const vivienda=vistasPatio[codigo(k,b)]
+   if(!vivienda&&!red.modeloNorte?.(b)&&!b.portalNorte)continue
+   g.beginPath();trazarHuella(g,b.huella)
+   if(b.huecos)for(const p of b.huecos)trazarHuella(g,p)
+   g.fillStyle=vivienda?'#457b79':'#715976';g.fill()
+   g.strokeStyle=vivienda?'#72ddcb':'#bb97bc';g.stroke()
+  }
  }
  function fijar(v,caminar,linea){
   dedicada=!!linea
@@ -167,7 +178,7 @@ export function mapa(red,p,viajar,marcar){
   }
   if(grande&&escala>=1.35){
    g.globalAlpha=altimetria?.38:1
-   dibujarManzanas(g,centro,r)
+   dibujarManzanas(g,centro,r,!altimetria&&escala>=2.7)
    g.globalAlpha=1
   }
   g.lineCap='round';g.lineJoin='round'
@@ -255,8 +266,18 @@ export function mapa(red,p,viajar,marcar){
    $('#punto').textContent=q.n+' · ≈ '+Math.round(cota(x,z))+' m · '+tr('Pendiente')+' '+pendiente+' %'
   }
   const grupo=vistasPorConjunto[q.residenciaPropia||q.residencia|| (q.id==='buena-alameda-casas'?677562759:0)]
-  viviendas.hidden=!grupo
-  if(grupo){
+  viviendas.hidden=!grupo&&!q.fachada
+  viviendas.onclick=null
+  if(q.fachada){
+   const f=q.fachada
+   viviendas.href='./index.html?idioma=es&lugar='+encodeURIComponent(f.id)
+   viviendas.textContent=f.id.startsWith('patio_')?'Ver vivienda':'Ver fachada'
+   viviendas.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    viajar(f)
+   }
+  }else if(grupo){
    viviendas.href='./fachadas.html?conjunto='+encodeURIComponent(grupo[0])
    viviendas.textContent=grupo[1]+' vistas ↗'
   }
@@ -264,8 +285,8 @@ export function mapa(red,p,viajar,marcar){
   referencia.hidden=!q.fuente
   referencia.href=q.fuente||''
   referencia.textContent=(q.alcance||'Referencia')+' ↗'
-  const borde=q.calle||q.vistaAcceso||q
-  const hacia=q.parque?q.edificio:q.puerta||q.mirar||q.marca
+  const borde=q.exterior||q.calle||q.vistaAcceso||q
+  const hacia=q.exterior?null:q.parque?q.edificio:q.puerta||q.mirar||q.marca
   $('#contrastar').href=enlacePanorama(borde.x,borde.z,hacia?Math.atan2(hacia.x-borde.x,borde.z-hacia.z):q.a??0)
   if(mover&&(q.residencia||q.parque)){
    centro={x:q.edificio.x,z:q.edificio.z}

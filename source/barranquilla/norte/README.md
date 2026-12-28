@@ -80,3 +80,7 @@ La comprobación del 28 de diciembre de 2026 dio 495 huellas asociadas a modelos
 ## Llegada a los conjuntos
 
 Para las construcciones sin fachada específica, el visor y el juego comparten la posición de acceso del conjunto cuando hay un portal en el mapa y no hay una dirección más precisa por edificio. Entre los lados orientados hacia la calle se favorecen los que tienen mayor frente visible. En Mykonos esto sitúa la visita sobre la carrera 49C y conserva la dirección indicada en [la resolución del Distrito](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0073-2011.pdf#page=2). El punto exacto de la puerta es estimado. La ficha sigue marcada **Por verificar**. En los balcones con esta geometría se sustituyó la segunda baranda pintada por un ventanal retranqueado para que la visual sea continua al caminar.
+
+## Elegir una fachada en el juego
+
+Busca un conjunto y amplía su manzana con **+** o con dos dedos. Toca una huella turquesa y pulsa **Ver vivienda** para situarte en la vía interior. Las huellas moradas con acceso de calle muestran **Ver fachada**. Los botones de ruta y vista aérea conservan sus destinos. El enlace de Street View utiliza el punto exterior. En los seis conjuntos con punto de llegada estimado también se apartan los objetos de ambientación que tapaban la línea de visión entre el andén y el aviso de la entrada.

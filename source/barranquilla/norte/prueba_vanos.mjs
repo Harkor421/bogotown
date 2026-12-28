@@ -31,7 +31,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 import {vanosNorte} from '../../../dist/barranquilla/vanosNorte.js'
-import {codigo,visita} from '../../../dist/barranquilla/visita.js'
+import {codigo,visita,edificioEn} from '../../../dist/barranquilla/visita.js'
 // La cara que queda en el plano, más los fondos de las ventanas,
 // debe completar la superficie de cada piso sin huecos ni solapamiento.
 for(const id of [22,23,24,25,26,28,30]){
@@ -72,6 +72,11 @@ for(const [k,m] of red.manzanas){
    if(b.osm===751540777){
     assert.equal(b.frente,8)
     assert.equal(r.tramo.s.nombre,'Carrera 49C')
+    assert.ok(v.norte&&v.n==='Mykonos')
+    for(let f=.04;f<1;f+=.04){
+     const x=v.x+(r.puerta.x-v.x)*f,z=v.z+(r.puerta.z-v.z)*f
+     assert.ok(red.despejarNorte(Math.floor(x/256)*1000+Math.floor(z/256),x,z))
+    }
    }
   }
   function ver(detalle,activo){
@@ -117,3 +122,25 @@ assert.equal(porId(1002707833).pisos,5)
 assert.equal(porId(751540777).direccion,'Carrera 49C #99-106')
 assert.equal(porId(1342572763).pisos,4)
 assert.ok([...quienes.values()].filter(b=>b.nombre==='Unidad Residencial Bahamas').length>=2)
+
+import {vistasPatio} from '../../../dist/barranquilla/vistasPatio.js'
+const cache=new Map()
+for(const clave of Object.keys(vistasPatio)){
+ const q=quienes.get(clave),k=Number(clave.split('_')[1])
+ if(!cache.has(k))cache.set(k,lotes(red.manzanas.get(k)))
+ const b=cache.get(k).find(p=>codigo(k,p)===clave)
+ // El punto seleccionado debe estar dentro de la planta, incluso si tiene forma de L.
+ const p=b.huella
+ let vista
+ for(let i=0;i<p.length&&!vista;i+=2){
+  for(const t of [0,.33,.67,.95]){
+   const x=b.x*(1-t)+p[i]*t,z=b.z*(1-t)+p[i+1]*t
+   if(!ocupa(p,x,z,0))continue
+   const elegida=edificioEn(red,cache,x,z)
+   if(elegida?.fachada?.id==='patio_'+clave){vista=elegida;break}
+  }
+ }
+ assert.ok(vista?.aerea&&vista.exterior.id===q.modelo,clave)
+ assert.equal(vista.fachada.aPie,true)
+}
+console.log('Vistas interiores seleccionables en el mapa',Object.keys(vistasPatio).length)

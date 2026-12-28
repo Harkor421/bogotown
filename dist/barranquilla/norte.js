@@ -177,7 +177,22 @@ export function prepararNorte(red,lotes){
  red.norte=norte;red.frentesNorte=frentes;red.reemplazosNorte=reemplazos
  red.filtrarNorte=(k,lista)=>lista.filter(b=>!reemplazos.get(k).has(token(b)))
  red.palmasNorte=palmas
+ // Los postes y árboles procedimentales del andén deben dejar ver la
+ // placa de la entrada. No se altera la posición de semáforos o paraderos.
+ const visuales=new Map()
+ for(const r of red.residencias.values()){
+  const e=r.puerta
+  if(!e||r.accesoPropio||!['Villa Santos','Riomar','Altos De Riomar','Buenavista'].includes(red.barrio(e.x,e.z)))continue
+  const l=hypot(r.x-e.x,r.z-e.z)
+  if(l<1||l>68)continue
+  const linea={x:r.x,z:r.z,dx:(e.x-r.x)/l,dz:(e.z-r.z)/l,l,ancho:Math.min(2.81,e.ancho*.48)}
+  celdas(r.x,r.z,l+5,k=>inscribir(visuales,k,linea))
+ }
  red.despejarNorte=(k,x,z)=>{
+  for(const p of visuales.get(k)||[]){
+   const u=x-p.x,v=z-p.z,t=p.dx*u+p.dz*v
+   if(t>=-.42&&t<=p.l+.3&&abs(p.dz*u-p.dx*v)<.62+p.ancho*t/p.l)return true
+  }
   // Acceso de Plaza del Parque y parqueo desembocan en la vía de servicio.
   if(abs(x+2915)<85&&abs(z+1676)<98){
    const u=x+2864.1,v=z+1746,f=-.551*u+.8344*v,p=-.8344*u-.551*v
