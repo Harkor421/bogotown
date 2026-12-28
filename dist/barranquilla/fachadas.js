@@ -1,3 +1,4 @@
+import {detalleRiomar} from './casasRiomar.js'
 import {alzadoPorteria} from './porteriaFirenze.js'
 import {alzadoMirador} from './miradorCaribe.js'
 import {alzadoFirenze} from './firenze.js'
@@ -854,6 +855,7 @@ export function crearFachadas(T) {
         const frente=b.frente===j/2,principal=frente&&l>1.6
         cx=(p[k]+p[j])*.5;cz=(p[k+1]+p[j+1])*.5;cos=dx/l;sin=-dz/l
         if(detalle&&principal&&casa&&!formato){
+          if(b.casaRiomar&&detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir))continue
           ordinario=true
           const hecho=detalleCasa(b,l,pisos,bajo,plano,caja,tint,pared,inscribir)
           ordinario=false

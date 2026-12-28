@@ -181,6 +181,9 @@ function equipar(d,q){
 export function prepararSectores(red,datos){
  const muros=new Map,barrios=new Map,zonas=new Map,parques=new Map,limites=new Map
  const mapa=new Map(),res=new Map(Array.from(red.residencias.values(),v=>[v.residencia,v]))
+ // Tramos de cerramiento incluidos en las porterías dibujadas a mano.
+ // Los portones siguen siendo privados y conservan el límite de colisión.
+ const frentesDobles=new Map([[490951148,[-3,12.5]],[666393505,[-10.05,8.9]],[1159069170,[-11.63,8.9]]])
  for(const [osm,grado,tipo,puntos,lineas] of datos.limites){
   const q=res.get(osm)
   if(!q)continue
@@ -205,6 +208,11 @@ export function prepararSectores(red,datos){
      const frente=dist<24
      const s={x:x+b*u,z:z+b*v,X:x+(b+1)*u,Z:z+(b+1)*v,h,frente,malla:tipo==='fence'||grado===2||frente}
      indice(limites,s,[s.x,s.z,s.X,s.Z],2.4)
+     const tramo=frentesDobles.get(osm)
+     if(tramo){
+      const eje=dx*cos(e.a)-dz*sin(e.a)
+      if(eje>=tramo[0]&&eje<=tramo[1]&&Math.abs(dx*sin(e.a)+dz*cos(e.a))<1.41)continue
+     }
      if(hueco||osm>=1159178233&&osm<=1159178235&&dist<e.ancho*.5||osm===968843054&&m>=-3881&&m<=-3844&&Math.abs(f-84.2-(m+3880)*.068)<4||osm===948301982&&f> -559)continue
      indice(muros,s,[s.x,s.z,s.X,s.Z],.01)
     }

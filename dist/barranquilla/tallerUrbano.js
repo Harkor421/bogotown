@@ -36,7 +36,43 @@ seto.onBeforeCompile=s=>{
  `)
 }
 const superficies=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
-const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8)]
+// Cubierta con cuatro faldones. La cumbrera sigue el eje largo local X.
+// Un paño de arco rebajado sirve tanto de marco como de vidrio interior.
+function cubierta(){
+ const a=[-.5,0,-.5],b=[.5,0,-.5],c=[.5,0,.5],d=[-.5,0,.5]
+ const e=[-.17,1,0],f=[.17,1,0]
+ const puntos=[a,e,b,e,f,b,b,f,c,c,f,d,d,f,e,d,e,a,a,b,c,a,c,d]
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(puntos.flat(),3))
+ geo.computeVertexNormals()
+ return geo
+}
+function arco(){
+ const s=new T.Shape()
+ s.moveTo(-.5,-.5);s.lineTo(.5,-.5);s.lineTo(.5,.341)
+ s.quadraticCurveTo(0,.659,-.5,.341);s.closePath()
+ return new T.ExtrudeGeometry(s,{depth:1,curveSegments:9,bevelEnabled:false}).translate(0,0,-.5)
+}
+const teja=new T.MeshLambertMaterial({flatShading:true})
+teja.customProgramCacheKey=()=>'teja-curva-v1'
+teja.onBeforeCompile=s=>{
+ const vars='varying vec3 tejaP; varying vec3 tejaN;\n'
+ s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
+  #include <project_vertex>
+  tejaP=(instanceMatrix*vec4(transformed,1.)).xyz-instanceMatrix[3].xyz;
+  tejaN=mat3(instanceMatrix)*vec3(normal.x,0.,normal.z);\n  tejaN/=max(.00001,length(tejaN));
+ `)
+ s.fragmentShader=vars+s.fragmentShader.replace('#include <color_fragment>',`
+  #include <color_fragment>
+  vec2 tc=vec2(dot(tejaP.xz,vec2(tejaN.z,-tejaN.x))/.184,dot(tejaP.xz,tejaN.xz)/.364);
+  float detalleT=1.-smoothstep(.23,.93,max(fwidth(tc.x),fwidth(tc.y)));
+  float polvo=fract(sin(dot(floor(tc),vec2(127.1,311.7)))*43758.5453);
+  float lomo=cos(tc.x*6.28318-.69);
+  float junta=smoothstep(.0,.117,fract(tc.y));
+  diffuseColor.rgb*=mix(1.,(.91+.21*polvo+.124*lomo)*(.79+.21*junta),detalleT);
+ `)
+}
+const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -105,6 +141,11 @@ export function tallerUrbano(i,j,detalle){
   listas[k].push(mat.compose(u,q,v).clone(),c)
  }
  function caja(x,y,z,w,h,f,a,c){anotar(0,x,y,z,w,h,f,a,c)}
+ function tejado(x,y,z,w,h,l,c){
+  if(w>=l)anotar(5,x,y,z,w,h,l,0,c)
+  else anotar(5,x,y,z,l,h,w,PI/2,c)
+ }
+ function ventanaArco(x,y,z,w,h,l,c,a=0){anotar(6,x,y,z,w,h,l,a,c)}
  function esfera(x,y,z,w,h,f,c){anotar(1,x,y,z,w,h,f,0,c)}
  function tronco(x,y,z,r,b,h,c){
   if(r<b){caja(x,y,z,b*1.45,h,b*1.45,0,c);return}
@@ -206,14 +247,14 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===0&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos'][k]
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados'][k]
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {caja,tejado,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

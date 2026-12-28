@@ -1,0 +1,128 @@
+// Prueba de la capa de conjuntos y parques con las mallas reales y el terreno activado.
+// No se abre un navegador. El lienzo solo permite generar atlas y rótulos en memoria.
+import assert from 'node:assert/strict'
+import {readdirSync,readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import * as T from '../../../dist/three.module.min.js'
+import {cargar,lotes} from '../../../dist/barranquilla/geografia.js'
+import {instalarTerreno,cota} from '../../../dist/barranquilla/terreno.js'
+
+import {ocupa} from '../../../dist/barranquilla/huellas.js'
+
+function lienzo(){
+ const c={width:256,height:256},grad={addColorStop(){}}
+ const g=new Proxy({canvas:c,createLinearGradient:()=>grad,createRadialGradient:()=>grad,
+  createPattern:()=>grad,measureText:t=>({width:String(t).length*10}),
+  createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(a,b)=>a[b]??(()=>{})})
+ c.getContext=()=>g
+ return c
+}
+globalThis.document={createElement:lienzo}
+const dir=new URL('../../../dist/barranquilla/datos/',import.meta.url)
+const leer=n=>JSON.parse(gunzipSync(readFileSync(new URL(n+'.bin',dir))))
+
+instalarTerreno(leer('terreno'))
+globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(f=>f.endsWith('.bin')).map(f=>
+ [f.slice(0,-4),readFileSync(new URL(f,dir)).toString('base64')]))
+const red=await cargar(()=>{})
+delete globalThis.BAQ_DATOS
+import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
+import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
+import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
+import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
+const destinos={
+ 'buena-palm-avenue':2, 'villa-altos':18,
+ 'buena-vizcaya':36, 'buena-alameda-casas':60, 'buena-la-castellana':20,
+ 'villa-santoral':44, 'villa-castelo':26,
+ 'villa-petropolis':14,'villa-rincon-parque':9
+}
+const grupos=new Map(),rio=[]
+for(const m of red.manzanas.values()){
+ if(!m.casaRio&&m.i< -23)continue
+ for(const b of lotes(m)){
+  const q=red.modeloNorte(b)
+  if(q){
+   if(!grupos.has(q.id))grupos.set(q.id,[])
+   grupos.get(q.id).push(b)
+  }else if(b.casaRiomar)rio.push(b)
+ }
+}
+for(const [id,num] of Object.entries(destinos)){
+ const q=red.norte.get(id)
+ assert.ok(q?.fuente?.startsWith('https://'),id)
+ const {x,z,a,radio}=q,piezas=grupos.get(id)||[]
+ assert.equal(piezas.length,num,id+' · huellas únicas')
+ assert.equal(q.ocultar.length,num)
+ assert.ok(!red.sectores.bloqueo(x,z,.51,0,'pie'),id+' · cámara bloqueada')
+ if(q.residenciaPropia){
+  const r=red.residencias.get('residencia-'+q.residenciaPropia)
+  assert.ok(r?.accesoPropio&&r.x===x&&r.z===z,id+' · registro de la portería')
+ }
+ for(const [u,v] of q.ocultar){
+  assert.ok(piezas.some(b=>ocupa(b.huella,u,v,.024)),id+' · pieza sin anclar')
+  assert.ok(Math.hypot(u-x,v-z)<radio,id+' · radio de dibujo')
+ }
+ const ojo=new T.Vector3(x,cota(x,z)+1.65,z)
+ let intermedio=0
+ for(const detalle of [false,true]){
+  const cuerpos=[],centros=[]
+  let n=0
+  for(let i=Math.floor((x-radio)/256);i<=Math.floor((x+radio)/256);i++)
+  for(let j=Math.floor((z-radio)/256);j<=Math.floor((z+radio)/256);j++){
+   const d=tallerUrbano(i,j,detalle)
+   q.dibujar(d)
+   for(const m of d.terminar().children){
+    if(m.isInstancedMesh){
+     assert.ok(m.instanceMatrix.array.every(Number.isFinite),id)
+     assert.ok(m.instanceColor.array.every(Number.isFinite),id)
+     n+=m.count
+     cuerpos.push(m)
+    }else{
+     const p=m.geometry.attributes.position
+     assert.ok(p.array.every(Number.isFinite),id)
+     for(let a=0;a<p.count;a+=4){
+      const iz=new T.Vector3().fromBufferAttribute(p,a),de=new T.Vector3().fromBufferAttribute(p,a+2)
+      centros.push(iz.add(de).multiplyScalar(.5))
+     }
+    }
+   }
+  }
+  if(!detalle){intermedio=n;continue}
+  const visible=centros.some(p=>{
+   const dir=p.clone().sub(ojo),l=dir.length()
+   if(Math.cos(Math.atan2(dir.x,-dir.z)-a)<Math.cos(20*Math.PI/180))return false
+   if(Math.abs(Math.asin(dir.y/l)+q.elevacion)>21*Math.PI/180)return false
+   return !new T.Raycaster(ojo,dir.normalize(),.1,l-.005).intersectObjects(cuerpos,false).length
+  })
+  const frente=[0,.082,.21].some(y=>{
+   const dir=new T.Vector3(Math.sin(a),y,-Math.cos(a)).normalize()
+   return new T.Raycaster(ojo,dir,.1,95).intersectObjects(cuerpos,false).length>0
+  })
+  console.log(id,num,'piezas · instancias',intermedio,n,'· rótulo',centros.length?visible:'—','· frente',frente)
+  assert.ok(visible||!centros.length,id+' · rótulo obstruido o fuera del encuadre')
+  assert.ok(frente,id+' · vista vacía')
+  assert.ok(intermedio>0&&n>intermedio&&n<5500,id+' · presupuesto')
+ }
+}
+// Un diseño de sector nunca se suma a los edificios documentados por sitio.
+const noop=()=>{},modelo=crearFachadas(T),distribucion={}
+for(let a=0;a<rio.length;a+=45){
+ const g=modelo.crear(rio.slice(a,a+45))
+ g.traverse(m=>{
+  if(m.geometry)for(const h of Object.values(m.geometry.attributes))assert.ok(h.array.every(Number.isFinite))
+ })
+}
+for(const b of rio){
+ const p=b.huella,j=b.frente*2,k=(j+2)%p.length
+ const l=Math.hypot(p[k]-p[j],p[k+1]-p[j+1]),pisos=b.pisos||Math.max(1,Math.round(b.h/3.2))
+ if(detalleRiomar(b,l,pisos,b.h/pisos,noop,noop,0xfdfaf3,1,noop)){
+  const n=red.barrio(b.x,b.z)
+  distribucion[n]=(distribucion[n]||0)+1
+ }
+}
+console.log('Casas candidatas por tipología',distribucion)
+assert.ok(rio.length>250)
+const inv=inventarioNorte(red)
+const conModelo=inv.filter(b=>b.modelo)
+console.log('Inventario',inv.length,'huellas, de ellas',conModelo.length,'con modelo y',
+ conModelo.filter(b=>red.norte.get(b.modelo)?.alcance||!red.norte.get(b.modelo)?.fuente).length,'con referencia parcial')

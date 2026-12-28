@@ -1,0 +1,24 @@
+# Casas de Riomar y Altos de Riomar
+
+Las viviendas de uno y dos pisos del sector reciben detalles inspirados en fotografías del barrio. Los lotes conservan sus huellas, niveles y colisiones. La orientación y el ancho de cada frente determinan qué piezas caben. Las variaciones de pintura, portones y balcones son aproximaciones por tipo de vivienda. Las fotos no bastan para confirmar la apariencia individual de cada predio.
+
+## Referencias de calle
+
+| Referencia | Rasgos observados y aplicación |
+| --- | --- |
+| [Calle 94 #55-40, Altos de Riomar](https://co.inmuebles.eu.org/propiedad/1738038-casa-en-venta-en-riomar-barranquilla) · [vista desde el antejardín](https://cdn2.infocasas.com.uy/repo/img/6a7e2926ab785_infocdn__b6efsxynx9suven4olihejgrgfsgibgdcpyld5egpng.png) | El garaje combina casetones claros con tablones oscuros. Sobre la entrada se ve un paño vertical gris con juntas. La losa blanca sombrea un balcón con baranda tubular horizontal. La variante de dos pisos combina estos elementos y reduce la jardinera al ancho disponible. |
+| [Casa de dos niveles en Altos de Riomar](https://www.fincaraiz.com.co/casa-en-venta-en-altos-de-riomar-barranquilla/193042707) · [aleros, garaje y balcón](https://cdn2.infocasas.com.uy/repo/img/6930fd92d6e20_infocdn__gr713252020251029125410jpeg.jpeg) | Teja de color arcilla, apoyos oscuros inclinados, rejas de barrotes, pintura cálida y portón de madera. Se modelan los aleros de fachada cuando la cubierta carece de datos explícitos. El tejado del lote sigue separado. |
+| [Casa con terraza en Altos de Riomar](https://www.fincaraiz.com.co/casa-en-venta-en-altos-de-riomar-barranquilla/191369761) · [vista desde la calzada](https://cdn2.infocasas.com.uy/repo/img/689ce3310daa1_infocdn__29098-0-5294279jpg.jpg) | Reja vertical en primer plano, puertas residenciales independientes y acceso vehicular al fondo. El modelo sugiere la separación con rejas por delante del marco de madera y una galería poco profunda. No ocupa el andén ni traslada los tres árboles de la foto a otras casas. |
+| [Casa de Altos de Riomar](https://www.fincaraiz.com.co/casa-en-venta/10262429) · [detalle del zócalo, vanos y cornisa](https://s3.amazonaws.com/static-prod-asset.fincaraiz.com.co/site/fincaraiz_service/media/listing/787210da-f775-4160-a2df-6233076ce891/photos/787210da-f775-4160-a2df-6233076ce891_1_True_36656f12-00fd-4f89-9665-650973a65c1d.jpg) | El primer nivel muestra ladrillo a la vista, cerco blanco ancho y reja. El motivo de esa planta se adapta a una variante baja sin dato de color ni material. |
+| [Casa frente al parque de la Electrificadora, Riomar](https://www.ciencuadras.com/inmueble/casa-en-venta-en-riomar-barranquilla-3552684) · [jardín y terraza](https://www-img-cc.s3.amazonaws.com/inmuebles/images/3552684/dedfe17637617689_plana.jpeg) | Ventanales claros, seto y vegetación baja junto al acceso. Se usan hojas inclinadas de varios tonos sobre jardineras de obra. |
+| [Carrera 58 #85-216](https://www.fincaraiz.com.co/casa-en-venta-en-altos-de-riomar-barranquilla/191544876) · [foto del anuncio retirado](https://cdn2.infocasas.com.uy/repo/img/6787a0ed4c58f_infocdn__40-1-1728064525png.png) | Frente claro con aletas verticales. La variante contemporánea los incorpora sobre el paño central cuando cabe el relieve. |
+
+El módulo construye la geometría y utiliza el atlas local del juego. Las fotografías son referencias externas y no se incluyen en la descarga del juego.
+
+## Integración y límites
+
+- El llamador confirma barrio, vivienda ordinaria, detalle cercano y frente principal. Llama a `detalleRiomar` antes de activar el acabado de `detalleCasa`. Si devuelve `false`, conserva el flujo anterior de `fachadas.js`.
+- Se admiten anchos de 4,65 a 24,50 m y alturas de 2,55 a 4,80 m por planta. Se descartan los registros especiales, comerciales, con retranqueos, con material incompatible, con acabado municipal explícito y los que tienen varias placas señaladas en el acceso. Las denominaciones de los ejemplos no se asignan a los predios.
+- La placa solo se inscribe con una clave válida y con medida única en el frente correspondiente. La pintura registrada prevalece sobre la paleta. El módulo respeta la cubierta existente y distingue el pañete del concreto.
+- El borde exterior del modelo coincide con la arista del mapa. El balcón, las rejas y las jardineras aprovechan un retiro visual hacia el interior de hasta 48 cm. Se comprueba la separación con las demás aristas. Si no quedan más de 23,6 cm o la huella tiene patios interiores, se conserva el modelo anterior. La puerta es visual, sin abrir pasos nuevos.
+- Los paños recortados de ventanería y luz de entrada comparten el reflejo y la máscara nocturna del atlas. Las molduras opacas, la piedra y la madera se iluminan con la escena. Las fachadas se agrupan en la malla común de cada sector.

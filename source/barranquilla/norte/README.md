@@ -1,6 +1,6 @@
 # Barranquilla desde el andén
 
-En el mapa del juego, pulsa **Norte** y selecciona una de las diecisiete vistas. **Viajar** coloca la cámara a la altura de un peatón. **Recorrer** permite avanzar por la vía. **Street View** abre una pestaña externa apuntando hacia la fachada desde un punto próximo. La imagen que muestra Google depende de la cobertura y de la fecha de captura. El juego no descarga esas imágenes.
+En el mapa del juego, pulsa **Norte** y selecciona una de las vistas disponibles. **Viajar** coloca la cámara a la altura de un peatón. **Recorrer** permite avanzar por la vía. **Street View** abre una pestaña externa apuntando hacia la fachada desde un punto próximo. La imagen que muestra Google depende de la cobertura y de la fecha de captura. El juego no descarga esas imágenes.
 
 En la URL de Barranquilla se puede añadir `?idioma=es&lugar=gran-boulevard`. Los identificadores disponibles son los siguientes.
 
@@ -26,7 +26,7 @@ El separador toma como base el [contorno 405245838](https://www.openstreetmap.or
 
 ## Cobertura y verificación
 
-Estas once vistas cubren frentes seleccionados. Las fachadas laterales y las áreas sin foto pueden conservar aproximaciones. La prueba principal abre las tres categorías y comprueba el acceso a pie desde cada vista. La prueba `node source/barranquilla/conjuntos/prueba_espacios.mjs` verifica la conectividad y la geometría de los parques y los conjuntos. Ninguna de las dos mide la semejanza fotográfica.
+Estas vistas cubren frentes seleccionados. Las fachadas laterales y las áreas sin foto pueden conservar aproximaciones. La prueba principal abre las tres categorías y comprueba el acceso a pie desde cada vista. La prueba `node source/barranquilla/conjuntos/prueba_espacios.mjs` verifica la conectividad y la geometría de los parques y los conjuntos. Ninguna de las dos mide la semejanza fotográfica.
 
 ### Fichas de fachadas
 
@@ -36,4 +36,16 @@ Estas once vistas cubren frentes seleccionados. Las fachadas laterales y las ár
 
 Las nuevas fachadas usan un material de vidrio que varía según la orientación y la hora. Los reflejos son una simulación. Los remates de ladrillo y el acabado del estuco se calculan en el plano de cada pared. Los rótulos y los jardines se pueden revisar con la cámara del juego mediante la tecla F o el botón de la cámara.
 
-La galería se abre en [norte.html](../../../dist/barranquilla/norte.html). Las doce postales se exportaron desde la cámara del propio juego a las 17:30 del reloj de la ciudad. El botón **Jugar desde aquí** abre la ubicación de la postal seleccionada. Las referencias se consultan en el sitio de su autor.
+La galería se abre en [norte.html](../../../dist/barranquilla/norte.html). Las postales se exportaron desde la cámara del propio juego a las 17:30 del reloj de la ciudad. El botón **Jugar desde aquí** abre la ubicación de la postal seleccionada. Las referencias se consultan en el sitio de su autor.
+
+## Urbanizaciones y frentes del norte
+
+El [inventario](../../../dist/barranquilla/fachadas.html) permite buscar por nombre, dirección o identificador, abrir cada ficha y saltar al juego. Se cuenta cada huella una vez, incluso si varias comparten destino. Una foto parcial del conjunto no acredita el aspecto de cada vivienda. En particular, las variantes de calle de Riomar no se contabilizan como sitios documentados.
+
+| Sector | Fichas y referencias | Destinos |
+| --- | --- | --- |
+| Buenavista | [Vizcaya y Alameda](conjuntos99.md), [Palm Avenue](palmAvenue.md), [La Castellana](laCastellana.md) | `buena-vizcaya`, `buena-alameda-casas`, `buena-palm-avenue`, `buena-la-castellana` |
+| Villa Santos | [Altos de Villa Santos](altosVilla.md), [Santoral y Villa Castelo](villasPatios.md), [Petrópolis y Rincón del Parque](patiosRio.md) | `villa-altos`, `villa-santoral`, `villa-castelo`, `villa-petropolis`, `villa-rincon-parque` |
+| Riomar y Altos de Riomar | [Casas en el trazado ordinario](casasRiomar.md) | Se dibujan al acercarse a una fachada que cumpla los criterios de uso, ancho, retiro y altura. |
+
+Se puede acceder con `?idioma=es&lugar=buena-vizcaya`. Las [pruebas de conjuntos](prueba_conjuntos_norte.mjs) y las [pruebas de siluetas](prueba_volumenes.mjs) usan los datos de la distribución. Las referencias y fotos se enlazan en las fichas de cada sector.

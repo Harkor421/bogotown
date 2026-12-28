@@ -182,6 +182,11 @@ export function lotes(m,lejos=false,silueta=false){
  }
  if(m.singulares)lista.push(...m.singulares)
  if(m.laderas)for(const original of m.laderas){const b={...original};apoyoMiramar(b);lista.push(b)}
+ // Selección por polígono POT y uso. Se excluyen edificios con nombre y
+ // predios de conjuntos, que tienen su propia referencia en el recorrido.
+ if(!lejos&&!silueta&&m.casaRio)for(const b of lista){
+  if(b.tipo==='casa'&&b.huella&&!b.ficha?.nombre&&!b.sucursal&&m.casaRio(b.x,b.z))b.casaRiomar=true
+ }
  return lista
 }
 function poner(indice,k,p){
@@ -389,7 +394,10 @@ export async function cargar(avance){
  const materiales={osm:new Map(),catastro:new Map()}
  for(const fuente of ['osm','catastro'])for(const r of acabados?.[fuente]||[])materiales[fuente].set(r[0],r)
  aplicarCalificaciones(materiales,base.fichas)
+ const poligonosRio=indiceBarrios((base.pot||[]).filter(([n])=>n==='Riomar'||n==='Altos De Riomar'))
+ const casaRio=(x,z)=>!!poligonosRio(x,z)&&!red.sectores?.en(x,z)?.residencia
  for(const [k,m] of manzanas){
+  if(m.i>=-17&&m.i<=1&&m.j>=-13&&m.j<=1)m.casaRio=casaRio
   m.calles=red.calles.get(k);m.fichas=base.fichas;m.pisos=pisos;m.bajos=bajos;m.unidades=unidades;m.perfiles=perfiles;m.materiales=materiales;m.frentes=frentes;m.accesos=red.accesos
   m.sucursalesCalle=red.sucursalesCalle
   m.numeros=red.numeros;m.censo=red.censo;m.nucleo=nucleo;m.patios=patios;m.pisosMargen=pisosMargen;m.pisosAltos=pisosAltos;m.cuerpos=cuerpos
