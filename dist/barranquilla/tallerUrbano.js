@@ -1,9 +1,11 @@
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
+import {acabadoLocal} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota} from './terreno.js'
 const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
+const superficies=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8)]
 function rotulos(filas,grupo){
  if(!filas.length)return
@@ -33,6 +35,7 @@ function rotulos(filas,grupo){
 // +Z mira al visitante. En las porterías se fija la cota en el centro del vano.
 export function tallerUrbano(i,j,detalle){
  const grupo=new T.Group(),filas=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
+ grupo.userData.vegetacion=[]
  grupo.name='Espacio público y límites residenciales'
  const q=new T.Quaternion(),u=new T.Vector3(),v=new T.Vector3(),dir=new T.Vector3()
  let X=0,Z=0,A=0,C=1,S=0,fija=null
@@ -87,6 +90,11 @@ export function tallerUrbano(i,j,detalle){
   tronco(x,4,z,.3,.28,.14,0xfff6cd);tronco(x,4.14,z,.35,.08,.19,0x243a40)
  }
  function arbol(x,z,h,tipo){
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(detalle){
+   if(pertenece(m,n))grupo.userData.vegetacion.push([m,n,h,tipo==='palma',fija??cota(m,n)])
+   return
+  }
   const palma=tipo==='palma',e=h*(palma?.87:.57)
   tronco(x,e*.5-.15,z,h*.026,h*.017,e+.4,palma?0x976946:0x72543c)
   const verde=sin(x*z)>0?0x517d39:0x366731
@@ -107,7 +115,7 @@ export function tallerUrbano(i,j,detalle){
  function terminar(){
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===0&&detalle?superficies:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
    o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos'][k]
@@ -116,5 +124,5 @@ export function tallerUrbano(i,j,detalle){
   rotulos(filas,grupo)
   return grupo
  }
- return {caja,esfera,viga,tronco,aviso,banca,farol,arbol,orientar,terminar,detalle,piso(){}}
+ return {caja,esfera,viga,tronco,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

@@ -346,7 +346,7 @@ export function mobiliario(red){
   tiempo.value=segundos;ciclo.value=segundos%26
   materiales.halo.opacity=noche*.37
  }
- function crear(i,j,lista=[]){
+ function crear(i,j,lista=[],vegetacion=[]){
   const grupo=new T.Group(),k=i*1000+j,X=i*256,Z=j*256
   grupo.name='Mobiliario y vegetación'
   const calles=red.calles.get(k)||[],puntos=red.uniones.get(k)||[]
@@ -418,6 +418,7 @@ export function mobiliario(red){
    sombra(x,z,4.74,2.2,.111,Math.atan2(-dz,dx))
   }
   function farol(x,z,ux,uz,grande){
+   if(red.despejarNorte?.(k,x,z))return
    // El poste decorativo de la esquina de la 50 quedaba en mitad del frente de Checho.
    if(x>1191&&x<1217&&z>991&&z<1026)return
    if(!reservar(x,z,1.12,.4))return
@@ -480,6 +481,12 @@ export function mobiliario(red){
     m.cuadro(A,B,[B[0],0,B[2]],[A[0],0,A[2]],color)
     m.cuadro(A,B,[B[0]+ux*.22,.082,B[2]+uz*.22],[A[0]+ux*.22,.082,A[2]+uz*.22],color)
    }
+  }
+  for(const [x,z,h,esPalma,suelo] of vegetacion){
+   const escala=h/(esPalma?8.7:9.2)
+   colocar(esPalma?'palma':'arbol',x,suelo-cota(x,z)-.16,z,escala,escala,escala,x*1.71)
+   sombra(x,z,4.9*escala,3.7*escala,.104,z)
+   usados.push([x,z,1.37*escala])
   }
   // Jardín de la calle 99 y palmas junto a la entrada de Buenavista.
   for(const [x,z,h] of red.palmasNorte||[])if(x>=X&&x<X+256&&z>=Z&&z<Z+256){

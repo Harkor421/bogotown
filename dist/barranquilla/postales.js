@@ -7,13 +7,16 @@ import {tr} from '../idioma.js'
 export function postales(red,perfil,salvar){
  const sitios=lugares.map(([id,n,x,z])=>({id,n,x,z,via:red.inicio(id)}))
  for(const via of porLugar.values())if(!sitios.some(s=>s.id===via.id))sitios.push({...via,via})
+ for(const via of [...red.norte.values(),...red.parques.values(),...red.residencias.values()]){
+  if((via.norte||via.propio||via.vistaAcceso)&&!sitios.some(s=>s.id===via.id))sitios.push({id:via.id,n:via.n,x:via.x,z:via.z,via})
+ }
  if(!Array.isArray(perfil.fotos))perfil.fotos=[]
  function lugar(p){
   if(p.y>140)return
   let cerca,mejor=155
   for(const s of sitios){
    const d=Math.min(Math.hypot(p.x-s.x,p.z-s.z),Math.hypot(p.x-s.via.x,p.z-s.via.z))
-   if(d<mejor){cerca=s;mejor=d}
+   if(d<mejor&&(!(s.via.norte||s.via.parque||s.via.residencia)||d<24)){cerca=s;mejor=d}
   }
   return cerca
  }

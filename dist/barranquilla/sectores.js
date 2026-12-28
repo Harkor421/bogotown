@@ -49,6 +49,8 @@ function proyectar(p,x,z){
 }
 function absMismo(a,b){return Math.abs(a-b)<.03}
 function entrada(q,puntos){
+ const propio={1159178233:[-1384.77,-1312.91,24],1159178234:[-1449.56,-1341.66,31],1159178235:[-1285.59,-1276.63,28]}[q.residencia]
+ if(propio)return {...proyectar(q.contorno,propio[0],propio[1]),ancho:propio[2],indicada:true}
  const manual=portales[q.residencia]
  let e
  if(manual)e=proyectar(q.contorno,manual.x,manual.z)
@@ -202,7 +204,7 @@ export function prepararSectores(red,datos){
      const frente=dist<24
      const s={x:x+b*u,z:z+b*v,X:x+(b+1)*u,Z:z+(b+1)*v,h,frente,malla:tipo==='fence'||grado===2||frente}
      indice(limites,s,[s.x,s.z,s.X,s.Z],2.4)
-     if(hueco||osm===968843054&&m>=-3881&&m<=-3844&&Math.abs(f-84.2-(m+3880)*.068)<4||osm===948301982&&f> -559)continue
+     if(hueco||osm>=1159178233&&osm<=1159178235&&dist<e.ancho*.5||osm===968843054&&m>=-3881&&m<=-3844&&Math.abs(f-84.2-(m+3880)*.068)<4||osm===948301982&&f> -559)continue
      indice(muros,s,[s.x,s.z,s.X,s.Z],.01)
     }
    }

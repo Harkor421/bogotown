@@ -1,3 +1,4 @@
+import {acabadoLocal} from './vidrios.js'
 import {emblema} from './marcas.js'
 // Centro Comercial Buenavista I y II. Plantas y pasarela sobre la Calle 99
 // a partir de las vías 48959779, 211551494 y 1088946872 de OpenStreetMap.
@@ -62,6 +63,7 @@ function acabados(T){
  }))
  marca.alphaTest=.22;marca.emissiveMap=marca.map;marca.emissive.setHex(0xffffff)
  const vidrio=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.17,metalness:.18})
+ acabadoLocal(vidrio,true)
  vidrio.emissive.setHex(0xffc381)
  const led=mate();led.emissive.setHex(0xffecc7)
  return {base:mate(),led,vidrio,ladrillo,marca}
@@ -148,7 +150,7 @@ function entrada99(t,f){
  gres(12.55,22.95,12.24,23.69,1.83)
  gres(14.47,26.38,2.31,6.09,1.08)
  gres(26.5,35.4,7.31,14.86,.59)
- panel(26.85,35.07,9.7,11.98,.65,marfil,'marca')
+ panel(26.75,35.17,10.27,12.61,.65,marfil,'marca')
  caja(22.95,26.52,1,24,.12,.8,travertino)
  for(const x of [1,12.4,35.45])caja(x-.16,x+.16,1,24,0,.83,travertino)
  for(const y of [6.22,15.13,19.06]){

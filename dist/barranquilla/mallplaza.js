@@ -116,7 +116,16 @@ export function mallplaza(T){
   caja(0,l,8.94,9.85,0,.16,0xa2633d)
   caja(0,l,14.73,15.45,0,.16,marfil)
   panel(0,l,9.85,14.73,0,0x497586,'cristal')
-  for(let j=0;j<l;j+=1.09)caja(j,j+.54,9.85,14.73,0,.27,[0xe78a35,0x9d4627,0xecc54e,0xc06528][(i+(j*2|0))%4])
+  // Las lamas exteriores miran al lado opuesto del recorrido del polígono.
+  for(let j=0;j<l;j+=1.09){
+   const c=[0xe88a24,0xdc3826,0xf4bf38,0xd55422,0xa82a3c][(i+Math.floor(j*3))%5]
+   caja(j,Math.min(l,j+.79),9.85,14.73,0,-.28,c)
+   panel(j,Math.min(l,j+.12),9.85,14.73,-.29,0xf9af49)
+  }
+  for(let u=0;u<l;u+=2.4){
+   const v=Math.min(l,u+2.4),Y=u%4.8<2.4?9.87:14.7,H=24.57-Y
+   t.cara(0x693628,[f.p(u,Y,-.31),f.p(v,H,-.31),f.p(v+.18,H,-.31),f.p(u+.18,Y,-.31)])
+  }
   panel(0,l,9.32,9.43,.18,sol,'led')
  }
  t.cerrar()

@@ -13,6 +13,7 @@ import {plan} from '../planificador.js'
 import {R} from '../nivelGrafico.js'
 import {crearFachadas} from './fachadas.js'
 import {ambientar} from './interiores.js'
+import {luzVidrios} from './vidrios.js'
 import {buenavista} from './buenavista.js'
 import {mallplaza} from './mallplaza.js'
 import {viva} from './viva.js'
@@ -380,7 +381,7 @@ export function entorno(escena,red,calidad=1){
    g.add(m);g.userData.mapa=tex;g.userData.mat=mat
    const sector=red.sectores?.crear(i,j,nivel===2)
    if(sector)g.add(sector)
-   if(nivel===2)g.add(moviles.crear(i,j,lista),demarcacion(red.calles.get(k)||[],i,j))
+   if(nivel===2)g.add(moviles.crear(i,j,lista,sector?.userData.vegetacion),demarcacion(red.calles.get(k)||[],i,j))
   }
   const visibles=nivel&&red.reemplazosNorte?.has(k)?red.filtrarNorte(k,lista):lista
   if(visibles.length)g.add(fachadas.crear(visibles,nivel===2))
@@ -425,6 +426,7 @@ export function entorno(escena,red,calidad=1){
   const ang=(h-6)*PI/12,di=min(1,max(0,sin(ang)*3+.55))
   noche=1-di
   const at=max(0,1-Math.abs(sin(ang)))**3*di
+  luzVidrios(di,at)
   mundo.material.uniforms.hora.value=h
   const ocaso=min(1,max(0,(h-15)/2.5))
   mundo.material.uniforms.dir.value.set(cos(ang),max(.33,sin(ang)),.48).normalize()

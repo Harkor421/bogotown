@@ -8,8 +8,8 @@ const {cos,sin,hypot,atan2,floor,abs}=Math
 const paso=[-.5361,.8442]
 const punto=(s,t=0)=>[-3011.0+s*paso[0]+t*paso[1],-1590.25+s*paso[1]-t*paso[0]]
 const eje=atan2(-paso[1],paso[0])
-const palmas=[...[11,19,30,42,51,60,80,93,102].flatMap((s,i)=>[-1,1].map(j=>[...punto(s,j*3.6),.7+.17*cos(s+j+i)])),
- ...[[-3033,-1586,.98],[-3039,-1577,.75],[-3044,-1569,.84],[-3050,-1560,.77],[-2994,-1562,.89],[-2985,-1562,.92],[-2979,-1559,.84]]]
+const palmas=[...[25,39,51,61,80,93,102].flatMap((s,i)=>[-1,1].map(j=>[...punto(s,j*3.6),.7+.17*cos(s+j+i)])),
+ ...[[-3033,-1590,.85],[-3039,-1578,.61],[-3044,-1569,.68],[-3050,-1560,.77],[-2994,-1562,.89],[-2985,-1562,.92],[-2979,-1559,.84]]]
 function bulevar(d){
  // Jardín sobre el polígono 405245838. Se reservan la vuelta peatonal
  // del extremo norte y los cruces bajo el puente sobre la calle 99.
@@ -61,7 +61,7 @@ function bulevar(d){
 }
 const miradores=[
  {id:'buenavista-99',n:'Buenavista II · Calle 99',dir:'Carrera 53 con calle 99',x:-2998.24,z:-1584.45,a:atan2(-44.1,-6.69),elevacion:-.208,dibujar:bulevar},
- {id:'pasarela-99',n:'Pasarela de Buenavista',dir:'Calle 99 · Buenavista I y II',x:-3027.13,z:-1571.34,a:atan2(-20.52,-46.85),elevacion:-.146}
+ {id:'pasarela-99',n:'Pasarela de Buenavista',dir:'Calle 99 · Buenavista I y II',x:-3018.19,z:-1578.52,a:atan2(-29.31,-54.74),elevacion:-.146}
 ]
 function inscribir(m,k,v){
  if(!m.has(k))m.set(k,[])
@@ -78,6 +78,8 @@ export function prepararNorte(red,lotes){
  for(const grupo of [miradores,villaSantos,riomar,corredor]){
   for(const v of grupo){
    const q={elevacion:-.194,...v,norte:true,aPie:true,portada:v===grupo[0]}
+   if(q.id==='riomar-duville')q.elevacion=-.255
+   if(q.id==='riomar-vivace')q.elevacion=-.259
    norte.set(q.id,q)
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
    celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))
@@ -114,7 +116,7 @@ export function prepararNorte(red,lotes){
   }
   for(const q of vistas.get(k)||[]){
    const u=x-q.x,w=z-q.z,v=u*sin(q.a)-w*cos(q.a)
-   if(v> -3&&v<52&&abs(u*cos(q.a)+w*sin(q.a))<2.9+v*.105)return true
+   if(v> -3&&v<52&&abs(u*cos(q.a)+w*sin(q.a))<6.5+v*.145)return true
   }
   return false
  }

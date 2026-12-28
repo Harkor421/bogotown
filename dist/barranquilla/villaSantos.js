@@ -80,8 +80,8 @@ function taller(d,p,x0,z0){
 // Letras corpóreas oscuras sobre el plano blanco en chaflán.
 // Los puntos son pares de enteros de una retícula de 6 por 8.
 const trazos={
- G:['6758180701115051616434'],R:['0008586765530313','3360'],
- A:['003860','1454'],N:['00086068'],B:['0008485867655404','445463615000'],
+ G:['67581807011050616434'],R:['00085867655404','3460'],
+ A:['003860','1454'],N:['00086068'],B:['00085867655404','5463615000'],
  O:['105061675818070110'],U:['080110506168'],L:['080060'],
  E:['68080060','0454'],V:['083068'],D:['00084866624000']
 }
@@ -219,6 +219,22 @@ function gran(d){
   }
   tubo(x-.28,1.02,2.3,x+.28,1.02,2.3,.038,plata)
  }
+ // Demarcación de las bahías en el antejardín. El aparcamiento termina
+ // antes de la franja peatonal, que cruza en z local 11,6.
+ for(const [u,n] of [[1.61,5],[44.68,11]]){
+  for(let j=0;j<=n;j++){
+   const x=u+2.61*j
+   for(let k=0;k<4;k++){
+    const z=5.26+1.23*k
+    caja(x,nivel(x,z)+.04,z,.097,.084,1.24,blanco)
+   }
+   if(j<n){
+    const a=x+1.305
+    caja(a,nivel(a,4.61)+.074,4.61,1.45,.168,.192,negro)
+    for(const f of [-1,1])caja(a+.39*f,nivel(a,4.61)+.081,4.61,.216,.178,.196,oro)
+   }
+  }
+ }
  for(const x of [7,54,58])caja(x,13.52,-16.8,3.21,1.17,2.02,gris)
 }
 
@@ -322,9 +338,9 @@ function hotel107(d){
   muro(17.21,21.64,8.74,45.91,-.14,.34,crema)
   ventana(1.39,14.52,43.67,45.49,.053,5,azul)
   ventana(24.08,37.86,43.67,45.49,.053,5,azul)
-  if(a>0){
-   for(const y of [1.38,4.44])ventana(2.69,36.57,y,y+1.93,6.21,13,humo,marco)
-  }
+  const vuelo=a>0?6.21:1.99
+  for(const y of [1.38,4.44])ventana(2.69,36.57,y,y+1.93,vuelo,13,humo,marco)
+  for(let i=0;i<6;i++)caja(3.02+6.59*i,3.27,vuelo+.1,.36,7.15,.24,cafe)
  }
  eje(51.94,-94.11,PI)
  habitaciones(d,t,[3,6.89,10.72,18.54,22.53,26.52],8.89,11,3.12,.043,1.55)
@@ -461,7 +477,7 @@ function aqualina(d){
 }
 export const villaSantos=[
  vista('gran-boulevard','Gran Boulevard','Calle 106 con carrera 51B',...punto(calle,52.3,31.66),punto(calle,73,1),-.18,gran,[],contornoGran),
- vista('ghl-barranquilla','GHL Hotel Barranquilla','Calle 106 #50-11',...punto(calle,-43.7,32.84),punto(calle,-19,8),-.422,hotel106,[[-4017.7,-1493.7]]),
+ vista('ghl-barranquilla','GHL Hotel Barranquilla','Calle 106 #50-11',...punto(calle,-43.7,32.84),punto(calle,-19,8),-.459,hotel106,[[-4017.7,-1493.7]]),
  vista('ghl-collection','GHL Collection Barranquilla','Calle 107 #50-69',...punto(calle,11.91,-34.82),punto(calle,37,-55.57),-.455,hotel107,[[-4052.5,-1576.6]]),
  vista('aqualina-plaza','Aqualina Plaza','Carrera 51B con calle 106',...punto(salon,-5.66,9.73),punto(salon,9.73,0),-.175,aqualina,[[-3925.4,-1550.3],[-3914.2,-1540.9],[-3935.9,-1525.4]])
 ]

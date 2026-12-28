@@ -23,3 +23,11 @@ El separador toma como base el [contorno 405245838](https://www.openstreetmap.or
 ## Cobertura y verificación
 
 Estas once vistas cubren frentes seleccionados. Las fachadas laterales y las áreas sin foto pueden conservar aproximaciones. La prueba principal abre las tres categorías y comprueba el acceso a pie desde cada vista. La prueba `node source/barranquilla/conjuntos/prueba_espacios.mjs` verifica la conectividad y la geometría de los parques y los conjuntos. Ninguna de las dos mide la semejanza fotográfica.
+
+### Fichas de fachadas
+
+- [Calle 106 y sus hoteles](VILLA.md)
+- [Carrera 59B y Hotel American Golf](RIOMAR.md)
+- [Hotel Dann Carlton](CORREDOR.md)
+
+Las nuevas fachadas usan un material de vidrio que varía según la orientación y la hora. Los reflejos son una simulación. Los remates de ladrillo y el acabado del estuco se calculan en el plano de cada pared. Los rótulos y los jardines se pueden revisar con la cámara del juego mediante la tecla F o el botón de la cámara.

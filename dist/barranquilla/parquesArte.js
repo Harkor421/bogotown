@@ -345,7 +345,134 @@ function castellana(d){
   d.aviso(-2584,-2248,.861,'Paseo de la Castellana')
 }
 
+// La cornisa verde y blanca del pabellón de tenis se lee desde la pista.
+// Líneas locales de las letras de fachada, elevadas sobre el revoco.
+function rotuloBosques(m){
+  const letras={
+    B:'00 09 69 89 88 86 65 05|65 83 81 60 00',
+    O:'20 70 91 98 79 29 08 01 20',
+    S:'88 69 29 08 06 25 65 83 81 60 20 01',
+    Q:'20 70 91 98 79 29 08 01 20|53 90',
+    U:'09 02 20 60 82 89',
+    E:'89 09 00 80|04 64',D:'00 09 59 87 82 50 00',
+    L:'09 00 80',N:'00 09 80 89',R:'00 09 69 88 86 65 05|45 80',
+    T:'09 89|49 40'
+  }
+  let u=-9.41
+  for(const letra of 'BOSQUES DEL NORTE'){
+    if(letra===' '){u+=.69;continue}
+    for(const trazo of letras[letra].split('|')){
+      const puntos=trazo.split(' ').map(p=>[u+Number(p[0])*.1,4.32+Number(p[1])*.103,.552])
+      for(let k=1;k<puntos.length;k++)m.viga(...puntos[k-1],...puntos[k],.097,0x087858)
+    }
+    u+=1.128
+  }
+  // El punto y el círculo de la pelota al extremo de la inscripción.
+  m.bola(9.74,4.77,.54,.49,.484,.118,0x459c7b)
+  for(const s of [-1,1])m.viga(9.49,4.77+.375*s,.65,10.05,4.77+.153*s,.65,.041,cal)
+}
+
+function tenisBosques(d){
+  // Fachada de la vía 1092168513 y eje del pasillo entre 288392727 y 288392729.
+  const a=PI-.361,x=-2535.2,z=-1457.2
+  const fijo=Object.hasOwn(d,'orientar')
+  if(fijo)d.orientar(x,z,a)
+  let m=fijo?taller(d,0,0):taller(d,x,z,a)
+  const azul=0x126c9e,acero=0x214854,cristal=0x365b68,teja=0xa9583d
+  m.caja(0,2.04,.068,23.42,4.48,.28,teja)
+  m.caja(0,.56,.27,23.55,1.39,.292,0xbab8ac)
+  m.caja(0,4.77,.203,23.74,1.57,.57,0xf2f4e7)
+  m.caja(0,5.63,.19,23.92,.189,1.82,0xebece5)
+  m.caja(0,4.03,.234,23.88,.156,.77,0x869288)
+  if(d.detalle!==false)rotuloBosques(m)
+  for(let i=-3;i<=3;i++){
+    const u=i*3.28
+    m.caja(u,2.65,.237,2.43,2.39,.134,acero)
+    m.caja(u,2.65,.309,2.23,2.22,.079,i%2?cristal:0x294953)
+    for(const y of [1.83,2.19,2.55,2.91,3.27,3.63])m.caja(u,y,.367,2.27,.039,.04,acero)
+    m.caja(u,2.64,.397,.076,2.22,.047,0x657782)
+    m.caja(u,1.47,.303,2.58,.124,.47,cal)
+  }
+  if(fijo){
+    d.orientar()
+    m=taller(d,x,z,a)
+  }
+  // Zócalo de mampostería y malla de fondo con hueco para el acceso.
+  for(const s of [-1,1]){
+    const u=s*8.08
+    m.caja(u,.625,1.22,11.93,1.48,.31,0x9d9e92)
+    m.caja(u,1.374,1.21,12,.123,.476,0xd0cabc)
+    for(let k=0;k<5;k++)m.viga(s*(2.14+2.963*k),0,1.22,s*(2.14+2.963*k),4.48,1.22,.065,acero)
+    for(let k=0;k<=5;k++)m.viga(s*2.14,1.51+k*.56,1.22,s*13.99,1.51+k*.56,1.22,.024,acero)
+    for(let i=0;i<3;i++){
+      m.caja(u,.123+i*.175,3.9-i*.68,9.9,.732+i*.35,.75,0xc4bfb6)
+      for(let j=0;j<12;j++)m.caja(u+(.5+j-6)*.784,.523+i*.35,3.9-i*.68,.716,.15,.551,(i+j)%3?azul:0x339da4)
+    }
+    m.caja(s*1.16,1.74,.34,2,3.12,.391,cristal)
+    m.caja(s*.23,1.56,.561,.046,.71,.096,cal)
+    d.arbol(...m.punto(s*15.91,5.54),9.41,'palma')
+    d.arbol(...m.punto(s*18.12,9.77),8.2,'copa')
+    d.farol(...m.punto(s*14.39,7.43))
+    d.banca(...m.punto(s*9.57,6.9),a)
+    m.eje(13.06*s,6.85,3.93,0x5c913f)
+    // Torres de luz azul oscuro, proyectores y refuerzos laterales.
+    for(const v of [10.14,35.7]){
+      const p=s<0?-15.62:14.77
+      m.cono(p,5.24,v,.171,.081,10.65,acero)
+      m.caja(p,10.48,v,2.83,.14,.16,acero)
+      for(const j of [-1,0,1]){
+        m.caja(p+j*.83,10.82,v,.74,.61,.24,acero)
+        m.caja(p+j*.83,10.82,v-.129,.61,.49,.059,0xfff4c4)
+        m.caja(p+j*.83,10.82,v+.129,.61,.49,.059,0xfff4c4)
+      }
+    }
+  }
+  m.caja(0,3.578,.773,4.98,.24,1.32,cal)
+  for(let j=0;j<5;j++)m.caja(0,.087,1.74+j*.719,3.49,.09,.649,0xe2dac7)
+  for(const [u,v] of [[-8.91,23.169],[7.82,23.188],[6.23,-23.01],[21.83,-22.93]]){
+    m.caja(u,.126,v,13.52,.113,29.61,0x589e96)
+    m.caja(u,.185,v,11.27,.062,23.92,0x4087b2)
+    for(const s of [-1,1]){
+      for(const o of [4.09,5.51])m.caja(u+s*o,.245,v,.097,.046,23.84,cal)
+      for(const o of [6.39,11.85])m.caja(u,.245,v+s*o,o<7?8.21:11.13,.046,.108,cal)
+    }
+    m.caja(u,.244,v,.091,.037,12.85,cal)
+  }
+  for(const u of [-15.77,14.74]){
+    for(let j=0;j<11;j++)m.viga(u,0,8.34+j*2.95,u,3.67,8.34+j*2.95,.061,acero)
+    for(let j=0;j<=7;j++)m.viga(u,.25+j*.484,8.34,u,.25+j*.484,37.84,.031,acero)
+    m.viga(u,.26,8.34,u,3.617,11.29,.052,acero)
+    m.viga(u,.26,37.84,u,3.617,34.89,.052,acero)
+  }
+  // Corredor de seguridad entre las líneas de dobles de las dos canchas.
+  for(let i=0;i<5;i++){
+    const v=11.41+i*5.88
+    m.caja(-.53,.094,v,3.404,.143,5.892,0x408d86)
+    for(const s of [-1,1])m.caja(-.53+s*1.58,.179,v,.071,.036,5.89,0xb9d6b9)
+  }
+  for(const s of [-1,1]){
+    d.arbol(...m.punto(s*13.24,.21),8.4,'copa')
+    d.arbol(...m.punto(s*17.61,1.38),11.73,'palma')
+  }
+  // Cesto de práctica y minirred portátil azul en la zona de instrucción.
+  const verdePelota=0xddea4e
+  for(const s of [-1,1]){
+    for(const k of [-1,1]){
+      m.bola(4.19+s*.54,.19,9.79+k*.336,.092,.157,.157,hierro)
+      m.viga(4.19+s*.54,.25,9.79+k*.336,4.19+s*.54,1.39,9.79+k*.336,.043,rojo)
+    }
+    for(let j=0;j<4;j++)m.caja(4.19,.755+j*.195,9.79+s*.34,1.16,.04,.04,rojo)
+    m.caja(-6.42+s*2.936,.124,9.42,.16,.172,1.53,mar)
+    m.cono(-6.42+s*2.936,.58,9.42,.086,.086,1.14,mar)
+  }
+  m.caja(4.19,.714,9.79,1.2,.11,.68,rojo)
+  for(let i=0;i<15;i++)m.bola(3.78+(i%5)*.207,.874+Math.floor(i/5)*.177,9.97,.105,.105,.104,verdePelota)
+  for(let j=0;j<7;j++)m.caja(-6.42,.19+j*.137,9.42,5.92,j===6?.079:.023,.043,j===6?cal:azul)
+  for(let i=0;i<6;i++)m.bola(3.56+i*.65,.322,12+sin(i*8),.103,.103,.103,verdePelota)
+}
+
 function bosques(d){
+  tenisBosques(d)
   // Dos rectas y dos curvas tangentes a la huella del patinódromo 134196270.
   const t=taller(d,-2619,-1469.7,-.344)
   for(const s of [-1,1]){
@@ -461,7 +588,7 @@ export const llegadasParque={
   97854569:[-2624,-160,-2640,-176],
   101010097:[-2003,649,-1987,630],
   113970711:[-1451,-1503,-1440,-1519],
-  211551633:[-2644,-1462,-2610,-1471],
+  211551633:[-2529.18,-1473.1,-2535.2,-1457.2],
   227412930:[518,423,531,409],
   341281657:[757,638,774,652],
   374224418:[-1198,-602,-1202.4,-619.6],
@@ -505,4 +632,5 @@ const mobiliario={
   561419756:[[-561,602],[-351,691,-1.9],[-375,735],[-552,572,0.82],[-563,640],[-371,672,-1.78],[-575,627],[-402,694,-2.15],[-550,631],[-422,675,-2.05],[-523,620],[-464,666,-2.92],[-399,727],[-541,584,0.83],[-567,620],[-476,645,0.91],[-507,655],[-362,700,-2],[-522,637],[-495,665,2.01],[-462,686],[-462,632,-0.26]],
   1056494561:[[-4261,-951],[-4378,-798,2.58],[-4378,-782],[-4343,-788,3.03],[-4393,-833],[-4385,-870,1.54],[-4409,-785],[-4281,-938,-0.65],[-4242,-993],[-4293,-923,-0.64],[-4310,-974],[-4311,-847,-2.31],[-4418,-751],[-4303,-938,-0.42],[-4293,-973],[-4407,-764,2.53],[-4445,-736],[-4353,-753,2.98],[-4298,-897],[-4410,-712,2.69],[-4405,-799],[-4295,-912,-0.73]]
 }
+
 
