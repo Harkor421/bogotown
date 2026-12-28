@@ -1,3 +1,6 @@
+import {plazaParque} from './plazaParque.js'
+import {paseo99} from './paseo99.js'
+import {torresPlaza} from './torresPlaza.js'
 // Modelos propios del norte. El mapa, las colisiones y la vista lejana
 // siguen utilizando la cartografía del lote. No desplazar el resto de la manzana.
 import {ocupa} from './huellas.js'
@@ -41,10 +44,6 @@ function bulevar(d){
    caja(x+j*1.7,6.411,z+j*1.06,.76,.04,.3,eje+1.57,0xfff6d6)
   }
  }
- for(const [x,z] of [[-3010.52,-1586.24],[-3014.26,-1588.6],[-2997.14,-1585.51],[-2987.6,-1585],[-3020.7,-1605]]){
-  for(let i=0;i<8;i++)tronco(x,.15+.34*i,z,i<2?.128:.078,.076,.344,i%2?0xf3f0e5:0x2c3031)
-  caja(x,2.86,z,.355,.44,.21,eje,0x1d2728)
- }
  for(let i=0;i<9;i++){
   const [x,z]=punto(7.3+i*1.66,-14.63)
   tronco(x,.33,z,.088,.085,.87,0x36393b)
@@ -75,7 +74,7 @@ const token=b=>b.osm?'o'+b.osm:b.catastro?'c'+b.catastro+'_'+b.pieza:b.x+'_'+b.z
 export function prepararNorte(red,lotes){
  const frentes=new Map(),reemplazos=new Map(),vistas=new Map(),solidos=new Map(),norte=new Map()
  const lotesPorClave=new Map()
- for(const grupo of [miradores,villaSantos,riomar,corredor]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,miradores,villaSantos,riomar,corredor]){
   for(const v of grupo){
    const q={elevacion:-.194,...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -83,7 +82,7 @@ export function prepararNorte(red,lotes){
    norte.set(q.id,q)
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
    celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))
-   if(q.huella)celdas(q.x,q.z,260,k=>inscribir(solidos,k,q))
+   if(q.huella||q.solidos)celdas(q.x,q.z,260,k=>inscribir(solidos,k,q))
    for(const [u,w] of q.ocultar||[]){
     // Un punto interior identifica una pieza, incluso en manzanas partidas
     // entre celdas y conjuntos con varias torres sobre el mismo predio.
@@ -104,12 +103,17 @@ export function prepararNorte(red,lotes){
  for(const q of red.residencias.values())if(q.residencia>=1159178233&&q.residencia<=1159178235)q.accesoPropio=true
  red.solidosNorte=(x,z,r,y)=>{
   const a=solidos.get(floor(x/256)*1000+floor(z/256))
-  return !!a&&a.some(q=>y<(q.alto||26)&&ocupa(q.huella,x,z,r))
+  return !!a&&a.some(q=>y<(q.alto||26)&&(q.solidos?q.solidos.some(p=>ocupa(p,x,z,r)):ocupa(q.huella,x,z,r)))
  }
  red.norte=norte;red.frentesNorte=frentes;red.reemplazosNorte=reemplazos
  red.filtrarNorte=(k,lista)=>lista.filter(b=>!reemplazos.get(k).has(token(b)))
  red.palmasNorte=palmas
  red.despejarNorte=(k,x,z)=>{
+  // Acceso de Plaza del Parque y parqueo desembocan en la vía de servicio.
+  if(abs(x+2915)<85&&abs(z+1676)<98){
+   const u=x+2864.1,v=z+1746,f=-.551*u+.8344*v,p=-.8344*u-.551*v
+   if(f>=-1&&f<=157&&p>=-52&&p<15.3)return true
+  }
   if(abs(x+3042)<48&&abs(z+1542)<69){
    const u=x+3011,w=z+1590.25
    if(abs(u*paso[1]-w*paso[0])<7)return true

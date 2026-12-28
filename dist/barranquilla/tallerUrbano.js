@@ -7,6 +7,31 @@ const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
 const superficies=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8)]
+// Los paños de fachada comparten una lámina por manzana. La función de
+// pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
+function frentes(filas,grupo){
+ if(!filas.length)return
+ const ids=[...new Map(filas.map(q=>[q[6],q[7]])).entries()]
+ const c=document.createElement('canvas')
+ c.width=1024;c.height=128*ids.length
+ const g=c.getContext('2d'),pos=[],uv=[],idx=[]
+ for(const [i,[id,pintar]] of ids.entries()){
+  g.save();g.translate(0,i*128);g.beginPath();g.rect(0,0,1024,128);g.clip();pintar(g,id);g.restore()
+ }
+ for(const [x,y,z,a,w,h,id] of filas){
+  const i=ids.findIndex(q=>q[0]===id),j=pos.length/3
+  for(const [s,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+   pos.push(x+cos(a)*w*.5*s,y+h*.5*b,z-sin(a)*w*.5*s)
+   uv.push(.5+s*.499,1-(i+.5-b*.48)/ids.length)
+  }
+  idx.push(j,j+1,j+2,j,j+2,j+3)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx)
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+ const m=new T.Mesh(geo,new T.MeshBasicMaterial({map,alphaTest:.43}))
+ m.name='Paños de fachada';m.userData.rotulos=true;grupo.add(m)
+}
 function rotulos(filas,grupo){
  if(!filas.length)return
  const lienzo=document.createElement('canvas'),n=Math.min(filas.length,32)
@@ -34,7 +59,7 @@ function rotulos(filas,grupo){
 }
 // +Z mira al visitante. En las porterías se fija la cota en el centro del vano.
 export function tallerUrbano(i,j,detalle){
- const grupo=new T.Group(),filas=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
+ const grupo=new T.Group(),filas=[],panos=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
  grupo.userData.vegetacion=[]
  grupo.name='Espacio público y límites residenciales'
  const q=new T.Quaternion(),u=new T.Vector3(),v=new T.Vector3(),dir=new T.Vector3()
@@ -64,6 +89,10 @@ export function tallerUrbano(i,j,detalle){
   if(h<.001)return
   q.setFromUnitVectors(arriba,dir.normalize())
   listas[2].push(mat.compose(u.set(px,(y+b)*.5,pz),q,v.set(r,h,r)).clone(),c)
+ }
+ function panel(x,y,z,a,w,h,id,pintar){
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(detalle&&pertenece(m,n))panos.push([m,(fija??cota(m,n))+y,n,A+a,w,h,id,pintar])
  }
  function aviso(x,z,a,t,altura,ancho){
   if(!detalle)return
@@ -121,8 +150,8 @@ export function tallerUrbano(i,j,detalle){
    o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos'][k]
    grupo.add(o)
   }
-  rotulos(filas,grupo)
+  rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,esfera,viga,tronco,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {caja,esfera,viga,tronco,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

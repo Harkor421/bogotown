@@ -67,3 +67,9 @@ Third party models were reduced, split into parts and recolored for the game.
 - [Modelos individuales de Villa Santos, Riomar y Buenavista](source/barranquilla/norte/README.md). Geometría y texturas originales. Huellas y vías de OpenStreetMap, cotejadas con el catastro distrital. Las fotos de los establecimientos son referencias externas.
 - [Porterías](source/barranquilla/conjuntos/PORTERIAS.md), [separación de vías y accesos](source/barranquilla/conjuntos/VIAS.md) y [parques](source/barranquilla/parques/ARTE.md). Geometría original. Contornos, cierres, senderos y dotaciones derivados de © OpenStreetMap contributors, ODbL 1.0, a través de Geofabrik.
 - [Postales del norte](dist/barranquilla/norte.html). Doce capturas generadas con la cámara del juego y los datos atribuidos arriba. Enlaces de contraste externos, sin fotografías de Google incluidas.
+
+### Calle 99 y tránsito de Barranquilla
+
+- [Plaza del Parque](https://www.plazadelparque.co/) y [fotografías de Coningenio](https://coningenio.co/projectos/plaza-del-parque-barranquilla/) como referencias visuales. Geometría y lámina de fachada de elaboración propia. Catastro distrital, construcción 34670.
+- [Bulevar de Buenavista](source/barranquilla/norte/PASEO.md) y [Torres del Atlántico](source/barranquilla/norte/TORRES_PLAZA.md). Los derechos de los nombres comerciales corresponden a sus titulares.
+- Datos abiertos de Colombia, [semaforización](https://www.datos.gov.co/d/xknx-agu2) de la Alcaldía de Barranquilla y [paraderos del sistema](https://www.datos.gov.co/d/hxy3-94yh) de Transmetro. Coordenadas proyectadas, agrupadas y vinculadas a la red de OpenStreetMap. Los emplazamientos del mobiliario y la temporización en la simulación son aproximados.

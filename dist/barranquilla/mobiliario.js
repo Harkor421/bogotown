@@ -1,3 +1,4 @@
+import {semaforos} from './transito.js'
 import {andenesRotos,tramoRoto} from './andenesRotos.js'
 import {drenajes} from './drenajes.js'
 import {fisuras} from './fisuras.js'
@@ -241,7 +242,7 @@ function carteles(){
 }
 
 // Índice de obstáculos en subceldas de 16 m. Solo se consulta al construir una celda.
-function limites(red,i,j,lista,calles){
+export function limites(red,i,j,lista,calles){
  const X=i*256,Z=j*256,cuadros=Array.from({length:256},()=>[])
  const colocar=(x,z,u,v,o)=>{
   const a=max(0,floor((x-X)/16)),b=min(15,floor((u-X)/16))
@@ -332,6 +333,7 @@ export function mobiliario(red){
    vec3 tono=vColor.r>.9?(vColor.g>.4?vec3(1.,.59,.02):vec3(1.,.045,.017)):vec3(.035,1.,.27);
    bool activo=fase<11.?vColor.r<.9:(fase<13.?vColor.r>.9&&vColor.g>.4:vColor.r>.9&&vColor.g<.4);
    diffuseColor.rgb=tono*(activo?1.6:.083);
+   if(vColor.r>.12 && vColor.r<.38)diffuseColor.rgb=vec3(1.,.5,.018)*(fract(ciclo)<.47?1.65:.05);
   `)
  }
  const especies={palma:palma(),arbol:arbol(),jardin:vivero()}
@@ -446,22 +448,6 @@ export function mobiliario(red){
    placas.cuadro([L,y,A],[R,y,B],[R,y+h,B],[L,y+h,A],0xffffff,U+.002,V+.003,U+(destino?.5:.25)-.002,V+.497)
    sombra(x,z,1.62,1.23,.104)
   }
-  function semaforo(x,z,s){
-   if(!reservar(x,z,1.95,.47))return
-   const {dx,dz}=s,ux=dz,uz=-dx
-   m.barra(x,0,z,x,5.45,z,.118,.089,0x484d4d)
-   m.barra(x,5.36,z,x+ux*3.46,5.36,z+uz*3.46,.085,.072,0x464e52)
-   const xx=x+ux*3.11,zz=z+uz*3.11
-   m.caja(xx,4.56,zz,.52,1.36,.31,0x282f32,ux,uz)
-   m.caja(xx-dx*.16,4.58,zz-dz*.16,.46,1.32,.036,0x14181a,ux,uz)
-   const eje=abs(dx)<abs(dz)?0:255
-   for(let q=0;q<3;q++){
-    const y=5.69-.44*q,color=[0xff0000,0xffcf00,0x00ff00][q]+eje
-    m.caja(xx-dx*.27,y+.174,zz-dz*.27,.39,.027,.255,0x353a39,ux,uz)
-    senales.barra(xx-dx*.209,y,zz-dz*.209,xx-dx*.234,y,zz-dz*.234,.157,.001,color,10)
-   }
-   sombra(x,z,1.34,1.34,.111)
-  }
   // Aceras de losetas y bordillos. Dejar pasos libres en las intersecciones.
   function anden(s,lado){
    const {a,dx,dz,l}=s,ux=-dz*lado,uz=dx*lado,an=s.an*.5
@@ -515,17 +501,7 @@ export function mobiliario(red){
    }
   }
   // Emplazamientos registrados de semáforos y árboles.
-  for(const [tipo,x,z] of puntos)if(tipo==='luz'){
-   const c=red.cerca(x,z,2,15)
-   if(c){
-    const s=c.s,d=s.an*.5+1
-    for(const v of [7,10,4,0,14]){
-     const n=usados.length
-     semaforo(c.x-s.dx*v-s.dz*d,c.z-s.dz*v+s.dx*d,s)
-     if(usados.length>n)break
-    }
-   }
-  }
+  semaforos(k,red,libre,reservar,m,senales,sombra)
   const placasBus=lote()
   paraderos(k,red,libre,reservar,m,placasBus,sombra)
   for(const [tipo,x,z] of puntos)if(tipo==='arbol')plantar(x,z,tipoPalma(x,z,r()<.62),1)

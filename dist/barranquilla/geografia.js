@@ -1,3 +1,4 @@
+import {prepararTransito} from './transito.js'
 import {prepararNorte} from './norte.js'
 import {prepararSectores} from './sectores.js'
 import {clasificarRestricciones,paraAuto,paraPeaton} from './restricciones.js'
@@ -392,5 +393,6 @@ export async function cargar(avance){
  }
  prepararSectores(red,await archivo('sectores'))
  prepararNorte(red,lotes)
+ prepararTransito(red)
  avance(80);return red
 }

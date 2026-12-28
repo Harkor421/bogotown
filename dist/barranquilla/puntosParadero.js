@@ -1,6 +1,6 @@
 // © colaboradores de OpenStreetMap, ODbL. Corte 26/12/2026. Coordenadas X,Z en decímetros.
 // Nodo, X, Z, marquesina (1) + banco (2) + papelera (4), nombre, referencia.
-export const paradas=[
+export const paradasOSM=[
 [619401364,-2904,31696,0,"Parada A7-4","18"],
 [619667015,-3786,34768,0,"Parada A7-4","31"],
 [1186028281,-986,34949,0,"Parada A7-4","30"],
@@ -937,3 +937,7 @@ export const tiposHoja=[
 [14509041170,-28369,-42472,0],
 [14521934345,30749,33601,0]
 ]
+
+// Las adiciones llevan ID negativo para distinguirlas de los nodos de OSM.
+import {adicionales} from './transitoDatos.js'
+export const paradas=paradasOSM.concat(adicionales)

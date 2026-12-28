@@ -1,6 +1,10 @@
 // Referencias de equipamiento en PARADEROS.md. Sin dependencia de geografía o de la red.
 import {paradas,tiposHoja} from './puntosParadero.js'
 const {abs,cos,floor,hypot,max,min,round,sin,PI}=Math
+// Conservar una sola textura de 2048² en móviles. Ajustar celdas al número de
+// paraderos consolidados y dejar la última exclusivamente para el pictograma.
+const columnas=Math.ceil(Math.sqrt((paradas.length+1)*.5))
+const filas=columnas*2,icono=filas*columnas-1
 const arboles=new Map(tiposHoja.map(([,x,z,p])=>[x*1e6+z,!!p]))
 export const tipoPalma=(x,z,alternativa)=>arboles.get(round(x*10)*1e6+round(z*10))??alternativa
 const porCelda=new Map()
@@ -15,9 +19,11 @@ for(const [i,[,x,z]] of paradas.entries()){
 export function rotulosParada(g){
  g.canvas.width=2048;g.canvas.height=2048
  g.fillStyle='#fffef9';g.fillRect(0,0,2048,2048)
+ g.save()
+ g.scale(2048/(128*columnas),2048/(64*filas))
  g.textBaseline='middle';g.textAlign='center'
  for(const [i,[,,,,nombre,ref]] of paradas.entries()){
-  const x=i%16*128,y=floor(i/16)*64
+  const x=i%columnas*128,y=floor(i/columnas)*64
   const nom=nombre.replace(/^Parada +/i,'')||'Paradero'
   const n=nom.length>17?nom.lastIndexOf(' ',Math.ceil(nom.length/2)+4):-1
   const lineas=n>0?[nom.slice(0,n),nom.slice(n+1)]:[nom]
@@ -36,7 +42,7 @@ export function rotulosParada(g){
  }
  // La última celda reúne el pictograma. Márgenes para los niveles de mipmap.
  g.save()
- g.translate(1920,1984);g.scale(2,1)
+ g.translate(128*(columnas-1),64*(filas-1));g.scale(2,1)
  g.fillStyle='#105bb8';g.fillRect(0,0,64,64)
  g.fillStyle='#ffffff';g.fillRect(3,3,58,58)
  g.fillStyle='#105bb8';g.fillRect(4,4,56,56)
@@ -47,6 +53,7 @@ export function rotulosParada(g){
  for(const x of [16,44])for(const [r,c]of [[4.8,'#105bb8'],[3.9,'white'],[2,'#105bb8']]){
   g.fillStyle=c;g.beginPath();g.arc(x,39,r,0,2*PI);g.fill()
  }
+ g.restore()
  g.restore()
  return g
 }
@@ -93,14 +100,14 @@ export function paraderos(k,red,libre,reservar,m,placas,sombra,informar){
   const poste=f&3?-.84*a:0,frente=f&3?-.36*r:f&4?-.056:0
   // Placa paralela a la sección de la calle, visible desde el bus.
   function aviso(index,y,l,h){
-   const U=(index%16)/16,V=1-(floor(index/16)+1)/32
+   const U=(index%columnas)/columnas,V=1-(floor(index/columnas)+1)/filas
    caja(poste-.054,y,frente,.043,h,l,metal)
    const esquinas=[[-1,0],[1,0],[1,1],[-1,1]].map(([s,t])=>punto(poste-.08,y+h*t,frente+s*l/2))
-   placas.cuadro(...esquinas,0xffffff,U+.0007,V+.0006,U+1/16-.0007,V+1/32-.0006)
+   placas.cuadro(...esquinas,0xffffff,U+.0007,V+.0006,U+1/columnas-.0007,V+1/filas-.0006)
   }
   caja(poste,0,frente,.069,2.41,.068,metal)
   caja(poste,.074,frente,.16,.09,.16,gris)
-  aviso(511,1.88,.604,.604)
+  aviso(icono,1.88,.604,.604)
   aviso(i,1.565,.595,.29)
   if(f&1){
    // Faldón curvo de lámina translúcida sobre dos soportes posteriores.

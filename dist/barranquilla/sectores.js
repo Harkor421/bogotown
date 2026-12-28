@@ -117,7 +117,7 @@ function garita(d,q){
  d.orientar()
 }
 function equipar(d,q){
- if(q.parque===405245838)return
+ if(q.parque>=405245834&&q.parque<=405245838)return
  if(q.propio){decorarParque(q.parque,d);return}
  const [x,z]=[q.x,q.z]
  for(const [tipo,deporte,u,v,w,h,a] of q.objetos){

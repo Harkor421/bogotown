@@ -72,7 +72,7 @@ export function mapa(red,p,viajar,marcar){
  for(const [nombre,u,v,osm,calle,numero] of [...barrios,...red.base.sitios]){
   if(!nombre||contornos.has(osm))continue
   // Ya existen en el directorio del interior, con número de local.
-  if([-7610890178,-7610890177,-7660025859,-7600899418,-11393491573,-6516856847].includes(osm))continue
+  if([405245842,-7610890178,-7610890177,-7660025859,-7600899418,-11393491573,-6516856847].includes(osm))continue
   const q=porOsm.get(osm)||{x:u*.1,z:v*.1,n:nombre,dir:[calle,numero].filter(Boolean).join(' '),osm}
   if(q.id&&enRuta.has(q.id))continue
   const nombreNormal=norm(q.n)
