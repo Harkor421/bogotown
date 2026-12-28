@@ -1,3 +1,4 @@
+import {nivelarPistas} from './pistasRaquetas.js'
 // Metros relativos al datum vertical del modelo, independientes de las alturas
 // locales de edificios, saltos, tableros y plantas. Ver relieve/RELIEVE.md.
 const {floor,max,min,sin,cos,atan}=Math
@@ -13,6 +14,7 @@ export function instalarTerreno(d){
  franjas.clear();terrazas.clear()
  if(d.terrazas)prepararTerrazas(d.terrazas)
  if(d.firenze)prepararTerrazas(d.firenze)
+ if(d.x< -3400&&d.z< -1650&&d.x+d.ancho*32> -3170&&d.z+d.filas*32> -1480)prepararTerrazas(nivelarPistas(cota))
 }
 export const hayTerreno=()=>!!datos
 export function limitesTerreno(){

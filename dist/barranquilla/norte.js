@@ -1,3 +1,6 @@
+import {buenaMas} from './buenaMas.js'
+import {rioMas} from './rioMas.js'
+import {villaMas} from './villaMas.js'
 import {rioResidencias} from './rioResidencias.js'
 import {buenaComercio} from './buenaComercio.js'
 import {villaResidencias} from './villaResidencias.js'
@@ -114,7 +117,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255

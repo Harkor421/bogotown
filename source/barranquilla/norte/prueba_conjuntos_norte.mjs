@@ -31,6 +31,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'buena-raquetas':3,'villa-sunset-view':1,'riomar-gaia-58':1,'riomar-vitra-57':1,
  'riomar-sol-64b':6, 'riomar-64c-91a':2, 'buena-homecenter':1, 'buena-constructor':1, 'villa-bio-banus':1, 'villa-stilo-k47':1, 'villa-bijao':1,
  'buena-palm-avenue':2, 'villa-altos':18,
  'buena-vizcaya':36, 'buena-alameda-casas':60, 'buena-la-castellana':20,

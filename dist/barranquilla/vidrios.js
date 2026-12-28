@@ -24,7 +24,8 @@ export function acabadoLocal(material,soloVidrio=false){
     vec3 tinta=instanceColor;
     bool pano=tinta.b>tinta.r*1.22 && tinta.b>tinta.g*.93 && tinta.b>.045 && tinta.g>tinta.b*.31 && min(tam.x,tam.z)<.55 && tam.y>.37 && max(tam.x,tam.z)>.41;
     bool ladrillo=tinta.r>tinta.g*1.92 && tinta.r<.66 && tinta.g>tinta.b*1.18 && tam.y>.36;
-    frenteClase=pano?1.:(ladrillo?2.:0.);
+    bool madera=ladrillo&&min(tam.x,tam.z)<.235&&max(tam.x,tam.z)<2.75&&tam.y>1.45&&tam.y<3.4&&tinta.r<.31;
+    frenteClase=pano?1.:(madera?3.:(ladrillo?2.:0.));
    #endif
    frentePos=(modelMatrix*pf).xyz;
    frenteNormal=normalize(mat3(modelMatrix)*nf);
@@ -96,6 +97,12 @@ export function acabadoLocal(material,soloVidrio=false){
      vidrio*=1.-.52*queda*(1.-smoothstep(.001,.096,cantoF));
      vidrio+=vec3(.057,.068,.073)*queda*(1.-smoothstep(.003,.016,cantoF));
      outgoingLight=vidrio;
+    }else if(frenteClase>2.5){
+     float veteado=locF.x+.007*sin(locF.y*5.63)+.004*sin(locF.y*1.12+locF.x*9.07);
+     float juntaM=abs(fract((locF.y+.5*tamF.y)*5.57)-.5);
+     float ranura=smoothstep(.456,.48,juntaM);
+     float vetaM=.39*sin(veteado*93.)+.57*cos(veteado*213.)+.41*cos(57.*veteado);
+     outgoingLight*=1.+nitido*(.081*vetaM+.063*ruidoF-.27*ranura);
     }else if(frenteClase>1.5){
      vec2 bal=perfil*vec2(3.68,10.8);
      bal.x+=.5*mod(floor(bal.y),2.);

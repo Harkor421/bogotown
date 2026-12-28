@@ -208,9 +208,9 @@ function torre(id,n,dir,fuente,residenciaPropia,[u,v,angulo],[lado,distancia,ele
 }
 export const villaResidencias=[
  torre('bio-banus','Bio Banús','Carrera 47 #102-80',foto47,1001167148,
-  [-3999,-1110.5,-.499],[4,43,-.307],banus),
+  [-3999,-1110.5,-.499],[2,31,-.375],banus),
  torre('stilo-k47','Stilo K47','Carrera 47 #102-58',foto47,1001167147,
-  [-3967.1,-1094.7,-.509],[-6,36,-.241],stilo,'Vista desde la carrera 47'),
+  [-3967.1,-1094.7,-.509],[-4,29,-.269],stilo,'Vista desde la carrera 47'),
  torre('bijao','Bijao','Calle 101B #50-50',
   'https://www.waze.com/es/live-map/directions/bijao-edificio-calle-101-b-50-50-barranquilla?to=place.w.186908782.1868891213.15897185',
   1002707834,[-3608.8,-1348.3,-2.046],[1,21,-.197],bijao,'Acceso y jardinera')

@@ -1,3 +1,4 @@
+import {pintarRaquetas} from './buenaMas.js'
 import {dentroPlaza} from './plazaParque.js'
 // El plano de un parque, la geometría de sus objetos y la ruta al acceso
 // son capas independientes. No convertir el centroide en un destino de carro.
@@ -118,6 +119,7 @@ function garita(d,q){
  d.orientar()
 }
 function equipar(d,q){
+ if(q.parque===405245846)return
  if(q.parque>=405245832&&q.parque<=405245838||q.parque===1155645882||q.parque===1301851298)return
  if(q.propio){decorarParque(q.parque,d);return}
  const [x,z]=[q.x,q.z]
@@ -288,6 +290,7 @@ export function prepararSectores(red,datos){
     g.strokeStyle='#cfb285';g.lineWidth=2.72;g.stroke()
     g.strokeStyle='#ead2ab';g.lineWidth=2.23;g.stroke()
    }
+   if(q.parque===405245846)pintarRaquetas(g,q.objetos)
    g.restore()
   }
  }

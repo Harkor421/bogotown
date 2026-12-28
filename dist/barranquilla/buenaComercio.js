@@ -78,7 +78,7 @@ function dibujarNave(d,patio){
  for(let i=0;i<11;i++){
   const z=-(i+.5)*prof/11
   if(patio){
-   c(borde-.105,altura-10.51,z,.175,7.57,prof/11+.016,0x273142)
+   c(borde-.105,altura-10.51,z,.175,7.57,prof/11+.016,0x252d36)
    c(borde-.21,altura-10.59,z,.239,7.8,.221,acero)
    if(d.detalle)for(let j=0;j<7;j++)c(borde-.219,altura-6.98-j*1.12,z,.079,.066,prof/11,0x64737c)
   }else c(borde+lado*.133,(altura-13)/2,z,.304,altura+13.45,.307,0xb8b4a8)
@@ -91,7 +91,7 @@ function dibujarNave(d,patio){
   const u=u0+(i+.5)*ancho
   const y=nivel(u),entrada=patio?i===1:Math.abs(u-frente)<17
   const bajo=patio?altura-6.55:entrada?pie+4.42:Math.min(altura-4.15,y+4.85)
-  caja(u-ancho*.5,u+ancho*.5,-.148,.002,-13,bajo,patio?0x293346:entrada?cristal:0xbbb6a8)
+  caja(u-ancho*.5,u+ancho*.5,-.148,.002,-13,bajo,patio?0x272e37:entrada?cristal:0xbbb6a8)
   caja(u-ancho*.5,u+ancho*.5,-.166,.346,bajo,altura+.38,color)
   c(u,bajo-.043,.181,ancho,.131,.466,plata)
   if(!d.detalle)continue
@@ -126,7 +126,7 @@ function dibujarNave(d,patio){
   d.panel(-58.81,centro,-12.61,-Math.PI/2,20.92,4.47,'baq-constructor',g=>rotulo(g,true))
   // Cortina de la nave y hueco de acceso desde la calle de servicio.
   const u=-48.74,y=nivel(u)
-  c(u,y+2.65,.076,6.25,5.78,.164,0x273443)
+  c(u,y+2.65,.076,6.25,5.78,.164,0x262c35)
   c(u,y+5.43,.212,6.92,.435,.466,acero)
   for(const j of [-1,1]){
    c(u+j*3.185,y+2.1,.19,.24,6.441,.332,plata)
