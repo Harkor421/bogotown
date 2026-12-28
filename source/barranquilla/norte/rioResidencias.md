@@ -1,0 +1,24 @@
+# Dos recorridos residenciales en Altos de Riomar
+
+## Puerta del Sol y la carrera 64B
+
+El destino `riomar-sol-64b` mira desde la carrera 64 al frente de los bloques del costado de la 64B. Se conserva la visita a la portería desde `riomar-puerta-sol` y el detalle de la piscina de [la primera etapa del modelo](rioDos.md). La cámara nueva parte de una vía pública.
+
+- El [perímetro en OpenStreetMap](https://www.openstreetmap.org/way/1342572767) comprende los cuerpos de ambos lados. El [registro de la carrera 64B #94-39](https://valortotal.com.co/edificio/barranquilla/carrera-64b-94-39) distingue los bloques A y B, con cuatro plantas y apartamentos de unos 75 m². El registro de [Puerta del Sol](https://valortotal.com.co/edificio/barranquilla/conjunto-residencial-puerta-del-sol) usa una dirección diferente para el otro grupo de edificios, también de 1985. La correspondencia exacta de cada letra con cada volumen queda por verificar.
+- La [planta recortada 1342572763](https://www.openstreetmap.org/way/1342572763) tiene 62 vértices, varios salientes y dos entrantes principales. Se tomaron sus esquinas relativas al centro y se ajustaron a ejes ortogonales para construir el cuerpo con franjas de profundidad variable. Se usaron cuatro pisos de 3,12 m, en lugar de los 8 m que proponía el juego al carecer de altura registrada para esa planta. Las otras tres piezas [674419849](https://www.openstreetmap.org/way/674419849), [674419850](https://www.openstreetmap.org/way/674419850) y [674419851](https://www.openstreetmap.org/way/674419851) conservan los cuatro niveles de la cartografía.
+- La [foto de la sala](https://cdn2.infocasas.com.uy/repo/img/69ea9ebc2bfb1_infocdn__yjow7mrpvmunk7an9slknkmghihxhjj33tp1ptobjpg.jpg) de la [galería del conjunto](https://co.inmuebles.eu.org/propiedad/2849566-apartamento-en-venta-en-altos-de-riomar-barranquilla) permite apreciar el antepecho claro, la carpintería oscura, el travesaño inferior y los paneles de cortina. La [foto de la cocina](https://cdn2.infocasas.com.uy/repo/img/69ea9ebe1dae6_infocdn__7it5kkadqsfsn1xf6linozbtcia5bqxikxfemyl2jpg.jpg) muestra un perfil vertical con antepecho más alto. La separación, los anchos y la asignación de ambos tipos de ventana son estimaciones. La [vista de otro patio en el sector](https://cdn2.infocasas.com.uy/repo/img/685b0ee3e322f_infocdn__1027-19-99913922jpeg.jpeg) orienta la gama de colores cálidos, las molduras y las palmas. No se identifica en ella esta etapa.
+- La [huella 1342572766](https://www.openstreetmap.org/way/1342572766) próxima a la piscina y la franja de catastro 41109 se interpretan como pabellón y cubierta de estacionamiento por sus proporciones, altura y posición. Son hipótesis, al igual que los remates, la vegetación y los acabados exteriores.
+
+## Carrera 64C con calle 91A
+
+El destino `riomar-64c-91a` conserva el punto de acceso del [contorno 1241500956](https://www.openstreetmap.org/way/1241500956). El mapa usa el nombre Jardines de Tivoli tanto [en esta esquina](https://mapcarta.com/es/W1241500956) como [en otro terreno próximo a la calle 97](https://mapcarta.com/es/W696278173). El segundo queda fuera de este trabajo. Se identifica la visita por cruce de calles para evitar confundir ambos conjuntos.
+
+Las huellas [674095615](https://www.openstreetmap.org/way/674095615) y [674095616](https://www.openstreetmap.org/way/674095616) miden unos 63 y 53 m de largo. Se conservaron los ejes de ambas, el retranqueo de la planta occidental y la abertura de la reja sobre la carrera 64C. Las cubiertas escalonadas siguen el desnivel de la calle. Se dibujan diez módulos y ocho módulos enfrentados. El número de viviendas, las divisiones y los dos pisos estimados a partir de la altura de 6 m del juego quedan pendientes de confirmación.
+
+La [galería de una casa en Altos de Riomar](https://www.fincaraiz.com.co/casa-en-venta-en-altos-de-riomar-barranquilla/193042707) ofrece una [vista exterior](https://cdn2.infocasas.com.uy/repo/img/6930fd92d6e20_infocdn__gr713252020251029125410jpeg.jpeg) con canes oscuros en diagonal, teja arcilla, balcón remetido, barrotes negros, portón de madera con casetones y piso terracota. La referencia se adapta al frente disponible en cada tramo. La portería, el color y las fachadas se indican como **Referencia del sector**. Falta una foto confirmada del cruce.
+
+## Validación
+
+Las ocho plantas del juego se identificaron una a una dentro de su polígono. Las dos cámaras están sobre la calzada y libres de colisiones a pie. Se verificaron las matrices y los colores en ambos niveles de detalle y se lanzaron cuatro rayos desde cada cámara hacia el modelo. Estas comprobaciones son geométricas. Las fotos sirven solo para consulta y no se distribuyen como recursos del juego.
+
+Cartografía de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) y de la capa de catastro incorporada en la distribución.

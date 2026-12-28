@@ -68,4 +68,11 @@ La ficha de un conjunto con vías interiores incluye un enlace con la cantidad d
 
 Se corrigió la ubicación de los accesos de [Brizo y Toledo](buenaFotos.md). La capa de [Altos de Bonavista](buenaDos.md) añade tres torres y una entrada distinta de la de Brizo a lo largo del mismo borde de la calle 99. El [Movich Buró 51 y Carulla](rioCalle.md) se ven desde Altos de Riomar. Sus dos huellas están en Altos del Limón, fuera de los cuatro polígonos del inventario.
 
-La comprobación del 28 de diciembre de 2026 dio 482 huellas asociadas a modelos entre las 2.001 del inventario. De ellas, 433 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.
+La comprobación del 28 de diciembre de 2026 dio 495 huellas asociadas a modelos entre las 2.001 del inventario. De ellas, 444 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.
+
+## Fachadas, alturas y profundidad
+
+- En [Villa Santos](villaResidencias.md) se distinguen Bio Banús y Stilo K47 desde la carrera 47 y la entrada de Bijao desde la calle 101B. El [registro de Latitud](https://valortotal.com.co/edificio/barranquilla/edificio-latitud-edificio) permite corregir las cinco plantas de la calle 102 #50-75. La altura entre pisos es una estimación. La fachada de Latitud sigue pendiente de foto.
+- En [Altos de Riomar](rioResidencias.md) se incorporan los otros bloques de Puerta del Sol y el acceso de la carrera 64C con calle 91A. En Buenavista se separan [Homecenter y Patio Constructor](buenaComercio.md) y se revisa [la fuente de Vizcaya](conjuntos99.md).
+- El filtro **Relieve automático** muestra únicamente las 731 huellas que al acercarse generaron geometría adicional sin un modelo del sitio. El programa parte del muro de la cartografía y recorta las jambas y alféizares de los ventanales siguiendo la textura existente. El vidrio simula cambios de perspectiva. Ese detalle visual es estimado y no suma fachadas verificadas. La malla lejana conserva la misma cantidad de triángulos.
+- `node source/barranquilla/norte/prueba_vanos.mjs` compara cada lote con y sin relieve y revisa que no falte superficie en los alzados. Tras cambiar los edificios, `node source/barranquilla/norte/prueba_vanos.mjs --actualizar` regenera la lista para el catálogo.

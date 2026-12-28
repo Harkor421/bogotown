@@ -17,3 +17,7 @@ La selección contiene 60 plantas estrechas, 20 con tres pisos registrados y 40 
 ## Comprobación
 
 Ejecutar `node source/barranquilla/norte/prueba_conjuntos_norte.mjs` desde la raíz. Se verifican anclajes, orientación de las vistas, geometría de ambas distancias y visibilidad de las placas. La prueba no mide la fidelidad fotográfica.
+
+## Vista de la fuente
+
+El enlace `buena-vizcaya-fuente` se sitúa entre la calle y la portería. La misma [foto de la entrada](https://rossanaulloque.com/propiedad/9285013) permitió separar los dos planos de la jardinera, el borde curvo de piedra, los escalones centrales, las dos tazas de la fuente, los grupos de flores y el muro con juntas a la derecha. La ventana corta entre las casas y los tres arcos en el segundo piso siguen las proporciones visibles. Se aplicó el mismo ritmo al lado opuesto por simetría, a falta de una toma de ese costado. La cámara está en el juego, sin calibración fotogramétrica. El ancho de los paños, el desnivel del andén y la longitud de la jardinera siguen siendo aproximados.

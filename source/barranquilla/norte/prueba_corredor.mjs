@@ -14,9 +14,16 @@ globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(f=>f.endsWith('.
 instalarTerreno(await archivo('terreno'))
 const red=await cargar(()=>{})
 delete globalThis.BAQ_DATOS
-// El atlas solo necesita estas operaciones. Ningún píxel se compara con una foto.
-globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})}
-
+// La prueba del hotel incluye los paneles de los demás edificios de la celda.
+function lienzo(){
+ const c={width:256,height:256},grad={addColorStop(){}}
+ const g=new Proxy({canvas:c,createLinearGradient:()=>grad,createRadialGradient:()=>grad,
+  createPattern:()=>grad,measureText:t=>({width:String(t).length*10}),
+  createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(a,b)=>a[b]??(()=>{})})
+ c.getContext=()=>g
+ return c
+}
+globalThis.document={createElement:lienzo}
 const q=red.norte.get('dann-carlton'),k=clave(q.x,q.z)
 assert.equal(q.dibujar,corredor[0].dibujar)
 assert.equal(k,-12006)

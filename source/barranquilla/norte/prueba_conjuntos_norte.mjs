@@ -31,12 +31,16 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-sol-64b':6, 'riomar-64c-91a':2, 'buena-homecenter':1, 'buena-constructor':1, 'villa-bio-banus':1, 'villa-stilo-k47':1, 'villa-bijao':1,
  'buena-palm-avenue':2, 'villa-altos':18,
  'buena-vizcaya':36, 'buena-alameda-casas':60, 'buena-la-castellana':20,
  'villa-santoral':44, 'villa-castelo':26,
  'villa-petropolis':14,'villa-rincon-parque':9,
  'villa-castilla-vieja':12,'buena-santillana':2,'villa-107-49e':9
 }
+const portal=red.norte.get('buena-vizcaya-fuente')
+assert.ok(portal&&!red.sectores.bloqueo(portal.x,portal.z,.51,0,'pie'))
+assert.ok(red.sectores.bloqueo(-3379.609,-1387.631,.25,0,'pie'))
 const grupos=new Map(),rio=[]
 for(const m of red.manzanas.values()){
  if(!m.casaRio&&m.i< -23)continue

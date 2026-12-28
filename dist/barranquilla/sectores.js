@@ -184,6 +184,7 @@ export function prepararSectores(red,datos){
  // Tramos de cerramiento incluidos en las porterías dibujadas a mano.
  // Los portones siguen siendo privados y conservan el límite de colisión.
  const frentesDobles=new Map([
+  [1001167148,[-28,19]],[1001167147,[-12,12]],
   [490951148,[-3,12.5]],[666393505,[-10.05,8.9]],[1159069170,[-11.63,8.9]],
   [732229805,[-3.15,9.09]],[732229806,[-4.56,8.2]],[670850177,[-6.98,4.04]],
   [677562762,[-9.48,3.81]],[1001167144,[-3.83,8.15]],[697896845,[-6.94,4.02]]
@@ -212,6 +213,8 @@ export function prepararSectores(red,datos){
      const frente=dist<24
      const s={x:x+b*u,z:z+b*v,X:x+(b+1)*u,Z:z+(b+1)*v,h,frente,malla:tipo==='fence'||grado===2||frente}
      indice(limites,s,[s.x,s.z,s.X,s.Z],2.4)
+     // El acceso de Bijao cruza la esquina en diagonal.
+     if(osm===1002707834&&(m+3608.8)*-.889+(f+1348.3)*-.457>10.9)continue
      const tramo=frentesDobles.get(osm)
      if(tramo){
       const eje=dx*cos(e.a)-dz*sin(e.a)

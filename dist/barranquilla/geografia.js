@@ -105,6 +105,8 @@ function despejar(b,calles){
  }
 }
 // Sustituciones por plantas municipales. Incluye las seis piezas de la Aduana.
+// Niveles documentados en norte/villaResidencias.md y rioResidencias.md.
+const pisosCorregidos=new Map([[1342572763,4],[1002707833,5],[676318915,16],[677170753,7]])
 const sustituidos=new Set([706814153,1002762012,676847544,
  111665901,111665904,681681888,681681889,709853580,782270178,782270179,782270180])
 export function lotes(m,lejos=false,silueta=false){
@@ -119,7 +121,7 @@ export function lotes(m,lejos=false,silueta=false){
   }
   const volumen=lejos&&m.volumenesNorte?.get(osm)
   const perfil=volumen?undefined:m.perfiles?.[osm]||m.cuerpos?.[osm]
-  const ficha=m.fichas?.[osm],pisos=ficha?.pisos||m.pisos?.[osm]||m.bajos?.[osm]||m.unidades?.[osm]||m.nucleo?.[osm]||perfil?.[0]||m.pisosMiramar?.[osm]||pisosDelConjunto(osm)||m.pisosMargen?.[osm]||m.pisosAltos?.[osm],local=esLocal(osm)
+  const ficha=m.fichas?.[osm],pisos=pisosCorregidos.get(osm)||ficha?.pisos||m.pisos?.[osm]||m.bajos?.[osm]||m.unidades?.[osm]||m.nucleo?.[osm]||perfil?.[0]||m.pisosMiramar?.[osm]||pisosDelConjunto(osm)||m.pisosMargen?.[osm]||m.pisosAltos?.[osm],local=esLocal(osm)
   const h=volumen?volumen[0]:osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
   if(lejos&&h<12&&d.getUint16(k+4,true)<210)continue
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
@@ -187,10 +189,14 @@ export function lotes(m,lejos=false,silueta=false){
  }
  if(m.singulares)lista.push(...m.singulares)
  if(m.laderas)for(const original of m.laderas){const b={...original};apoyoMiramar(b);lista.push(b)}
- // Selección por polígono POT y uso. Se excluyen edificios con nombre y
- // predios de conjuntos, que tienen su propia referencia en el recorrido.
- if(!lejos&&!silueta&&m.casaRio)for(const b of lista){
-  if(b.tipo==='casa'&&b.huella&&!b.ficha?.nombre&&!b.sucursal&&m.casaRio(b.x,b.z))b.casaRiomar=true
+ // Los vanos se modelan en la fachada principal dentro del POT norte.
+ // Las casas especiales de Riomar excluyen los predios de conjuntos.
+ if(!lejos&&!silueta&&m.barrioNorte)for(const b of lista){
+  if(!b.huella||b.ficha?.nombre||b.sucursal||b.censo)continue
+  const barrio=m.barrioNorte(b.x,b.z)
+  if(!barrio)continue
+  if(b.tipo==='torre'||b.tipo==='edificio'||b.tipo==='casa')b.relieveNorte=true
+  if(b.tipo==='casa'&&m.casaRio?.(b.x,b.z))b.casaRiomar=true
  }
  return lista
 }
@@ -381,6 +387,10 @@ export async function cargar(avance){
   return copia
  })
  red.residencias=prepararResidencias(red,vistas)
+ for(const q of red.residencias.values()){
+  if(q.n==='Mykonos'&&q.dir==='Carrera 49C #99-96')q.dir='Carrera 49C #99-106'
+  if(q.n==='Unided Residencial Bahamas')q.n='Unidad Residencial Bahamas'
+ }
  // Cinco cruces revisados por domicilio, unicidad y orientación a la vía.
  // Mantener la base original separada y no sustituir un nombre de OSM.
  const frentes=new Map()
@@ -399,9 +409,11 @@ export async function cargar(avance){
  const materiales={osm:new Map(),catastro:new Map()}
  for(const fuente of ['osm','catastro'])for(const r of acabados?.[fuente]||[])materiales[fuente].set(r[0],r)
  aplicarCalificaciones(materiales,base.fichas)
+ const barrioNorte=indiceBarrios((base.pot||[]).filter(([n])=>['Riomar','Altos De Riomar','Villa Santos','Buenavista'].includes(n)))
  const poligonosRio=indiceBarrios((base.pot||[]).filter(([n])=>n==='Riomar'||n==='Altos De Riomar'))
  const casaRio=(x,z)=>!!poligonosRio(x,z)&&!red.sectores?.en(x,z)?.residencia
  for(const [k,m] of manzanas){
+  if(m.i>=-21&&m.i<=1&&m.j>=-15&&m.j<=1)m.barrioNorte=barrioNorte
   if(m.i>=-17&&m.i<=1&&m.j>=-13&&m.j<=1)m.casaRio=casaRio
   m.calles=red.calles.get(k);m.fichas=base.fichas;m.pisos=pisos;m.bajos=bajos;m.unidades=unidades;m.perfiles=perfiles;m.materiales=materiales;m.frentes=frentes;m.accesos=red.accesos
   m.sucursalesCalle=red.sucursalesCalle

@@ -2,6 +2,9 @@
 // de sus anclajes. Se miden en el modelo de calle, no son datos de catastro.
 // El cambio de celda conserva la misma altura y la silueta de cada plaza.
 export const volumenesNorte={
+ 'villa-bio-banus':[[49.25,0xcebda7]],
+ 'villa-stilo-k47':[[19.5,0xf1eee4]],
+ 'villa-bijao':[[22.4,0xf3efe6]],
  'buena-bonavista':[[53.04,0xf3f5ef],[53.04,0xf3f5ef],[53.04,0xf3f5ef]],
  'buena-santillana':[[55.8,0xecc384],[55.8,0xecc384]],
  'buena-palm-avenue':[[66.08,0xd18a65],[66.08,0xd18a65]],

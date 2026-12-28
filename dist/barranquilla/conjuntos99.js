@@ -103,6 +103,30 @@ const {PI,cos,sin}=Math
 const marfil=0xfff6e6,arena=0xd6b183,sombra=0x58493b,teja=0xb65c3c,barro=0x904329,hojas=0x577439
 const cristal=[0x396568,0x4b777e,0x42696f,0x65878a,0x537178]
 const caja=d=>(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)
+// La fachada de calle de la casa junto a la portería se ve de frente
+// desde el exterior. Conservamos el giro de la casa y el acceso por dentro.
+function calleVizcaya(d,w,f,vidrio){
+ const b=caja(d),l=w*.5,v=-f*.5
+ for(const u of [-.318,0,.318]){
+  const m=u*w,an=.224*w
+  d.ventanaArco(m,4.64,v,an+.228,2.136,.208,marfil,PI)
+  d.ventanaArco(m,4.64,v-.115,an,1.921,.082,vidrio,PI)
+  if(!d.detalle)continue
+  b(m,3.666,v-.128,an+.328,.102,.314,marfil)
+  for(let j=-1;j<=1;j++)b(m+j*an/4,4.619,v-.169,.049,1.867-Math.abs(j)*.069,.057,marfil)
+  b(m,5.246,v-.17,an,.051,.056,marfil)
+  b(m,4.366,v-.17,an,.043,.054,marfil)
+ }
+ for(const s of [-1,1]){
+  if(d.detalle)for(let i=0;i<7;i++)b(s*(l-.271),3.38+i*.408,v-.047,i%2?.403:.54,.372,.168,marfil)
+ }
+ if(!d.detalle)return
+ // Vigas sobre el alero y bocas de las tejas hacia la calle.
+ for(let i=-29;i<=29;i++){
+  const u=i*(w+.438)/58
+  d.viga(u,6.355,v-.388,u,6.44,v+.086,.078,i%5?0xac5d40:0x884932)
+ }
+}
 function casona(d,[x,z,a,w,f,id]){
  d.orientar(x,z,a)
  const b=caja(d),l=w*.5,v=f*.5,vidrio=cristal[id%5]
@@ -127,8 +151,10 @@ function casona(d,[x,z,a,w,f,id]){
   for(const y of [4.41,5.29])b(m,y,v+.18,an,.053,.055,marfil)
  }
  b(w*.276,1.65,v,.216*w,1.82,.12,vidrio)
+ const daALaCalle=id===677169762||id===677169763
+ if(daALaCalle)calleVizcaya(d,w,f,vidrio)
  for(const y of [1.67,4.72]){
-  for(const u of [-.26,.244])b(w*u,y,-v,w*.19,1.65,.08,vidrio)
+  if(!daALaCalle||y<2)for(const u of [-.26,.244])b(w*u,y,-v,w*.19,1.65,.08,vidrio)
   for(const s of [-1,1])b(s*(l-.053),y,-.21*f,.099,1.69,f*.24,vidrio)
  }
  if(!d.detalle)return
@@ -146,27 +172,120 @@ function casona(d,[x,z,a,w,f,id]){
  b(.278*w,.267,v+.406,w*.357,.59,.68,0xd9c39e)
  for(let n=-3;n<=3;n++)d.esfera(.278*w+n*.254,.66,v+.406,.39,.387+.108*cos(id+n),.36,hojas)
 }
+// Portería. El andén desciende frente a la garita. Las dos franjas de
+// adoquín siguen la pendiente del mapa, la fuente tiene una base nivelada.
+const ejePuerta=2.92525424
+const enPuerta=(u,v)=>[-3375.7+cos(ejePuerta)*(u+4.659)+sin(ejePuerta)*v,
+ -1383.7-sin(ejePuerta)*(u+4.659)+cos(ejePuerta)*v]
+const jardinVizcaya=[[-1.88,.26],[1.88,.26],[1.88,5.38],[1.6,6],[.97,6.43],[0,6.56],[-.97,6.43],[-1.6,6],[-1.88,5.38]].flatMap(([x,z])=>enPuerta(x,z))
+const ojoPortal=enPuerta(2.64,10.39),miraPortal=enPuerta(3.52,0)
+function bordeVizcaya(d){
+ const b=caja(d)
+ // Cuerpo de fachada que une la garita con la vivienda a la derecha.
+ // El plano opaco da al patio, los arcos de esa casa quedan más arriba.
+ b(8.541,1.485,-.218,1.747,6.49,1.038,arena)
+ b(8.541,4.782,-.218,1.907,.177,1.276,marfil)
+ d.tejado(8.541,4.854,-.218,2.075,.4,1.452,teja)
+ b(8.512,1.254,2.32,.295,4.047,4.479,arena)
+ b(8.512,3.284,2.32,.433,.105,4.595,0xb1906b)
+ b(11.739,1.25,4.516,6.748,4.056,.294,arena)
+ b(11.739,3.306,4.516,6.86,.138,.399,0xb1906b)
+ d.ventanaArco(8.464,4.002,.331,.715,.983,.075,marfil)
+ d.ventanaArco(8.464,4.002,.371,.574,.863,.042,0x355156)
+ if(!d.detalle)return
+ for(let y=.136;y<3.165;y+=.735){
+  b(8.353,y,2.329,.039,.023,4.524,0xae895f)
+  b(11.739,y,4.675,6.735,.021,.032,0xb79872)
+ }
+ b(8.464,4.012,.409,.043,.856,.038,marfil)
+ b(8.464,4.199,.409,.593,.046,.039,marfil)
+ for(const x of [8.569,14.904])b(x,1.25,4.502,.44,4.104,.485,arena)
+ // Los arbustos ocultan el pie del muro, no los vanos del segundo piso.
+ for(let i=0;i<14;i++){
+  const x=8.991+i*.469
+  d.esfera(x,-.176,4.98,.419,.477+.08*cos(i),.413,i%2?hojas:0x395431)
+  if(i>7||i<3)d.esfera(x,.056,4.947,.226,.204,.246,i%3?0x8e2346:0xd25383)
+ }
+}
+function fuenteVizcaya(d){
+ const b=caja(d),piedra=0xb69f7a,claro=0xe3d6c1,verde=0x718645
+ // Jardinera con frente redondeado y el descanso de la escalera en el medio.
+ for(const s of [-1,1]){
+  b(s*1.306,-.115,3.066,1.134,.854,5.34,arena)
+  b(s*1.306,.345,3.066,1.123,.067,5.34,verde)
+  b(s*1.863,.352,2.97,.123,.155,5.27,claro)
+  b(s*.746,.37,4.51,.116,.113,2.536,claro)
+ }
+ b(0,-.141,1.825,1.56,.9,2.86,arena)
+ b(0,.347,1.825,1.56,.102,2.86,verde)
+ b(0,.364,3.249,1.551,.121,.111,claro)
+ b(0,.105,3.315,1.397,.436,.047,0x2d2820)
+ for(let k=0;k<4;k++)b(0,-.234+k*.095,3.518+.343*k,1.49,.162,.359,0x978574)
+ b(0,-.132,5.355,1.49,.495,.96,arena)
+ b(0,.189,5.355,1.49,.155,1.043,verde)
+ const n=d.detalle?23:10
+ for(let i=0;i<n;i++){
+  const t=PI*((i+.5)/n-.5),r=1.866
+  const a=Math.atan2(.925*sin(t),r*cos(t))
+  const x=r*sin(t),z=5.58+.925*cos(t),l=PI/n*Math.hypot(r*cos(t),.925*sin(t))+.032
+  d.caja(x,-.176,z,l,.926,.296,a,arena)
+  d.caja(x,.301,z,l,.112,.303,a,claro)
+  d.caja(x*.918,.299,z-.206,l,.084,.681,a,verde)
+ }
+ // Tazas, basamento estriado y copa superior. El agua es un disco de color.
+ d.tronco(0,.436,1.917,.579,.503,.129,claro)
+ d.tronco(0,.608,1.917,.302,.189,.334,piedra)
+ for(const [y,r] of [[.944,.603],[1.437,.418]]){
+  d.tronco(0,y-.121,1.917,r*.548,r*.445,.199,piedra)
+  d.tronco(0,y-.045,1.917,r*.796,r*.763,.087,piedra)
+  d.tronco(0,y+.014,1.917,r,r,.083,claro)
+  d.tronco(0,y+.057,1.917,r*.898,r*.898,.01,0x78908c)
+  if(d.detalle)for(let i=0;i<15;i++){
+   const a=PI*i/7.5
+   d.viga(.28*r*sin(a),y-.274,1.917+.28*r*cos(a),.922*r*sin(a),y,1.917+.922*r*cos(a),.031,0xd7c4a7)
+  }
+ }
+ d.tronco(0,1.166,1.917,.109,.098,.387,piedra)
+ if(!d.detalle)return
+ for(let i=0;i<17;i++){
+  const a=PI*i/8.5
+  d.viga(.302*sin(a),.47,1.917+.302*cos(a),.192*sin(a),.814,1.917+.192*cos(a),.03,claro)
+ }
+ for(let i=0;i<38;i++){
+  const s=i%2?-1:1,v=.684+(i>>1)*.159,x=s*(1.496+.095*cos(i))
+  d.esfera(x,.463,v,.322,.212+.107*sin(i),.317,i%3?0x45662d:0x733946)
+  if(i%5<3){
+   d.esfera(x-.071,.632,v,.121,.086,.105,i%4?0xd13b93:0xe967a1)
+   d.esfera(x+.132,.608,v+.093,.068,.049,.072,0xf6d8d3)
+  }
+ }
+}
 function accesoVizcaya(d){
  // Dos tramos de reja y un cuerpo central bajo la huella 677169760.
  // El eje local X crece hacia el poniente. La cámara mira desde la 52.
- d.orientar(-3375.7,-1383.7,2.92525424)
- const b=caja(d),u=4.659,blanco=0xfcf8ee
- for(const x of [0,9.317]){
-  d.adoquin(x,5.9,4.88,13.4,0xb1917e)
-  for(const s of [-1,1])d.adoquin(x+s*2.519,5.9,.154,13.4,0xd8c7b0)
+ d.orientar(...enPuerta(0,0),ejePuerta)
+ const b=caja(d),u=0,blanco=0xfcf8ee
+ for(const x of [-4.659,4.659]){
+  d.adoquin(x,6.745,4.887,14.86,0xdccfb7)
+  for(const s of [-1,1])d.adoquin(x+s*2.523,6.745,.162,14.86,0xb97254)
  }
+ d.adoquin(0,7.168,4.879,14.84,0xd6c7b2)
+ // Las jambas a ambos lados descansan sobre un borde verde.
  for(const s of [-1,1]){
-  d.arbol(u+8.56*s,2.638,8.4+(s+1)*.59,'palma')
-  b(u+s*8.49,.127,2.64,1.879,.38,4.675,marfil)
+  const x=s*7.897
+  b(x,-.41,2.64,.926,.699,5.34,0x66763d)
   for(let k=-3;k<=3;k++){
-   d.esfera(u+s*8.515,.47,2.638+k*.592,.763,.518,.62,k%2?0x536932:0x667f40)
-   if(d.detalle)d.esfera(u+s*8.698,.898,2.666+k*.592,.179,.102,.18,0xc74067)
+   d.esfera(x,.148,2.638+k*.682,.448,.373,.476,k%2?0x475831:0x60713d)
+   if(d.detalle)d.esfera(x+.049,.383,2.666+k*.682,.209,.164,.184,k%2?0xb73b83:0xc37a99)
   }
  }
+ d.arbol(-11.67,3.9,8.4,'palma')
+ d.arbol(17.114,5.34,6.88,'palma')
+ bordeVizcaya(d)
  b(u,1.235,-2.32,3.52,3.7,5.06,arena)
  b(u,2.932,-2.32,3.79,.26,5.32,marfil)
  b(u,3.114,-2.32,4.08,.167,5.58,barro)
- d.tejado(u,3.18,-2.32,4.25,.839,5.77,teja)
+ d.tejado(u,3.18,-2.32,4.25,.645,5.77,teja)
  b(u,1.813,.244,3.114,1.162,.136,0x263d44)
  b(u,1.192,.316,3.331,.121,.364,marfil)
  for(const s of [-1,1]){
@@ -175,13 +294,14 @@ function accesoVizcaya(d){
   for(const k of [-1,1])b(u+s*1.487,1.395,-2.25+k*2.428,.369,3,.337,marfil)
  }
  const placa=(g)=>{
-  g.fillStyle='#f1dec3';g.fillRect(0,0,1024,128)
-  g.fillStyle='#382d22';g.textAlign='center';g.textBaseline='middle';g.font='bold 100px Georgia'
-  g.fillText('98-187',512,65)
+  g.fillStyle='#4a382b'
+  g.textAlign='center';g.textBaseline='middle';g.font='bold 100px Georgia'
+  g.fillText('98 - 187',518,71)
+  g.fillStyle='#efe4cf';g.fillText('98 - 187',512,63)
  }
- d.panel(u,2.662,.242,0,1.948,.336,'vizcaya-placa',placa)
+ d.panel(u,2.659,.246,0,1.935,.293,'vizcaya-placa',placa)
  // Pórtico posterior con dos arcos de poca flecha.
- b(u,3.977,-4.51,15.44,.481,1.2,arena)
+ b(u,4.014,-4.51,15.44,.534,1.2,arena)
  b(u,4.244,-4.51,15.77,.135,1.67,blanco)
  d.tejado(u,4.3,-4.51,15.99,.71,1.92,teja)
  for(const s of [-1,1]){
@@ -204,19 +324,22 @@ function accesoVizcaya(d){
    if(d.detalle)b(m+j*2.348,t,-4.05,.267,.137,.17,marfil)
   }
  }
- // Jardinera oval. Vegetación perimetral y fuente de dos tazas.
- d.esfera(u,.217,2.432,1.63,.472,1.981,marfil)
- d.esfera(u,.415,2.432,1.513,.361,1.833,hojas)
- d.tronco(u,.954,2.432,.118,.106,1.041,0xb59e7a)
- for(const [y,r] of [[.9,.64],[1.338,.39]]){
-  d.esfera(u,y,2.432,r,.132,r,marfil)
-  d.esfera(u,y+.075,2.432,r*.904,.069,r*.904,0x769e9c)
- }
- d.esfera(u,1.582,2.432,.112,.165,.112,marfil)
+ fuenteVizcaya(d)
  if(!d.detalle)return
- for(let k=-2;k<=2;k++)b(u+k*.539,1.809,.322,.042,1.145,.043,0x8b8a79)
- for(let i=0;i<24;i++)d.esfera(u+1.21*cos(i*PI/12),.62,2.432+1.48*sin(i*PI/12),.286,.174,.287,i%3?0x619045:0x7a9b41)
-
+ for(let k=-2;k<=2;k++)b(u+k*.539,1.809,.322,.042,1.145,.043,0x54574d)
+ // Luz del número, faroles laterales y líneas de teja sobre las cornisas.
+ for(const [x,y,z] of [[0,2.989,.333],[-2.436,4.008,-3.637],[2.436,4.008,-3.637]]){
+  b(x,y,z-.106,.072,.086,.244,0x755e46)
+  d.tronco(x,y-.11,z,.084,.064,.206,0xffeabe)
+  d.tronco(x,y+.028,z,.133,.044,.093,0x836953)
+  d.tronco(x,y-.235,z,.069,.021,.083,0x826c4e)
+ }
+ for(const [y,z,n] of [[3.195,.577,11],[4.315,-3.547,43]]){
+  for(let i=-n;i<=n;i++){
+   const x=i*.184
+   d.viga(x,y,z,x,y+.114,z-.168,.078,i%3?0x91452d:0xb56943)
+  }
+ }
 }
 
 // Los garajes quedan bajo el segundo nivel. Se conservan el ancho,
@@ -288,12 +411,19 @@ export const conjuntos99=[
   alias:'Paseo de la Castellana',residenciaPropia:490951148,
   fuente:'https://rossanaulloque.com/propiedad/9285013',alcance:'Acceso y casa de referencia',
   x:-3375.544,z:-1405.668,a:Math.atan2(-4.705,-20.935),elevacion:-.057,radio:190,
+  solidos:[jardinVizcaya],alto:1.51,
   ocultar:[...puntos(vizcaya),[-3380.9,-1382]],
   dibujar(d){
    for(const p of vizcaya)casona(d,p)
    accesoVizcaya(d)
    d.orientar()
   }
+ },
+ {
+  id:'buena-vizcaya-fuente',n:'Vizcaya · Fuente y portería',dir:'Carrera 52 #98-187',
+  fuente:'https://rossanaulloque.com/propiedad/9285013',alcance:'Acceso y casa de referencia',
+  x:ojoPortal[0],z:ojoPortal[1],a:Math.atan2(miraPortal[0]-ojoPortal[0],ojoPortal[1]-miraPortal[1]),
+  elevacion:-.055,edificio:{encuadre:.657,x:-3380.25,z:-1384.7,h:5,ancho:15.5,nombre:'Vizcaya'}
  },
  {
   id:'buena-alameda-casas',n:'Casas de Alameda Campestre',dir:'Carrera 64 #98-90 · Vía interna',

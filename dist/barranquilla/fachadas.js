@@ -1,3 +1,4 @@
+import {vanosNorte} from './vanosNorte.js'
 import {detalleRiomar} from './casasRiomar.js'
 import {alzadoPorteria} from './porteriaFirenze.js'
 import {alzadoMirador} from './miradorCaribe.js'
@@ -644,7 +645,7 @@ function materialCompartido(T) {
   // textura ni una llamada de dibujo para la capa reflectante.
   const hora={value:new T.Vector2(1,0)}
   mat.userData.cieloBAQ=hora
-  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-1'
+  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-2'
   mat.onBeforeCompile = programa => {
     programa.uniforms.cieloBAQ=hora
     programa.vertexShader = 'attribute vec2 panoBAQ; varying vec2 vPanoBAQ;\n'
@@ -691,6 +692,26 @@ function materialCompartido(T) {
           vec3 cieloFachada = mix(vec3(.59,.78,.94),vec3(.075,.29,.59),alturaBAQ);
           cieloFachada = mix(cieloFachada,mix(vec3(1.,.43,.23),vec3(.15,.18,.49),alturaBAQ),cieloBAQ.y);
           vec3 ciudadBAQ = vec3(.067,.115,.13)*(.52+.51*semillaBAQ);
+          // El plano de fondo se desplaza con la dirección del observador.
+          // Compartimos la máscara de pulido para dejar los marcos opacos.
+          if(numeroBAQ>=22. && numeroBAQ<32. && vViewPosition.z<103.){
+            vec3 normalM=inverseTransformDirection(normal,viewMatrix);
+            vec3 vistaM=inverseTransformDirection(vistaBAQ,viewMatrix);
+            float lado=dot(vistaM.xz,vec2(normalM.z,-normalM.x));
+            vec2 fuga=vec2(lado,vistaM.y)/max(.285,1.-frenteBAQ);
+            vec2 fondo=fract(vMapUv*vec2(2.,1.))-fuga*vec2(.31,.36);
+            vec2 distV=min(fondo,1.-fondo);
+            float sala=smoothstep(-.11,.19,min(distV.x,distV.y));
+            float alto=smoothstep(.89,1.13,fondo.y);
+            float detalle=1.-smoothstep(38.,103.,vViewPosition.z);
+            float velo=step(.63,azarBAQ)*smoothstep(.28,.49,abs(fondo.x-.5));
+            float pliegue=.7+.24*cos(fondo.x*114.);
+            vec3 cuarto=vec3(.041,.049,.058)*sala+vec3(.07,.062,.055)*alto;
+            cuarto+=vec3(.081,.077,.072)*velo*pliegue;
+            outgoingLight+=brilloBAQ*detalle*cieloBAQ.x*(cuarto-.24*outgoingLight);
+            vec2 calle=fract(vec2(giroBAQ*7.71,rayoBAQ.y*53.));
+            ciudadBAQ*=.73+.5*step(.31,calle.x)*step(.42,calle.y);
+          }
           vec3 entornoBAQ = mix(ciudadBAQ,cieloFachada,reflejoBAQ);
           float fresnelBAQ = .173 + .59*frenteBAQ*frenteBAQ*frenteBAQ;
           float cercaBAQ = 1.-smoothstep(130.,290.,vViewPosition.z);
@@ -863,9 +884,11 @@ export function crearFachadas(T) {
         }
         const bajoId=principal?(nave?5:vidrioBajo?(ESCAPARATE.get(f.giro)??23):ladrillo?22:casa?8+(b.osm??b.catastro)%6:23):pared
         const tramos=repeticiones(l,nave?13:vidrioBajo?9:7.4)
+        const profundo=detalle&&principal&&b.relieveNorte&&!formato&&!partes
         if(visto&&!principal)paredVista(plano,b,visto,l,bajo,tint)
-        else plano(-l/2,-.1,0,l,0,0,0,bajo+.1,0,bajoId,tramos,1,tint,.64)
-        if(pisos>1)plano(-l/2,bajo,0,l,0,0,0,h-bajo,0,l<2.6?1:alto,tramos,pisos-1,tint,.86)
+        else if(!(profundo&&vanosNorte(bajoId,l,-.1,bajo+.1,1,tramos,tint,plano)))
+          plano(-l/2,-.1,0,l,0,0,0,bajo+.1,0,bajoId,tramos,1,tint,.64)
+        if(pisos>1&&!(profundo&&vanosNorte(alto,l,bajo,bajo,pisos-1,tramos,tint,plano)))plano(-l/2,bajo,0,l,0,0,0,h-bajo,0,l<2.6?1:alto,tramos,pisos-1,tint,.86)
         if(!principal)continue
         if(detalle&&acabado>=2&&!nave&&!vidrioBajo&&!f.material){
           const zocalo=acabado===4?0xa18671:acabado===5?0xede6da:acabado===3?0xd7c5b6:0xb7ac9b
@@ -903,6 +926,17 @@ export function crearFachadas(T) {
             caja(0,y-.1,.29,l*.96,.15,.6,0xf0ebe3,0,true)
             plano(-l*.48,y,.59,l*.96,0,0,0,.66,0,0,1,1,0x6996a2,.55)
             plano(-l*.48,y+.66,.59,l*.96,0,0,0,.05,0,0,1,1,0xdde6e8)
+            if(profundo){
+              for(let k=0;k<=tramos;k++){
+                const x=l*.96*(k/tramos-.5)
+                plano(x-.024,y,.601,.048,0,0,0,.71,0,0,1,1,0xc7cfd0)
+                if(!k||k===tramos){
+                  const s=k===0?1:-1
+                  plano(x,y,k?.59:0,0,0,.59*s,0,.66,0,0,1,1,0x64939d,.62)
+                  plano(x,y+.66,k?.59:0,0,0,.59*s,0,.05,0,0,1,1,0xdde6e8)
+                }
+              }
+            }
           }
         }
       }
