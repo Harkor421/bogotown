@@ -103,11 +103,14 @@ export function prepararNorte(red,lotes){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
    if(q.id==='riomar-vivace')q.elevacion=-.259
+   if(q.id==='buena-reserva')q.alcance='Referencia del sector'
+   if(q.id==='riomar-encanto')q.alcance='Casa de referencia'
+   if(q.id==='villa-skorpio')q.alcance='Buscar fotos'
    if(norte.has(q.id))throw Error('Destino repetido '+q.id)
    norte.set(q.id,q)
    if(q.residenciaPropia){
     const acceso=red.residencias.get('residencia-'+q.residenciaPropia)
-    if(acceso)Object.assign(acceso,{accesoPropio:true,fuente:q.fuente,x:q.x,z:q.z,a:q.a,elevacion:q.elevacion})
+    if(acceso)Object.assign(acceso,{accesoPropio:true,vistaAcceso:undefined,fuente:q.fuente,alcance:q.alcance,x:q.x,z:q.z,a:q.a,elevacion:q.elevacion})
    }
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
    celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))

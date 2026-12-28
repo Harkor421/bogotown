@@ -1,0 +1,105 @@
+// node source/barranquilla/norte/riomarFotos.mjs
+// Datos reales de relieve, POT, calzadas, colisiones, huellas y taller.
+// Sólo el lienzo es simulado. La tipografía necesita revisión en navegador.
+import assert from 'node:assert/strict'
+import {readdirSync,readFileSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
+import {Group,Raycaster,Vector3} from '../../../dist/three.module.min.js'
+import {cargar,lotes} from '../../../dist/barranquilla/geografia.js'
+import {instalarTerreno,cota} from '../../../dist/barranquilla/terreno.js'
+import {ocupa} from '../../../dist/barranquilla/huellas.js'
+import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
+import {riomarFotos} from '../../../dist/barranquilla/riomarFotos.js'
+
+const dir=new URL('../../../dist/barranquilla/datos/',import.meta.url)
+const datos=f=>readFileSync(new URL(f,dir))
+instalarTerreno(JSON.parse(gunzipSync(datos('terreno.bin'))))
+globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(f=>f.endsWith('.bin'))
+  .map(f=>[f.slice(0,-4),datos(f).toString('base64')]))
+const red=await cargar(()=>{})
+delete globalThis.BAQ_DATOS
+globalThis.document={createElement:()=>({getContext:()=>new Proxy({
+  measureText:t=>({width:t.length*50})
+},{get:(obj,k)=>obj[k]??(()=>{})})})}
+
+const ids={
+  'espiritu-santo':[329301859],epoca:[697242595],amaria:[682931722],
+  'boutique-m':[683749151],'casa-nico':[683749150],biffi:[696667031,696667035],
+  encanto:[675467258,675467257,675467256,675467255,675467254,675467252,
+    675027875,675012499,675012500,674742658,675027883,675467259,675027882,
+    675467260,675027881,675467261,675027879,675027880,675027878,675467262,675027877]
+}
+const {floor,hypot,sin,cos}=Math
+const piezas=[...red.manzanas.values()].filter(m=>m.i>=-12&&m.i<=-4&&m.j>=-8&&m.j<=-3)
+  .flatMap(m=>lotes(m)).filter(b=>b.huella)
+const todas=new Set,errores=[],sectores=new Map()
+let cerca=0,lejos=0
+assert.equal(riomarFotos.length,Object.keys(ids).length)
+for(const p of riomarFotos){
+  const {id,x,z,a,elevacion,radio}=p
+  assert.ok(red.norte.has(id)&&p.fuente.startsWith('https://'),id)
+  assert.match(red.barrio(x,z),/Riomar/i,id)
+  const calle=red.cerca(x,z,0,10)
+  assert.ok(calle&&calle.d<calle.s.an/2,id)
+  assert.ok(!red.agua(x,z)&&!red.sectores.bloqueo(x,z,1.2,0,'pie'),id)
+  assert.ok(!piezas.some(b=>ocupa(b.huella,x,z,1.2)),id)
+  if(p.residenciaPropia)assert.ok(red.residencias.get('residencia-'+p.residenciaPropia).accesoPropio)
+  const lista=ids[id.replace('riomar-','')]
+  assert.equal(lista.length,p.ocultar.length,id)
+  for(const [i,[X,Z]] of p.ocultar.entries()){
+    const b=piezas.filter(b=>ocupa(b.huella,X,Z,.024))
+    assert.equal(b.length,1,id);assert.equal(lista[i],b[0].osm,id)
+    assert.equal(red.modeloNorte(b[0])?.id,id)
+    assert.ok(!todas.has(lista[i]),id);todas.add(lista[i])
+    assert.match(red.barrio(X,Z),/Riomar/i,id)
+  }
+  const propio=new Group(),calleCompleta=[]
+  let alta=0,baja=0
+  for(let i=floor((x-radio)/256);i<=floor((x+radio)/256);i++)
+  for(let j=floor((z-radio)/256);j<=floor((z+radio)/256);j++){
+    const k=i*1000+j
+    for(const detalle of [false,true]){
+      const d=tallerUrbano(i,j,detalle)
+      p.dibujar(d)
+      const g=d.terminar()
+      for(const m of g.children)if(m.isInstancedMesh){
+        assert.ok(m.instanceMatrix.array.every(Number.isFinite),id)
+        assert.ok(m.instanceColor.array.every(Number.isFinite),id)
+        if(detalle)alta+=m.count
+        else baja+=m.count
+      }
+      if(detalle)propio.add(g)
+    }
+    if(!sectores.has(k)){
+      const grupo=red.sectores.crear(i,j,true)||new Group()
+      grupo.updateMatrixWorld()
+      sectores.set(k,grupo)
+    }
+    calleCompleta.push(sectores.get(k))
+  }
+  propio.updateMatrixWorld()
+  assert.ok(alta>baja&&baja>0,id)
+  cerca+=alta;lejos+=baja
+  const ajenos=piezas.filter(b=>!lista.includes(b.osm)&&hypot(b.x-x,b.z-z)<140)
+  const distancias=[]
+  for(const t of [.05-elevacion,0,.103-elevacion]){
+    const ojo=new Vector3(x,cota(x,z)+1.6,z)
+    const r=new Raycaster(ojo,new Vector3(sin(a),t,-cos(a)).normalize(),.05,88)
+    const prevista=r.intersectObject(propio,true)[0]?.distance
+    const real=r.intersectObjects(calleCompleta,true)[0]?.distance
+    if(!(prevista>3&&Math.abs(prevista-real)<.051))errores.push([id,t,prevista,real])
+    if(!prevista)continue
+    distancias.push(+prevista.toFixed(1))
+    const q=new Vector3()
+    for(let l=.2;l<prevista;l+=.35){
+      r.ray.at(l,q)
+      const b=ajenos.find(b=>q.y<b.h+cota(b.x,b.z)&&ocupa(b.huella,q.x,q.z,0))
+      if(b){errores.push([id,t,b.osm||b.catastro]);break}
+    }
+  }
+  console.log(id,alta,baja,distancias)
+}
+console.log(todas.size,'piezas ·',cerca,'instancias de cerca ·',lejos,'a distancia')
+assert.deepEqual(errores,[])
+assert.ok(cerca<4300&&lejos<1300)
+

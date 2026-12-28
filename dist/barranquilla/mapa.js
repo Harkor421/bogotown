@@ -252,6 +252,7 @@ export function mapa(red,p,viajar,marcar){
   const referencia=$('#referenciaEdificio')
   referencia.hidden=!q.fuente
   referencia.href=q.fuente||''
+  referencia.textContent=(q.alcance||'Referencia')+' ↗'
   const borde=q.calle||q.vistaAcceso||q
   const hacia=q.parque?q.edificio:q.puerta||q.mirar||q.marca
   $('#contrastar').href=enlacePanorama(borde.x,borde.z,hacia?Math.atan2(hacia.x-borde.x,borde.z-hacia.z):q.a??0)

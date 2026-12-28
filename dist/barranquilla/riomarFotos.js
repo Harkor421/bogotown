@@ -25,7 +25,10 @@ function predio(d,x,z,a){
   function placa(u,y,v,w,h,t,color='#20222a',fuente='600 98px sans-serif',a=0){
     d.panel(u,y,v,a,w,h,'rio-'+t,(g)=>{
       g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.font=fuente
-      g.fillText(t,512,67,980)
+      const ancho=g.measureText?.(t)?.width||980
+      const escala=Math.min(6,958/ancho)
+      g.scale(escala,1)
+      g.fillText(t,512/escala,67,980/escala)
     })
   }
   function jardin(u,v,w,color,alto=.64){
@@ -177,6 +180,8 @@ function boutique(d){
   jardin(4.993,1.35,1.172,gris,1.27)
   d.esfera(-.1,1.279,1.688,.672,.692,.597,0x4c7141)
   for(let i=0;i<3;i++)paño(8.217,1.68+i*1.887,-.438,4.73,1.01,4,sombra,marfil)
+  jardin(8.222,.889,4.114,arena,.491)
+  d.arbol(10.41,1.961,5.857,'copa')
   c(8.21,6.31,-8.41,6.49,.38,16.012,0x9b573d)
   d.orientar()
 }
@@ -211,6 +216,7 @@ function nico(d){
   for(const u of [-.743,-4.432])d.viga(u,1.633,.011,u,.89,2.577,.036,gris)
   jardin(.022,2.578,1.48,0xb7745c,.382)
   d.esfera(0,.835,2.442,.747,.745,.681,0x628b3e)
+  jardin(-8.381,1.669,4.481,arena,.378)
   d.arbol(-6.79,2.91,6.87,'palma')
   d.orientar()
 }
@@ -225,6 +231,13 @@ function epoca(d){
   c(-15.414,2.171,-6.227,8.59,7.25,15.02,marfil,.267)
   c(6.13,2.23,-8.173,3.713,7.1,16.112,hueso,-.242)
   c(-.946,5.876,-3.77,21.965,.229,8.96,hueso)
+  // El extremo izquierdo del volumen sigue la alineación oblicua del lote.
+  for(let i=0;i<6;i++){
+    const u=-18.421+i*1.151,v=2.402-.273*(u+18.421)
+    c(u,2.404,v,1.142,3.683,.137,0x4f6f79,.267)
+    c(u-.514,2.404,v+.276,.088,3.729,.113,marfil,.267)
+    c(u,4.646,v+.191,1.211,.438,.54,hueso,.267)
+  }
   paño(3.62,2.28,-.099,11.74,3.975,8,0x6794a4,niebla)
   paño(-6.47,2.19,-.118,7.24,3.767,5,0x547683,gris)
   for(const u of [-10.29,-2.549,9.549])c(u,2.316,.09,.477,4.944,.55,marfil)
@@ -322,13 +335,153 @@ function amaria(d){
   d.orientar()
 }
 
+// Alero de entrada, jardineras de ladrillo y corredor exterior del Biffi.
+// La segunda crujía es la paralela que se ve tras las astas de la plaza.
+function biffi(d){
+  const {c,cuerpo,paño,placa,jardin}=predio(d,-1809.03,-966.58,1.184)
+  const terracota=0x9f5441
+  cuerpo(0,-26.89,12.36,4.04,53.31,hueso)
+  cuerpo(1.854,-48.361,16.14,4.2,10.52,hueso)
+  c(0,4.034,-26.84,12.98,.26,54.52,marfil)
+  paño(0,1.853,-.199,2.11,3.192,2,sombra,niebla)
+  for(const s of lados){
+    paño(4.104*s,1.796,-.178,3.73,1.744,3,0x69808a,marfil,2)
+    jardin(3.947*s,2.814,2.946,terracota,.57)
+    jardin(5.725*s,6.42,3.614,terracota,.57)
+    for(let j=0;j<8;j++){
+      const v=-2.62-j*5.596
+      c(s*6.203,1.924,v,.118,1.644,4.378,0x518292)
+      c(s*6.351,1.421,v-2.817,.24,4.28,.206,marfil)
+      if(d.detalle)for(let k=0;k<4;k++)c(s*6.306,1.937,v+(k-1.5)*1.1,.116,1.815,.082,hueso)
+    }
+  }
+  c(0,3.633,.763,13.312,.828,2.862,0xd1c9bc)
+  c(0,3.551,1.72,7.061,1.126,1.692,marfil)
+  if(d.detalle){
+    for(let i=0;i<54;i++)c(i*.246-6.481,3.611,2.209,.07,.791,.047,hueso)
+    placa(-1.915,3.562,2.585,2.749,.697,'La      Salle','#253a68','800 112px sans-serif')
+    placa(1.591,3.784,2.585,3.671,.382,'Colegio Biffi - Bilingual School','#203768','600 115px sans-serif')
+    placa(2.611,3.392,2.586,1.666,.376,'Barranquilla','#203768')
+    c(-.388,3.538,2.586,.025,.949,.026,grafito)
+    const punto=i=>[-2.111+sin(i*PI*.2)*(i%2?.191:.437),3.597+cos(i*PI*.2)*(i%2?.191:.437)]
+    for(let i=0;i<10;i++){
+      const [x,y]=punto(i),[X,Y]=punto(i+1)
+      d.viga(x,y,2.606,X,Y,2.606,.026,laton)
+    }
+    for(let j=0;j<8;j++)c(0,.139,j*.76+.37,4.102,.089,.71,j%2?marfil:hueso)
+  }
+  c(0,-.203,5.681,14.36,.614,11.64,terracota)
+  // Bandera institucional y dos banderas del patio.
+  const colores=[[0xbd2d2c,0xefa82e,0xbd2d2c],[0xf1c73a,0x21488b,0xb43732],[0x2a5093,marfil,0xd4343e]]
+  for(let i=0;i<3;i++){
+    const u=4.093+i*1.487
+    c(u,.143,9.111,.77,.789,.834,hueso)
+    d.tronco(u,3.373,9.111,.044,.044,6.163,niebla)
+    for(let j=0;j<3;j++)for(let k=0;k<4;k++)c(u-.204-.394*k,6.182-j*.383-k*.124,9.111+.091*sin(k*1.64),.413,.411,.061,colores[i][j],.194*cos(k*1.6))
+  }
+  d.arbol(-7.31,5.211,10.32,'palma')
+  d.arbol(8.41,6.77,8.53,'copa')
+  const b=predio(d,-1789.48,-989.983,1.184)
+  b.cuerpo(0,-28.366,12.328,7.229,56.937,hueso)
+  b.c(0,7.397,-28.43,13.04,.384,57.412,marfil)
+  for(let i=0;i<2;i++){
+    b.paño(0,1.983+i*3.319,.169,10.82,1.78,9,cielo,marfil)
+    for(const s of lados)for(let j=0;j<10;j++){
+      b.c(s*6.214,1.98+i*3.312,-3.251-j*5.571,.138,1.78,4.73,0x4c6f80)
+      if(d.detalle)b.c(s*6.352,1.98+i*3.312,-3.251-j*5.571,.161,1.79,.078,marfil)
+    }
+  }
+  d.orientar()
+}
+
+// Medidas de los cuerpos que flanquean la vía interior de El Encanto.
+// El mismo vocabulario de la casa de referencia se adapta a cada ancho.
+// X, Z, ángulo de la puerta, ancho del frente y fondo útil en metros.
+const patios=[
+  [-2331.35,-1330,.93,6.93,11.53],[-2325.09,-1336.92,.93,9.78,12.16],
+  [-2319.4,-1344.85,.93,8.31,11.09],[-2315.38,-1350.83,.93,4.78,11.85],
+  [-2309.96,-1356.95,.93,9.28,10.71],[-2289.9,-1388.1,.9,8.89,10.54],
+  [-2283.5,-1395.9,.91,10.18,11.13],[-2279.8,-1403.9,.91,5.5,10.36],
+  [-2272.8,-1409.7,.91,10.17,11.55],[-2293.54,-1310.2,-2.21,13.32,13.91],
+  [-2285.39,-1321.29,-2.22,9.68,13.04],[-2279.73,-1328.9,-2.22,8.32,13.37],
+  [-2272.7,-1334.05,-2.21,6.34,12.26],[-2269.6,-1342.45,-2.21,8.81,12.47],
+  [-2259.05,-1358.2,-2.28,7.74,10.24],[-2252.3,-1362.7,-2.27,7.09,10.16],
+  [-2248.3,-1371.1,-2.27,9.68,12.43],[-2242.2,-1379,-2.28,9.24,13.57],
+  [-2235.5,-1383.5,-2.28,5.11,10.95],[-2232.5,-1391.8,-2.28,10.19,10.44]
+]
+function encanto(d){
+  const teja=0xb75f4d,rosa=0xe7baa5
+  for(const [j,[x,z,a,w,f]] of patios.entries()){
+    const {c,cuerpo,paño}=predio(d,x,z,a)
+    const v=f*.5,fachada=j%3===2?0xefd0b4:rosa
+    cuerpo(0,-.27,w,6.244,f-.54,fachada)
+    c(0,6.32,0,w+.05,.326,f+.11,teja)
+    c(0,1.316,v-.492,1.452,2.704,.147,0x503c37)
+    c(0,3.483,v+.283,3.54,.689,1.984,marfil)
+    c(0,3.957,v+.278,3.662,.247,2.048,teja)
+    c(0,5.127,v-.466,w*.543,1.38,.187,sombra)
+    c(0,4.347,v-.326,w*.574,.162,.578,marfil)
+    for(const s of lados){
+      d.tronco(s*1.407,1.37,v+.898,.129,.129,3.486,marfil)
+      if(w>5.5)c(s*w*.356,1.691,v-.487,w*.161,1.579,.151,sombra)
+      if(!d.detalle)continue
+      c(s*1.407,2.987,v+.898,.427,.199,.41,marfil)
+      c(s*1.407,2.818,v+.898,.333,.137,.326,hueso)
+      c(s*.367,5.126,v-.367,.051,1.39,.079,marfil)
+      c(s*.667,2.242,v-.369,.081,.608,.126,hueso)
+      d.esfera(s*1.887,.495,v+.531,.459,.592,.504,j%2?0x4f753d:0x6e8c42)
+    }
+    // Cerramiento de los testeros que dan hacia la acera de la 53.
+    if(j===0||j===9){
+      const s=j===0?-1:1
+      for(const y of [1.79,4.923])for(const b of [-1,0,1]){
+        const v=f*.305*b
+        c(s*(w*.5+.049),y,v,.109,1.579,2.093,sombra)
+        c(s*(w*.5+.117),y-.817,v,.339,.132,2.379,marfil)
+        c(s*(w*.5+.123),y+.859,v,.448,.185,2.482,marfil)
+        if(d.detalle)for(let k=-2;k<=2;k++)c(s*(w*.5+.143),y,v+.498*k,.094,1.62,.058,hueso)
+      }
+    }
+    if(d.detalle){
+      paño(0,2.64,v-.386,1.41,.398,4,sombra,marfil)
+      for(let k=0;k<14;k++)d.viga(k*.255-1.671,4.159,v-.726,k*.255-1.671,3.907,v+1.364,.114,k%3?0xc97261:teja)
+      for(let k=0;k<6;k++)c(0,.11,v+.159+k*.326,2.563,.253,.311,0xb36757)
+    }
+  }
+  // La reja coincide con el límite de colisión del conjunto en la capa residencial.
+  const {c,placa,jardin}=predio(d,-2324.8,-1314.6,-.55941)
+  c(0,3.579,-1.577,8.26,.594,3.411,marfil)
+  c(0,3.974,-1.823,8.385,.257,4.017,teja)
+  c(-5.447,1.112,.214,3.531,3.418,.694,rosa)
+  placa(-5.477,1.828,.576,3.043,.51,'El Encanto','#673e34','italic 600 116px Georgia,serif')
+  placa(-5.459,1.379,.576,2.406,.319,'90 B - 42','#653e34')
+  jardin(-5.463,1.024,3.71,marfil,.421)
+  if(d.detalle)for(let i=0;i<30;i++)d.viga(i*.277-4.019,4.338,-1.809,i*.277-4.019,4.019,.232,.117,i%3?0xcd7c65:teja)
+  for(const s of lados){
+    for(const y of [.147,1.339,2.473])c(s*1.786,y,-.031,3.561,.07,.079,grafito)
+    c(s*1.786,.741,-.045,3.543,1.133,.086,0x765145)
+    for(let i=0;i<15;i++)c(s*(.071+i*.242),1.892,-.037,.043,1.135,.046,grafito)
+    d.tronco(s*3.657,1.343,-.424,.18,.18,4.036,marfil)
+    c(s*3.657,3.162,-.425,.57,.235,.559,hueso)
+    d.arbol(s*6.344,-3.555,8.13,'palma')
+  }
+  const b=predio(d,-2311.6,-1320.05,-.661)
+  b.cuerpo(0,0,4.803,3.516,7.044,hueso)
+  b.c(0,3.619,0,5.123,.276,7.466,teja)
+  b.paño(0,1.891,3.553,3.877,1.643,3,sombra,marfil)
+  b.c(-2.421,1.873,0,.127,1.643,5.31,sombra)
+  d.orientar()
+}
+
 function vista(id,n,dir,dibujar,ocultar,x,z,X,Z,elevacion,fuente){
   return {id:'riomar-'+id,n,dir,dibujar,ocultar,x,z,a:atan2(X-x,z-Z),elevacion,fuente,radio:164}
 }
 export const riomarFotos=[
   vista('espiritu-santo','Parroquia Espíritu Santo','Calle 96 #56-10 · Altos de Riomar',espiritu,[[-2541,-1619]],-2555.32,-1658.09,-2548.2,-1636.5,-.212,'https://www.escuelateologiasje.com/images/_pitagoras_website/slider-portada-parroquia.jpg'),
-  vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],-1318.75,-1148.97,-1334.98,-1155.7,-.094,'https://epocacafe.co/pages/epoca-plaza-59'),
+  vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],-1316.63,-1151.8,-1334.32,-1156.49,-.104,'https://epocacafe.co/pages/epoca-plaza-59'),
   vista('amaria','Amaría Repostería','Calle 94 #53-44 · Altos de Riomar',amaria,[[-2499.9,-1429.7]],-2509.69,-1448.64,-2503.76,-1441.94,-.168,'https://amaria-reposteria.wheree.com/'),
-  vista('boutique-m','Hotel Boutique M','Carrera 52 #92-111 · Altos de Riomar',boutique,[[-2657,-1127.3]],-2644.1,-1153.7,-2652.5,-1134.75,-.193,'https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891'),
-  vista('casa-nico','Hotel Casa Nico','Carrera 52 #92-99 · Altos de Riomar',nico,[[-2633.4,-1125.9]],-2632,-1154,-2636.72,-1133.51,-.132,'https://www.booking.com/hotel/co/casa-nico.en-gb.html')
+  vista('biffi','Colegio Biffi La Salle','Calle 85 #53-71 · Riomar',biffi,[[-1834,-977],[-1815.9,-1000.8]],-1788.73,-954.1,-1808.06,-966.21,-.032,'https://www.elheraldo.co/tags/colegio-biffi-la-salle/'),
+  {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2330.3,-1308.1,-2328.36,-1317.05,-.039,'https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-conjunto-residencial-el-encanto-barranquilla-3162393'),residenciaPropia:845263051,radio:250},
+  vista('boutique-m','Hotel Boutique M','Carrera 52 #92-111 · Altos de Riomar',boutique,[[-2657,-1127.3]],-2649.1,-1151.54,-2652.5,-1134.75,-.208,'https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891'),
+  vista('casa-nico','Hotel Casa Nico','Carrera 52 #92-99 · Altos de Riomar',nico,[[-2633.4,-1125.9]],-2634.66,-1151.76,-2636.72,-1133.51,-.118,'https://www.booking.com/hotel/co/casa-nico.en-gb.html')
 ]

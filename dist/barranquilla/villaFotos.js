@@ -1,13 +1,21 @@
 // Villa Santos. +Z apunta a la acera y el origen está en el borde de cada
 // planta. Los puntos de ocultación son interiores a los contornos de OSM.
+import {cota} from './terreno.js'
 const marfil=0xf4efe6,caliza=0xe4d6ba,piedra=0xb29986,gres=0xb26243,
  acero=0xa8b3b5,grafito=0x35383e,oscuro=0x243037,cristal=0x51717b,
  agua=0x63959d,sombra=0x3c5058,blanco=0xf5f6f5
-const {atan2,cos,PI}=Math
+const {atan2,cos}=Math
 
 function obra(d,x,z,a){
  d.orientar(x,z,a)
  const detalle=d.detalle
+ const X=(u,v)=>x+cos(a)*u+Math.sin(a)*v,Z=(u,v)=>z-Math.sin(a)*u+cos(a)*v
+ const nivel=(u,v)=>cota(X(u,v),Z(u,v))-cota(x,z)
+ function arbol(u,v,h,t){
+  d.orientar()
+  d.arbol(X(u,v),Z(u,v),h,t)
+  d.orientar(x,z,a)
+ }
  const c=(u,y,v,w,h,f,t)=>d.caja(u,y,v,w,h,f,0,t)
  function nombre(u,y,v,w,t,color='#fff9eb'){
   d.panel(u,y,v,0,w,w*.137,'villa-'+t,(g)=>{
@@ -53,17 +61,18 @@ function obra(d,x,z,a){
   }
  }
  function jardin(u,v,w,h=.56){
-  c(u,h*.5-.38,v,w,h+.76,.79,piedra)
+  h+=nivel(u,v)
+  c(u,h*.5-1.72,v,w,h+3.44,.79,piedra)
   c(u,h+.13,v,w-.12,.28,.69,0x4b6b31)
   if(detalle)for(let i=.27;i<w;i+=.44){
    d.esfera(u+i-w*.5,h+.22,v,.32,.28+.14*cos(i*4),.39,i%2<1?0x6e8b36:0x315939)
    if(i%2<.47)d.esfera(u+i-w*.5,h+.37,v+.28,.11,.08,.105,0xd87447)
   }
  }
- return {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}
+ return {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}
 }
 function luxor(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-4036.56,-1400.32,1.118)
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-4036.56,-1400.32,1.118)
  cuerpo(0,-1.16,20.32,18.14,29.2,caliza)
  laterales(0,-1.16,20.32,18.14,8,3,5.2)
  c(-7.22,17.2,-.55,5.85,24,1.35,piedra)
@@ -85,11 +94,11 @@ function luxor(d){
  nombre(6.04,3.26,.19,2.11,'EDIFICIO')
  escalinata(-2.65,.08,4,1.51,9,.32,marfil)
  for(const x of [-7.23,1.84])jardin(x,2.48,4.25)
- d.arbol(3.45,3.54,10,'palma')
- d.arbol(-8.76,3.79,7.5,'copa')
+ arbol(3.45,3.54,10,'palma')
+ arbol(-8.76,3.79,7.5,'copa')
 }
 function onix(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3831.85,-1036.1,0)
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3831.85,-1036.1,0)
  cuerpo(.52,-1.13,15.58,20.18,32,marfil)
  laterales(.52,-1.13,15.58,20.18,9,3,5)
  // La caja blanca del último dúplex abraza la ranura vertical.
@@ -119,10 +128,10 @@ function onix(d){
  escalinata(1,.16,5,1.65,10,.32,piedra)
  for(const u of [-1.34,3.34])d.viga(u,2.66,.16,u,1,3.42,.041,acero)
  for(const u of [-4.42,5.92])jardin(u,.72,4.69,1.43)
- d.arbol(-5.39,2,3.8,'palma')
+ arbol(-5.39,2,3.8,'palma')
 }
 function sunset(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3630.74,-1022.17,-2.025)
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3630.74,-1022.17,-2.025)
  cuerpo(0,-1.89,23.34,22.05,49.97,blanco)
  laterales(0,-1.89,23.34,22.05,14,3.09,6.71)
  c(0,2.46,-.88,23.4,8.08,2.48,grafito)
@@ -160,7 +169,7 @@ function sunset(d){
 // marcos alrededor de los dúplex y la segunda pareja tiene pérgolas abiertas.
 function towers(d){
  for(const oeste of [true,false]){
-  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=oeste?
+  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=oeste?
    obra(d,-3812.8,-988.16,-.551):obra(d,-3775.33,-982.98,-.551)
   const ladrillo=0xae5e41,claro=0xe7d1ab
   if(oeste){
@@ -207,6 +216,7 @@ function towers(d){
    c(m+s*4.75,2.08,b+2.3,.36,4.51,.36,ladrillo)
    jardin(m+s*3.93,b+2.11,1.63,.87)
   }
+  jardin(oeste?4.86:-7.25,1.67,4.13,.63)
   if(!oeste){
    c(8.24,2.29,-.78,7.26,2.86,.51,ladrillo)
    nombre(8.24,2.34,-.51,6.96,'ALAMEDA TOWERS')
@@ -215,7 +225,7 @@ function towers(d){
 }
 function alameda(d){
  for(const oeste of [true,false]){
-  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=oeste?
+  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=oeste?
    obra(d,-3745.43,-948.28,-.49):obra(d,-3708.69,-935.44,-.49)
   const fondo=oeste?16.1:14.4,H=oeste?47.85:50.9,p=oeste?14:15
   cuerpo(0,-1.4,22.73,fondo-1.4,H,gres)
@@ -264,7 +274,7 @@ function alameda(d){
 }
 function ria(d){
  for(const [x,z] of [[-4110.64,-1156.92],[-4071.13,-1135.59]]){
-  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,x,z,-.519)
+  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,x,z,-.519)
   const arena=0xc49d7b,losa=0xe1d5c0
   cuerpo(0,-7.52,43.03,12.68,50.41,arena)
   cuerpo(-.19,-20.17,15.66,3.92,51.42,arena)
@@ -290,80 +300,92 @@ function ria(d){
   for(const s of [-1,1])for(const t of [6.11,6.45])d.tronco(.85+s*t,3.18,3,.082,.082,4.63,acero)
   escalinata(.85,.42,24.17,2.38,13,.31,losa)
   d.viga(.85,2.43,2.3,.85,1,4.69,.04,acero)
-  c(.85,2.23,1.98,5.31,1.46,.41,0x514c46)
-  nombre(.85,2.45,2.21,4.91,'LA RÍA')
+  c(.85,2.23,2.57,5.31,1.46,.41,0x514c46)
+  nombre(.85,2.52,2.81,4.91,'LA RÍA')
   for(const s of [-1,1]){
    jardin(.85+s*4.21,2.74,3.68,1.84)
    const u=.85+s*8
-   c(u,1.54,2.8,2.26,2.22,.58,0x62574d)
-   c(u,2.66,2.8,2.04,1.18,.21,0x6c9287)
-   nombre(u,2.59,2.92,1.88,'LA RÍA','#182e30')
-   d.arbol(.85+s*11.38,3.58,5.68,'copa')
+   c(u,1.54,3.7,2.26,2.22,.58,0x62574d)
+   c(u,2.66,3.7,2.04,1.18,.21,0x6c9287)
+   nombre(u,2.68,3.83,1.88,'LA RÍA','#182e30')
+   arbol(.85+s*3.21,2.52,3.14,'palma')
+   jardin(.85+s*10.16,1.25,3.12,1.98)
+   arbol(.85+s*11.38,3.58,5.68,'copa')
   }
  }
 }
 function skorpio(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3523.22,-1044.82,-.444)
- cuerpo(0,-1.34,37.62,21.86,34.7,blanco)
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3523.22,-1044.82,-.444)
+ cuerpo(0,-2.16,37.62,20.96,35.45,blanco)
  for(const s of [-1,1]){
   const u=s*12.28
-  cuerpo(s*21.64,-1.34,5.68,6.39,34.7,blanco)
-  cuerpo(s*21.64,-14.91,5.68,8.22,34.7,blanco)
-  laterales(s*21.64,-1.34,5.68,6.39,10,3,4.7)
+  cuerpo(s*21.64,-1.34,5.68,6.39,35.45,blanco)
+  cuerpo(s*21.64,-14.91,5.68,8.22,35.45,blanco)
+  laterales(s*21.64,-1.34,5.68,6.39,10,3,5.45)
+  c(u,20,-1.71,20.8,30.9,.74,blanco)
   for(const t of [-1,1]){
-   const m=u+t*6.52
-   c(m,18.04,-.59,1.07,36.4,1.67,0x737f89)
+   const m=u+t*6.64
+   c(m,20.68,-.59,1.86,34.54,2.41,0xb3bcc4)
    for(let i=0;i<10;i++){
-    const y=4.7+3*i
-    vidrio(u+t*9.13,y+1.66,-1.28,2.74,1.53,cristal,2)
-    vidrio(u+t*3.07,y+1.32,-1.28,5.49,2.4,i%4?cristal:agua,3)
-    balcon(u+t*3.07,y,-1.34,5.76,blanco,agua,1.41)
+    const y=5.45+3*i
+    vidrio(u+t*9.18,y+1.54,-1.27,2.73,2.03,cristal,2)
+    c(u+t*9.18,y,-.89,3.15,.35,1.14,blanco)
+    if(d.detalle)for(const j of [.49,.85,1.16])c(u+t*9.18,y+j,-.31,3.13,.052,.06,acero)
+    vidrio(u+t*2.91,y+1.32,-1.28,5.4,2.4,i%4?cristal:agua,3)
+    balcon(u+t*2.91,y,-1.34,5.68,blanco,0x38747b,1.41)
    }
   }
-  c(u,35.86,.02,14.22,.57,.64,0x737f89)
-  c(u,19,-.42,.42,32.3,1.99,blanco)
-  c(u,34.74,-.16,12.19,.43,2.51,blanco)
-  c(u,35.82,-10,5.04,2.81,5.73,marfil)
+  c(u,37.73,.02,15.11,.69,1.04,0xb3bcc4)
+  c(u,20,-.42,.42,31.3,1.99,blanco)
+  c(u,35.48,-.16,12.18,.48,2.51,blanco)
+  c(u,36.51,-7.3,5.04,2.36,5.73,marfil)
+  if(d.detalle)for(let i=0;i<31;i++)c(u-5.81+i*.389,37.64,-1.97,.136,.2,3.88,blanco)
  }
- c(0,1.07,-.61,48.73,6.84,1.52,marfil)
- vidrio(0,2.36,.2,16.5,3.89,oscuro,8)
- c(0,4.33,1.68,16.17,.64,4.42,blanco)
- for(const s of [-1,1]){
-  c(s*6.97,2.21,3.41,.46,4.48,.46,marfil)
-  jardin(s*6.19,4,5.76,.94)
-  for(const [i,h] of [[11,10],[16,6.09],[20,11.33]])d.arbol(s*i,4.25,h,'palma')
-  if(d.detalle)for(let j=0;j<27;j++)c(s*(8.81+j*.57),1.07,1.21,.09,3.44,.12,grafito)
+ // La rasante de la 49C gana unos cinco metros de izquierda a derecha.
+ // La placa de acceso queda al lado derecho y el portón corre por el izquierdo.
+ c(0,.64,-.99,48.73,9.28,1.98,marfil)
+ vidrio(5.3,3.44,.084,9.14,3.41,oscuro,5)
+ c(5.3,5.21,2.18,11.32,.68,4.81,blanco)
+ for(const s of [-1,1])c(5.3+s*4.87,2.41,3.41,.53,5.58,.53,marfil)
+ escalinata(5.3,.16,7.1,1.83,6,.43)
+ for(const [u,v,h] of [[-21,6,6.1],[-16,5,8.1],[-13,6,5.7],[-1.1,6,6.2],[1.45,4.51,11.4],[9.6,4.7,6.2],[17,5.16,11.2]])arbol(u,v,h,'palma')
+ for(let i=-23;i<24;i+=2.5)if(i< -11||i>9||i> -3&&i<1)jardin(i,6.4,2.53,.55)
+ const h=nivel(10.72,5.09)
+ c(10.72,1.2+h,5.09,3.81,3.79,.83,grafito)
+ nombre(10.72,2.56+h,5.54,2.37,'99-30')
+ nombre(10.72,1.52+h,5.54,3.67,'SKORPIO')
+ for(let j=0;j<24;j++){
+  const u=-10.6+j*.34,b=nivel(u,4.29)
+  c(u,b+1.09,4.29,.11,2.64,.12,acero)
  }
- escalinata(0,.4,6.42,.97,6,.38)
- c(-5.6,1.05,4.61,4.34,2.23,.36,0x48525a)
- nombre(-5.6,1.39,4.81,3.95,'SKORPIO')
+ for(const b of [.06,.65,1.42,2.18])d.viga(-10.69,nivel(-10.69,4.29)+b,4.29,-2.61,nivel(-2.61,4.29)+b,4.29,.079,acero)
 }
-function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia){
+function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia,objetivo){
  const u=ocultar.reduce((s,p)=>s+p[0],0)/ocultar.length
  const v=ocultar.reduce((s,p)=>s+p[1],0)/ocultar.length
- return {id:'villa-'+id,n,dir,fuente,x,z,elevacion,a:atan2(u-x,z-v),radio:110,ocultar,residenciaPropia,
+ return {id:'villa-'+id,n,dir,fuente,x,z,elevacion,a:objetivo?atan2(objetivo[0]-x,z-objetivo[1]):atan2(u-x,z-v),radio:110,ocultar,residenciaPropia,
   dibujar(d){modelo(d);d.orientar()}}
 }
 export const villaFotos=[
  sitio('skorpio','Skorpio','Carrera 49C #99-30',
-  'https://www.realtor.com/international/co/carrera-49c-99-30-villa-santos-barranquilla-atlantico-barranquilla-atlantico-310104164633/',
+  'https://www.google.com/search?tbm=isch&q=%2249C%22+%2299-30%22+Barranquilla+Villa+Santos+Skorpio',
   [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838),
  sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
-  [-3790,-953,-.337],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648),
+  [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),
  sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
-  [-3721,-918,-.329],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649),
+  [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),
  sitio('la-ria','La Ría','Carrera 47 #102-170',
   'https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg',
-  [-4093,-1117,-.326],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141),
+  [-4093,-1112,-.291],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141,[-4075,-1139]),
  sitio('onix','Ónix 48','Carrera 48 #100-174',
   'https://staticw.s3.amazonaws.com/inmuebles/gr129054420190321105724.jpg',
   [-3846,-1023,-.35],[[-3831.9,-1046.8]],onix),
  sitio('luxor','Luxor','Calle 106, Villa Santos',
   'https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg',
-  [-4026,-1415,-.29],[[-4045.2,-1404.5]],luxor),
+  [-4026,-1415,-.29],[[-4045.2,-1404.5]],luxor,undefined,[-4038,-1405]),
  sitio('sunset-100','Sunset 100','Calle 100 #48-34',
   'https://cdn2.infocasas.com.uy/repo/img/685adb064a6e4_infocdn__aecb43ae-7f0c-465e-a43e-a4d0ab6f9e91.jpeg',
-  [-3649,-997,-.36],[[-3619.9,-1016.9]],sunset),
+  [-3649,-1023,-.286],[[-3619.9,-1016.9]],sunset,undefined,[-3631,-1022]),
 ]
