@@ -1,14 +1,18 @@
 # Barranquilla desde el andén
 
-En el mapa del juego, pulsa **Norte** y selecciona una de las once vistas. **Viajar** coloca la cámara a la altura de un peatón. **Recorrer** permite avanzar por la vía. **Street View** abre una pestaña externa apuntando hacia la fachada desde un punto próximo. La imagen que muestra Google depende de la cobertura y de la fecha de captura. El juego no descarga esas imágenes.
+En el mapa del juego, pulsa **Norte** y selecciona una de las diecisiete vistas. **Viajar** coloca la cámara a la altura de un peatón. **Recorrer** permite avanzar por la vía. **Street View** abre una pestaña externa apuntando hacia la fachada desde un punto próximo. La imagen que muestra Google depende de la cobertura y de la fecha de captura. El juego no descarga esas imágenes.
 
 En la URL de Barranquilla se puede añadir `?idioma=es&lugar=gran-boulevard`. Los identificadores disponibles son los siguientes.
 
 | Sector | Lugares | Identificadores |
 | --- | --- | --- |
+| Frente a Mallplaza | [Plaza del Parque y galería](PLAZA.md), [bulevar](PASEO.md), [Torres del Atlántico](TORRES_PLAZA.md) | `plaza-del-parque`, `plaza-galeria`, `paseo-99`, `torres-atlantico` |
+| Calle 99 | [Juegos de la Castellana y galería de Realismo Mágico](CASTELLANA.md) | `castellana-99`, `realismo-99` |
 | Buenavista | Esquina de la 53 y la 99, separador y pasarela, hotel Dann Carlton | `buenavista-99`, `pasarela-99`, `dann-carlton` |
 | Villa Santos | Gran Boulevard, GHL Hotel, GHL Collection, Aqualina Plaza | `gran-boulevard`, `ghl-barranquilla`, `ghl-collection`, `aqualina-plaza` |
 | Riomar | Duville, Vivace, L’Unique y Hotel American Golf | `riomar-duville`, `riomar-vivace`, `riomar-lunique`, `riomar-american-golf` |
+
+La [galería de postales](../../../dist/barranquilla/norte.html) incluye estos 17 lugares y una vista de Bosques del Norte. En la entrada de Plaza del Parque se puede pulsar **Entrar** o **I** para visitar la galería, y **Salir** o **E** para volver a la calle. También se puede recorrer todo el camino a pie.
 
 ## Cómo se construyen las vistas
 

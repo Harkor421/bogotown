@@ -112,3 +112,11 @@ actualiza el recorte anterior de paraderos, conservar `paradasOSM` como nombre
 de la lista original y el bloque de consolidación de `puntosParadero.js`.
 El generador comprueba la igualdad byte a byte del archivo de datos compilado
 con la opción `--verificar`.
+
+## Actualización conjunta
+
+Desde la raíz, `node source/barranquilla/transito/actualizar.mjs` reproduce la capa usando la última descarga guardada. Si se añade `--descargar`, primero consulta los dos recursos públicos. El script reconstruye la señalización, las paradas, los daños y los accesos, comprueba el mobiliario y termina con una prueba del mapa y del juego. No despliega el resultado. Si varía la cobertura, revisar los cambios de conteo y los puntos descartados antes de actualizar la referencia de las pruebas.
+
+El mapa expone una posición por nodo con al menos un poste y una por parada representada. De 675 nodos, 674 tienen sitio para algún poste y 1 queda sin elemento visible. Un cruce de calzadas separadas puede ocupar varios nodos. Los filtros listan las primeras 80 coincidencias para mantener la fluidez en el celular. La capa completa permanece disponible para búsquedas y para seleccionar marcadores en el plano. Los datos de paraderos documentan las señales, no un servicio nuevo de buses en cada ruta.
+
+El generador de daños solo utiliza los cruces validados en [reportes.json](../calzadas/reportes.json). Registrar un informe nuevo requiere dirección, fecha y fuente. Los edificios comunes tienen un [acabado de fachada](../norte/MATERIALES_FACHADAS.md) que varía por materiales y responde a la luz. La posición de cada ventana o puerta puede diferir de la construcción original.

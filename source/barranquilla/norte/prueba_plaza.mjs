@@ -26,7 +26,7 @@ globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(f=>f.endsWith('.
  [f.slice(0,-4),readFileSync(new URL(f,dir)).toString('base64')]))
 const red=await cargar(()=>{})
 delete globalThis.BAQ_DATOS
-import {pisoPlaza} from '../../../dist/barranquilla/plazaParque.js'
+import {pisoPlaza,dentroPlaza} from '../../../dist/barranquilla/plazaParque.js'
 import {enlacePanorama} from '../../../dist/barranquilla/callejero.js'
 import {ocupaEdificio} from '../../../dist/barranquilla/retranqueos.js'
 const {sin,cos,atan2,abs,hypot}=Math
@@ -52,6 +52,9 @@ for(let i=0;i<=600;i++){
  if(i)assert.ok(abs(y-h)<.18,'Salto en el piso a '+[x,z])
  h=y
 }
+assert.ok(!dentroPlaza(...p(85.55,1)))
+assert.ok(dentroPlaza(...p(85.55,-10))&&dentroPlaza(...p(86,-26.1)))
+assert.ok(red.sectores.bloqueo(...p(85.55,-10),.98,0,'auto'))
 assert.ok(!libre(...p(100,-9)))
 assert.ok(!libre(...p(85,-38)))
 let cantidad=0

@@ -4,7 +4,11 @@ Barranquilla y parte de su área metropolitana, en 3D para navegador. La partida
 
 ## El norte, los parques y los conjuntos
 
-Abre el mapa con **G** o toca el minimapa. En **Norte** hay [once vistas de Villa Santos, Riomar y Buenavista](norte/README.md). **Street View** permite contrastar el lugar en una pestaña externa. La cobertura depende de Google.
+Abre el mapa con **G** o toca el minimapa. En **Norte** hay [17 vistas de Villa Santos, Riomar y Buenavista](norte/README.md). **Street View** permite contrastar el lugar en una pestaña externa. La cobertura depende de Google.
+
+Elige **Semáforos**, **Paraderos** o **Huecos** para ver los puntos más cercanos. Puedes filtrar las otras zonas de la ciudad por barrio, cruce o ruta. Prueba `99 53`, `A9-3 17` y `83 42B` en cada categoría. **Viajar** abre una vista a pie y **Ruta** traza el recorrido. La posición de cámara puede separarse del poste para verlo de frente.
+
+El [inventario de movilidad](transito/TRANSITO.md) tiene 1.134 postes de semáforo repartidos entre 674 nodos con elementos visibles y 650 paraderos dibujados. No todos los puntos representan intersecciones distintas. Las [nueve escenas de daños](calzadas/REPORTES.md) usan informes de distintas fechas. Esta información recrea el entorno del juego. No es una fuente de navegación en tiempo real.
 
 El mapa distingue 338 parques y 365 zonas residenciales. En 264 recintos hay indicios directos de cerramiento. Otros 47 tienen límites estimados a partir de accesos restringidos. Los 54 restantes conservan su contorno sin añadir un muro. Los trazos discontinuos indican vías internas, privadas o peatonales. La ruta hacia un parque termina en una calle pública próxima. **Viajar** permite comenzar el recorrido a pie en el interior. Consulta las [referencias de parques](parques/ARTE.md) y [porterías](conjuntos/PORTERIAS.md).
 

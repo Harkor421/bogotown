@@ -1,4 +1,4 @@
-import {pisoPlaza} from './plazaParque.js'
+import {pisoPlaza,dentroPlaza} from './plazaParque.js'
 import {postura,reiniciarSuspension,rodar} from './suspension.js'
 import {escaleraBanco} from './bancoRepublica.js'
 import {atrioRosario} from './rosario.js'
@@ -88,14 +88,22 @@ async function iniciar(){
   const punto=porLugar.get(id)
   visitas.push({...punto,n:g.n,punto,sala:interiores.get(id)})
  }
+ // La galería se recorre en las coordenadas de la calle. La cámara también
+ // reconoce la entrada a pie sin necesidad de pulsar el botón de visita.
+ const accesoPlaza=red.norte.get('plaza-del-parque'),galeriaPlaza=red.norte.get('plaza-galeria')
+ const salaPlaza={interior:galeriaPlaza,dentro:dentroPlaza}
+ interiores.set(galeriaPlaza.id,salaPlaza)
+ visitas.push({...galeriaPlaza,punto:accesoPlaza,sala:salaPlaza})
  let sitio='',cercano='',preferido='',edificio=null
  const dentro=()=>p.tipo==='pie'&&(p.recinto?interiores.get(p.recinto)?.dentro(p.x,p.z)&&p.recinto:visitas.find(q=>q.sala.dentro(p.x,p.z))?.id)||''
  function posibilidad(){
   if(mision||eventos.activo||p.y>2||!!sitio)return ''
+  if(cercaDe(p,accesoPlaza)<21||pisoPlaza(p.x,p.z)>0)return galeriaPlaza.id
   const vista=porLugar.get(preferido)
   if(vista&&!interiores.has(preferido)&&cercaDe(p,vista)<42)return ''
   let id='',d=142
   for(const q of visitas){
+   if(q.id===galeriaPlaza.id)continue
    const cerca=min(cercaDe(p,q.punto),cercaDe(p,q),cercaDe(p,q.sala.interior))
    if(q.id===preferido&&cerca<155)return q.id
    if(cerca<d){id=q.id;d=cerca}
@@ -115,7 +123,7 @@ async function iniciar(){
  function salir(){
   const id=dentro()
   if(!id)return
-  const salida=galerias.has(id)?{...porLugar.get(id),...galerias.get(id).salida}:{...red.inicio(id),id}
+  const salida=id===galeriaPlaza.id?accesoPlaza:galerias.has(id)?{...porLugar.get(id),...galerias.get(id).salida}:{...red.inicio(id),id}
   aparecer(salida,'pie');atlas.fijar(null);cerrar()
  }
  $('#visita').onclick=()=>cercano?visitar(cercano):abrir('interiores')
@@ -683,6 +691,7 @@ async function iniciar(){
    conducirDesde(salidaAuto(red,punto,vuelta))
   }else aparecer({x:punto.x,z:punto.z,a:punto.a+(vuelta?PI:0),aPie:true,recorrer:true,tramo:punto},'pie')
  }
+ else if(parametros.get('interior')==='1'&&id===accesoPlaza.id)visitar(galeriaPlaza.id)
  else if(parametros.get('interior')==='1'&&interiores.has(id))visitar(id,entradaLocal(id,parametros.get('local'))||galerias.get(id)?.inicios[galerias.get(id).niveles.indexOf(parametros.get('planta'))])
  else {
   const punto=porDireccion(red,parametros.get('direccion')||'')||porCenso(red,Number(parametros.get('censo')))

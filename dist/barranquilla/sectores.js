@@ -1,3 +1,4 @@
+import {dentroPlaza} from './plazaParque.js'
 // El plano de un parque, la geometría de sus objetos y la ruta al acceso
 // son capas independientes. No convertir el centroide en un destino de carro.
 import {ocupa} from './huellas.js'
@@ -243,6 +244,7 @@ export function prepararSectores(red,datos){
  }
  function bloqueo(x,z,r,y=0,tipo){
   if(red.solidosNorte?.(x,z,r,y))return true
+  if(tipo&&tipo!=='pie'&&y<5.1&&dentroPlaza(x,z))return true
   if(y>3.1)return false
   const k=clave(x,z),bordes=limites.get(k)
   if(bordes)for(const b of bordes)if(y<b.h&&distancia(x,z,b.x,b.z,b.X,b.Z)<(r+.11)**2)return true

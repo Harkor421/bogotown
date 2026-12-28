@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#161125">
-<meta name="description" content="Recorre Buenavista, Villa Santos y Riomar en Quilla Vice. Doce postales tomadas dentro del juego y sus referencias.">
+<meta name="description" content="Recorre Buenavista, Villa Santos y Riomar en Quilla Vice. Dieciocho postales tomadas dentro del juego y sus referencias.">
 <title>Quilla Vice · El norte de Barranquilla</title>
 <style>
 *{box-sizing:border-box}html{background:#151121;color:#fff6eb;font:16px system-ui,sans-serif}
@@ -61,11 +61,11 @@ footer{font-size:12px;color:#b9accb;border-top:1px solid #3e3351;margin-top:19px
 </symbol></defs></svg>
 <header><svg role="img" viewBox="0 0 285 106" aria-label="Quilla Vice"><use href="#solBaq"/></svg><h1>Barranquilla <span>Recorrido norte</span></h1></header>
 <main>
-<figure><img id="toma" src="vistas/buenavista-99.jpg" alt="Buenavista II visto en el juego"></figure>
+<figure><img id="toma" src="vistas/plaza-del-parque.jpg" alt="Plaza del Parque visto en el juego"></figure>
 <section>
-<div class="contador"><span id="numero">01 / 12</span><strong id="barrio">Buenavista</strong></div>
-<h2 aria-live="polite" id="nombre">Buenavista II</h2><span id="dir"></span><p id="texto"></p>
-<a id="jugar" href="./index.html?idioma=es&amp;lugar=buenavista-99">Jugar desde aquí</a>
+<div class="contador"><span id="numero">01 / 18</span><strong id="barrio">Buenavista</strong></div>
+<h2 aria-live="polite" id="nombre">Plaza del Parque</h2><span id="dir"></span><p id="texto"></p>
+<a id="jugar" href="./index.html?idioma=es&amp;lugar=plaza-del-parque">Jugar desde aquí</a>
 <div class="acciones"><a id="ref" rel="noopener noreferrer" target="_blank">Ver referencia ↗</a><a id="calle" rel="noopener noreferrer" target="_blank">Street View ↗</a></div>
 </section>
 </main>
@@ -74,114 +74,168 @@ footer{font-size:12px;color:#b9accb;border-top:1px solid #3e3351;margin-top:19px
 <footer><span>Capturas del juego 3D. La altura, los materiales y algunos detalles son aproximados.</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap · ODbL</a><a href="https://github.com/Harkor421/bogotown/tree/feat/barranquilla/source/barranquilla/norte">Modelos y fuentes ↗</a></footer>
 <script>
 const lugares=[
- {
-  "id": "buenavista-99",
-  "n": "Buenavista II",
-  "d": "Carrera 53 con calle 99",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.014324%2C-74.827434&heading=261&pitch=0&fov=80",
-  "sector": "Buenavista",
-  "texto": "Desde el separador se ven los dos puentes, el volumen de ladrillo y el acceso de Buenavista II.",
-  "ref": "https://x.com/buenavistabaq/status/1293960186760224772"
- },
- {
-  "id": "pasarela-99",
-  "n": "Pasarela de Buenavista",
-  "d": "Calle 99 · Buenavista I y II",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.014270%2C-74.827617&heading=208&pitch=0&fov=80",
-  "sector": "Buenavista",
-  "texto": "La pasarela de vidrio cruza la zona verde que separa las dos calzadas de la 99.",
-  "ref": "https://ccbuenavista.com/wp-content/uploads/2023/05/home-banner-cc-buenavista11.webp"
- },
- {
-  "id": "dann-carlton",
-  "n": "Hotel Dann Carlton Barranquilla",
-  "d": "Calle 98 # 52B-10",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013377%2C-74.827035&heading=157&pitch=0&fov=80",
-  "sector": "Buenavista",
-  "texto": "Las dos torres del hotel se reconocen por sus fachadas de ladrillo, los arcos y el restaurante circular.",
-  "ref": "https://image-tc.galaxy.tf/wijpeg-diy0kly7f86oi6i1oq3noihzb/fachada-aerea-01.jpg?width=1920"
- },
- {
-  "id": "gran-boulevard",
-  "n": "Gran Boulevard",
-  "d": "Calle 106 con carrera 51B",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013924%2C-74.836125&heading=330&pitch=0&fov=80",
-  "sector": "Villa Santos",
-  "texto": "La esquina blanca reúne el nombre en relieve, una hilera de vitrinas y las jardineras de la entrada.",
-  "ref": "https://www.templadosa.com/portfolio_item/centro-comercial-gran-boulevard/"
- },
- {
-  "id": "ghl-barranquilla",
-  "n": "GHL Hotel Barranquilla",
-  "d": "Calle 106 #50-11",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013139%2C-74.836499&heading=341&pitch=0&fov=80",
-  "sector": "Villa Santos",
-  "texto": "El hotel de la 106 queda al lado de Gran Boulevard. Las alturas de los cuerpos posteriores son estimadas.",
-  "ref": "https://res.cloudinary.com/logicaghl/image/upload/v1688588281/home_horizontal_h5_L_Hj_Z2_abbca7c999.jpg"
- },
- {
-  "id": "ghl-collection",
-  "n": "GHL Collection Barranquilla",
-  "d": "Calle 107 #50-69",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013858%2C-74.836834&heading=346&pitch=0&fov=80",
-  "sector": "Villa Santos",
-  "texto": "La fachada lateral de la torre de la 107 combina franjas horizontales con una banda vertical oscura.",
-  "ref": "https://eur3.otcdn.com/imglib/hotelphotos/7/8/387/hotel-ghl-collection-barranquilla-20240616205612000800.webp"
- },
- {
-  "id": "aqualina-plaza",
-  "n": "Aqualina Plaza",
-  "d": "Carrera 51B con calle 106",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.014104%2C-74.835700&heading=270&pitch=0&fov=80",
-  "sector": "Villa Santos",
-  "texto": "Las dos plantas y el retroceso de la galería se ven desde la esquina. La tienda contigua es aproximada.",
-  "ref": "https://cdn2.infocasas.com.uy/repo/img/695bd92dd0874_infocdn__13621-1-1767120756jpg.jpg"
- },
- {
-  "id": "riomar-duville",
-  "n": "Duville",
-  "d": "Carrera 59B #84-100 · Riomar",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.011781%2C-74.812662&heading=354&pitch=0&fov=80",
-  "sector": "Riomar",
-  "texto": "Vista de la entrada sobre la 59B. Detrás de la marquesina hay tres torres con balcones y ventanales.",
-  "ref": "https://arquitecturayconcreto.com/blog/nuestros-proyectos/apartamentos-para-entrega-inmediata-en-el-caribe/"
- },
- {
-  "id": "riomar-vivace",
-  "n": "Vivace",
-  "d": "Carrera 59B con calle 84 · Riomar",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.011406%2C-74.811766&heading=1&pitch=0&fov=80",
-  "sector": "Riomar",
-  "texto": "Esta portería permite comparar la forma de los balcones y la ubicación de las dos torres junto a Duville.",
-  "ref": "https://arquitecturayconcreto.com/blog/nuestros-proyectos/los-mejores-proyectos-inmobiliarios-en-el-caribe/"
- },
- {
-  "id": "riomar-lunique",
-  "n": "L’Unique",
-  "d": "Carrera 59B #84-184 · Riomar",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.012007%2C-74.813198&heading=332&pitch=0&fov=80",
-  "sector": "Riomar",
-  "texto": "Vista interpretada de los planos y las imágenes del proyecto. La cartografía utilizada aún registra una obra.",
-  "ref": "https://arquitecturayconcreto.com/proyectos/caribe/lunique-apartamentos/"
- },
- {
-  "id": "riomar-american-golf",
-  "n": "Hotel American Golf",
-  "d": "Calle 82 #58-41 · Riomar",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.010033%2C-74.811288&heading=305&pitch=0&fov=80",
-  "sector": "Riomar",
-  "texto": "El frente del hotel tiene una marquesina en arco, banderas y un vitral con un golfista.",
-  "ref": "https://www.hotelamericangolf.com/galeria.html"
- },
- {
-  "id": "parque-bosques-del-norte",
-  "n": "Bosques del Norte",
-  "d": "Pabellón de tenis",
-  "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.012880%2C-74.823698&heading=51&pitch=0&fov=80",
-  "sector": "Altos de Riomar",
-  "texto": "La vista de las pistas de tenis recrea una jornada de minitenis frente al pabellón.",
-  "ref": "https://emisoraatlantico.com.co/local/barranquilla-activa-agenda-deportiva-con-minitenis-ciclopaseo-y-juegos-tradicionales/"
- }
+  {
+    "id": "plaza-del-parque",
+    "n": "Plaza del Parque",
+    "d": "Calle 99 #53-40 · Frente a Mallplaza",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.015223%2C-74.826942&heading=105&pitch=0&fov=80",
+    "sector": "Buenavista",
+    "texto": "Desde el bulevar de la 99 se distinguen la celosía oscura, el friso crema y la escalera entre las vitrinas. Toca Entrar para recorrer la galería.",
+    "ref": "https://agendacolombia.com/barranquilla/los-mejores-centros-comerciales-en-barranquilla/"
+  },
+  {
+    "id": "plaza-galeria",
+    "n": "La galería de Plaza",
+    "d": "Plazoleta interior · Calle 99 #53-40",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.015006%2C-74.826441&heading=31&pitch=0&fov=80",
+    "sector": "Buenavista",
+    "texto": "Cruza la plazoleta entre las columnas iluminadas y las mesas. Es una interpretación de la planta baja a partir de las fotos del centro comercial.",
+    "ref": "https://www.plazadelparque.co/"
+  },
+  {
+    "id": "paseo-99",
+    "n": "Bulevar de Buenavista",
+    "d": "Calle 99 · Carreras 53 a 58",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.015968%2C-74.826418&heading=225&pitch=0&fov=80",
+    "sector": "Calle 99",
+    "texto": "Desde la carrera 56, sigue el sendero junto a las palmas. A la izquierda está Plaza del Parque y a la derecha, Mallplaza.",
+    "ref": "https://www.elheraldo.co/atlantico/2025/09/09/se-inician-obras-para-mejorar-la-movilidad-en-las-calles-98-y-99/"
+  },
+  {
+    "id": "torres-atlantico",
+    "n": "Torres del Atlántico",
+    "d": "Carrera 57 #99A-65",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.016185%2C-74.827057&heading=283&pitch=0&fov=80",
+    "sector": "Buenavista",
+    "texto": "El pórtico une las dos torres que miran al paseo de la carrera 56. En lo alto de una se lee el nombre del hotel Crowne Plaza.",
+    "ref": "https://www.ihg.com/crowneplaza/hotels/us/en/barranquilla/baqbc/hoteldetail/photos-tours"
+  },
+  {
+    "id": "castellana-99",
+    "n": "Paseo de la Castellana",
+    "d": "Calle 99 · Carreras 58 a 65",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.019096%2C-74.824392&heading=47&pitch=0&fov=80",
+    "sector": "Calle 99",
+    "texto": "El camino pasa junto a los juegos y las canchas de la Castellana. Los senderos siguen el relieve y los contornos del parque.",
+    "ref": "https://www.tripadvisor.in/Attraction_Review-g297473-d8409987-Reviews-Parque_Paseo_de_la_Castellana-Barranquilla_Atlantico_Department.html"
+  },
+  {
+    "id": "realismo-99",
+    "n": "Realismo Mágico",
+    "d": "Calle 99 · Carreras 65 y 65A",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.020831%2C-74.823252&heading=65&pitch=0&fov=80",
+    "sector": "Calle 99",
+    "texto": "Los jardines acompañan la galería al aire libre. Los cuadros y las esculturas del juego son originales y su ubicación se estimó a partir de las imágenes del parque.",
+    "ref": "https://www.grupoargos.com/noticias/grupo-argos-y-alcaldia-de-barranquilla-inauguran-manana-la-prolongacion-del-parque-de-la-castellana-en-el-sector-de-buenavista-con-10-000-m2-de-nuevos-espacios-publicos/"
+  },
+  {
+    "id": "buenavista-99",
+    "n": "Buenavista II",
+    "d": "Carrera 53 con calle 99",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.014324%2C-74.827434&heading=261&pitch=0&fov=80",
+    "sector": "Buenavista",
+    "texto": "Desde el separador se ven los dos puentes, el volumen de ladrillo y el acceso de Buenavista II.",
+    "ref": "https://x.com/buenavistabaq/status/1293960186760224772"
+  },
+  {
+    "id": "pasarela-99",
+    "n": "Pasarela de Buenavista",
+    "d": "Calle 99 · Buenavista I y II",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.014270%2C-74.827617&heading=208&pitch=0&fov=80",
+    "sector": "Buenavista",
+    "texto": "La pasarela de vidrio cruza la zona verde que separa las dos calzadas de la 99.",
+    "ref": "https://ccbuenavista.com/wp-content/uploads/2023/05/home-banner-cc-buenavista11.webp"
+  },
+  {
+    "id": "dann-carlton",
+    "n": "Hotel Dann Carlton Barranquilla",
+    "d": "Calle 98 # 52B-10",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013377%2C-74.827035&heading=157&pitch=0&fov=80",
+    "sector": "Buenavista",
+    "texto": "Las dos torres del hotel se reconocen por sus fachadas de ladrillo, los arcos y el restaurante circular.",
+    "ref": "https://image-tc.galaxy.tf/wijpeg-diy0kly7f86oi6i1oq3noihzb/fachada-aerea-01.jpg?width=1920"
+  },
+  {
+    "id": "gran-boulevard",
+    "n": "Gran Boulevard",
+    "d": "Calle 106 con carrera 51B",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013924%2C-74.836125&heading=330&pitch=0&fov=80",
+    "sector": "Villa Santos",
+    "texto": "La esquina blanca reúne el nombre en relieve, una hilera de vitrinas y las jardineras de la entrada.",
+    "ref": "https://www.templadosa.com/portfolio_item/centro-comercial-gran-boulevard/"
+  },
+  {
+    "id": "ghl-barranquilla",
+    "n": "GHL Hotel Barranquilla",
+    "d": "Calle 106 #50-11",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013139%2C-74.836499&heading=341&pitch=0&fov=80",
+    "sector": "Villa Santos",
+    "texto": "El hotel de la 106 queda al lado de Gran Boulevard. Las alturas de los cuerpos posteriores son estimadas.",
+    "ref": "https://res.cloudinary.com/logicaghl/image/upload/v1688588281/home_horizontal_h5_L_Hj_Z2_abbca7c999.jpg"
+  },
+  {
+    "id": "ghl-collection",
+    "n": "GHL Collection Barranquilla",
+    "d": "Calle 107 #50-69",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.013858%2C-74.836834&heading=346&pitch=0&fov=80",
+    "sector": "Villa Santos",
+    "texto": "La fachada lateral de la torre de la 107 combina franjas horizontales con una banda vertical oscura.",
+    "ref": "https://eur3.otcdn.com/imglib/hotelphotos/7/8/387/hotel-ghl-collection-barranquilla-20240616205612000800.webp"
+  },
+  {
+    "id": "aqualina-plaza",
+    "n": "Aqualina Plaza",
+    "d": "Carrera 51B con calle 106",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.014104%2C-74.835700&heading=270&pitch=0&fov=80",
+    "sector": "Villa Santos",
+    "texto": "Las dos plantas y el retroceso de la galería se ven desde la esquina. La tienda contigua es aproximada.",
+    "ref": "https://cdn2.infocasas.com.uy/repo/img/695bd92dd0874_infocdn__13621-1-1767120756jpg.jpg"
+  },
+  {
+    "id": "riomar-duville",
+    "n": "Duville",
+    "d": "Carrera 59B #84-100 · Riomar",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.011781%2C-74.812662&heading=354&pitch=0&fov=80",
+    "sector": "Riomar",
+    "texto": "Vista de la entrada sobre la 59B. Detrás de la marquesina hay tres torres con balcones y ventanales.",
+    "ref": "https://arquitecturayconcreto.com/blog/nuestros-proyectos/apartamentos-para-entrega-inmediata-en-el-caribe/"
+  },
+  {
+    "id": "riomar-vivace",
+    "n": "Vivace",
+    "d": "Carrera 59B con calle 84 · Riomar",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.011406%2C-74.811766&heading=1&pitch=0&fov=80",
+    "sector": "Riomar",
+    "texto": "Esta portería permite comparar la forma de los balcones y la ubicación de las dos torres junto a Duville.",
+    "ref": "https://arquitecturayconcreto.com/blog/nuestros-proyectos/los-mejores-proyectos-inmobiliarios-en-el-caribe/"
+  },
+  {
+    "id": "riomar-lunique",
+    "n": "L’Unique",
+    "d": "Carrera 59B #84-184 · Riomar",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.012007%2C-74.813198&heading=332&pitch=0&fov=80",
+    "sector": "Riomar",
+    "texto": "Vista interpretada de los planos y las imágenes del proyecto. La cartografía utilizada aún registra una obra.",
+    "ref": "https://arquitecturayconcreto.com/proyectos/caribe/lunique-apartamentos/"
+  },
+  {
+    "id": "riomar-american-golf",
+    "n": "Hotel American Golf",
+    "d": "Calle 82 #58-41 · Riomar",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.010033%2C-74.811288&heading=305&pitch=0&fov=80",
+    "sector": "Riomar",
+    "texto": "El frente del hotel tiene una marquesina en arco, banderas y un vitral con un golfista.",
+    "ref": "https://www.hotelamericangolf.com/galeria.html"
+  },
+  {
+    "id": "parque-bosques-del-norte",
+    "n": "Bosques del Norte",
+    "d": "Pabellón de tenis",
+    "calle": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=11.012880%2C-74.823698&heading=51&pitch=0&fov=80",
+    "sector": "Altos de Riomar",
+    "texto": "La vista de las pistas de tenis recrea una jornada de minitenis frente al pabellón.",
+    "ref": "https://emisoraatlantico.com.co/local/barranquilla-activa-agenda-deportiva-con-minitenis-ciclopaseo-y-juegos-tradicionales/"
+  }
 ]
 const el=id=>document.getElementById(id),rollo=el('rollo')
 let actual=0
@@ -194,10 +248,10 @@ function seleccionar(i){
  actual=(i+lugares.length)%lugares.length
  const p=lugares[actual],boton=rollo.children[actual]
  el('toma').src='vistas/'+p.id+'.jpg';el('toma').alt=p.n+' en Quilla Vice'
- el('numero').textContent=String(actual+1).padStart(2,'0')+' / 12'
+ el('numero').textContent=String(actual+1).padStart(2,'0')+' / '+lugares.length
  el('nombre').textContent=p.n;el('barrio').textContent=p.sector
  el('texto').textContent=p.texto;el('dir').textContent=p.d
- el('jugar').href='./index.html?idioma=es&lugar='+p.id;el('ref').href=p.ref;el('calle').href=p.calle
+ el('jugar').href='./index.html?idioma=es&lugar='+p.id;el('ref').href=p.ref;el('calle').href=p.calle;el('calle').hidden=p.id==='plaza-galeria'
  for(const b of rollo.children)b.setAttribute('aria-pressed',String(b===boton))
  const x=boton.getBoundingClientRect(),y=rollo.getBoundingClientRect()
  if(x.left<y.left||x.right>y.right)rollo.scrollLeft+=x.left-y.left-12

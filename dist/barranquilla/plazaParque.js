@@ -54,6 +54,10 @@ function pintar(g,id){
 }
 // Peldaños y pasillo central transitables, incluido el descenso de la rasante
 // natural hacia la 56. El borde exterior de la escalinata queda a nivel de vía.
+export function dentroPlaza(x,z){
+ const dx=x+2864.1,dz=z+1746,u=dx*C-dz*S,v=dx*S+dz*C
+ return v< -3.15&&v>=-37&&(v<=-15.9?u>=47&&u<119:u>=80.7&&u<=90.4)
+}
 export function pisoPlaza(x,z){
  if(abs(x+2897)>92||abs(z+1670)>98)return 0
  const dx=x+2864.1,dz=z+1746,u=dx*C-dz*S,v=dx*S+dz*C
