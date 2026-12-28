@@ -1,3 +1,4 @@
+import {volumenesNorte} from './volumenesNorte.js'
 import {villaDos} from './villaDos.js'
 import {rioDos} from './rioDos.js'
 import {buenaDos} from './buenaDos.js'
@@ -122,7 +123,9 @@ export function prepararNorte(red,lotes){
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
    celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))
    if(q.huella||q.solidos)celdas(q.x,q.z,260,k=>inscribir(solidos,k,q))
+   let indicePieza=-1
    for(const [u,w] of q.ocultar||[]){
+    indicePieza++
     // Un punto interior identifica una pieza, incluso en manzanas partidas
     // entre celdas y conjuntos con varias torres sobre el mismo predio.
     const candidatos=[]
@@ -135,7 +138,15 @@ export function prepararNorte(red,lotes){
      const [k,b]=candidatos[0]
      if(!reemplazos.has(k))reemplazos.set(k,new Set)
      reemplazos.get(k).add(token(b))
-     if(!red.modeloNorte(b))red.frentePorHuella.set(token(b),q)
+     if(!red.modeloNorte(b)){
+      red.frentePorHuella.set(token(b),q)
+      const volumen=volumenesNorte[q.id]?.[indicePieza]
+      if(volumen&&b.osm){
+       const manzana=red.manzanas.get(k)
+       manzana.volumenesNorte??=new Map()
+       manzana.volumenesNorte.set(b.osm,volumen)
+      }
+     }
     }
    }
   }

@@ -1,0 +1,44 @@
+// Compara las cajas que realmente dibujan las fachadas con la silueta.
+// No necesita WebGL ni conexiones externas.
+import assert from 'node:assert/strict'
+import {lotes} from '../../../dist/barranquilla/geografia.js'
+import {volumenesNorte} from '../../../dist/barranquilla/volumenesNorte.js'
+import {villaFotos} from '../../../dist/barranquilla/villaFotos.js'
+import {buenaFotos} from '../../../dist/barranquilla/buenaFotos.js'
+import {riomar} from '../../../dist/barranquilla/riomar.js'
+import {villaDos} from '../../../dist/barranquilla/villaDos.js'
+import {buenaDos} from '../../../dist/barranquilla/buenaDos.js'
+import {rioDos} from '../../../dist/barranquilla/rioDos.js'
+
+const catalogo=new Map([...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
+const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
+d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
+contornos.setUint32(0,3800,true)
+assert.equal(lotes(original,true,true).length,0)
+let cantidad=0
+for(const [id,pares] of Object.entries(volumenesNorte)){
+ const q=catalogo.get(id)
+ assert.equal(pares.length,q.ocultar.length,id)
+ let X,Z,A
+ const cajas=[]
+ q.dibujar(new Proxy({
+  detalle:false,
+  orientar(x=0,z=0,a=0){X=x;Z=z;A=a},
+  caja(x,y,z,w,h,f,angulo,c){
+   if(h<=4||w<=2.5||f<=2.5)return
+   cajas.push({x:X+x*Math.cos(A)+z*Math.sin(A),z:Z-x*Math.sin(A)+z*Math.cos(A),h:y+h/2,c})
+  }
+ },{get:(o,k)=>o[k]??(()=>{})}))
+ for(const [j,[h,tono]] of pares.entries()){
+  const [x,z]=q.ocultar[j]
+  assert.ok(cajas.some(b=>Math.hypot(b.x-x,b.z-z)<10.1&&Math.abs(b.h-h)<.006&&b.c===tono),id+' · cuerpo '+j)
+  const m={...original,volumenesNorte:new Map([[3800,[h,tono]]])}
+  const [cerca]=lotes(m,false,true),[lejos]=lotes(m,true,true)
+  assert.equal(cerca.h,6)
+  assert.equal(lejos.h,h);assert.equal(lejos.tonoNorte,tono)
+  assert.equal(lejos.tipo,'torre');cantidad++
+ }
+}
+assert.ok(cantidad>=41)
+console.log('Cuerpos de torre coherentes en el horizonte',cantidad)

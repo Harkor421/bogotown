@@ -357,7 +357,7 @@ export function entorno(escena,red,calidad=1){
   const inst=new T.InstancedMesh(cubo,pintura,edificios.length)
   edificios.forEach((b,i)=>{
    matriz.makeRotationY(b.a).scale(new T.Vector3(b.w*.88,b.h,b.d*.88)).setPosition(b.x,cota(b.baseX??b.x,b.baseZ??b.z)+(b.baseY||0)+(b.y||0)+b.h*.5,b.z)
-   inst.setMatrixAt(i,matriz);inst.setColorAt(i,color.set([0xb4a697,0xc9bcb1,0xa4acb2,0xcead8e][b.semilla%4]))
+   inst.setMatrixAt(i,matriz);inst.setColorAt(i,color.set(b.tonoNorte??[0xb4a697,0xc9bcb1,0xa4acb2,0xcead8e][b.semilla%4]))
   })
   escena.add(inst)
   siluetas.set(id,{inst,original:inst.instanceMatrix.array.slice()})

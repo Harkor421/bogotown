@@ -112,9 +112,10 @@ export function lotes(m,lejos=false,silueta=false){
  for(let q=0,k=m.k;q<n;q++,k+=11){
   const inicio=m.inicios?.[q],osm=m.contornos?.getUint32(inicio,true)
   if(sustituidos.has(osm)||m.reemplazos?.has(osm))continue
-  const perfil=m.perfiles?.[osm]||m.cuerpos?.[osm]
+  const volumen=lejos&&m.volumenesNorte?.get(osm)
+  const perfil=volumen?undefined:m.perfiles?.[osm]||m.cuerpos?.[osm]
   const ficha=m.fichas?.[osm],pisos=ficha?.pisos||m.pisos?.[osm]||m.bajos?.[osm]||m.unidades?.[osm]||m.nucleo?.[osm]||perfil?.[0]||m.pisosMiramar?.[osm]||pisosDelConjunto(osm)||m.pisosMargen?.[osm]||m.pisosAltos?.[osm],local=esLocal(osm)
-  const h=osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
+  const h=volumen?volumen[0]:osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
   if(lejos&&h<12&&d.getUint16(k+4,true)<210)continue
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
@@ -134,7 +135,8 @@ export function lotes(m,lejos=false,silueta=false){
   const margen=Math.abs(x+235.9)+Math.abs(z-814.4)<1?.83:1
   const b={x,z,w:w*margen,d:l*margen,h,a,tipo:tipos[d.getUint8(k+10)],semilla:((x*10|0)*73856093^(z*10|0)*19349663)>>>0}
   if(m.contornos){
-   b.osm=osm;b.ficha=osm===olimpica93?{...ficha,nombre:'Superalmacén Olímpica 93'}:ficha;b.pisos=osm===790712093?6:pisos
+   if(volumen)b.tonoNorte=volumen[1]
+   b.osm=osm;b.ficha=volumen?{...ficha,color:volumen[1]}:osm===olimpica93?{...ficha,nombre:'Superalmacén Olímpica 93'}:ficha;b.pisos=volumen?Math.round(volumen[0]/3.12):osm===790712093?6:pisos
    if(perfil)b.retranqueos=plantasAltas(perfil,pisos,h)
    oficina(b)
    if(!silueta){
