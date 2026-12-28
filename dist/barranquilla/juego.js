@@ -1,3 +1,4 @@
+import {revelado} from './fotometria.js'
 import {pisoPlaza,dentroPlaza} from './plazaParque.js'
 import {postura,reiniciarSuspension,rodar} from './suspension.js'
 import {escaleraBanco} from './bancoRepublica.js'
@@ -44,6 +45,7 @@ async function iniciar(){
  const escena=new T.Scene(),cam=new T.PerspectiveCamera(59,1,.13,10000)
  const render=new T.WebGLRenderer({canvas:vista,antialias:true,powerPreference:'high-performance'})
  render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap
+ const dibujar=revelado(render)
  const movil=matchMedia('(pointer:coarse)').matches
  const perfil=leerPerfil(movil?0:1),salvar=()=>guardarPerfil(perfil)
  let calidad=perfil.calidad
@@ -226,8 +228,8 @@ async function iniciar(){
  luz()
  $('#ritmo').value=perfil.ritmo
  $('#ritmo').onchange=e=>{perfil.ritmo=+e.target.value;salvar()}
- $('#hora').oninput=e=>{perfil.hora=+e.target.value;luz();ubicar(0);mundo.actualizar(p,cam,0);render.render(escena,cam);salvar()}
- $('#calidad').onchange=e=>{perfil.calidad=calidad=+e.target.value;mundo.calidad(calidad);mundo.actualizar(p,cam,0,true);tamano();render.render(escena,cam);salvar()}
+ $('#hora').oninput=e=>{perfil.hora=+e.target.value;luz();ubicar(0);mundo.actualizar(p,cam,0);dibujar(escena,cam,calidad);salvar()}
+ $('#calidad').onchange=e=>{perfil.calidad=calidad=+e.target.value;mundo.calidad(calidad);mundo.actualizar(p,cam,0,true);tamano();dibujar(escena,cam,calidad);salvar()}
  function enfocar(){
   orbita=0;libre=0;elevacion=.05;panorama=false;camara=0;edificio=null
  }
@@ -430,7 +432,7 @@ async function iniciar(){
   }
   if(modo==='foto'){
    // La cámara o el lugar pueden haber cambiado sin que haya pasado otro cuadro.
-   ubicar(0);render.render(escena,cam)
+   ubicar(0);dibujar(escena,cam,calidad)
    const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora),visitas.find(v=>v.id===dentro()))
    detalle.append(foto);texto(nombre+(nueva?' · + '+fmt(2500):'')+' · '+perfil.fotos.length+' / '+coleccion.total)
    const a=document.createElement('a');a.download='Quilla-Vice-'+id+'.jpg';a.className='primario'
@@ -658,7 +660,7 @@ async function iniciar(){
     $('#dinero').textContent=fmt(perfil.dinero)
     $('#cambio').textContent=p.v<-.15?'R':tr(nombres[p.tipo]).toUpperCase()
    }
-   render.render(escena,cam);plan.terminar()
+   dibujar(escena,cam,calidad);plan.terminar()
   }
   sonido.actualizar(p,modo)
   requestAnimationFrame(cuadro)
@@ -702,7 +704,7 @@ async function iniciar(){
  if(callejero.activo&&parametros.has('ref')&&$('#fuentesCalle').hidden)$('#abrirFuentes').click()
  ubicar(.01)
  $('progress').value=100
- render.render(escena,cam);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
+ dibujar(escena,cam,calidad);$('#hud').hidden=false;$('#carga').hidden=true;vista.focus()
  if(parametros.get('mapa')==='relieve'){
   const punto=puntoCalle(red,parametros.get('calle'))||red.cerca(p.x,p.z,1,100)
   if(punto)abrir('mapa',punto)

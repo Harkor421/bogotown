@@ -1,0 +1,369 @@
+// Villa Santos. +Z apunta a la acera y el origen está en el borde de cada
+// planta. Los puntos de ocultación son interiores a los contornos de OSM.
+const marfil=0xf4efe6,caliza=0xe4d6ba,piedra=0xb29986,gres=0xb26243,
+ acero=0xa8b3b5,grafito=0x35383e,oscuro=0x243037,cristal=0x51717b,
+ agua=0x63959d,sombra=0x3c5058,blanco=0xf5f6f5
+const {atan2,cos,PI}=Math
+
+function obra(d,x,z,a){
+ d.orientar(x,z,a)
+ const detalle=d.detalle
+ const c=(u,y,v,w,h,f,t)=>d.caja(u,y,v,w,h,f,0,t)
+ function nombre(u,y,v,w,t,color='#fff9eb'){
+  d.panel(u,y,v,0,w,w*.137,'villa-'+t,(g)=>{
+   g.textAlign='center';g.textBaseline='middle'
+   g.font='500 90px system-ui';g.fillStyle=color
+   g.fillText(t.split('').join(' '),512,66,995)
+  })
+ }
+ function vidrio(u,y,v,w,h,t=cristal,p=1){
+  c(u,y,v,w,h,.11,t)
+  if(detalle)for(let i=1;i<p;i++)c(u+w*(i/p-.5),y,v+.064,.046,h,.045,acero)
+ }
+ function balcon(u,y,v,w,t=marfil,baranda=agua,f=1.13){
+  c(u,y,v+f*.47,w,.29,f+.17,t)
+  if(!detalle)return
+  if(baranda)c(u,y+.61,v+f,w-.08,.92,.052,baranda)
+  else for(let k=0;k<3;k++)c(u,y+.31+k*.24,v+f,w,.037,.045,grafito)
+  c(u,y+1.13,v+f,w,.055,.072,baranda?acero:grafito)
+  for(const s of [-1,1])c(u+s*(w*.5-.05),y+.64,v+f,.049,1.04,.058,baranda?acero:grafito)
+ }
+ function cuerpo(u,v,w,f,h,t){
+  c(u,h*.5-1.6,v-f*.5,w,h+3.2,f,t)
+  c(u,h+.16,v-f*.5,w+.08,.32,f+.08,marfil)
+ }
+ // Las medianeras se modulan por piso. De lejos quedan solo los vanos
+ // frontales, la silueta y los retranqueos de cada torre.
+ function laterales(u,v,w,f,p,t=3.04,b=5){
+  for(let i=0;i<p;i++){
+   const y=b+i*t+1.69
+   for(const s of [-1,1]){
+    c(u+s*w*.5,y,v-f*.28,.12,1.47,2.45,cristal)
+    if(detalle)c(u+s*w*.5,y,v-f*.72,.12,1.65,3.42,i%4?cristal:sombra)
+   }
+   if(detalle)for(const s of [-1,1])c(u+s*w*.28,y,v-f,w*.22,1.6,.12,cristal)
+  }
+ }
+ function escalinata(u,v,w,h,n,huella=.35,t=caliza){
+  const l=n*huella
+  if(!detalle)c(u,h*.35,v+l*.5,w,h+.3,l,t)
+  else for(let i=0;i<n;i++){
+   const alto=h*(1-i/n)
+   c(u,alto*.5-.33,v+(i+.5)*huella,w,alto+.66,huella+.004,t)
+  }
+ }
+ function jardin(u,v,w,h=.56){
+  c(u,h*.5-.38,v,w,h+.76,.79,piedra)
+  c(u,h+.13,v,w-.12,.28,.69,0x4b6b31)
+  if(detalle)for(let i=.27;i<w;i+=.44){
+   d.esfera(u+i-w*.5,h+.22,v,.32,.28+.14*cos(i*4),.39,i%2<1?0x6e8b36:0x315939)
+   if(i%2<.47)d.esfera(u+i-w*.5,h+.37,v+.28,.11,.08,.105,0xd87447)
+  }
+ }
+ return {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}
+}
+function luxor(d){
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-4036.56,-1400.32,1.118)
+ cuerpo(0,-1.16,20.32,18.14,29.2,caliza)
+ laterales(0,-1.16,20.32,18.14,8,3,5.2)
+ c(-7.22,17.2,-.55,5.85,24,1.35,piedra)
+ c(6.35,17.2,-.56,7.55,24,1.33,0xc3bfb4)
+ c(6.42,17.2,.15,.84,24,.115,piedra)
+ for(let i=0;i<8;i++){
+  const y=5.2+i*3
+  vidrio(-.86,y+1.3,-1.12,6.74,2.39,i%4?cristal:sombra,4)
+  balcon(-.86,y,-1.15,6.85,marfil,agua,1.32)
+  c(-.86,y+.25,-.02,6.84,.43,.29,marfil)
+  for(const u of [4.52,8.35])vidrio(u,y+1.58,.13,2.64,1.52,cristal,2)
+  if(d.detalle)for(let j=0;j<5;j++)c(-7.22,y+.33+j*.59,.14,5.83,.035,.05,0x98826d)
+ }
+ c(-2,30.2,-9,5,1.93,6,marfil)
+ c(0,2,-.54,20.33,6.17,1.16,marfil)
+ for(const u of [-7.2,-2.63,1.95])vidrio(u,2.8,.1,4.24,2.51,0x365b60,2)
+ c(6.85,2.77,.095,5.53,2.52,.16,0x78685a)
+ nombre(6.85,2.8,.19,4.22,'LUXOR')
+ nombre(6.04,3.26,.19,2.11,'EDIFICIO')
+ escalinata(-2.65,.08,4,1.51,9,.32,marfil)
+ for(const x of [-7.23,1.84])jardin(x,2.48,4.25)
+ d.arbol(3.45,3.54,10,'palma')
+ d.arbol(-8.76,3.79,7.5,'copa')
+}
+function onix(d){
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3831.85,-1036.1,0)
+ cuerpo(.52,-1.13,15.58,20.18,32,marfil)
+ laterales(.52,-1.13,15.58,20.18,9,3,5)
+ // La caja blanca del último dúplex abraza la ranura vertical.
+ for(const u of [-4.45,5.72])c(u,18.44,-.58,5.16,26.85,1.16,gres)
+ c(-6.85,18.35,-10,2.84,27.24,1.62,0x954a36)
+ c(-7.51,18.35,-11.13,.36,27.24,.69,oscuro)
+ c(-.21,31.14,.025,11.51,2.12,.61,marfil)
+ for(const s of [-1,1])c(-.21+s*5.12,28.34,.03,1.28,5.1,.58,marfil)
+ for(let i=0;i<9;i++){
+  const y=5+i*3
+  if(i<8)vidrio(5.96,y+1.58,.025,2.95,1.4,i%3?cristal:sombra,2)
+  vidrio(.72,y+1.32,-1.065,4.4,2.43,cristal,3)
+  balcon(.67,y,-1.09,4.8,marfil,0x435e66)
+  vidrio(-6.24,y+1.96,.038,1.59,1.54,sombra,2)
+  c(-7.03,y+1.96,-.9,.13,1.54,1.91,sombra)
+  c(-7.68,y,-5.65,1.99,.28,7.83,marfil)
+  if(d.detalle){
+   c(-7.33,y+1.37,-5.29,.18,2.38,4.64,cristal)
+   for(const j of [.37,.65,.91,1.17])c(-8.62,y+j,-5.65,.045,.043,7.8,grafito)
+   for(const j of [-9.46,-5.67,-1.84])c(-8.62,y+.64,j,.056,1.09,.06,grafito)
+  }
+ }
+ c(-4.57,3,-.51,5.14,3.65,.95,0x524944)
+ nombre(-4.57,3,.016,4.1,'ONIX 48','#d9ceba')
+ vidrio(1,3,-1,5.5,3.55,oscuro,3)
+ c(1,1,-.53,5.55,1.3,1.36,piedra)
+ escalinata(1,.16,5,1.65,10,.32,piedra)
+ for(const u of [-1.34,3.34])d.viga(u,2.66,.16,u,1,3.42,.041,acero)
+ for(const u of [-4.42,5.92])jardin(u,.72,4.69,1.43)
+ d.arbol(-5.39,2,3.8,'palma')
+}
+function sunset(d){
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3630.74,-1022.17,-2.025)
+ cuerpo(0,-1.89,23.34,22.05,49.97,blanco)
+ laterales(0,-1.89,23.34,22.05,14,3.09,6.71)
+ c(0,2.46,-.88,23.4,8.08,2.48,grafito)
+ for(let i=0;i<14;i++){
+  const y=6.71+3.09*i
+  for(const s of [-1,1]){
+   vidrio(s*2.43,y+1.3,-1.83,4.29,2.44,cristal,2)
+   balcon(s*2.43,y,-1.9,4.57,blanco,agua,1.55)
+   c(s*6.31,y+1.57,-1,3.08,3.11,1.88,blanco)
+   vidrio(s*6.31,y+1.59,-.014,2.91,2.28,i%3?cristal:agua,2)
+   vidrio(s*9.81,y+1.33,-1.82,3.21,2.43,cristal,2)
+   balcon(s*9.81,y,-1.9,3.7,blanco,agua,1.78)
+   if(d.detalle)c(s*11.64,y+.63,-1.1,.08,.93,1.8,agua)
+  }
+ }
+ c(0,49.82,-.99,23.73,.58,2.35,blanco)
+ c(0,51.15,-10.15,5.2,2.42,5.21,blanco)
+ c(0,6.28,.16,23.61,.76,1.97,blanco)
+ c(0,3.79,.412,22.5,3.41,.12,cristal)
+ for(const u of [-9,-6,-3,3,6,9])c(u,3.79,.49,.089,3.42,.1,acero)
+ for(const u of [-4.25,4.25])c(u,3.26,1.13,1.09,5.35,1.7,oscuro)
+ c(0,5.73,1.81,9.77,1.34,3.33,grafito)
+ c(0,6.85,3.36,9.63,1.05,.086,agua)
+ nombre(-1.36,5.82,3.49,5.54,'SUNSET 100')
+ for(let i=0;i<4;i++)c(1.98+i*.51,5.8,3.49,.44,.47,.068,[0xf3ebea,0x9ea6af,0xb6828d,0xba596b][i])
+ for(const u of [-7.97,7.97]){
+  if(d.detalle)for(let i=0;i<11;i++)c(u,.35+i*.13,.51,6.9,.057,.08,acero)
+  jardin(u,1.21,6.76)
+ }
+ c(0,.68,1.49,7.54,2.06,2.58,grafito)
+ escalinata(0,2.8,6.51,1.74,10,.29,grafito)
+}
+
+// Dos proyectos vecinos del mismo promotor. El primero remata con grandes
+// marcos alrededor de los dúplex y la segunda pareja tiene pérgolas abiertas.
+function towers(d){
+ for(const oeste of [true,false]){
+  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=oeste?
+   obra(d,-3812.8,-988.16,-.551):obra(d,-3775.33,-982.98,-.551)
+  const ladrillo=0xae5e41,claro=0xe7d1ab
+  if(oeste){
+   cuerpo(-.18,-3.01,24.18,13.18,49.7,ladrillo)
+   cuerpo(-14.77,-4.24,4.95,10.32,43.21,ladrillo)
+   cuerpo(12.01,-.07,10.57,19.21,49.7,ladrillo)
+   laterales(12.01,-.07,10.57,19.21,15,3,4.7)
+  }else{
+   cuerpo(0,-1.06,25.21,20.75,49.7,ladrillo)
+   laterales(0,-1.06,25.21,20.75,15,3,4.7)
+  }
+  const u=oeste?.42:-3.57,v=oeste?-2.87:-.93
+  c(u,26.75,v,6.24,54.22,3.11,ladrillo)
+  if(oeste)c(-2.17,25.21,-1.38,4.42,50.86,.53,claro)
+  for(let i=0;i<15;i++){
+   const y=4.7+3*i
+   vidrio(u+(oeste?1.19:0),y+1.47,v+1.59,1.49,1.56,i%4?cristal:sombra,2)
+   if(oeste){
+    vidrio(-2.4,y+1.61,-1.07,.4,.62,sombra)
+    vidrio(-8.31,y+1.49,-2.975,2.14,1.68,sombra,2)
+    vidrio(9.04,y+1.24,-.017,3.78,2.36,cristal,2)
+    balcon(9.05,y,-.03,4.1,claro,0x526f77)
+    vidrio(13.51,y+1.48,-.02,2.06,1.66,cristal,2)
+   }else{
+    for(const [m,w] of [[-8.09,3.01],[1.85,4.31]]){
+     vidrio(m,y+1.22,-1,w-.17,2.34,i%3?cristal:sombra,2)
+     balcon(m,y,-1.01,w,claro,0x55747b,1.19)
+    }
+    for(const m of [5.6,9.73])vidrio(m,y+1.46,-1.005,1.97,1.72,cristal,2)
+    if(d.detalle)vidrio(7.61,y+1.49,-1.005,.52,.57,sombra)
+   }
+  }
+  for(const [m,w,b] of oeste?[[11.97,10.26,1.27],[-9.26,5.42,-2.7]]:[[-9.42,6.45,.39],[6.03,12.79,.39]]){
+   for(const y of [43.71,49.94])c(m,y,b,w,.73,1.36,claro)
+   for(const s of [-1,1])c(m+s*(w*.5-.34),46.83,b,.68,6.26,1.36,claro)
+   c(m+w*.17,48.08,b-.59,w*.42,2.93,.51,0x674e43)
+   vidrio(m+w*.17,48.1,b-.28,w*.31,1.81,sombra,2)
+  }
+  const m=oeste?11.92:0,b=oeste?0:-1
+  vidrio(m,2.7,b+.02,9.4,3.42,sombra,5)
+  c(m,4.43,b+1.31,10.65,.43,3.21,claro)
+  escalinata(m,b+.19,6.05,1.05,6)
+  for(const s of [-1,1]){
+   c(m+s*4.75,2.08,b+2.3,.36,4.51,.36,ladrillo)
+   jardin(m+s*3.93,b+2.11,1.63,.87)
+  }
+  if(!oeste){
+   c(8.24,2.29,-.78,7.26,2.86,.51,ladrillo)
+   nombre(8.24,2.34,-.51,6.96,'ALAMEDA TOWERS')
+  }
+ }
+}
+function alameda(d){
+ for(const oeste of [true,false]){
+  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=oeste?
+   obra(d,-3745.43,-948.28,-.49):obra(d,-3708.69,-935.44,-.49)
+  const fondo=oeste?16.1:14.4,H=oeste?47.85:50.9,p=oeste?14:15
+  cuerpo(0,-1.4,22.73,fondo-1.4,H,gres)
+  if(!oeste){
+   cuerpo(2.66,-14.29,17.21,29.26,H,gres)
+   laterales(2.66,-14.29,17.21,29.26,p,3.05,5.15)
+  }
+  const z=oeste?-2.45:-1.36
+  c(-5.92,H/2,-1.43,3.57,H,1.65,caliza)
+  for(let i=0;i<p;i++){
+   const y=5.15+i*3.05
+   for(const [u,w,b] of [[-9.44,3.64,-1.43],[-1.55,5.34,-1.43],[9.21,3.93,z]]){
+    if(b< -2)c(u,y+1.49,b+.58,4.33,3.06,1.23,gres)
+    const v=b< -2?-1.12:b
+    vidrio(u,y+1.33,v+.11,w-.39,2.51,i%3?cristal:agua,2)
+    balcon(u,y,v,w,caliza,agua)
+   }
+   vidrio(-5.17,y+1.9,-.56,.76,.53,cristal)
+   for(const u of [2.68,5.53])vidrio(u,y+1.58,-1.34,2.36,1.81,agua,2)
+   if(i%3===1)for(const s of [-1,1])c(9.21+s*1.91,y+1.55,.04,.25,3.17,.48,caliza)
+  }
+  laterales(0,-1.4,22.73,fondo-1.4,p,3.05,5.15)
+  c(0,H+.89,-3.5,18.68,1.36,.09,agua)
+  c(-5.5,H+1.55,-10,6.17,3.1,5.1,marfil)
+  if(d.detalle){
+   for(const m of [1,8])for(const v of [-5,-10])c(m,H+1.64,v,.18,3.09,.18,0x855134)
+   for(let i=0;i<12;i++)c(.7+i*.69,H+3.14,-7.5,.15,.21,6,0x945b34)
+   for(const m of [2.6,6.4]){
+    c(m,H+.49,-7.5,2.7,.36,2.62,marfil)
+    c(m,H+.69,-7.5,2.27,.08,2.24,agua)
+   }
+  }
+  // Dintel corrido y dos pilares de ladrillo. El tramo derecho aloja el rótulo.
+  vidrio(1,3.07,-1.31,16.61,3.38,0x345056,7)
+  c(1,4.82,-.07,17.61,.55,3.73,0x85715f)
+  for(const u of [-2.4,3.79])c(u,2.13,-1.13,.69,5.03,.8,gres)
+  escalinata(.69,-1.1,5.38,1.64,10,.34,0x988f81)
+  for(const u of [-1.8,.71,3.15])d.viga(u,2.64,-1,u,1.01,2.32,.037,acero)
+  for(const u of [-5.28,6.7])jardin(u,.47,6.15,1.14)
+  if(oeste){
+   c(9.36,1.21,.41,4.62,3.52,1.31,gres)
+   nombre(9.36,2.1,1.09,4.38,'ALAMEDA 100-46')
+   if(d.detalle)for(let i=0;i<26;i++)c(7.12+i*.178,3.66,.69,.083,1.54,.18,marfil)
+  }
+ }
+}
+function ria(d){
+ for(const [x,z] of [[-4110.64,-1156.92],[-4071.13,-1135.59]]){
+  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,x,z,-.519)
+  const arena=0xc49d7b,losa=0xe1d5c0
+  cuerpo(0,-7.52,43.03,12.68,50.41,arena)
+  cuerpo(-.19,-20.17,15.66,3.92,51.42,arena)
+  laterales(0,-7.52,43.03,12.68,15,3,5.41)
+  c(.88,26.3,-3.12,.64,49.18,3.72,0x7f7367)
+  for(const s of [-1,1]){
+   const u=.85+s*10.87,m=.85+s*3.58
+   cuerpo(u,-.32,4.74,7.27,50.41,arena)
+   cuerpo(m,-3.88,5.78,3.71,50.41,arena)
+   for(let i=0;i<15;i++){
+    const y=5.41+i*3
+    vidrio(u+s*.8,y+1.52,-.26,1.98,1.66,cristal,2)
+    vidrio(m,y+1.32,-3.83,2.76,2.41,sombra,2)
+    balcon(m,y,-3.86,4.66,losa,0x677379,.86)
+    vidrio(.85+s*7.42,y+1.43,-7.46,1.34,1.99,sombra)
+    vidrio(s*17.2,y+1.6,-7.46,3.53,1.5,cristal,2)
+    if(d.detalle)c(u-s*2.37,y+1.72,-3.56,.094,1.18,1.67,cristal)
+   }
+  }
+  c(.85,2.09,-1.9,26.44,6.7,4.39,0x645b50)
+  vidrio(.85,3.56,.36,26.14,2.59,0x384e50,13)
+  c(.85,5.32,1.56,16.24,.72,4.92,marfil)
+  for(const s of [-1,1])for(const t of [6.11,6.45])d.tronco(.85+s*t,3.18,3,.082,.082,4.63,acero)
+  escalinata(.85,.42,24.17,2.38,13,.31,losa)
+  d.viga(.85,2.43,2.3,.85,1,4.69,.04,acero)
+  c(.85,2.23,1.98,5.31,1.46,.41,0x514c46)
+  nombre(.85,2.45,2.21,4.91,'LA RÍA')
+  for(const s of [-1,1]){
+   jardin(.85+s*4.21,2.74,3.68,1.84)
+   const u=.85+s*8
+   c(u,1.54,2.8,2.26,2.22,.58,0x62574d)
+   c(u,2.66,2.8,2.04,1.18,.21,0x6c9287)
+   nombre(u,2.59,2.92,1.88,'LA RÍA','#182e30')
+   d.arbol(.85+s*11.38,3.58,5.68,'copa')
+  }
+ }
+}
+function skorpio(d){
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3523.22,-1044.82,-.444)
+ cuerpo(0,-1.34,37.62,21.86,34.7,blanco)
+ for(const s of [-1,1]){
+  const u=s*12.28
+  cuerpo(s*21.64,-1.34,5.68,6.39,34.7,blanco)
+  cuerpo(s*21.64,-14.91,5.68,8.22,34.7,blanco)
+  laterales(s*21.64,-1.34,5.68,6.39,10,3,4.7)
+  for(const t of [-1,1]){
+   const m=u+t*6.52
+   c(m,18.04,-.59,1.07,36.4,1.67,0x737f89)
+   for(let i=0;i<10;i++){
+    const y=4.7+3*i
+    vidrio(u+t*9.13,y+1.66,-1.28,2.74,1.53,cristal,2)
+    vidrio(u+t*3.07,y+1.32,-1.28,5.49,2.4,i%4?cristal:agua,3)
+    balcon(u+t*3.07,y,-1.34,5.76,blanco,agua,1.41)
+   }
+  }
+  c(u,35.86,.02,14.22,.57,.64,0x737f89)
+  c(u,19,-.42,.42,32.3,1.99,blanco)
+  c(u,34.74,-.16,12.19,.43,2.51,blanco)
+  c(u,35.82,-10,5.04,2.81,5.73,marfil)
+ }
+ c(0,1.07,-.61,48.73,6.84,1.52,marfil)
+ vidrio(0,2.36,.2,16.5,3.89,oscuro,8)
+ c(0,4.33,1.68,16.17,.64,4.42,blanco)
+ for(const s of [-1,1]){
+  c(s*6.97,2.21,3.41,.46,4.48,.46,marfil)
+  jardin(s*6.19,4,5.76,.94)
+  for(const [i,h] of [[11,10],[16,6.09],[20,11.33]])d.arbol(s*i,4.25,h,'palma')
+  if(d.detalle)for(let j=0;j<27;j++)c(s*(8.81+j*.57),1.07,1.21,.09,3.44,.12,grafito)
+ }
+ escalinata(0,.4,6.42,.97,6,.38)
+ c(-5.6,1.05,4.61,4.34,2.23,.36,0x48525a)
+ nombre(-5.6,1.39,4.81,3.95,'SKORPIO')
+}
+function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia){
+ const u=ocultar.reduce((s,p)=>s+p[0],0)/ocultar.length
+ const v=ocultar.reduce((s,p)=>s+p[1],0)/ocultar.length
+ return {id:'villa-'+id,n,dir,fuente,x,z,elevacion,a:atan2(u-x,z-v),radio:110,ocultar,residenciaPropia,
+  dibujar(d){modelo(d);d.orientar()}}
+}
+export const villaFotos=[
+ sitio('skorpio','Skorpio','Carrera 49C #99-30',
+  'https://www.realtor.com/international/co/carrera-49c-99-30-villa-santos-barranquilla-atlantico-barranquilla-atlantico-310104164633/',
+  [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838),
+ sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
+  'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
+  [-3790,-953,-.337],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648),
+ sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
+  'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
+  [-3721,-918,-.329],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649),
+ sitio('la-ria','La Ría','Carrera 47 #102-170',
+  'https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg',
+  [-4093,-1117,-.326],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141),
+ sitio('onix','Ónix 48','Carrera 48 #100-174',
+  'https://staticw.s3.amazonaws.com/inmuebles/gr129054420190321105724.jpg',
+  [-3846,-1023,-.35],[[-3831.9,-1046.8]],onix),
+ sitio('luxor','Luxor','Calle 106, Villa Santos',
+  'https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg',
+  [-4026,-1415,-.29],[[-4045.2,-1404.5]],luxor),
+ sitio('sunset-100','Sunset 100','Calle 100 #48-34',
+  'https://cdn2.infocasas.com.uy/repo/img/685adb064a6e4_infocdn__aecb43ae-7f0c-465e-a43e-a4d0ab6f9e91.jpeg',
+  [-3649,-997,-.36],[[-3619.9,-1016.9]],sunset),
+]

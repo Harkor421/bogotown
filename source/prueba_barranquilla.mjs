@@ -80,7 +80,7 @@ for(const [type,pointerId,offsetX] of [['down',1,300],['down',2,560],['move',2,7
 assert.equal(nodos.get('#punto').textContent,desde)
 // El visor tiene que distinguir la vía de acceso de la ubicación del peatón.
 const dom=id=>nodos.get('#'+id)
-for(const [id,n] of [['semaforos',80],['paraderos',80],['huecos',9],['parques',338],['conjuntos',365],['norte',17]]){
+for(const [id,n] of [['semaforos',80],['paraderos',80],['huecos',9],['parques',338],['conjuntos',365],['norte',red.norte.size]]){
  dom(id).click()
  assert.equal(dom(id)['aria-pressed'],'true')
  assert.equal(dom('resultados').children.length,n)

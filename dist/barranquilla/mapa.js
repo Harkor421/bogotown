@@ -249,6 +249,9 @@ export function mapa(red,p,viajar,marcar){
    const {x,z,a}=q.tramo,pendiente=Math.abs(Math.round(100*rasante(x,z,a,9)))
    $('#punto').textContent=q.n+' · ≈ '+Math.round(cota(x,z))+' m · '+tr('Pendiente')+' '+pendiente+' %'
   }
+  const referencia=$('#referenciaEdificio')
+  referencia.hidden=!q.fuente
+  referencia.href=q.fuente||''
   const borde=q.calle||q.vistaAcceso||q
   const hacia=q.parque?q.edificio:q.puerta||q.mirar||q.marca
   $('#contrastar').href=enlacePanorama(borde.x,borde.z,hacia?Math.atan2(hacia.x-borde.x,borde.z-hacia.z):q.a??0)

@@ -1,3 +1,6 @@
+import {villaFotos} from './villaFotos.js'
+import {riomarFotos} from './riomarFotos.js'
+import {buenaFotos} from './buenaFotos.js'
 import {castellana} from './castellana.js'
 import {plazaParque} from './plazaParque.js'
 import {paseo99} from './paseo99.js'
@@ -9,6 +12,22 @@ import {villaSantos} from './villaSantos.js'
 import {riomar} from './riomar.js'
 import {corredor} from './corredor.js'
 const {cos,sin,hypot,atan2,floor,abs}=Math
+// Fotografías, galerías y láminas de proyecto consultadas en cada ficha.
+const fuentes={
+ "riomar-duville": "https://arquitecturayconcreto.com/blog/nuestros-proyectos/apartamentos-para-entrega-inmediata-en-el-caribe/",
+ "riomar-vivace": "https://arquitecturayconcreto.com/blog/nuestros-proyectos/los-mejores-proyectos-inmobiliarios-en-el-caribe/",
+ "riomar-lunique": "https://arquitecturayconcreto.com/proyectos/caribe/lunique-apartamentos/",
+ "riomar-american-golf": "https://www.hotelamericangolf.com/galeria.html",
+ "gran-boulevard": "https://www.templadosa.com/portfolio_item/centro-comercial-gran-boulevard/",
+ "ghl-barranquilla": "https://res.cloudinary.com/logicaghl/image/upload/v1688588281/home_horizontal_h5_L_Hj_Z2_abbca7c999.jpg",
+ "ghl-collection": "https://eur3.otcdn.com/imglib/hotelphotos/7/8/387/hotel-ghl-collection-barranquilla-20240616205612000800.webp",
+ "aqualina-plaza": "https://cdn2.infocasas.com.uy/repo/img/695bd92dd0874_infocdn__13621-1-1767120756jpg.jpg",
+ "paseo-99": "https://emisoraatlantico.com.co/local/alcaldia-de-barranquilla-inicia-nuevas-obras-viales-en-el-norte-de-la-ciudad/",
+ "torres-atlantico": "https://www.ihg.com/crowneplaza/hotels/us/en/barranquilla/baqbc/hoteldetail/photos-tours",
+ "plaza-del-parque": "https://coningenio.co/projectos/plaza-del-parque-barranquilla/",
+ "plaza-galeria": "https://www.plazadelparque.co/",
+ "dann-carlton": "https://www.danncarltonbaq.co/"
+}
 const paso=[-.5361,.8442]
 const punto=(s,t=0)=>[-3011.0+s*paso[0]+t*paso[1],-1590.25+s*paso[1]-t*paso[0]]
 const eje=atan2(-paso[1],paso[0])
@@ -75,12 +94,21 @@ const token=b=>b.osm?'o'+b.osm:b.catastro?'c'+b.catastro+'_'+b.pieza:b.x+'_'+b.z
 export function prepararNorte(red,lotes){
  const frentes=new Map(),reemplazos=new Map(),vistas=new Map(),solidos=new Map(),norte=new Map()
  const lotesPorClave=new Map()
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor]){
+ // Relación exacta entre cada planta sustituida y su destino, incluso en
+ // edificios con varias piezas. No asignar por semejanza de nombre.
+ red.frentePorHuella=new Map()
+ red.modeloNorte=b=>red.frentePorHuella.get(token(b))
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos]){
   for(const v of grupo){
-   const q={elevacion:-.194,...v,norte:true,aPie:true,portada:v===grupo[0]}
+   const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
    if(q.id==='riomar-vivace')q.elevacion=-.259
+   if(norte.has(q.id))throw Error('Destino repetido '+q.id)
    norte.set(q.id,q)
+   if(q.residenciaPropia){
+    const acceso=red.residencias.get('residencia-'+q.residenciaPropia)
+    if(acceso)Object.assign(acceso,{accesoPropio:true,fuente:q.fuente,x:q.x,z:q.z,a:q.a,elevacion:q.elevacion})
+   }
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
    celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))
    if(q.huella||q.solidos)celdas(q.x,q.z,260,k=>inscribir(solidos,k,q))
@@ -97,6 +125,7 @@ export function prepararNorte(red,lotes){
      const [k,b]=candidatos[0]
      if(!reemplazos.has(k))reemplazos.set(k,new Set)
      reemplazos.get(k).add(token(b))
+     if(!red.modeloNorte(b))red.frentePorHuella.set(token(b),q)
     }
    }
   }

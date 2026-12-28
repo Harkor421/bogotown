@@ -7,18 +7,18 @@ export function acabadoLocal(material,soloVidrio=false){
  material.onBeforeCompile=s=>{
   s.uniforms.solNorte=dia
   s.uniforms.ocasoNorte=tarde
-  const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying float frenteClase;\n'
+  const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying float frenteClase; varying vec3 tamCara; varying vec3 localNormal;\n'
   s.vertexShader=varian+s.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
    vec4 pf=vec4(transformed,1.);
    vec3 nf=normal;
    frenteClase=1.;
-   frenteLocal=position;
+   frenteLocal=position; tamCara=vec3(0.); localNormal=normal;
    #ifdef USE_INSTANCING
     pf=instanceMatrix*pf;
     nf=normalize(mat3(instanceMatrix)*normal);
     vec3 tam=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-    frenteLocal=position*tam;
+    frenteLocal=position*tam; tamCara=tam;
     vec3 tinta=instanceColor;
     bool pano=tinta.b>tinta.r*1.22 && tinta.b>tinta.g*.93 && tinta.b>.045 && tam.y>.37 && max(tam.x,tam.z)>.41;
     bool ladrillo=tinta.r>tinta.g*1.92 && tinta.r<.66 && tinta.g>tinta.b*1.18 && tam.y>.36;
@@ -37,6 +37,15 @@ export function acabadoLocal(material,soloVidrio=false){
    vec2 perfil=vec2(dot(frentePos.xz,vec2(pared.z,-pared.x)),frentePos.y);
    float escalaF=max(fwidth(perfil.x),fwidth(perfil.y));
    float ruidoF=semillaFrente(floor(perfil*59.))-.5;
+   // Distancias en metros hasta los cuatro bordes del propio paño.
+   vec2 tamF=vec2(abs(localNormal.z)*tamCara.x+abs(localNormal.x)*tamCara.z,tamCara.y);
+   vec2 locF=vec2(dot(frenteLocal.xz,vec2(localNormal.z,-localNormal.x)),frenteLocal.y);
+   vec2 bordeF=max(vec2(0.),.5*tamF-abs(locF));
+   float nitido=1.-smoothstep(.033,.16,escalaF);
+   float anchoF=max(.001,escalaF);
+   float cantoF=min(bordeF.x,bordeF.y);
+   float tieneF=step(.15,min(tamF.x,tamF.y));
+   if(pared.y<-.7)outgoingLight*=vec3(.58,.62,.72);
    if(abs(pared.y)<.3){
     if(frenteClase>.5&&frenteClase<1.5){
      vec3 reflejo=reflect(dirF,pared);
@@ -53,12 +62,36 @@ export function acabadoLocal(material,soloVidrio=false){
      float ventana=step(.32,pisoF)*step(.31,fract(az*84.));
      vec3 edificios=vec3(.074,.14,.19)*(.33+ventana*.39+panel*.27);
      vec3 reflejado=mix(cielo,edificios,linea);
-     float persiana=step(.72,panel)*(.84+.16*cos(perfil.x*41.));
+     // Profundidad aparente de un vano. El marco se queda fijo y la
+     // pared del fondo se desplaza con respecto al vidrio al caminar.
+     float metros=max(1.,tamF.x)/max(1.,floor(tamF.x/1.55+.5));
+     float queda=tieneF*(1.-smoothstep(.063,.17,anchoF));
+     vec2 luzV=vec2(metros,min(3.45,max(tamF.y,1.)));
+     vec2 vano=(locF+tamF*.5)/luzV;
+     float habitacion=semillaFrente(floor(perfil-locF+.5)+floor(vano)*vec2(3.7,5.1));
+     vec2 puntoV=fract(vano);
+     vec2 direccion=vec2(dot(dirF.xz,vec2(pared.z,-pared.x)),dirF.y);
+     vec2 atras=puntoV+.94*direccion/(max(.19,frente)*luzV);
+     vec2 distV=min(atras,1.-atras);
+     float profundidad=smoothstep(-.12,.04,min(distV.x,distV.y));
+     float techo=smoothstep(.94,1.18,atras.y);
+     float velo=step(.54,habitacion)*smoothstep(.08,.13,abs(puntoV.x-.5)+.28*habitacion-.145);
+     float persiana=velo*(.63+.27*cos(locF.x*43.+.46*sin(locF.y*4.))+.07*cos(locF.x*81.));
+     float division=1.-smoothstep(.011,.014+anchoF,min(puntoV.x,1.-puntoV.x)*metros);
+     vec3 fondo=mix(vec3(.009,.014,.022),vec3(.085,.068,.049),profundidad);
+     fondo+=techo*vec3(.17,.156,.142);
+     float cortina=smoothstep(.57,.59,habitacion)*smoothstep(.46,.49,atras.y+.37*habitacion);
+     fondo+=vec3(.05,.046,.04)*cortina*(.72+.27*sin(atras.y*124.));
      float factor=clamp(.22+.65*pow(1.-frente,3.)+.044*panel,0.,.86);
-     vec3 vidrio=outgoingLight*.68+reflejado*factor*vec3(.47,.76,.94)*(.16+.84*solNorte);
-     vidrio+=vec3(.058,.062,.063)*persiana*(.21+.79*solNorte);
+     float solV=.16+.84*solNorte;
+     vec3 vidrio=mix(outgoingLight*.46,fondo*solV+outgoingLight*.17,queda*.74)
+       +reflejado*factor*vec3(.68,.89,1.)*solV;
+     vidrio+=vec3(.081,.078,.068)*persiana*(.21+.79*solNorte)*queda;
      float encendida=step(.71,semillaFrente(floor(perfil*vec2(.26,.3))));
      vidrio+=vec3(.78,.402,.164)*encendida*(1.-solNorte)*(.32+panel*.33);
+     vidrio*=1.-.34*division*queda;
+     vidrio*=1.-.52*queda*(1.-smoothstep(.001,.096,cantoF));
+     vidrio+=vec3(.057,.068,.073)*queda*(1.-smoothstep(.003,.016,cantoF));
      outgoingLight=vidrio;
     }else if(frenteClase>1.5){
      vec2 bal=perfil*vec2(3.68,10.8);
@@ -72,7 +105,11 @@ export function acabadoLocal(material,soloVidrio=false){
      // Estuco y juntas sutiles. Atenuar antes de que el detalle sea subpíxel.
      float cerca=1.-smoothstep(.029,.09,escalaF);
      float marcas=semillaFrente(floor(perfil*vec2(21.,2.5)));
-     outgoingLight*=1.+cerca*(ruidoF*.069+(marcas-.5)*.025);
+     float surco=semillaFrente(floor(vec2(perfil.x*8.4,perfil.y*.21)));
+     float gotera=(1.-smoothstep(0.,.28+surco*.91,.5*tamF.y-locF.y))*surco;
+     float zocalo=1.-smoothstep(.0,.33,locF.y+tamF.y*.5);
+     outgoingLight*=1.+cerca*(ruidoF*.092+(marcas-.5)*.032)-tieneF*nitido*(.072*gotera+.119*zocalo);
+     outgoingLight+=vec3(.047,.04,.027)*(1.-smoothstep(.001,.022,cantoF))*nitido*tieneF;
     }
    }
    #include <opaque_fragment>
