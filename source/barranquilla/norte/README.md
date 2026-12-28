@@ -61,3 +61,11 @@ El generador [vistasPatio.mjs](vistasPatio.mjs) toma muestras a lo ancho y largo
 - `node source/barranquilla/norte/prueba_conjuntos_norte.mjs` verifica los enlaces, mallas, encuadres y llegadas.
 
 También se incorporan [Santillana y la calle 107](patiosNorte.md) y [Castilla Vieja](castillaVieja.md). Se añadieron cubiertas de cuatro faldones, arcos, jardineras, vehículos estacionados y adoquines. El color de las juntas, la vegetación y la distribución de los vehículos son decisiones de ambientación.
+
+## Revisión desde el mapa
+
+La ficha de un conjunto con vías interiores incluye un enlace con la cantidad de vistas. Abre el catálogo filtrado por el nombre de la urbanización y las huellas que admiten visita. En Alameda Campestre se verificaron 60 cámaras de vivienda. En Vizcaya se verificaron 35, además de la cámara general de acceso.
+
+Se corrigió la ubicación de los accesos de [Brizo y Toledo](buenaFotos.md). La capa de [Altos de Bonavista](buenaDos.md) añade tres torres y una entrada distinta de la de Brizo a lo largo del mismo borde de la calle 99. El [Movich Buró 51 y Carulla](rioCalle.md) se ven desde Altos de Riomar. Sus dos huellas están en Altos del Limón, fuera de los cuatro polígonos del inventario.
+
+La comprobación del 28 de diciembre de 2026 dio 482 huellas asociadas a modelos entre las 2.001 del inventario. De ellas, 433 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.

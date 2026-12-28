@@ -23,7 +23,10 @@ export function visita(red,id){
   const q=b&&red.modeloNorte(b)
   if(!q)return
   const [x,z,a,elevacion]=camara
-  return {id,x,z,a,elevacion,aPie:true,n:q.n,dir:q.dir,norte:true,fuente:q.fuente,alcance:q.alcance}
+  const ancho=Math.min(b.w,b.d),dist=Math.max(2.6,Math.hypot(x-b.x,z-b.z)-Math.max(b.w,b.d)*.5)
+  const encuadre=Math.min(.596,Math.max(.42,.565*ancho/dist))
+  return {id,x,z,a,elevacion,aPie:true,n:q.n,dir:q.dir,norte:true,fuente:q.fuente,alcance:q.alcance,
+   edificio:{encuadre,x:b.x,z:b.z,h:b.h,ancho,nombre:q.n}}
  }
  const m=/^(osm|cat)_(-?\d+)_(\d+)(?:_\d+)?$/.exec(id)
  if(!m)return

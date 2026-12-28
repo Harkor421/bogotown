@@ -1,4 +1,4 @@
-// Calles 96–98, frente a Buenavista. Se usaron las fotos enlazadas en
+// Calles 96–99, frente a Buenavista. Se usaron las fotos enlazadas en
 // source/barranquilla/norte/buenaDos.md para diseñar volúmenes y materiales.
 const {sin,cos,PI,atan2}=Math
 const cal=0xf5f5ed,crema=0xeee5ce,acero=0xb9c2c1,antracita=0x353536,sombra=0x242a2a
@@ -299,6 +299,125 @@ function alkosto(d){
  d.orientar()
 }
 
+// El contorno 677562758 reúne Brizo y Altos de Bonavista. La planta
+// urbanística permite separar las tres torres estrechas de Bonavista.
+// La 1 mira a la carrera 58. Las otras dos se vuelven hacia la 59B.
+const altas=[[-2690.5,-1998.3,-.3415],[-2650.4,-2020,PI-.3415],[-2600.9,-2000.3,PI-.3415]]
+const portal99=[-2700.929,-2028.327,4.14362]
+function torreAlta(d,p){
+ const {b,alta}=taller(d,p)
+ const h=53.04,blanco=0xf3f5ef,frio=0xdfe6e3,azul=0x44808a
+ b(0,h/2-1,0,35.21,h+2,11.92,blanco)
+ // El paño central separa los dos balcones corridos en cada piso.
+ b(0,h*.5,6.595,3.187,h+1.52,1.444,blanco)
+ b(0,h*.5,-6.195,4.602,h+.79,1.411,frio)
+ for(const s of pares){
+  b(s*15.045,h*.5,6.203,5.101,h+.472,.853,blanco)
+  b(s*10.377,h*.5,6.178,.538,h+.258,.636,frio)
+  b(s*9.577,h*.5,-6.169,1.431,h+.665,.593,blanco)
+ }
+ for(let i=1;i<17;i++){
+  const y=i*3.12
+  b(0,y+1.58,7.357,.214,1.25,.132,0x59686d)
+  b(0,y+1.59,-6.929,2.984,1.19,.124,vidrios[i%6])
+  for(const s of pares){
+   const cristal=vidrios[(i+2*s+8)%6]
+   // Terraza y ventana pequeña horizontal junto a la alcoba exterior.
+   b(s*5.769,y+1.337,5.973,7.726,2.467,.115,cristal)
+   b(s*5.839,y+.078,6.856,8.694,.284,1.977,blanco)
+   b(s*5.839,y+.609,7.749,8.467,.905,.104,azul)
+   b(s*11.612,y+1.597,5.981,1.582,.855,.134,cristal)
+   b(s*15.038,y+1.531,6.637,4.108,1.845,.133,cristal)
+   b(s*5.509,y+1.595,-5.996,4.316,1.472,.112,cristal)
+   b(s*13.557,y+1.594,-5.995,4.626,1.478,.109,cristal)
+   b(s*17.631,y+1.585,.215,.112,1.748,5.224,cristal)
+   if(!alta)continue
+   b(s*5.839,y+1.092,7.763,8.568,.063,.082,acero)
+   b(s*10.052,y+.61,6.861,.111,.926,1.791,azul)
+   b(s*15.036,y+.592,6.718,4.32,.097,.214,frio)
+   b(s*15.041,y+1.535,6.722,.073,1.863,.065,acero)
+   b(s*17.707,y+1.586,.206,.095,1.776,.071,acero)
+   if(i<8){
+    for(const j of [-1,0,1])b(s*5.839+j*2.116,y+.625,7.816,.058,.968,.072,acero)
+    for(const j of [-1,1])b(s*5.839+j*1.617,y+1.358,6.054,.076,2.463,.059,acero)
+    if((i+s)%3===1){
+     b(s*8.838,y+.435,6.951,.768,.527,.719,cal)
+     d.esfera(s*8.841,y+.954,6.939,.411,.487,.403,0x507947)
+    }
+   }
+  }
+ }
+ for(const s of pares){
+  b(s*8.548,1.611,6.009,13.641,2.245,.137,vidrios[4])
+  b(s*17.632,1.524,.062,.134,2.497,7.287,vidrios[1])
+  if(alta)for(let j=0;j<7;j++)b(s*(2.021+2.174*j),1.531,6.156,.134,2.954,.241,cal)
+ }
+ b(0,h+.136,.36,35.656,.332,13.871,blanco)
+ b(0,h+.467,.235,34.681,.343,12.936,frio)
+ b(0,h+1.286,-.323,7.347,1.883,7.291,blanco)
+ b(0,h+2.312,-.323,7.748,.214,7.522,frio)
+}
+function bonavista(d){
+ for(const p of altas)torreAlta(d,p)
+ const {b,alta,gradas,jardin,vidrio}=taller(d,portal99)
+ const piedra=0x495058,oscuro=0x42454c
+ // El vestíbulo se adosa al pabellón existente 682826417.
+ b(.19,.393,-5.793,14.444,1.774,2.013,cal)
+ vidrio(-2.625,3.201,-5.483,8.619,3.892,6,2)
+ b(4.582,3.181,-5.682,5.788,4.167,1.227,sombra)
+ b(.094,5.434,-5.014,15.133,.677,3.584,cal)
+ b(7.454,2.899,-5.017,.43,5.437,3.356,cal)
+ b(-7.287,2.829,-5.55,.387,5.381,2.427,cal)
+ b(.168,5.812,-4.979,15.406,.102,3.694,antracita)
+ b(-2.281,.625,-4.471,6.656,1.343,2.164,oscuro)
+ gradas(-2.31,-3.367,6.609,1.29,8,oscuro)
+ b(-7.326,.597,-1.267,4.202,2.557,.73,piedra)
+ b(-7.352,1.141,-.879,3.661,1.389,.119,0x303840)
+ b(-7.352,1.659,-.91,3.787,.153,.126,piedra)
+ // El muro frontal lleva dos franjas de piedra y la placa incrustada.
+ if(alta){
+  for(const [y,txt] of [[1.423,'A L T O S   D E'],[1.074,'B O N A V I S T A'],[.743,'Calle 99  58 - 112']])
+   d.panel(-7.352,y,-.794,0,3.214,.359,'bonavista-'+txt,g=>{
+    g.fillStyle='#d7dcd9'
+    g.textAlign='center'
+    g.textBaseline='middle'
+    g.font='italic 700 108px Arial'
+    g.fillText(txt,512,67,964)
+   })
+  for(const k of pares)for(let j=0;j<14;j++){
+   const u=-7.323+1.984*k
+   b(u,.076+j*.13,-.871,.251,.115,.118,[0x56575a,0x394049,0x63666a][j%3])
+  }
+  for(let j=0;j<25;j++)b(4.531,1.352+j*.151,-4.956,5.552,.075,.244,acero)
+  for(const u of [1.792,3.621,5.557,7.319])b(u,3.173,-4.974,.07,3.96,.172,cal)
+  for(const x of [-2.972,-2.606])b(x,2.481,-5.294,.037,.849,.097,acero)
+  for(let j=0;j<8;j++)b(-2.318,1.252-j*.161,-3.183+j*.32,6.624,.036,.065,0x626972)
+ }else b(4.558,3.152,-4.964,5.691,3.861,.136,0x889498)
+ b(4.273,.322,-4.086,6.348,2.047,1.643,cal)
+ b(4.422,.655,-3.214,5.517,1.114,.197,0x708480)
+ b(4.378,1.387,-3.612,6.587,.151,1.301,cal)
+ jardin(8.696,-3.287,3.892)
+ jardin(-10.566,-2.19,2.669)
+ d.arbol(9.51,-1.556,8.871,'palma')
+ d.arbol(-10.93,-1.725,6.973,'palma')
+ // La cota aumenta más de un metro entre ambos accesos. Cada segmento
+ // de reja toma su altura en el punto medio y conserva la colisión OSM.
+ for(let j=0;j<12;j++){
+  const p=mundo(portal99,13.354+3.067*j,0)
+  const {b}=taller(d,[...p,portal99[2]])
+  b(0,.025,0,3.089,.854,.234,cal)
+  b(0,1.749,0,3.077,.087,.118,cal)
+  b(-1.533,.796,0,.14,2.089,.215,cal)
+  if(alta)for(let k=-7;k<=7;k++)b(k*.201,1.09,0,.045,1.351,.054,cal)
+  else b(0,1.079,0,3.079,1.329,.14,acero)
+  if(j%3===1){
+   b(0,.058,-.753,2.937,.568,.911,0x46603b)
+   d.arbol(0,-.82,5.941+.143*j,'palma')
+  }
+ }
+ d.orientar()
+}
+
 export const buenaDos=[
  {id:'buena-altos-parque',n:'Altos del Parque',dir:'Carrera 53 · Altos del Parque',
   fuente:'https://cf.bstatic.com/xdata/images/hotel/max1024x768/768629670.jpg?k=a2e9e56c01c1c3fcb6c548fc48d521e0bc8e6e6c58e2f7806fad3b40b0f0b9c1&o=',
@@ -311,5 +430,10 @@ export const buenaDos=[
  {id:'buena-casas52',n:'Casas de la carrera 52',dir:'Junto a Atlantis Suites',fuente:foto52,alcance:'A la derecha de la torre',
   ...camara(casas,-2,30.2,0,13,-.018),ocultar:[casas.slice(0,2)],dibujar:casas52},
  {id:'buena-alkosto',n:'Alkosto Buenavista',dir:'Calle 98 #51B-91',fuente:'https://www.coninsa.co/arquitectura/proyectos/productivo-comercio/alkosto-barranquilla/',
-  ...camara(esquina,30,18,-1,-2.7,-.127),ocultar:[[-3110.8,-1292.6]],dibujar:alkosto}
+  ...camara(esquina,30,18,-1,-2.7,-.127),ocultar:[[-3110.8,-1292.6]],dibujar:alkosto},
+ {id:'buena-bonavista',n:'Altos de Bonavista',dir:'Calle 99 #58-112',
+  fuente:'https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg',
+  ...camara(portal99,-5,20,-3.89,-3.3,-.119),ocultar:altas.map(([x,z])=>[x,z]),
+  solidos:[Float32Array.from(pares.flatMap(s=>[-s,s].flatMap(t=>mundo(portal99,7.433*t,-5.244+s*1.416))))],
+  alto:5.9,dibujar:bonavista}
 ]

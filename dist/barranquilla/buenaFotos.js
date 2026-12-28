@@ -446,8 +446,14 @@ function briAcceso(d,p){
   if(alta)for(let i=0;i<3;i++)b(x+i-.97,.77,-4.18,.29,1.67,.29,gris)
  }
 }
-const pBri=[-2707.85,-2017.5,4.14362]
-const brizzo=visita('brizzo','Brizo','Calle 99 #58-46',677562758,pBri,[-7,26,2.31,-5,-.134],
+// La manzana comparte el contorno OSM con Altos de Bonavista.
+// La caseta larga 682830838 corresponde al acceso 58-46. La caseta
+// corta 682826417 queda a otros 63 m y se dibuja en buenaDos.js.
+const pBri=[-2732.4544,-1974.1821,4.2705]
+// La vía de servicio y la cancela peatonal de cada conjunto se mantienen
+// separadas. El cerramiento intermedio se repone en buenaDos.js.
+portales[677562758]={x:-2718.3526,z:-2001.07,ancho:89.12}
+const brizzo=visita('brizzo','Brizo','Calle 99 #58-46',677562758,pBri,[5,24,0,-5,-.093],
  [[-2699.7,-1921.2,2.7],[-2650.8,-1950.5,2.84],[-2732.7,-1936.8,2.7]],briTorres,briAcceso,
  [rect(pBri,0,-6.97,23.76,4.14)])
 
@@ -520,21 +526,57 @@ function tolTorres(d,t){
  b(0,h+.74,0,8.54,2.71,6.6,0xdbc4a8)
 }
 function tolAcceso(d,p){
- const {b,lobby,placa,gradas,jardin,alta}=obra(d,p)
+ const {b,lobby,placa,jardin,alta}=obra(d,p)
  b(-1.3,3.5,-6.13,11.52,8.32,4.79,cal)
  b(-1.98,6.02,-3.71,10.27,3.78,.64,0xccc6bd)
- lobby(4.38,.99,-3.65,3.18,-.63)
+ // En la foto hay tres vanos distintos. La puerta está flanqueada
+ // por la ventana alta del control y la placa de numeración.
+ lobby(2.23,.99,-3.65,3.18,-.675)
+ b(-3.927,3.366,-3.654,3.818,.932,.157,0x366276)
+ b(1.704,2.543,-3.631,1.238,3.087,.18,0x37596b)
+ b(5.031,2.596,-3.737,2.203,3.095,.299,0x3c5f6b)
  b(-1.76,6.16,-3.34,7.31,1.99,.15,0x416b7d)
  b(-1.76,4.11,-3.41,10.58,.2,1.39,cal)
- b(3.43,2.68,-4.37,2.84,6.55,1.47,basalto)
+ b(3.249,2.708,-4.37,1.749,6.593,1.47,basalto)
  b(.77,2.41,-3.47,.68,3.21,.29,cal)
  placa('CRA. 58',.77,2.93,-3.279,.61)
  placa('98 - 71',.77,2.78,-3.279,.61)
- gradas(-.63,-.87,4.63,7)
+ // Seis huellas anchas, nariz oscura y baranda doble solo a la derecha.
+ for(let i=0;i<6;i++){
+  const y=.166*(i+1),v=-.877-.416*i
+  b(-.624,y*.5-.27,v,4.573,y+.54,.423,cal)
+  b(-.624,y-.017,v,4.592,.048,.428,basalto)
+ }
+ if(alta){
+  for(const u of [1.637,2.651]){
+   for(const i of [0,3,6])d.tronco(u,.573+i*.157,-.791-i*.419,.033,.034,.876,aluminio)
+   for(const y of [.644,1.012])d.viga(u,y,-.79,u,y+.945,-3.306,.043,aluminio)
+  }
+  for(let j=0;j<8;j++)
+   b(2.13,-.251+.065*j,-.602-.327*j,.974,.521+.13*j,.344,gris)
+  for(const u of [-5.851,-3.819,-1.997,1.101,2.317])
+   b(u,3.356,-3.559,.064,.933,.059,cal)
+  b(1.717,3.44,-3.531,1.192,.071,.052,cal)
+  for(const x of [-2.483,1.364]){
+   d.tronco(x,1.221,-3.146,.198,.127,.448,aluminio)
+   d.esfera(x,1.664,-3.145,.247,.386,.24,0x608338)
+  }
+ }
  b(-.63,.26,-3.45,5.76,1.58,.94,estuco)
  b(-4.62,1.34,-1.84,2.93,3.15,.47,noche)
  placa('T O L E D O',-4.62,1.46,-1.554,2.58,true,true)
- b(-4.62,2.25,-1.54,.59,.81,.056,0xd5aa79)
+ b(-4.62,2.25,-1.55,.64,.852,.056,0xd5aa79)
+ if(alta){
+  // Escudo dorado de Toledo. Trazo de la T sobre la placa.
+  b(-4.629,2.457,-1.507,.532,.044,.052,cal)
+  d.viga(-4.816,1.953,-1.507,-4.517,2.608,-1.507,.027,cal)
+  b(-4.619,2.953,-1.827,3.25,.115,.669,arena)
+  for(let j=-2;j<=2;j++){
+   const x=-4.49+.528*j
+   d.esfera(x,.374,-.917,.514,.397,.496,j%2?0x3d6033:0x537c40)
+   if(j%2)d.esfera(x,.679,-.829,.103,.098,.122,0xcf6558)
+  }
+ }
  b(7.48,3.73,-4.59,5.45,.28,6.31,cal)
  jardin(-7.43,-2.76,3,6.47)
  jardin(10.48,-2.96,3,7.78)
@@ -542,12 +584,17 @@ function tolAcceso(d,p){
  for(const x of [-6.09,-3.12])b(x,1.31,-1.83,.27,3.43,.78,arena)
  for(let i=-2;i<=2;i++)b(-1.76+1.23*i,6.16,-3.23,.074,2.03,.089,aluminio)
  for(let i=0;i<8;i++)b(5.36+i*.64,3.83,-1.28,.208,.24,1.38,cal)
- for(let i=0;i<27;i++)b(3.43,.24+.21*i,-3.6,2.77,.081,.081,i%2?0x9f8471:0x8b7063)
+ // Placas de piedra de distintas longitudes con juntas alternadas.
+ for(let i=0;i<27;i++){
+  const h=.221+.211*i,w=.782+.268*sin(i*1.95)
+  b(2.393+w*.5,h,-3.603,w,.196,.089,i%2?0x9f8471:0x866f63)
+  b(3.261+w*.5,h,-3.604,1.677-w,.194,.093,i%3?0x897669:0x775d52)
+ }
 }
 const pTol=[-2740.45,-1905.67,2.70818]
 // El generador de perímetros consulta esta tabla antes de crear las mallas.
 portales[677562760]={x:pTol[0],z:pTol[1],ancho:17}
-const toledo=visita('toledo','Toledo','Carrera 58 #98-71',677562760,pTol,[-4,12.8,1,-3,-.371],
+const toledo=visita('toledo','Toledo','Carrera 58 #98-71',677562760,pTol,[-4,13.3,-1.64,-3,-.202],
  [[-2763.8,-1891.2,2.703],[-2716.4,-1869.6,2.703]],tolTorres,tolAcceso,[rect(pTol,-1.3,-6.16,11.48,4.82)])
 
 // Anclas, giro, ancho, fondo y sentido de fachada por planta. Los últimos

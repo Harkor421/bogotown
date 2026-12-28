@@ -1,3 +1,4 @@
+import {rioCalle} from './rioCalle.js'
 import {palmAvenue} from './palmAvenue.js'
 import {altosVilla} from './altosVilla.js'
 import {conjuntos99} from './conjuntos99.js'
@@ -110,7 +111,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -125,8 +126,14 @@ export function prepararNorte(red,lotes){
    norte.set(q.id,q)
    if(q.residenciaPropia){
     const acceso=red.residencias.get('residencia-'+q.residenciaPropia)
-    if(acceso&&(q.id==='villa-soho-102'||q.id==='buena-vizcaya'||q.id==='villa-107-49e'))acceso.n=q.n
+    if(acceso&&(q.id==='villa-soho-102'||q.id==='buena-vizcaya'||q.id==='villa-107-49e'||q.id==='buena-brizzo'))acceso.n=q.n
     if(acceso)Object.assign(acceso,{accesoPropio:true,vistaAcceso:undefined,fuente:q.fuente,alcance:q.alcance,x:q.x,z:q.z,a:q.a,elevacion:q.elevacion})
+   }
+   // Ajuste exclusivo del encuadre vertical de los accesos. El juego
+   // vuelve gradualmente al ángulo normal al caminar dos metros.
+   if(q.residenciaPropia&&q.ocultar?.length&&!q.edificio){
+    const r=red.residencias.get('residencia-'+q.residenciaPropia)
+    if(r?.edificio)q.edificio={...r.edificio,nombre:q.n,encuadre:.524}
    }
    if(q.dibujar)celdas(q.x,q.z,q.radio||220,k=>inscribir(frentes,k,q))
    celdas(q.x,q.z,70,k=>inscribir(vistas,k,q))

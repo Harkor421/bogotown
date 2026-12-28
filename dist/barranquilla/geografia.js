@@ -1,3 +1,4 @@
+import {perfilBuro51} from './rioCalle.js'
 import {prepararMovilidad} from './movilidad.js'
 import {prepararTransito} from './transito.js'
 import {prepararNorte} from './norte.js'
@@ -112,6 +113,10 @@ export function lotes(m,lejos=false,silueta=false){
  for(let q=0,k=m.k;q<n;q++,k+=11){
   const inicio=m.inicios?.[q],osm=m.contornos?.getUint32(inicio,true)
   if(sustituidos.has(osm)||m.reemplazos?.has(osm))continue
+  if(lejos&&(osm===405045357||osm===1002707828)){
+   if(osm===405045357)lista.push(...perfilBuro51())
+   continue
+  }
   const volumen=lejos&&m.volumenesNorte?.get(osm)
   const perfil=volumen?undefined:m.perfiles?.[osm]||m.cuerpos?.[osm]
   const ficha=m.fichas?.[osm],pisos=ficha?.pisos||m.pisos?.[osm]||m.bajos?.[osm]||m.unidades?.[osm]||m.nucleo?.[osm]||perfil?.[0]||m.pisosMiramar?.[osm]||pisosDelConjunto(osm)||m.pisosMargen?.[osm]||m.pisosAltos?.[osm],local=esLocal(osm)

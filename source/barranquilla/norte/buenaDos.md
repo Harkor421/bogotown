@@ -1,6 +1,6 @@
-# Calle 98 y carreras 52 y 53
+# Calles 98 y 99 y carreras 52 y 53
 
-Cinco destinos de `dist/barranquilla/buenaDos.js` cubren seis plantas de la base local. Las imágenes se consultaron como referencias. Las ventanas, los rótulos, las barandas y los cerramientos se construyen en el navegador. El juego no descarga las fotos para dibujar la escena.
+Seis destinos de `dist/barranquilla/buenaDos.js` cubren nueve plantas de la base local. Las imágenes se consultaron como referencias. Las ventanas, los rótulos, las barandas y los cerramientos se construyen en el navegador. El juego no descarga las fotos para dibujar la escena.
 
 ## Altos del Parque
 
@@ -22,8 +22,20 @@ La [fotografía frontal de la manzana](https://cf.bstatic.com/xdata/images/hotel
 
 Para `buena-alkosto` se usaron la [galería del constructor Coninsa](https://www.coninsa.co/arquitectura/proyectos/productivo-comercio/alkosto-barranquilla/), la [foto de la esquina](https://d2xt7650da4t25.cloudfront.net/s3fs-public/2021-04/coninsa-construccion-diseno-alkosto-barranquilla.jpg) y la [dirección del almacén](https://www.alkosto.com/nuestra-compania/tiendas). Sobre la planta 444793276 se modelaron las dos caras de la esquina, la base arena, las franjas roja y azul, el aviso de dos líneas, las lamas del frente comercial y las rejillas de instalaciones. La parte posterior de la nave se resolvió por tramos siguiendo el lindero oblicuo. Su altura y los detalles de servicio son aproximados.
 
+## Altos de Bonavista · Calle 99 #58-112
+
+En la [foto del frente de acceso](https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg) se lee «Altos de Bonavista» sobre piedra oscura, con la dirección bajo el nombre. Muestra también peldaños grises, barandas de acero, un vestíbulo de vidrio, una celosía blanca, palmas y una torre con balcones gemelos y antepechos de vidrio azul verdoso. La [ficha inmobiliaria](https://www.fincaraiz.com.co/apartamento-en-venta-en-buenavista-barranquilla/191306002) vincula la foto al sector.
+
+[Obycon](https://obycon.com/proyectos/conjunto-residencial-altos-de-bonavista/) identifica la dirección, tres torres de diecisiete pisos y al cliente Fideicomiso Altos de Buenavista. Se adoptan esos diecisiete niveles y una altura estimada de 3,12 m entre pisos, con 53,04 m de cuerpo principal. La foto de portada de Obycon presenta una arquitectura diferente a la del edificio identificado por su placa. Para el diseño de la fachada prevalece la foto de la entrada.
+
+El [plano de la promoción original](https://image3.slideserve.com/6495905/slide6-l.jpg) ubica la entrada sobre la calle 99, una torre a la derecha y dos hacia la carrera 59B. La [perspectiva del proyecto](https://image3.slideserve.com/6495905/slide4-l.jpg) muestra quince pisos en la propuesta preliminar. Su disposición coincide con las plantas del mapa. Las fachadas posteriores se interpretan a partir de la [vista desde la piscina](https://image3.slideserve.com/6495905/slide5-l.jpg). Son referencias de proyecto, sujetas a cambios durante la construcción.
+
+El destino `buena-bonavista` sustituye las plantas [682826418](https://www.openstreetmap.org/way/682826418), [682489582](https://www.openstreetmap.org/way/682489582) y [682489583](https://www.openstreetmap.org/way/682489583), antes representadas con volúmenes genéricos de 6 m. Se conserva la base del pabellón [682826417](https://www.openstreetmap.org/way/682826417), tras la nueva fachada. Las medidas de la entrada, los detalles de la cubierta, la ubicación exacta de las palmas y las plantas traseras son aproximados.
+
+En el mapa, el [polígono 677562758](https://www.openstreetmap.org/way/677562758) abarca también Brizo, en el n.º 58-46 de la calle 99. Se respeta la visita de Brizo como acceso de ese registro y se crea una visita independiente para Bonavista. El [otro módulo de Buenavista](buenaFotos.md) ajusta la posición de Brizo y retira la parte de cerramiento que antes atravesaba los accesos. La reja intermedia vuelve a apoyarse en el terreno cada tres metros para absorber el desnivel.
+
 ## Comprobación
 
-Desde la raíz del repositorio se ejecuta `node source/barranquilla/norte/buenaDos.mjs`. Se comprueban las seis correspondencias con las plantas, las llegadas a pie, las matrices de ambos niveles de detalle y las visuales con el terreno activo. Para cada destino se lanzan tres rayos hacia la fachada. También se contrastan cinco puntos de cada uno de los cinco rótulos, tanto en la geometría del modelo como frente a la capa de sectores. La proyección de esos puntos debe caber en una cámara vertical con proporción de 9 a 19,5 y campo de visión de 59 grados.
+Desde la raíz del repositorio se ejecuta `node source/barranquilla/norte/buenaDos.mjs`. Se comprueban las nueve correspondencias con las plantas, las llegadas a pie, las matrices de ambos niveles de detalle y las visuales con el terreno activo. Para cada destino se lanzan tres rayos hacia la fachada. También se contrastan cinco puntos de cada uno de los ocho rótulos, tanto en la geometría del modelo como frente a la capa de sectores. La proyección de esos puntos debe caber en una cámara vertical con proporción de 9 a 19,5 y campo de visión de 59 grados.
 
-El recuento es de 5.103 instancias en detalle cercano y 1.047 en intermedio. La prueba de geometría no mide la frecuencia de cuadros de un teléfono, la apariencia del material final ni la legibilidad tipográfica en cada pantalla. Los interiores no se modelaron en este bloque.
+El recuento es de 7.105 instancias en detalle cercano y 2.052 en intermedio. La prueba de geometría no mide la frecuencia de cuadros de un teléfono, la apariencia del material final ni la legibilidad tipográfica en cada pantalla. Los interiores no se modelaron en este bloque.

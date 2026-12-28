@@ -85,6 +85,9 @@ function preparar(q){
 }
 function posicion(b,r,puntos,mallas){
  const opciones=[]
+ // La última casa de la hilera se asoma a una curva estrecha del tramo
+ // privado. El control de colisión y el rayo siguen siendo obligatorios.
+ const distanciaMinima=b.osm===675166472?2.01:2.56
  const normal=mallas.rumbo.find(([x,z])=>hypot(b.x-x,b.z-z)<.24)?.[2]
  for(const {x,z} of puntos){
   const dx=b.x-x,dz=b.z-z,l=hypot(dx,dz)
@@ -95,7 +98,7 @@ function posicion(b,r,puntos,mallas){
   // Distancia al borde real y primera planta en la línea de visión.
   let d=0
   while(d<l&&!ocupa(b.huella,x+dx*d/l,z+dz*d/l,.035))d+=.34
-  if(d<2.56||d>=l||d>19.5)continue
+  if(d<distanciaMinima||d>=l||d>19.5)continue
   const nota=abs(d-max(6.4,min(12,b.h*1.13)))+6.85*(1-alineacion)
   opciones.push({x,z,a,d,nota,l})
  }
@@ -113,11 +116,11 @@ function posicion(b,r,puntos,mallas){
   const angulo=max(.03,min(.47,atan2(cota(b.x,b.z)+altura-ojo.y,d)))
   const rayo=new T.Raycaster(ojo,new T.Vector3(ux,Math.tan(angulo),uz).normalize(),.06,l+1)
   const hit=rayo.intersectObjects(mallas.piezas,false)[0]
-  if(!hit||hit.distance<2.45||!ocupa(b.huella,hit.point.x,hit.point.z,.94))continue
+  if(!hit||hit.distance<distanciaMinima-.11||!ocupa(b.huella,hit.point.x,hit.point.z,.94))continue
   return [x,z,+a.toFixed(5),+(-angulo).toFixed(4)]
  }
 }
-const salida=[]
+const salida=[],conjuntos={}
 for(const [q,lista] of piezas){
  const r=lista[0].r,puntos=muestras(r),mallas=preparar(q)
  let n=0
@@ -128,12 +131,13 @@ for(const [q,lista] of piezas){
   if(!p)continue
   salida.push([id,p]);n++
  }
+ if(n)conjuntos[r.residencia]=[q.id,n]
  console.log(q.id,n,'de',lista.length)
 }
 salida.sort(([a],[b])=>a<b?-1:1)
 assert.equal(new Set(salida.map(([id])=>id)).size,salida.length)
 assert.ok(salida.length>=350)
-const js='// Generado por source/barranquilla/norte/vistasPatio.mjs. Metros y radianes.\nexport const vistasPatio={\n'+salida.map(([id,p])=>' '+JSON.stringify(id)+':'+JSON.stringify(p)).join(',\n')+'\n}\n'
+const js='// Generado por source/barranquilla/norte/vistasPatio.mjs. Metros y radianes.\nexport const vistasPatio={\n'+salida.map(([id,p])=>' '+JSON.stringify(id)+':'+JSON.stringify(p)).join(',\n')+'\n}\nexport const vistasPorConjunto='+JSON.stringify(conjuntos,null,1)+'\n'
 if(process.argv.includes('--revisar'))assert.equal(readFileSync(destino,'utf8'),js)
 else writeFileSync(destino,js)
 console.log('Vistas de vivienda',salida.length)

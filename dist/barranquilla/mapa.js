@@ -1,3 +1,4 @@
+import {vistasPorConjunto} from './vistasPatio.js'
 import {nivelCurvas,pintarCurvas} from './curvas.js'
 import {buscarSucursales} from './sucursalesCalle.js'
 import {enlacePanorama,puntoCalle} from './callejero.js'
@@ -14,6 +15,10 @@ const $=s=>document.querySelector(s),norm=s=>s.toLowerCase().normalize('NFD').re
 export const distancia=d=>d<1000?Math.round(d)+' m':(d/1000).toFixed(1)+' km'
 export function mapa(red,p,viajar,marcar){
  const mini=$('#mapita'),atlas=$('#atlas'),lista=$('#resultados'),busca=$('#buscar')
+ const viviendas=document.createElement('a')
+ viviendas.target='_blank';viviendas.rel='noopener noreferrer';viviendas.hidden=true
+ viviendas.style.cssText='color:#97f5e3;font-size:13px;white-space:nowrap;text-decoration:none;padding:8px 2px'
+ $('#referenciaEdificio').before(viviendas)
  let relieve=false,filtro=''
  const capas=red.gruposMovilidad,categorias=['norte','parques','conjuntos',...Object.keys(capas)]
  function filtrar(k){
@@ -248,6 +253,12 @@ export function mapa(red,p,viajar,marcar){
   if(relieve&&q.tramo){
    const {x,z,a}=q.tramo,pendiente=Math.abs(Math.round(100*rasante(x,z,a,9)))
    $('#punto').textContent=q.n+' · ≈ '+Math.round(cota(x,z))+' m · '+tr('Pendiente')+' '+pendiente+' %'
+  }
+  const grupo=vistasPorConjunto[q.residenciaPropia||q.residencia|| (q.id==='buena-alameda-casas'?677562759:0)]
+  viviendas.hidden=!grupo
+  if(grupo){
+   viviendas.href='./fachadas.html?conjunto='+encodeURIComponent(grupo[0])
+   viviendas.textContent=grupo[1]+' vistas ↗'
   }
   const referencia=$('#referenciaEdificio')
   referencia.hidden=!q.fuente

@@ -42,5 +42,5 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   assert.equal(lejos.tipo,'torre');cantidad++
  }
 }
-assert.ok(cantidad>=45)
+assert.ok(cantidad>=48)
 console.log('Cuerpos de torre coherentes en el horizonte',cantidad)

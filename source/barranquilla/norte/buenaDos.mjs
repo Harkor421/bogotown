@@ -27,7 +27,7 @@ delete globalThis.BAQ_DATOS
 import {buenaDos} from '../../../dist/barranquilla/buenaDos.js'
 import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
 const {sin,cos,hypot,floor}=Math
-const ids=[[1342572737,1342572736],[683447531],[677562763],[683447530],[444793276]]
+const ids=[[1342572737,1342572736],[683447531],[677562763],[683447530],[444793276],[682826418,682489582,682489583]]
 const zona=[]
 for(let i=-14;i<=-9;i++)for(let j=-10;j<=-5;j++)zona.push(...lotes(red.manzanas.get(i*1000+j)))
 const celdas=new Map()
@@ -80,7 +80,8 @@ for(const [k,q] of buenaDos.entries()){
  assert.ok(bajos<cuerpos&&bajos>0,id)
  assert.equal(q.ocultar.length,ids[k].length,id)
  assert.ok(q.fuente.startsWith('https://'))
- const propiedad=red.residencias.get('residencia-'+q.residenciaPropia)
+ const propiedad=red.residencias.get('residencia-'+(id==='buena-bonavista'?677562758:q.residenciaPropia))
+ if(id==='buena-bonavista')assert.ok(propiedad?.accesoPropio)
  if((q.residenciaPropia&&!propiedad?.accesoPropio)||!red.norte.has(id))errores.push([id,'registro'])
  for(const [j,[X,Z]] of q.ocultar.entries()){
   const pieza=zona.find(b=>b.osm===ids[k][j])
@@ -115,7 +116,7 @@ for(const [k,q] of buenaDos.entries()){
   }
  })
  // El tercer rayo se adapta a la altura de la cornisa.
- const alto={'buena-luxury':.101,'buena-casas52':.185,'buena-alkosto':.302}
+ const alto={'buena-luxury':.101,'buena-casas52':.185,'buena-alkosto':.302,'buena-bonavista':.122}
  for(const t of [0,.05-e,alto[id]??.29-e]){
   const dir=new T.Vector3(sin(a),t,-cos(a)).normalize()
   const r=new T.Raycaster(ojo,dir,.01,170)
@@ -134,6 +135,6 @@ for(const [k,q] of buenaDos.entries()){
  console.log({id,cuerpos,bajos,ms:Math.round(ms),vistas})
 }
 console.log({total,medio,rotulos})
-assert.equal(rotulos,5)
+assert.equal(rotulos,8)
 assert.deepEqual(errores,[])
 assert.ok(total<10000&&medio<3300)

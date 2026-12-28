@@ -94,6 +94,10 @@ for(const [k,q] of buenaFotos.entries()){
  if(red.agua(x,z)||red.sectores.bloqueo(x,z,.87,0,'pie')||ajenos.some(b=>ocupa(b.huella,x,z,.87)))errores.push([id,'llegada'])
  grupo.updateMatrixWorld()
  const ojo=new T.Vector3(x,cota(x,z)+1.6,z),vistas=[]
+ const retrato=new T.PerspectiveCamera(59,9/19.5,.05,200)
+ retrato.position.copy(ojo)
+ retrato.lookAt(x+sin(a),ojo.y+.05-e,z-cos(a))
+ retrato.updateMatrixWorld()
  // Centro y cuatro puntos interiores del rótulo. Los frontones de las casas
  // comparten la misma lámina, pero tienen una proporción distinta.
  grupo.traverse(mesh=>{
@@ -106,8 +110,16 @@ for(const [k,q] of buenaFotos.entries()){
    const p=a.clone().lerp(c,.5)
    rotulos++
    for(const v of [p,...vertices.map(w=>w.lerp(p,.28))]){
+    if(id==='buena-toledo'||id==='buena-brizzo'){
+     const pos=v.clone().project(retrato)
+     if(Math.max(Math.abs(pos.x),Math.abs(pos.y))>1)errores.push([id,'retrato',pos.x,pos.y])
+    }
     const ray=new T.Raycaster(ojo,v.clone().sub(ojo).normalize(),.03,v.distanceTo(ojo)+.03)
     if(ray.intersectObject(grupo,true)[0]?.object!==mesh)errores.push([id,'rótulo tapado',i])
+    if(id==='buena-toledo'||id==='buena-brizzo'){
+     const sector=primeraSuperficie(ray,v.distanceTo(ojo))
+     if(!sector||Math.abs(sector.distance-v.distanceTo(ojo))>.035)errores.push([id,'rótulo desde la calle',i])
+    }
    }
   }
  })

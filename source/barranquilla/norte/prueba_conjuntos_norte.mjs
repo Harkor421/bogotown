@@ -128,7 +128,7 @@ const conModelo=inv.filter(b=>b.modelo)
 console.log('Inventario',inv.length,'huellas, de ellas',conModelo.length,'con modelo y',
  conModelo.filter(b=>red.norte.get(b.modelo)?.alcance||!red.norte.get(b.modelo)?.fuente).length,'con referencia parcial')
 
-import {vistasPatio} from '../../../dist/barranquilla/vistasPatio.js'
+import {vistasPatio,vistasPorConjunto} from '../../../dist/barranquilla/vistasPatio.js'
 import {visita} from '../../../dist/barranquilla/visita.js'
 const porId=new Map(inv.map(q=>[q.id,q]))
 for(const [clave,camara] of Object.entries(vistasPatio)){
@@ -140,3 +140,16 @@ for(const [clave,camara] of Object.entries(vistasPatio)){
 }
 assert.equal(visita(red,'patio_inexistente'),undefined)
 console.log('Vistas de vía interna verificadas',Object.keys(vistasPatio).length)
+
+for(const [osm,[id,n]] of Object.entries(vistasPorConjunto)){
+ const r=red.residencias.get('residencia-'+osm)
+ assert.ok(r&&red.norte.has(id),id)
+ const enConjunto=Object.keys(vistasPatio).filter(k=>porId.get(k).modelo===id)
+ assert.equal(enConjunto.length,n,id)
+ for(const clave of enConjunto){
+  const [x,z]=vistasPatio[clave]
+  assert.equal(red.sectores.en(x,z)?.residencia,+osm,clave)
+ }
+}
+assert.equal(vistasPorConjunto[677562759][1],60)
+assert.equal(vistasPorConjunto[490951148][1],35)

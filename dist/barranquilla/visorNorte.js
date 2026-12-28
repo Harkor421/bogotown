@@ -157,7 +157,13 @@ async function iniciar(){
  $('alejar').onclick=()=>{zoom=Math.max(1,zoom/1.8);pintar()}
  $('texto').disabled=$('filtro').disabled=false
  $('texto').oninput=$('filtro').onchange=()=>filtrar()
- filtrar(location.hash.slice(1)||'villa-alameda-towers')
+ const id=new URLSearchParams(location.search).get('conjunto')
+ const conjunto=red.norte.get(id)
+ if(conjunto&&todos.some(q=>q.modelo===id&&q.patio)){
+  $('texto').value=conjunto.n
+  $('filtro').value='patio'
+ }
+ filtrar(location.hash.slice(1)||id||'villa-alameda-towers')
  new ResizeObserver(pintar).observe(canvas)
 }
 iniciar().catch(e=>{

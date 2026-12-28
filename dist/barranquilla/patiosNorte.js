@@ -279,7 +279,7 @@ export const patiosNorte=[{
  }
 },{
  id:'buena-santillana',n:'Santillana',dir:'Calle 99 #56-48',
- x:-2843.62,z:-1820.55,a:1.866,elevacion:-.316,radio:144,
+ x:-2845.845,z:-1825.325,a:1.958,elevacion:-.244,radio:144,
  residenciaPropia:677562762,alcance:'Conjunto de referencia',
  fuente:'https://img1.wsimg.com/blobby/go/17ebe00b-f11c-48cd-b816-fd57c33b7a36/APTO%20SANTILLANA%201505%20T2%20FICHA%2028072020.pdf',
  ocultar:torres.map(([x,z])=>[x,z]),
