@@ -1,3 +1,4 @@
+import {reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 import {vanosNorte} from './vanosNorte.js'
 import {detalleRiomar} from './casasRiomar.js'
 import {alzadoPorteria} from './porteriaFirenze.js'
@@ -641,17 +642,17 @@ function materialCompartido(T) {
     ...pintarAtlas(T), vertexColors:true, emissive:0xffffff, emissiveIntensity:0
   });
   mat.name = 'Barranquilla · fachadas';
-  // El atlas guarda color y brillo, de forma que no se añade otra
-  // textura ni una llamada de dibujo para la capa reflectante.
+  // El atlas guarda color y brillo. El campo de cubiertas se comparte con las torres.
   const hora={value:new T.Vector2(1,0)}
   mat.userData.cieloBAQ=hora
   mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-2'
   mat.onBeforeCompile = programa => {
+    uniformesReflejos(programa.uniforms)
     programa.uniforms.cieloBAQ=hora
     programa.vertexShader = 'attribute vec2 panoBAQ; varying vec2 vPanoBAQ;\n'
       + programa.vertexShader.replace('#include <uv_vertex>',
         '#include <uv_vertex>\n vPanoBAQ = panoBAQ;');
-    programa.fragmentShader = 'uniform vec2 cieloBAQ; varying vec2 vPanoBAQ;\n' + programa.fragmentShader
+    programa.fragmentShader = reflejoLocal + 'uniform vec2 cieloBAQ; varying vec2 vPanoBAQ;\n' + programa.fragmentShader
       .replace('#include <map_fragment>', `
         float numeroBAQ = floor(vPanoBAQ.x + .5);
         vec2 moduloBAQ = numeroBAQ >= 32. ? vec2(0.) : vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
@@ -718,7 +719,8 @@ function materialCompartido(T) {
             vec2 calle=fract(vec2(giroBAQ*7.71,rayoBAQ.y*53.));
             ciudadBAQ*=.73+.5*step(.31,calle.x)*step(.42,calle.y);
           }
-          vec3 entornoBAQ = mix(ciudadBAQ,cieloFachada,reflejoBAQ);
+          vec3 posicionBAQ=cameraPosition-inverseTransformDirection(vistaBAQ,viewMatrix)*length(vViewPosition);
+          vec3 entornoBAQ = vidrioQV(posicionBAQ,rayoBAQ,mix(ciudadBAQ,cieloFachada,reflejoBAQ),cieloBAQ.x);
           float fresnelBAQ = .173 + .59*frenteBAQ*frenteBAQ*frenteBAQ;
           float cercaBAQ = 1.-smoothstep(130.,290.,vViewPosition.z);
           float kBAQ = brilloBAQ*fresnelBAQ*cercaBAQ*(.08+.92*cieloBAQ.x);

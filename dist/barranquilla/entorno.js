@@ -1,3 +1,4 @@
+import {campoReflejos,luzReflejos} from './reflejoLocal.js'
 import {apoyarMalla,cota,superficie,lejano} from './terreno.js'
 import {relieve,fondoLejano,cortesPintura} from './pavimento.js'
 import {galerias} from './galerias.js'
@@ -399,6 +400,7 @@ export function entorno(escena,red,calidad=1){
   if(visibles.length)g.add(fachadas.crear(visibles,nivel===2))
   sustituir(k,false);g.userData.clave=k;g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
  }
+ const reflejos=campoReflejos(red)
  let previa='',noche=0
  function actualizar(p,cam,dt,forzar=false){
   for(const h of plantas)h.userData.mostrar(p)
@@ -432,6 +434,7 @@ export function entorno(escena,red,calidad=1){
   }
   const inicio=performance.now(),presupuesto=forzar?75:plan.turno(4,1)
   while(cola.length&&(performance.now()-inicio<presupuesto||forzar&&cola.at(-1).d<48))construir(cola.pop())
+  reflejos(p,activos,calidad)
   plan.gastar(performance.now()-inicio)
  }
  function hora(h){
@@ -443,6 +446,7 @@ export function entorno(escena,red,calidad=1){
   const ocaso=min(1,max(0,(h-15)/2.5))
   mundo.material.uniforms.dir.value.set(cos(ang),max(.33,sin(ang)),.48).normalize()
    .lerp(new T.Vector3(-.115,.30,-.98),ocaso).normalize()
+  luzReflejos(mundo.material.uniforms.dir.value,h)
   sol.color.set(0xffe6c8).lerp(new T.Color(0xff9252),at)
   sol.intensity=di*2.67;luz.intensity=.49+di*1.44
   luz.color.set(0x9084f9).lerp(new T.Color(0xc0dcff),di).lerp(new T.Color(0xb5a5ff),at*.68)

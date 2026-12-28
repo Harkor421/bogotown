@@ -84,3 +84,9 @@ Para las construcciones sin fachada específica, el visor y el juego comparten l
 ## Elegir una fachada en el juego
 
 Busca un conjunto y amplía su manzana con **+** o con dos dedos. Toca una huella turquesa y pulsa **Ver vivienda** para situarte en la vía interior. Las huellas moradas con acceso de calle muestran **Ver fachada**. Los botones de ruta y vista aérea conservan sus destinos. El enlace de Street View utiliza el punto exterior. En los seis conjuntos con punto de llegada estimado también se apartan los objetos de ambientación que tapaban la línea de visión entre el andén y el aviso de la entrada.
+
+## Reflejos en los cristales
+
+En Equilibrada y Alta, al acercarse a los vidrios, la escena consulta la planta de los edificios vecinos y la altitud de sus cubiertas. Se utiliza un mapa de 320 × 320 m alrededor del jugador, con celdas de 62,5 cm. El mapa se mantiene en memoria mientras se conserve el área y sus manzanas estén cargadas. Los modelos con alturas propias se reflejan con esas alturas. Las ventanas y los tonos dentro de la silueta reflejada son aproximados. Los elementos móviles, árboles y vehículos quedan fuera del cálculo. En Fluida y a distancia se utiliza la aproximación del cielo y horizonte.
+
+La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las alturas, la renovación del mapa al viajar y la liberación de su textura. La [vista aérea del Parque de Raquetas](https://pbs.twimg.com/media/DiaGE7lWAAMXNqB.jpg) permitió revisar también la esquina de [Constructor](buenaComercio.md).

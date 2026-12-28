@@ -43,8 +43,8 @@ function dibujarNave(d,patio){
  const caja=(u,v,r,s,y,h,t)=>c((u+v)/2,(y+h)/2,(r+s)/2,v-u,h-y,s-r,t)
  const u0=patio?-58.45:0,u1=patio?0:114.04
  const color=patio?amarillo:azul
- const frente=patio?-27:58
- const pie=nivel(frente),altura=pie+(patio?15.6:15.25)
+ const frente=patio?-46:58
+ const pie=nivel(patio?-27:frente),altura=pie+(patio?15.6:15.25)
  // Los apoyos profundos se entierran en el relieve, que cae hacia el
  // extremo de carga. La cubierta es horizontal y cada paño toca el suelo.
  const cuerpo=(u,v,r,s)=>{
@@ -74,10 +74,14 @@ function dibujarNave(d,patio){
  }
  const borde=patio?-58.45:114.04,lado=patio?-1:1
  const prof=patio?78.42:86.398
- c(borde+lado*.079,altura-3.185,-prof/2,.171,6.74,prof,plata)
+ c(borde+lado*.079,altura-3.185,-prof/2,.171,6.74,prof,patio?amarillo:plata)
  for(let i=0;i<11;i++){
   const z=-(i+.5)*prof/11
-  c(borde+lado*.133,(altura-13)/2,z,.304,altura+13.45,.307,0xb8b4a8)
+  if(patio){
+   c(borde-.105,altura-10.51,z,.175,7.57,prof/11+.016,0x273142)
+   c(borde-.21,altura-10.59,z,.239,7.8,.221,acero)
+   if(d.detalle)for(let j=0;j<7;j++)c(borde-.219,altura-6.98-j*1.12,z,.079,.066,prof/11,0x64737c)
+  }else c(borde+lado*.133,(altura-13)/2,z,.304,altura+13.45,.307,0xb8b4a8)
  }
  // Frentes acanalados y zócalos. La entrada de camiones de la
  // carrera 53 corresponde al extremo occidental de la hilera.
@@ -86,8 +90,8 @@ function dibujarNave(d,patio){
  for(let i=0;i<n;i++){
   const u=u0+(i+.5)*ancho
   const y=nivel(u),entrada=patio?i===1:Math.abs(u-frente)<17
-  const bajo=entrada?pie+4.42:Math.min(altura-4.15,y+4.85)
-  caja(u-ancho*.5,u+ancho*.5,-.148,.002,-13,bajo,entrada?cristal:0xbbb6a8)
+  const bajo=patio?altura-6.55:entrada?pie+4.42:Math.min(altura-4.15,y+4.85)
+  caja(u-ancho*.5,u+ancho*.5,-.148,.002,-13,bajo,patio?0x293346:entrada?cristal:0xbbb6a8)
   caja(u-ancho*.5,u+ancho*.5,-.166,.346,bajo,altura+.38,color)
   c(u,bajo-.043,.181,ancho,.131,.466,plata)
   if(!d.detalle)continue
@@ -95,7 +99,10 @@ function dibujarNave(d,patio){
    const x=u-ancho/2+(j+.5)*ancho/13
    c(x,(bajo+altura+.36)/2,.357,.047,altura+.36-bajo,.046,patio?0xe2a716:0x1469a5)
   }
-  if(entrada&&!patio){
+  if(patio){
+   c(u-ancho*.5,y+3.14,.08,.154,10.21,.16,acero)
+   for(let j=1;j<9;j++)c(u,bajo-j*.98,.048,ancho,.054,.067,0x5b6977)
+  }else if(entrada){
    for(let j=0;j<3;j++){
     const x=u+(j-1)*ancho/3
     c(x,pie+1.92,.093,.092,5.008,.113,plata)
@@ -109,12 +116,14 @@ function dibujarNave(d,patio){
    for(let j=0;j<5;j++)c(u,bajo-.29-j*.96,.023,ancho,.032,.041,0xa29f96)
   }
  }
- const anchoMarca=patio?34.9:39.7,centro=altura-(patio?3.757:3.81)
+ const anchoMarca=patio?21.45:39.7,centro=altura-(patio?3.42:3.81)
  c((u1+u0)/2,altura+.405,.067,u1-u0,.144,.718,claro)
- c(frente,centro,.478,anchoMarca+.19,6.819,.262,patio?0xe3ab1b:oscuro)
- c(frente,centro,.658,anchoMarca,6.608,.149,patio?0xffcc1a:0xf6f4ed)
- d.panel(frente,centro,.782,0,anchoMarca-.46,6.405,patio?'baq-constructor':'baq-homecenter',g=>rotulo(g,patio))
+ c(frente,centro,.478,anchoMarca+.19,patio?4.78:6.819,.262,patio?0xe3ab1b:oscuro)
+ c(frente,centro,.658,anchoMarca,patio?4.67:6.608,.149,patio?0xffcc1a:0xf6f4ed)
+ d.panel(frente,centro,.782,0,anchoMarca-.46,patio?4.48:6.405,patio?'baq-constructor':'baq-homecenter',g=>rotulo(g,patio))
  if(patio){
+  // Segundo rótulo sobre el retorno de la esquina.
+  d.panel(-58.81,centro,-12.61,-Math.PI/2,20.92,4.47,'baq-constructor',g=>rotulo(g,true))
   // Cortina de la nave y hueco de acceso desde la calle de servicio.
   const u=-48.74,y=nivel(u)
   c(u,y+2.65,.076,6.25,5.78,.164,0x273443)
@@ -172,8 +181,8 @@ function dibujarNave(d,patio){
  d.orientar()
 }
 function vista(patio){
- const [x,z]=punto(patio?-34:49,patio?35.3:36.29)
- const [u,v]=punto(patio?-27:58,.78)
+ const [x,z]=punto(patio?-47.8:49,patio?35.3:36.29)
+ const [u,v]=punto(patio?-44.1:58,.78)
  return {x,z,a:Math.atan2(u-x,z-v),elevacion:patio?-.212:-.204,
   radio:patio?155:185,dibujar:d=>dibujarNave(d,patio)}
 }
@@ -182,6 +191,6 @@ export const buenaComercio=[
   fuente:'https://lh5.googleusercontent.com/p/AF1QipNsSgZRoy3hWTtKjUK85gGO5hXkQI9k7rcrEAbM=w1080-k-no',
   ocultar:[[-3198.9,-1749]],...vista(false)},
  {id:'buena-constructor',n:'Sodimac · Patio Constructor',dir:'Carrera 53 #98-2',
-  fuente:'https://www.chriskewish.com/blog/central-comercial-buenavista-barranquilla',
+  fuente:'https://pbs.twimg.com/media/DiaGE7lWAAMXNqB.jpg',
   alcance:'Vista aérea parcial',ocultar:[[-3280.3,-1735.7]],...vista(true)}
 ]
