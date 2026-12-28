@@ -31,3 +31,5 @@ Estas once vistas cubren frentes seleccionados. Las fachadas laterales y las ár
 - [Hotel Dann Carlton](CORREDOR.md)
 
 Las nuevas fachadas usan un material de vidrio que varía según la orientación y la hora. Los reflejos son una simulación. Los remates de ladrillo y el acabado del estuco se calculan en el plano de cada pared. Los rótulos y los jardines se pueden revisar con la cámara del juego mediante la tecla F o el botón de la cámara.
+
+La galería se abre en [norte.html](../../../dist/barranquilla/norte.html). Las doce postales se exportaron desde la cámara del propio juego a las 17:30 del reloj de la ciudad. El botón **Jugar desde aquí** abre la ubicación de la postal seleccionada. Las referencias se consultan en el sitio de su autor.
