@@ -183,7 +183,11 @@ export function prepararSectores(red,datos){
  const mapa=new Map(),res=new Map(Array.from(red.residencias.values(),v=>[v.residencia,v]))
  // Tramos de cerramiento incluidos en las porterías dibujadas a mano.
  // Los portones siguen siendo privados y conservan el límite de colisión.
- const frentesDobles=new Map([[490951148,[-3,12.5]],[666393505,[-10.05,8.9]],[1159069170,[-11.63,8.9]]])
+ const frentesDobles=new Map([
+  [490951148,[-3,12.5]],[666393505,[-10.05,8.9]],[1159069170,[-11.63,8.9]],
+  [732229805,[-3.15,9.09]],[732229806,[-4.56,8.2]],[670850177,[-6.98,4.04]],
+  [677562762,[-9.48,3.81]],[1001167144,[-3.83,8.15]],[697896845,[-6.94,4.02]]
+ ])
  for(const [osm,grado,tipo,puntos,lineas] of datos.limites){
   const q=res.get(osm)
   if(!q)continue

@@ -108,6 +108,8 @@ function acceso(d,s){
  const otro=s?-7.21:-8.77,tono=s?arena:crema,acero=s?metal:0x435054
  // Las vías de entrada y salida figuran por separado en el mapa.
  for(const eje of [0,otro]){
+  d.adoquin(eje,3.037,4.798,7.54,s?0xb19a87:0xb59883)
+  for(const lado of [-1,1])d.adoquin(eje+lado*2.478,3.037,.151,7.54,0xd6c7ac)
   for(const k of [-1,1]){
    const u=eje+k*2.609
    b(u,.47,-.094,.455,3.576,.637,tono)

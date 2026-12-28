@@ -60,7 +60,8 @@ teja.onBeforeCompile=s=>{
  s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
   #include <project_vertex>
   tejaP=(instanceMatrix*vec4(transformed,1.)).xyz-instanceMatrix[3].xyz;
-  tejaN=mat3(instanceMatrix)*vec3(normal.x,0.,normal.z);\n  tejaN/=max(.00001,length(tejaN));
+  tejaN=mat3(instanceMatrix)*vec3(normal.x,0.,normal.z);
+  tejaN/=max(.00001,length(tejaN));
  `)
  s.fragmentShader=vars+s.fragmentShader.replace('#include <color_fragment>',`
   #include <color_fragment>
@@ -72,7 +73,35 @@ teja.onBeforeCompile=s=>{
   diffuseColor.rgb*=mix(1.,(.91+.21*polvo+.124*lomo)*(.79+.21*junta),detalleT);
  `)
 }
+// El aparejo y el desgaste se mantienen a escala real al variar el ancho
+// del acceso. Se atenúan las juntas que ocupan menos de un píxel.
+const baldosa=new T.MeshLambertMaterial({flatShading:true})
+baldosa.customProgramCacheKey=()=>'adoquin-v1'
+baldosa.onBeforeCompile=s=>{
+ const vars='varying vec2 patioUV;\n'
+ s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
+  #include <project_vertex>
+  patioUV=position.xz*vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[2].xyz));
+ `)
+ s.fragmentShader=vars+`
+  float moteado(vec2 p){
+   vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);
+  }
+ `+s.fragmentShader.replace('#include <color_fragment>',`
+  #include <color_fragment>
+  vec2 uvP=patioUV/vec2(.288,.144);
+  float huellaP=max(.001,max(fwidth(uvP.x),fwidth(uvP.y)));
+  uvP.x+=mod(floor(uvP.y),2.)*.5;
+  vec2 bordeP=(.5-abs(fract(uvP)-.5))*vec2(2.,1.);
+  float llaga=smoothstep(.006,.036+.45*huellaP,min(bordeP.x,bordeP.y));
+  float moteadoP=moteado(floor(patioUV*94.));
+  float granoP=mix(1.,.86+.27*moteadoP,1.-smoothstep(.04,.2,huellaP));
+  float tonoP=.816+.38*moteado(floor(uvP));
+  diffuseColor.rgb*=mix(.944,tonoP*granoP*(.56+.44*llaga),1.-smoothstep(.24,1.06,huellaP));
+ `)
+}
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
+formas.push(formas[0])
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -213,12 +242,30 @@ export function tallerUrbano(i,j,detalle){
   }
  }
  // Los autos aparcados comparten carrocería y sombras con el parque móvil.
- function estacionado(x,z,a,tono){
+ // El acceso adopta la inclinación del terreno. Para un garaje nivelado
+ // se especifica la misma cota local de la losa y del vehículo.
+ function adoquin(x,z,w,l,c,altura){
+  if(!detalle)return
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(!pertenece(m,n))return
+  const y=altura==null?cota(m,n)+.056:(fija??cota(m,n))+altura
+  const p=(a,b)=>cota(m+C*a+S*b,n-S*a+C*b)
+  const rx=altura==null?Math.atan((p(0,-l*.46)-p(0,l*.46))/(.92*l)):0
+  const rz=altura==null?Math.atan((p(w*.46,0)-p(-w*.46,0))/(.92*w)):0
+  q.setFromEuler(new T.Euler(rx,A,rz,'YXZ'))
+  listas[7].push(mat.compose(u.set(m,y-.087,n),q,v.set(w,.174,l)).clone(),c)
+ }
+ function estacionado(x,z,a,tono,altura){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!detalle||!pertenece(m,n))return
   const o=crearVehiculo(T,'auto',tono)
-  o.position.set(m,cota(m,n)+.015,n)
-  o.rotation.set(cabeceoVial(m,n,-A-a),A+a,peralte(m,n,-A-a),'YXZ')
+  if(altura==null){
+   o.position.set(m,cota(m,n)+.015,n)
+   o.rotation.set(cabeceoVial(m,n,-A-a),A+a,peralte(m,n,-A-a),'YXZ')
+  }else{
+   o.position.set(m,(fija??cota(m,n))+altura,n)
+   o.rotation.set(0,A+a,0)
+  }
   o.updateMatrixWorld(true)
   o.traverseVisible(p=>{
    if(!p.isMesh)return
@@ -247,14 +294,14 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados'][k]
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines'][k]
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,tejado,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {caja,adoquin,tejado,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

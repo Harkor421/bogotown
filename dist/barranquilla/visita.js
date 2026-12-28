@@ -1,3 +1,4 @@
+import {vistasPatio} from './vistasPatio.js'
 import {visitaFirenze} from './firenze.js'
 import {visitaPlaza} from './miramarPlaza.js'
 // El inventario y el mapa comparten la misma posición de visita y miran el frente.
@@ -14,6 +15,16 @@ export function frenteDe(b){
 }
 export const codigo=(k,b)=>(b.osm?'osm':'cat')+'_'+k+'_'+(b.osm||b.catastro)+(b.pieza?'_'+b.pieza:'')
 export function visita(red,id){
+ if(typeof id==='string'&&id.startsWith('patio_')){
+  const clave=id.slice(6),camara=vistasPatio[clave]
+  if(!Array.isArray(camara))return
+  const k=Number(clave.split('_')[1])
+  const b=lotes(red.manzanas.get(k)).find(p=>codigo(k,p)===clave)
+  const q=b&&red.modeloNorte(b)
+  if(!q)return
+  const [x,z,a,elevacion]=camara
+  return {id,x,z,a,elevacion,aPie:true,n:q.n,dir:q.dir,norte:true,fuente:q.fuente,alcance:q.alcance}
+ }
  const m=/^(osm|cat)_(-?\d+)_(\d+)(?:_\d+)?$/.exec(id)
  if(!m)return
  let b=lotes(red.manzanas.get(Number(m[2]))).find(b=>codigo(Number(m[2]),b)===id)

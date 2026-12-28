@@ -73,6 +73,7 @@ function torre(d,p,j){
 
 function porteria(d){
  d.orientar(...entrada)
+ d.adoquin(0,2.36,7.42,5.47,0xb5a694)
  const b=caja(d)
  // El portón cartografiado mide 7,40 m. La cabina queda a un lado.
  for(const s of pares){

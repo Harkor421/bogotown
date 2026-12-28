@@ -49,3 +49,15 @@ El [inventario](../../../dist/barranquilla/fachadas.html) permite buscar por nom
 | Riomar y Altos de Riomar | [Casas en el trazado ordinario](casasRiomar.md) | Se dibujan al acercarse a una fachada que cumpla los criterios de uso, ancho, retiro y altura. |
 
 Se puede acceder con `?idioma=es&lugar=buena-vizcaya`. Las [pruebas de conjuntos](prueba_conjuntos_norte.mjs) y las [pruebas de siluetas](prueba_volumenes.mjs) usan los datos de la distribución. Las referencias y fotos se enlazan en las fichas de cada sector.
+
+## Visita desde la vía interna
+
+En el [visor](../../../dist/barranquilla/fachadas.html), selecciona **Vista de vivienda** y una hilera o casa. **Ver vivienda** abre su fachada desde la vía interna. **Ver conjunto** conserva el punto general de llegada. El enlace de Street View se refiere al exterior del conjunto. Los números de identificación de plantas no son números de casa.
+
+El generador [vistasPatio.mjs](vistasPatio.mjs) toma muestras a lo ancho y largo de las vías privadas registradas. Descarta los puntos ocupados por plantas o cerramientos y busca una línea visual hacia el frente de cada huella. Comprueba la intersección con la malla del modelo y excluye los puntos que dan a otra pieza. Las vistas se eligen antes de publicar. El navegador recibe coordenadas y orientación en metros y radianes. Las posiciones representan un paseo por el modelo de la urbanización. No indican que sus vías sean públicas.
+
+- `node source/barranquilla/norte/vistasPatio.mjs` vuelve a calcular las posiciones.
+- `node source/barranquilla/norte/vistasPatio.mjs --revisar` comprueba que el archivo no se haya quedado atrás.
+- `node source/barranquilla/norte/prueba_conjuntos_norte.mjs` verifica los enlaces, mallas, encuadres y llegadas.
+
+También se incorporan [Santillana y la calle 107](patiosNorte.md) y [Castilla Vieja](castillaVieja.md). Se añadieron cubiertas de cuatro faldones, arcos, jardineras, vehículos estacionados y adoquines. El color de las juntas, la vegetación y la distribución de los vehículos son decisiones de ambientación.

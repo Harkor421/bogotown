@@ -11,7 +11,8 @@ import {buenaDos} from '../../../dist/barranquilla/buenaDos.js'
 import {rioDos} from '../../../dist/barranquilla/rioDos.js'
 
 import {palmAvenue} from '../../../dist/barranquilla/palmAvenue.js'
-const catalogo=new Map([...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
+const catalogo=new Map([...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
@@ -41,5 +42,5 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   assert.equal(lejos.tipo,'torre');cantidad++
  }
 }
-assert.ok(cantidad>=43)
+assert.ok(cantidad>=45)
 console.log('Cuerpos de torre coherentes en el horizonte',cantidad)

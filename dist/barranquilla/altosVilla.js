@@ -41,7 +41,7 @@ function placa(d){
   g.fillText('VILLA SANTOS',512,106,995)
  })
  d.panel(5.49,1.379,.324,0,1.89,.243,'altos-placa',g=>{
-  g.fillStyle=tinta;g.textAlign='center';g.font='bold 116px Georgia,serif'
+  g.fillStyle=tinta;g.textAlign='center';g.font='bold 111px Arial,sans-serif'
   g.fillText('102-107',512,111)
  })
 }
@@ -142,13 +142,9 @@ function vivienda(d,[num,x,z,w,f,a]){
  b(0,3.46,0,w,11.02,f)
  b(0,8.999,0,w+.25,.175,f+.548)
  b(0,9.168,0,w+.363,.183,f+.636,teja)
- // Paños escalonados para la pendiente suave de los faldones.
- if(d.detalle){
-  for(let k=1;k<5;k++)
-   b(0,9.13+k*.138,0,w+.295,.174,(f+.62)*(1-k*.213),k%2?teja:0x965d45)
-  if(frente||num===25||num===39)
-   for(let u=.12;u<w;u+=.21)d.viga(u-l,9.208,v+.344,u-l,9.821,.265,.054,0x975c42)
- }
+ d.tejado(0,9.245,0,w+.375,.672,f+.663,0xa4533d)
+ if(d.detalle&&(frente||num===25||num===39))
+  for(let u=.12;u<w;u+=.21)d.viga(u-l,9.218,v+.344,u-l,9.25,v+.179,.054,0x975c42)
  // La pieza larga del ramal occidental comparte huella. Los ejes de
  // ventanas modulan el frente sin subdividir el contorno cartográfico.
  const n=num===0?6:1,m=w/n

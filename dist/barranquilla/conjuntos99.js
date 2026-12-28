@@ -151,6 +151,18 @@ function accesoVizcaya(d){
  // El eje local X crece hacia el poniente. La cámara mira desde la 52.
  d.orientar(-3375.7,-1383.7,2.92525424)
  const b=caja(d),u=4.659,blanco=0xfcf8ee
+ for(const x of [0,9.317]){
+  d.adoquin(x,5.9,4.88,13.4,0xb1917e)
+  for(const s of [-1,1])d.adoquin(x+s*2.519,5.9,.154,13.4,0xd8c7b0)
+ }
+ for(const s of [-1,1]){
+  d.arbol(u+8.56*s,2.638,8.4+(s+1)*.59,'palma')
+  b(u+s*8.49,.127,2.64,1.879,.38,4.675,marfil)
+  for(let k=-3;k<=3;k++){
+   d.esfera(u+s*8.515,.47,2.638+k*.592,.763,.518,.62,k%2?0x536932:0x667f40)
+   if(d.detalle)d.esfera(u+s*8.698,.898,2.666+k*.592,.179,.102,.18,0xc74067)
+  }
+ }
  b(u,1.235,-2.32,3.52,3.7,5.06,arena)
  b(u,2.932,-2.32,3.79,.26,5.32,marfil)
  b(u,3.114,-2.32,4.08,.167,5.58,barro)
@@ -204,7 +216,7 @@ function accesoVizcaya(d){
  if(!d.detalle)return
  for(let k=-2;k<=2;k++)b(u+k*.539,1.809,.322,.042,1.145,.043,0x8b8a79)
  for(let i=0;i<24;i++)d.esfera(u+1.21*cos(i*PI/12),.62,2.432+1.48*sin(i*PI/12),.286,.174,.287,i%3?0x619045:0x7a9b41)
- for(let k=-9;k<=9;k++)d.viga(u+k*.215,3.179,.556,u+k*.165,4.01,-1.62,.051,k%3?0xab5233:0xca7747)
+
 }
 
 // Los garajes quedan bajo el segundo nivel. Se conservan el ancho,
@@ -239,7 +251,32 @@ function hilera(d,[x,z,a,w,f,id]){
  for(let j=-3;j<=3;j++)b((-.229+.073*j)*w*r,6.874,v+.223,.049,.346,.054,alero)
  b(.231*r*w,8.561,v+.18,.476*w,.128,.511,0x926e53)
  b(0,8.743,v-.119,w-.041,.102,.845,marfil)
- b(0,.047,v-1.98,w-.147,.19,4.33,0xc5b49d)
+ d.adoquin(0,v-1.89,w-.147,4.43,0xb4a496,.124)
+ // Jardines y autos de ambientación, sin numerar casas ni modificar vías.
+ const lado=r*(.5*w-.47)
+ b(lado,1.608,v-.105,.12,2.213,.121,0x918c7d)
+ b(lado,1.554,v-.005,.219,.398,.123,0x51493d)
+ b(lado,1.639,v+.065,.131,.101,.024,0xf5d3a3)
+ if(id%3){
+  d.tronco(lado,.39,v-.314,.257,.252,.562,0x986346)
+  d.tronco(lado,.649,v-.314,.3,.291,.077,0xb98456)
+  for(const j of [-1,0,1]){
+   d.esfera(lado+j*.138,.944+.112*cos(id+j),v-.31,.187,.344,.223,j===0?hojas:0x6c863b)
+  }
+ }
+ if(id%4===0||id%7===1){
+  const tono=[0xb4c1c3,0xf9f7ed,0x4a505a,0x892729,0x20395d][id%5]
+  d.estacionado(-1.063*r,v-1.508,(id%3===0?PI:0)+.007*sin(id),tono,.142)
+ }
+ if(id%5===0||id%7===2){
+  b(-.23*w*r,6.765,v+.124,.25*w,.214,.262,0x876149)
+  for(let j=-2;j<=2;j++){
+   const u=-.23*w*r+j*.252
+   d.esfera(u,6.926,v+.13,.226,.164,.176,0x4a7737)
+   if(j%2)d.esfera(u,7.052,v+.195,.092,.076,.087,id%2?0xe49965:0xb63d58)
+  }
+ }
+ b(r*(w*.5-.131),4.538,v+.261,.113,8.53,.107,0xb2a38e)
  b(.278*w*r,1.329,v-4.071,1.119,2.524,.11,0x744e36)
  b(-.181*w*r,1.649,v-4.071,1.854,1.43,.108,vidrio)
  b(0,2.736,v-.444,.814,.058,.147,0xffedbd)

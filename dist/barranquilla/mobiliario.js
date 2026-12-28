@@ -316,9 +316,19 @@ export function mobiliario(red){
    transformed.y+=brisa*brisa*.166*rafaga;
   `)
  }
+ // El dorso de una señal es metálico. Conservar el recorte de la
+ // silueta del disco sin invertir los números del límite de velocidad.
+ const panel=new T.MeshLambertMaterial({map:carteles(),side:T.DoubleSide,alphaTest:.47})
+ panel.customProgramCacheKey=()=>'panel-vial-dorso'
+ panel.onBeforeCompile=s=>{
+  s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>', `
+   #include <map_fragment>
+   if(!gl_FrontFacing)diffuseColor.rgb=vec3(.349,.372,.381);
+  `)
+ }
  const materiales={
   piedra:new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}),
-  panel:new T.MeshLambertMaterial({map:carteles(),side:T.DoubleSide,alphaTest:.47}),
+  panel,
   sombra:new T.MeshBasicMaterial({map:mancha(),color:0x201a13,transparent:true,opacity:.41,depthWrite:false}),
   halo:new T.MeshBasicMaterial({color:0xffc56c,transparent:true,map:mancha(),opacity:0,blending:T.AdditiveBlending,depthWrite:false}),
   led:new T.MeshBasicMaterial({color:0xfff8db}),

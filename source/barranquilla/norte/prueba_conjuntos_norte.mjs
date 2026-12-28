@@ -34,7 +34,8 @@ const destinos={
  'buena-palm-avenue':2, 'villa-altos':18,
  'buena-vizcaya':36, 'buena-alameda-casas':60, 'buena-la-castellana':20,
  'villa-santoral':44, 'villa-castelo':26,
- 'villa-petropolis':14,'villa-rincon-parque':9
+ 'villa-petropolis':14,'villa-rincon-parque':9,
+ 'villa-castilla-vieja':12,'buena-santillana':2,'villa-107-49e':9
 }
 const grupos=new Map(),rio=[]
 for(const m of red.manzanas.values()){
@@ -74,7 +75,7 @@ for(const [id,num] of Object.entries(destinos)){
    for(const m of d.terminar().children){
     if(m.isInstancedMesh){
      assert.ok(m.instanceMatrix.array.every(Number.isFinite),id)
-     assert.ok(m.instanceColor.array.every(Number.isFinite),id)
+     if(m.instanceColor)assert.ok(m.instanceColor.array.every(Number.isFinite),id)
      n+=m.count
      cuerpos.push(m)
     }else{
@@ -126,3 +127,16 @@ const inv=inventarioNorte(red)
 const conModelo=inv.filter(b=>b.modelo)
 console.log('Inventario',inv.length,'huellas, de ellas',conModelo.length,'con modelo y',
  conModelo.filter(b=>red.norte.get(b.modelo)?.alcance||!red.norte.get(b.modelo)?.fuente).length,'con referencia parcial')
+
+import {vistasPatio} from '../../../dist/barranquilla/vistasPatio.js'
+import {visita} from '../../../dist/barranquilla/visita.js'
+const porId=new Map(inv.map(q=>[q.id,q]))
+for(const [clave,camara] of Object.entries(vistasPatio)){
+ const v=visita(red,'patio_'+clave),b=porId.get(clave)
+ assert.ok(b?.modelo&&v?.aPie&&v.n===red.norte.get(b.modelo)?.n,clave)
+ assert.deepEqual([v.x,v.z,v.a,v.elevacion],camara,clave)
+ assert.ok(!red.sectores.bloqueo(v.x,v.z,.51,0,'pie'),clave)
+ assert.ok(Math.cos(v.a-Math.atan2(b.x-v.x,v.z-b.z))>.999,clave)
+}
+assert.equal(visita(red,'patio_inexistente'),undefined)
+console.log('Vistas de vía interna verificadas',Object.keys(vistasPatio).length)

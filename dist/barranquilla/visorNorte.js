@@ -1,3 +1,4 @@
+import {vistasPatio} from './vistasPatio.js'
 // Solo se carga en el visor. El juego mantiene su propio presupuesto de memoria.
 import {cargar,archivo} from './geografia.js'
 import {instalarTerreno} from './terreno.js'
@@ -24,6 +25,7 @@ async function iniciar(){
  for(const q of todos){
   q.destino=red.norte.get(q.modelo)
   q.estado=claseDe(q.destino)
+  q.patio=!!vistasPatio[q.id]
   q.clave=normal([q.nombre,q.direccion,q.barrio,q.id,q.modelo].join(' '))
  }
  let barrio='',actual,filas=[],coinciden=new Set(),cantidad=0,escala=1,cx=0,cz=0,W,H,zoom=1
@@ -88,7 +90,11 @@ async function iniciar(){
    $('tipo').textContent=etiqueta(q.barrio)+' · '+(q.estado==='base'?'Por revisar':q.destino.alcance|| (q.estado==='propia'?'Modelo del sitio':'Referencia parcial'))
    const partes=[q.direccion!==titulo(q)?q.direccion:'',q.id.replace(/^osm_/,'OSM ').replace(/^cat_/,'Catastro ')]
    $('detalle').textContent=partes.filter(Boolean).join(' · ')
-   $('jugar').href='./index.html?idioma=es&lugar='+encodeURIComponent(q.modelo||q.id)
+   const url='./index.html?idioma=es&lugar='
+   $('jugar').href=url+encodeURIComponent(q.patio?'patio_'+q.id:q.modelo||q.id)
+   $('jugar').textContent=q.patio?'Ver vivienda':'Jugar aquí'
+   $('conjunto').hidden=!q.patio
+   $('conjunto').href=url+encodeURIComponent(q.modelo)
    $('fuente').hidden=!q.destino?.fuente
    $('fuente').href=q.destino?.fuente||''
    $('fuente').textContent=(q.destino?.alcance||'Referencia')+' ↗'
@@ -99,7 +105,7 @@ async function iniciar(){
    $('nombre').textContent='Sin resultados'
    $('tipo').textContent=etiqueta(barrio||'Norte')
    $('detalle').textContent='Prueba otra dirección o cambia de barrio.'
-   $('fuente').hidden=$('calle').hidden=true
+   $('conjunto').hidden=$('fuente').hidden=$('calle').hidden=true
   }
   $('jugar').hidden=!q
   for(const b of lista.children)if(b.dataset.id)b.setAttribute('aria-current',String(b.dataset.id===q?.id))
@@ -112,7 +118,7 @@ async function iniciar(){
    const q=filas[cantidad],b=document.createElement('button'),i=document.createElement('i')
    b.className='fila';b.dataset.id=q.id;i.className=q.estado
    const t=document.createElement('span'),n=document.createElement('b'),a=document.createElement('small')
-   n.textContent=titulo(q);a.textContent=etiqueta(q.barrio)+' · '+(q.direccion&&q.direccion!==titulo(q)?q.direccion:q.id)
+   n.textContent=titulo(q);a.textContent=etiqueta(q.barrio)+' · '+(q.patio?'Vista de vivienda · '+q.id.split('_')[2]:q.direccion&&q.direccion!==titulo(q)?q.direccion:q.id)
    b.onclick=()=>elegir(q,true);b.setAttribute('aria-current',String(actual===q))
    t.append(n,a);b.append(i,t);lista.append(b)
   }
@@ -122,7 +128,7 @@ async function iniciar(){
  }
  function filtrar(inicio){
   const palabras=normal($('texto').value).split(' '),f=$('filtro').value
-  filas=todos.filter(q=>(!barrio||barrio===q.barrio)&&(!f||f===q.estado)&&palabras.every(p=>q.clave.includes(p)))
+  filas=todos.filter(q=>(!barrio||barrio===q.barrio)&&(!f||(f==='patio'?q.patio:f===q.estado))&&palabras.every(p=>q.clave.includes(p)))
   const peso=q=>q.estado==='propia'?0:q.estado==='parcial'?1:q.nombre?2:3
   filas.sort((a,b)=>peso(a)-peso(b)||b.alto-a.alto)
   const elegido=filas.find(q=>q.id===inicio||q.modelo===inicio)
