@@ -657,7 +657,13 @@ function materialCompartido(T) {
         vec2 moduloBAQ = numeroBAQ >= 32. ? vec2(0.) : vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
         vec2 escalaBAQ = vec2(496., 240.) / 2048.;
         vec2 origenBAQ = vec2(moduloBAQ.x * .25, .875 - moduloBAQ.y * .125) + vec2(8./2048.);
-        vec2 atlasBAQ = origenBAQ + fract(vMapUv) * escalaBAQ;
+        vec2 interiorBAQ=fract(vMapUv);
+        if(numeroBAQ>=24. && numeroBAQ<=31.){
+          // Invertir únicamente las celdas de vivienda, nunca un letrero.
+          float reflejar=step(.5,fract(dot(floor(vMapUv),vec2(.689,.398))+vPanoBAQ.y*.037));
+          interiorBAQ.x=mix(interiorBAQ.x,1.-interiorBAQ.x,reflejar);
+        }
+        vec2 atlasBAQ = origenBAQ + interiorBAQ * escalaBAQ;
         vec2 dxBAQ = dFdx(vMapUv) * escalaBAQ, dyBAQ = dFdy(vMapUv) * escalaBAQ;
         vec4 muestraBAQ = textureGrad(map, atlasBAQ, dxBAQ, dyBAQ);
         if(numeroBAQ!=0. && numeroBAQ!=32.) diffuseColor.rgb *= muestraBAQ.rgb;
@@ -888,7 +894,8 @@ export function crearFachadas(T) {
         if(visto&&!principal)paredVista(plano,b,visto,l,bajo,tint)
         else if(!(profundo&&vanosNorte(bajoId,l,-.1,bajo+.1,1,tramos,tint,plano)))
           plano(-l/2,-.1,0,l,0,0,0,bajo+.1,0,bajoId,tramos,1,tint,.64)
-        if(pisos>1&&!(profundo&&vanosNorte(alto,l,bajo,bajo,pisos-1,tramos,tint,plano)))plano(-l/2,bajo,0,l,0,0,0,h-bajo,0,l<2.6?1:alto,tramos,pisos-1,tint,.86)
+        const recorte=pisos>1&&profundo&&vanosNorte(alto,l,bajo,bajo,pisos-1,tramos,tint,plano)
+        if(pisos>1&&!recorte)plano(-l/2,bajo,0,l,0,0,0,h-bajo,0,l<2.6?1:alto,tramos,pisos-1,tint,.86)
         if(!principal)continue
         if(detalle&&acabado>=2&&!nave&&!vidrioBajo&&!f.material){
           const zocalo=acabado===4?0xa18671:acabado===5?0xede6da:acabado===3?0xd7c5b6:0xb7ac9b
@@ -924,13 +931,18 @@ export function crearFachadas(T) {
           if(torre&&alto===28)for(let j=1;j<pisos;j++){
             const y=j*bajo
             caja(0,y-.1,.29,l*.96,.15,.6,0xf0ebe3,0,true)
-            plano(-l*.48,y,.59,l*.96,0,0,0,.66,0,0,1,1,0x6996a2,.55)
+            if(recorte){
+              // Los barrotes dejan ver los ventanales detrás del balcón.
+              for(const nivel of [.07,.234,.395,.553])
+                plano(-l*.48,y+nivel,.592,l*.96,0,0,0,.034,0,0,1,1,0x7a9799,.67)
+            }else plano(-l*.48,y,.59,l*.96,0,0,0,.66,0,0,1,1,0x6996a2,.55)
             plano(-l*.48,y+.66,.59,l*.96,0,0,0,.05,0,0,1,1,0xdde6e8)
-            if(profundo){
-              for(let k=0;k<=tramos;k++){
-                const x=l*.96*(k/tramos-.5)
+            if(recorte){
+              const postes=tramos*3
+              for(let k=0;k<=postes;k++){
+                const x=l*.96*(k/postes-.5)
                 plano(x-.024,y,.601,.048,0,0,0,.71,0,0,1,1,0xc7cfd0)
-                if(!k||k===tramos){
+                if(!k||k===postes){
                   const s=k===0?1:-1
                   plano(x,y,k?.59:0,0,0,.59*s,0,.66,0,0,1,1,0x64939d,.62)
                   plano(x,y+.66,k?.59:0,0,0,.59*s,0,.05,0,0,1,1,0xdde6e8)

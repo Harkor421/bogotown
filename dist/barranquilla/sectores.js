@@ -213,6 +213,12 @@ export function prepararSectores(red,datos){
      const frente=dist<24
      const s={x:x+b*u,z:z+b*v,X:x+(b+1)*u,Z:z+(b+1)*v,h,frente,malla:tipo==='fence'||grado===2||frente}
      indice(limites,s,[s.x,s.z,s.X,s.Z],2.4)
+     // La pared con juntas de Vizcaya se prolonga hasta el giro de la
+     // entrada. Se conserva la colisión del borde y se omite la reja superpuesta.
+     if(osm===490951148){
+      const lado=dx*cos(e.a)-dz*sin(e.a),fondo=dx*sin(e.a)+dz*cos(e.a)
+      if(lado>11.43&&lado<12.32&&fondo>=0&&fondo<8.7)continue
+     }
      // El acceso de Bijao cruza la esquina en diagonal.
      if(osm===1002707834&&(m+3608.8)*-.889+(f+1348.3)*-.457>10.9)continue
      const tramo=frentesDobles.get(osm)

@@ -109,6 +109,24 @@ function despejar(b,calles){
 const pisosCorregidos=new Map([[1342572763,4],[1002707833,5],[676318915,16],[677170753,7]])
 const sustituidos=new Set([706814153,1002762012,676847544,
  111665901,111665904,681681888,681681889,709853580,782270178,782270179,782270180])
+// Al caminar desde una entrada, elegir la cara que mira a esa calle.
+// El lado más largo puede estar detrás de la vivienda, en otra carrera.
+function orientarResidencia(b,r){
+ const p=b.huella
+ let mejor=0,frente
+ for(let i=0;i<p.length;i+=2){
+  const k=(i+2)%p.length,dx=p[k]-p[i],dz=p[k+1]-p[i+1],l=Math.hypot(dx,dz)
+  if(l<3.5)continue
+  const u=r.x-(p[k]+p[i])*.5,v=r.z-(p[k+1]+p[i+1])*.5
+  const d=Math.hypot(u,v),coseno=(dx*v-dz*u)/(d*l)
+  if(coseno<.35||d<2)continue
+  const peso=Math.min(l,32)*coseno*coseno/(d+8)
+  if(peso>mejor){mejor=peso;frente=i/2}
+ }
+ if(frente===undefined)return
+ b.frente=frente
+ b.portalNorte={x:r.x,z:r.z,n:r.n,dir:r.dir}
+}
 export function lotes(m,lejos=false,silueta=false){
  if(!m)return []
  const {d,n,i,j}=m,lista=[]
@@ -197,6 +215,10 @@ export function lotes(m,lejos=false,silueta=false){
   if(!barrio)continue
   if(b.tipo==='torre'||b.tipo==='edificio'||b.tipo==='casa')b.relieveNorte=true
   if(b.tipo==='casa'&&m.casaRio?.(b.x,b.z))b.casaRiomar=true
+  if(b.relieveNorte&&!b.numeracion&&!m.accesos?.has(b.osm)){
+   const r=m.portalNorte?.(b.x,b.z)
+   if(r?.residencia&&!r.accesoPropio&&r.puerta&&Math.hypot(r.x-b.x,r.z-b.z)<80)orientarResidencia(b,r)
+  }
  }
  return lista
 }
@@ -411,9 +433,10 @@ export async function cargar(avance){
  aplicarCalificaciones(materiales,base.fichas)
  const barrioNorte=indiceBarrios((base.pot||[]).filter(([n])=>['Riomar','Altos De Riomar','Villa Santos','Buenavista'].includes(n)))
  const poligonosRio=indiceBarrios((base.pot||[]).filter(([n])=>n==='Riomar'||n==='Altos De Riomar'))
+ const portalNorte=(x,z)=>red.sectores?.en(x,z)
  const casaRio=(x,z)=>!!poligonosRio(x,z)&&!red.sectores?.en(x,z)?.residencia
  for(const [k,m] of manzanas){
-  if(m.i>=-21&&m.i<=1&&m.j>=-15&&m.j<=1)m.barrioNorte=barrioNorte
+  if(m.i>=-21&&m.i<=1&&m.j>=-15&&m.j<=1){m.barrioNorte=barrioNorte;m.portalNorte=portalNorte}
   if(m.i>=-17&&m.i<=1&&m.j>=-13&&m.j<=1)m.casaRio=casaRio
   m.calles=red.calles.get(k);m.fichas=base.fichas;m.pisos=pisos;m.bajos=bajos;m.unidades=unidades;m.perfiles=perfiles;m.materiales=materiales;m.frentes=frentes;m.accesos=red.accesos
   m.sucursalesCalle=red.sucursalesCalle

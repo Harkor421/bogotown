@@ -41,13 +41,16 @@ function acceso(red,b,id){
  if(b.osm===bancoRepublica)return {...vistaBanco,id}
  const makro=b.osm===624138795
  const q=makro?{x:-4023.16,z:-1662.23,mirar:{x:-4024.81,z:-1691.4}}:frenteDe(b)
- const c=red.accesos?.get(b.osm)||red.cerca(q.x,q.z,1,120)
+ const portal=b.portalNorte
+ const c=red.accesos?.get(b.osm)||portal||red.cerca(q.x,q.z,1,120)
  const {x,z}=makro?q:c||q
  const tienda=makro?'Makro Villa Santos':b.sucursal?.n
  const anchoAviso=makro?18:b.sucursal?Math.min(b.sucursal.largo*.1,10+2*Math.abs(b.sucursal.u)):0
- const encuadre=anchoAviso*.55/Math.max(1,Math.hypot(x-q.mirar.x,z-q.mirar.z)-.26)
- return {id,x,z,tienda,a:Math.atan2(q.mirar.x-x,z-q.mirar.z),aPie:true,elevacion:makro?-.118:b.ficha?.nombre?-.047:-.08,mirar:q.mirar,
-  edificio:{encuadre,x:b.x,z:b.z,h:b.h,y:b.y||0,ancho:Math.max(b.w,b.d),nombre:b.ficha?.nombre||b.censo?.[1]||(b.numeracion?numeroVisible(b.numeracion[2]):red.barrio(b.x,b.z))}}
+ const dist=Math.max(1,Math.hypot(x-q.mirar.x,z-q.mirar.z)-.26)
+ const encuadre=portal?Math.min(.617,Math.max(.421,.57*Math.max(b.w,b.d)/dist)):anchoAviso*.55/dist
+ const angulo=portal?-Math.max(.087,Math.min(.298,Math.atan2(.38*b.h-1,dist))):-.08
+ return {id,x,z,tienda,n:portal?.n,dir:portal?.dir,a:Math.atan2(q.mirar.x-x,z-q.mirar.z),aPie:true,elevacion:makro?-.118:b.ficha?.nombre?-.047:angulo,mirar:q.mirar,
+  edificio:{encuadre,x:b.x,z:b.z,h:b.h,y:b.y||0,ancho:Math.max(b.w,b.d),nombre:portal?.n||b.ficha?.nombre||b.censo?.[1]||(b.numeracion?numeroVisible(b.numeracion[2]):red.barrio(b.x,b.z))}}
 }
 
 // En el mapa ampliado se puede seleccionar la planta completa, aun sin un local.

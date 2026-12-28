@@ -178,7 +178,7 @@ const ejePuerta=2.92525424
 const enPuerta=(u,v)=>[-3375.7+cos(ejePuerta)*(u+4.659)+sin(ejePuerta)*v,
  -1383.7-sin(ejePuerta)*(u+4.659)+cos(ejePuerta)*v]
 const jardinVizcaya=[[-1.88,.26],[1.88,.26],[1.88,5.38],[1.6,6],[.97,6.43],[0,6.56],[-.97,6.43],[-1.6,6],[-1.88,5.38]].flatMap(([x,z])=>enPuerta(x,z))
-const ojoPortal=enPuerta(2.64,10.39),miraPortal=enPuerta(3.52,0)
+const ojoPortal=enPuerta(.61,12.84),miraPortal=enPuerta(2.125,0)
 function bordeVizcaya(d){
  const b=caja(d)
  // Cuerpo de fachada que une la garita con la vivienda a la derecha.
@@ -187,6 +187,12 @@ function bordeVizcaya(d){
  b(8.541,4.782,-.218,1.907,.177,1.276,marfil)
  d.tejado(8.541,4.854,-.218,2.075,.4,1.452,teja)
  b(8.512,1.254,2.32,.295,4.047,4.479,arena)
+ // El lindero baja hacia la calle. El remate sigue el quiebre del patio.
+ for(const [x,z,an,l] of [[7.933,4.552,1.24,.27],[7.403,6.605,.268,4.223]]){
+  b(x,.602,z,an,2.64,l,arena)
+  b(x,1.952,z,an+.101,.126,l+.102,0xb69971)
+  if(d.detalle)for(const y of [.136,.871,1.606])b(x,y,z,an+.015,.024,l+.016,0xb29271)
+ }
  b(8.512,3.284,2.32,.433,.105,4.595,0xb1906b)
  b(11.739,1.25,4.516,6.748,4.056,.294,arena)
  b(11.739,3.306,4.516,6.86,.138,.399,0xb1906b)
@@ -318,10 +324,11 @@ function accesoVizcaya(d){
    let h=2.64-.27*(i/14)**2
    if(d.detalle||i%2===0)b(m+i*.17,h*.5,-.815,i%7?.04:.102,h,.079,blanco)
   }
-  for(let i=-9;i<=9;i++){
-   const j=i/9,t=3.72-.51*j*j
-   b(m+j*2.348,(t+3.82)*.5,-4.51,.263,3.82-t,.841,arena)
-   if(d.detalle)b(m+j*2.348,t,-4.05,.267,.137,.17,marfil)
+  const n=d.detalle?42:10
+  for(let i=-n;i<=n;i++){
+   const j=i/n,t=3.72-.51*j*j,l=2.349/n
+   b(m+j*2.348,(t+3.82)*.5,-4.51,l+.003,3.82-t,.841,arena)
+   if(d.detalle)b(m+j*2.348,t,-4.05,l+.004,.086,.17,marfil)
   }
  }
  fuenteVizcaya(d)
@@ -423,7 +430,7 @@ export const conjuntos99=[
   id:'buena-vizcaya-fuente',n:'Vizcaya · Fuente y portería',dir:'Carrera 52 #98-187',
   fuente:'https://rossanaulloque.com/propiedad/9285013',alcance:'Acceso y casa de referencia',
   x:ojoPortal[0],z:ojoPortal[1],a:Math.atan2(miraPortal[0]-ojoPortal[0],ojoPortal[1]-miraPortal[1]),
-  elevacion:-.055,edificio:{encuadre:.657,x:-3380.25,z:-1384.7,h:5,ancho:15.5,nombre:'Vizcaya'}
+  elevacion:.009,edificio:{encuadre:.657,x:-3380.25,z:-1384.7,h:5,ancho:15.5,nombre:'Vizcaya'}
  },
  {
   id:'buena-alameda-casas',n:'Casas de Alameda Campestre',dir:'Carrera 64 #98-90 · Vía interna',

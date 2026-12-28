@@ -13,7 +13,7 @@ export function vanosNorte(id,l,y,entre,n,col,tinte,plano){
  const claro=id===25||id===22?0xad755a:vidrio?0x829090:0xe0dace
  function pared(x,u,v,w,h,z=0,sombra=.88){
   if(w<=0||h<=0)return
-  plano(x+l*u/col,y+v*entre,z,w*modulo,0,0,0,h*entre,0,id,w,h,tinte,sombra,u,v)
+  plano(x+l*u/col,y+v*entre,z,w*modulo,0,0,0,h*entre,0,balcon&&z<0?26:id,w,h,tinte,sombra,u,v)
  }
  const base=-l*.5
  for(let p=0;p<n;p++){

@@ -31,7 +31,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 import {vanosNorte} from '../../../dist/barranquilla/vanosNorte.js'
-import {codigo} from '../../../dist/barranquilla/visita.js'
+import {codigo,visita} from '../../../dist/barranquilla/visita.js'
 // La cara que queda en el plano, más los fondos de las ventanas,
 // debe completar la superficie de cada piso sin huecos ni solapamiento.
 for(const id of [22,23,24,25,26,28,30]){
@@ -41,7 +41,7 @@ for(const id of [22,23,24,25,26,28,30]){
   let area=0,fondos=0
   for(const p of caras){
    assert.ok(p.every(Number.isFinite))
-   if(p[9]!==id)continue
+   if(p[9]!==id&&!(id===28&&p[9]===26))continue
    assert.ok(p[3]>0&&p[7]>0)
    assert.ok(Math.abs((p[0]+l*.5)/(l/3)-p[14])<1e-6)
    assert.ok(Math.abs(p[1]/entre-p[15])<1e-6)
@@ -53,7 +53,7 @@ for(const id of [22,23,24,25,26,28,30]){
  }
 }
 const modelo=crearFachadas(T),quienes=new Map(inventarioNorte(red).map(q=>[q.id,q]))
-const total={},muestras=[],ids=[]
+const total={},muestras=[],ids=[],accesos=new Set()
 let casos=0,extras=0,maximo=0
 for(const [k,m] of red.manzanas){
  if(!m.barrioNorte)continue
@@ -61,6 +61,19 @@ for(const [k,m] of red.manzanas){
   if(!b.relieveNorte||red.modeloNorte(b))continue
   const q=quienes.get(codigo(k,b))
   assert.ok(q&&!q.modelo)
+  if(b.portalNorte){
+   const v=visita(red,q.id),r=red.sectores.en(b.x,b.z)
+   assert.equal(v.n,r.n)
+   assert.ok(!red.sectores.bloqueo(v.x,v.z,.5,0,'pie'),v.n)
+   assert.equal(v.x,r.x)
+   assert.equal(v.z,r.z)
+   assert.ok(Math.cos(v.a-Math.atan2(b.x-r.x,r.z-b.z))>.79,v.n)
+   accesos.add(v.n)
+   if(b.osm===751540777){
+    assert.equal(b.frente,8)
+    assert.equal(r.tramo.s.nombre,'Carrera 49C')
+   }
+  }
   function ver(detalle,activo){
    const g=modelo.crear([{...b,relieveNorte:activo}],detalle)
    let n=0
@@ -86,6 +99,8 @@ for(const [k,m] of red.manzanas){
 }
 modelo.liberar()
 assert.ok(casos>200)
+assert.ok(accesos.has('Mykonos'))
+console.log('Accesos desde la calle del conjunto',accesos.size,[...accesos])
 console.log('Huellas con profundidad adicional',casos,total)
 console.log('Triángulos adicionales en toda la zona',extras,'máximo por planta',maximo)
 console.log('Ejemplos de torres',muestras.sort((a,b)=>b[1]-a[1]).slice(0,5))
