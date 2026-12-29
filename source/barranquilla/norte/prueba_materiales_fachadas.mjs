@@ -40,6 +40,8 @@ const {vertexShader,fragmentShader}=T.ShaderLib.lambert
 const s={vertexShader,fragmentShader,uniforms:{}}
 mat.onBeforeCompile(s)
 assert.match(s.fragmentShader,/float brilloBAQ/)
+assert.match(s.fragmentShader,/vec3 sala=habitacionQV/)
+assert.match(s.fragmentShader,/float fin=min\(largo,min\(t.x,t.y\)\)/)
 assert.match(s.fragmentShader,/inverseTransformDirection/)
 assert.equal(s.fragmentShader.match(/textureGrad\(/g).length,2)
 const cielo=s.uniforms.cieloBAQ.value

@@ -1,3 +1,7 @@
+import {ajustarVilla47} from './villa47.js'
+import {plantaOlimpica,olimpicaVilla} from './villaTiendas.js'
+import {prepararMarisol} from './villaMarisol.js'
+import {prepararIpanema} from './ipanema.js'
 import {perfilBuro51} from './rioCalle.js'
 import {prepararMovilidad} from './movilidad.js'
 import {prepararTransito} from './transito.js'
@@ -180,8 +184,11 @@ export function lotes(m,lejos=false,silueta=false){
     if(m.patios?.[osm])ajustarPlanta(b,m.patios[osm])
     if(m.sucursalesCalle?.has(osm))asociarSucursal(b,m.sucursalesCalle.get(osm))
    }
-   if(pisos>=5&&b.tipo!=='bodega'||h>18)b.tipo='torre'
+   if(b.pisos>=5&&b.tipo!=='bodega'||h>18)b.tipo='torre'
    b.w=w/.98;b.d=l/.98
+   if(i===-15&&j===-4)prepararMarisol(b,silueta)
+   if(osm===674278658||osm===674278660)prepararIpanema(b)
+   if(osm===olimpicaVilla)plantaOlimpica(b,silueta)
    if(osm===bancoRepublica)plantaBanco(b,silueta)
    if(osm>=684803946&&osm<=684803948)prepararMirador(b,silueta)
    if(osm===1463463004)prepararPorteria(b,silueta)
@@ -207,6 +214,7 @@ export function lotes(m,lejos=false,silueta=false){
  }
  if(m.singulares)lista.push(...m.singulares)
  if(m.laderas)for(const original of m.laderas){const b={...original};apoyoMiramar(b);lista.push(b)}
+ if(m.contornos&&i>=-16&&i<=-14&&j>=-5&&j<=-4)ajustarVilla47(lista,lejos,silueta)
  // Los vanos se modelan en la fachada principal dentro del POT norte.
  // Las casas especiales de Riomar excluyen los predios de conjuntos.
  if(!lejos&&!silueta&&m.barrioNorte)for(const b of lista){

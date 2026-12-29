@@ -93,6 +93,41 @@ export const reflejoLocal=`
  uniform vec4 qvZona;
  uniform vec3 qvSol;
  uniform float qvTarde;
+ // Intersección analítica con una habitación detrás del vidrio. La ventana
+ // y los objetos se miden en metros. El mobiliario solo sugiere profundidad.
+ vec3 habitacionQV(vec2 uv,vec2 vano,vec2 fuga,float semilla,float dia){
+  vec2 p=(uv-.5)*vano;
+  vec2 mitad=max(vano*.5+vec2(.54,.22),vec2(1.57,1.36));
+  float largo=2.72+semilla*1.56;
+  vec2 signo=mix(vec2(-1.),vec2(1.),step(vec2(0.),fuga));
+  vec2 t=(mitad-p*signo)/max(abs(fuga),vec2(.001));
+  float fin=min(largo,min(t.x,t.y));
+  vec2 q=p+fin*fuga;
+  vec2 borde=mitad-abs(q);
+  float pared=step(largo,min(t.x,t.y));
+  float piso=step(t.y,min(t.x,largo))*(1.-step(0.,fuga.y));
+  float sombra=mix(min(max(borde.x,borde.y),largo-fin),min(borde.x,borde.y),pared);
+  float luz=.42+.34*pared+.24*smoothstep(-1.24,.91,q.y);
+  luz*=.56+.44*smoothstep(.0,.48,sombra);
+  vec3 color=mix(vec3(.93,.87,.77),vec3(.34,.233,.167),piso);
+  // Cuadro sobre la pared del fondo, en una parte de las habitaciones.
+  vec2 lienzo=abs(q-vec2(semilla*1.12-.55,.26));
+  float marco=max(lienzo.x-.59,lienzo.y-.345);
+  color=mix(color,mix(vec3(.18,.30,.29),vec3(.065,.051,.037),smoothstep(-.056,-.027,marco)),
+   pared*step(.27,semilla)*(1.-smoothstep(-.012,.011,marco)));
+  // Cortina interior junto al marco y respaldo de un sillón en otro plano.
+  vec2 silla=p+fuga*(largo-.79);
+  float m=max(abs(silla.x+.32-semilla)-.92,abs(silla.y+.925)-.466);
+  color=mix(color,vec3(.28,.216,.184),step(largo-.79,fin)*(1.-smoothstep(-.02,.018,m)));
+  vec2 velo=p+fuga*.143;
+  float ancho=abs(velo.x)/vano.x;
+  float tela=smoothstep(.31,.345,ancho+semilla*.084)*step(.25,semilla);
+  float pliegue=.79+.18*cos(velo.x*47.+.31*sin(velo.y*2.7));
+  color=mix(luz*color,vec3(.92,.875,.81)*pliegue,tela*.81);
+  float noche=mix(.014,.55,step(.53,semilla));
+  vec3 luzInterior=mix(vec3(1.,.571,.266)*noche,vec3(.125,.139,.153),dia);
+  return color*luzInterior;
+ }
  float cotaQV(vec4 b){return dot(b.rg,vec2(65280.,255.))/128.-32.;}
  vec4 mapaQV(vec3 p){
   vec2 t=(p.xz-qvZona.xy)*qvZona.z;

@@ -31,6 +31,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-lanzerotti':1,'villa-zaky':1,'villa-maxxis':1,'villa-99-107':2,
+ 'riomar-valle-real':1,'riomar-bariloche':1,'olimpica-villa-santos':1,'villa-cosecha':2,
  'buena-raquetas':3,'villa-sunset-view':1,'riomar-gaia-58':1,'riomar-vitra-57':1,
  'riomar-sol-64b':6, 'riomar-64c-91a':2, 'buena-homecenter':1, 'buena-constructor':1, 'villa-bio-banus':1, 'villa-stilo-k47':1, 'villa-bijao':1,
  'buena-palm-avenue':2, 'villa-altos':18,
@@ -38,6 +40,28 @@ const destinos={
  'villa-santoral':44, 'villa-castelo':26,
  'villa-petropolis':14,'villa-rincon-parque':9,
  'villa-castilla-vieja':12,'buena-santillana':2,'villa-107-49e':9
+}
+// En la carrera 48 cada cubierta protege dos o tres hogares. La vista
+// de la hilera y las cámaras de cada puerta deben seguir siendo distintas.
+import {edificioEn} from '../../../dist/barranquilla/visita.js'
+for(const [id,cuantos] of [['villa-marisol',8],['ipanema',6]]){
+ const q=red.norte.get(id),vistas=new Set()
+ assert.ok(q.fuente&&q.alcance)
+ for(const osm of q.plantasFijas){
+  const k=osm===674278660?-14004:-15004
+  const b=lotes(red.manzanas.get(k)).find(b=>b.osm===osm)
+  assert.equal(red.modeloNorte(b),q)
+  const p=edificioEn(red,new Map(),b.x,b.z)
+  assert.equal(p.fachada.id,'osm_'+k+'_'+osm)
+  assert.equal(p.exterior.id,id)
+  for(const [n,codigo] of q.porBloque[osm]){
+   assert.equal(codigo,id+'-casa-'+n)
+   const v=red.norte.get(codigo)
+   assert.ok(v.aPie&&v.fuente&&v.alcance)
+   vistas.add(v.x+','+v.z)
+  }
+ }
+ assert.equal(vistas.size,cuantos)
 }
 const portal=red.norte.get('buena-vizcaya-fuente')
 assert.ok(portal&&!red.sectores.bloqueo(portal.x,portal.z,.51,0,'pie'))

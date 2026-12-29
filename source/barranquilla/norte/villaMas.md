@@ -14,4 +14,4 @@ Se verificó en la malla del juego que `(-3361, -1107.5)` cae en una única plan
 
 ## Pendientes de verificación
 
-En [Park 100](https://aptologia.com/inmueble/800019006334) y [Villa Marisol](https://www.aptologia.com/inmueble/800000314137) hay galerías asociadas a inmuebles en venta. Queda por verificar que incluyan vistas exteriores que permitan modelar las porterías y las viviendas. Otras búsquedas de Villa Santos arrojaron direcciones o apartamentos, sin una imagen exterior que se pudiera relacionar con seguridad con la planta correspondiente. Se conservaron sus modelos de base.
+[Villa Marisol](../miramar/VILLA_MARISOL.md) ya cuenta con imágenes de la entrada y las galerías. Para [Park 100](https://aptologia.com/inmueble/800019006334) hay galerías asociadas a inmuebles en venta. Queda por verificar que incluyan vistas exteriores que permitan modelar las porterías y las viviendas. Otras búsquedas de Villa Santos arrojaron direcciones o apartamentos, sin una imagen exterior que se pudiera relacionar con seguridad con la planta correspondiente. Se conservaron sus modelos de base.

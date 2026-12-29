@@ -4,7 +4,7 @@ import {reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 const dia={value:1},tarde={value:.5}
 export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista':'frente-urbano'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-2':'frente-urbano-2'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -90,9 +90,15 @@ export function acabadoLocal(material,soloVidrio=false){
      float solV=.16+.84*solNorte;
      vec3 vidrio=mix(outgoingLight*.46,fondo*solV+outgoingLight*.17,queda*.74)
        +reflejado*factor*vec3(.68,.89,1.)*solV;
+     float interior=0.;
+     if(qvZona.w>.5 && vivienda>.1 && tieneF>.5 && anchoF<.09 && tamF.x<7.){
+      interior=vivienda*(1.-smoothstep(.027,.09,anchoF))*smoothstep(.30,.69,frente);
+      vec3 sala=habitacionQV(puntoV,luzV,direccion/max(.19,frente),habitacion,solNorte);
+      vidrio=mix(vidrio,sala*.72+outgoingLight*.11+reflejado*factor*vec3(.68,.89,1.)*solV,interior);
+     }
      vidrio+=vec3(.065,.068,.062)*persiana*(.21+.79*solNorte)*queda;
      float encendida=step(.71,semillaFrente(floor(perfil*vec2(.26,.3))));
-     vidrio+=vec3(.78,.402,.164)*encendida*(1.-solNorte)*(.32+panel*.33);
+     vidrio+=vec3(.78,.402,.164)*encendida*(1.-interior)*(1.-solNorte)*(.32+panel*.33);
      vidrio*=1.-.34*division*queda;
      vidrio*=1.-.52*queda*(1.-smoothstep(.001,.096,cantoF));
      vidrio+=vec3(.057,.068,.073)*queda*(1.-smoothstep(.003,.016,cantoF));

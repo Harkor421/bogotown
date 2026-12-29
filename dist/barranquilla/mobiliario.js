@@ -1,3 +1,5 @@
+import {arbolesMarisol,reservaMarisol} from './villaMarisol.js'
+import {arbolesIpanema,reservaIpanema} from './ipanema.js'
 import {semaforos} from './transito.js'
 import {andenesRotos,tramoRoto} from './andenesRotos.js'
 import {drenajes} from './drenajes.js'
@@ -375,7 +377,14 @@ export function mobiliario(red){
    inst[tipo].push([x,y,z,w,h,d,a,c])
   }
   function sombra(x,z,a,b=a,y=.025,ang=0){colocar('sombra',x,y,z,a,1,b,ang)}
+  if(j===-4&&(i===-14||i===-15))for(const [x,z,w,h,palma] of [...arbolesMarisol,...arbolesIpanema]){
+   if(x<X||x>=X+256||z<Z||z>=Z+256)continue
+   colocar(palma?'palma':'arbol',x,0,z,w,h,w,x*1.78)
+   sombra(x,z,4.36*w,4.06*w,.112)
+   usados.push([x,z,1.61*w])
+  }
   function reservar(x,z,radio,margen=.54){
+   if(j===-4&&(i===-14||i===-15)&&(reservaMarisol(x,z)||reservaIpanema(x,z)))return false
    if(!libre(x,z,margen))return false
    for(const p of usados)if((x-p[0])**2+(z-p[1])**2<(radio+p[2])**2)return false
    usados.push([x,z,radio]);return true

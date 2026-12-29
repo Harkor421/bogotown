@@ -1,3 +1,5 @@
+import {pisoMarisol} from './villaMarisol.js'
+import {pisoIpanema} from './ipanema.js'
 import {revelado} from './fotometria.js'
 import {pisoPlaza,dentroPlaza} from './plazaParque.js'
 import {postura,reiniciarSuspension,rodar} from './suspension.js'
@@ -146,7 +148,7 @@ async function iniciar(){
    $('#visita').title=sitio?tr('Interiores'):visitas.find(q=>q.id===cercano).n
   }
  }
- const tablero=q=>(q.tipo==='pie'&&(rio.userData.suelo?.(q.x,q.z)||interiores.get('catedral')?.atrio?.(q.x,q.z)||atrioRosario(q.x,q.z)||escaleraBanco(q.x,q.z)||pisoPlaza(q.x,q.z)))||sobrePuente(q)
+ const tablero=q=>(q.tipo==='pie'&&(rio.userData.suelo?.(q.x,q.z)||interiores.get('catedral')?.atrio?.(q.x,q.z)||atrioRosario(q.x,q.z)||escaleraBanco(q.x,q.z)||pisoPlaza(q.x,q.z)||pisoMarisol(q.x,q.z)||pisoIpanema(q.x,q.z)))||sobrePuente(q)
  const sobrePuente=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
  const eventos=actividades({T,escena,red,p,perfil,salvar,atlas,boton,texto,colocar,abrir,cerrar,avisar,mundo,ocupado:()=>!!mision})
  const libreDeTrafico={choque:()=>false}

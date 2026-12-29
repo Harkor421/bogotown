@@ -26,7 +26,7 @@ async function iniciar(){
  for(const q of todos){
   q.destino=red.norte.get(q.modelo)
   q.estado=claseDe(q.destino)
-  q.patio=!!vistasPatio[q.id]
+  q.patio=!!vistasPatio[q.id]||!!q.destino?.plantasFijas
   q.automatico=!q.modelo&&vanosInventario.has(q.id)
   q.clave=normal([q.nombre,q.direccion,q.barrio,q.id,q.modelo].join(' '))
  }
@@ -93,8 +93,16 @@ async function iniciar(){
    const partes=[q.direccion!==titulo(q)?q.direccion:'',q.automatico&&q.pisos?q.pisos+(q.pisos===1?' piso':' pisos'):'',q.id.replace(/^osm_/,'OSM ').replace(/^cat_/,'Catastro ')]
    $('detalle').textContent=partes.filter(Boolean).join(' · ')
    const url='./index.html?idioma=es&lugar='
-   $('jugar').href=url+encodeURIComponent(q.patio?'patio_'+q.id:q.modelo||q.id)
-   $('jugar').textContent=q.patio?'Ver vivienda':'Jugar aquí'
+   $('jugar').href=url+encodeURIComponent(q.destino?.plantasFijas?q.id:q.patio?'patio_'+q.id:q.modelo||q.id)
+   $('jugar').textContent=q.destino?.plantasFijas?'Ver hilera':q.patio?'Ver vivienda':'Jugar aquí'
+   const casas=q.destino?.porBloque?.[q.id.split('_')[2]]||[]
+   $('casas').hidden=!casas.length
+   $('casas').replaceChildren(...casas.map(([n,id])=>{
+    const enlace=document.createElement('a')
+    enlace.href=url+encodeURIComponent(id)
+    enlace.textContent='Casa '+n
+    return enlace
+   }))
    $('conjunto').hidden=!q.patio
    $('conjunto').href=url+encodeURIComponent(q.modelo)
    $('porteria').hidden=q.modelo!=='buena-vizcaya'
@@ -165,7 +173,7 @@ async function iniciar(){
  if(opciones.get('filtro')==='relieve')$('filtro').value='relieve'
  const conjunto=red.norte.get(id)
  if(conjunto&&todos.some(q=>q.modelo===id&&q.patio)){
-  $('texto').value=conjunto.n
+  $('texto').value=conjunto.porBloque?conjunto.edificio.nombre:conjunto.n
   $('filtro').value='patio'
  }
  filtrar(location.hash.slice(1)||id||'villa-alameda-towers')

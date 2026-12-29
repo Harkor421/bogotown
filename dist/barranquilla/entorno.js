@@ -1,3 +1,5 @@
+import {bordeMarisol} from './villaMarisol.js'
+import {bordeIpanema} from './ipanema.js'
 import {campoReflejos,luzReflejos} from './reflejoLocal.js'
 import {apoyarMalla,cota,superficie,lejano} from './terreno.js'
 import {relieve,fondoLejano,cortesPintura} from './pavimento.js'
@@ -456,6 +458,7 @@ export function entorno(escena,red,calidad=1){
  }
  function bloqueo(x,z,r,y=0,tipo){
   for(const h of plantas)if(h.visible&&Math.abs(x-h.position.x)<145&&Math.abs(z-h.position.z)<145)return h.userData.bloqueo(x,z,r)
+  if(bordeMarisol(x,z,r,y)||bordeIpanema(x,z,r,y))return true
   if(red.sectores?.bloqueo(x,z,r,y,tipo)||obstaculoFirenze(x,z,r,y)||ocupaPortico(x,z,r,y)||obstaculos30(x,z,r,y)||estaciones.userData.bloqueo(x,z,r,y))return true
   if(red.bloqueoRibera?.(x,z,r,y))return true
   if(x>4270&&x<5270){

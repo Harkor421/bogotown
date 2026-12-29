@@ -1,3 +1,6 @@
+import {olimpicaVilla} from './villaTiendas.js'
+import {vistaMarisol} from './villaMarisol.js'
+import {vistaIpanema} from './ipanema.js'
 import {vistasPatio} from './vistasPatio.js'
 import {visitaFirenze} from './firenze.js'
 import {visitaPlaza} from './miramarPlaza.js'
@@ -15,6 +18,7 @@ export function frenteDe(b){
 }
 export const codigo=(k,b)=>(b.osm?'osm':'cat')+'_'+k+'_'+(b.osm||b.catastro)+(b.pieza?'_'+b.pieza:'')
 export function visita(red,id){
+ if(red.norte?.has(id))return red.norte.get(id)
  if(typeof id==='string'&&id.startsWith('patio_')){
   const clave=id.slice(6),camara=vistasPatio[clave]
   if(!Array.isArray(camara))return
@@ -36,6 +40,9 @@ export function visita(red,id){
  return acceso(red,b,id)
 }
 function acceso(red,b,id){
+ if(b.osm===olimpicaVilla&&red.modeloNorte?.(b))return {...red.modeloNorte(b),id,tienda:'Olímpica · Villa Santos'}
+ if(b.marisol)return vistaMarisol(id,b)
+ if(b.ipanema)return vistaIpanema(id,b)
  if(b.firenze===1||b.firenze===3)return visitaFirenze(b,id)
  if(b.plazaMiramar)return visitaPlaza(b,id)
  if(b.osm===bancoRepublica)return {...vistaBanco,id}
@@ -64,7 +71,7 @@ export function edificioEn(red,cache,x,z){
    const clave=codigo(k,b),accesoVial=acceso(red,b,clave)
    const casa=vistasPatio[clave]?visita(red,'patio_'+clave):undefined
    const conjunto=red.modeloNorte?.(b)
-   const fachada=casa||conjunto||(b.portalNorte?accesoVial:undefined)
+   const fachada=casa||(conjunto?.plantasFijas?accesoVial:conjunto)||(b.portalNorte?accesoVial:undefined)
    const nombre=fachada?.n||accesoVial.edificio.nombre
    q={...accesoVial,n:nombre+' · '+(b.osm?'OSM '+b.osm:'Cat. '+b.catastro),
     aerea:true,contorno:b.huella,huecos:b.huecos,fachada,

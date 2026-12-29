@@ -64,9 +64,10 @@ export function mapa(red,p,viajar,marcar){
   if(nombre)destacados.push(q)
  }
  for(const q of red.residencias.values())destinos.push(q)
- const norte=[...red.norte.values()]
+ const norte=[...red.norte.values()].filter(q=>!q.unidad48)
  const parques=[...red.parques.values()],conjuntos=[...red.residencias.values()]
  const contornos=new Set([...parques.map(q=>q.parque),...conjuntos.map(q=>q.residencia)])
+ conjuntos.push(...norte.filter(q=>q.plantasFijas&&!q.residenciaPropia))
  destinos.push(...parques,...norte,...red.movilidad.values())
  destacados.unshift(...norte.filter(q=>q.portada))
  const barriosPot=red.base.pot||[]
@@ -122,7 +123,7 @@ export function mapa(red,p,viajar,marcar){
   // Marcar solo las plantas con acceso frontal, sin señalar una ruta para carros.
   for(const [k,v] of nuevas)for(const b of v){
    if(!b.huella||!b.relieveNorte&&!red.modeloNorte?.(b))continue
-   const vivienda=vistasPatio[codigo(k,b)]
+   const vivienda=b.marisol||b.ipanema||vistasPatio[codigo(k,b)]
    if(!vivienda&&!red.modeloNorte?.(b)&&!b.portalNorte)continue
    g.beginPath();trazarHuella(g,b.huella)
    if(b.huecos)for(const p of b.huecos)trazarHuella(g,p)
@@ -265,7 +266,8 @@ export function mapa(red,p,viajar,marcar){
    const {x,z,a}=q.tramo,pendiente=Math.abs(Math.round(100*rasante(x,z,a,9)))
    $('#punto').textContent=q.n+' · ≈ '+Math.round(cota(x,z))+' m · '+tr('Pendiente')+' '+pendiente+' %'
   }
-  const grupo=vistasPorConjunto[q.residenciaPropia||q.residencia|| (q.id==='buena-alameda-casas'?677562759:0)]
+  const pasaje=q.porBloque?q:q.residencia===1244655650?red.norte.get('villa-marisol'):null
+  const grupo=pasaje?[pasaje.id,pasaje.plantasFijas.length]:vistasPorConjunto[q.residenciaPropia||q.residencia|| (q.id==='buena-alameda-casas'?677562759:0)]
   viviendas.hidden=!grupo&&!q.fachada
   viviendas.onclick=null
   if(q.fachada){

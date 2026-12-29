@@ -78,4 +78,5 @@ const shader={uniforms:{},vertexShader,fragmentShader}
 acabadoLocal(new T.MeshLambertMaterial()).onBeforeCompile(shader)
 assert.equal(shader.uniforms.qvTechos,u.qvTechos)
 assert.match(shader.fragmentShader,/vec3 reflejado=vidrioQV/)
+assert.match(shader.fragmentShader,/vec3 sala=habitacionQV/)
 console.log({muestras,torres})

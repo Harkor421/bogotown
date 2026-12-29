@@ -18,6 +18,7 @@ export function ocupaEdificio(b,x,z,r,y){
  if(alturaRosario(b.osm))return ocupaRosario(b,x,z,r,y)
  if(b.osm===790712093)return ocupaMuseoCaribe(b,x,z,r,y)
  if(y>b.h)return false
+ if(b.marisol&&y<2.83)return b.bajosMarisol.some(p=>ocupa(p,x,z,r))
  if(b.retranqueos)for(let k=b.retranqueos.length-1;k>=0;k--){
   const t=b.retranqueos[k]
   if(y>t.y)return t.anillos.some(p=>ocupa(p,x,z,r))

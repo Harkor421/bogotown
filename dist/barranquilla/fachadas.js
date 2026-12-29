@@ -1,3 +1,5 @@
+import {alzadoMarisol} from './villaMarisol.js'
+import {alzadoIpanema} from './ipanema.js'
 import {reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 import {vanosNorte} from './vanosNorte.js'
 import {detalleRiomar} from './casasRiomar.js'
@@ -645,7 +647,7 @@ function materialCompartido(T) {
   // El atlas guarda color y brillo. El campo de cubiertas se comparte con las torres.
   const hora={value:new T.Vector2(1,0)}
   mat.userData.cieloBAQ=hora
-  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-2'
+  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-3'
   mat.onBeforeCompile = programa => {
     uniformesReflejos(programa.uniforms)
     programa.uniforms.cieloBAQ=hora
@@ -667,8 +669,8 @@ function materialCompartido(T) {
         vec2 atlasBAQ = origenBAQ + interiorBAQ * escalaBAQ;
         vec2 dxBAQ = dFdx(vMapUv) * escalaBAQ, dyBAQ = dFdy(vMapUv) * escalaBAQ;
         vec4 muestraBAQ = textureGrad(map, atlasBAQ, dxBAQ, dyBAQ);
-        if(numeroBAQ!=0. && numeroBAQ!=32.) diffuseColor.rgb *= muestraBAQ.rgb;
-        float brilloBAQ = max(0.,1.0-muestraBAQ.a);
+        if(numeroBAQ!=0. && numeroBAQ!=32. && numeroBAQ<34.) diffuseColor.rgb *= muestraBAQ.rgb;
+        float brilloBAQ = numeroBAQ==35. ? .61 : max(0.,1.0-muestraBAQ.a);
 
       `)
       .replace('#include <emissivemap_fragment>', `
@@ -679,6 +681,8 @@ function materialCompartido(T) {
         float rotuloBAQ = (numeroBAQ >= 14. && numeroBAQ < 22.) ? smoothstep(.685,.74,fract(vMapUv.y)) : 0.;
         if(numeroBAQ == 32.) {
           totalEmissiveRadiance = diffuseColor.rgb * (.45 + 1.15 * totalEmissiveRadiance);
+        } else if(numeroBAQ>=34.){
+          totalEmissiveRadiance = vec3(0.);
         } else {
           totalEmissiveRadiance = iluminacionBAQ * (ventanaBAQ * totalEmissiveRadiance + .43 * rotuloBAQ);
         }
@@ -721,6 +725,19 @@ function materialCompartido(T) {
           }
           vec3 posicionBAQ=cameraPosition-inverseTransformDirection(vistaBAQ,viewMatrix)*length(vViewPosition);
           vec3 entornoBAQ = vidrioQV(posicionBAQ,rayoBAQ,mix(ciudadBAQ,cieloFachada,reflejoBAQ),cieloBAQ.x);
+          if(numeroBAQ==35. && qvZona.w>.5 && vViewPosition.z<40. && diffuseColor.r<.31){
+            vec3 n=inverseTransformDirection(normal,viewMatrix);
+            vec3 d=inverseTransformDirection(-vistaBAQ,viewMatrix);
+            vec2 medidas=vec2(floor((vPanoBAQ.y+.5)/16.)*.25,mod(floor(vPanoBAQ.y+.5),16.)*.2);
+            vec2 pendiente=vec2(dot(d.xz,vec2(n.z,-n.x)),d.y)/max(.18,1.-frenteBAQ);
+            vec2 coord=clamp(vMapUv,0.,1.);
+            vec2 orilla=min(coord,1.-coord)*medidas;
+            vec3 centro=posicionBAQ-vec3(n.z,0.,-n.x)*(coord.x-.5)*medidas.x;
+            float semilla=fract(dot(floor(vec2(centro.x+centro.z,centro.y-(coord.y-.5)*medidas.y)*1.5+.5),vec2(.389,.718)));
+            vec3 sala=habitacionQV(coord,medidas,pendiente,semilla,cieloBAQ.x);
+            sala*=.46+.54*smoothstep(.0,.092,min(orilla.x,orilla.y));
+            outgoingLight=mix(outgoingLight,sala,.77*(1.-smoothstep(20.,40.,vViewPosition.z)));
+          }
           float fresnelBAQ = .173 + .59*frenteBAQ*frenteBAQ*frenteBAQ;
           float cercaBAQ = 1.-smoothstep(130.,290.,vViewPosition.z);
           float kBAQ = brilloBAQ*fresnelBAQ*cercaBAQ*(.08+.92*cieloBAQ.x);
@@ -773,7 +790,7 @@ export function crearFachadas(T) {
     const posiciones=[],normales=[],tintes=[],uv=[],panos=[],indices=[];
     let cx,cz,cy,cos,sin,variacion,ordinario=false;
     // Origen en la esquina inferior izquierda, dos vectores para cada rectángulo.
-    function plano(x,y,z, ax,ay,az, bx,by,bz, id, u=1,v=1, color=NEUTRO, oclusion=1, u0=0,v0=0) {
+    function plano(x,y,z, ax,ay,az, bx,by,bz, id, u=1,v=1, color=NEUTRO, oclusion=1, u0=0,v0=0, alabeo=0, du=0, dv=0) {
       // Solo el revoque de planos amplios y verticales de casas comunes
       // usa la textura de grano. Vigas pequeñas, cubiertas y placas quedan lisas.
       if(ordinario&&id===0&&ax>1.83&&by>1.25&&ay===0&&az===0&&bx===0&&bz===0){
@@ -788,11 +805,13 @@ export function crearFachadas(T) {
       const X=Math.round(l*(cos*nx+sin*nz)),Y=Math.round(l*ny),Z=Math.round(l*(cos*nz-sin*nx));
       const ox=cx+x*cos+z*sin, oz=cz+z*cos-x*sin, oy=cy+y;
       const ux=ax*cos+az*sin, uz=az*cos-ax*sin, vx=bx*cos+bz*sin, vz=bz*cos-bx*sin;
-      posiciones.push(ox,oy,oz, ox+ux,oy+ay,oz+uz, ox+ux+vx,oy+ay+by,oz+uz+vz, ox+vx,oy+by,oz+vz);
+      posiciones.push(ox,oy,oz, ox+ux,oy+ay,oz+uz, ox+ux+vx+du*cos+dv*sin,oy+ay+by+alabeo,oz+uz+vz+dv*cos-du*sin, ox+vx,oy+by,oz+vz);
       const c=colorLineal(color);
       for(let k=0;k<4;k++) {
         normales.push(X,Y,Z);
-        panos.push(id,variacion);
+        // El material 35 reserva el segundo byte para las dos medidas del
+        // vidrio, redondeadas a 25 y 20 cm. No requiere más atributos.
+        panos.push(id,id===35?16*Math.max(1,Math.min(15,Math.round(ax*4)))+Math.max(1,Math.min(15,Math.round(by*5))):variacion);
         const f=k<2?oclusion:1;
         tintes.push(Math.round(c.r*f),Math.round(c.g*f),Math.round(c.b*f));
       }
@@ -818,13 +837,14 @@ export function crearFachadas(T) {
       const puntos=[]
       for(let j=0;j<p.length;j+=2){
         const x=p[j],z=p[j+1]
-        posiciones.push(x,cy+b.h,z);normales.push(0,127,0)
+        posiciones.push(x,cy+b.h,z);normales.push(0,b.invertida98?-127:127,0)
         tintes.push(Math.round(tono.r),Math.round(tono.g),Math.round(tono.b))
         panos.push(material,variacion);uv.push(((x-b.x)*ca-(z-b.z)*sa)/9,((x-b.x)*sa+(z-b.z)*ca)/6)
         if(n!==4)puntos.push(new T.Vector2(x,z))
       }
       const cara=(a,c,d)=>{
         const cruz=(p[c*2]-p[a*2])*(p[d*2+1]-p[a*2+1])-(p[c*2+1]-p[a*2+1])*(p[d*2]-p[a*2])
+        if(b.invertida98)[c,d]=[d,c]
         if(cruz<0)indices.push(primero+a,primero+c,primero+d)
         if(cruz>0)indices.push(primero+a,primero+d,primero+c)
       }
@@ -842,6 +862,8 @@ export function crearFachadas(T) {
       cx=x;cz=z;cos=dx;sin=-dz
     }
     function planta(b,tint,cubierta){
+      if(b.ipanema)return alzadoIpanema(b,detalle,marco,plano,caja,techo,cy)
+      if(b.marisol)return alzadoMarisol(b,detalle,marco,plano,caja,techo,cy,avisos)
       if(b.porteria)return alzadoPorteria(b,detalle,marco,plano,caja,techo,cy,avisos)
       if(b.miradorCaribe)return alzadoMirador(b,detalle,marco,plano,caja,techo,cy,avisos)
       if(b.firenze)return alzadoFirenze(b,detalle,marco,plano,caja,techo,cy)
@@ -1074,6 +1096,7 @@ export function crearFachadas(T) {
       const inicio=avisos.length
       planta(b,tinte,color)
       for(let j=inicio;j<avisos.length;j++)avisos[j].y+=cy
+      if(b.marisol||b.ipanema)return
       cimentar(b,!!(b.osm===bancoRepublica||b.perfil||b.oficina||alturaCentro(b.osm)||alturaBarrioAbajo(b.osm)||edificioCentro(b.osm)))
     }
     // Un único desplazamiento del grupo, incluidos carteles, luces y

@@ -1,3 +1,7 @@
+import {villaTiendas} from './villaTiendas.js'
+import {rioSur} from './rioSur.js'
+import {villa47} from './villa47.js'
+import {pasajes48} from './pasajes48.js'
 import {buenaMas} from './buenaMas.js'
 import {rioMas} from './rioMas.js'
 import {villaMas} from './villaMas.js'
@@ -117,7 +121,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -130,6 +134,7 @@ export function prepararNorte(red,lotes){
    if(q.id==='riomar-laureles')q.alcance='Barandas'
    if(norte.has(q.id))throw Error('Destino repetido '+q.id)
    norte.set(q.id,q)
+   for(const osm of q.plantasFijas||[])red.frentePorHuella.set('o'+osm,q)
    if(q.residenciaPropia){
     const acceso=red.residencias.get('residencia-'+q.residenciaPropia)
     if(acceso&&(q.id==='villa-soho-102'||q.id==='buena-vizcaya'||q.id==='villa-107-49e'||q.id==='buena-brizzo'||q.id==='villa-bio-banus'||q.id==='villa-stilo-k47'))acceso.n=q.n
