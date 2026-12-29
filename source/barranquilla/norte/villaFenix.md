@@ -20,6 +20,8 @@ El modelo `villa-fenix` corresponde a la carrera 51 #96A-79, en la planta [67413
 
 ## Límites y comprobación
 
-Se conservan los 17 niveles del inventario y sus 53,04 m estimados hasta la terraza. El desnivel de entrada se ajusta al terreno existente. La cubierta ligera sobresale de esa altura. Las medidas de los balcones, la posición de los equipos, el remate del cuerpo lateral y la orientación precisa del vaso son estimaciones. Las caras posteriores y el interior no están comprobados. La azotea se aprecia en la órbita aérea.
+Se conservan los 17 niveles del inventario y sus 53,04 m estimados hasta la terraza. El desnivel de entrada se ajusta al terreno existente. La cubierta ligera sobresale de esa altura. Las medidas de los balcones, la posición de los equipos, el remate del cuerpo lateral y la orientación precisa del vaso son estimaciones. El interior sigue sin comprobarse.
+
+La [toma oblicua desde la carrera 51](https://cdn2.infocasas.com.uy/repo/img/69cbdcc60839e_infocdn__107560-1-1774642665-17jpg.jpg) permite ubicar el cerramiento horizontal y reconocer el despiece claro del adoquín al lado del descansillo. En la [foto de la casa junto a Baskonia](https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/QJ4KQXMFX5AYRDTX3UUZMLZ6SY.jpg) aparece al fondo una torre de ladrillo compatible con la planta de Fénix y su posición relativa. Se reproducen la columna de balcones oscuros, los ventanales a ambos lados y las ranuras exteriores. El encuadre solo cubre unas plantas y la correspondencia es probable. Se estima la repetición vertical hasta el remate. La azotea se aprecia en la órbita aérea.
 
 La vista `?idioma=es&lugar=villa-fenix` apunta al frente desde la carrera 51. La variante `&vista=aerea` usa el centro de la torre. Se comprobó la correspondencia con una sola huella, el espacio libre de la cámara inicial y la intersección de la vista con el frente en la geometría generada.

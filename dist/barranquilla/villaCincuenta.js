@@ -1,4 +1,4 @@
-// Tres frentes del entorno de la calle 98. Ver norte/villaCincuenta.md.
+// Cuatro frentes del entorno de la calle 98. Ver norte/villaCincuenta.md.
 // Coordenadas en metros de la planta de OSM. +Z local apunta a la calle.
 import {cota} from './terreno.js'
 const {sin,cos,atan2,hypot,PI}=Math
@@ -211,8 +211,7 @@ function forest(d,p){
  }
 }
 
-// Carrera 50. El lado izquierdo, el arco y la verja se ven desde la
-// escalera de Baskonia. El garaje y las demás ventanas son aproximaciones.
+// Frente de la casa de la 50. Ver villaCincuenta.md para la atribución.
 function vecina74(d,p){
  const {b,altura,ventana,jardin,escalera}=piezas(d,p)
  const cal=0xeeeae4,tiza=0xfffefa,marco=0xe1ded7,oscuro=0x384251
@@ -220,19 +219,20 @@ function vecina74(d,p){
  const piso=.77
  // El frente ocupa parte del lote de 18 m. El remate se escalona en el
  // costado visible desde la escalera. La cornisa se interrumpe en el vano.
- b(0,2.69,-1.22,15.47,7.06,13.35,cal)
- b(-5.88,2.49,6.01,3.69,7.28,2.3,cal)
- b(-1.87,2.62,6.67,4.39,7.8,2.726,tiza)
- b(4.032,2.56,6.24,7.26,7.24,1.78,cal)
+ // Garaje al lado de Baskonia, vano central y sala a la derecha.
+ b(0,2.69,-1.23,15.47,7.06,13.34,cal)
+ b(-4.66,2.49,5.929,6.153,7.28,2.436,cal)
+ b(.012,2.64,6.37,8.221,7.756,3.328,tiza)
+ b(5.82,2.56,6.161,3.876,7.24,2.129,cal)
  function cornisa(u,y,v,w,l){
   b(u,y-.03,v,w+.08,.095,l+.08,marco)
   b(u,y+.067,v,w+.19,.098,l+.19,cal)
   b(u,y+.166,v,w+.3,.101,l+.3,tiza)
  }
  cornisa(0,6.2,-1.2,15.5,13.39)
- cornisa(-5.88,6.125,5.9,3.69,2.57)
- cornisa(-1.87,6.5,6.48,4.38,3.11)
- cornisa(4.04,6.18,6.01,7.34,2.26)
+ cornisa(-4.66,6.125,5.9,6.12,2.57)
+ cornisa(.012,6.52,6.48,8.221,3.13)
+ cornisa(5.82,6.18,6.06,3.876,2.38)
  for(const [z,h] of [[-4.87,6.58],[-1.52,6.94],[1.84,6.72]]){
   b(-7.58,h-.48,z,.361,.97,3.37,cal)
   b(-7.58,h+.033,z,.49,.091,3.379,tiza)
@@ -263,54 +263,163 @@ function vecina74(d,p){
    d.viga(u+a,borde(a),v+.231,u+c,borde(c),v+.231,.049,tiza)
   }
  }
- arco(-1.88,4.78,8.045,3.39,1.87)
- arco(-1.88,2.117,8.045,3.39,1.704)
- for(const [x,w,v] of [[-5.92,2.21,7.183],[1.81,1.77,7.143],[5.338,2.57,7.143]]){
-  ventana(x,4.73,v,w,1.49)
-  if(d.detalle)for(let j=0;j<13;j++)b(x+w*(j/12-.5),4.75,v+.202,.024,1.57,.03,forja)
- }
+ arco(-2.749,4.796,8.045,2.253,1.393)
+ arco(5.524,4.721,7.259,2.198,1.357)
  for(const s of [-1,1])for(const z of [-5.675,-2.42,1.46])for(const y of [2.08,4.78])
   ventana(s*7.749,y,z,1.42,1.35,s*PI/2)
  for(const u of [-5.88,-2.45,1.876,5.28])for(const y of [2.09,4.75])ventana(u,y,-7.926,2.31,1.54,PI)
- ventana(-5.92,2.08,7.183,2.29,1.46)
- b(1.817,1.917,7.152,1.784,2.306,.146,cedro)
- b(1.821,3.288,7.742,2.811,.241,1.747,tiza)
- b(5.413,2.018,7.121,4.237,2.367,.094,0x988e81)
- if(d.detalle){
-  for(let j=0;j<5;j++)for(let i=0;i<5;i++)b(3.764+i*.825,1.11+.447*j,7.2,.8,.416,.112,marco)
-  for(let j=0;j<2;j++)for(let i=0;i<4;i++)b(1.412+j*.823,1.07+i*.548,7.24,.712,.452,.076,0x78452f)
-  d.viga(2.453,1.635,7.354,2.453,2.156,7.354,.026,0xe0b568)
+ // Balcón curvo con balaústres torneados, puerta de dos hojas y cubierta
+ // cilíndrica. Se proyecta desde la franja central, frente al jardín.
+ const centro=.098,vano=8.094
+ d.ventanaArco(centro,4.467,vano,1.506,2.143,.122,oscuro)
+ b(centro,4.478,8.169,.097,2.154,.077,tiza)
+ for(const s of [-1,1])b(centro+s*.668,4.49,8.167,.092,2.067,.075,tiza)
+ const n=d.detalle?24:10
+ for(let j=0;j<n;j++){
+  const a=((j+.5)/n-.5)*PI,ta=PI/(2*n)
+  const trozo=(r,y,h,t,c)=>{
+   const R=r-t*.5
+   b(centro+sin(a)*R,y,vano+cos(a)*R,2*r*Math.tan(ta)+.004,h,t,c,a)
+  }
+  trozo(1.546,6.033,1.233,.464,cal)
+  trozo(1.586,6.683,.152,.547,tiza)
+  trozo(1.526,5.481,.077,1.526,marco)
+  trozo(1.566,3.309,.231,1.566,tiza)
+  trozo(1.571,3.421,.12,.172,marco)
+  trozo(1.573,4.004,.111,.198,tiza)
+  if(j%2===0||!d.detalle){
+   const x=centro+1.474*sin(a),v=vano+1.474*cos(a)
+   d.tronco(x,3.743,v,.067,.066,.569,tiza)
+   d.esfera(x,3.634,v,.094,.118,.094,forja)
+   d.esfera(x,3.853,v,.079,.062,.079,forja)
+  }
  }
- // La rasante sube más de un metro a lo ancho del lote. Cada tramo de
- // verja tiene su propia base. El acceso peatonal se deja abierto.
- b(1.8,.15,8.55,2.018,1.24,2.94,cemento)
- escalera(1.8,10.02,2.014,piso,3,.32)
- d.adoquin(1.8,12.47,2.02,3.08,0xcea681)
- d.adoquin(5.51,10.596,4.549,6.846,0xcabab0)
- jardin(-4.639,8.796,6.04,.911,.654,0xd7cfc4)
- d.arbol(-5.415,10.361,5.05,'palma')
+ // Óculo con estrella en el muro derecho.
+ const ox=2.535,oy=4.911
+ b(ox,oy,8.057,.409,.405,.083,oscuro)
+ for(let j=0;j<10;j++){
+  const a=j*PI/5,l=a+PI/5
+  d.viga(ox+.269*cos(a),oy+.269*sin(a),8.117,ox+.269*cos(l),oy+.269*sin(l),8.117,.053,forja)
+  d.viga(ox,oy,8.125,ox+.246*cos(a),oy+.246*sin(a),8.125,.025,forja)
+ }
+ // Toldo azul sobre el parqueadero y los paños protegidos por rejas.
+ b(-4.065,1.684,7.211,6.946,2.546,.103,0x3b3936)
+ b(-2.36,1.686,8.078,3.51,2.549,.106,0x343739)
+ b(-4.068,3.066,8.736,7.179,.181,3.292,0x28487b)
+ b(-4.068,2.961,10.376,7.183,.213,.11,0x1f406d)
+ for(const x of [-7.54,-.573])b(x,1.581,9.84,.245,3.265,.244,tiza)
+ for(let i=0;i<2;i++){
+  const x=-5.721+3.353*i,v=i?8.167:7.281
+  ventana(x,1.943,v,2.641,1.247)
+  if(d.detalle)for(let j=0;j<12;j++)b(x+(j-5.5)*.217,1.949,v+.182,.022,1.364,.04,forja)
+ }
+ b(1.706,1.935,8.143,1.702,2.361,.157,cedro)
+ ventana(1.706,1.963,8.218,1.346,1.942)
+ for(const [u,v,w] of [[3.392,8.064,1.306],[5.402,7.262,2.37]]){
+  ventana(u,1.965,v,w,1.887)
+  if(d.detalle)for(let j=0;j<12;j++)b(u+(j-5.5)*w/12,1.966,v+.186,.021,1.911,.032,forja)
+ }
+ b(1.71,.059,9.426,2.092,1.42,2.831,cemento)
+ escalera(1.71,10.817,2.08,piso,3,.32)
+ d.adoquin(1.71,13.012,2.078,2.579,0xd2b6a2)
+ d.adoquin(-4.006,10.887,7.207,6.379,0xcab097)
+ d.adoquin(-3.781,14.657,6.248,1.635,0xc78d74)
+ jardin(5.298,9.743,3.988,.93,1.173,0xd6d1c3)
  b(-8.126,.97,9.273,.229,3.472,7.42,cal)
- function verja(u,w,abertura=false){
-  const v=12.892,base=altura(u,v)+(abertura?.085:.36)
-  if(!abertura)b(u,base-.562,v,w,.995,.188,tiza)
-  for(const y of [.05,1.366,1.554])b(u,base+y,v,w,.05,.071,forja)
-  const n=Math.ceil(w/(d.detalle?.129:.249))
+ for(const [u,v,h] of [[-7.619,11.893,5.448],[-6.673,11.245,4.267],[5.133,11.168,5.175],[7.381,11.229,4.732]])d.arbol(u,v,h,'palma')
+ // Travesaños y puertas de la verja, en el mismo orden de la foto.
+ function verja(u,w,acceso=false){
+  const v=12.892,base=altura(u,v)+(acceso?.191:.441)
+  if(!acceso)b(u,base-.492,v,w,1.027,.222,tiza)
+  else b(u,base+.159,v,w,.315,.079,forja)
+  for(const y of [.026,.405,1.84,2.14])b(u,base+y,v,w,.052,.074,forja)
+  const n=Math.ceil(w/(d.detalle?.136:.248))
   for(let j=0;j<n;j++){
    const x=u+w*((j+.5)/n-.5)
-   b(x,base+.837,v,d.detalle?.03:.055,1.708,.033,forja)
-   if(d.detalle)d.tronco(x,base+1.734,v,.039,.003,.158,forja)
+   b(x,base+1.107,v,d.detalle?.026:.047,2.248,.033,forja)
+   if(d.detalle){
+    d.tronco(x,base+2.261,v,.036,.004,.139,forja)
+    if(j%2===1)d.viga(x-w/n,base+1.848,v,x,base+2.128,v,.017,forja)
+   }
   }
-  b(u-w*.5,base+.692,v,.092,2.214,.095,forja)
+  b(u-w*.5,base+1.027,v,.097,2.526,.106,forja)
  }
- for(let j=0;j<4;j++)verja(-7.008+2.231*j,2.232)
- for(const x of [4.196,6.493])verja(x,2.296,true)
- for(const x of [.837,2.977,7.708]){
-  const h=altura(x,12.877)
-  b(x,h+.76,12.877,.24,2.673,.32,tiza)
-  b(x,h+2.134,12.877,.322,.091,.402,marco)
+ for(const [x,w] of [[-7.539,1.173],[-5.563,2.779],[-2.789,2.767],[-.441,1.933]])verja(x,w,true)
+ for(const x of [4.035,6.429])verja(x,2.391)
+ for(const x of [.571,2.824,7.708]){
+  const h=altura(x,12.87)
+  b(x,h+.976,12.877,.234,3.348,.321,tiza)
+  for(let j=0;j<3;j++)b(x,h+2.625+j*.081,12.877,.267+j*.054,.091,.355+j*.047,marco)
+ }
+ for(let j=0;j<8;j++){
+  const x=.61+j*.313
+  const h=2.915+.411*(1-((j-3.5)/3.5)**2)
+  d.viga(x,h,11.132,x,h,12.928,.022,forja)
+  if(j){
+   const antes=2.915+.411*(1-((j-4.5)/3.5)**2)
+   for(const v of [11.132,12.928])d.viga(x-.313,antes,v,x,h,v,.033,forja)
+  }
  }
 }
 
+// Carrera 51. Dos alas flanquean un retiro central. El extremo a la derecha
+// de quien mira la casa es el que se distingue junto a la portería de Fénix.
+function vecinaFenix(d,{b,altura,ventana,escalera,jardin}){
+ const yeso=0xf5f3ed,muro=0xe6e3dd,gris=0xb8b9af,cristal=0x476969
+ b(0,2.536,-1.931,18.047,7.162,14.157,muro)
+ for(const s of [-1,1]){
+  const u=s*5.893
+  b(u,1.214,6.846,6.246,4.325,4.136,yeso)
+  b(u,4.753,6.329,6.231,2.782,3.114,yeso)
+  b(u,5.953,8.42,6.287,.557,1.188,yeso)
+  b(u,3.298,8.611,6.3,.502,1.128,yeso)
+  // En el segundo piso se alcanza a ver el marco grueso, el balcón
+  // retraído con pasamanos finos y la división de los vidrios.
+  b(u,4.585,7.933,5.022,2.18,.155,carbon)
+  for(let i=0;i<4;i++){
+   const x=u+(i-1.5)*1.217
+   b(x,4.594,8.036,1.193,2.057,.063,i===1?0x4a6c6e:i===2?0x61978e:cristal)
+   if(d.detalle){
+    b(x-.59,4.597,8.099,.041,2.101,.074,gris)
+    b(x,5.153,8.085,1.201,.024,.051,gris)
+   }
+  }
+  for(const i of [-1,1]){
+   b(u+2.786*i,4.576,8.237,.637,2.407,1.271,yeso)
+   b(u+2.673*i,4.57,8.932,.117,2.252,.091,muro)
+  }
+  b(u,3.767,9.049,5.928,.484,.189,yeso)
+  for(let i=0;i<3;i++)b(u,4.052+i*.219,9.083,5.683,.036,.043,gris)
+  for(const x of [-2.817,-1.372,0,1.372,2.817])b(u+x,4.221,9.083,.054,.543,.056,gris)
+  ventana(u,1.973,8.952,4.516,1.631)
+  if(d.detalle)for(let i=0;i<20;i++)b(u+(i-9.5)*.226,1.986,9.115,.036,1.661,.045,hueso)
+  for(const y of [2.012,4.574])for(const v of [-6.1,-1.529,2.13])
+   ventana(s*9.022,y,v,1.642,1.455,s*PI/2)
+  for(const y of [2.031,4.581])for(const x of [2.891,6.743])ventana(s*x,y,-9.021,2.423,1.507,PI)
+ }
+ ventana(0,4.544,5.189,3.824,1.653)
+ b(.503,1.665,5.241,2.273,2.518,.106,0x624a38)
+ b(.503,1.681,5.318,1.731,2.275,.069,vidrio)
+ b(.503,1.709,5.389,.073,2.348,.092,gris)
+ b(0,3.26,6.36,5.779,.222,2.478,yeso)
+ b(.452,.105,7.181,3.459,.926,4.116,cemento)
+ escalera(.452,9.211,3.476,.568,4)
+ d.adoquin(.469,12.521,3.439,4.11,0xb6aba2)
+ for(const x of [-5.98,5.73])jardin(x,9.954,5.664,.913,altura(x,9.954)+.592,cemento)
+ // Paños de barrotes blancos con puntas y machones sobre el desnivel real.
+ for(const [x,w,puerta] of [[-7.044,3.782],[-3.251,3.786],[.451,3.602,true],[3.935,3.361],[7.29,3.343]]){
+  const z=12.037,y=altura(x,z)
+  if(!puerta)b(x,y-.057,z,w+.004,1.026,.236,yeso)
+  b(x-w*.5,y+.973,z,.137,2.837,.183,hueso)
+  for(const a of [.48,2.119])b(x,y+a,z,w+.013,.066,.085,hueso)
+  if(d.detalle)for(let j=0;j<18;j++){
+   const u=x+(j-8.5)*w/18
+   b(u,y+(puerta?1.108:1.326),z,.026,puerta?2.195:1.785,.046,hueso)
+   d.viga(u,y+2.191,z,u,y+2.319,z+.062,.018,gris)
+  }
+ }
+ b(8.966,altura(8.966,12.032)+.896,12.032,.201,2.998,.247,muro)
+}
 function vista(id,n,dir,p,pisosJuego,desde,objetivo,elevacion,alcance,imagen,dibujar){
  const [X,Z,a]=p
  const posicion=([u,v])=>[X+u*cos(a)+v*sin(a),Z-u*sin(a)+v*cos(a)]
@@ -318,13 +427,16 @@ function vista(id,n,dir,p,pisosJuego,desde,objetivo,elevacion,alcance,imagen,dib
  return {id,n,dir,pisosJuego,x,z,a:atan2(u-x,z-v),elevacion,alcance,radio:108,
   fuente:imagen.startsWith('https://')?imagen:'https://leconstruccion.com/wp-content/uploads/'+imagen,
   ocultar:[[X,Z]],
-  edificio:{x:X,z:Z,h:pisosJuego*3.12,ancho:id==='villa-baskonia'?13.5:id==='villa-vecina-74'?15.65:21.4,encuadre:.57,nombre:n},
+  edificio:{x:X,z:Z,h:pisosJuego*3.12,ancho:id==='villa-vecina-fenix'?18.1:id==='villa-baskonia'?13.5:id==='villa-vecina-74'?15.65:21.4,encuadre:.57,nombre:n},
   dibujar(d){d.orientar(...p);dibujar(d,p);d.orientar()}}
 }
 export const villaCincuenta=[
+ {...vista('villa-vecina-fenix','Casa junto a Fénix','Carrera 51 · junto al 96A-79',[-3113.8,-1114.3,atan2(8.4,-15.8)],2,
+  [4.27,21.69],[2.71,8.15],-.061,'Balcón derecho y cerramiento · ala opuesta y acceso estimados',
+  'https://cdn2.infocasas.com.uy/repo/img/69cbdcc60839e_infocdn__107560-1-1774642665-17jpg.jpg',(d,p)=>vecinaFenix(d,piezas(d,p))),alturaJuego:6.24},
  {...vista('villa-vecina-74','Casa junto a Baskonia','Carrera 50 #96A-74',[-3145.1,-1093,-.491],2,
-  [-5.12,23.8],[-1.501,8.1],-.093,'Vista parcial desde el predio vecino · derecha y fondo aproximados',
-  'https://lh5.googleusercontent.com/p/AF1QipOQtTWX8ez0I178VMBsrIO_G7xbGXEBstnRLZyS=w640-k-no',vecina74),alturaJuego:6.72},
+  [-.96,24.96],[.763,9.341],-.073,'Frente atribuido por las ventanas y los edificios vecinos · fecha del estado actual pendiente',
+  'https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/QJ4KQXMFX5AYRDTX3UUZMLZ6SY.jpg',vecina74),alturaJuego:6.72},
  vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3158.4,-1100.6,-.506],10,
   [-6.18,25.41],[.38,9.4],-.249,'Foto del acceso y frente de la torre · altura estimada',
   '2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg',ajustarBaskonia),

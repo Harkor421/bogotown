@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 282 | 547 | 243 |
+| Villa Santos | 829 | 285 | 544 | 242 |
 | Riomar | 358 | 25 | 333 | 185 |
 | Altos De Riomar | 612 | 62 | 550 | 262 |
 | Buenavista | 204 | 195 | 9 | 2 |
-| Total | 2003 | 564 | 1439 | 692 |
+| Total | 2003 | 567 | 1436 | 691 |
 
 353 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 22 | 126 | 7 | 114 | 0 | 13 |
+| Villa Santos | 23 | 126 | 9 | 114 | 0 | 13 |
 | Riomar | 7 | 9 | 4 | 0 | 5 | 0 |
 | Altos De Riomar | 12 | 27 | 21 | 2 | 0 | 0 |
 | Buenavista | 3 | 102 | 9 | 20 | 61 | 0 |
-| Total | 44 | 264 | 41 | 136 | 66 | 13 |
+| Total | 45 | 264 | 43 | 136 | 66 | 13 |
 
-349 huellas tienen alguna referencia visual del sitio o del conjunto, con 170 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 215 huellas con modelo.
+352 huellas tienen alguna referencia visual del sitio o del conjunto, con 175 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 215 huellas con modelo.
 
-508 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+511 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -115,6 +115,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-brizza | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-castelo | 0 | 0 | 0 | 26 | 0 | 0 |
 | villa-castilla-vieja | 0 | 0 | 0 | 12 | 0 | 0 |
+| villa-clinialergias | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-cosecha | 0 | 0 | 1 | 0 | 0 | 1 |
 | villa-danges | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-elixir | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -132,6 +133,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-onix | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-palmagua | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-pasaje-47 | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-petropolis | 0 | 0 | 0 | 14 | 0 | 0 |
 | villa-quintas-bellavista | 0 | 93 | 0 | 0 | 0 | 0 |
 | villa-rincon-parque | 0 | 0 | 0 | 9 | 0 | 0 |
@@ -145,4 +147,5 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-sunset-view | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-the-point | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-vecina-74 | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-vecina-fenix | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-zaky | 1 | 0 | 0 | 0 | 0 | 0 |

@@ -78,7 +78,24 @@ function rampas(d,b,suelo){
  b(-13.421,1.972,9.413,3.956,2.202,.163,0x6b7073)
  for(const x of [-15.359,-13.421,-11.488])b(x,1.953,9.542,.102,2.315,.105,marco)
  if(d.detalle)for(let j=0;j<16;j++)b(-13.421,1.096+j*.127,9.518,3.877,.055,.083,acero)
- d.adoquin(-13.411,12.609,3.959,5.969,0x987560)
+ // El adoquín se divide en paños de arcilla con juntas claras, en la
+ // misma pendiente que la vía. Las juntas son el fondo entre las piezas.
+ d.adoquin(-13.411,12.609,3.959,5.969,0xb69e88)
+ if(d.detalle){
+  for(const u of [-15.335,-13.42,-11.494]){
+   for(let j=0;j<3;j++){
+    const a=9.566+2*j,b=a+2
+    d.viga(u,suelo(u,a)+.057,a,u,suelo(u,b)+.057,b,.037,0xead6bd)
+   }
+  }
+  for(const v of [9.721,12.536,15.462])d.viga(-15.341,suelo(-15.341,v)+.056,v,-11.482,suelo(-11.482,v)+.056,v,.037,0xead6bd)
+  // El descansillo recorre el muro de vidrio antes de llegar a la escalera.
+  b(-6.532,1.553,9.622,9.133,.189,.672,piedra)
+  for(const y of [1.872,2.167,2.581])b(-6.547,y,9.964,9.184,.037,.046,acero)
+  for(let j=0;j<7;j++)b(-11.109+1.525*j,2.123,9.964,.054,.963,.055,acero)
+  b(-11.19,1.38,9.853,.396,1.174,.432,arcilla)
+  d.esfera(-11.19,2.098,9.853,.353,.333,.317,0x65833c)
+ }
 }
 
 function plantas(d,b){
@@ -133,9 +150,12 @@ function plantas(d,b){
    for(const u of [-4.237,.109,3.15,7.573])vano(lateral,u,y+1.473,11.902,1.545,1.562,i+4)
   }else vano(lateral,-1.8,y+1.49,5.3,2.106,1.597,i)
   for(const u of [-7.828,-3.308,1.265,5.523,7.833])vano(izq,u,y+1.47,11.792,1.383,1.492,i+9+Math.floor(u))
-  for(const u of [-10.583,-6.986,-2.731,.629,5.136,9.143]){
+  // Eje de balcones hacia la carrera 50. Se ven los cinco vanos
+  // contiguos en la toma frontal de la casa al lado de Baskonia.
+  balcon(atras,-.28,y,11.32,3.237,4,i+2)
+  for(const [u,ancho] of [[-9.131,.672],[-6.758,1.605],[-3.449,1.563],[2.847,1.533],[5.293,.532]]){
    if(i>=14&&u< -5)continue
-   vano(atras,u,y+1.47,u< -5?9.6895:9.971,1.829,1.517,i+12+Math.floor(u))
+   vano(atras,u,y+1.47,u< -5?9.6895:9.971,ancho,1.517,i+12+Math.floor(u))
   }
  }
  b(8.601,vestibulo+R-.081,-1.597,6.691,.217,17.711,blanco)
