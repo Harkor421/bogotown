@@ -1,4 +1,5 @@
-// La carrera 59B separa los dos accesos. Los giros de las torres y el de
+import {cota} from './terreno.js'
+// La carrera 59B separa los accesos de Carolina y Trivento. Los giros de las torres y el de
 // la calle son diferentes. Véanse la planta y las fotos en norte/rioAltos.md.
 const {PI,sin,cos}=Math
 const nieve=0xf5f5f1,cal=0xfbfaf5,marfil=0xece6d5,aluminio=0xc1cdcc,
@@ -237,7 +238,86 @@ function carolina(d){
  }
 }
 
+
+function caribe(d){
+ const X=-1957.9,Z=-1728.2,A=-.853
+ const base=cota(X,Z),punto=(u,v)=>[X+cos(A)*u+sin(A)*v,Z-sin(A)*u+cos(A)*v]
+ const suelo=(u,v)=>cota(...punto(u,v))-base
+ const {c,vano,seto}=piezas(d),azul=0x495866,acero=0x384642
+ d.orientar(X,Z,A)
+ // La planta rodea dos patios por detrás. El acceso queda cuatro metros
+ // más atrás que las franjas horizontales blancas a ambos lados.
+ function cuerpo(l,r,i,k){
+  c((l+r)*.5,5.468,(i+k)*.5,r-l,14.024,k-i,nieve)
+  c((l+r)*.5,12.441,(i+k)*.5,r-l+.069,.163,k-i+.061,cal)
+ }
+ cuerpo(-16.389,-10.116,-9.083,8.101)
+ cuerpo(-10.116,-5.958,-4.274,10.184)
+ cuerpo(-5.958,-.814,-10.19,10.184)
+ cuerpo(-.814,2.931,.531,6.566)
+ cuerpo(2.931,16.363,-10.917,9.387)
+ for(let i=0;i<4;i++){
+  const y=.718+2.931*i
+  // Cinta larga y balcón profundo a la izquierda de la junta. Los macizos
+  // interrumpen la franja de vidrio a la altura de los pilares.
+  for(const [x,w,v,n] of [[-13.263,6.244,8.659,4],[-5.487,9.149,10.815,6],[9.644,13.316,10.041,9]]){
+   c(x,y+.081,v-.243,w+.082,.257,1.607,cal)
+   vano(x,y+1.383,v-.591,w-.318,2.157,n,i%2?ventana:azul,aluminio)
+   c(x,y+.517,v+.463,w-.063,.932,.214,nieve)
+   c(x,y+.995,v+.458,w+.016,.069,.248,cal)
+   c(x,y+2.614,v-.109,w+.065,.427,1.446,cal)
+   for(const lado of [-1,1])c(x+lado*(w*.5-.163),y+1.387,v-.06,.325,2.824,1.257,nieve)
+   if(w>8)c(x+.68,y+1.388,v-.029,.44,2.837,1.251,nieve)
+   if(d.detalle){
+    c(x,y+1.201,v+.388,w,.047,.066,acero)
+    c(x,y+2.353,v-.088,w-.031,.046,1.097,marfil)
+    for(let t=0;t<n;t++)c(x+w*((t+.5)/n-.5),y+1.09,v+.394,.041,.255,.055,acero)
+   }
+  }
+  if(i)vano(1.114,y+1.529,6.612,3.381,2.161,3,0x53616a)
+  for(const [x,v,w] of [[-13.2,-9.105,4.177],[-8.037,-4.325,2.317],[-3.514,-10.247,2.922],[6.514,-10.976,3.432],[12.843,-10.976,3.336]]){
+   c(x,y+1.617,v,w,1.235,.103,azul)
+   if(d.detalle)c(x,y+1.611,v-.071,.071,1.242,.042,aluminio)
+  }
+  for(const u of [-16.394,16.371])for(const v of [-5.847,-.931,4.537]){
+   c(u,y+1.538,v,.108,1.563,3.156,ventana)
+   if(d.detalle){
+    c(u,y+.724,v,.266,.093,3.328,cal)
+    c(u+Math.sign(u)*.074,y+1.539,v,.047,1.552,.045,aluminio)
+   }
+  }
+ }
+ c(1.107,2.012,6.638,3.391,2.639,.083,gris)
+ vano(1.107,2.032,6.711,2.079,2.422,2,ventana)
+ c(1.114,3.438,8.471,3.748,.287,4.02,cal)
+ c(1.153,.449,8.591,3.591,.534,4.182,0xcfbda2)
+ d.adoquin(1.124,13.247,3.193,5.881,0xc6ad93)
+ for(const [x,w] of [[-8.739,15.668],[9.787,13.247]]){
+  const partes=5
+  for(let j=0;j<partes;j++){
+   const u=x+w*((j+.5)/partes-.5),paso=w/partes,z=14.665,y=suelo(u,z)
+   c(u,y-.114,z,paso+.019,.825,.194,nieve)
+   c(u-paso/2,y+.96,z,.087,2.371,.125,acero)
+   for(const dy of [.416,1.925])c(u,y+dy,z,paso+.012,.069,.058,acero)
+   if(d.detalle)for(let k=0;k<15;k++)c(u+paso*((k+.5)/15-.5),y+1.173,z,.031,1.821,.029,acero)
+  }
+  seto(x,suelo(x,14.22)+.3,14.23,w-.458,x>0?0xb3497b:0)
+ }
+ d.orientar()
+ for(const u of [-14.71,-11.085,-5.127,6.4,9.111,14.193])d.arbol(...punto(u,12.918),5.383+1.089*cos(u),'palma')
+}
+
+const frenteCaribe=(()=>{
+ const x=-1977.88,z=-1718.75,a=-.853
+ const X=-1957.9-2.5*cos(a)+10*sin(a),Z=-1728.2+2.5*sin(a)+10*cos(a)
+ return {x,z,a:Math.atan2(X-x,z-Z),elevacion:-.206}
+})()
 export const rioAltos=[
+ {id:'riomar-caribe-59b',pisosJuego:4,n:'Edificio Caribe',dir:'Carrera 59B #91-22 · Altos de Riomar',
+  ...frenteCaribe,radio:121,ocultar:[[-1957.9,-1728.2]],dibujar:caribe,
+  alcance:'Frente probable por la vista desde la calle de Trivento · fondo y entrada aproximados',
+  edificio:{x:-1957.9,z:-1728.2,h:12.48,ancho:33.311,encuadre:.542,nombre:'Edificio Caribe'},
+  fuente:'https://www.construiza.com/gal_trivento/img/01.jpg'},
  {id:'riomar-trivento',pisosJuego:12,n:'Edificio Trivento',dir:'Carrera 59B #91-74 · Altos de Riomar',
   x:-2006.353,z:-1751.907,a:.823777,elevacion:-.226,radio:153,
   ocultar:[[-1969.8,-1767]],dibujar:trivento,alcance:'Dos alas, patio y acceso. Recepción según el proyecto. Altura y distribución estimadas',

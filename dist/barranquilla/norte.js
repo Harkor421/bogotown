@@ -1,3 +1,5 @@
+import {villaPista} from './villaPista.js'
+import {rioPortales} from './rioPortales.js'
 import {rioAltos} from './rioAltos.js'
 import {villaAlpha} from './villaAlpha.js'
 import {rioTorres} from './rioTorres.js'
@@ -146,7 +148,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255

@@ -357,6 +357,17 @@ export function tallerUrbano(i,j,detalle){
    autos.get(p.geometry).matrices.push(p.matrixWorld)
   })
  }
+ // Superficies no planas. Se construyen una sola vez en la celda de su
+ // centro. Las texturas propias siguen el ciclo de vida de los rótulos.
+ function superficie(x,y,z,nombre,crear){
+  const m=X+C*x+S*z,n=Z-S*x+C*z
+  if(!pertenece(m,n))return
+  const {geometria,map}=crear(T)
+  const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):material)
+  p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A
+  p.castShadow=!map;p.receiveShadow=true
+  p.userData.rotulos=!!map;p.name=nombre;grupo.add(p)
+ }
  function losa(x,y,z,w,l,dibujar,piscina=false){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!detalle||!pertenece(m,n))return
@@ -389,5 +400,5 @@ export function tallerUrbano(i,j,detalle){
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {superficie,caja,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

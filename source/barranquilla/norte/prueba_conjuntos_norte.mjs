@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-caribe-59b':1,'riomar-portarossa':1,'riomar-plaza-94':1,'villa-pista-patio':1,'villa-pista-blanca':1,'villa-pista-ocre':1,
  'riomar-trivento':1,'riomar-carolina-59b':1,'villa-alpha':1,
  'villa-skorpio':1,
  'riomar-ibiza-87':1,'riomar-monticello':1,'riomar-gardenias':1,'villa-mykonos':1,'villa-casa-98-110':1,'villa-costado-98-128':1,
@@ -128,7 +129,7 @@ for(const [id,num] of Object.entries(destinos)){
     }else{
      const p=m.geometry.attributes.position
      assert.ok(p.array.every(Number.isFinite),id)
-     if(m.name==='Piso de galería')continue
+     if(m.name!=='Paños de fachada'&&m.name!=='Nombres de los parques y conjuntos')continue
      for(let a=0;a<p.count;a+=4){
       const iz=new T.Vector3().fromBufferAttribute(p,a),de=new T.Vector3().fromBufferAttribute(p,a+2)
       centros.push(iz.add(de).multiplyScalar(.5))

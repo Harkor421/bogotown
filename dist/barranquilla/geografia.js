@@ -1,3 +1,4 @@
+import {plantaCasaCujavante} from './pistaVillaTerreno.js'
 import {ajustarVilla47} from './villa47.js'
 import {plantaOlimpica,olimpicaVilla} from './villaTiendas.js'
 import {prepararMarisol} from './villaMarisol.js'
@@ -188,6 +189,7 @@ export function lotes(m,lejos=false,silueta=false){
    b.w=w/.98;b.d=l/.98
    if(i===-15&&j===-4)prepararMarisol(b,silueta)
    if(osm===674278658||osm===674278660)prepararIpanema(b)
+   if(osm===751602074)plantaCasaCujavante(b,silueta)
    if(osm===olimpicaVilla)plantaOlimpica(b,silueta)
    if(osm===bancoRepublica)plantaBanco(b,silueta)
    if(osm>=684803946&&osm<=684803948)prepararMirador(b,silueta)

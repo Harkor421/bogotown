@@ -1,0 +1,370 @@
+// El patinódromo de Villa Santos no comparte planta con la pista de
+// Bosques del Norte. Referencias y límites en norte/villaPista.md.
+import {pistaVilla,puntoPista,interior,exterior,recta} from './pistaVillaTerreno.js'
+import {cota} from './terreno.js'
+const {PI,sin,cos,atan2,hypot,max}=Math
+const blanco=0xf3f2ec,humo=0xcdcbc2,acero=0xa5b4ba,metal=0x434d57,
+ cielo=0x64abc8,mar=0x266592,cristal=0x556977,arena=0xb49778,
+ piedra=0x9b9b96,verde=0x577336,ocre=0xc97642,crema=0xe4d6b7
+const [X,Z,A]=pistaVilla
+const largo=recta/2
+function altura(u,v){return cota(...puntoPista(u,v))-cota(X,Z)}
+function caja(d){return (x,y,z,w,h,l,c,a=0)=>d.caja(x,y,z,w,h,l,a,c)}
+
+// La línea interior mide dos rectas de 60 m más dos semicírculos.
+// La demarcación y el borde de seguridad comparten el plano de la pista.
+function pista(T,detalle){
+ const R=exterior+.37,n=detalle?64:28
+ const puntos=[0,0,0],uv=[.5,.5],indices=[]
+ for(const s of [1,-1])for(let j=0;j<=n;j++){
+  const a=PI*j/n-PI/2,x=s*(largo+R*cos(a)),z=s*R*sin(a)
+  puntos.push(x,0,z)
+  uv.push(.5+x/(2*(largo+R)),.5-z/(2*R))
+ }
+ for(let k=1;k<=2*n+2;k++)indices.push(0,k%(2*n+2)+1,k)
+ const geometria=new T.BufferGeometry()
+ geometria.setAttribute('position',new T.Float32BufferAttribute(puntos,3))
+ geometria.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ geometria.setIndex(indices);geometria.computeVertexNormals()
+ const c=document.createElement('canvas')
+ c.width=detalle?2048:512;c.height=detalle?896:224
+ const g=c.getContext('2d')
+ g.translate(c.width/2,c.height/2);g.scale(c.width/(2*(largo+R)),c.height/(2*R))
+ function ovalo(r,color){
+  g.fillStyle=color;g.beginPath()
+  g.arc(largo,0,r,-PI/2,PI/2);g.arc(-largo,0,r,PI/2,PI*1.5)
+  g.closePath();g.fill()
+ }
+ g.fillStyle='#c6c1b7';g.fillRect(-50,-20,100,40)
+ ovalo(exterior,'#4299bd');ovalo(interior,'#f0d2a1')
+ ovalo(interior-.3,'#b05253');ovalo(interior-.78,'#fbf4e4')
+ ovalo(interior-.935,'#b05253')
+ g.fillStyle='#fff9e7'
+ for(const s of [-1,1]){
+  const x=s*18.6,z=s>0?interior:-exterior
+  g.fillRect(x,z,.118,6);g.fillRect(x+.566,z,.117,6)
+  for(let j=0;j<16;j++)g.fillRect(x,z+j*.38,.64,.057)
+ }
+ g.textBaseline='middle';g.textAlign='center'
+ g.font='bold 3.48px Arial,sans-serif';g.fillText('BARRANQUILLA',3.27,1,25)
+ g.font='bold 1.56px Arial,sans-serif';g.fillText('ALCALDÍA DE',-3.39,-1.58,11.1)
+ // Emblema simplificado del centro, dibujado en el plano.
+ for(let j=0;j<12;j++){
+  g.beginPath();g.arc(-13.08+2.34*cos(PI*j/6),2.34*sin(PI*j/6),.477,0,2*PI);g.fill()
+ }
+ g.strokeStyle='#fff9e7';g.lineWidth=.26
+ g.beginPath();g.arc(-13.08,0,1.766,0,2*PI);g.stroke()
+ for(const j of [-1,0,1])g.fillRect(-13.291+j*.738,-.935,.413,1.829)
+ const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+ return {geometria,map}
+}
+
+function techo(x,t){
+ const arco=max(0,1-(x/32)**2),onda=sin(PI*(x+32)/8)**2
+ return [x,8.12+5.2*arco-1.57*t-.86*sin(PI*t)-.789*onda*(1-t),
+  20.417+.79*onda*(1-t)+(2.88+13.55*arco)*t]
+}
+function membrana(T,detalle){
+ const n=detalle?96:32,m=detalle?16:6,p=[],ind=[]
+ // Las dos caras tienen normales opuestas. No se duplica el material.
+ for(const s of [-1,1]){
+  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+   const k=p.length/3
+   p.push(...techo(-32+64*i/n,j/m))
+   if(i&&j){
+    const a=k-n-2,b=a+1,c=k-1
+    if(s<0)ind.push(a,b,c,c,b,k)
+    else ind.push(a,c,b,c,k,b)
+   }
+  }
+ }
+ const geometria=new T.BufferGeometry()
+ geometria.setAttribute('position',new T.Float32BufferAttribute(p,3))
+ geometria.setIndex(ind);geometria.computeVertexNormals()
+ return {geometria}
+}
+
+function baranda(d,b){
+ const R=exterior+.26
+ function tramo(x,z,X,Z){
+  const w=hypot(X-x,Z-z),a=atan2(z-Z,X-x),u=(x+X)/2,v=(z+Z)/2
+  b(u,.598,v,w+.019,1.076,.113,blanco,a)
+  b(u,.235,v,w+.021,.321,.135,mar,a)
+  b(u,1.176,v,w+.021,.073,.144,metal,a)
+  if(d.detalle)b(x,.619,z,.078,1.186,.156,acero,a)
+ }
+ for(const s of [-1,1]){
+  for(let k=-largo;k<largo;k+=2)tramo(k,s*R,k+2,s*R)
+  for(let i=-16;i<16;i++){
+   // Un acceso en cada cabecera permite entrar a pie desde el parque.
+   if(i===-1||i===0)continue
+   const a=PI*i/32,t=PI*(i+1)/32
+   tramo(s*(largo+R*cos(a)),R*sin(a),s*(largo+R*cos(t)),R*sin(t))
+  }
+ }
+}
+function tribuna(d,b){
+ // Cuatro grupos de veintiséis asientos y diez filas por grupo.
+ b(0,.801,25.08,59.83,6.155,8.066,humo)
+ for(let k=0;k<10;k++){
+  const z=21.858+.75*k,y=4.151+.376*k
+  b(0,y-.212,z,59.58,.441,.771,blanco)
+  for(const grupo of [-1.5,-.5,.5,1.5]){
+   const x=grupo*14.74
+   if(!d.detalle)b(x,y+.222,z,13.082,.436,.546,k%3?mar:cielo)
+   else for(let j=0;j<26;j++){
+    const u=x+(j-12.5)*.505,c=[mar,cielo,blanco,cielo,mar][(j+3*k+3*(grupo+1.5))%5]
+    b(u,y+.157,z,.462,.16,.453,c)
+    b(u,y+.362,z+.205,.456,.445,.105,c)
+   }
+  }
+  for(const x of [-29.34,-14.74,0,14.74,29.34])b(x,y+.106,z+.17,.937,.173,.377,humo)
+ }
+ // Las puertas de la zona técnica quedan bajo el primer pasillo.
+ for(let j=-7;j<=7;j++){
+  b(j*3.861,1.587,21.008,3.348,2.828,.202,j%4?0x385169:cristal)
+  if(d.detalle){
+   b(j*3.861,1.664,20.868,.067,2.942,.082,aluminio)
+   b(j*3.861,2.871,20.864,3.447,.056,.087,aluminio)
+  }
+ }
+ b(0,3.69,20.995,60.45,.333,1.548,blanco)
+ for(const y of [4.298,4.84])b(0,y,20.674,58.45,.06,.074,acero)
+ for(let x=-29;x<=29;x+=2)b(x,4.419,20.67,.052,.961,.074,acero)
+ d.superficie(0,0,0,'Tensomembrana de la tribuna',T=>membrana(T,d.detalle))
+ const n=d.detalle?32:16
+ for(let i=0;i<n;i++){
+  const u=-32+64*i/n,v=-32+64*(i+1)/n
+  const [x,y]=techo(u,0),[X,Y]=techo(v,0)
+  for(const h of [-.206,-1.340])d.viga(x,y+h,20.272,X,Y+h,20.272,.118,blanco)
+  d.viga(x,y-(i%2?.206:1.34),20.272,X,Y-(i%2?1.34:.206),20.272,.086,blanco)
+  if(!(i%(n/8))){
+   for(let j=0;j<8;j++){
+    const [a,h,b]=techo(u,j/8),[c,k,e]=techo(u,(j+1)/8)
+    d.viga(a,h-.129,b,c,k-.129,e,.089,blanco)
+   }
+   const [a,h,b]=techo(u,1)
+   d.viga(a,altura(a,b)-.18,b,a,h,b,.186,blanco)
+  }
+ }
+ for(const s of [-1,1]){
+  d.viga(s*31.983,-.42,22.12,s*32,8.01,20.257,.299,blanco)
+  d.viga(s*31.983,-.42,22.12,s*31.245,6.526,23.36,.223,blanco)
+  // Torres de iluminación en el borde opuesto a la marquesina.
+  const x=s*30.21,z=-20.15
+  for(const t of [-1,1])b(x+.816*t,7.47,z,.219,15.404,.28,acero)
+  for(let i=0;i<11;i++)b(x,.763+i*1.365,z,1.862,.122,.269,acero)
+  for(let j=0;j<3;j++)for(const k of [-1,0,1]){
+   b(x+k*.56,13.626+j*.535,z+.112,.431,.317,.366,metal)
+   b(x+k*.56,13.626+j*.535,z+.322,.339,.217,.062,0xfffbe1)
+  }
+ }
+}
+const aluminio=0xdce0e1
+function cujavante(d){
+ d.orientar(X,Z,A)
+ d.superficie(0,.062,0,'Óvalo Alex Cujavante',T=>pista(T,d.detalle))
+ const b=caja(d)
+ baranda(d,b);tribuna(d,b)
+ d.orientar()
+}
+
+function ventana(b,x,y,z,w,h,c=cristal,a=0,n=2){
+ const p=cos(a),s=sin(a)
+ b(x,y,z,w+.16,h+.16,.132,aluminio,a)
+ b(x+.081*s,y,z+.081*p,w,h,.098,c,a)
+ for(let j=1;j<n;j++){
+  const u=(j/n-.5)*w
+  b(x+u*p+.136*s,y,z-u*s+.136*p,.056,h,.064,aluminio,a)
+ }
+ b(x+.067*s,y-h*.5-.095,z+.067*p,w+.284,.084,.304,blanco,a)
+}
+function jardin(d,x,y,z,w,f){
+ const b=caja(d)
+ b(x,y-.218,z,w,.742,f,piedra)
+ b(x,y+.191,z,w+.026,.068,f+.033,crema)
+ const n=Math.ceil(w/.55)
+ for(let i=0;i<n;i++)d.esfera(x+(i+.5-n*.5)*w/n,y+.426,z+.168*sin(i),.408,.256+.064*sin(i),.396,i%2?verde:0x75863a)
+}
+
+function casaAgua(d){
+ d.orientar(X,Z,A)
+ const b=caja(d),p=4.138
+ // Muro de contención que sigue la recta de la pista. El agua se sitúa
+ // detrás, en la terraza visible entre las dos medianeras.
+ b(-15.54,p*.5-1.153,-28.997,19.656,p+2.298,13.93,blanco)
+ b(-15.618,2.074,-22.031,19.992,5.03,.473,0x7a8491)
+ b(-15.618,4.652,-22.026,20.166,.184,.568,0x686f7b)
+ b(-15.001,p+.016,-30.139,17.76,.049,10.456,0x77945a)
+ b(-13.02,p+.045,-31.371,10.758,.117,6.648,blanco)
+ b(-13.02,p+.121,-31.371,10.128,.068,6.07,0x269ca5)
+ if(d.detalle)d.losa(-13.02,p+.16,-31.371,10.135,6.066,(g,W,H)=>{
+  g.fillStyle='#24999e';g.fillRect(0,0,W,H)
+  g.fillStyle='#446fab';g.fillRect(0,0,W*.31,H)
+  g.strokeStyle='rgba(224,255,242,.26)';g.lineWidth=1.56
+  for(let k=0;k<30;k++){
+   g.beginPath()
+   for(let j=0;j<=106;j++){
+    const z=H*(k+.5)/30+8.6*sin(j*.5+k)+4.8*cos(j*.8-k)
+    if(j)g.lineTo(W*j/106,z);else g.moveTo(0,z)
+   }
+   g.stroke()
+  }
+ },true)
+ for(const x of [-24.808,-5.349])b(x,p+1.43,-29.02,.325,3.13,13.932,blanco)
+ for(let i=0;i<=8;i++)b(-18.55+i*1.459,p+.811,-22.356,.062,1.607,.072,acero)
+ b(-12.711,p+1.589,-22.356,11.801,.058,.071,acero)
+ jardin(d,-21.459,p,-24.717,4.752,1.204)
+ for(const u of [-17.672,-11.139]){
+  d.tronco(u,p+1.18,-24.855,.143,.1,2.476,0x8c765e)
+  for(let j=0;j<9;j++){
+   const a=j*2.4
+   d.viga(u,p+2.353,-24.855,u+1.463*sin(a),p+2.067+.62*cos(j),-24.855+1.463*cos(a),.115,j%2?verde:0x487436)
+  }
+ }
+ b(-15.144,p+2.224,-45.096,18.266,8.424,18.722,blanco)
+ b(-15.144,p+5.856,-47.83,18.241,3.602,13.21,blanco)
+ b(-15.14,p+7.772,-47.522,18.695,.206,14.169,humo)
+ // Saliente de dos aguas con ventanal en el hastial, de cara a la pista.
+ b(-13.519,p+3.426,-36.486,8.37,4.912,3.953,blanco)
+ ventana(b,-13.519,p+4.101,-34.447,6.568,2.718,0x5f777a,0,4)
+ ventana(b,-21.214,p+4.649,-35.701,4.15,1.737,metal,0,3)
+ for(let j=0;j<12;j++)b(-21.214,p+3.836+j*.145,-35.476,4.273,.062,.119,aluminio)
+ b(-13.509,p+3.837,-34.233,6.656,.068,.148,aluminio)
+ for(const s of [-1,1]){
+  for(let j=0;j<19;j++){
+   const v=(j+.5)*.244,y=p+7.956-v*.444
+   b(-13.516+s*v,y,-36.71,.258,.209,5.330,0xd8d8d4)
+   b(-13.516+s*v,y-.258,-34.555,.247,.397,.159,blanco)
+  }
+  d.viga(-13.516,p+7.955,-34.004,-13.516+s*4.664,p+5.865,-34.004,.117,blanco)
+ }
+ for(const x of [-17.566,-9.468])b(x,p+1.715,-34.069,.295,3.636,.291,blanco)
+ ventana(b,-13.52,p+1.22,-34.441,7.321,2.224,0x597174,0,5)
+ for(let j=0;j<4;j++)ventana(b,-21.826+4.402*j,p+5.532,-54.481,3.097,1.76,cristal,PI)
+ b(-15.09,p+3.484,-55.024,17.663,.219,2.091,blanco)
+ b(-16.118,p+2.156,-54.51,12.171,2.553,.218,humo)
+ for(let k=0;k<15;k++)b(-16.118,p+1.163+.143*k,-54.713,12.14,.051,.203,blanco)
+ d.adoquin(-16.11,-58.539,11.437,7.933,0xc9c2b9)
+ d.orientar()
+}
+
+function casaBlanca(d){
+ d.orientar(-3419.4,-1168.9,-2.635)
+ const b=caja(d)
+ b(-1.527,2.493,-7.441,10.119,11.692,13.134,blanco)
+ b(.474,2.371,5.341,14.521,11.688,13.051,blanco)
+ b(-8.013,2.461,2.54,2.512,11.579,7.47,humo)
+ b(6.524,2.382,6.598,9.436,11.594,14.294,blanco)
+ // Ventanas alargadas bajo la caja superior y retorno de la terraza.
+ ventana(b,-3.163,4.105,11.912,5.444,1.506,0x444344,0,3)
+ ventana(b,5.522,3.882,13.802,5.351,1.487,0x535455,0,3)
+ ventana(b,9.822,3.883,13.802,1.716,1.501,0x444a4e)
+ b(5.064,6.86,13.639,8.785,3.459,1.277,blanco)
+ ventana(b,5.838,6.785,14.289,6.357,2.073,0x534c49,0,3)
+ b(5.849,6.682,14.495,6.384,.065,.071,acero)
+ b(.027,7.182,13.536,3.412,3.43,1.645,blanco)
+ ventana(b,.232,7.117,14.393,1.153,.474,metal)
+ b(-4.219,6.853,11.853,5.057,3.02,.621,blanco)
+ ventana(b,-4.158,6.809,12.184,4.522,1.88,0x424748,0,3)
+ b(2.713,8.391,2.39,15.898,.399,17.552,humo)
+ for(let j=0;j<41;j++)b(2.72,8.62,-5.955+j*.415,16.064,.081,.106,0x868483)
+ d.tronco(-4.228,9.111,4.992,.712,.7,1.174,metal)
+ for(const s of [-1,1]){
+  for(const k of [-1,0,1])ventana(b,-1.588+3.338*k,4.694+s*1.629,-14.056,2.316,1.653,cristal,PI)
+  ventana(b,s>0?3.556:-6.628,4.762+s*1.547,-8.929,3.573,1.615,cristal,s*PI/2)
+ }
+ b(-1.473,2.411,-14.27,9.833,1.276,.487,humo)
+ b(-1.31,5.546,-15.24,10.48,.248,2.621,blanco)
+ d.adoquin(-1.154,-20.945,9.74,13.457,0xbfb7af)
+ d.orientar(X,Z,A)
+ b(-35.134,2.329,-23.077,19.127,5.685,.432,0x858c98,.074)
+ for(let j=0;j<54;j++){
+  const x=-42.23+j*.302
+  b(x,5.55,-23.03-(x+35)*.074,.093,1.193,.106,blanco)
+ }
+ b(-34.22,6.18,-23.116,16.69,.069,.166,blanco,.074)
+ d.orientar()
+}
+
+function bloqueOcre(d){
+ d.orientar(-3389.9,-1178.5,-2.812)
+ const b=caja(d)
+ b(-3.61,6.268,-1.243,25.22,17.657,19.636,crema)
+ b(11.411,6.259,-7.207,5.497,17.638,7.526,ocre)
+ b(12.112,6.273,4.607,6.991,17.636,7.576,crema)
+ b(15.93,6.234,2.716,1.118,17.699,3.659,ocre)
+ b(-.646,6.412,9.608,9.497,17.436,2.468,ocre)
+ for(const v of [-11.75,-7.608,2.766,7.306,12.98]){
+  for(let j=0;j<5;j++){
+   const z=v===2.766?10.895:8.604,y=1.534+j*2.989
+   ventana(b,v,y,z,3.517,1.65,j%2?0x675c55:metal,0,3)
+   b(v,y-1.217,z+.378,3.899,.281,.94,crema)
+   if(d.detalle)for(let h=0;h<3;h++)b(v,y-.968+h*.349,z+.797,3.822,.043,.056,metal)
+   for(const s of [-1,1])b(v+s*1.87,y-.644,z+.808,.041,.893,.061,metal)
+  }
+ }
+ for(const u of [-15.028,-4.231,.104,10.083,15.04]){
+  const z=u> -5&&u<2?10.983:8.868,w=u===-4.231?2.471:1.739
+  b(u,6.688,z,w,16.981,.781,ocre)
+  if(u===-4.231||u===10.083)b(u,15.973,z-2.817,w+.4,1.921,6.359,ocre)
+ }
+ for(let j=0;j<5;j++){
+  const y=1.563+j*2.989
+  for(const x of [-12.931,-8.891,-1.551,4.538,10.212])ventana(b,x,y,-11.092,3.394,1.72,0x5f6567,PI,3)
+  for(const v of [-8.741,-4.332,.362,5.313])ventana(b,-16.262,y,v,3.198,1.692,cristal,-PI/2,3)
+  ventana(b,14.21,y,-7.673,3.21,1.818,metal,PI/2)
+  b(-14.86,y+1.238,-11.104,2.784,.437,.658,ocre)
+ }
+ b(-3.278,15.241,-1.211,25.952,.304,19.893,crema)
+ b(-.692,16.163,-3.405,6.778,2.066,6.478,ocre)
+ b(1.888,3.203,-12.396,6.477,.342,3.353,blanco)
+ b(1.834,1.44,-11.493,5.774,3.18,.986,metal)
+ d.orientar()
+}
+
+function vista(x,z,u,v,elevacion){
+ const [a,b]=puntoPista(x,z),[c,e]=puntoPista(u,v)
+ return {x:a,z:b,a:atan2(c-a,b-e),elevacion}
+}
+// La primera vista coloca al peatón dentro de la pista, las otras tres
+// dejan visible el lado de cada predio que se pudo contrastar en las fotos.
+const foto='https://barranquilla.gov.co/wp-content/uploads/2022/07/alex-cujavante.jpeg'
+const cenital='https://barranquilla.gov.co/wp-content/uploads/2018/11/1dji_0032.jpg'
+function cerramientos(){
+ const solidos=[]
+ const tira=(u,v,x,z,r)=>{
+  const l=hypot(x-u,z-v),m=(z-v)*r/l,n=(u-x)*r/l
+  solidos.push([...puntoPista(u+m,v+n),...puntoPista(u-m,v-n),
+   ...puntoPista(x-m,z-n),...puntoPista(x+m,z+n)])
+ }
+ tira(-29.91,25.146,29.91,25.146,4.161)
+ const R=exterior+.26
+ for(const s of [-1,1]){
+  tira(-largo,s*R,largo,s*R,.078)
+  for(let j=-16;j<16;j++){
+   if(j===-1||j===0)continue
+   const a=j*PI/32,b=(j+1)*PI/32
+   tira(s*(largo+R*cos(a)),R*sin(a),s*(largo+R*cos(b)),R*sin(b),.086)
+  }
+ }
+ return solidos
+}
+export const villaPista=[
+ {id:'villa-cujavante',n:'Patinódromo Alex Cujavante',dir:'Calle 98B #50-39',
+  ...vista(-32.72,-8.26,3.457,12.769,-.077),radio:167,fuente:cenital,
+  alcance:'Óvalo y tribuna · distribución de los asientos y altura estimadas',
+  solidos:cerramientos(),alto:1.28,dibujar:cujavante},
+ {id:'villa-pista-patio',n:'Casa de dos aguas',dir:'Calle 99 · detrás del patinódromo',
+  ...vista(-19.19,-4.691,-13.716,-34.48,-.219),radio:114,fuente:foto,
+  alcance:'Patio, piscina y hastial · acceso y costados estimados',
+  ocultar:[puntoPista(-14.48,-45.42)],alturaJuego:8.08,pisosJuego:2,dibujar:casaAgua},
+ {id:'villa-pista-blanca',n:'Casa blanca del patinódromo',dir:'Calle 99 · Villa Santos',
+  ...vista(-24.811,-5.46,-35.091,-24.452,-.293),radio:118,fuente:foto,
+  alcance:'Ventanas y muro hacia la pista · frente a la calle estimado',
+  ocultar:[[-3419.4,-1168.9]],alturaJuego:9.78,pisosJuego:2,dibujar:casaBlanca},
+ {id:'villa-pista-ocre',n:'Bloque ocre del patinódromo',dir:'Entorno de la calle 99 y carrera 50',
+  ...vista(-40.923,-7.21,-63.47,-42.664,-.281),radio:121,fuente:foto,
+  alcance:'Cara hacia la curva · número de pisos y acceso estimados',
+  ocultar:[[-3389.9,-1178.5]],alturaJuego:17.2,pisosJuego:5,dibujar:bloqueOcre}
+]
