@@ -1,0 +1,51 @@
+# Pabellones de Buenavista
+
+La revisión partió de 18 huellas sin modelo del inventario de Buenavista. Todas están dentro de urbanizaciones que ya contaban con una vista. Cinco se sustituyen en `buenaEste.js` con referencia parcial. Los accesos, las torres y las casas ya representados conservan sus propias claves. Una referencia del conjunto permite situar un volumen y aproximar su aspecto. Para verificar cada cara aún faltan más fotografías.
+
+## Frente de Brizo y Altos de Bonavista
+
+- [Brizo, 682830838](https://www.openstreetmap.org/way/682830838) · `buena-brizo-pabellon`. La [foto del acceso](https://images.trvl-media.com/lodging/35000000/34760000/34758300/34758245/2b89a128.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575) muestra «BRIZO», calle 99 #58-46, el soporte de ladrillo, las bancas con vaciado curvo, las lamas, la ventana oscura sobre un zócalo de piedra, las luminarias y el jardín de palmas. El volumen de la base mide unos 30,86 × 9,39 m. En el eje de [la portería existente](buenaFotos.md), se extiende de −14,05 a +16,81 m y de 5,58 a 14,97 m hacia dentro. Se dibujaron el fondo, las alas laterales, la carpintería y los detalles del acceso. El cuerpo central frontal y los lucernarios siguen en la vista original.
+- [Altos de Bonavista, 682826417](https://www.openstreetmap.org/way/682826417) · `buena-bonavista-pabellon`. El [frente fotografiado](https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg) se reconoce por la inscripción de la calle 99 #58-112 en la piedra oscura. Se mantuvieron la placa, la celosía y el vestíbulo de [la vista anterior](buenaDos.md). El nuevo cierre tiene cuatro caras de longitudes diferentes y un techo recortado por franjas. Se añadieron el pasamanos central, la rejilla, paños de vidrio, el retorno de la cerca y vegetación baja. El borde frontal de la planta queda de 6,36 a 6,87 m detrás del eje del acceso.
+- [682830839](https://www.openstreetmap.org/way/682830839) y catastro 288809 siguen pendientes. El contorno de estas dos urbanizaciones figura como una sola pieza en la base. La ubicación de las porterías se distingue por el número y por su distancia al carril de servicio. Esta evidencia no permite asignar los otros dos volúmenes interiores.
+
+En los dos pabellones se estiman la altura del remate, las ventanas laterales, el material de la cubierta y los frentes interiores. La reproducción no almacena fotografías ni requiere descargarlas para jugar.
+
+## Santillana, calle 99 #56-48
+
+La [planta urbanística de Marval](https://image1.slideserve.com/1937231/slide6-l.jpg) sitúa el acceso peatonal junto al carril vehicular y un pabellón transversal antes de la piscina. Tomando los ejes de [las torres de Santillana](patiosNorte.md), las dos piezas se hallan en la misma fila, a unos 14 y 13 m del borde de acceso. La [ficha fotográfica de la torre 2](https://img1.wsimg.com/blobby/go/17ebe00b-f11c-48cd-b816-fd57c33b7a36/APTO%20SANTILLANA%201505%20T2%20FICHA%2028072020.pdf) muestra un paño ocre con cornisa clara junto al edificio, el entorno de la piscina y una cubierta de teja sobre madera. Esta última ya se interpreta en la vista del conjunto.
+
+- [682947249](https://www.openstreetmap.org/way/682947249), la pieza más próxima al carril de entrada, se modela con cornisa plana y dos paños de ventana en cada cara.
+- [682947248](https://www.openstreetmap.org/way/682947248), entre la piscina y la esquina con carrera 56, se modela con tres paños y cubierta de teja. La diferencia de cota con la primera pieza es de unos 2,15 m.
+- El volumen catastral 32378 queda pendiente. La planta del proyecto muestra allí una cancha. Se necesita una foto posterior a la construcción para aclarar la diferencia.
+
+La vista `buena-santillana-entrada` conserva las dos plantas por separado. Su función exacta, el color de cada paño, los materiales y la forma de ambas cubiertas son aproximaciones. La planta comercial no demuestra que todos los detalles se mantuvieran en la obra.
+
+## Alameda Campestre, carrera 64 #98-90
+
+- [706183746](https://www.openstreetmap.org/way/706183746) · `buena-alameda-entrada`. El [plano de la urbanización](https://image.slidesharecdn.com/alameda-campestre-1234564159946815-1/85/Alameda-Campestre-3-320.jpg) sitúa una pieza baja entre dos accesos, junto al extremo de la primera hilera de casas. El mapa confirma dos ramales desde la carrera 64 y un pabellón entre ambos. La [toma de Blu Radio](https://caracoltv.brightspotcdn.com/dims4/default/c7d25b9/2147483647/strip/true/crop/1280x720%2B0%2B0/resize/1280x720%21/format/webp/quality/75/?url=https%3A%2F%2Fcaracol-brightspot.s3.us-west-2.amazonaws.com%2F88%2F22%2Fc14c1efb44d5b0d29aaa9cee2e75%2Fconjunto-con-fraudes-de-energia.jpg) permite distinguir el alero de teja, las carpinterías claras y los jardines del acceso. Se mantuvieron el letrero y la entrada de la [vista anterior](buenaFotos.md). Se respetó el giro de la planta baja y se dejó un retiro para la palmera. La foto muestra solo una parte del acceso. La distribución de vanos y la continuidad del alero son interpretaciones.
+- La otra pieza, [679345398](https://www.openstreetmap.org/way/679345398), tiene forma de L y está junto a la [piscina 1275818921](https://www.openstreetmap.org/way/1275818921), hacia la carrera 65. El [folleto de venta](https://es.slideshare.net/slideshow/alameda-campestre/1026283) incluye un salón social. Falta una toma que confirme dónde se ubica y cómo se ve.
+
+## Otras nueve piezas pendientes de fotografía
+
+| Conjunto | Huellas | Pista para la próxima revisión |
+| --- | --- | --- |
+| [Reserva de San Bernardo](buenaFotos.md) | 677168962, 677168963 y 677168964 | Dos piezas contiguas y una de tres niveles en el extremo opuesto del acceso. Las 46 casas ya tienen modelo. |
+| [La Castellana](laCastellana.md) | 677161647 y 677161648 | Las dos piezas contiguas, una trapezoidal y otra casi rectangular, están junto a la carrera 52. La garita existente es una estimación. |
+| [La Castellana](laCastellana.md) | 683448794 | La [piscina 1244655635](https://www.openstreetmap.org/way/1244655635) queda a unos 12 m del centro de esta pieza. |
+| [Palm Avenue](palmAvenue.md) | 1366735820 y 682947246 | El primero queda tras la entrada de la calle 99. El segundo está junto a la [cancha 1366735822](https://www.openstreetmap.org/way/1366735822), a unos 21 m de su centro. |
+| [Vizcaya](conjuntos99.md) | 677169765 | Está junto a la [piscina irregular](https://www.openstreetmap.org/way/1244655626) y a la [circular](https://www.openstreetmap.org/way/1244655627). La foto de la fuente de entrada no muestra esta zona. |
+
+Calles, huellas y piscinas © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
+
+## Comprobación y discrepancias
+
+Las cinco huellas coinciden de una en una con los puntos de sustitución. Se comprobaron ambos niveles de detalle con el terreno activo. Cada cámara queda libre a pie y su rayo central alcanza una pieza añadida. Desde las cámaras principales de los conjuntos, 27 rayos hacia los nueve rótulos existentes pasaron libres de obstáculos nuevos.
+
+| Vista | Instancias de media distancia | Instancias cercanas | Margen de la cámara respecto de la calzada |
+| --- | ---: | ---: | ---: |
+| Brizo | 47 | 293 | 2,41 m |
+| Bonavista | 70 | 252 | 1,01 m |
+| Santillana | 130 | 300 | 3,46 m |
+| Alameda Campestre | 21 | 164 | 1,20 m |
+
+En Alameda se retiró 1,18 m el costado del pabellón que linda con la vía interior. Los vértices de la cubierta conservan al menos 43 cm de margen. En Altos de Bonavista la línea de servicio del mapa pasa por los peldaños que ya tiene la entrada. El pasamanos acompaña esos mismos peldaños. La incoherencia con el trazado vial sigue pendiente. Las cuatro vistas conservan los volúmenes de colisión anteriores.

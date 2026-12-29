@@ -156,6 +156,56 @@ function acceso(d,s){
  }
 }
 
+// Dos variantes de las hileras de dúplex. Las fotos muestran el lado interior
+// de los vanos, sin identificar números de casa. Ver villasPatios.md.
+const filaSantoral=new Set([675053652,675053653,675053654,675053655,675053656,675053657])
+const filaCastelo=new Set([676311639,676311638,676311637,676311636])
+
+function entradaSantoral(d,b,w,v){
+ // La foto mira hacia la calle. Al mirar desde fuera, la puerta queda
+ // a la derecha de las dos ventanas estrechas.
+ const puerta=w*.388,tono=0xd8be9e
+ b(puerta,1.249,v+.037,1.207,2.338,.113,0xa99a85)
+ b(puerta,1.229,v+.108,1.097,2.263,.084,tono)
+ b(puerta,.042,v+.352,1.45,.263,.694,arena)
+ for(const u of [w*.149,w*.249]){
+  d.ventanaArco(u,1.561,v+.048,.752,1.824,.105,blanco)
+  d.ventanaArco(u,1.554,v+.119,.668,1.707,.068,vidrio)
+  if(!d.detalle)continue
+  b(u,.676,v+.137,.818,.079,.279,blanco)
+  for(const k of [-1,0,1])b(u+k*.165,1.547,v+.18,.025,1.592,.025,metal)
+  for(const h of [1.205,1.775])b(u,h,v+.184,.686,.029,.029,metal)
+ }
+ if(!d.detalle)return
+ b(puerta-.429,1.198,v+.174,.088,.301,.059,sombra)
+ b(puerta-.367,1.214,v+.212,.172,.041,.039,sombra)
+ b(puerta-.426,.938,v+.184,.063,.092,.045,sombra)
+ b(puerta,2.651,v+.342,w*.2,.153,1.269,blanco)
+ b(puerta,2.563,v+.441,.142,.038,.134,0xffe6b7)
+ d.tejado(puerta,2.726,v+.341,w*.206,.336,1.367,teja)
+}
+
+function patioCastelo(d,b,w,v){
+ // Dos paños correderos hacia el patio. El primer piso mira hacia -Z.
+ for(const lado of [-1,1]){
+  const u=lado*w*.214,ancho=w*.37
+  b(u,1.392,-v-.025,ancho,2.551,.093,metal)
+  b(u,1.378,-v-.092,ancho-.15,2.431,.073,0x6d8b91)
+  b(u,1.377,-v-.146,.063,2.465,.06,metal)
+  if(!d.detalle)continue
+  b(u,.123,-v-.164,ancho+.087,.093,.271,blanco)
+  b(u,2.664,-v-.122,ancho+.131,.091,.215,blanco)
+  b(u+lado*.086,1.243,-v-.178,.031,.234,.034,sombra)
+ }
+ // Vista desde el estudio. Ventana de dos hojas con protección horizontal.
+ b(0,4.513,-v-.036,2.307,1.371,.106,metal)
+ b(0,4.513,-v-.111,2.205,1.26,.076,vidrio)
+ b(0,4.513,-v-.171,.054,1.297,.051,metal)
+ if(!d.detalle)return
+ for(const h of [4.171,4.496,4.821])b(0,h,-v-.216,2.217,.029,.033,metal)
+ b(0,3.826,-v-.142,2.397,.075,.229,blanco)
+}
+
 function casa(d,[x,z,a,w,f,p,id],s){
  const b=base(d,x,z,a)
  if(!p)return garita(d,b,w,f,s)
@@ -176,13 +226,16 @@ function casa(d,[x,z,a,w,f,p,id],s){
   return
  }
  const aparca=-w*.201,portal=w*.203,alero=tercero?2.727:2.611
+ const entrada=filaSantoral.has(id),patio=filaCastelo.has(id)
  const colorGaraje=tercero?sombra:s?0xf1efdf:0xd7d4cd
  // La crujía sobre el garaje alterna un balcón y un mirador.
  b(aparca,1.257,v,w*.5,2.526,.181,colorGaraje)
  if(!tercero){
   b(aparca,4.46,v,w*.563,2.986,1.345,s?arena:0xc08263)
   d.ventanaArco(aparca,4.622,v+.686,w*.292,1.649,.128,vidrio)
-  d.ventanaArco(portal,1.327,v,w*.198,2.602,.129,sombra)
+  if(entrada)entradaSantoral(d,b,w,v)
+  else d.ventanaArco(portal,1.327,v,w*.198,2.602,.129,sombra)
+  if(patio)patioCastelo(d,b,w,v)
   b(portal,4.58,v,w*.181,1.579,.116,vidrio)
  }else{
   b(aparca,4.55,v,w*.582,3.04,1.09,s?ladrillo:0xd69768)
@@ -220,7 +273,7 @@ function casa(d,[x,z,a,w,f,p,id],s){
   }
  }
  if(!d.detalle)return
- for(let j=0;j<p;j++)
+ if(!patio)for(let j=0;j<p;j++)
   b(0,1.491+j*3,-v,w*.284,1.337,.126,vidrio)
  const vuelo=tercero?.638:.763
  for(const j of [-1,0,1])
@@ -238,23 +291,25 @@ function casa(d,[x,z,a,w,f,p,id],s){
   b(portal,2.622,v+.207,w*.237,.146,.842)
  }else{
   d.tejado(aparca,alero+.102,v+.633,w*.583,.469,1.316,faldon)
-  d.tejado(portal,2.829,v+.241,w*.308,.418,1.527,faldon)
-  b(portal,1.124,v+.093,w*.126,2.217,.104,madera)
-  if(s){
+  if(!entrada){
+   d.tejado(portal,2.829,v+.241,w*.308,.418,1.527,faldon)
+   b(portal,1.124,v+.093,w*.126,2.217,.104,madera)
+  }
+  if(s&&!entrada){
    for(const k of [-1,1]){
     const c=portal+k*w*.115
     d.tronco(c,1.317,v+.541,.112,.108,2.644,blanco)
     b(c,.184,v+.541,.326,.456,.372,arena)
    }
-  }else{
+  }else if(!s){
    b(portal,3.098,v+.32,w*.301,.189,.859)
    b(portal,3.954,v+.673,w*.291,.057,.061,sombra)
    for(let j=-2;j<=2;j++)b(portal+j*w*.069,3.571,v+.673,.045,.813,.044,sombra)
   }
   for(let j=0;j<4;j++)b(aparca,.458+j*.519,v+.098,w*.496,.025,.019,gris)
  }
- b(portal,.082,v+.421,w*.221,.222,.874,s?arena:ladrillo)
- if(calle||id%4===0){
+ if(!entrada)b(portal,.082,v+.421,w*.221,.222,.874,s?arena:ladrillo)
+ if(!entrada&&(calle||id%4===0)){
   b(w*.395,-.06,v+.355,w*.146,.679,.76)
   d.esfera(w*.394,.491,v+.371,w*.068,.359,.42,verde)
  }

@@ -1,0 +1,46 @@
+# Dos casas de Riomar y el edificio Forest 59
+
+Las dos casas están en Riomar y la torre pertenece a Altos de Riomar según los polígonos del POT incluidos en el juego. Cada modelo sustituye una sola huella de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Los rasgos se reprodujeron mediante geometría, sin incorporar las fotos al paquete ni solicitarlas al jugar. Los tres casos mantienen el indicador de cobertura parcial.
+
+## Carrera 58 #86-30
+
+El destino `riomar-casa-58-86` corresponde a `osm_-8006_675452138`. El nombre «Casa del balcón curvo» describe el modelo para encontrarlo en el juego. La coordenada WGS84 del [anuncio de Finca Raíz](https://www.fincaraiz.com.co/casa-en-venta-en-riomar-barranquilla/194173370), ya retirado, y de la [ficha con fotografía exterior](https://colombia.mercad.net/aviso/casa-en-gestion-barranquilla-atlantico-7) es 11.012586, -74.816950. El punto queda dentro de la [huella de dos pisos](https://www.openstreetmap.org/way/675452138), a 4,7 m de su centro. La pieza contigua en la esquina de la calle 86 dista más de 24 m del punto.
+
+| Evidencia | Aplicación en la escena |
+| --- | --- |
+| [Foto de la fachada desde la carrera 58](https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzL2dyX2Nhc2FfZW5fZ2VzdGlvbl9iYXJyYW5xdWlsbGFfMTc4Nzg1MjkxOC03NDg3Xzc5NTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTIwMCwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwidG9Gb3JtYXQiOiJ3ZWJwIn19) | Balcón blanco a la izquierda, dos soportes, alero curvo, rosetón, reja oscura con volutas, arco de obra rematado en dos pináculos, pavimento rojo y grupo de palmas. |
+| [Galería de la SAE](https://www.saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/casa-040-136825), [vista desde el balcón](https://www.saesas.gov.co/files/9ecd298c-430e-4807-8322-ecca0594dfb4/9ecd2ea8-7f7b-4c7d-ba13-551c14393bf9/12-12.jpg?size=original) y [puertas de salida](https://www.saesas.gov.co/files/9ecd298c-430e-4807-8322-ecca0594dfb4/9ecd2ea8-7526-4e5d-8f7b-f020948e8151/11-11.jpg?size=original) | Línea curva de los balaustres, pies cuadrados, fustes torneados, pasamanos corrido y hojas de madera con paños estrechos de vidrio. La vista inversa confirma el arco de la reja por debajo del balcón. |
+| [Patio](https://www.saesas.gov.co/files/9ecd298c-430e-4807-8322-ecca0594dfb4/9ecd2ea8-116f-4b87-96cc-2714a61d895a/0-20210429-102500.jpg?size=original) y [detalle de la carpintería](https://www.saesas.gov.co/files/9ecd298c-430e-4807-8322-ecca0594dfb4/9ecd2ea8-2c54-45a1-a0a1-aa64c74c1ea7/3-3.jpg?size=original) | Travesaños sobre el patio, superficie de terracota y madera oscura. La orientación del patio al fondo es una aproximación. |
+
+Se conservaron los dos niveles y la altura de juego de 6,24 m. La planta cartográfica de unos 13,3 × 13,8 m y los dos pisos son compatibles con los 372 m² construidos publicados por la SAE. El anuncio con la foto de calle muestra otra superficie, de 459 m², sin aclarar qué incluye. Quedan por medir la anchura del cerramiento, el vuelo, los ángulos exactos de la carpintería y la posición de la vegetación. No se copiaron los avisos temporales de la reja.
+
+## Carrera 59 #84-78
+
+El destino `riomar-casa-59-84` sustituye `osm_-6005_697242594`, centrada en [11.011063, -74.812541](https://www.openstreetmap.org/way/697242594). En la [foto frontal de la SAE](https://saesas.gov.co/files/9ecd29fe-070d-4182-a3ed-bfd7b1751409/9ecd2f20-7f56-4b34-b76b-75ec2cebb481/images-1.jpg?size=original) se lee 8478 en vertical. La [ficha del inmueble](https://saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/casa-040-42714) confirma el número. [Activos por Colombia](https://activosporcolombia.com/es/inmueble/23125/kr-59-84-78) identifica los lotes 3 y 4 de la manzana 12 y una parcela de unos 40 × 37,50 m. Esta última medida corresponde al terreno completo. El ancho construido en la huella es de 33,7 m.
+
+Para contrastar la posición se proyectaron los centros de las piezas de la misma acera sobre el eje de la carrera 59, desde el cruce con la calle 84. Las distancias fueron 53,9 m para 697242593, 82,1 m para 697242594 y 121,1 m para 696668456. La segunda contiene el frente compatible con la placa y con el ancho del predio. En la misma dirección visual se encuentran las torres ya modeladas en la carrera 59B. Esta ubicación se infirió del frente y la numeración. No se contó con un punto de acceso georreferenciado por el propietario.
+
+El modelo incluye la ventana angosta, la doble puerta clara con dos tiradores cuadrados, el muro escalonado, el portón de listones negros, la numeración a la derecha y las palmas de abanico. El [jardín](https://saesas.gov.co/files/9ecd29fe-070d-4182-a3ed-bfd7b1751409/9ecd2f20-9dc2-4536-85f0-d1049cf13653/images-2.jpg?size=original), la [escalinata gris](https://saesas.gov.co/files/9ecd29fe-070d-4182-a3ed-bfd7b1751409/9ecd2f20-b534-4be4-946c-764cd217ce2f/images-3.jpg?size=original) y el [patio adoquinado](https://saesas.gov.co/files/9ecd29fe-070d-4182-a3ed-bfd7b1751409/9ecd2f20-ec54-46ea-b49e-279c37c88a84/images-5.jpg?size=original) sirvieron para el espacio entre el cerramiento y la vivienda. Las distancias internas, el cuerpo detrás del jardín y la altura visual de 5,75 m siguen pendientes de medición.
+
+## Edificio Forest 59
+
+El destino `riomar-forest-59` ocupa `osm_-8007_674643101`, centrada en [11.013896, -74.818037](https://www.openstreetmap.org/way/674643101). La [resolución de la Alcaldía](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2023/05/res-0133-23.pdf#page=3) ubica la copropiedad en la calle 90 #58-51. La [ficha del acceso](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos-amueblados/edificio-forest) sitúa su [entrada](https://www.google.com/maps/dir/?api=1&destination=11.0137036,-74.8180195) en la parte izquierda de ese frente. La construcción del lado opuesto de la calle 90 conserva su placa 58-46 y su propia geometría.
+
+La [foto nocturna del vestíbulo](https://lh5.googleusercontent.com/p/AF1QipPCiiu0aUXVOENRuO4-_gpVeFPeUcnHIh9x2ql3=w640-k-no) muestra el rótulo FOREST 59, sus dos rejillas, la jardinera alta, el pavimento, las barandas horizontales y los primeros vuelos. Las fotos de obra de [Constructora IZA](https://construiza.com/gal_forest/index.html) muestran el [costado en ladrillo](https://construiza.com/gal_forest/img/01.jpg), la [secuencia de franjas del frente](https://construiza.com/gal_forest/img/02.jpg), los [bordes de los balcones](https://construiza.com/gal_forest/img/03.jpg) y su [encuentro con la esquina](https://construiza.com/gal_forest/img/04.jpg). La [perspectiva comercial](https://construiza.com/gal_forest/img/05.jpg) difiere del acceso fotografiado. Se tomó como referencia secundaria para el vidrio y las escaleras.
+
+[ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51) indica 17 pisos y apartamentos repartidos en 15 niveles. El cruce del proyecto con la [capa distrital 310](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310) también recoge 17 niveles para la pieza 40258, que cubre el 81,68 % de la huella del juego. Se representaron el vestíbulo de doble altura y quince bandas residenciales. La cubierta se situó a 53,04 m con la conversión del juego de 3,12 m por nivel. La constructora indica 2,70 m de altura libre y una piscina en la azotea. El perímetro de esta última, las caras traseras y las dimensiones de los remates son aproximaciones.
+
+## Pendientes que se conservaron separados
+
+- En la [carrera 58 #85-216](https://www.fincaraiz.com.co/casa-en-venta-en-altos-de-riomar-barranquilla/191544876) se ve una [fachada de aletas blancas](https://cdn2.infocasas.com.uy/repo/img/6787a0ed4c58f_infocdn__40-1-1728064525png.png). La superficie del lote se acerca a la de 674912679, mientras que la superficie construida parece encajar mejor con 674912678. Falta una referencia de posición que distinga ambas casas.
+- La [carrera 59 #85-139](https://colombia.mercad.net/aviso/casa-carrera-59-no85-139-carrera-59-calles-85-y-86) muestra un cerramiento provisional de lámina. El [registro de Activos por Colombia](https://activosporcolombia.com/es/inmueble/18073/casa-carrera-59-no85-139-carrera-59-calles-85-y-86) refiere el lote 20 de la manzana 10. No se pudo comprobar la fachada detrás de la lámina.
+
+## Comprobaciones
+
+Se probaron las tres entradas de manera aislada con el terreno, las huellas originales y las mismas comprobaciones de geometría y visibilidad de `prueba_conjuntos_norte.mjs`. Cada entrada tapa una sola pieza y la cámara se sitúa en la vía sin bloqueo. Las mallas tienen matrices y colores finitos y los rayos desde el acceso alcanzan cada frente. El número de la carrera 59 y el rótulo Forest 59 quedaron visibles. La comprobación de silueta de la torre coincide con el cuerpo claro de 53,04 m. Se revisaron además proyecciones de la geometría desde las tres cámaras. Esta previsualización no incluye el sombreado final de WebGL.
+
+| Destino | Instancias a media distancia | Instancias de cerca |
+| --- | ---: | ---: |
+| `riomar-casa-58-86` | 282 | 1080 |
+| `riomar-casa-59-84` | 152 | 1161 |
+| `riomar-forest-59` | 756 | 2769 |

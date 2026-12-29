@@ -15,6 +15,15 @@ En [la ficha de Santoral de Finden](https://finden.com.co/casa-venta-villa-santo
 
 El módulo conserva el centro y la orientación de cada planta ajustada a la vía, con rectángulos de medidas locales. La primera fila y los ramales interiores giran de forma independiente. Los pisos del inventario se conservan donde hay dato. Para las piezas 676321480 y 676312368 se estimaron dos pisos por las hileras adyacentes. El volumen bajo 624138767 se representa en una sola planta. El 624138786 conserva su dibujo predeterminado porque su uso no está verificado. Una pieza del mapa no equivale necesariamente a una vivienda.
 
+## Fotografías identificadas dentro de los conjuntos
+
+En los dos anuncios se identifica el conjunto, pero no el número de la casa. Las tomas se hicieron desde dentro de las viviendas. Sirven para reconstruir algunos vanos y puertas de viviendas semejantes. La asignación a una hilera sigue siendo una aproximación. Se conserva la clasificación **Referencia del sector** para las dos porterías.
+
+- En [Santoral, galería del anuncio de 200 m²](https://colombia.mercad.net/aviso/venta-casa-condominio-villa-santos), la segunda imagen muestra dos ventanas estrechas con arcos y rejas junto a una puerta clara de una hoja con cerradura oscura. Se invirtió el orden visto desde el interior para dibujar la cara exterior. Se adaptó esa disposición a las seis casas de dos plantas de la hilera de 8,1 a 8,2 m de frente, piezas 675053652 a 675053657. Su envolvente rectangular en dos niveles suma entre 212 y 215 m². La cara exterior de la puerta, la cubierta y los tonos de los paramentos siguen siendo interpretaciones.
+- En [Villa Castelo, galería de la casa de 240 m² ampliada](https://colombia.mercad.net/aviso/casa-en-venta-sector-villa-santos), las imágenes 1, 2 y 4 muestran paños correderos de suelo a techo que dan al patio. La quinta muestra una ventana de dos hojas con barras horizontales. Se incorporaron como variante trasera en las piezas 676311636 a 676311639, de dos niveles y envolventes de 297 a 303 m². [El anuncio de VG](https://vanessaguerrero.co/casa-venta-villa-santos-barranquilla/10454811) calcula unos 300 m² tras la ampliación. La ubicación del estudio respecto al patio es estimada. La piscina privada visible en las fotografías no se ha localizado en la cartografía, por lo que se omitió.
+
+Las superficies de las envolventes se usan para escoger una tipología compatible. Incluyen muros y proyecciones de cubierta. No se equiparan al área privada de catastro.
+
 ## Referencias fotográficas de Villa Santos
 
 - [Casas de dos plantas junto a piscinas, Nuroa](https://pics.nuroa.com/casa_en_venta_villa_santos_3460001759401740667.jpg). Aleros de teja cerámica, repello en crema, pórticos arqueados, columnas cilíndricas y palmas.
@@ -22,8 +31,10 @@ El módulo conserva el centro y la orientación de cada planta ajustada a la ví
 - [Casa de tres niveles, Nuroa](https://pics.nuroa.com/venta_casa_de_tres_niveles_conjunto_residencial_villa_santos_5940000777631814445.jpg). Ladrillo en la segunda planta, antepecho calado blanco y pequeñas cubiertas sobre la cochera.
 - [Entrada de una vivienda de la zona, Ciencuadras 3162519](https://www-img-cc.s3.amazonaws.com/inmuebles/images/3162519/__173335240680_plana.jpeg). Herrería blanca, divisiones verticales, pilares con zócalo y palmas.
 
-Estas son referencias de tipología y materiales. Quedan sin verificar los colores y vanos de cada unidad, los logotipos, las puertas exactas y la posición de las piscinas. Las fotos no forman parte de los recursos del juego. La geometría de cubierta, arcos, ventanas y rótulos se dibuja en el navegador. No se representa el interior de las viviendas.
+Estas son referencias de tipología y materiales. Quedan sin verificar los colores y la correspondencia de los vanos con cada unidad, los logotipos, las puertas exactas y la posición de las piscinas. Las fotos no forman parte de los recursos del juego. La geometría de cubierta, arcos, ventanas y rótulos se dibuja en el navegador. No se representa el interior de las viviendas.
 
 ## Validación
 
 En la prueba JavaScript cada uno de los 70 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
+
+La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Registró 544 y 1776 instancias en Santoral, 380 y 1187 en Villa Castelo, con matrices finitas y rótulos visibles. Se revisó también la proyección de la entrada 675053652 y de la cara trasera 676311639.

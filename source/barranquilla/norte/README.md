@@ -68,13 +68,13 @@ La ficha de un conjunto con vías interiores incluye un enlace con la cantidad d
 
 Se corrigió la ubicación de los accesos de [Brizo y Toledo](buenaFotos.md). La capa de [Altos de Bonavista](buenaDos.md) añade tres torres y una entrada distinta de la de Brizo a lo largo del mismo borde de la calle 99. El [Movich Buró 51 y Carulla](rioCalle.md) se ven desde Altos de Riomar. Sus dos huellas están en Altos del Limón, fuera de los cuatro polígonos del inventario.
 
-La comprobación del inventario dio 522 huellas asociadas a modelos entre las 2.003 del inventario. De ellas, 466 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.
+La comprobación del inventario dio 536 huellas asociadas a modelos entre las 2.003 del inventario. De ellas, 480 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.
 
 ## Fachadas, alturas y profundidad
 
 - En [Villa Santos](villaResidencias.md) se distinguen Bio Banús y Stilo K47 desde la carrera 47 y la entrada de Bijao desde la calle 101B. El [registro de Latitud](https://valortotal.com.co/edificio/barranquilla/edificio-latitud-edificio) permite corregir las cinco plantas de la calle 102 #50-75. La altura entre pisos es una estimación. La fachada de Latitud sigue pendiente de foto.
 - En [Altos de Riomar](rioResidencias.md) se incorporan los otros bloques de Puerta del Sol y el acceso de la carrera 64C con calle 91A. En Buenavista se separan [Homecenter y Patio Constructor](buenaComercio.md) y se revisa [la fuente de Vizcaya](conjuntos99.md).
-- El filtro **Relieve automático** muestra únicamente las 720 huellas que al acercarse generaron geometría adicional sin un modelo del sitio. El programa parte del muro de la cartografía y recorta las jambas y alféizares de los ventanales siguiendo la textura existente. El vidrio simula cambios de perspectiva. Ese detalle visual es estimado y no suma fachadas verificadas. La malla lejana conserva la misma cantidad de triángulos.
+- El filtro **Relieve automático** muestra únicamente las 712 huellas que al acercarse generaron geometría adicional sin un modelo del sitio. El programa parte del muro de la cartografía y recorta las jambas y alféizares de los ventanales siguiendo la textura existente. El vidrio simula cambios de perspectiva. Ese detalle visual es estimado y no suma fachadas verificadas. La malla lejana conserva la misma cantidad de triángulos.
 - `node source/barranquilla/norte/prueba_vanos.mjs` compara cada lote con y sin relieve y revisa que no falte superficie en los alzados. Tras cambiar los edificios, `node source/barranquilla/norte/prueba_vanos.mjs --actualizar` regenera la lista para el catálogo.
 
 ## Llegada a los conjuntos
@@ -96,7 +96,7 @@ La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las altu
 - En Villa Santos, [Sunset View](villaMas.md) se alza sobre la planta curva de la carrera 49E. La cámara de Bio Banús se acerca a la carrera 47. La de Stilo K47 mira a la entrada desde la misma vía.
 - En Altos de Riomar y Riomar se añadieron [Vitra 57 y Gaia](rioMas.md). Los balcones siguen la curvatura de cada torre. La altura de Gaia queda pendiente de comprobación.
 - Las vistas `buena-raquetas` y `buena-tenis` comparten [pabellones, tribunas y diez canchas](buenaMas.md). La superficie de dobles de cada pista se nivela en la malla de dos metros. La prueba `node source/barranquilla/norte/prueba_raquetas.mjs` comprueba los diez centros, las marcas, la continuidad de la altura en 11.270 muestras y las dos llegadas.
-- Al seleccionar un edificio en el [inventario](../../../dist/barranquilla/fachadas.html), la referencia sirve para comparar lo que se ve en el encuadre. En las caras sin fotografías se mantienen aproximaciones. Las 522 huellas ligadas a modelos se distribuyen entre Villa Santos (265 de 829), Riomar (19 de 358), Altos de Riomar (52 de 612) y Buenavista (186 de 204). Las otras 1.481 mantienen el trazado de base, con distintos grados de detalle automático.
+- Al seleccionar un edificio en el [inventario](../../../dist/barranquilla/fachadas.html), la referencia sirve para comparar lo que se ve en el encuadre. En las caras sin fotografías se mantienen aproximaciones. Las 536 huellas ligadas a modelos se distribuyen entre Villa Santos (271 de 829), Riomar (21 de 358), Altos de Riomar (53 de 612) y Buenavista (191 de 204). Las otras 1.467 mantienen el trazado de base, con distintos grados de detalle automático.
 
 ## Carrera 48, calle 106 y Altos de Riomar
 
@@ -110,9 +110,9 @@ La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las altu
 
 En [el visor](../../../dist/barranquilla/fachadas.html) se puede abrir el detalle de la referencia y elegir un ángulo. Cada enlace abre el sitio que publicó la foto o la galería. No se descargan fotografías al iniciar el juego. Algunas galerías pueden cambiar, requerir sesión o dejar de estar disponibles.
 
-El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) contiene 83 fichas de modelos con 135 enlaces, algunos compartidos entre ángulos. Hay 25 fichas con foto del frente, 26 con vistas del conjunto, 16 con un detalle parcial, cinco con datos de planta o dirección, nueve con ejemplos del barrio y dos con perspectivas de proyecto. Seis de los modelos corresponden a ubicaciones fuera del recorte.
+El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) contiene 83 fichas de modelos con 137 enlaces, algunos compartidos entre ángulos. Hay 25 fichas con foto del frente, 26 con vistas del conjunto, 16 con un detalle parcial, cinco con datos de planta o dirección, nueve con ejemplos del barrio y dos con perspectivas de proyecto. Seis de los modelos corresponden a ubicaciones fuera del recorte.
 
-En el recorte, las 522 huellas con modelo tienen ficha. Hay 24 con una vista del frente, 275 con foto compartida del conjunto y 29 con vista parcial. Las 194 restantes se documentan con ejemplos del sector (182), perspectivas de proyecto (5) o datos de planta (7). Una vista del conjunto no acredita cada casa ni las caras ocultas de sus edificios.
+En el recorte, las 536 huellas con modelo tienen ficha. Hay 24 con una vista del frente, 275 con foto compartida del conjunto y 37 con vista parcial. Las 200 restantes se documentan con ejemplos del sector (182), perspectivas de proyecto (5) o datos de planta (13). Una vista del conjunto no acredita cada casa ni las caras ocultas de sus edificios.
 
 - **Con foto del sitio o conjunto** incluye referencias compartidas, vistas parciales y tomas frontales.
 - **Sin foto del sitio** agrupa las huellas sin clasificar, las que solo tienen información de planta o dirección y las que tienen ejemplos de la zona o perspectivas comerciales. Se puede filtrar cada tipo por separado.
@@ -120,16 +120,16 @@ En el recorte, las 522 huellas con modelo tienen ficha. Hay 24 con una vista del
 - **Pistas sin modelo** muestra huellas pendientes con indicios de ubicación. La identificación de una huella puede ser provisional.
 - **CSV** exporta todas las filas del filtro, incluidas las que aún no se han desplegado, con coordenadas, fuente, enlaces al juego y las imágenes, observaciones y número de pisos utilizado en el modelo. Separador de campos de punto y coma y codificación UTF-8.
 
-### Siguiente revisión por huella
+### Seguimiento por huella
 
-Las pistas no alteran la geometría ni el recuento de cobertura. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
+Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rioVillas.md), [Los Alcatraces, Villa Sofía y Bahamas](alamedaCasas.md) y los [pabellones de Buenavista](buenaEste.md). Las últimas tres filas señalan trece huellas pendientes de modelar. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
 
 | Sector | Identificadores de huella | Falta comprobar |
 | --- | --- | --- |
-| Riomar | 675452138, 697242594 | [Carrera 58](https://www.fincaraiz.com.co/casa-en-venta-en-riomar-barranquilla/194173370) y [carrera 59](https://activosporcolombia.com/es/inmueble/23125/kr-59-84-78). Contrastar las plantas, los portones y los retiros con las galerías. |
-| Altos de Riomar | 674643101 | [Forest 59](https://construiza.com/gal_forest/index.html). Hay [17 pisos registrados](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51). Distinguir las fotos de obra de la perspectiva comercial. |
+| Riomar | 675452138, 697242594 | [Carrera 58](https://www.fincaraiz.com.co/casa-en-venta-en-riomar-barranquilla/194173370) y [carrera 59](https://activosporcolombia.com/es/inmueble/23125/kr-59-84-78). Los portones y las fachadas se contrastaron con las galerías. Faltan las caras ocultas. |
+| Altos de Riomar | 674643101 | [Forest 59](https://construiza.com/gal_forest/index.html). Hay [17 pisos registrados](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51). Se usaron las vistas del acceso y de obra. El acabado de los pisos superiores se estima. |
 | Villa Santos | 751615045, 751615046, 751625243, 751625244, 751607561, 751607562 | [Los Alcatraces](https://edirectorio.net/empresa/conjunto-residencial-los-alcatraces), [Villa Sofía](https://valortotal.com.co/edificio/barranquilla/conjunto-villa-sofia) y [Bahamas](https://www.openstreetmap.org/way/814815362). Faltan fotos propias. La [dirección de Villa Sofía](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/09/res-0122-2010.pdf#page=2) requiere cotejar el acceso entre las calles 98B y 98C. |
-| Buenavista | 682830838, 682826417, 682947249, 682947248, 706183746 | Pabellones y accesos de Brizo, Altos de Bonavista, Santillana y Alameda Campestre. En Bonavista hace falta revisar la superposición de la vía de servicio y la escalera. |
+| Buenavista | 682830838, 682826417, 682947249, 682947248, 706183746 | Pabellones y accesos de Brizo, Altos de Bonavista, Santillana y Alameda Campestre. Faltan vistas de los costados y los fondos de los accesos. |
 | Buenavista | 682830839, Catastro 288809, Catastro 32378, 679345398 | Anexos en el perímetro compartido, la cancha de Santillana y el cuerpo en L de Alameda Campestre. |
 | Buenavista | 677168962, 677168963, 677168964, 677161647, 677161648, 683448794 | Cuerpos vecinos a la entrada de Reserva de San Bernardo y a las zonas comunes de La Castellana. |
 | Buenavista | 1366735820, 682947246, 677169765 | Anexos de Palm Avenue y Vizcaya próximos a la cancha y las piscinas. |
@@ -141,3 +141,7 @@ La prueba [prueba_evidencia.mjs](prueba_evidencia.mjs) revisa la separación ent
 - [Antilia, Montearagón y Palmagua](villaFrentes.md) tienen tres accesos y frentes diferenciados. El número de pisos de Antilia es provisional. El inventario usa la altura visible del cuerpo modelado cuando se conoce.
 - [Ventanal y terraza de Mimi en Plaza Catalunya](rioFrentes.md) incluyen dos vistas parciales de la carrera 58. La placa 86-30 es el punto desde el que se fotografió la casa de enfrente.
 - [Piscinas de Vizcaya, La Castellana y Alameda](buenaPatios.md) agrega tres destinos peatonales y cuatro vasos. La [prueba de contornos](prueba_buenaPatios.mjs) compara los 51 vértices, las colisiones y el campo de visión. Estas visitas no aumentan el total de edificios.
+
+## Puertas y ventanas de las viviendas
+
+En [Santoral y Villa Castelo](villasPatios.md) se incorporaron ventanas de arco en seis frentes y correderas hacia el patio de cuatro casas. Las dos galerías se tomaron desde el interior y no permiten localizar esas viviendas dentro de las hileras. Se conserva la clasificación de referencia del sector, con la incertidumbre anotada junto a las imágenes.
