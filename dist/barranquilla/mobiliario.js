@@ -59,26 +59,43 @@ function atlas(){
  const hojas=['#6b933d','#537f3d','#729f4a','#6a9a45','#98b34d','#adc061','#879e44']
  for(let i=0;i<120;i++){
   const a=i*2.4,d=Math.sqrt(r()),x=380+cos(a)*319*d,y=737+sin(a)*226*d
-  if(d<.81)disco(g,x,y,43,'#355b37')
+  if(d<.68)disco(g,x,y,34,'#355b37')
   for(let j=0;j<21;j++){
    const b=vuelta*r(),q=r()*39,X=x+cos(b)*q,Y=y+sin(b)*q*.7
    g.fillStyle=hojas[floor(r()*hojas.length)]
-   g.beginPath();g.ellipse(X,Y,7+r()*10,5+r()*5,b,0,vuelta);g.fill()
+   g.beginPath();g.ellipse(X,Y,6+r()*9,4+r()*4,b,0,vuelta);g.fill()
    trazo(g,X,Y,X+cos(b)*10,Y+sin(b)*10,'#ced56988',1.2)
   }
  }
- g.fillStyle='#ac9071';g.fillRect(768,454,256,570)
+ // Palmera en la franja izquierda, corteza longitudinal en la derecha.
+ // Los márgenes evitan que al reducir el atlas se mezclen las dos especies.
+ g.fillStyle='#ac9071';g.fillRect(768,454,126,570)
  for(let i=0;i<58;i++){
   const y=455+i*9.72
   const c=['#81664e','#b7a78a','#c2a98c','#9e856e'][floor(r()*4)]
-  g.fillStyle=c;g.fillRect(768,y,256,10)
-  trazo(g,768,y,1024,y+r()*4-2,'#594a3fc9',2.4)
-  trazo(g,768,y+2,1024,y+2,'#ebe1ce77',1.3)
-  for(let j=0;j<18;j++){
-   const x=768+256*r()
+  g.fillStyle=c;g.fillRect(768,y,126,10)
+  trazo(g,768,y,894,y+r()*4-2,'#594a3fc9',2.4)
+  trazo(g,768,y+2,894,y+2,'#ebe1ce77',1.3)
+  for(let j=0;j<12;j++){
+   const x=768+125*r()
    trazo(g,x,y+r()*6,x+r()*4,y+9,'#5646365c',r()*1.9)
   }
  }
+ g.fillStyle='#9b8d76';g.fillRect(896,454,128,570)
+ const veta=azar(4419)
+ for(let k=0;k<400;k++){
+  const x=904+115*veta(),Y=454+617*veta(),largo=12+87*veta()
+  let u=x,y=Y
+  for(let j=1;j<=7;j++){
+   const X=x+sin(j*.52+Y)*1.6+(veta()-.5)*2.4,H=Y-j*largo/7
+   if(H>456){
+    trazo(g,u,y,X,H,k%3?'#46382e60':'#fce8c054',.6+veta()*1.8)
+    if(k%5===0)trazo(g,u+1.1,y,X+1.3,H,'#f0debb66',1.1)
+   }
+   u=X;y=H
+  }
+ }
+ for(let i=0;i<650;i++)disco(g,904+116*veta(),463+558*veta(),.27+veta()*1.29,i%4?'#4339315a':'#c5d5ac87')
  return textura(g)
 }
 
@@ -141,7 +158,7 @@ function palma(){
   const [h,radio]=etapas[i],t=h/7.3
   for(let j=0;j<=lados;j++){
    const a=vuelta*j/lados
-   const p=m.punto(cos(a)*radio+t*t*.64,h,sin(a)*radio,t>.87?0x96b25b:t<.05?0x8b7162:0xf6f2eb,.757+j/lados*.237,.01+t*.535,t*t*.16)
+   const p=m.punto(cos(a)*radio+t*t*.64,h,sin(a)*radio,t>.87?0x96b25b:t<.05?0x8b7162:0xf6f2eb,.757+j/lados*.106,.01+t*.535,t*t*.16)
    if(i&&j)m.cara(p-lados-2,p-1,p,p-lados-1)
   }
  }
@@ -169,26 +186,39 @@ function palma(){
 
 function arbol(){
  const m=lote(),r=azar(7736)
- function rama(x,y,z,X,Y,Z,A,B){
-  const a=Math.atan2(Z-z,X-x)
-  for(let k=0;k<=6;k++){
-   const f=k*vuelta/6,dx=cos(f),dz=sin(f)
-   const p=m.punto(x+dx*A,y,z+dz*A,0x886f5d,.76+k*.038,.018)
-   m.punto(X+dx*B,Y+.04*cos(f-a),Z+dz*B,0xb9a18b,.76+k*.038,.53)
-   if(k)m.cara(p-2,p-1,p+1,p)
+ // Los anillos son perpendiculares a la rama. El ensanche de la base y
+ // los dos quiebres del tronco ya no dependen de planos de follaje.
+ function rama(tramos,lados=6){
+  const [x,,z]=tramos[0],[X,,Z]=tramos[tramos.length-1],a=Math.atan2(Z-z,X-x)
+  const dx=cos(a),dz=sin(a)
+  for(let i=0;i<tramos.length;i++){
+   const [u,h,v,R,t,c]=tramos[i],p=tramos[max(0,i-1)],q=tramos[min(tramos.length-1,i+1)]
+   const l=hypot(q[0]-p[0],q[2]-p[2]),b=q[1]-p[1],L=hypot(l,b)
+   for(let k=0;k<=lados;k++){
+    const f=k*vuelta/lados,r=R*(1+.095*cos(f*3+t*1.1)+.063*sin(5*f))
+    const along=cos(f)*r,side=sin(f)*r
+    const j=m.punto(u+dx*b/L*along-dz*side,h-l/L*along,v+dz*b/L*along+dx*side,c,
+     .885+k/lados*.107,.011+t*.526)
+    if(k&&i)m.cara(j-lados-2,j-1,j,j-lados-1)
+   }
   }
  }
- rama(0,0,0,.17,2.6,0,.34,.19)
+ rama([[0,-.15,0,.426,0,0x908678],[-.02,.44,.03,.278,.193,0xd8c8ac],
+  [.047,1.37,-.028,.251,.519,0xf7edd8],[.153,2.014,.019,.212,.76,0xe2d6c1],[.16,2.65,0,.126,1,0xccb998]],9)
  for(let i=0;i<8;i++){
   const a=i*2.39996,R=(i===7?.18:1.8+r()*.52),x=cos(a)*R,z=sin(a)*R,y=4.1+i*.27
-  rama(.12,1.3+r(),0,x,y,z,.12,.048)
+  const pie=1.38+r()*.841,curva=.146*cos(3.17*i)
+  rama([[.119,pie,0,.157,0,0xdbcfbf],
+   [.078+x*.32+curva,pie+(y-pie)*.48,.25*z-curva,.107,.41,0xf9ebd3],
+   [x*.66,y-.765,.74*z+curva,.082,.73,0xe2daca],
+   [x,y,z,.036,1,0xbeb998]],5)
   // Almendro de copa ancha con varios estratos.
   for(let k=0;k<5;k++){
    const b=a+k*PI/4,ca=cos(b),sa=sin(b),W=1.72+r()*.84,H=1.46+r()*.61
-   const c=i<3?0x9caf88:i===7?0xffefa3:0xe6eeba
-   const inclinacion=k===4?.15:1.01
+   const c=i<3?0xb0c799:i===7?0xfff6bf:0xe9f1bd
+   const inclinacion=k===4?.15:.79+.27*cos(1.75*i+.93*k)
    for(let q=-1;q<=1;q+=2)for(let p=-1;p<=1;p+=2){
-    const j=m.punto(x+ca*W*p-sa*H*cos(inclinacion)*q,y+sin(inclinacion)*H*q,z+sa*W*p+ca*H*cos(inclinacion)*q,c,
+    const j=m.punto(x+ca*W*p-sa*H*cos(inclinacion)*q,y+sin(inclinacion)*H*q+.27*sin(b*3.1)*p,z+sa*W*p+ca*H*cos(inclinacion)*q,c,
       p===-1?.004:.735,q===-1?.009:.55,q===1?.5:.11)
     if(p===1&&q===1)m.cara(j-3,j-2,j,j-1)
    }

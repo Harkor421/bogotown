@@ -41,7 +41,7 @@ for(const q of casas){
  assert.ok(csvInventario([{...q,indicio}],'./').includes(indicio.n))
 }
 assert.equal(casas.find(q=>q.modelo==='villa-baskonia')?.id,'osm_-13005_674131142')
-assert.ok(!casas.find(q=>q.id==='osm_-13005_683777932')?.modelo)
+assert.equal(casas.find(q=>q.id==='osm_-13005_683777932')?.modelo,'villa-vecina-74')
 console.log('Puntos cercanos de Catastro pendientes de confirmar',indicios.size)
 for(const barrio of zonas){
  const grupo=casas.filter(q=>q.barrio===barrio)

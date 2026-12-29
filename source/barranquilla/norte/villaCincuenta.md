@@ -1,4 +1,4 @@
-# Dos fachadas cerca de la calle 98
+# Tres fachadas cerca de la calle 98
 
 Las medidas horizontales y la orientación se calcularon con las vías y los polígonos de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) que se incluyen en el juego. Las fotografías se consultaron para dibujar los frentes. El navegador no las solicita al cargar los modelos.
 
@@ -15,3 +15,9 @@ El juego utiliza diez niveles contando el acceso y el remate, según la lectura 
 La [fotografía de LE Construcción](https://leconstruccion.com/wp-content/uploads/2016/05/7-ed-forest-hills-560x385.png) muestra las dos pilas de balcones, el chaflán de las losas, la celosía horizontal de la azotea, la ventana central sobre el pórtico y las columnas altas de ladrillo. La [galería del edificio](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-forest-hills) sitúa el conjunto en calle 98 #50-50, con el punto de referencia sobre el antejardín en 11.0104166, −74.828969. La primera fotografía de la galería es una vista de la ciudad. Se usaron las tomas exteriores de la torre.
 
 La [planta 674131143](https://www.openstreetmap.org/way/674131143) tiene el lado largo sobre carrera 51, junto al cruce con la calle 98. El juego muestra ese lado y el costado desde la esquina. Los nueve niveles incluyen la planta de acceso. Faltan medidas del vestíbulo, la fachada posterior y las alturas. Es una propiedad distinta de Forest 59 en Altos de Riomar.
+
+## Casa junto a Baskonia
+
+El destino `villa-vecina-74` se asigna solo a la [huella 683777932](https://www.openstreetmap.org/way/683777932). La [dirección del anuncio](https://co.inmuebles.eu.org/propiedad/43306-casa-en-venta-villa-santos-barranquilla) concuerda con el punto de nomenclatura del Distrito, a 2,9 metros del frente. La [ficha de Vivesco](https://www.fincaraiz.com.co/casa-en-venta-en-villa-santos-barranquilla/192106449) indica dos plantas, un frente de lote de 18 m hacia la carrera 50 y 29,75 m de fondo. En el juego el cuerpo principal mide alrededor de 15,65 por 16 m. Se mantiene la separación entre lote y área edificada.
+
+En el borde derecho de la [fotografía de la entrada de Baskonia](https://lh5.googleusercontent.com/p/AF1QipOQtTWX8ez0I178VMBsrIO_G7xbGXEBstnRLZyS=w640-k-no) se distinguen la reja blanca de puntas, una palma, el muro escalonado de la izquierda, el voladizo, las molduras y el ventanal superior con reja de rombos bajo el arco. Esa foto no cubre el frente entero. La entrada peatonal, el garaje, la repetición del arco en la planta baja, los laterales, el color de las puertas y la cubierta son interpretaciones. La altura aproximada hasta la cornisa frontal es 6,72 m. La verja compensa por tramos el desnivel del terreno.

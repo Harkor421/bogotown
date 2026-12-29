@@ -32,6 +32,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-aletas':1,'riomar-toldos':1,
+ 'villa-vecina-74':1,
  'villa-apartaestudios':1,'villa-fundanat':1,'buena-bonavista-salon':1,'riomar-langolo':1,'riomar-e57':1,'riomar-soho-84':1,
  'villa-fenix':1,
  'riomar-dinamarca':1,'riomar-inurbanas':1,'riomar-alhambra':1,
@@ -200,3 +202,24 @@ for(const [osm,[id,n]] of Object.entries(vistasPorConjunto)){
 }
 assert.equal(vistasPorConjunto[677562759][1],60)
 assert.equal(vistasPorConjunto[490951148][1],35)
+
+import {mobiliario} from '../../../dist/barranquilla/mobiliario.js'
+// Una palmera y un almendro en la misma celda deben compartir la textura,
+// pero sus troncos leen dos regiones diferentes del atlas.
+const arboleda=mobiliario(red).crear(-13,-5,[],[
+ [-3150,-1085,6,true,cota(-3150,-1085)],[-3148,-1086,7,false,cota(-3148,-1086)]
+])
+const palma=arboleda.getObjectByName('palma'),almendro=arboleda.getObjectByName('arbol')
+assert.equal(palma.material.map,almendro.material.map)
+for(const [arbol,uMin,uMax] of [[palma,.75,.87],[almendro,.88,1]]){
+ const {position,normal,uv}=arbol.geometry.attributes
+ assert.ok(position.count<600)
+ for(const a of [position,normal,uv])assert.ok(a.array.every(Number.isFinite))
+ let corteza=0
+ for(let i=0;i<uv.count;i++)if(uv.getX(i)>.75&&uv.getY(i)<.55){
+  assert.ok(uv.getX(i)>=uMin&&uv.getX(i)<=uMax)
+  corteza++
+ }
+ assert.ok(corteza>=80)
+}
+console.log('Cortezas de palma y almendro separadas en el atlas')
