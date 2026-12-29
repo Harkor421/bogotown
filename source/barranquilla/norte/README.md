@@ -110,9 +110,12 @@ La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las altu
 
 En [el visor](../../../dist/barranquilla/fachadas.html) se puede abrir el detalle de la referencia y elegir un ángulo. Cada enlace abre el sitio que publicó la foto o la galería. No se descargan fotografías al iniciar el juego. Algunas galerías pueden cambiar, requerir sesión o dejar de estar disponibles.
 
-El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) distingue 52 fichas por modelo. Hay 18 con foto del frente, 19 con vistas compartidas del conjunto, 11 con un detalle parcial y cuatro que solo documentan planta, dirección o materiales. Las 85 referencias visuales de esas fichas incluyen galerías y ángulos compartidos. Las categorías miden la evidencia disponible para comparar el exterior. No acreditan que una recreación sea exacta ni que cada vivienda se haya fotografiado.
+El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) contiene 78 fichas de modelos con 127 enlaces, algunos compartidos entre ángulos. Hay 22 fichas con foto del frente, 26 con vistas del conjunto, 14 con un detalle parcial, cinco con datos de planta o dirección, nueve con ejemplos del barrio y dos con perspectivas de proyecto. Seis de los modelos corresponden a ubicaciones fuera del recorte.
 
-- **Con fotos o galerías** incluye referencias compartidas, vistas parciales y tomas frontales.
+En el recorte, las 517 huellas con modelo tienen ficha. Hay 21 con una vista del frente, 275 con foto compartida del conjunto y 27 con vista parcial. Las 194 restantes se documentan con ejemplos del sector (182), perspectivas de proyecto (5) o datos de planta (7). Una vista del conjunto no acredita cada casa ni las caras ocultas de sus edificios.
+
+- **Con foto del sitio o conjunto** incluye referencias compartidas, vistas parciales y tomas frontales.
+- **Sin foto del sitio** agrupa las huellas sin clasificar, las que solo tienen información de planta o dirección y las que tienen ejemplos de la zona o perspectivas comerciales. Se puede filtrar cada tipo por separado.
 - **Foto del frente** limita la selección a las fichas donde se identifica el frente en una vista exterior.
 - **Pistas sin modelo** muestra huellas pendientes con indicios de ubicación. La identificación de una huella puede ser provisional.
 - **CSV** exporta todas las filas del filtro, incluidas las que aún no se han desplegado, con coordenadas, fuente, enlaces al juego y las imágenes, observaciones y número de pisos utilizado en el modelo. Separador de campos de punto y coma y codificación UTF-8.

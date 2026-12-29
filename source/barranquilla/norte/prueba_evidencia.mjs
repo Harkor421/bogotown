@@ -25,6 +25,13 @@ for(const [modelo,r] of Object.entries(modelos)){
  assert.equal(r.fotos.length===0,r.nivel==='planta')
  for(const [t,url] of r.fotos)assert.ok(t&&url.startsWith('https://')&&!/[\\\r\n]/.test(url))
 }
+for(const [id,filtro,real] of [['riomar-lunique','proyecto',false],['villa-santoral','sector',false],['villa-marisol','conjunto',true],['villa-soho-102','frente',true]]){
+ const q={ref:modelos[id]}
+ assert.ok(admite(q,filtro))
+ assert.equal(admite(q,'fotos'),real)
+ assert.equal(admite(q,'sinFoto'),!real)
+}
+assert.ok(admite({},'sinFoto'))
 const anexo=evidencia({id:'osm_-1004_483867075',modelo:'villa-cosecha'})
 assert.equal(anexo.fotos.length,0)
 assert.equal(evidencia({id:'cat_-1004_32378_2',modelo:''}).nivel,'planta')
@@ -37,7 +44,7 @@ casa.ref=evidencia(casa)
 assert.equal(accesoInventario(casa),casa.id)
 assert.equal(accesoInventario({...casa,destino:{}}),'patio_'+casa.id)
 assert.ok(admite(casa,'patio')&&!admite(casa,'revision')&&admite(casa,'fotos'))
-const csv=csvInventario([base,casa,{...casa,nombre:'=2+2',direccion:'Calle "A"',lon:-74.8}],'./')
+const csv=csvInventario([base,casa,{...casa,nombre:'=2+2',direccion:'Calle "A"',lon:"-74.800000"}],'./')
 assert.ok(csv.includes('Casa de la carrera 58')&&csv.includes('lugar=osm_-15004_674278658'))
 assert.ok(csv.includes("'=2+2")&&csv.includes('Calle ""A""')&&csv.includes('"-74.8"'))
 assert.equal(csv.split('\r\n').length,5)

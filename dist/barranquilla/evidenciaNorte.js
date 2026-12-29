@@ -2,6 +2,32 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "villa-skorpio":{"nivel":"planta","nota":"Hay registro por dirección. Falta una foto que muestre la fachada completa.","fuente":"norte/villaFotos","fotos":[]},
+ "villa-altos":{"nivel":"conjunto","nota":"La portería y su inscripción están fotografiadas. Los acabados de cada vivienda se estiman.","fuente":"norte/altosVilla","fotos":[["Entrada y placa","https://www-img-cc.s3.amazonaws.com/inmuebles/images/3192601/___17339335851_plana.jpeg"]]},
+ "villa-107-49e":{"nivel":"sector","nota":"La referencia muestra otra construcción del barrio, de distinta altura.","fuente":"norte/patiosNorte","fotos":[["Ejemplo del barrio","https://cdn2.infocasas.com.uy/repo/img/68dc5457882ed_infocdn__100673-26-30100166jpg.jpg"]]},
+ "villa-castelo":{"nivel":"sector","nota":"Tipología de Villa Santos. Faltan fotos de cada casa de este conjunto.","fuente":"norte/villasPatios","fotos":[["Patio de referencia","https://cdn2.infocasas.com.uy/repo/img/6a1b003e74c64_infocdn__gr896982220211219112304jpeg.jpeg"],["Entrada de la zona","https://www-img-cc.s3.amazonaws.com/inmuebles/images/3162519/__173335240680_plana.jpeg"]]},
+ "villa-santoral":{"nivel":"sector","nota":"Los aleros y balcones se basan en otras viviendas de Villa Santos.","fuente":"norte/villasPatios","fotos":[["Casas de referencia","https://pics.nuroa.com/casa_en_venta_villa_santos_3460001759401740667.jpg"],["Ejemplo de tres niveles","https://pics.nuroa.com/venta_casa_de_tres_niveles_conjunto_residencial_villa_santos_5940000777631814445.jpg"]]},
+ "ghl-barranquilla":{"nivel":"frente","nota":"Esquina, acceso central y voladizo del hotel.","fuente":"norte/VILLA","fotos":[["Vista general","https://res.cloudinary.com/logicaghl/image/upload/v1688588281/home_horizontal_h5_L_Hj_Z2_abbca7c999.jpg"],["Esquina","https://images.trvl-media.com/lodging/3000000/2180000/2179400/2179360/d6cc42a6.jpg"],["Voladizo","https://www.ticati.com/img/hotel/12724515s.jpg"]]},
+ "ghl-collection":{"nivel":"frente","nota":"Paño vertical de piedra y ranura verde de la torre.","fuente":"norte/VILLA","fotos":[["Desde la calle","https://www.cvent.com/venues/es-ES/barranquilla/hotel/hotel-ghl-collection-barranquilla/venue-82d4401d-a297-4b15-abce-6bda7ea86269"],["Entrada","https://eur3.otcdn.com/imglib/hotelphotos/7/8/387/hotel-ghl-collection-barranquilla-20240616205612000800.webp"],["Costado","https://eur3.otcdn.com/imglib/hotelphotos/7/8/387/hotel-ghl-collection-barranquilla-20240616205557082400.webp"]]},
+ "villa-castilla-vieja":{"nivel":"sector","nota":"Vista de Villa Santos publicada en 2012. La foto no permite identificar las doce casas.","fuente":"norte/castillaVieja","fotos":[["Vista del barrio","https://www.elheraldo.co/resizer/v2/FJKZJGEWDZE7TLOONNNJHUOZXA.jpg?auth=4d7736eeb58ccb69d10e1c28c7cbf15ae93b882ae06ce210792bf5ee91579fc4&height=386&quality=70&smart=true&width=760"]]},
+ "aqualina-plaza":{"nivel":"conjunto","nota":"Se distingue el frente de dos niveles y la galería retirada de la calle.","fuente":"norte/VILLA","fotos":[["Galería y locales","https://cdn2.infocasas.com.uy/repo/img/695bd92dd0874_infocdn__13621-1-1767120756jpg.jpg"],["Cruce","https://www.elheraldo.co/local/2018/04/03/chocan-seis-vehiculos-en-la-carrera-51b-con-calle-106/"]]},
+ "villa-petropolis":{"nivel":"sector","nota":"Las cubiertas inclinadas y las puertas de madera proceden de otro predio de Villa Santos.","fuente":"norte/patiosRio","fotos":[["Ejemplo de vivienda","https://cdn2.infocasas.com.uy/repo/img/68f147ee803ae_infocdn__gr89698620251007022159jpeg.jpeg"]]},
+ "villa-rincon-parque":{"nivel":"sector","nota":"Foto de otra vivienda con alero plano, reja blanca y acceso remetido.","fuente":"norte/patiosRio","fotos":[["Ejemplo del barrio","https://cdn2.infocasas.com.uy/repo/img/69875cd4c1c02_infocdn__107360-1-1770241149-16jpg.jpg"]]},
+ "riomar-vivace":{"nivel":"conjunto","nota":"La galería del conjunto muestra las dos torres y el ingreso.","fuente":"norte/RIOMAR","fotos":[["Fachada del constructor","https://arquitecturayconcreto.com/blog/nuestros-proyectos/los-mejores-proyectos-inmobiliarios-en-el-caribe/"],["Fotos y plantas","https://www.multihomeseuropa.com/proyectos/vivace"]]},
+ "riomar-lunique":{"nivel":"proyecto","nota":"La propuesta comercial permite estudiar las cuatro torres. Faltan fotografías del edificio construido.","fuente":"norte/RIOMAR","fotos":[["Perspectivas del proyecto","https://arquitecturayconcreto.com/proyectos/caribe/lunique-apartamentos/"]]},
+ "riomar-american-golf":{"nivel":"frente","nota":"Se distinguen la marquesina en arco y los balcones del hotel.","fuente":"norte/RIOMAR","fotos":[["Galería del hotel","https://www.hotelamericangolf.com/galeria.html"],["Entrada","https://www.centraldereservas.com/hoteles/colombia/atlantico/barranquilla/hotel-american-golf"]]},
+ "riomar-wynwood":{"nivel":"proyecto","nota":"Lámina comercial del proyecto. Falta contrastar la ejecución actual.","fuente":"norte/rioDos","fotos":[["Lámina comercial","https://cdn2.infocasas.com.uy/repo/img/67649531bd2da_infocdn__7869ccf8-76bf-446f-87e0-8b5c57c23600.jpeg"]]},
+ "riomar-duville":{"nivel":"conjunto","nota":"Vista de las tres torres y la iluminación de la portada.","fuente":"norte/RIOMAR","fotos":[["Vista de día","https://arquitecturayconcreto.com/blog/nuestros-proyectos/apartamentos-para-entrega-inmediata-en-el-caribe/"],["Acceso nocturno","https://arquitecturayconcreto.com/blog/nuestros-proyectos/conoce-nuestros-proyectos-de-vivienda-en-barranquilla/"]]},
+ "riomar-sol-64b":{"nivel":"detalle","nota":"Las tomas interiores permiten comprobar los marcos y la división del vidrio. El alzado exterior es estimado.","fuente":"norte/rioResidencias","fotos":[["Ventanal desde la sala","https://cdn2.infocasas.com.uy/repo/img/69ea9ebc2bfb1_infocdn__yjow7mrpvmunk7an9slknkmghihxhjj33tp1ptobjpg.jpg"],["Cocina","https://cdn2.infocasas.com.uy/repo/img/69ea9ebe1dae6_infocdn__7it5kkadqsfsn1xf6linozbtcia5bqxikxfemyl2jpg.jpg"]]},
+ "riomar-64c-91a":{"nivel":"sector","nota":"La referencia corresponde a una casa de Altos de Riomar. Falta identificar la esquina en una foto.","fuente":"norte/rioResidencias","fotos":[["Vivienda del barrio","https://cdn2.infocasas.com.uy/repo/img/6930fd92d6e20_infocdn__gr713252020251029125410jpeg.jpeg"]]},
+ "buena-palm-avenue":{"nivel":"conjunto","nota":"La foto exterior publicada por la UIS está en la página 23.","fuente":"norte/palmAvenue","fotos":[["Torres · PDF","https://noesis.uis.edu.co/server/api/core/bitstreams/51f7c9f1-c240-4e0f-a757-841b69a24a0f/content#page=23"]]},
+ "torres-atlantico":{"nivel":"conjunto","nota":"Las torres comparten el frente sobre el centro comercial.","fuente":"norte/TORRES_PLAZA","fotos":[["Hotel","https://www.ihg.com/crowneplaza/hotels/us/es/barranquilla/baqbc/hoteldetail"],["Vista de calle","https://unsplash.com/photos/a-couple-of-tall-buildings-sitting-next-to-each-other-436k95cDITk"],["Fachada","https://doctorpuello.com/"]]},
+ "buena-balcones":{"nivel":"conjunto","nota":"Los dos cuerpos de ladrillo y las franjas entre montantes se aprecian en la misma imagen.","fuente":"norte/buenaFotos","fotos":[["Torres","https://images.wasi.co/inmuebles/b_balcones_del_parque_apartament_1755468720-9139_3753.jpeg"]]},
+ "buena-alameda":{"nivel":"detalle","nota":"Cuerpo de ocho niveles. La referencia incluye la entrada de Alameda Campestre.","fuente":"norte/buenaFotos","fotos":[["Vista del conjunto","https://caracoltv.brightspotcdn.com/dims4/default/c7d25b9/2147483647/strip/true/crop/1280x720%2B0%2B0/resize/1280x720%21/format/webp/quality/75/?url=https%3A%2F%2Fcaracol-brightspot.s3.us-west-2.amazonaws.com%2F88%2F22%2Fc14c1efb44d5b0d29aaa9cee2e75%2Fconjunto-con-fraudes-de-energia.jpg"]]},
+ "buena-reserva":{"nivel":"sector","nota":"Las imágenes son de casas de La Castellana. No acreditan la fachada de cada casa de la Reserva.","fuente":"norte/buenaFotos","fotos":[["Ejemplo de La Castellana","https://cdn2.infocasas.com.uy/repo/img/68682e3683342_infocdn__1307-1-1751657795jpg.jpg"],["Vista del pasaje","https://cdn2.infocasas.com.uy/repo/img/687803efe7f95_infocdn__7011-1-1746460319-59jpg.jpg"]]},
+ "buena-la-castellana":{"nivel":"sector","nota":"La vivienda muestra arcos de borde blanco y aleros de teja. La asignación de los detalles a cada casa es estimada.","fuente":"norte/laCastellana","fotos":[["Patio de referencia","https://mchaileh.com/wp-content/uploads/2026/10/12930_1_1790948395-1.jpg"],["Ventanal","https://mchaileh.com/wp-content/uploads/2026/10/12930_13_1790948401.jpg"]]},
+ "buena-santillana":{"nivel":"detalle","nota":"La ficha de la torre 2 permite comparar la zona de piscina. Las caras ocultas se interpretan con ayuda de planos.","fuente":"norte/patiosNorte","fotos":[["Torre 2 · PDF","https://img1.wsimg.com/blobby/go/17ebe00b-f11c-48cd-b816-fd57c33b7a36/APTO%20SANTILLANA%201505%20T2%20FICHA%2028072020.pdf"]]},
+ "plaza-del-parque":{"nivel":"frente","nota":"Acceso y volumen del centro comercial desde el bulevar.","fuente":"norte/PLAZA","fotos":[["Desde el bulevar","https://agendacolombia.com/barranquilla/los-mejores-centros-comerciales-en-barranquilla/"],["Galería del constructor","https://coningenio.co/projectos/plaza-del-parque-barranquilla/"],["Entrada","https://x.com/Laucamkilla/status/1604094682320994304"]]},
  "ipanema":{"nivel":"conjunto","nota":"La foto de la casa 5 muestra la placa. Las demás puertas se interpretan por hilera.","fuente":"miramar/IPANEMA","fotos":[["Reja y caseta","https://cdn2.infocasas.com.uy/repo/img/67aa4b3550685_infocdn__zqtgwjlt53tlds5au2u3zfnsny7anhza0lgyzoi4jpg.jpg"],["Pasaje","https://cdn2.infocasas.com.uy/repo/img/6aa16d82d48ba_infocdn__1256-24-1788963827jpg.jpg"],["Casa 5","https://cdn2.infocasas.com.uy/repo/img/6aa16d7de2564_infocdn__1256-1-1788963814jpg.jpg"],["Jardinera","https://cdn2.infocasas.com.uy/repo/img/6aac31b0330d3_infocdn__d9c29b90-30f3-4b88-ba18-925adea34d43.jpeg"],["Frente","https://cdn2.infocasas.com.uy/repo/img/67aa4b3045707_infocdn__0qgbmtesp255r1yjhrlp67mb7zwtiozunie6qo5qjpg.jpg"]]},
  "villa-marisol":{"nivel":"conjunto","nota":"Las imágenes permiten reconocer los dos patios. La correspondencia de cada puerta con su número es parcial.","fuente":"miramar/VILLA_MARISOL","fotos":[["Portería","https://cdn2.infocasas.com.uy/repo/img/6ab1e4ab458eb_infocdn__gr1155965020260714112242jpeg.jpeg"],["Garajes","https://cdn2.infocasas.com.uy/repo/img/6ab1e4bde4db5_infocdn__gr1155965120260714112243jpeg.jpeg"],["Bajo la losa","https://cdn2.infocasas.com.uy/repo/img/6ab1e4b7a1f9b_infocdn__gr1155963120260714112226jpeg.jpeg"],["Costado","https://cdn2.infocasas.com.uy/repo/img/6a7947217fca9_infocdn__5393-17-1721928391jpg.jpg"],["Pasaje","https://cdn2.infocasas.com.uy/repo/img/6b2056c3a28a4_infocdn__gr896982320250203101432jpeg.jpeg"],["Marquesinas","https://cdn2.infocasas.com.uy/repo/img/6aeb85f7896fd_infocdn__originaljpg.jpg"],["Vivienda","https://cdn2.infocasas.com.uy/repo/img/6ab1e4aa3600d_infocdn__gr1155963720260714112231jpeg.jpeg"]]},
  "villa-zaky":{"nivel":"frente","nota":"La imagen de calle muestra el acceso elevado y los antepechos claros.","fuente":"norte/villa47","fotos":[["Fachada","https://lh5.googleusercontent.com/p/AF1QipMuj1sRZemaLZx_HuB9afHPKjDMFKgw0XqQ88T8=w640-k-no"],["Otro extremo","https://lh5.googleusercontent.com/p/AF1QipNJcHhg3vxh7o0LPXipW3p4MgqAUkN-XB5tcSyw=w144-h144-k-no-p"],["Piscina","https://lh5.googleusercontent.com/p/AF1QipNbjzUqbHsPPoblQ7hn1U6a2MyHaY48xGckjpGL=w144-h144-k-no-p"]]},
@@ -78,7 +104,7 @@ anotar(["o677161647","o677161648","o683448794"],{"nombre":"La Castellana · Anex
 anotar(["o1366735820","o682947246"],{"nombre":"Palm Avenue · Anexo","dir":"Calle 99 #56-41","nota":"Las fotografías de las torres dejan pendiente esta pieza baja.","fotos":[],"nivel":"planta","ficha":"https://www.openstreetmap.org/way/1366735822"})
 anotar(["o677169765"],{"nombre":"Vizcaya · Anexo","dir":"Carrera 52 #98-187","nota":"Junto a las piscinas. La fotografía de la entrada no cubre esta zona.","fotos":[],"nivel":"planta","ficha":"https://www.openstreetmap.org/way/1244655626"})
 
-const tipos={conjunto:'Vista del conjunto',frente:'Foto del frente',detalle:'Vista parcial',planta:'Sin foto individual'}
+const tipos={sector:'Ejemplo del barrio',proyecto:'Perspectiva del proyecto',conjunto:'Vista del conjunto',frente:'Foto del frente',detalle:'Vista parcial',planta:'Sin foto individual'}
 export const etiquetaFoto=r=>r?tipos[r.nivel]:'Sin clasificar'
 export function evidencia(q){
  const [tipo,,id]=q.id.split('_')
@@ -89,8 +115,10 @@ export function evidencia(q){
 export function admite(q,filtro){
  switch(filtro){
   case '':return true
-  case 'fotos':return !!q.ref?.fotos.length
-  case 'frente':return q.ref?.nivel==='frente'
+  case 'fotos':return !!q.ref?.fotos.length&&!['sector','proyecto'].includes(q.ref.nivel)
+  case 'sinFoto':return !admite(q,'fotos')
+  case 'sector':case 'proyecto':case 'conjunto':case 'detalle':case 'planta':
+  case 'frente':return q.ref?.nivel===filtro
   case 'revision':return !!q.ref&&!q.modelo
   case 'patio':return q.patio
   case 'relieve':return q.automatico
@@ -99,6 +127,9 @@ export function admite(q,filtro){
 }
 export function accesoInventario(q){
  return q.destino?.plantasFijas?q.id:q.patio?'patio_'+q.id:q.modelo||q.id
+}
+function coordenada(valor){
+ return typeof valor==='string'&&/^-?\d+(\.\d+)?$/.test(valor)?Number(valor):valor
 }
 function campo(valor){
  let s=String(valor??'')
@@ -110,7 +141,7 @@ export function csvInventario(filas,raiz){
  const lineas=[encabezados]
  for(const q of filas){
   const r=q.ref
-  lineas.push([q.id,q.barrio,q.nombre||r?.nombre,r?.dir||q.direccion,q.lat,q.lon,q.pisos||'',q.alto,
+  lineas.push([q.id,q.barrio,q.nombre||r?.nombre,r?.dir||q.direccion,coordenada(q.lat),coordenada(q.lon),q.pisos||'',q.alto,
    q.modelo,etiquetaFoto(r),r?.nota||q.destino?.alcance,r?.ficha||q.destino?.fuente,
    r?.fotos.map(([titulo,url])=>titulo+' · '+url).join(' | '),
    raiz+'index.html?idioma=es&lugar='+encodeURIComponent(accesoInventario(q)),q.enlace])

@@ -8,7 +8,7 @@ export function pasajes48(){
   fuente:ficha([194015453,11071758,191959150,194015453][i]),
   alcance:'Fotos del conjunto · Detalles de algunas casas estimados'}))
  const ipanema=visitasIpanema.map((id,i)=>({...vistaIpanema(id),
-  fuente:ficha([191996489,194229985,191996489,194264448][i]),
+  fuente:ficha([191996489,194229985,194229985,191996489][i]),
   alcance:'Fotos de la entrada y el pasaje · Detalles estimados'}))
  Object.assign(marisol[0],{residenciaPropia:1244655650,plantasFijas:[1244655652,1244655651,751892513,751892512]})
  ipanema[0].plantasFijas=[674278658,674278660]

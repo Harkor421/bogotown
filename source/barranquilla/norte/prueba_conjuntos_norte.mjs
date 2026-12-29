@@ -1,3 +1,4 @@
+import {evidencia} from '../../../dist/barranquilla/evidenciaNorte.js'
 // Prueba de la capa de conjuntos y parques con las mallas reales y el terreno activado.
 // No se abre un navegador. El lienzo solo permite generar atlas y rótulos en memoria.
 import assert from 'node:assert/strict'
@@ -154,6 +155,7 @@ console.log('Casas candidatas por tipología',distribucion)
 assert.ok(rio.length>250)
 const inv=inventarioNorte(red)
 const conModelo=inv.filter(b=>b.modelo)
+for(const q of conModelo)assert.ok(evidencia(q)?.nota,q.id+' · falta la ficha de referencia')
 console.log('Inventario',inv.length,'huellas, de ellas',conModelo.length,'con modelo y',
  conModelo.filter(b=>red.norte.get(b.modelo)?.alcance||!red.norte.get(b.modelo)?.fuente).length,'con referencia parcial')
 
