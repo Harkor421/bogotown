@@ -1,3 +1,4 @@
+import {recintoCasas,dibujarRecinto} from './recintosNorte.js'
 // Dos predios de la carrera 59. El nivel sector del conjunto impide
 // confundir sus acabados aproximados con fotos de las doce viviendas.
 const {PI,cos,sin}=Math
@@ -33,8 +34,12 @@ const hileras=[
  [[-2307.8,-1854.8],[-2305.2,-1861.4],[-2302.7,-1868.2],[-2300.1,-1874.8]]
 ]
 const eje=-.359
+const patio59=recintoCasas(-590094138,[-2325.3,-1868.4,eje],[-26.83,27.614,-20.086,16.818],
+ [[-10.204,3.79],[10.619,3.79]],
+ [[-10.204,16.818,-10.204,-15.544],[10.619,16.818,10.619,-15.544]])
 
 function casas(d){
+ dibujarRecinto(d,patio59.recinto)
  const {c,ventana,seto}=piezas(d)
  for(let i=0;i<hileras.length;i++){
   const s=i===2?-1:1
@@ -156,7 +161,7 @@ function bombonier(d){
 }
 
 export const rioConjuntos=[
- {id:'riomar-altos-59',pisosJuego:2,alturaJuego:6.24,n:'Conjunto Residencial Altos de Riomar',dir:'Carrera 59 #94-138 · Altos de Riomar',
+ {id:'riomar-altos-59',...patio59,pisosJuego:2,alturaJuego:6.24,n:'Conjunto Residencial Altos de Riomar',dir:'Carrera 59 #94-138 · Altos de Riomar',
   x:-2323.534,z:-1842.153,a:-.023351,elevacion:-.124,radio:123,
   ocultar:hileras.flat(),dibujar:casas,alcance:'Doce plantas localizadas. Altura inferida por área. Fachadas y jardines según fotos del sector, sin verificar casa a casa',
   edificio:{x:-2325.3,z:-1868.4,h:6.24,ancho:52.19,encuadre:.561,nombre:'Conjunto Residencial Altos de Riomar'},

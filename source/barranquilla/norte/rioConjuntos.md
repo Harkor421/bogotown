@@ -47,3 +47,9 @@ Destino `riomar-bombonier` · carrera 59 #94-82 · [`osm_-9008_674610325`](https
 | [Waze, Edificio Bombonier](https://www.waze.com/es-419/live-map/directions?from=place.w.186908782.1868956750.21744954) · [foto del acceso](https://venue-image.waze.com/thumbs/thumb100_39799b6e-b8cc-4d24-9c6b-0ea4d93ee74d) | Gradas de acceso, franjas verdes, jardineras y solado rojizo hacia la calle |
 
 La planta tiene unos 13 m de frente por 28 m de fondo y su eje se desvía unos 4,7° de la perpendicular a la calle. La foto de 100 píxeles de ancho se limita al acceso. El color, la anchura de la escalera, el reparto de ventanas y los balcones superiores son estimaciones pendientes de una vista frontal completa. Se mantiene separada la planta vecina de Byblos 59.
+
+## Recorrido de las doce casas
+
+Los tres grupos de plantas ahora pertenecen a un único recinto de juego. Su identificador local es negativo para distinguirlo de los contornos de OpenStreetMap. El perímetro estimado deja una separación respecto a los vecinos y a la carrera 59. No constituye un deslinde catastral. Se dibujó una reja baja con dos pasos alineados con los senderos del modelo y un cierre en los costados. Estos elementos son interpretaciones del espacio libre. Las fotos del acceso real y de cada casa siguen pendientes.
+
+Los dos corredores peatonales entre las hileras permiten elegir una casa y mirarla desde su propio pasillo. No forman parte de la ruta de carros. Cada encuadre se calcula contra la planta y la geometría detallada de la vivienda, con el terreno instalado. No se asigna numeración interna. Se conserva la cámara de la carrera 59 para la vista exterior.

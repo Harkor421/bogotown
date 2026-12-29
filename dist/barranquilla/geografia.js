@@ -6,7 +6,7 @@ import {prepararIpanema} from './ipanema.js'
 import {perfilBuro51} from './rioCalle.js'
 import {prepararMovilidad} from './movilidad.js'
 import {prepararTransito} from './transito.js'
-import {prepararNorte} from './norte.js'
+import {agruparViviendas,prepararNorte} from './norte.js'
 import {prepararSectores} from './sectores.js'
 import {clasificarRestricciones,paraAuto,paraPeaton} from './restricciones.js'
 import {prepararPorteria} from './porteriaFirenze.js'
@@ -460,6 +460,7 @@ export async function cargar(avance){
   m.sucursalesCalle=red.sucursalesCalle
   m.numeros=red.numeros;m.censo=red.censo;m.nucleo=nucleo;m.patios=patios;m.pisosMargen=pisosMargen;m.pisosAltos=pisosAltos;m.cuerpos=cuerpos
  }
+ agruparViviendas(red)
  prepararSectores(red,await archivo('sectores'))
  prepararNorte(red,lotes)
  prepararTransito(red)

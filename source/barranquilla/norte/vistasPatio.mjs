@@ -37,7 +37,7 @@ const decimal=x=>Math.round(x*100)/100
 const nombres=new Set([
  'buena-vizcaya','buena-alameda-casas','villa-altos','buena-la-castellana',
  'villa-quintas-bellavista','villa-santoral','villa-castelo','riomar-encanto',
- 'villa-petropolis','villa-rincon-parque','buena-reserva'
+ 'villa-petropolis','villa-rincon-parque','buena-reserva','riomar-altos-59','riomar-cayenas-96'
 ])
 const piezas=new Map(),ocupacion=new Map()
 for(const [k,m] of red.manzanas){
@@ -58,6 +58,16 @@ for(const [k,m] of red.manzanas){
 // dentro del ancho registrado de la vía, sin añadir atajos sobre jardines o garajes.
 function muestras(r){
  const puntos=[],otras=ocupacion.get(r)
+ // Cuando solo se conocen las hileras se recorre el eje pavimentado
+ // dibujado en el modelo. Es una senda estimada fuera del grafo vial.
+ for(const [x,z,X,Z] of r.paseos||[]){
+  const n=Math.ceil(hypot(X-x,Z-z)/.61)
+  for(let j=0;j<=n;j++){
+   const u=decimal(x+(X-x)*j/n),v=decimal(z+(Z-z)*j/n)
+   if(red.sectores.en(u,v)!==r||red.sectores.bloqueo(u,v,.6,0,'pie'))continue
+   if(!otras.some(b=>ocupa(b.huella,u,v,.89)))puntos.push({x:u,z:v})
+  }
+ }
  for(const s of red.segmentos){
   if(!s.privado||s.soloBus||!s.l||!ocupa(r.contorno,(s.a.x+s.b.x)*.5,(s.a.z+s.b.z)*.5,0))continue
   const n=Math.ceil(s.l/1.25)
@@ -87,7 +97,8 @@ function posicion(b,r,puntos,mallas){
  const opciones=[]
  // La última casa de la hilera se asoma a una curva estrecha del tramo
  // privado. El control de colisión y el rayo siguen siendo obligatorios.
- const distanciaMinima=b.osm===675166472?2.01:2.56
+ // El andén de Las Cayenas deja 2,5 m hasta los antejardines.
+ const distanciaMinima=r.residencia===-960059056?1.86:b.osm===675166472?2.01:2.56
  const normal=mallas.rumbo.find(([x,z])=>hypot(b.x-x,b.z-z)<.24)?.[2]
  for(const {x,z} of puntos){
   const dx=b.x-x,dz=b.z-z,l=hypot(dx,dz)
@@ -112,7 +123,7 @@ function posicion(b,r,puntos,mallas){
   }
   if(!libre)continue
   const ojo=new T.Vector3(x,cota(x,z)+1.65,z)
-  const altura=r.residencia===677562759?3.81:min(3.88,max(1.85,b.h*.42))
+  const altura=r.residencia===677562759?3.81:min(3.88,max(1.85,(r.interiorPeatonal?r.edificio.h:b.h)*.42))
   const angulo=max(.03,min(.47,atan2(cota(b.x,b.z)+altura-ojo.y,d)))
   const rayo=new T.Raycaster(ojo,new T.Vector3(ux,Math.tan(angulo),uz).normalize(),.06,l+1)
   const hit=rayo.intersectObjects(mallas.piezas,false)[0]

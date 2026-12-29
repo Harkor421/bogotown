@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-casa-85-25':1,'riomar-soho-53':1,'riomar-cayenas-96':18,
  'riomar-marques':2,'riomar-altos-59':12,'riomar-bombonier':1,'villa-park-tribuna':1,'villa-recta-gris':1,'villa-recta-ventana':1,'villa-curva-49d':1,'villa-obra-49d':1,'riomar-verde-59b':1,
  'riomar-caribe-59b':1,'riomar-portarossa':1,'riomar-plaza-94':1,'villa-pista-patio':1,'villa-pista-blanca':1,'villa-pista-ocre':1,
  'riomar-trivento':1,'riomar-carolina-59b':1,'villa-alpha':1,
@@ -230,3 +231,33 @@ for(const [arbol,uMin,uMax] of [[palma,.75,.87],[almendro,.88,1]]){
  assert.ok(corteza>=80)
 }
 console.log('Cortezas de palma y almendro separadas en el atlas')
+
+function comprobarRecinto(id,cantidad){
+ const q=red.norte.get(id),r=red.residencias.get('residencia-'+q.residenciaPropia)
+ assert.ok(r.interiorPeatonal&&r.limiteEstimado)
+ assert.equal(q.ocultar.length,cantidad)
+ assert.equal(vistasPorConjunto[r.residencia][1],cantidad)
+ for(const [x,z] of q.ocultar)assert.equal(red.sectores.en(x,z),r,id)
+ // Probar todo el eje del paseo y no solo los puntos de aparición.
+ for(const [x,z,X,Z] of r.paseos){
+  const n=Math.ceil(Math.hypot(X-x,Z-z)*4)
+  for(let j=1;j<n;j++){
+   const u=x+(X-x)*j/n,v=z+(Z-z)*j/n
+   assert.equal(red.sectores.en(u,v),r,id+' · pasillo fuera de la manzana')
+   assert.ok(!red.sectores.bloqueo(u,v,.51,0,'pie'),id+' · paso obstruido')
+   assert.ok(red.sectores.bloqueo(u,v,.51,0,'auto'),id+' · se permite el tráfico sobre la senda')
+  }
+ }
+ for(const s of red.segmentos){
+  const a=s.a
+  if(Math.hypot(a.x-q.x,a.z-q.z)>s.l+128)continue
+  for(let l=0;l<s.l;l+=.4){
+   const x=a.x+l*s.dx,z=a.z+l*s.dz
+   assert.ok(!ocupa(r.contorno,x,z,s.an/2),id+' · calle dentro del recinto '+s.id)
+   if(s.clase&&!s.privado&&Math.hypot(x-q.x,z-q.z)<16)
+    assert.ok(!red.sectores.bloqueo(x,z,.83,0,'auto'),id+' · calle pública cerrada')
+  }
+ }
+}
+comprobarRecinto('riomar-altos-59',12)
+comprobarRecinto('riomar-cayenas-96',18)

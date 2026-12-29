@@ -273,6 +273,7 @@ export function prepararSectores(red,datos){
   if(bordes)for(const b of bordes)if(y<b.h&&distancia(x,z,b.x,b.z,b.X,b.Z)<(r+.11)**2)return true
   if(tipo&&tipo!=='pie'&&tipo!=='bici'&&y<1.1){
    if(publica(red,x,z,.36))return false
+   if(en(x,z)?.interiorPeatonal)return true
    const q=en(x,z,true)
    if(q)return true
    for(const s of red.calles.get(k)||[])if(s.privado&&!s.soloBus&&s.barrera&&distancia(x,z,s.a.x,s.a.z,s.b.x,s.b.z)<(max(1,s.an*.5)+.25)**2)return true
