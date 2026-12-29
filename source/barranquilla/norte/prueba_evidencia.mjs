@@ -32,6 +32,13 @@ for(const [id,filtro,real] of [['riomar-lunique','proyecto',false],['villa-santo
  assert.equal(admite(q,'sinFoto'),!real)
 }
 assert.ok(admite({},'sinFoto'))
+const entrada=evidencia({id:'osm_-1004_706183746',modelo:'buena-alameda-entrada'})
+assert.ok(entrada.fotos.some(([,url])=>url.includes('caracoltv.brightspotcdn.com')))
+assert.equal(modelos['buena-alameda-casas'].nivel,'proyecto')
+for(const ficha of [entrada,modelos['buena-alameda-casas']])
+ assert.ok(!ficha.fotos.some(([,url])=>url.endsWith('/9285013')))
+assert.equal(evidencia({id:'osm_-1004_682830839',modelo:'buena-bonavista-salon'}).nivel,'proyecto')
+assert.equal(evidencia({id:'cat_-1004_288809_1',modelo:''}).nivel,'planta')
 const anexo=evidencia({id:'osm_-1004_483867075',modelo:'villa-cosecha'})
 assert.equal(anexo.fotos.length,0)
 assert.equal(evidencia({id:'cat_-1004_32378_2',modelo:''}).nivel,'planta')

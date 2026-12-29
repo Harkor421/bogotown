@@ -120,7 +120,7 @@ El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) reúne
 
 ### Seguimiento por huella
 
-Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rioVillas.md), [Los Alcatraces, Villa Sofía y Bahamas](alamedaCasas.md) y los [pabellones de Buenavista](buenaEste.md). Las diez huellas que aún no tienen modelo en Buenavista corresponden a los pabellones de la zona compartida, Santillana, Alameda, La Castellana, Palm Avenue y Vizcaya. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
+Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rioVillas.md), [Los Alcatraces, Villa Sofía y Bahamas](alamedaCasas.md) y los [pabellones de Buenavista](buenaEste.md). Las nueve huellas que aún no tienen modelo en Buenavista corresponden a los pabellones de la zona compartida, Santillana, Alameda, La Castellana, Palm Avenue y Vizcaya. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
 
 | Sector | Identificadores de huella | Falta comprobar |
 | --- | --- | --- |
@@ -128,7 +128,7 @@ Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rio
 | Altos de Riomar | 674643101 | [Forest 59](https://construiza.com/gal_forest/index.html). Hay [17 pisos registrados](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51). Se usaron las vistas del acceso y de obra. El acabado de los pisos superiores se estima. |
 | Villa Santos | 751615045, 751615046, 751625243, 751625244, 751607561, 751607562 | [Los Alcatraces](https://edirectorio.net/empresa/conjunto-residencial-los-alcatraces), [Villa Sofía](https://valortotal.com.co/edificio/barranquilla/conjunto-villa-sofia) y [Bahamas](https://www.openstreetmap.org/way/814815362). Faltan fotos propias. La [dirección de Villa Sofía](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/09/res-0122-2010.pdf#page=2) requiere cotejar el acceso entre las calles 98B y 98C. |
 | Buenavista | 682830838, 682826417, 682947249, 682947248, 706183746 | Pabellones y accesos de Brizo, Altos de Bonavista, Santillana y Alameda Campestre. Faltan vistas de los costados y los fondos de los accesos. |
-| Buenavista | 682830839, Catastro 288809, Catastro 32378, 679345398 | Anexos en el perímetro compartido, la cancha de Santillana y el cuerpo en L de Alameda Campestre. |
+| Buenavista | Catastro 288809, Catastro 32378, 679345398 | Anexos en el perímetro compartido, la cancha de Santillana y el cuerpo en L de Alameda Campestre. |
 | Buenavista | 677168962, 677168963, 677168964, 677161647, 677161648, 683448794 | Los tres primeros corresponden a anexos ya modelados de [Reserva de San Bernardo](reservaSanBernardo.md). Falta la validación individual. Los restantes son de La Castellana. |
 | Buenavista | 1366735820, 682947246, 677169765 | Anexos de Palm Avenue y Vizcaya próximos a la cancha y las piscinas. |
 
@@ -161,3 +161,7 @@ El material de la piscina actúa sobre los cuatro vasos de [Buenavista](buenaPat
 Se añadieron [Fénix en la carrera 51](villaFenix.md) y las vistas de [Dinamarca, Inurbanas y Alhambra](rioBalcones.md) y se revisó la posición de [Baskonia Lofts](villaCincuenta.md) con la numeración de la acera y las fotos del edificio.
 
 El visor consulta la [numeración distrital incluida en el proyecto](../direcciones/NUMERACION.md) y proyecta el punto desde su misma vía. La primera cara debe tener al menos 3,1 m, verse de frente y quedar a menos de nueve metros hacia el fondo o cuatro metros y medio hacia la vía. Se excluyen puntos repetidos, esquinas, marcas con más de una candidata cercana y edificios que ya tienen una dirección o un modelo. El filtro **Puntos cercanos de Catastro** permite mirar desde la vía e iniciar la comparación. La hipótesis de placa se mantiene en columnas independientes del CSV. La distancia indica la separación sobre la línea de visión entre el punto de nomenclatura y el borde de la huella.
+
+## Numeración y accesos del norte
+
+La [galería de Villa Santos](villaPlacas.md) contrasta dos placas con las entradas y patios fotografiados. En [Riomar](rioNegocios.md) se sitúan L’Angolo 59, E57 y Soho 84 por su posición en cada cuadra. La [planta de Altos de Bonavista](buenaAnexos.md) ubica el salón 682830839. En [Alameda Campestre](conjuntos99.md) las 60 viviendas se clasifican por el folleto y la portería mantiene su [propia referencia fotográfica](buenaEste.md).
