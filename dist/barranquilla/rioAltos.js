@@ -312,7 +312,78 @@ const frenteCaribe=(()=>{
  const X=-1957.9-2.5*cos(a)+10*sin(a),Z=-1728.2+2.5*sin(a)+10*cos(a)
  return {x,z,a:Math.atan2(X-x,z-Z),elevacion:-.206}
 })()
+
+function esquinaVerde(d){
+ const X=-2010.3,Z=-1776.5,A=-.782
+ const {c,vano,seto}=piezas(d)
+ const verde=0x709f91,canto=0x649383,oscuro=0x384442,patio=0xefece5
+ const punto=(u,v)=>[X+u*cos(A)+v*sin(A),Z+v*cos(A)-u*sin(A)]
+ const y0=(u,v)=>cota(...punto(u,v))-cota(X,Z)
+ d.orientar(X,Z,A)
+ // Entre el marco verde de la esquina y el muro blanco del fondo se
+ // alcanzan a ver la reja y los vanos de ventilación sobre el antepecho.
+ c(-.36,5.584,-.32,11.816,13.232,8.792,patio)
+ for(let j=0;j<4;j++){
+  const y=.36+j*2.937
+  c(0,y,0,12.651,.298,9.574,canto)
+  c(4.196,y+1.452,3.617,4.203,2.416,2.294,verde)
+  c(4.217,y+2.729,3.591,4.174,.252,2.351,gris)
+  c(5.881,y+1.591,1.936,.084,2.778,1.013,oscuro)
+  c(6.046,y+1.449,-1.417,.278,2.411,5.473,patio)
+  c(5.866,y+1.426,-4.42,.821,2.717,.545,verde)
+  for(const v of [-3.271,.694])c(5.846,y+1.495,v,.841,2.753,.199,marfil)
+  c(6.183,y+1.878,-.81,.068,.556,1.748,ventana)
+  c(6.183,y+1.878,-2.356,.068,.556,.951,ventana)
+  c(6.224,y+1.185,-1.202,.097,1.176,4.253,nieve)
+  c(6.186,y+2.533,-1.362,.21,.647,4.406,patio)
+  if(d.detalle){
+   for(let k=0;k<8;k++)c(6.269,y+1.44,1.429+k*.133,.033,2.803,.027,oscuro)
+   for(const h of [.481,1.777,2.543])c(6.271,y+h,1.926,.043,.039,1.042,oscuro)
+   for(const z of [-1.628,-1.05,-.47,.089])c(6.237,y+1.88,z,.06,.558,.047,aluminio)
+   c(6.233,y+1.549,-1.192,.132,.071,4.288,cal)
+  }
+  // El lado de la calle queda oculto en parte por las copas de los árboles.
+  for(const [u,w] of [[-4.713,2.664],[-.385,4.085]]){
+   if(!j&&u> -1)continue
+   vano(u,y+1.421,4.12,w,2.153,3,ventana,nieve)
+   c(u,y+.583,4.69,w+.052,.938,.188,verde)
+   c(u,y+1.067,4.692,w+.111,.041,.206,cal)
+   for(const lado of [-1,1])c(u+lado*(w*.5+.023),y+1.486,4.382,.161,2.861,.694,verde)
+  }
+  c(-2.717,y+1.441,4.136,.851,2.313,.124,gris)
+  for(const u of [-4.638,-1.321,2.414])c(u,y+1.481,-4.753,2.268,1.27,.123,ventana)
+  for(const z of [-2.577,1.588])c(-6.293,y+1.576,z,.078,1.62,2.561,ventana)
+ }
+ c(0,12.192,.004,12.758,.378,9.611,canto)
+ c(0,12.396,.004,12.816,.06,9.629,verde)
+ // Unidad de aire sobre soportes en la primera franja que se ve en la foto.
+ c(6.544,4.824,2.747,.513,.732,1.067,cal)
+ if(d.detalle){
+  for(let j=0;j<13;j++)c(6.808,4.826,2.435+j*.058,.038,.532,.026,gris)
+  for(const z of [2.434,3.054])c(6.525,4.43,z,.62,.075,.069,gris)
+  d.viga(6.355,5.14,2.33,6.354,5.683,2.27,.029,marfil)
+ }
+ vano(-.609,1.699,4.157,2.838,2.436,3,ventana,gris)
+ c(-.609,2.955,5.215,3.746,.196,2.568,verde)
+ d.adoquin(-.584,7.875,2.538,6.534,0xc4b6a1)
+ for(const [u,w] of [[-4.265,4.738],[3.561,5.621]]){
+  const y=y0(u,9.548)
+  c(u,y+.104,9.548,w,.881,.268,patio)
+  for(const h of [.596,1.904])c(u,y+h,9.547,w,.054,.062,oscuro)
+  if(d.detalle)for(let i=0;i<35;i++)c(u+w*((i+.5)/35-.5),y+1.278,9.546,.034,1.568,.034,oscuro)
+  seto(u,y+.672,9.241,w-.082,0)
+ }
+ d.orientar()
+ d.arbol(...punto(-4.436,7.788),5.518,'arbol')
+}
+
 export const rioAltos=[
+ {id:'riomar-verde-59b',pisosJuego:4,n:'Esquina verde junto a Trivento',dir:'Carrera 59B · Altos de Riomar',
+  x:-2007.385,z:-1755.133,a:-.054,elevacion:-.239,radio:108,
+  ocultar:[[-2010.3,-1776.5]],dibujar:esquinaVerde,
+  alcance:'Posible Edificio Amsterdam. Costado documentado · altura, entrada y frente estimados',
+  edificio:{x:-2010.3,z:-1776.5,h:12.2,ancho:12.62,encuadre:.515,nombre:'Esquina verde'},
+  fuente:'https://www.construiza.com/gal_trivento/img/04.jpg'},
  {id:'riomar-caribe-59b',pisosJuego:4,n:'Edificio Caribe',dir:'Carrera 59B #91-22 · Altos de Riomar',
   ...frenteCaribe,radio:121,ocultar:[[-1957.9,-1728.2]],dibujar:caribe,
   alcance:'Frente probable por la vista desde la calle de Trivento · fondo y entrada aproximados',

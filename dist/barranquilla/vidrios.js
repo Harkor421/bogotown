@@ -1,16 +1,16 @@
-import {reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
+import {luzPatio,reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 // Materiales de fachada a escala métrica. La textura se ancla al plano de
 // cada pared. El vidrio simula cielo y edificios cercanos según el ángulo.
 const dia={value:1},tarde={value:.5}
 export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-3':'frente-urbano-3'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-4':'frente-urbano-4'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
   s.uniforms.ocasoNorte=tarde
-  const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying float frenteClase; varying vec3 tamCara; varying vec3 localNormal;\n'
-  s.vertexShader=varian+s.vertexShader.replace('#include <project_vertex>',`
+  const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying vec2 claseYPatio; varying vec3 tamCara; varying vec3 localNormal;\n#define frenteClase claseYPatio.x\n'
+  s.vertexShader=luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
    vec4 pf=vec4(transformed,1.);
    vec3 nf=normal;
@@ -29,6 +29,11 @@ export function acabadoLocal(material,soloVidrio=false){
    #endif
    frentePos=(modelMatrix*pf).xyz;
    frenteNormal=normalize(mat3(modelMatrix)*nf);
+   claseYPatio.y=0.;
+   #ifdef USE_INSTANCING
+    if(frenteClase!=1.&&tamCara.y>.19&&max(tamCara.x,tamCara.z)>.38)
+     claseYPatio.y=obstruccionQV(frentePos,frenteNormal);
+   #endif
   `)
   s.fragmentShader=reflejoLocal+varian+`
    uniform float solNorte;
@@ -48,6 +53,11 @@ export function acabadoLocal(material,soloVidrio=false){
    float anchoF=max(.001,escalaF);
    float cantoF=min(bordeF.x,bordeF.y);
    float tieneF=step(.15,min(tamF.x,tamF.y));
+   // En un patio estrecho los pisos inferiores reciben menos cielo.
+   // Mantener los brillos directos, los reflejos y la luz de los apartamentos.
+   float luzDirectaF=max(0.,dot(pared,qvSol));
+   float patioF=claseYPatio.y*solNorte*(1.-.63*luzDirectaF);
+   outgoingLight*=vec3(1.)-patioF*vec3(.225,.196,.156);
    if(pared.y<-.7)outgoingLight*=vec3(.58,.62,.72);
    if(abs(pared.y)<.3){
     if(frenteClase>.5&&frenteClase<1.5){

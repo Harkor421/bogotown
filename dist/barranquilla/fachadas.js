@@ -1,6 +1,6 @@
 import {alzadoMarisol} from './villaMarisol.js'
 import {alzadoIpanema} from './ipanema.js'
-import {reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
+import {luzPatio,reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 import {vanosNorte} from './vanosNorte.js'
 import {detalleRiomar} from './casasRiomar.js'
 import {alzadoPorteria} from './porteriaFirenze.js'
@@ -647,14 +647,14 @@ function materialCompartido(T) {
   // El atlas guarda color y brillo. El campo de cubiertas se comparte con las torres.
   const hora={value:new T.Vector2(1,0)}
   mat.userData.cieloBAQ=hora
-  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-3'
+  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-4'
   mat.onBeforeCompile = programa => {
     uniformesReflejos(programa.uniforms)
     programa.uniforms.cieloBAQ=hora
-    programa.vertexShader = 'attribute vec2 panoBAQ; varying vec2 vPanoBAQ;\n'
+    programa.vertexShader = luzPatio + 'attribute vec2 panoBAQ; varying vec2 vPanoBAQ; varying float patioBAQ;\n'
       + programa.vertexShader.replace('#include <uv_vertex>',
-        '#include <uv_vertex>\n vPanoBAQ = panoBAQ;');
-    programa.fragmentShader = reflejoLocal + 'uniform vec2 cieloBAQ; varying vec2 vPanoBAQ;\n' + programa.fragmentShader
+        '#include <uv_vertex>\n vPanoBAQ = panoBAQ;\n patioBAQ = obstruccionQV((modelMatrix*vec4(position,1.)).xyz,mat3(modelMatrix)*normal);');
+    programa.fragmentShader = reflejoLocal + 'uniform vec2 cieloBAQ; varying vec2 vPanoBAQ; varying float patioBAQ;\n' + programa.fragmentShader
       .replace('#include <map_fragment>', `
         float numeroBAQ = floor(vPanoBAQ.x + .5);
         vec2 moduloBAQ = numeroBAQ >= 32. ? vec2(0.) : vec2(mod(numeroBAQ, 4.0), floor(numeroBAQ * .25));
@@ -688,6 +688,11 @@ function materialCompartido(T) {
         }
       `)
       .replace('#include <opaque_fragment>', `
+        if(numeroBAQ!=32. && numeroBAQ!=35. && patioBAQ>.001){
+          float solM=max(0.,dot(inverseTransformDirection(normal,viewMatrix),qvSol));
+          float sombraM=patioBAQ*cieloBAQ.x*(1.-.63*solM);
+          outgoingLight*=vec3(1.)-sombraM*vec3(.225,.196,.156);
+        }
         // Los marcos, las cubiertas y los rótulos no usan el reflejo.
         // El cálculo se atenúa a distancia y comparte la luz del reloj.
         if(brilloBAQ>.046 && vViewPosition.z<290.){

@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-marques':2,'riomar-altos-59':12,'riomar-bombonier':1,'villa-park-tribuna':1,'villa-recta-gris':1,'villa-recta-ventana':1,'villa-curva-49d':1,'villa-obra-49d':1,'riomar-verde-59b':1,
  'riomar-caribe-59b':1,'riomar-portarossa':1,'riomar-plaza-94':1,'villa-pista-patio':1,'villa-pista-blanca':1,'villa-pista-ocre':1,
  'riomar-trivento':1,'riomar-carolina-59b':1,'villa-alpha':1,
  'villa-skorpio':1,

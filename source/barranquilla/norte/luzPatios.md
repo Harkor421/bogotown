@@ -1,0 +1,7 @@
+# Luz en las fachadas del norte
+
+En calidad alta, los muros reciben menos luz de cielo cuando otro edificio se eleva frente a ellos. El efecto depende de la posición del vértice, del perfil de alturas del entorno y de la hora. Se aplica a edificios modelados y a las paredes del atlas. La luz interior de los apartamentos, el reflejo del vidrio en las piezas modeladas y los carteles luminosos del atlas conservan su tratamiento.
+
+Desde cada vértice de pared, se consulta el mismo mapa de cubiertas que usa el vidrio. Se toma una muestra hacia dentro para excluir el edificio de origen y se comparan tres distancias hacia el frente y otras tantas en dos direcciones diagonales. Un edificio más bajo que el vértice no resta luz. Las alturas son las del juego y la identificación de volúmenes emplea el código abreviado de la textura. Un mismo código puede repetirse en dos predios diferentes.
+
+El programa interpola el resultado entre los vértices. En quiebres y balcones estrechos es una aproximación. Las plantas más alejadas tienen menos detalle. El efecto se desvanece entre 47 y 74 m y queda desactivado al bajar la calidad. Se evita una textura adicional y se mantienen las pasadas de dibujo existentes. Las pruebas de materiales comprueban la inyección en los programas de Three.js, el número de lecturas del atlas y el uso compartido de uniformes. El rendimiento y la compilación final dependen de la GPU del navegador.

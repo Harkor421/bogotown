@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 292 | 537 | 456 |
+| Villa Santos | 829 | 297 | 532 | 451 |
 | Riomar | 358 | 27 | 331 | 177 |
-| Altos De Riomar | 612 | 68 | 544 | 256 |
+| Altos De Riomar | 612 | 84 | 528 | 253 |
 | Buenavista | 204 | 195 | 9 | 2 |
-| Total | 2003 | 582 | 1421 | 891 |
+| Total | 2003 | 603 | 1400 | 883 |
 
 351 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 23 | 126 | 17 | 114 | 0 | 12 |
+| Villa Santos | 23 | 126 | 22 | 114 | 0 | 12 |
 | Riomar | 7 | 9 | 6 | 0 | 5 | 0 |
-| Altos De Riomar | 14 | 27 | 25 | 2 | 0 | 0 |
+| Altos De Riomar | 14 | 27 | 29 | 14 | 0 | 0 |
 | Buenavista | 3 | 102 | 9 | 20 | 61 | 0 |
-| Total | 47 | 264 | 57 | 136 | 66 | 12 |
+| Total | 47 | 264 | 66 | 148 | 66 | 12 |
 
-368 huellas tienen alguna referencia visual del sitio o del conjunto, con 204 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 214 huellas con modelo.
+377 huellas tienen alguna referencia visual del sitio o del conjunto, con 210 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 226 huellas con modelo.
 
-526 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+547 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -63,11 +63,13 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-64c-91a | 0 | 0 | 0 | 2 | 0 | 0 |
 | riomar-aletas | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-alhambra | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-altos-59 | 0 | 0 | 0 | 12 | 0 | 0 |
 | riomar-amaria | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-american-golf | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bambu-94 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bariloche | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-biffi | 0 | 2 | 0 | 0 | 0 | 0 |
+| riomar-bombonier | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-boutique-m | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-caribe-59b | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-carolina-59b | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -90,6 +92,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-langolo | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-laureles | 0 | 5 | 0 | 0 | 0 | 0 |
 | riomar-lunique | 0 | 0 | 0 | 0 | 4 | 0 |
+| riomar-marques | 0 | 0 | 2 | 0 | 0 | 0 |
 | riomar-med-94 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-meridiem | 0 | 2 | 0 | 0 | 0 | 0 |
 | riomar-monticello | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -104,6 +107,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-valladolid | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ventanal-58 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-verde-59b | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-vitra-57 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-vivace | 0 | 2 | 0 | 0 | 0 | 0 |
 | riomar-wynwood | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -128,6 +132,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-clinialergias | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-cosecha | 0 | 0 | 1 | 0 | 0 | 1 |
 | villa-costado-98-128 | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-curva-49d | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-danges | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-elixir | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-fenix | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -143,14 +148,18 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-maxxis | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-mykonos | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-obra-49d | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-onix | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-palmagua | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-park-tribuna | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-pasaje-47 | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-petropolis | 0 | 0 | 0 | 14 | 0 | 0 |
 | villa-pista-blanca | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-pista-ocre | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-pista-patio | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-quintas-bellavista | 0 | 93 | 0 | 0 | 0 | 0 |
+| villa-recta-gris | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-recta-ventana | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-rincon-parque | 0 | 0 | 0 | 9 | 0 | 0 |
 | villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-santoral | 0 | 0 | 0 | 44 | 0 | 0 |

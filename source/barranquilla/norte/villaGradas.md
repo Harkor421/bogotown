@@ -1,0 +1,42 @@
+# Villa Santos desde la tribuna y la carrera 49D
+
+Las cinco huellas están en la celda `-14005`. El recorrido enlaza las [vistas del patinódromo](villaPista.md) con los [balcones de Mykonos y Skorpio](villaPareja.md). Se documentan vistas de detalle. Los puntos de visita miran a la parte fotografiada de los edificios. Se conservan los accesos existentes de los conjuntos.
+
+## Detrás de las gradas
+
+En la [toma aérea publicada por Alejandro Char](https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg) se ve un bloque de color crema entre el armazón de la cubierta y la carrera 51. La [foto de El Heraldo](https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/D2ZGCNC6ZVDO7AZPCSRVBPKRMI.jpg) permite distinguir los paños retranqueados y sus retornos. La [vista cenital de la Alcaldía](https://barranquilla.gov.co/wp-content/uploads/2018/11/1dji_0032.jpg) sitúa la misma esquina bajo la cubierta, frente al acceso del parque.
+
+La silueta escalonada coincide con los doce vértices de [751602086](https://www.openstreetmap.org/way/751602086). El modelo `villa-park-tribuna` recoge los cinco paños, el nicho de las terrazas, el remate salmón y las ventanas de distintas proporciones. Los seis niveles y la altura hasta el remate son estimaciones. No se ven por completo el primer piso, las otras fachadas ni las áreas comunes.
+
+El [perímetro de Park 100](https://www.openstreetmap.org/way/732229807) contiene esta planta y la 751585036. La [noticia sobre la calle 100 con carrera 51](https://www.elheraldo.co/local/2013/11/15/trancones-por-cambios-viales-en-obras-de-51b-132343/) y el [registro de la calle 100 #49D-134](https://edirectorio.net/empresa/edificio-park-100) sirven para ubicar el conjunto. La foto no identifica la torre por nombre ni permite afirmar que todo el conjunto tiene el mismo acabado. La huella 751585036 queda pendiente.
+
+## La curva al lado de la 49D
+
+La [foto desde el balcón](https://cdn2.infocasas.com.uy/repo/img/682de8e278eb4_infocdn__ysp6dwcbdxvwdnvupykh6xekmixgqth20jdamihnjpg.jpg) del [anuncio 192424508](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/192424508) permite seguir la curva y la fila de casas hasta la calle transversal. La torre de luces, el borde de la pista y los bloques de la 49C sirven de referencias. La toma cenital de la Alcaldía y la foto de Alejandro Char permiten distinguir las dos primeras cubiertas. La imagen del anuncio se emplea únicamente para contrastar elementos visibles.
+
+| Vista | Huella | Qué se distingue en la foto |
+| --- | --- | --- |
+| `villa-recta-gris` | [751602073](https://www.openstreetmap.org/way/751602073) | Casa al lado de la piscina. Cubierta gris de dos aguas, muros blancos, ventanas oscuras y terraza hacia la pista. |
+| `villa-recta-ventana` | [751602072](https://www.openstreetmap.org/way/751602072) | Tras un jardín aparece una franja horizontal negra, otra abertura alta de tono rojizo y una cubierta plana. |
+| `villa-curva-49d` | [751625248](https://www.openstreetmap.org/way/751625248) | Edificio blanco más alto que la casa, con ventanas oscuras superpuestas, un paño lateral de balcones y un pequeño cuerpo de cubierta. |
+| `villa-obra-49d` | [751585164](https://www.openstreetmap.org/way/751585164) | En primer término hay una losa en L, huecos de un nivel inferior y refuerzos verdosos sobre el hormigón. Se representa ese estado de obra. No se ha verificado si sigue igual. |
+
+Se hizo una segunda comprobación de perspectiva usando el sistema local del patinódromo. La cámara de prueba se situó en `u = 65, v = 90`, cerca de la posición usada en la ficha de Mykonos, con ángulo horizontal de 0,37 radianes respecto al eje −v y focal de 458 píxeles para una foto de 1.000 píxeles de ancho. La posición y la focal son aproximadas.
+
+| Referencia | Abscisa estimada en la imagen | Proyección del modelo |
+| --- | ---: | ---: |
+| Torre de luces de la curva | 135 | 133 |
+| Cubierta gris | 0–100 | −30–86 |
+| Casa de la ventana horizontal | 190–270 | 194–265 |
+| Bloque blanco | 275–345 | 275–349 |
+| Estructura de hormigón | 310–560 | 334–588 |
+| Centro de Skorpio | 470 | 478 |
+| Centro de Mykonos | 640 | 647 |
+
+Los intervalos reflejan los extremos de las plantas proyectadas, sin ajustar la cámara a cada edificio. Las alturas, los números de pisos, las ventanas de los costados ocultos y los accesos a la calle 99 siguen siendo aproximaciones. No se asignan placas individuales ni se han reproducido interiores.
+
+## Comprobación en el juego
+
+Cada vista sustituye una huella. En la prueba de conjuntos, cada centro debe quedar dentro de un solo polígono y las cámaras deben quedar libres del cerramiento deportivo. `node source/barranquilla/norte/prueba_conjuntos_norte.mjs` permite comprobar las vistas y el presupuesto de instancias al integrar los cinco destinos. El módulo no descarga fotografías durante el juego.
+
+La vista lejana sigue el cuerpo principal de las dos piezas altas. En Park 100 llega a 17,88 m y en la curva de la 49D a 12,57 m. Los remates de la vista próxima alcanzan 20,10 y 14,40 m, respectivamente. Son medidas de juego, pendientes de levantamiento.

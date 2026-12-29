@@ -88,9 +88,42 @@ export function campoReflejos(red){
  }
  return actualizar
 }
-export const reflejoLocal=`
+const cubiertasQV=`
  uniform sampler2D qvTechos;
  uniform vec4 qvZona;
+ float cotaQV(vec4 b){return dot(b.rg,vec2(65280.,255.))/128.-32.;}
+ vec4 mapaQV(vec3 p){
+  vec2 t=(p.xz-qvZona.xy)*qvZona.z;
+  if(any(lessThan(t,vec2(0.)))||any(greaterThanEqual(t,vec2(1.))))return vec4(0.);
+  return textureLod(qvTechos,t,0.);
+ }
+`
+// Se calcula en los vértices del muro. El raster de alturas y su origen son
+// los del vidrio. No se reserva otra textura ni se dibuja otra pasada.
+export const luzPatio=`${cubiertasQV}
+ float vecinoQV(vec3 p,vec2 delta,float origen){
+  vec4 b=mapaQV(p+vec3(delta.x,0.,delta.y));
+  if(b.a==0.||b.a==origen)return 0.;
+  return smoothstep(.035,1.41,(cotaQV(b)-p.y)/length(delta));
+ }
+ float obstruccionQV(vec3 p,vec3 normalF){
+  if(qvZona.w<1.5||abs(normalF.y)>.29||dot(normalF.xz,normalF.xz)<.01)return 0.;
+  float radio=distance(cameraPosition,p);
+  if(radio>=74.)return 0.;
+  vec2 frente=normalize(normalF.xz);
+  float origen=mapaQV(p-vec3(frente.x,0.,frente.y)*1.34).a;
+  vec2 lado=vec2(frente.y,-frente.x);
+  float cielo=0.;
+  for(int i=-1;i<=1;i++){
+   vec2 r=normalize(frente+float(i)*.91*lado);
+   float tapado=max(vecinoQV(p,4.5*r,origen),vecinoQV(p,10.5*r,origen));
+   tapado=max(tapado,vecinoQV(p,22.5*r,origen));
+   cielo+=tapado*(i==0?.44:.28);
+  }
+  return cielo*(1.-smoothstep(47.,74.,radio));
+ }
+`
+export const reflejoLocal=`${cubiertasQV}
  uniform vec3 qvSol;
  uniform float qvTarde;
  // Intersección analítica con una habitación detrás del vidrio. La ventana
@@ -127,12 +160,6 @@ export const reflejoLocal=`
   float noche=mix(.014,.55,step(.53,semilla));
   vec3 luzInterior=mix(vec3(1.,.571,.266)*noche,vec3(.125,.139,.153),dia);
   return color*luzInterior;
- }
- float cotaQV(vec4 b){return dot(b.rg,vec2(65280.,255.))/128.-32.;}
- vec4 mapaQV(vec3 p){
-  vec2 t=(p.xz-qvZona.xy)*qvZona.z;
-  if(any(lessThan(t,vec2(0.)))||any(greaterThanEqual(t,vec2(1.))))return vec4(0.);
-  return textureLod(qvTechos,t,0.);
  }
  // El reflejo sale del punto del cristal. El primer volumen se excluye
  // cuando la ventana está hundida en su propio muro. Refinar el primer
