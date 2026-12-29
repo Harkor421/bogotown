@@ -149,3 +149,9 @@ En [Santoral y Villa Castelo](villasPatios.md) se incorporaron ventanas de arco 
 El inventario registra las fuentes por huella. Las galerías de [Baskonia y Forest Hills](villaCincuenta.md), [Valladolid, Bambú y Monza](rioFachadas.md) y [Reserva de San Bernardo](reservaSanBernardo.md) se pueden consultar sin iniciar el juego. Se conserva la distinción entre una foto identificable, un acceso común y una perspectiva del proyecto.
 
 Al incorporar nuevos frentes, ejecutar `node source/barranquilla/norte/prueba_vanos.mjs --actualizar` y después `node source/barranquilla/norte/prueba_inventario.mjs --cobertura`. La prueba del inventario sin argumentos comprueba que el informe coincida con la geometría y las referencias.
+
+## Materiales en primer plano
+
+Las [fachadas de Brizza y Luisiana](villaGalerias.md) conservan distintos grados de cobertura. La segunda solo dispone de una fotografía del portal. En Baskonia el acceso recibe adoquines con la pendiente de la calzada.
+
+El material de la piscina actúa sobre los cuatro vasos de [Buenavista](buenaPatios.md) y los tres de la terraza de [Reserva de San Bernardo](reservaSanBernardo.md). Usa una sola superficie por terraza y el mismo reloj que las nubes. La piedra mantiene las juntas fijas y el agua cambia con el ángulo de visión. Solo la calidad alta consulta el mapa de edificios para cambiar el reflejo sobre el agua. Los paneles estrechos de vidrio a la altura de una baranda de balcón omiten el fondo de habitación. El mortero de la fachada se modula según la dirección del sol. La [prueba de materiales](prueba_superficies.mjs) verifica la inserción en Three.js y los valores que comparten las superficies.

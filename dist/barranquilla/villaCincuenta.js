@@ -116,12 +116,19 @@ function baskonia(d,{b,altura,ventana,jardin,escalera}){
  b(-3.711,2.639,7.778,5.982,.346,.287,frente)
  for(let i=0;i<28&&d.detalle;i++)b(-6.523+i*.209,1.303,7.798,.043,2.392,.064,hierro)
  for(let n=0;n<12;n++){
-  const y=altura(-3.72,8.005+n*.562)
-  b(-3.72,y-.063,8.005+n*.562,5.872,.266,.565,0x847e78)
-  for(const x of [-6.867,-.57])b(x,y+.199,8.005+n*.562,.358,.876,.566,frente)
+  const v=8.005+n*.562
+  // Seguir la pendiente transversal al garaje para que el césped
+  // no atraviese el pavimento cerca de la puerta.
+  if(d.detalle)d.adoquin(-3.72,v,5.968,.564,0xb4a596)
+  else b(-3.72,altura(-3.72,v)-.063,v,5.872,.266,.565,0x847e78)
+  for(const x of [-6.867,-.57])b(x,altura(x,v)+.199,v,.358,.876,.566,frente)
  }
  if(d.detalle){
-  for(let j=0;j<12;j++)b(-6.352+.468*j,altura(-3.72,14.187)+.096,14.21,.447,.097,.251,j%2?0xf4c03f:0x37383a,-.094)
+  for(let j=0;j<12;j++){
+   const x=-6.352+.468*j
+   b(x,altura(x,14.21)+.115,14.21,.468,.138,.251,j%2?0xf4c03f:0x37383a)
+  }
+  for(let j=0;j<4;j++)d.adoquin(5.73,10.934+j*1.008,2.43,1.011,0xc6b7ad)
   b(1.172,.19,8.71,3.014,1.44,2.184,frente)
   for(let j=0;j<20;j++)b(-.264+.151*j,1.021,9.75,.136,.208,.17,frente)
  }
@@ -198,9 +205,9 @@ function vista(id,n,dir,p,pisosJuego,desde,objetivo,elevacion,alcance,imagen,dib
 }
 export const villaCincuenta=[
  vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3145.1,-1093,-.491],10,
-  [-5.76,21.55],[.22,7.58],-.232,'Foto del acceso y frente de la torre · altura estimada',
+  [-7.54,23.94],[.38,7.58],-.258,'Foto del acceso y frente de la torre · altura estimada',
   '2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg',baskonia),
  vista('villa-forest-hills','Edificio Forest Hills','Calle 98 #50-50',[-3164.3,-1142.5,2.634],9,
-  [14.9,17.05],[.72,5.328],-.294,'Balcones y costado · acceso estimado',
+  [21.56,18.51],[1.59,5.328],-.359,'Balcones y costado · acceso estimado',
   '2016/05/7-ed-forest-hills-560x385.png',forest)
 ]

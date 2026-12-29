@@ -1,3 +1,4 @@
+import {villaGalerias} from '../../../dist/barranquilla/villaGalerias.js'
 import {villaCincuenta} from '../../../dist/barranquilla/villaCincuenta.js'
 import {rioFachadas} from '../../../dist/barranquilla/rioFachadas.js'
 import {rioVillas} from '../../../dist/barranquilla/rioVillas.js'
@@ -22,7 +23,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)

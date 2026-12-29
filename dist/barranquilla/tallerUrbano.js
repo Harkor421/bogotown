@@ -1,5 +1,5 @@
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoLocal} from './vidrios.js'
+import {acabadoLocal,acabadoPiscina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
@@ -273,7 +273,7 @@ export function tallerUrbano(i,j,detalle){
    autos.get(p.geometry).matrices.push(p.matrixWorld)
   })
  }
- function losa(x,y,z,w,l,dibujar){
+ function losa(x,y,z,w,l,dibujar,piscina=false){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!detalle||!pertenece(m,n))return
   const c=document.createElement('canvas')
@@ -281,7 +281,9 @@ export function tallerUrbano(i,j,detalle){
   dibujar(c.getContext('2d'),c.width,c.height)
   const map=new T.CanvasTexture(c)
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
-  const p=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-PI/2),new T.MeshBasicMaterial({map}))
+  const material=piscina?acabadoPiscina(new T.MeshLambertMaterial({map})):new T.MeshBasicMaterial({map})
+  const p=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-PI/2),material)
+  p.receiveShadow=piscina
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A
   p.userData.rotulos=true;p.name='Piso de galería';grupo.add(p)
  }

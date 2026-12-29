@@ -180,7 +180,7 @@ function conjunto(d,s,ids,h,extra){
  d.orientar(x,z,a)
  d.caja(0,h-.438,v,w,.863,l,0,piedra)
  d.caja(0,h-.063,v,w+.051,.106,l+.047,0,marfil)
- if(d.detalle)d.losa(0,h,v,w,l,(g,W,H)=>textura(g,W,H,s,formas))
+ if(d.detalle)d.losa(0,h,v,w,l,(g,W,H)=>textura(g,W,H,s,formas),true)
  for(const [j,p] of formas.entries()){
   if(!d.detalle)superficie(d,p,j?0x55b6b9:0x2f8a9c,h)
   borde(d,p,h)

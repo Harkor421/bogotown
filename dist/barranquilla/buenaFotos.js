@@ -879,7 +879,7 @@ function sueloRes(g,W,H){
 function piscinaRes(d){
  const {b,alta}=obra(d,terrazaRes)
  b(0,.05,0,17.1,1.71,12.3,piso)
- if(alta)d.losa(0,.917,0,17.1,12.3,sueloRes)
+ if(alta)d.losa(0,.917,0,17.1,12.3,sueloRes,true)
  else for(const [x,z,w,f] of vasosRes)b(x,.909,z,w,.041,f,0x36aebf)
  b(0,2.02,6,17.12,2.39,.28,blanco)
  b(4.06,2.04,5.82,5.74,2.46,.164,0xbaaa93)

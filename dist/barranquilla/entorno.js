@@ -16,7 +16,7 @@ import {plan} from '../planificador.js'
 import {R} from '../nivelGrafico.js'
 import {crearFachadas} from './fachadas.js'
 import {ambientar} from './interiores.js'
-import {luzVidrios} from './vidrios.js'
+import {luzVidrios,relojPiscina} from './vidrios.js'
 import {buenavista} from './buenavista.js'
 import {mallplaza} from './mallplaza.js'
 import {viva} from './viva.js'
@@ -409,7 +409,7 @@ export function entorno(escena,red,calidad=1){
   const interior=plantas.some(h=>h.visible)
   cam.layers.set(interior?1:0)
   if(interior)return
-  tiempo.value+=dt;mundo.position.copy(cam.position)
+  tiempo.value+=dt;relojPiscina(tiempo.value);mundo.position.copy(cam.position)
   const dx=mundo.material.uniforms.dir.value
   sol.target.position.set(Math.round(p.x),Math.round(cota(p.x,p.z)),Math.round(p.z));sol.position.copy(sol.target.position).addScaledVector(dx,176)
   for(const {h,x,z,id} of hitos){

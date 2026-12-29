@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 273 | 556 | 250 |
+| Villa Santos | 829 | 275 | 554 | 248 |
 | Riomar | 358 | 21 | 337 | 188 |
 | Altos De Riomar | 612 | 56 | 556 | 266 |
 | Buenavista | 204 | 194 | 10 | 2 |
-| Total | 2003 | 544 | 1459 | 706 |
+| Total | 2003 | 546 | 1457 | 704 |
 
 ## Qué muestran las imágenes
 
@@ -16,15 +16,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 15 | 126 | 5 | 114 | 0 | 13 |
+| Villa Santos | 16 | 126 | 6 | 114 | 0 | 13 |
 | Riomar | 3 | 9 | 4 | 0 | 5 | 0 |
 | Altos De Riomar | 7 | 27 | 20 | 2 | 0 | 0 |
 | Buenavista | 3 | 162 | 9 | 20 | 0 | 0 |
-| Total | 28 | 324 | 38 | 136 | 5 | 13 |
+| Total | 29 | 324 | 39 | 136 | 5 | 13 |
 
-390 huellas tienen alguna referencia visual del sitio o del conjunto, con 129 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 154 huellas con modelo.
+392 huellas tienen alguna referencia visual del sitio o del conjunto, con 132 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 154 huellas con modelo.
 
-488 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+490 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -98,6 +98,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-baskonia | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-bijao | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-bio-banus | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-brizza | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-castelo | 0 | 0 | 0 | 26 | 0 | 0 |
 | villa-castilla-vieja | 0 | 0 | 0 | 12 | 0 | 0 |
 | villa-cosecha | 0 | 0 | 1 | 0 | 0 | 1 |
@@ -106,6 +107,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-la-ria | 0 | 2 | 0 | 0 | 0 | 0 |
 | villa-lanzerotti | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-lanzerotti-2 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-luisiana | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-luxor | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-marisol | 0 | 4 | 0 | 0 | 0 | 0 |
 | villa-maxxis | 0 | 0 | 0 | 0 | 0 | 1 |

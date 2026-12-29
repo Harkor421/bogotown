@@ -4,7 +4,7 @@ import {reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 const dia={value:1},tarde={value:.5}
 export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-2':'frente-urbano-2'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-3':'frente-urbano-3'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -102,7 +102,12 @@ export function acabadoLocal(material,soloVidrio=false){
      vidrio*=1.-.34*division*queda;
      vidrio*=1.-.52*queda*(1.-smoothstep(.001,.096,cantoF));
      vidrio+=vec3(.057,.068,.073)*queda*(1.-smoothstep(.003,.016,cantoF));
-     outgoingLight=vidrio;
+     // Los paños bajos y finos corresponden a barandas. En ellos se
+     // refleja la calle, sin el mobiliario ni la luz de una habitación.
+     float baranda=tieneF*step(1.22,tamF.x)*(1.-step(1.22,tamF.y))*(1.-step(.13,min(tamCara.x,tamCara.z)));
+     vec3 ahumado=outgoingLight*.46+reflejado*vec3(.45,.64,.69)*(.35+factor*.75)*solV;
+     ahumado*=1.-.32*(1.-smoothstep(.004,.088,cantoF))*queda;
+     outgoingLight=mix(vidrio,ahumado,baranda);
     }else if(frenteClase>2.5){
      float veteado=locF.x+.007*sin(locF.y*5.63)+.004*sin(locF.y*1.12+locF.x*9.07);
      float juntaM=abs(fract((locF.y+.5*tamF.y)*5.57)-.5);
@@ -120,7 +125,14 @@ export function acabadoLocal(material,soloVidrio=false){
      float filo=(smoothstep(.05,.096,eF.y)-smoothstep(.096,.18,eF.y))
       -(smoothstep(.74,.9,eF.y)-smoothstep(.9,.97,eF.y));
      outgoingLight*=1.+filo*.18*(1.-smoothstep(.008,.035,escalaF));
-     outgoingLight*=1.+(1.-mezcla)*((ladrillo-.5)*.28+junta*.19+ruidoF*.09-.053);
+     // Mortero claro y relieve de la junta horizontal según el sol.
+     float occlusion=1.-smoothstep(.0,.023,min(eF.y,1.-eF.y));
+     vec2 normalJ=sign(eF-.5)*smoothstep(vec2(.431,.365),vec2(.477,.462),costura);
+     float luzJ=dot(normalJ,vec2(dot(qvSol.xz,vec2(pared.z,-pared.x)),qvSol.y));
+     float cantoJ=1.-smoothstep(.008,.049,escalaF);
+     outgoingLight*=1.+(1.-mezcla)*((ladrillo-.5)*.29+min(1.,junta)*.17+ruidoF*.09-.059)
+          +cantoJ*(.168*luzJ*solNorte-.14*occlusion);
+     outgoingLight=mix(outgoingLight,vec3(.43,.385,.31)*(.13+.87*solNorte),min(1.,junta)*cantoJ*.23);
     }else{
      // Estuco y juntas sutiles. Atenuar antes de que el detalle sea subpíxel.
      float cerca=1.-smoothstep(.029,.09,escalaF);
@@ -147,6 +159,70 @@ export function acabadoLocal(material,soloVidrio=false){
      }
     }
    }
+   #include <opaque_fragment>
+  `)
+ }
+ return material
+}
+
+const tiempoAgua={value:0}
+export function relojPiscina(segundos){tiempoAgua.value=segundos}
+
+// El color del atlas separa el agua de la piedra. Se conserva el plano
+// original, incluidos el contorno de la piscina y los escalones. Las olas
+// deforman las juntas bajo la superficie sin mover las piezas del andén.
+export function acabadoPiscina(material){
+ material.customProgramCacheKey=()=>'piscina-norte-1'
+ material.onBeforeCompile=s=>{
+  uniformesReflejos(s.uniforms)
+  s.uniforms.qvHoraAgua=tiempoAgua
+  s.uniforms.qvDiaAgua=dia
+  const vars='varying vec3 qvPuntoAgua;\n'
+  s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   qvPuntoAgua=(modelMatrix*vec4(transformed,1.)).xyz;
+  `)
+  s.fragmentShader=reflejoLocal+vars+`
+   uniform float qvHoraAgua;
+   uniform float qvDiaAgua;
+   float aguaQV(vec3 tinta){
+    return smoothstep(.017,.095,min(tinta.g,tinta.b)-tinta.r);
+   }
+  `+s.fragmentShader.replace('#include <opaque_fragment>',`
+   #ifdef USE_MAP
+    float vaso=aguaQV(diffuseColor.rgb);
+    vec2 pisoAgua=qvPuntoAgua.xz;
+    vec2 ojoAgua=fwidth(pisoAgua);
+    float cercaAgua=1.-smoothstep(.056,.21,max(ojoAgua.x,ojoAgua.y));
+    vec2 pAgua=pisoAgua;
+    // Superposición de cuatro ondas cortas con direcciones independientes.
+    vec4 ondas=vec4(dot(pAgua,vec2(5.1,2.7)),dot(pAgua,vec2(-3.9,6.1)),
+                    dot(pAgua,vec2(12.4,-8.8)),dot(pAgua,vec2(8.3,17.6)))
+                  +qvHoraAgua*vec4(1.48,-1.67,2.07,-2.69);
+    vec4 crestas=sin(ondas+cos(ondas.yzwx)*.42);
+    vec2 pendiente=(crestas.xy*.029+crestas.zw*.017)*cercaAgua;
+    // El segundo muestreo solo se mezcla si ambas posiciones caen en agua.
+    vec3 fondoAgua=texture2D(map,vMapUv+pendiente*vec2(.056,.091)).rgb;
+    if(vaso>.005){
+     vec3 ojo=normalize(cameraPosition-qvPuntoAgua);
+     vec3 normalAgua=normalize(vec3(pendiente.x,1.,pendiente.y));
+     float incidenciaAgua=clamp(dot(ojo,normalAgua),0.,1.);
+     float fresnel=.022+.91*pow(1.-incidenciaAgua,5.);
+     vec3 rayAgua=reflect(-ojo,normalAgua);
+     vec3 cieloAgua=mix(vec3(.73,.82,.91),vec3(.088,.346,.67),clamp(rayAgua.y,0.,1.));
+     cieloAgua=mix(cieloAgua,mix(vec3(1.,.58,.35),vec3(.31,.14,.4),smoothstep(.03,.48,rayAgua.y)),qvTarde);
+     if(qvZona.w>1.5&&cercaAgua>.16)
+      cieloAgua=vidrioQV(qvPuntoAgua,rayAgua,cieloAgua,qvDiaAgua);
+     vec3 fondo=mix(diffuseColor.rgb,fondoAgua,.79*aguaQV(fondoAgua)*cercaAgua);
+     float destello=pow(clamp(dot(rayAgua,qvSol),0.,1.),238.);
+     float redAgua=dot(crestas.xy,crestas.zw);
+     float brilloAgua=1.+cercaAgua*(.17*redAgua+.21*smoothstep(1.19,1.82,redAgua));
+     vec3 tonoAgua=mix(fondo*brilloAgua,cieloAgua,min(.78,fresnel));
+     tonoAgua+=vec3(.98,.79,.53)*destello*.92;
+     tonoAgua=tonoAgua*(.095+.9*qvDiaAgua)+vec3(.005,.024,.031)*(1.-qvDiaAgua);
+     outgoingLight=mix(outgoingLight,tonoAgua,vaso);
+    }
+   #endif
    #include <opaque_fragment>
   `)
  }
