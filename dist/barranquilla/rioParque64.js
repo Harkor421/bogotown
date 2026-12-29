@@ -4,7 +4,7 @@ const {sin,cos,atan2,PI}=Math
 const loft=[-1474.8,-1432.6,2.691],torre=[-1467.4,-1419.8,2.574],gym=[-1506.9,-1433.1,2.667]
 const negro=0x272a29,acero=0x909a9a,metal=0xd3d8d1,arena=0xd1b593,
  hueso=0xe9e3d6,roble=0x67483d,teca=0x452e22,gris=0x9e9c94,verde=0x416d32,
- agua=0x478f94,hoja=0x294820,hoja2=0x74963c,azul=0x395866
+ agua=0x478f94,hoja=0x294820,azul=0x395866
 function alzado(d,o){
  d.orientar(...o)
  return (x,y,z,w,h,f,c,a=0)=>d.caja(x,y,z,w,h,f,a,c)
@@ -24,21 +24,16 @@ function macizo(d,x,y,z,w,h){
 }
 // Hojas lanceoladas del antejardín. Cada pecíolo tiene una inflexión y una punta.
 function mata(d,x,y,z,h,k){
- if(!d.detalle){d.esfera(x,y+h*.43,z,.331,h*.416,.337,verde);return}
- for(let i=0;i<9;i++){
-  const a=k+i*2.4,t=h*(.652+.181*cos(2*i+k)),r=h*(.41+.185*sin(i+k))
-  const u=cos(a)*r,v=sin(a)*r,c=[hoja,verde,hoja2][i%3]
-  d.viga(x,y,z,x+u*.58,y+t,z+v*.58,.045*h,c)
-  d.viga(x+u*.58,y+t,z+v*.58,x+u,y+t*.86,z+v,.026*h,c)
- }
+ d.mata(x,y,z,h,k,k%2?0x548142:0x57792c)
 }
 function letras(d,b){
  // Nombre en relieve sobre el dintel. El símbolo vegetal usa cuatro hojas.
  d.panel(2.714,3.633,3.278,0,1.946,.527,'laureles-64',g=>{
+  g.save();g.translate(512,0);g.scale(2.55,1);g.translate(-512,0)
   g.fillStyle='#23282b';g.textAlign='center';g.font='bold 64px sans-serif'
   g.fillText('Laureles',512,54,997)
   g.font='bold 39px sans-serif';g.fillText('del Parque',512,94,910)
-  g.fillStyle='#00884a';g.font='bold 29px sans-serif';g.fillText('L   O   F   T',512,124,520)
+  g.fillStyle='#00884a';g.font='bold 29px sans-serif';g.fillText('L   O   F   T',512,124,520);g.restore()
  })
  for(const s of [-1,1])for(const j of [0,1]){
   const a=2.715+s*(j?.118:.078)
@@ -94,7 +89,7 @@ function laureles(d){
   b(2.725,(superficie-.594)/2,3.599+i*.359,1.912,superficie+.594,i?.363:.641,gris)
   b(2.725,superficie,3.599+i*.359,1.93,.053,i?.385:.689,0xc6c7c5)
  }
- d.adoquin(2.768,7.257,1.988,4.172,0xb9afa1)
+ for(let j=0;j<4;j++)d.adoquin(2.768,6.775+j*3.117,1.988,3.137,0xb9afa1)
  b(-.983,-.148,5.492,5.39,1.146,2.579,0xbda485)
  b(-.974,.448,5.491,5.409,.071,2.614,arena)
  b(-.974,.494,5.477,5.171,.041,2.381,0x493a2e)
@@ -198,16 +193,18 @@ function gimnasio(d){
    b(medio+u*s,5.087+h*.5,13.531,.048,h,.034,acero)
   }
  }
+ b(5.4,5.449,13.105,.956,.935,.72,menta)
  b(medio,6.238,13.532,.046,2.267,.034,acero)
  b(6.829,3.353,13.911,2.377,1.602,1.463,menta)
  b(6.829,3.363,14.677,2.356,1.489,.12,hueso)
  d.panel(6.829,3.376,14.766,0,2.276,1.386,'body-soul-64',g=>{
+  g.save();g.translate(512,0);g.scale(4.48,1);g.translate(-512,0)
   g.textAlign='center';g.font='900 60px sans-serif';g.lineWidth=2.6;g.strokeStyle='#2e4659';g.fillStyle='#d6e7e9'
   g.fillText('BODY',512,54,1001);g.strokeText('BODY',512,54,1001)
   g.font='900 55px sans-serif';g.fillStyle='#c19b44'
-  g.fillText('  SOUL',512,103,984);g.strokeText('  SOUL',512,103,984)
-  g.fillStyle='#b03643';g.font='bold 36px Georgia,serif';g.fillText('&',131,94)
-  g.font='bold 17px sans-serif';g.fillStyle='#414341';g.fillText('FITNESS  BODY  CENTER',512,125,965)
+  g.fillText(' SOUL',520,103,984);g.strokeText(' SOUL',520,103,984)
+  g.fillStyle='#b03643';g.font='bold 36px Georgia,serif';g.fillText('&',433,94)
+  g.font='bold 17px sans-serif';g.fillStyle='#414341';g.fillText('FITNESS  BODY  CENTER',512,125,219);g.restore()
  })
  b(-2.663,-.412,14.819,7.928,.338,.778,teal)
  macizo(d,-2.632,.169,14.733,7.805,.904)
@@ -215,7 +212,7 @@ function gimnasio(d){
  macizo(d,5.443,-.001,15.341,4.791,.753)
  for(const x of [6.192,6.674,7.38])mata(d,x,-.114,15.716,1.629+sin(x)*.571,x)
  // Pavimento escalonado en planos inclinados para conservar la rasante.
- for(let j=0;j<4;j++)d.adoquin(-.049,16.517+j*2.271,16.879,2.289,0x9e9d93)
+ for(let j=0;j<7;j++)d.adoquin(-.049,16.517+j*2.271,16.879,2.289,0x9e9d93)
  for(let j=0;j<4;j++)d.adoquin(2.046,13.714+.47*j,1.237,.524,0xa49d93,-.013-j*.151)
  d.arbol(-7.954,18.416,9.133,'arbol')
  d.orientar()

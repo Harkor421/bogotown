@@ -4,9 +4,9 @@ Los cuatro frentes se dibujan en la celda −6006, con el eje local positivo dir
 
 | Vista | Planta | Referencia visual | Instancias a distancia y de cerca |
 | --- | --- | --- | --- |
-| riomar-laureles-64 | [674998460](https://www.openstreetmap.org/way/674998460) | Frente, placa 85-35 del inventario | 62 y 331 |
+| riomar-laureles-64 | [674998460](https://www.openstreetmap.org/way/674998460) | Frente, placa 85-35 del inventario | 62 y 164 |
 | riomar-torre-parque-64 | [674749014](https://www.openstreetmap.org/way/674749014) | Costado | 345 y 597 |
-| riomar-body-soul | [674749017](https://www.openstreetmap.org/way/674749017) | Frente, placa 85-53 | 124 y 362 |
+| riomar-body-soul | [674749017](https://www.openstreetmap.org/way/674749017) | Frente, placa 85-53 | 125 y 315 |
 | riomar-cochera-64 | [674998456](https://www.openstreetmap.org/way/674998456) | Acceso contiguo | 76 y 133 |
 
 ## Una entrada y una torre

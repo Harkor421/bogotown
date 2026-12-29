@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 302 | 527 | 446 |
+| Villa Santos | 829 | 303 | 526 | 445 |
 | Riomar | 358 | 36 | 322 | 171 |
-| Altos De Riomar | 612 | 107 | 505 | 248 |
+| Altos De Riomar | 612 | 109 | 503 | 247 |
 | Buenavista | 204 | 195 | 9 | 2 |
-| Total | 2003 | 640 | 1363 | 867 |
+| Total | 2003 | 643 | 1360 | 865 |
 
 346 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 24 | 126 | 26 | 114 | 0 | 12 |
+| Villa Santos | 25 | 126 | 26 | 114 | 0 | 12 |
 | Riomar | 12 | 9 | 10 | 0 | 5 | 0 |
-| Altos De Riomar | 16 | 27 | 32 | 32 | 0 | 0 |
+| Altos De Riomar | 16 | 29 | 32 | 32 | 0 | 0 |
 | Buenavista | 3 | 102 | 9 | 20 | 61 | 0 |
-| Total | 55 | 264 | 77 | 166 | 66 | 12 |
+| Total | 56 | 266 | 77 | 166 | 66 | 12 |
 
-396 huellas tienen alguna referencia visual del sitio o del conjunto, con 245 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 244 huellas con modelo.
+399 huellas tienen alguna referencia visual del sitio o del conjunto, con 253 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 244 huellas con modelo.
 
-584 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+587 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -123,6 +123,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ventanal-58 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-verde-59b | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-villa-margarita | 0 | 2 | 0 | 0 | 0 | 0 |
 | riomar-vitra-57 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-vivace | 0 | 2 | 0 | 0 | 0 | 0 |
 | riomar-wynwood | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -165,6 +166,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-luxor | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-marisol | 0 | 4 | 0 | 0 | 0 | 0 |
 | villa-maxxis | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-melilla | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-mykonos | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-obra-49d | 0 | 0 | 1 | 0 | 0 | 0 |

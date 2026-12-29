@@ -83,6 +83,14 @@ export function portalIpanema(n){
  const f=puertas[n-1],p=posicion(f,f.puerta,0)
  return [...mundo(-1.57*f.s,p[1]+(n===1||n===6?-.6:1.3)),...mundo(...p)]
 }
+// Un solo patio de seis casas. Los sólidos de la reja y la portería
+// se calculan ya en bordeIpanema. Se comparte el contorno para el tráfico.
+export function patioIpanema(){
+ const esquinas=[[-15.32,-10.42],[15.43,-10.42],[15.43,16.28],[-15.32,16.28]]
+ return {residenciaPropia:-4816608,tramosPrivados:[[97410,-3579.9,-938.2,-3590.5,-913.5]],
+  cerramiento:{contorno:Float32Array.from(esquinas.flatMap(p=>mundo(...p))),
+   paseos:[[...mundo(1.11,15.62),...mundo(-.12,-7.2)]]}}
+}
 export const visitasIpanema=['ipanema','ipanema-pasaje','ipanema-casa-5','ipanema-balcon']
 export function vistaIpanema(id,b){
  const j=b?b.ipanema>0?4:2:visitasIpanema.indexOf(id)

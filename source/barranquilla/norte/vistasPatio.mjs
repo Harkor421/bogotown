@@ -37,7 +37,7 @@ const decimal=x=>Math.round(x*100)/100
 const nombres=new Set([
  'buena-vizcaya','buena-alameda-casas','villa-altos','buena-la-castellana',
  'villa-quintas-bellavista','villa-santoral','villa-castelo','riomar-encanto',
- 'villa-petropolis','villa-rincon-parque','buena-reserva','riomar-altos-59','riomar-cayenas-96'
+ 'villa-petropolis','villa-rincon-parque','buena-reserva','riomar-altos-59','riomar-cayenas-96','riomar-villa-margarita'
 ])
 const piezas=new Map(),ocupacion=new Map()
 for(const [k,m] of red.manzanas){

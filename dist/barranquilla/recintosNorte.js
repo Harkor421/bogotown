@@ -32,6 +32,15 @@ export function registrarRecinto(red,q){
  const {residenciaPropia:residencia,n,dir,x,z,a,elevacion,edificio,cerramiento}=q
  const id='residencia-'+residencia
  if(residencia>=0||red.residencias.has(id))throw Error('Código de conjunto ocupado '+id)
+ // Conservar la vía de servicio para caminar y excluirla de las rutas
+ // de tráfico. Verificar los dos nodos antes de tocar la clasificación.
+ for(const [i,x,z,X,Z] of q.tramosPrivados||[]){
+  const s=red.segmentos[i]
+  if(!s||s.nombre||s.soloBus||s.sinPie||s.b.salidas.length!==1||
+    Math.hypot(s.a.x-x,s.a.z-z,s.b.x-X,s.b.z-Z)>.03)
+   throw Error('Revisar el acceso de '+q.id+' en el tramo '+i)
+  Object.assign(s,{privado:true,interno:true,pasoPie:true,peatonal:true,sinMotor:true,recinto:residencia})
+ }
  red.residencias.set(id,{id,n,dir,x,z,a,elevacion,edificio,residencia,
   aPie:true,accesoPropio:true,contorno:cerramiento.contorno,paseos:cerramiento.paseos,
   interiorPeatonal:true,limiteEstimado:true})

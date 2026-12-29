@@ -237,12 +237,16 @@ console.log('Cortezas de palma y almendro separadas en el atlas')
 
 // Una vista exterior que herede el ID de una galería anula la altura del terreno.
 for(const q of red.norte.values())assert.ok(!q.recinto,q.id+' · cámara exterior a nivel del mar')
+import {paraAuto,paraPeaton} from '../../../dist/barranquilla/restricciones.js'
 function comprobarRecinto(id,cantidad){
  const q=red.norte.get(id),r=red.residencias.get('residencia-'+q.residenciaPropia)
  assert.ok(r.interiorPeatonal&&r.limiteEstimado)
- assert.equal(q.ocultar.length,cantidad)
- assert.equal(vistasPorConjunto[r.residencia][1],cantidad)
- for(const [x,z] of q.ocultar)assert.equal(red.sectores.en(x,z),r,id)
+ if(q.plantasFijas)assert.equal(q.plantasFijas.length,cantidad)
+ else{
+  assert.equal(q.ocultar.length,cantidad)
+  assert.equal(vistasPorConjunto[r.residencia][1],cantidad)
+  for(const [x,z] of q.ocultar)assert.equal(red.sectores.en(x,z),r,id)
+ }
  // Probar todo el eje del paseo y no solo los puntos de aparición.
  for(const [x,z,X,Z] of r.paseos){
   const n=Math.ceil(Math.hypot(X-x,Z-z)*4)
@@ -256,6 +260,14 @@ function comprobarRecinto(id,cantidad){
  for(const s of red.segmentos){
   const a=s.a
   if(Math.hypot(a.x-q.x,a.z-q.z)>s.l+128)continue
+  if(s.recinto===r.residencia){
+   assert.ok(s.privado&&s.interno&&!paraAuto(s)&&paraPeaton(s))
+   const x=(a.x+s.b.x)/2,z=(a.z+s.b.z)/2
+   assert.equal(red.sectores.en(x,z),r,id)
+   assert.equal(red.cerca(x,z,0,1)?.s.id,s.id)
+   assert.ok(!red.cerca(x,z,1,2))
+   continue
+  }
   for(let l=0;l<s.l;l+=.4){
    const x=a.x+l*s.dx,z=a.z+l*s.dz
    assert.ok(!ocupa(r.contorno,x,z,s.an/2),id+' · calle dentro del recinto '+s.id)
@@ -266,3 +278,10 @@ function comprobarRecinto(id,cantidad){
 }
 comprobarRecinto('riomar-altos-59',12)
 comprobarRecinto('riomar-cayenas-96',18)
+
+comprobarRecinto('riomar-villa-margarita',2)
+comprobarRecinto('ipanema',2)
+for(const [i,r,a,b] of [[96953,-642094092,14533,14534],[97410,-4816608,75536,75537]]){
+ assert.equal(red.segmentos[i].recinto,r)
+ for(const k of [a,b])assert.ok(paraAuto(red.segmentos[k]),'El acceso bloqueó la calle '+k)
+}

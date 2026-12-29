@@ -1,7 +1,7 @@
 // Estos frentes se dibujan por lote en fachadas.js, incluidos los patios.
 // Conservar las huellas visibles permite cargar cada hilera con su propia celda.
 import {visitasMarisol,vistaMarisol,portalMarisol} from './villaMarisol.js'
-import {visitasIpanema,vistaIpanema,portalIpanema} from './ipanema.js'
+import {visitasIpanema,vistaIpanema,portalIpanema,patioIpanema} from './ipanema.js'
 const ficha=id=>'https://www.fincaraiz.com.co/casa-en-venta'+(id===191996489?'':'-en-villa-santos-barranquilla')+'/'+id
 export function pasajes48(){
  const marisol=visitasMarisol.map((id,i)=>({...vistaMarisol(id),
@@ -11,6 +11,7 @@ export function pasajes48(){
   fuente:ficha([191996489,194229985,194229985,191996489][i]),
   alcance:'Fotos de la entrada y el pasaje · Detalles estimados'}))
  Object.assign(marisol[0],{residenciaPropia:1244655650,plantasFijas:[1244655652,1244655651,751892513,751892512]})
+ Object.assign(ipanema[0],patioIpanema())
  ipanema[0].plantasFijas=[674278658,674278660]
  // El número proviene del vínculo de la vivienda con Catastro. Solo se rotula
  // sobre el muro cuando existe una foto que permita reconocer la placa.

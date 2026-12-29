@@ -174,10 +174,36 @@ function reticula(n=0,horizontal=false,espesor=0){
  m.setAttribute('position',new T.Float32BufferAttribute(xyz,3));m.setIndex(indices);m.computeVertexNormals()
  return m
 }
+// Una roseta comparte una sola matriz entre sus doce hojas. La nervadura
+// se eleva entre las dos mitades y la punta se curva hacia el exterior.
+function roseta(){
+ const xyz=[],idx=[],rgb=[]
+ for(let i=0;i<12;i++){
+  const a=i*2.4,l=.648+.176*cos(i*1.877),r=.37+.194*sin(i*3.733),b=xyz.length/3
+  for(const [j,[t,u,w]] of [[.018,0,.008],[.27,.59,.063],[.68,1,.108],[1,.783,.001]].entries()){
+   for(let k=-1;k<=1;k++){
+    const x=t*r,z=w*k,y=l*u+(!k?w*.398:0)+z*cos(a)*.338
+    xyz.push(x*cos(a)-z*sin(a),y,z*cos(a)+x*sin(a))
+    const v=(k===0?1.22:.926)*(.402+.71*t+.145*cos(i*1.1))
+    rgb.push(v*(.69+.5*t),v,v*.86)
+   }
+   if(j)for(let k=0;k<2;k++){
+    const n=b+(j-1)*3+k
+    idx.push(n,n+1,n+3,n+3,n+1,n+4)
+   }
+  }
+ }
+ const m=new T.BufferGeometry()
+ m.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ m.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ m.setIndex(idx);m.computeVertexNormals()
+ return m
+}
+const follaje=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
  reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
- reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011))
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta())
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -259,6 +285,10 @@ export function tallerUrbano(i,j,detalle){
  }
  function balcon(x,y,z,w,f,c){anotar(detalle?8:9,x,y,z,w/3.376,1,f,0,c)}
  function ventanaArco(x,y,z,w,h,l,c,a=0){anotar(6,x,y,z,w,h,l,a,c)}
+ function mata(x,y,z,h,a,c){
+  if(detalle)anotar(17,x,y,z,h,h,h,a,c)
+  else esfera(x,y+.4*h,z,.32*h,.384*h,.32*h,c)
+ }
  function esfera(x,y,z,w,h,f,c){anotar(1,x,y,z,w,h,f,0,c)}
  function tronco(x,y,z,r,b,h,c){
   if(r<b){caja(x,y,z,b*1.45,h,b*1.45,0,c);return}
@@ -391,14 +421,14 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===17?follaje:k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||'Perfiles de fachada'
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===17?'Hojas de antejardín':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {superficie,caja,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {superficie,caja,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,mata,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }
