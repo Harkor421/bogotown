@@ -1,3 +1,5 @@
+import {villaFrentes} from '../../../dist/barranquilla/villaFrentes.js'
+import {rioFrentes} from '../../../dist/barranquilla/rioFrentes.js'
 import {villa47} from '../../../dist/barranquilla/villa47.js'
 import {rioSur} from '../../../dist/barranquilla/rioSur.js'
 // Compara las cajas que realmente dibujan las fachadas con la silueta.
@@ -17,7 +19,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
@@ -44,8 +46,8 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   const [cerca]=lotes(m,false,true),[lejos]=lotes(m,true,true)
   assert.equal(cerca.h,6)
   assert.equal(lejos.h,h);assert.equal(lejos.tonoNorte,tono)
-  assert.equal(lejos.tipo,'torre');cantidad++
+  assert.equal(lejos.tipo,Math.round(h/3.12)>=5?'torre':'casa',id);cantidad++
  }
 }
 assert.ok(cantidad>=51)
-console.log('Cuerpos de torre coherentes en el horizonte',cantidad)
+console.log('Cuerpos de edificio coherentes en el horizonte',cantidad)

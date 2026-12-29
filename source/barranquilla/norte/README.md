@@ -68,13 +68,13 @@ La ficha de un conjunto con vías interiores incluye un enlace con la cantidad d
 
 Se corrigió la ubicación de los accesos de [Brizo y Toledo](buenaFotos.md). La capa de [Altos de Bonavista](buenaDos.md) añade tres torres y una entrada distinta de la de Brizo a lo largo del mismo borde de la calle 99. El [Movich Buró 51 y Carulla](rioCalle.md) se ven desde Altos de Riomar. Sus dos huellas están en Altos del Limón, fuera de los cuatro polígonos del inventario.
 
-La comprobación del 28 de diciembre de 2026 dio 517 huellas asociadas a modelos entre las 2.003 del inventario. De ellas, 461 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.
+La comprobación del inventario dio 522 huellas asociadas a modelos entre las 2.003 del inventario. De ellas, 466 tienen una referencia parcial o compartida. Las 356 cámaras que miran a viviendas se contabilizan por separado. El número de vistas no mide el número de fotos disponibles ni el de fachadas iguales al original.
 
 ## Fachadas, alturas y profundidad
 
 - En [Villa Santos](villaResidencias.md) se distinguen Bio Banús y Stilo K47 desde la carrera 47 y la entrada de Bijao desde la calle 101B. El [registro de Latitud](https://valortotal.com.co/edificio/barranquilla/edificio-latitud-edificio) permite corregir las cinco plantas de la calle 102 #50-75. La altura entre pisos es una estimación. La fachada de Latitud sigue pendiente de foto.
 - En [Altos de Riomar](rioResidencias.md) se incorporan los otros bloques de Puerta del Sol y el acceso de la carrera 64C con calle 91A. En Buenavista se separan [Homecenter y Patio Constructor](buenaComercio.md) y se revisa [la fuente de Vizcaya](conjuntos99.md).
-- El filtro **Relieve automático** muestra únicamente las 724 huellas que al acercarse generaron geometría adicional sin un modelo del sitio. El programa parte del muro de la cartografía y recorta las jambas y alféizares de los ventanales siguiendo la textura existente. El vidrio simula cambios de perspectiva. Ese detalle visual es estimado y no suma fachadas verificadas. La malla lejana conserva la misma cantidad de triángulos.
+- El filtro **Relieve automático** muestra únicamente las 720 huellas que al acercarse generaron geometría adicional sin un modelo del sitio. El programa parte del muro de la cartografía y recorta las jambas y alféizares de los ventanales siguiendo la textura existente. El vidrio simula cambios de perspectiva. Ese detalle visual es estimado y no suma fachadas verificadas. La malla lejana conserva la misma cantidad de triángulos.
 - `node source/barranquilla/norte/prueba_vanos.mjs` compara cada lote con y sin relieve y revisa que no falte superficie en los alzados. Tras cambiar los edificios, `node source/barranquilla/norte/prueba_vanos.mjs --actualizar` regenera la lista para el catálogo.
 
 ## Llegada a los conjuntos
@@ -96,7 +96,7 @@ La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las altu
 - En Villa Santos, [Sunset View](villaMas.md) se alza sobre la planta curva de la carrera 49E. La cámara de Bio Banús se acerca a la carrera 47. La de Stilo K47 mira a la entrada desde la misma vía.
 - En Altos de Riomar y Riomar se añadieron [Vitra 57 y Gaia](rioMas.md). Los balcones siguen la curvatura de cada torre. La altura de Gaia queda pendiente de comprobación.
 - Las vistas `buena-raquetas` y `buena-tenis` comparten [pabellones, tribunas y diez canchas](buenaMas.md). La superficie de dobles de cada pista se nivela en la malla de dos metros. La prueba `node source/barranquilla/norte/prueba_raquetas.mjs` comprueba los diez centros, las marcas, la continuidad de la altura en 11.270 muestras y las dos llegadas.
-- Al seleccionar un edificio en el [inventario](../../../dist/barranquilla/fachadas.html), la referencia sirve para comparar lo que se ve en el encuadre. En las caras sin fotografías se mantienen aproximaciones. Las 517 huellas ligadas a modelos se distribuyen entre Villa Santos (262 de 829), Riomar (17 de 358), Altos de Riomar (52 de 612) y Buenavista (186 de 204). Las otras 1.486 mantienen el trazado de base, con distintos grados de detalle automático.
+- Al seleccionar un edificio en el [inventario](../../../dist/barranquilla/fachadas.html), la referencia sirve para comparar lo que se ve en el encuadre. En las caras sin fotografías se mantienen aproximaciones. Las 522 huellas ligadas a modelos se distribuyen entre Villa Santos (265 de 829), Riomar (19 de 358), Altos de Riomar (52 de 612) y Buenavista (186 de 204). Las otras 1.481 mantienen el trazado de base, con distintos grados de detalle automático.
 
 ## Carrera 48, calle 106 y Altos de Riomar
 
@@ -110,9 +110,9 @@ La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las altu
 
 En [el visor](../../../dist/barranquilla/fachadas.html) se puede abrir el detalle de la referencia y elegir un ángulo. Cada enlace abre el sitio que publicó la foto o la galería. No se descargan fotografías al iniciar el juego. Algunas galerías pueden cambiar, requerir sesión o dejar de estar disponibles.
 
-El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) contiene 78 fichas de modelos con 127 enlaces, algunos compartidos entre ángulos. Hay 22 fichas con foto del frente, 26 con vistas del conjunto, 14 con un detalle parcial, cinco con datos de planta o dirección, nueve con ejemplos del barrio y dos con perspectivas de proyecto. Seis de los modelos corresponden a ubicaciones fuera del recorte.
+El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) contiene 83 fichas de modelos con 135 enlaces, algunos compartidos entre ángulos. Hay 25 fichas con foto del frente, 26 con vistas del conjunto, 16 con un detalle parcial, cinco con datos de planta o dirección, nueve con ejemplos del barrio y dos con perspectivas de proyecto. Seis de los modelos corresponden a ubicaciones fuera del recorte.
 
-En el recorte, las 517 huellas con modelo tienen ficha. Hay 21 con una vista del frente, 275 con foto compartida del conjunto y 27 con vista parcial. Las 194 restantes se documentan con ejemplos del sector (182), perspectivas de proyecto (5) o datos de planta (7). Una vista del conjunto no acredita cada casa ni las caras ocultas de sus edificios.
+En el recorte, las 522 huellas con modelo tienen ficha. Hay 24 con una vista del frente, 275 con foto compartida del conjunto y 29 con vista parcial. Las 194 restantes se documentan con ejemplos del sector (182), perspectivas de proyecto (5) o datos de planta (7). Una vista del conjunto no acredita cada casa ni las caras ocultas de sus edificios.
 
 - **Con foto del sitio o conjunto** incluye referencias compartidas, vistas parciales y tomas frontales.
 - **Sin foto del sitio** agrupa las huellas sin clasificar, las que solo tienen información de planta o dirección y las que tienen ejemplos de la zona o perspectivas comerciales. Se puede filtrar cada tipo por separado.
@@ -135,3 +135,9 @@ Las pistas no alteran la geometría ni el recuento de cobertura. La ficha de cad
 | Buenavista | 1366735820, 682947246, 677169765 | Anexos de Palm Avenue y Vizcaya próximos a la cancha y las piscinas. |
 
 La prueba [prueba_evidencia.mjs](prueba_evidencia.mjs) revisa la separación entre las fotos de un frente y las de un anexo, los destinos de las casas, la selección y exportación y la altura del letrero dentro de la marquesina de Villa Marisol.
+
+## Frentes y patios de la carrera 58, Villa Santos y Buenavista
+
+- [Antilia, Montearagón y Palmagua](villaFrentes.md) tienen tres accesos y frentes diferenciados. El número de pisos de Antilia es provisional. El inventario usa la altura visible del cuerpo modelado cuando se conoce.
+- [Ventanal y terraza de Mimi en Plaza Catalunya](rioFrentes.md) incluyen dos vistas parciales de la carrera 58. La placa 86-30 es el punto desde el que se fotografió la casa de enfrente.
+- [Piscinas de Vizcaya, La Castellana y Alameda](buenaPatios.md) agrega tres destinos peatonales y cuatro vasos. La [prueba de contornos](prueba_buenaPatios.mjs) compara los 51 vértices, las colisiones y el campo de visión. Estas visitas no aumentan el total de edificios.

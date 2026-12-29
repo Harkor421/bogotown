@@ -32,6 +32,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-antilia':1,'villa-montearagon':1,'villa-palmagua':1,'riomar-ventanal-58':1,'riomar-catalunya':1,
+
  'villa-lanzerotti':1,'villa-zaky':1,'villa-maxxis':1,'villa-99-107':2,
  'riomar-valle-real':1,'riomar-bariloche':1,'olimpica-villa-santos':1,'villa-cosecha':2,
  'buena-raquetas':3,'villa-sunset-view':1,'riomar-gaia-58':1,'riomar-vitra-57':1,
@@ -156,6 +158,11 @@ assert.ok(rio.length>250)
 const inv=inventarioNorte(red)
 const conModelo=inv.filter(b=>b.modelo)
 for(const q of conModelo)assert.ok(evidencia(q)?.nota,q.id+' · falta la ficha de referencia')
+for(const [modelo,pisos,alto] of [['villa-antilia',12,37.8],['villa-montearagon',7,21.84],
+ ['villa-palmagua',4,12.48],['riomar-ventanal-58',2,6.2],['riomar-catalunya',4,12.48]]){
+ const pieza=conModelo.find(q=>q.modelo===modelo)
+ assert.ok(pieza&&pieza.pisos===pisos&&pieza.alto===alto,modelo+' · medidas de juego')
+}
 console.log('Inventario',inv.length,'huellas, de ellas',conModelo.length,'con modelo y',
  conModelo.filter(b=>red.norte.get(b.modelo)?.alcance||!red.norte.get(b.modelo)?.fuente).length,'con referencia parcial')
 
