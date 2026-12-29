@@ -35,4 +35,9 @@ for(const q of casas){
 }
 assert.equal(new Set(casas.map(q=>q.id)).size,casas.length)
 console.log('Total',casas.length,'con material',casas.filter(q=>q.material.length).length)
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(casas))
+import {informe} from './cobertura.mjs'
+const ruta=new URL('./COBERTURA.md',import.meta.url)
+const contenido=informe(casas,zonas,red)
+if(process.argv[2]==='--cobertura')writeFileSync(ruta,contenido)
+else if(!process.argv[2])assert.equal(readFileSync(ruta,'utf8'),contenido,'Revisar cobertura antes de publicar')
+else writeFileSync(process.argv[2],JSON.stringify(casas))

@@ -32,10 +32,10 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'buena-reserva':49,
+ 'villa-baskonia':1,'villa-forest-hills':1,'riomar-valladolid':1,'riomar-bambu-94':1,'riomar-monza':1,
  'villa-sofia-98b':2,'villa-alcatraces':2,'villa-bahamas':2,'buena-brizo-pabellon':1,'buena-bonavista-pabellon':1,'buena-santillana-entrada':2,'buena-alameda-entrada':1,'riomar-casa-58-86':1,'riomar-casa-59-84':1,'riomar-forest-59':1,
-
  'villa-antilia':1,'villa-montearagon':1,'villa-palmagua':1,'riomar-ventanal-58':1,'riomar-catalunya':1,
-
  'villa-lanzerotti':1,'villa-zaky':1,'villa-maxxis':1,'villa-99-107':2,
  'riomar-valle-real':1,'riomar-bariloche':1,'olimpica-villa-santos':1,'villa-cosecha':2,
  'buena-raquetas':3,'villa-sunset-view':1,'riomar-gaia-58':1,'riomar-vitra-57':1,

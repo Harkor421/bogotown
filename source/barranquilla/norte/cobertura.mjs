@@ -1,0 +1,41 @@
+// Una planta solo cuenta una vez, aunque tenga varias puertas y varias fotografías.
+import assert from 'node:assert/strict'
+import {evidencia,admite} from '../../../dist/barranquilla/evidenciaNorte.js'
+import {vanosInventario} from '../../../dist/barranquilla/vanosInventario.js'
+export function informe(casas,zonas,red){
+ const niveles=['frente','conjunto','detalle','sector','proyecto','planta']
+ const fichas=casas.map(q=>({...q,ref:evidencia(q)}))
+ const modelos=fichas.filter(q=>q.modelo)
+ const enlaces=new Set()
+ for(const q of modelos){
+  assert.ok(niveles.includes(q.ref?.nivel),q.id)
+  assert.ok(!vanosInventario.has(q.id),q.id+' tiene dos fachadas')
+  if(admite(q,'fotos'))for(const [,url] of q.ref.fotos)enlaces.add(url)
+ }
+ const n=(a,f)=>a.filter(f).length
+ const serie=a=>niveles.map(k=>n(a,q=>q.ref?.nivel===k))
+ const resumen=['# Fachadas del norte','',
+  'El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huella, sus fuentes, la vista del juego y las tareas pendientes. El CSV se exporta con los filtros actuales. Las medidas son las usadas en el juego.','',
+  '| Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |',
+  '| --- | ---: | ---: | ---: | ---: |']
+ const grupos=[...zonas,'Total'].map(b=>[b,b==='Total'?fichas:fichas.filter(q=>q.barrio===b)])
+ const fila=(...x)=>resumen.push('| '+x.join(' | ')+' |')
+ for(const [b,r] of grupos){
+  const m=n(r,q=>q.modelo)
+  fila(b,r.length,m,r.length-m,n(r,q=>vanosInventario.has(q.id)))
+ }
+ const inicio=t=>resumen.push('','| '+t+' | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |','| --- | ---: | ---: | ---: | ---: | ---: | ---: |')
+ resumen.push('','## Qué muestran las imágenes','',
+  'Las columnas solo incluyen huellas con modelo. Una vista compartida puede documentar muchas casas sin mostrar cada una de ellas. Ejemplo de zona, proyecto y planta indican que falta una imagen identificable del exterior del sitio.')
+ inicio('Barrio')
+ for(const [b,r] of grupos)fila(b,...serie(r.filter(q=>q.modelo)))
+ const fotos=n(modelos,q=>admite(q,'fotos'))
+ const parcial=n(modelos,q=>red.norte.get(q.modelo)?.alcance||!red.norte.get(q.modelo)?.fuente)
+ resumen.push('',fotos+' huellas tienen alguna referencia visual del sitio o del conjunto, con '+enlaces.size+' enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras '+(modelos.length-fotos)+' huellas con modelo.','',
+  parcial+' huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.','',
+  '## Revisión por destino','',
+  'El código de la primera columna permite localizar las construcciones en el buscador del visor. Las cifras cuentan huellas, no fotografías.')
+ inicio('Código')
+ for(const id of [...new Set(modelos.map(q=>q.modelo))].sort())fila(id,...serie(modelos.filter(q=>q.modelo===id)))
+ return resumen.join('\n')+'\n'
+}

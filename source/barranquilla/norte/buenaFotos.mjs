@@ -30,7 +30,7 @@ const {sin,cos,hypot,floor}=Math
 const ids=[
  [683336615,683336616],[682888720,682888719],[682888716,682888717,682888718],
  [682888722,682888721],[707048363,707048364],[682830843,682830844,682830845],[682481205],[682830841,682830840],
- [12,15,19,21,22,23,24,25,26,27,28,29,30,32,34,36,38,40,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,953,954,955,956,957,958,959,960,961].map(k=>677168000+k)
+ [12,15,19,21,22,23,24,25,26,27,28,29,30,32,34,36,38,40,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,953,954,955,956,957,958,959,960,961,962,963,964].map(k=>677168000+k)
 ]
 const zona=[]
 for(let i=-14;i<=-9;i++)for(let j=-10;j<=-6;j++)zona.push(...lotes(red.manzanas.get(i*1000+j)))
@@ -90,6 +90,23 @@ for(const [k,q] of buenaFotos.entries()){
   const pieza=zona.find(b=>b.osm===ids[k][j])
   if(!pieza||!ocupa(pieza.huella,X,Z,.024)||red.modeloNorte(pieza)?.id!==q.id||!ocupa(propiedad.contorno,X,Z,0))errores.push([id,'huella',X,Z,pieza?.osm])
  }
+ if(id==='buena-reserva'){
+  // La piscina se estimó dentro del claro, sin sacar el piso de la
+  // propiedad ni cortar el carril interior o las plantas del conjunto.
+  const plataforma=q.solidos.at(-1)
+  for(let i=0;i<plataforma.length;i+=2)for(let t=0;t<=60;t++){
+   const j=(i+2)%plataforma.length
+   const u=(plataforma[i]*(60-t)+plataforma[j]*t)/60
+   const v=(plataforma[i+1]*(60-t)+plataforma[j+1]*t)/60
+   assert.ok(ocupa(propiedad.contorno,u,v,0),'borde de la terraza')
+   assert.ok(!zona.some(b=>ids[k].includes(b.osm)&&ocupa(b.huella,u,v,.15)),'terraza sobre una planta')
+   for(const {a,b,an} of red.calles.get(floor(u/256)*1000+floor(v/256))||[]){
+    const m=b.x-a.x,n=b.z-a.z
+    const f=Math.max(0,Math.min(1,((u-a.x)*m+(v-a.z)*n)/(m*m+n*n||1)))
+    assert.ok(hypot(u-a.x-f*m,v-a.z-f*n)>an*.5+.5,'terraza sobre calzada')
+   }
+  }
+ }
  const ajenos=zona.filter(b=>b.huella&&hypot(b.x-x,b.z-z)<140&&!ids[k].includes(b.osm))
  if(red.agua(x,z)||red.sectores.bloqueo(x,z,.87,0,'pie')||ajenos.some(b=>ocupa(b.huella,x,z,.87)))errores.push([id,'llegada'])
  grupo.updateMatrixWorld()
@@ -98,8 +115,8 @@ for(const [k,q] of buenaFotos.entries()){
  retrato.position.copy(ojo)
  retrato.lookAt(x+sin(a),ojo.y+.05-e,z-cos(a))
  retrato.updateMatrixWorld()
- // Centro y cuatro puntos interiores del rótulo. Los frontones de las casas
- // comparten la misma lámina, pero tienen una proporción distinta.
+ // Centro y cuatro puntos interiores de cada rótulo, incluidas las
+ // tres líneas de la placa de Reserva de San Bernardo.
  grupo.traverse(mesh=>{
   if(mesh.name!=='Paños de fachada')return
   const pos=mesh.geometry.attributes.position
@@ -110,20 +127,20 @@ for(const [k,q] of buenaFotos.entries()){
    const p=a.clone().lerp(c,.5)
    rotulos++
    for(const v of [p,...vertices.map(w=>w.lerp(p,.28))]){
-    if(id==='buena-toledo'||id==='buena-brizzo'){
+    if(id==='buena-toledo'||id==='buena-brizzo'||id==='buena-reserva'){
      const pos=v.clone().project(retrato)
      if(Math.max(Math.abs(pos.x),Math.abs(pos.y))>1)errores.push([id,'retrato',pos.x,pos.y])
     }
     const ray=new T.Raycaster(ojo,v.clone().sub(ojo).normalize(),.03,v.distanceTo(ojo)+.03)
     if(ray.intersectObject(grupo,true)[0]?.object!==mesh)errores.push([id,'rótulo tapado',i])
-    if(id==='buena-toledo'||id==='buena-brizzo'){
+    if(id==='buena-toledo'||id==='buena-brizzo'||id==='buena-reserva'){
      const sector=primeraSuperficie(ray,v.distanceTo(ojo))
      if(!sector||Math.abs(sector.distance-v.distanceTo(ojo))>.035)errores.push([id,'rótulo desde la calle',i])
     }
    }
   }
  })
- // La caseta de las casas es de una planta. Se muestrea su cornisa.
+ // En Reserva se muestrean la reja y los dos tramos del pórtico.
  for(const t of [0,.05-e,id==='buena-reserva'?.171:.29-e]){
   const dir=new T.Vector3(sin(a),t,-cos(a)).normalize()
   const r=new T.Raycaster(ojo,dir,.01,170)
@@ -142,6 +159,6 @@ for(const [k,q] of buenaFotos.entries()){
  console.log({id,cuerpos,bajos,ms:Math.round(ms),vistas})
 }
 console.log({total,medio,rotulos})
-assert.equal(rotulos,15)
+assert.equal(rotulos,17)
 assert.deepEqual(errores,[])
 assert.ok(total<23500&&medio<13200)

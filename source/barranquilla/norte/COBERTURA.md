@@ -1,0 +1,126 @@
+# Fachadas del norte
+
+El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huella, sus fuentes, la vista del juego y las tareas pendientes. El CSV se exporta con los filtros actuales. Las medidas son las usadas en el juego.
+
+| Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
+| --- | ---: | ---: | ---: | ---: |
+| Villa Santos | 829 | 273 | 556 | 250 |
+| Riomar | 358 | 21 | 337 | 188 |
+| Altos De Riomar | 612 | 56 | 556 | 266 |
+| Buenavista | 204 | 194 | 10 | 2 |
+| Total | 2003 | 544 | 1459 | 706 |
+
+## Qué muestran las imágenes
+
+Las columnas solo incluyen huellas con modelo. Una vista compartida puede documentar muchas casas sin mostrar cada una de ellas. Ejemplo de zona, proyecto y planta indican que falta una imagen identificable del exterior del sitio.
+
+| Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Villa Santos | 15 | 126 | 5 | 114 | 0 | 13 |
+| Riomar | 3 | 9 | 4 | 0 | 5 | 0 |
+| Altos De Riomar | 7 | 27 | 20 | 2 | 0 | 0 |
+| Buenavista | 3 | 162 | 9 | 20 | 0 | 0 |
+| Total | 28 | 324 | 38 | 136 | 5 | 13 |
+
+390 huellas tienen alguna referencia visual del sitio o del conjunto, con 129 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 154 huellas con modelo.
+
+488 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+
+## Revisión por destino
+
+El código de la primera columna permite localizar las construcciones en el buscador del visor. Las cifras cuentan huellas, no fotografías.
+
+| Código | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| aqualina-plaza | 0 | 3 | 0 | 0 | 0 | 0 |
+| buena-alameda | 0 | 0 | 1 | 0 | 0 | 0 |
+| buena-alameda-casas | 0 | 60 | 0 | 0 | 0 | 0 |
+| buena-alameda-entrada | 0 | 0 | 1 | 0 | 0 | 0 |
+| buena-alkosto | 1 | 0 | 0 | 0 | 0 | 0 |
+| buena-balcones | 0 | 2 | 0 | 0 | 0 | 0 |
+| buena-bonavista | 0 | 3 | 0 | 0 | 0 | 0 |
+| buena-bonavista-pabellon | 0 | 0 | 1 | 0 | 0 | 0 |
+| buena-brizo-pabellon | 0 | 0 | 1 | 0 | 0 | 0 |
+| buena-brizzo | 0 | 3 | 0 | 0 | 0 | 0 |
+| buena-constructor | 0 | 0 | 1 | 0 | 0 | 0 |
+| buena-homecenter | 1 | 0 | 0 | 0 | 0 | 0 |
+| buena-la-castellana | 0 | 0 | 0 | 20 | 0 | 0 |
+| buena-palm-avenue | 0 | 2 | 0 | 0 | 0 | 0 |
+| buena-raquetas | 0 | 3 | 0 | 0 | 0 | 0 |
+| buena-reserva | 0 | 49 | 0 | 0 | 0 | 0 |
+| buena-santillana | 0 | 0 | 2 | 0 | 0 | 0 |
+| buena-santillana-entrada | 0 | 0 | 2 | 0 | 0 | 0 |
+| buena-toledo | 0 | 2 | 0 | 0 | 0 | 0 |
+| buena-vizcaya | 0 | 36 | 0 | 0 | 0 | 0 |
+| ghl-barranquilla | 1 | 0 | 0 | 0 | 0 | 0 |
+| ghl-collection | 1 | 0 | 0 | 0 | 0 | 0 |
+| ipanema | 0 | 2 | 0 | 0 | 0 | 0 |
+| olimpica-villa-santos | 1 | 0 | 0 | 0 | 0 | 0 |
+| plaza-del-parque | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-64c-91a | 0 | 0 | 0 | 2 | 0 | 0 |
+| riomar-amaria | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-american-golf | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-bambu-94 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-bariloche | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-biffi | 0 | 2 | 0 | 0 | 0 | 0 |
+| riomar-boutique-m | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-casa-58-86 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-casa-59-84 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-casa-nico | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-catalunya | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-duville | 0 | 3 | 0 | 0 | 0 | 0 |
+| riomar-encanto | 0 | 21 | 0 | 0 | 0 | 0 |
+| riomar-epoca | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-espiritu-santo | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-forest-59 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-gaia-58 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-laureles | 0 | 5 | 0 | 0 | 0 | 0 |
+| riomar-lunique | 0 | 0 | 0 | 0 | 4 | 0 |
+| riomar-meridiem | 0 | 2 | 0 | 0 | 0 | 0 |
+| riomar-monza | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-puerta-sol | 0 | 0 | 11 | 0 | 0 | 0 |
+| riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 |
+| riomar-valladolid | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-ventanal-58 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-vitra-57 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-vivace | 0 | 2 | 0 | 0 | 0 | 0 |
+| riomar-wynwood | 0 | 0 | 0 | 0 | 1 | 0 |
+| torres-atlantico | 0 | 2 | 0 | 0 | 0 | 0 |
+| villa-107-49e | 0 | 0 | 0 | 9 | 0 | 0 |
+| villa-99-107 | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-alameda-100 | 0 | 2 | 0 | 0 | 0 | 0 |
+| villa-alameda-towers | 0 | 2 | 0 | 0 | 0 | 0 |
+| villa-alcatraces | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-altos | 0 | 18 | 0 | 0 | 0 | 0 |
+| villa-antilia | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-bahamas | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-baskonia | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-bijao | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-bio-banus | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-castelo | 0 | 0 | 0 | 26 | 0 | 0 |
+| villa-castilla-vieja | 0 | 0 | 0 | 12 | 0 | 0 |
+| villa-cosecha | 0 | 0 | 1 | 0 | 0 | 1 |
+| villa-forest-hills | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-gran-logia | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-la-ria | 0 | 2 | 0 | 0 | 0 | 0 |
+| villa-lanzerotti | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-lanzerotti-2 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-luxor | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-marisol | 0 | 4 | 0 | 0 | 0 | 0 |
+| villa-maxxis | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-onix | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-palmagua | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-petropolis | 0 | 0 | 0 | 14 | 0 | 0 |
+| villa-quintas-bellavista | 0 | 93 | 0 | 0 | 0 | 0 |
+| villa-rincon-parque | 0 | 0 | 0 | 9 | 0 | 0 |
+| villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-santoral | 0 | 0 | 0 | 44 | 0 | 0 |
+| villa-skorpio | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-sofia-98b | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-soho-102 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-stilo-k47 | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-sunset-100 | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-sunset-view | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-zaky | 1 | 0 | 0 | 0 | 0 | 0 |
