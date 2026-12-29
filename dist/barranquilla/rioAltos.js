@@ -1,0 +1,251 @@
+// La carrera 59B separa los dos accesos. Los giros de las torres y el de
+// la calle son diferentes. Véanse la planta y las fotos en norte/rioAltos.md.
+const {PI,sin,cos}=Math
+const nieve=0xf5f5f1,cal=0xfbfaf5,marfil=0xece6d5,aluminio=0xc1cdcc,
+      ventana=0x405661,gris=0x4e575e,celeste=0x72a2aa,bronce=0x776756
+function piezas(d){
+ const c=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ function vano(x,y,z,w,h,n,t=ventana,perfil=aluminio){
+  c(x,y,z,w,h,.071,t)
+  if(!d.detalle)return
+  for(let k=0;k<=n;k++)c(x+w*(k/n-.5),y,z+.054,.047,h,.038,perfil)
+  for(const s of [-1,1])c(x,y+s*h/2,z+.059,w+.042,.061,.039,perfil)
+ }
+ function seto(x,y,z,w,flor){
+  const n=Math.ceil(w*(d.detalle?4.3:1.151))
+  for(let i=0;i<n;i++){
+   const u=x+w*((i+.5)/n-.5),v=z+.073*sin(i*5.1),h=y+.089*cos(3.83*u)
+   d.esfera(u,h,v,w*.724/n,.264,.349,i%2?0x4b792e:0x5d8f45)
+   if(flor&&d.detalle&&i%3!==1){
+    for(let k=0;k<4;k++)d.esfera(u+sin(k*3.8)*.11,h+.189+.057*sin(k),v+.172+.082*cos(k*3.8),.071,.059,.078,flor)
+   }
+  }
+ }
+ return {c,vano,seto}
+}
+
+function trivento(d){
+ const X=-1969.8,Z=-1767,A=-PI/2-.027
+ const {c,vano}=piezas(d)
+ const rojo=0xb74837
+ d.orientar(X,Z,A)
+ // Una sola planta recoge las dos alas, el paso hundido y los cuerpos de servicio.
+ // Conservar la hendidura del frente occidental en vez de cerrar el patio.
+ function bloque(x0,x1,z0,z1,h,t=nieve){
+  c((x0+x1)/2,(h-1.64)/2,(z0+z1)/2,x1-x0,h+1.64,z1-z0,t)
+ }
+ bloque(-9.51,13.12,-.684,18.115,39.48)
+ bloque(-9.51,-1.333,18.112,24.113,39.371)
+ bloque(3.965,13.126,18.11,24.409,39.211)
+ bloque(-9.5,4.443,-15.371,-6.867,39.168)
+ bloque(-15.649,-.239,-24.404,-15.346,39.192)
+ bloque(-9.487,-6.24,-6.889,-.641,38.834)
+ bloque(-6.235,4.362,-6.861,-.662,5.151)
+ // Galerías de las dos alas alrededor del vacío interior.
+ for(let j=0;j<11;j++){
+  const y=5.31+3.047*j
+  c(-1.023,y,-5.805,10.856,.481,2.212,cal)
+  for(const x of [-4.572,-.221,2.859])c(x,y+1.586,-6.825,1.876,1.231,.096,ventana)
+  c(-1.037,y+.666,-4.713,10.738,.907,.115,nieve)
+  if(d.detalle){
+   for(let k=0;k<6;k++)c(-1.047,y+.388+k*.117,-4.641,10.692,.045,.032,0xc9ceca)
+  }
+  // Cortes profundos entre los paños lisos y las pequeñas ventanas de los costados.
+  for(const x of [-7.631,-3.639,6.706,11.217])c(x,y+1.652,-.725,1.226,.683,.11,ventana)
+  for(const z of [-13.146,-10.432,2.651,10.041,14.622,21.04]){
+   c(-9.538,y+1.661,z,.093,.689,1.277,ventana)
+  }
+  c(1.312,y+1.319,18.147,3.417,2.038,.105,0x476774)
+  for(const x of [-6.819,-3.382,6.288,9.416,11.906]){
+   c(x,y+1.553,x<0?24.146:24.447,1.079,1.181,.097,ventana)
+  }
+  // Testero al fondo, próximo a la carrera 64.
+  for(const x of [-13.84,-10.957,-5.127,-2.051]){
+   c(x,y+1.627,-24.433,1.28,.818,.088,ventana)
+  }
+  c(-7.946,y+1.384,-24.485,1.626,1.812,.139,0x647780)
+  for(const z of [-21.344,-19.337,-16.537])c(-15.692,y+1.537,z,.089,.863,1.012,ventana)
+ }
+ for(const x of [-5.609,-1.366,4.17])c(x,21.739,-4.782,.246,34.045,.268,cal)
+ // El frente de balcones mira al sur. Giramos los ejes manteniendo la cota del conjunto.
+ d.orientar(X,Z,A+PI/2)
+ c(-12.569,3.608,13.591,23.716,3.869,.994,0xe7e8e5)
+ for(const x of [-21.439,-17.632,-13.478,-9.349,-5.236,-2.105])vano(x,3.668,14.141,2.411,2.557,3)
+ for(const x of [-21.082,-3.854]){
+  c(x,19.141,13.853,6.533,40.072,1.561,nieve)
+  c(x,39.242,13.856,6.615,.148,1.624,cal)
+ }
+ for(const x of [-17.754,-7.185]){
+  c(x,19.287,14.102,.443,40.386,2.377,cal)
+ }
+ c(-12.465,21.853,14.092,.168,33.549,2.075,cal)
+ for(let j=0;j<11;j++){
+  const y=5.31+j*3.047
+  for(const x of [-15.008,-9.918]){
+   vano(x,y+1.453,13.172,4.634,2.406,4,j%3?0x375d6a:0x3f6372)
+   c(x,y,14.16,5.024,.593,2.292,cal)
+   c(x,y+.697,15.197,4.966,.831,.067,j%2?celeste:0x7eacb5)
+   c(x,y+1.135,15.2,4.998,.059,.083,aluminio)
+   if(d.detalle){
+    for(let k=0;k<=5;k++)c(x+(k-2.5)*.981,y+.719,15.242,.034,.848,.026,aluminio)
+    c(x,y+2.364,13.221,4.674,.04,.053,aluminio)
+    d.tronco(x,y-.319,14.299,.111,.111,.044,gris)
+   }
+  }
+  for(const x of [-22.532,-19.222,-5.802,-2.773]){
+   c(x,y+1.468,14.676,1.295,1.421,.098,ventana)
+   c(x,y+.728,14.751,1.428,.12,.203,cal)
+   if(d.detalle)c(x,y+1.47,14.741,.058,1.421,.032,aluminio)
+  }
+  // Cajas laterales de rejillas horizontales.
+  for(const x of [-19.215,-5.815]){
+   c(x,y+.464,14.727,1.618,.872,.47,cal)
+   if(d.detalle)for(let k=0;k<6;k++)c(x,y+.252+k*.101,14.971,1.244,.032,.031,0xa0a6a4)
+  }
+ }
+ // El marco rojo envuelve únicamente el medio balcón derecho de tres plantas.
+ for(const y of [23.589,32.732])c(-9.921,y,15.421,5.471,.419,.271,rojo)
+ for(const x of [-12.446,-7.386])c(x,28.161,15.43,.413,9.527,.287,rojo)
+ c(-12.421,38.996,14.165,10.689,.73,2.415,nieve)
+ c(-12.447,39.289,14.19,10.767,.175,2.447,cal)
+ d.orientar(X,Z,A)
+ // Una jardinera baja y semisombra entre el cuerpo sur y el vestíbulo.
+ c(16.108,.924,9.831,1.337,1.327,16.811,cal)
+ c(16.087,1.606,9.825,1.17,.057,16.731,0x6a5b43)
+ for(let i=0;i<26;i++)d.esfera(16.129,1.862+.104*sin(i),1.795+i*.632,.472,.447,.492,i%3?0x537338:0x6e943d)
+ entradaTrivento(d)
+}
+
+function entradaTrivento(d){
+ const {c,vano,seto}=piezas(d)
+ // Este tramo de la carrera gira respecto a los dos cuerpos del edificio.
+ d.orientar(-1997.06,-1757.733,-.823777)
+ const azul=0x305664,cristal=0x628c95,arena=0xd7c6a3,piedra=0xada99f
+ for(let j=0;j<5;j++){
+  const h=.163*(5-j)
+  c(.686,h/2-.083,2.311+j*.439,6.159,h+.217,.454,piedra)
+  c(.686,h+.031,2.311+j*.439,6.192,.056,.464,marfil)
+ }
+ c(.69,.147,-1.833,7.74,1.349,7.945,marfil)
+ c(-2.981,2.911,-1.577,1.938,4.63,4.667,nieve)
+ c(3.776,2.885,-1.649,1.542,4.496,4.624,nieve)
+ c(.385,5.084,-1.591,8.114,.446,4.896,cal)
+ c(.407,2.987,-3.723,5.538,4.379,.122,arena)
+ c(.491,4.621,.577,5.114,.591,.114,cristal)
+ c(3.744,2.762,.711,1.048,1.261,.118,gris)
+ vano(-1.464,2.546,.575,1.03,3.505,2,azul)
+ vano(2.416,2.546,.573,1.17,3.505,2,azul)
+ // Por la puerta se ve una versión de la recepción del proyecto de IZA.
+ c(-.133,1.318,-2.728,2.847,.987,.766,marfil)
+ c(-.132,1.837,-2.728,2.935,.096,.801,0x45342b)
+ for(const x of [-.937,1.834])c(x,2.574,.631,.089,3.517,.125,aluminio)
+ c(.456,4.331,.63,5.104,.096,.131,aluminio)
+ if(d.detalle){
+  for(const y of [1.556,2.799,4.009]){
+   c(1.9,y,-3.637,1.67,.663,.074,0x554235)
+   c(1.9,y,-3.586,1.553,.546,.053,arena)
+  }
+  for(const x of [-1.355,-.292,.771,1.834])d.tronco(x,4.843,-1.919,.089,.089,.043,0xfff8d6)
+  for(let i=0;i<4;i++){
+   c(.877,.837,-1.779+i*.608,1.43,.026,.429,bronce)
+   c(.877,.855,-1.779+i*.608,1.332,.026,.331,arena)
+  }
+ }
+ c(.48,4.376,1.53,5.777,.097,2.083,cristal)
+ for(const x of [-2.384,-1.239,-.092,1.057,2.201,3.347]){
+  c(x,4.316,1.551,.063,.129,2.34,aluminio)
+  d.viga(x,4.921,.79,x,4.401,2.543,.025,gris)
+ }
+ // Placa exenta y plantas floridas de la entrada.
+ c(-3.941,.966,1.896,4.144,2.534,.289,nieve)
+ c(-3.939,2.261,1.894,4.171,.078,.329,cal)
+ d.panel(-3.366,1.789,2.058,0,2.273,.521,'trivento-59b',g=>{
+  g.fillStyle='#657785';g.scale(2,1);g.textAlign='left'
+  g.fillRect(17,17,6,96);g.fillRect(54,17,6,96)
+  for(const y of [17,107])g.fillRect(17,y,43,6)
+  for(let j=0;j<3;j++)g.fillRect(65+3*j,17+j*8,28,4)
+  g.font='81px sans-serif';g.fillText('Trivento',68,102,429)
+ })
+ c(-4.259,.225,2.793,3.78,.918,1.474,cal)
+ seto(-4.231,.878,2.791,3.477,0xc24470)
+ seto(-4.256,.452,3.933,3.307,0xc94e4b)
+ seto(4.529,.395,1.923,1.385,0xd9b2c3)
+ d.adoquin(.481,5.363,6.371,2.103,0xaaa491)
+ d.orientar()
+}
+
+function carolina(d){
+ const {c,vano,seto}=piezas(d)
+ const X=-2118.6,Z=-1815.6,A=2.48
+ d.orientar(X,Z,A)
+ const ladrillo=0xad5e48,salmon=0xc07b60,crema=0xf3eddb
+ c(0,5.608,-.918,17.242,13.744,24.937,marfil)
+ for(const x of [-7.966,-2.063,7.922]){
+  c(x,5.629,12.415,1.193,13.679,2.01,ladrillo)
+ }
+ for(const s of [-1,1]){
+  for(let j=0;j<4;j++){
+   const y=1.927+2.883*j
+   for(const z of [-10.057,-3.486,3.165,9.021])c(s*8.651,y,z,.077,1.531,2.386,ventana)
+   for(const u of [2.149,6.081])c(s*u,y,-13.43,2.371,1.539,.091,ventana)
+  }
+ }
+ for(let j=1;j<4;j++){
+  const y=3.611+(j-1)*2.878
+  for(const [x,w,n] of [[-5.035,4.875,5],[2.948,8.821,9]]){
+   vano(x,y+1.37,11.613,w-.44,2.336,n,j===3?0x43565b:0x354549,bronce)
+   c(x,y,12.458,w,.274,2.005,crema)
+   c(x,y+2.795,12.453,w,.213,1.986,cal)
+   for(const h of [.257,1.078])c(x,y+h,13.38,w,.124,.142,crema)
+   for(let k=0;k<=n;k++)c(x+w*(k/n-.5),y+.674,13.382,.068,.821,.104,crema)
+   if(d.detalle)for(let k=0;k<n;k++){
+    const u=x+w*((k+.5)/n-.5),a=w/n*.404
+    for(const t of [-1,1])d.viga(u-a*t,y+.317,13.365,u+a*t,y+1.024,13.365,.025,crema)
+    d.tronco(u,y+.667,13.419,.074,.074,.104,cal)
+   }
+  }
+ }
+ c(0,12.365,12.47,17.271,.213,2.142,cal)
+ // El vestíbulo queda por encima de la calle y detrás de las jardineras.
+ vano(-.532,2.119,11.61,3.697,2.59,4,0x283c40,bronce)
+ for(const x of [-4.923,4.613])vano(x,2.212,11.631,4.254,2.132,4,0x2c393c,bronce)
+ c(.007,.216,12.806,16.537,1.329,2.674,marfil)
+ c(-.492,.537,14.472,2.801,.681,.833,crema)
+ for(let k=0;k<9;k++){
+  const h=.735-.159*k
+  c(-.493,(h-.948)*.5,15.063+.432*k,2.703,h+.948,.445,marfil)
+  c(-.492,h+.019,15.063+.432*k,2.713,.064,.447,crema)
+ }
+ for(const [x,w] of [[-5.016,6.302],[4.596,7.411]]){
+  c(x,-.067,16.352,w,1.998,4.631,salmon)
+  c(x,.986,16.354,w+.078,.134,4.742,crema)
+  c(x,1.133,14.596,w-.179,.292,1.579,crema)
+  seto(x,1.44,14.69,w-.232)
+  seto(x,1.279,17.749,w-.227)
+  if(d.detalle){
+   for(let j=0;j<5;j++)c(x,-.413+j*.277,18.675,w-.138,.019,.023,ladrillo)
+  }
+ }
+ c(3.682,1.487,17.98,4.012,1.03,.261,0x875448)
+ d.panel(3.688,1.566,18.123,0,3.357,.624,'carolina-59b',g=>{
+  g.scale(2,1);g.textAlign='center';g.fillStyle='#efeadd';g.font='italic 99px serif'
+  g.fillText('Carolina',256,101,493)
+ })
+ d.orientar()
+ for(const [x,z,h] of [[-5.755,19.426,7.77],[7.288,18.982,8.268]]){
+  d.arbol(X+cos(A)*x+sin(A)*z,Z-sin(A)*x+cos(A)*z,h,'arbol')
+ }
+}
+
+export const rioAltos=[
+ {id:'riomar-trivento',pisosJuego:12,n:'Edificio Trivento',dir:'Carrera 59B #91-74 · Altos de Riomar',
+  x:-2006.353,z:-1751.907,a:.823777,elevacion:-.226,radio:153,
+  ocultar:[[-1969.8,-1767]],dibujar:trivento,alcance:'Dos alas, patio y acceso. Recepción según el proyecto. Altura y distribución estimadas',
+  edificio:{x:-1969.8,z:-1767,h:39.48,ancho:40.682,encuadre:.575,nombre:'Edificio Trivento'},
+  fuente:'https://www.construiza.com/gal_trivento/'},
+ {id:'riomar-carolina-59b',pisosJuego:4,n:'Edificio Carolina',dir:'Carrera 59B #91-203 · Altos de Riomar',
+  x:-2105.729,z:-1835.91,a:-2.576762,elevacion:-.157,radio:112,
+  ocultar:[[-2118.6,-1815.6]],dibujar:carolina,alcance:'Escalera y balcones desde la 59B. Posición del rótulo y colores aproximados',
+  edificio:{x:-2118.6,z:-1815.6,h:12.48,ancho:17.439,encuadre:.508,nombre:'Edificio Carolina'},
+  fuente:'https://www.waze.com/live-map/directions/edificio-carolina-carrera-59-b-91-203-barranquilla?to=place.w.186908782.1868956750.13058666'}
+]

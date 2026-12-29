@@ -222,6 +222,14 @@ export function lotes(m,lejos=false,silueta=false){
   const barrio=m.barrioNorte(b.x,b.z)
   if(!barrio)continue
   if(b.tipo==='torre'||b.tipo==='edificio'||b.tipo==='casa')b.relieveNorte=true
+  // Una planta sin clasificación de uso no es evidencia de una vitrina.
+  // Para el nivel cercano se conserva la geometría de acceso de la zona
+  // sin cambiar el tipo del lote, sus colisiones ni su etiqueta en el mapa.
+  if((b.tipo==='edificio'||b.tipo==='casa'&&barrio==='Villa Santos')&&
+     !b.ficha?.giro&&!b.oficina&&!b.especial&&!b.retranqueos&&!b.numeracion?.[6]&&
+     b.h>=2.55&&b.h<=7.2&&!(b.pisos>2)&&Math.min(b.w,b.d)>=5.3&&
+     Math.max(b.w,b.d)<=29&&b.w*b.d<=495&&!m.portalNorte?.(b.x,b.z)?.residencia)
+   b.bajaNorte=barrio
   if(b.tipo==='casa'&&m.casaRio?.(b.x,b.z))b.casaRiomar=true
   if(b.relieveNorte&&!b.numeracion&&!m.accesos?.has(b.osm)){
    const r=m.portalNorte?.(b.x,b.z)

@@ -1,5 +1,5 @@
 import {textoPlaca} from './placas.js'
-// Frentes de vivienda en Riomar y Altos de Riomar. El eje +Z mira a la calle.
+// Frentes de vivienda en Riomar, Altos de Riomar y Villa Santos. El eje +Z mira a la calle.
 // Todo queda hacia dentro de la huella original. Las fotos y los límites
 // de cada interpretación se especifican en casasRiomar.md.
 const {min,max,abs,ceil}=Math
@@ -32,7 +32,8 @@ function retiro(b,l,B){
 
 export function detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir){
   const f=b.ficha||{},mat=b.materiales,num=b.numeracion
-  if(b.tipo!=='casa'||b.censo||b.especial||b.retranqueos||f.nombre||f.giro||
+  const villa=b.bajaNorte==='Villa Santos'
+  if((b.tipo!=='casa'&&!(b.tipo==='edificio'&&b.bajaNorte&&b.relieveNorte))||b.censo||b.especial||b.retranqueos||f.nombre||f.giro||
      num?.[6]||!(l>=4.65&&l<=24.5)||!(bajo>=2.55&&bajo<=4.8)||
      !(pisos===1||pisos===2)||pared!==1||mat?.[4]||
      f.material&&f.material!=='plaster'&&f.material!=='concrete')return false
@@ -43,9 +44,9 @@ export function detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir){
   const m=Math.imul(id^((b.semilla||0)>>>5),0x9e3779b1)>>>0,r=(m^(m>>>16))>>>0
   const alto=pisos===2,cubiertaLibre=!f.techo&&!f.colorTecho&&!mat?.[1]
   const textura=f.material==='concrete'?1:33
-  const teja=cubiertaLibre&&(alto?r%5===1||r%5===3:r%5===2)
+  const teja=cubiertaLibre&&(!villa||r%3===0)&&(alto?r%5===1||r%5===3:r%5===2)
   const pintura=f.color?tint:[tiza,hueso,0xf8f3ec,0xf5f5ef,0xeee9db][(r>>>9)%5]
-  const hierro=teja?marco:r&16?0xa5a696:0x383c3a
+  const hierro=villa&&r&4?0xf4f2ea:teja?marco:r&16?0xa5a696:0x383c3a
   const encintado=!f.material&&!f.color&&!alto&&!teja&&(r&12)===4
   const z=t=>(t-1)*d
   // t = 0 corresponde al fondo de la galería y t = 1 al límite predial.
@@ -112,7 +113,7 @@ export function detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir){
   }
   function garaje(x,w){
     cara(x,0,.045,w+.197,dintel+.093,oscuro,.71)
-    const mixto=alto&&!teja
+    const mixto=alto&&!teja&&(!villa||r&2)
     if(mixto){
       // Casetones claros sobre un zócalo de tablones oscuros.
       const y=dintel*.44,n=acotar(ceil(w/.853),3,7)
@@ -186,6 +187,43 @@ export function detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir){
     }
   }
 
+  // Cerco modular de Villa Santos. Los dos postes dejan libre el acceso, y
+  // el zócalo de mampostería solo ocupa el lado contrario al parqueadero.
+  if(villa&&l>7.2&&d>.31){
+    const porton=acotar(dintel*.796,1.79,2.113),pilastra=.174
+    for(const s of lados){
+      const inicio=s*puerta+ancho*.5+.216,fin=B-.094
+      if(fin-inicio<.532)continue
+      const cantidad=ceil((fin-inicio)/3.417)
+      const paso=(fin-inicio)/cantidad
+      const base=s===lado&&tieneGaraje?.042:.387
+      for(let i=0;i<cantidad;i++){
+        const u=s*(inicio+paso*(i+.5))
+        if(base>.1)cara(u,.03,.914,paso-.017,base,pintura,.88,textura)
+        reja(u,base,.946,paso-.074,porton-base,hierro,.163)
+        // Remates de horquilla, como en el paño alto de la carrera 47.
+        if(r&64){
+          const n=acotar(ceil((paso-.074)/.163),3,21)
+          for(let j=0;j<=n;j++){
+            const x=u+(paso-.115)*(j/n-.5)
+            plano(x-.016,porton,z(.946),.032,0,0,0,.122,.014,0,1,1,hierro)
+          }
+        }
+        cara(s*(inicio+paso*i),.006,.981,.069,porton+.076,hierro)
+      }
+      const x=s*inicio
+      losa(x,0,.982,pilastra,porton+.211,pintura)
+      losa(x,porton+.211,.99,pilastra+.096,.091,tiza)
+    }
+    if(alto&&!teja&&tieneGaraje&&l>10&&(r&1)){
+      const w=min(5.91,B-lado*puerta-ancho*.5-.511)
+      if(w>1.31){
+        const x=lado*(B-w/2-.12)
+        losa(x,bajo-.387,.931,w,.137,0x304876)
+        cara(x,bajo-.433,.968,w,.115,0x1e3860)
+      }
+    }
+  }
   if(!alto){
     // Visera de las casas bajas de Altos de Riomar.
     if(!teja&&bajo-dintel>.551){

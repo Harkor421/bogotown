@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 288 | 541 | 240 |
-| Riomar | 358 | 27 | 331 | 184 |
-| Altos De Riomar | 612 | 63 | 549 | 261 |
+| Villa Santos | 829 | 289 | 540 | 459 |
+| Riomar | 358 | 27 | 331 | 177 |
+| Altos De Riomar | 612 | 65 | 547 | 259 |
 | Buenavista | 204 | 195 | 9 | 2 |
-| Total | 2003 | 573 | 1430 | 687 |
+| Total | 2003 | 576 | 1427 | 897 |
 
 351 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 23 | 126 | 13 | 114 | 0 | 12 |
+| Villa Santos | 23 | 126 | 14 | 114 | 0 | 12 |
 | Riomar | 7 | 9 | 6 | 0 | 5 | 0 |
-| Altos De Riomar | 12 | 27 | 22 | 2 | 0 | 0 |
+| Altos De Riomar | 13 | 27 | 23 | 2 | 0 | 0 |
 | Buenavista | 3 | 102 | 9 | 20 | 61 | 0 |
-| Total | 45 | 264 | 50 | 136 | 66 | 12 |
+| Total | 46 | 264 | 52 | 136 | 66 | 12 |
 
-359 huellas tienen alguna referencia visual del sitio o del conjunto, con 187 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 214 huellas con modelo.
+362 huellas tienen alguna referencia visual del sitio o del conjunto, con 195 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 214 huellas con modelo.
 
-517 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+520 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -69,6 +69,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-bariloche | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-biffi | 0 | 2 | 0 | 0 | 0 | 0 |
 | riomar-boutique-m | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-carolina-59b | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-casa-55-40 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-58-86 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-casa-59-84 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -96,6 +97,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 |
 | riomar-toldos | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-trivento | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valladolid | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ventanal-58 | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -108,6 +110,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-alameda-100 | 0 | 2 | 0 | 0 | 0 | 0 |
 | villa-alameda-towers | 0 | 2 | 0 | 0 | 0 | 0 |
 | villa-alcatraces | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-alpha | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-altos | 0 | 18 | 0 | 0 | 0 | 0 |
 | villa-antilia | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-apartaestudios | 1 | 0 | 0 | 0 | 0 | 0 |

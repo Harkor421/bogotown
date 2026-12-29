@@ -781,7 +781,7 @@ export function crearFachadas(T) {
   }
 
   function crear(lotes, detalle=true) {
-    const grupo = new T.Group();
+    const grupo = new T.Group(),resumenNorte=grupo.userData;
     grupo.name = detalle?'Barranquilla · manzanas':'Barranquilla · horizonte';
     const avisos=[],placas=[];
     function inscribir(u,y,d,n,paso){
@@ -905,6 +905,12 @@ export function crearFachadas(T) {
         if(l<.01)continue
         const frente=b.frente===j/2,principal=frente&&l>1.6
         cx=(p[k]+p[j])*.5;cz=(p[k+1]+p[j+1])*.5;cos=dx/l;sin=-dz/l
+        const bajoResidencial=b.bajaNorte&&(casa||b.relieveNorte)&&!formato&&!vidrioBajo&&!nave
+        if(detalle&&principal&&bajoResidencial&&
+          detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir)){
+          resumenNorte.bajasNorte=(resumenNorte.bajasNorte||0)+1
+          continue
+        }
         if(detalle&&principal&&casa&&!formato){
           if(b.casaRiomar&&detalleRiomar(b,l,pisos,bajo,plano,caja,tint,pared,inscribir))continue
           ordinario=true
@@ -912,7 +918,7 @@ export function crearFachadas(T) {
           ordinario=false
           if(hecho)continue
         }
-        const bajoId=principal?(nave?5:vidrioBajo?(ESCAPARATE.get(f.giro)??23):ladrillo?22:casa?8+(b.osm??b.catastro)%6:23):pared
+        const bajoId=principal?(nave?5:vidrioBajo?(ESCAPARATE.get(f.giro)??23):ladrillo?22:(casa||bajoResidencial)?8+(b.osm??b.catastro)%6:23):pared
         const tramos=repeticiones(l,nave?13:vidrioBajo?9:7.4)
         const profundo=detalle&&principal&&b.relieveNorte&&!formato&&!partes
         if(visto&&!principal)paredVista(plano,b,visto,l,bajo,tint)

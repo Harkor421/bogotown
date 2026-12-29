@@ -53,7 +53,7 @@ for(const id of [22,23,24,25,26,28,30]){
  }
 }
 const modelo=crearFachadas(T),quienes=new Map(inventarioNorte(red).map(q=>[q.id,q]))
-const total={},muestras=[],ids=[],accesos=new Set()
+const total={},muestras=[],ids=[],accesos=new Set(),bajas=new Set(),porSector={}
 let casos=0,extras=0,maximo=0
 for(const [k,m] of red.manzanas){
  if(!m.barrioNorte)continue
@@ -80,6 +80,16 @@ for(const [k,m] of red.manzanas){
   }
   function ver(detalle,activo){
    const g=modelo.crear([{...b,relieveNorte:activo}],detalle)
+   if(g.userData.bajasNorte){
+    assert.equal(g.userData.bajasNorte,1)
+    assert.ok(detalle&&b.bajaNorte&&!b.ficha?.nombre&&!b.censo&&!b.especial&&!b.oficina&&!b.sucursal&&!b.ficha?.giro)
+    assert.ok(b.tipo==='casa'||activo&&b.tipo==='edificio')
+    if(activo){
+     bajas.add(b.osm??'c'+b.catastro)
+     const zona=b.bajaNorte+' · '+b.tipo
+     porSector[zona]=(porSector[zona]||0)+1
+    }
+   }
    let n=0
    for(const h of g.children){
     if(h.name!=='Barranquilla · edificios')continue
@@ -91,7 +101,7 @@ for(const [k,m] of red.manzanas){
   }
   const mas=ver(true,true)-ver(true,false)
   assert.ok(mas>=0&&mas<2400,q.id+' '+mas)
-  if(mas){
+  if(mas||bajas.has(b.osm??'c'+b.catastro)){
    casos++;ids.push(q.id)
    total[q.barrio]=(total[q.barrio]||0)+1
    if(b.tipo==='torre')muestras.push([q.id,mas])
@@ -102,6 +112,8 @@ for(const [k,m] of red.manzanas){
  }
 }
 modelo.liberar()
+console.log('Frentes bajos dibujados por tipo',bajas.size,porSector)
+for(const id of [683777933,751630053])assert.ok(bajas.has(id)||[...quienes.values()].some(q=>q.id.endsWith('_'+id)&&q.modelo),id)
 assert.ok(casos>200)
 // Mykonos tiene ahora portería y malla propias. No debe sumarse a las genéricas.
 assert.ok(!accesos.has('Mykonos'))
