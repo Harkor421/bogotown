@@ -30,6 +30,8 @@ La galería da un intervalo de numeración. El Distrito fija la placa dentro de 
 
 Se distinguen tres hileras de balcones angostos con antepechos claros y tubos horizontales, un mirador con vidrio de esquina, ventanas pequeñas sobre el ladrillo, una cubierta retirada, escalones claros, la firma en diagonal y una reja blanca sobre el muro bajo. El modelo incluye estos detalles y la palmera junto al acceso. La distribución del extremo derecho y del ático, la cantidad de escalones y la altura visual de 15,60 m son aproximadas. La planta original carece de un dato de pisos.
 
+La [segunda toma del frente](https://cdn2.infocasas.com.uy/repo/img/6757736863e32_infocdn__8653-0-48877132jpg.jpg) del [anuncio de Finca Raíz](https://www.fincaraiz.com.co/apartamento-en-arriendo-en-altos-de-riomar-barranquilla/191776551) permite distinguir las dos cañas junto a las letras, el número en alto, las rejillas del ducto vertical, los dos paños de ventilación bajo la ventana de planta baja y la baranda del descanso. La posición de los peldaños se conserva aproximada.
+
 ## Monza
 
 | Dato | Referencia |
@@ -51,5 +53,5 @@ En el inventario anterior a la integración, los tres puntos se cruzaron con una
 | Modelo | Instancias intermedias | Instancias cercanas | Rótulo |
 | --- | ---: | ---: | --- |
 | Villa Valladolid | 154 | 1260 | Visible |
-| Bambú 94 | 256 | 593 | Visible |
+| Bambú 94 | 271 | 662 | Visible |
 | Monza | 245 | 737 | Sin rótulo |

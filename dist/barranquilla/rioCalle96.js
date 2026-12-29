@@ -137,7 +137,7 @@ function cerramiento(d){
 }
 
 function cayenas(d){
- dibujarRecinto(d,{lateral:patio96.recinto.lateral,frente:[]})
+ dibujarRecinto(d,{lateral:patio96.cerramiento.lateral,frente:[]})
  for(const [i,fila] of [norte,sur].entries()){
   for(let j=0;j<fila.length;j++)vivienda(d,fila,j,i)
  }

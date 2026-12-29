@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-rigal':1,'riomar-areia':1,'villa-piacenza':1,'villa-cheveronni':1,'riomar-arte-57':0,
  'riomar-casa-85-25':1,'riomar-soho-53':1,'riomar-cayenas-96':18,
  'riomar-marques':2,'riomar-altos-59':12,'riomar-bombonier':1,'villa-park-tribuna':1,'villa-recta-gris':1,'villa-recta-ventana':1,'villa-curva-49d':1,'villa-obra-49d':1,'riomar-verde-59b':1,
  'riomar-caribe-59b':1,'riomar-portarossa':1,'riomar-plaza-94':1,'villa-pista-patio':1,'villa-pista-blanca':1,'villa-pista-ocre':1,
@@ -232,6 +233,8 @@ for(const [arbol,uMin,uMax] of [[palma,.75,.87],[almendro,.88,1]]){
 }
 console.log('Cortezas de palma y almendro separadas en el atlas')
 
+// Una vista exterior que herede el ID de una galería anula la altura del terreno.
+for(const q of red.norte.values())assert.ok(!q.recinto,q.id+' · cámara exterior a nivel del mar')
 function comprobarRecinto(id,cantidad){
  const q=red.norte.get(id),r=red.residencias.get('residencia-'+q.residenciaPropia)
  assert.ok(r.interiorPeatonal&&r.limiteEstimado)

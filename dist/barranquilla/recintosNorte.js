@@ -18,27 +18,29 @@ export function recintoCasas(codigo,origen,bordes,pasos,sendas){
  return delimitar(codigo,contorno,sendas.map(linea),frente.map(linea),lateral.map(linea))
 }
 
+// «recinto» pertenece a los interiores con altura absoluta en juego.js.
+// Los cerramientos exteriores siempre siguen la elevación de la calle.
 export function delimitar(codigo,contorno,paseos,frente,lateral,alto=1.63){
  const solidos=[...frente,...lateral].map(([x,z,U,V])=>{
   const l=Math.hypot(U-x,V-z),u=(V-z)*.115/l,v=(x-U)*.115/l
   return [x+u,z+v,U+u,V+v,U-u,V-v,x-u,z-v]
  })
- return {residenciaPropia:codigo,solidos,alto,recinto:{contorno,paseos,frente,lateral}}
+ return {residenciaPropia:codigo,solidos,alto,cerramiento:{contorno,paseos,frente,lateral}}
 }
 
 export function registrarRecinto(red,q){
- const {residenciaPropia:residencia,n,dir,x,z,a,elevacion,edificio,recinto}=q
+ const {residenciaPropia:residencia,n,dir,x,z,a,elevacion,edificio,cerramiento}=q
  const id='residencia-'+residencia
  if(residencia>=0||red.residencias.has(id))throw Error('Código de conjunto ocupado '+id)
  red.residencias.set(id,{id,n,dir,x,z,a,elevacion,edificio,residencia,
-  aPie:true,accesoPropio:true,contorno:recinto.contorno,paseos:recinto.paseos,
+  aPie:true,accesoPropio:true,contorno:cerramiento.contorno,paseos:cerramiento.paseos,
   interiorPeatonal:true,limiteEstimado:true})
 }
 
 // El zócalo, las rejas y los tramos de medianera se dibujan por piezas
 // cortas para apoyar cada una en el terreno local. En las dos entradas
 // queda abierto el ancho del sendero y la vista hacia los porches.
-export function dibujarRecinto(d,recinto){
+export function dibujarRecinto(d,cerramiento){
  const crema=0xe8e0cd,piedra=0xaba194,verde=0x384e4b
  function borde([x,z,X,Z],reja){
   const largo=Math.hypot(X-x,Z-z),n=Math.ceil(largo/2.81)
@@ -62,7 +64,7 @@ export function dibujarRecinto(d,recinto){
    }
   }
  }
- for(const t of recinto.lateral)borde(t,false)
- for(const t of recinto.frente)borde(t,true)
+ for(const t of cerramiento.lateral)borde(t,false)
+ for(const t of cerramiento.frente)borde(t,true)
  d.orientar()
 }

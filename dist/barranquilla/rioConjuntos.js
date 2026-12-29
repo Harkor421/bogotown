@@ -39,7 +39,7 @@ const patio59=recintoCasas(-590094138,[-2325.3,-1868.4,eje],[-26.83,27.614,-20.0
  [[-10.204,16.818,-10.204,-15.544],[10.619,16.818,10.619,-15.544]])
 
 function casas(d){
- dibujarRecinto(d,patio59.recinto)
+ dibujarRecinto(d,patio59.cerramiento)
  const {c,ventana,seto}=piezas(d)
  for(let i=0;i<hileras.length;i++){
   const s=i===2?-1:1

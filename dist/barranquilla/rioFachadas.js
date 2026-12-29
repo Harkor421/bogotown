@@ -148,7 +148,15 @@ function bambu(d){
   for(const s of [-1,1])c(x+s*.939,y+1.726,12.88,.083,1.897,.858,humo)
   c(-6.664,y+1.449,12.542,.642,3.131,.167,piedra)
   vidrio(-6.664,y+1.746,12.656,.552,1.725,1,humo)
+  // La ventana pequeña y las rejillas del ducto pertenecen a planos distintos.
   vidrio(.063,y+1.759,12.513,.984,.668,2,humo,bronce)
+  c(-.791,y+1.515,12.508,.342,2.286,.143,bronce)
+  if(d.detalle){
+   for(let h=0;h<2;h++)d.perfiles(-.791,y+.947+h*1.107,12.593,.313,.932,.082,8,true,0xa1988a)
+   c(-.787,y+.427,12.582,.362,.059,.154,marfil)
+   c(-.787,y+2.633,12.582,.362,.064,.157,barro)
+   for(const x of [-2.331,2.058,5.108])c(x,y+2.776,12.572,1.86,.122,.169,tierra)
+  }
   for(const z of [-9.325,-4.119,2.241,7.658]){
    c(-9.513,y+1.372,z,.102,1.742,1.584,azul)
    c(z<0?5.004:9.553,y+1.372,z,.102,1.742,1.584,azul)
@@ -167,13 +175,27 @@ function bambu(d){
  vidrio(-5.797,2.186,11.807,1.944,.892,2,humo)
  c(-8.093,2.113,11.859,1.652,1.017,.163,acero)
  if(d.detalle)for(let k=0;k<14;k++)c(-8.089,1.683+.067*k,11.972,1.564,.027,.069,metal)
- d.panel(-.879,1.947,11.809,0,1.083,1.309,'bambu-64c-94',g=>{
-  g.save();g.scale(10,1);g.font='bold 21px Arial';g.textAlign='center'
-  for(let j=0;j<5;j++){
-   g.fillStyle='#5c382b';g.fillText('BAMBÚ'[j],23+12*j,22+j*21)
-   g.fillStyle='#e4d4bd';g.fillText('BAMBÚ'[j],21+12*j,20+j*21)
+ d.panel(-.891,1.961,11.819,0,1.563,1.949,'bambu-64c-94',g=>{
+  // Letras en diagonal, número en la esquina superior y dos cañas a la derecha.
+  g.save();g.scale(10.4,1);g.textAlign='center'
+  g.lineJoin='round';g.lineCap='round'
+  for(const i of [1,0]){
+   g.save();g.translate(i*1.7,i*2.4)
+   g.fillStyle=g.strokeStyle=i?'#482b21':'#e4e0d8'
+   g.font='bold 24px cursive'
+   for(const [x,y,t] of [[14,23,'B'],[22,41,'a'],[32,60,'m'],[42,79,'b'],[53,96,'ú']])g.fillText(t,x,y)
+   g.font='italic 21px serif';g.fillText('94',49,29)
+   g.lineWidth=2.1
+   g.beginPath();g.moveTo(69,87);g.quadraticCurveTo(77,54,78,16)
+   g.moveTo(67,88);g.quadraticCurveTo(59,63,63,46);g.stroke()
+   for(const [x,y,s] of [[78,16,1],[78,16,-1],[75,39,-1],[63,46,1],[63,46,-1],[63,63,-1]]){
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+s*11,y-2,x+s*14,y+14)
+    g.quadraticCurveTo(x+s*7,y+4,x,y);g.fill()
+   }
+   g.restore()
   }
-  g.font='bold 12px Arial';g.fillText('94',69,119);g.restore()
+  g.fillStyle='#45271e';g.font='bold 9px sans-serif';g.fillText('Cra. 64C   94 - 227',49,119,96)
+  g.restore()
  })
  c(1.751,-.147,12.497,2.953,2.205,1.441,barro)
  const n=13
@@ -188,6 +210,25 @@ function bambu(d){
   for(let j=0;j<=12;j+=4)c(x,1.395-.156*j,13.422+.296*j,.049,.988,.046,acero)
   c(x,-.059,17.351,.055,.061,.787,acero)
   c(x,-.523,17.73,.051,.96,.052,acero)
+ }
+ // Ventana de la planta de acceso y doble rejilla sobre el semisótano.
+ vidrio(4.711,2.482,11.811,2.93,1.239,3,0x587371,acero)
+ c(4.701,1.489,12.158,2.912,.688,.933,tierra)
+ for(const x of [4.013,5.387]){
+  c(x,1.487,12.639,1.37,.653,.11,0x54555c)
+  c(x,1.487,12.707,.038,.654,.042,acero)
+  if(d.detalle)d.perfiles(x,1.488,12.708,1.342,.573,.058,8,true,acero)
+ }
+ for(const h of [1.171,1.809])c(4.7,h,12.699,2.83,.056,.079,blanco)
+ for(const x of [6.984,8.287])vidrio(x,2.614,11.796,1.01,.496,2,humo)
+ c(.412,2.076,11.952,.327,2.112,.507,barro)
+ c(1.741,3.104,12.333,2.552,.191,1.161,blanco)
+ if(d.detalle){
+  for(const y of [.239,.456,.673])c(1.748,y,13.181,2.456,.035,.046,metal)
+  for(const x of [.431,3.062])for(const h of [.44,.734,1.051]){
+   c(x,-.886+h,17.46,.044,.047,1.169,acero)
+   d.viga(x,-.884+h,16.886,x,-.201+h,16.446,.023,acero)
+  }
  }
  // Reja sobre zócalo alto y cantero lineal a nivel de la acera.
  c(6.476,-.448,16.935,6.271,1.981,.396,barro)
