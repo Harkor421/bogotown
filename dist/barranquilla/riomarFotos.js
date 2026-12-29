@@ -574,7 +574,7 @@ export const riomarFotos=[
   vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],-1316.63,-1151.8,-1334.32,-1156.49,-.104,'https://epocacafe.co/pages/epoca-plaza-59'),
   vista('amaria','Amaría Repostería','Calle 94 #53-44 · Altos de Riomar',amaria,[[-2499.9,-1429.7]],-2509.69,-1448.64,-2503.76,-1441.94,-.168,'https://amaria-reposteria.wheree.com/'),
   vista('biffi','Colegio Biffi La Salle','Calle 85 #53-71 · Riomar',biffi,[[-1834,-977],[-1815.9,-1000.8]],-1788.73,-954.1,-1808.06,-966.21,-.032,'https://www.elheraldo.co/tags/colegio-biffi-la-salle/'),
-  {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2327.78,-1302.31,-2323.81,-1316.88,-.211,'https://cdn2.infocasas.com.uy/repo/img/67577ca4730a9_infocdn__413-2-104163136jpg.jpg'),residenciaPropia:845263051,radio:250},
+  {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2326.1,-1304.98,-2323.08,-1316.08,-.237,'https://cdn2.infocasas.com.uy/repo/img/67577ca4730a9_infocdn__413-2-104163136jpg.jpg'),residenciaPropia:845263051,radio:250},
   vista('boutique-m','Hotel Boutique M','Carrera 52 #92-111 · Altos de Riomar',boutique,[[-2657,-1127.3]],-2649.1,-1151.54,-2652.5,-1134.75,-.208,'https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891'),
   vista('casa-nico','Hotel Casa Nico','Carrera 52 #92-99 · Altos de Riomar',nico,[[-2633.4,-1125.9]],-2634.66,-1151.76,-2636.72,-1133.51,-.118,'https://www.booking.com/hotel/co/casa-nico.en-gb.html')
 ]

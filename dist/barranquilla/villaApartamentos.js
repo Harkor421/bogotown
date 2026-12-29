@@ -1,0 +1,196 @@
+// Villa Santos, frente de la calle 103. Ver norte/villaApartamentos.md.
+// El eje +Z sale del edificio y el +X sigue el sentido descendente de la vía.
+import {cota} from './terreno.js'
+
+const X=-3779,Z=-1422.1,A=-2.036
+const {sin,cos,atan2,PI}=Math
+const situar=(u,v)=>[X+cos(A)*u+sin(A)*v,Z-sin(A)*u+cos(A)*v]
+const cal=0xeeeae1,piedra=0xcfc4ad,acero=0xb4babc,aluminio=0xdadad4,
+ metal=0x4f585e,miel=0xdca951,marfil=0xf5f2e9,vidrio=0x556772
+
+function danges(d){
+ d.orientar(X,Z,A)
+ const base=cota(X,Z)
+ const rasante=(u,v)=>cota(...situar(u,v))-base
+ const b=(u,y,v,w,h,f,c,a=0)=>d.caja(u,y,v,w,h,f,a,c)
+ const detalle=d.detalle
+
+ // Los dos quiebres del muro izquierdo corresponden a la planta 678022380.
+ // Por delante quedan 1,55 m libres para las terrazas y sus vigas.
+ b(3.39,16.77,-.785,13.5,36.46,18.13,cal)
+ b(-5.598,16.765,.68,4.482,36.45,15.2,cal)
+ b(-8.97,16.755,6.33,2.29,36.43,3.88,cal)
+ b(.29,34.79,9.036,19.72,.42,1.591,cal)
+ b(.113,34.408,9.01,20.49,.36,1.654,marfil)
+ // Ventanas de las fachadas cortas, orientadas en el plano del muro.
+ function ventana(u,y,v,w,h,a=0,c=vidrio){
+  const s=sin(a),t=cos(a)
+  b(u,y,v,w+.13,h+.135,.136,aluminio,a)
+  b(u+s*.082,y,v+t*.082,w,h,.079,c,a)
+  if(!detalle)return
+  b(u+s*.14,y,v+t*.14,.046,h+.074,.058,aluminio,a)
+  b(u+s*.08,y-h*.5-.064,v+t*.08,w+.209,.064,.248,marfil,a)
+ }
+ function terraza(u,y,w,n,dorada){
+  b(u,y+.054,9.007,w,.224,1.604,cal)
+  b(u,y+.338,9.736,w,.474,.272,dorada?miel:marfil)
+  b(u,y+.937,9.698,w-.13,.791,.064,0x798e96)
+  b(u,y+1.356,9.693,w-.031,.059,.073,metal)
+  b(u,y+1.328,8.326,w-.15,2.392,.1,0x394854)
+  if(!detalle)return
+  for(let k=0;k<=n;k++){
+   const x=u+(w-.101)*(k/n-.5)
+   b(x,y+.937,9.733,.038,.826,.047,acero)
+   if(!(k%2))b(x,y+1.346,8.419,.061,2.435,.096,aluminio)
+  }
+  b(u,y+2.617,8.375,w-.06,.18,.195,piedra)
+  b(u+w*.294,y+3.007,9.134,.177,.038,.177,metal)
+ }
+ const paños=[0x404b57,0x87989e,0x485563,0xadada2,0x74848b]
+ for(let i=0;i<10;i++){
+  const y=4.34+3*i
+  // Hueco de lamas a la izquierda y ventana partida sobre antepecho gris.
+  b(-9.388,y+1.495,8.99,1.477,3.001,1.365,metal)
+  b(-9.387,y+.345,9.735,1.486,.643,.204,miel)
+  if(detalle)for(let j=0;j<22;j++)b(-9.388,y+.708+j*.104,9.708,1.47,.047,.123,acero)
+  b(-5.985,y+1.501,9.01,5.35,3.002,1.499,cal)
+  ventana(-6.014,y+1.768,9.777,3.92,1.469,0,paños[i%5])
+  b(-6.014,y+1.018,9.89,3.926,.221,.083,0x81888c)
+  terraza(-.875,y,4.955,4,false)
+  // En las dos primeras plantas la ventana derecha ocupa la mitad de
+  // la crujía. Más arriba la sustituye el balcón ancho con faja ocre.
+  if(i<2){
+   terraza(4.493,y,3.557,3,false)
+   b(8.197,y+1.5,8.99,3.903,3.004,1.48,cal)
+   ventana(8.11,y+1.737,9.743,2.87,1.577,0,paños[3-i])
+  }else{
+   terraza(6.425,y,7.416,6,true)
+   b(10.064,y+.965,9.026,.081,.795,1.389,0x798e96)
+   b(10.057,y+.341,9.026,.121,.471,1.417,miel)
+   b(10.057,y+1.356,9.026,.089,.059,1.417,metal)
+  }
+  // Ventanas secundarias aproximadas en los tramos de pared interiores.
+  for(const v of [-7.93,-3.84,1.08,5.87])ventana(10.167,y+1.824,v,1.972,1.262,PI/2)
+  for(const v of [-5.441,-1.41,2.416])ventana(-7.844,y+1.836,v,1.531,1.286,-PI/2)
+  for(const u of [-1.638,1.677,5.273,8.322])ventana(u,y+1.736,-9.874,1.813,1.551,PI)
+  if(detalle){
+   b(-5.99,y+.228,9.765,5.322,.027,.022,0xd7d2c9)
+   b(-5.99,y+2.732,9.765,5.322,.022,.022,0xd7d2c9)
+  }
+ }
+
+ // Piezas a matajunta en la columna central y el zócalo del vestíbulo.
+ function revestir(x,y,z,w,h,n,m,colores){
+  b(x,y,z,w,h,.137,colores[0])
+  if(!detalle)return
+  const dx=w/n,dy=h/m
+  for(let k=0;k<m;k++)for(let j=0;j<n+(k%2);j++){
+   const inicio=Math.max(0,j-.5*(k%2)),fin=Math.min(n,j+1-.5*(k%2))
+   const q=colores[(3*j+k*5+k%4)%colores.length]
+   b(x+dx*((inicio+fin)*.5-n*.5),y+dy*(k+.5-m*.5),z+.079,
+    dx*(fin-inicio)-.012,dy-.017,.042+.003*((2*k+j)%3),q)
+  }
+ }
+ b(2.161,19.467,9.122,1.15,30.933,1.699,piedra)
+ revestir(2.161,19.47,9.987,1.158,30.92,3,111,[0xcfc4ad,0xdbcdb7,0xe7dac1,0xd6c6b2,0xcabca5,0xe2d8c7])
+ b(.019,4.138,9.036,20.36,.379,1.714,marfil)
+ b(-.03,3.868,8.991,19.97,.214,1.524,cal)
+ const pizarra=[0x707769,0x69767e,0x7e8283,0x949183,0x6b7275,0x9b9080]
+ b(-.052,.018,8.996,19.66,2.249,1.369,marfil)
+ revestir(-5.283,1.245,9.65,8.718,.354,16,2,pizarra)
+ revestir(-9.321,2.573,9.642,1.23,2.417,3,12,pizarra)
+ revestir(-.778,2.568,9.64,.573,2.441,2,12,pizarra)
+ function cristalera(x,w,n,puerta){
+  b(x,2.538,9.184,w,2.663,.963,0x32434b)
+  b(x,3.232,9.681,w,1.002,.086,puerta?0x54636c:0x9aa7a3)
+  b(x,2.676,9.733,w,.052,.09,acero)
+  for(let j=0;j<=n;j++)b(x+(j/n-.5)*w,2.541,9.732,.055,2.664,.083,acero)
+ }
+ cristalera(-4.876,7.591,5,false)
+ cristalera(3.756,8.312,7,true)
+ for(const u of [3.632,3.884])b(u,2.033,9.861,.047,.821,.064,aluminio)
+ b(9.011,2.366,9.254,2.17,2.946,1.288,cal)
+ ventana(8.994,2.645,9.94,1.579,1.96)
+ // Hueco de ventilación del semisótano y acceso vehicular lateral.
+ b(-7.662,.248,9.731,3.826,1.588,.103,0x202831)
+ for(let j=0;j<10;j++)b(-7.663,-.405+j*.144,9.805,3.852,.054,.104,acero)
+ b(-7.664,.234,9.809,.071,1.578,.134,acero)
+ for(const u of [-13.459,-11.905,-10.344])b(u,1.118,9.183,.09,3.018,.11,aluminio)
+ for(let j=0;j<17;j++)b(-11.904,-.189+j*.175,9.264,3.199,.112,.071,marfil)
+ d.adoquin(-11.89,13.271,3.337,8.123,0xc6bdb0)
+ if(detalle){
+  const rotulo=(texto,y,w,h)=>d.panel(-3.315,y,9.741,0,w,h,'danges-'+texto,g=>{
+   g.font='bold 102px Georgia,serif'
+   g.textAlign='center';g.textBaseline='middle'
+   g.fillStyle='#a4a09a';g.fillText(texto,518,69,987)
+   g.fillStyle='#34393b';g.fillText(texto,512,62,987)
+  })
+  rotulo('DANGES',.765,4.035,.54)
+  rotulo('50-56',.385,2.067,.319)
+ }
+
+ // Escalera de piedra con descansillo y pasamanos paralelos al tramo.
+ const piso=1.224,llegada=14.08,escalones=11,paso=.314,
+  arranque=llegada-escalones*paso,calle=rasante(3.22,llegada)+.074
+ b(3.219,.969,10.146,4.473,.51,1.04,cal)
+ for(let j=0;j<escalones;j++){
+  const y=piso+(calle-piso)*(j+1)/escalones,z=arranque+paso*(j+.5)
+  b(3.219,y-.098,z,4.451,.201,paso+.014,0xcebaa1)
+  b(3.219,y-.026,z+.115,4.474,.062,.166,0xeddabb)
+ }
+ for(const u of [1.244,5.209]){
+  for(const y of [.316,.587,.86]){
+   d.viga(u,calle+y,llegada,u,piso+y,arranque,.025,acero)
+   d.viga(u,piso+y,arranque,u,piso+y,9.792,.025,acero)
+  }
+  for(const t of [0,.333,.667,1]){
+   const z=arranque+t*(llegada-arranque),y=piso+t*(calle-piso)
+   d.viga(u,y-.16,z,u,y+.876,z,.027,acero)
+  }
+ }
+ d.adoquin(3.217,15.868,4.414,3.604,0xc2ada0)
+ d.adoquin(-.91,13.64,3.737,2.99,0xdad5ca)
+ d.adoquin(8.394,15.348,5.795,4.254,0xccc4b5)
+ for(let k=0;k<4;k++)d.adoquin(-10.317+5.628*k,17.797,5.604,1.087,0xbdb9b0)
+ d.adoquin(-7.673,15.308,4.119,5.313,0xc9c1b8)
+ // Muros de las jardineras escalonados con la rasante de la calle.
+ function jardin(u,v,w,f,h){
+  const a=rasante(u,v)
+  b(u,a+h*.5-.321,v,w,h+.642,f,0x908979)
+  b(u,a+h,v,w+.03,.079,f+.04,piedra)
+  b(u,a+h+.049,v,w-.169,.046,f-.138,0x55412d)
+  for(let k=0;k<Math.ceil(w/.38);k++){
+   const x=u+w*((k+.5)/Math.ceil(w/.38)-.5)
+   d.esfera(x,a+h+.148,v+.11*sin(k),.373,.21+.039*cos(k),.322,k%2?0x50662f:0x6e7a40)
+  }
+ }
+ jardin(-2.361,10.626,5.394,1.197,.414)
+ jardin(-2.355,11.588,5.386,.718,.223)
+ jardin(8.317,11.35,5.433,3.267,.884)
+ jardin(-.91,15.893,3.478,1.244,.052)
+ jardin(-9.87,15.261,2.676,1.471,.061)
+ for(let k=0;k<5;k++){
+  const u=-9.516+k*.556
+  d.esfera(u,.521+sin(k)*.164,10.941,.69,.89,.704,k%2?0x4b5f30:0x41572e)
+  if(detalle)for(let j=0;j<7;j++)d.esfera(u+.32*sin(2*j),.944+.287*sin(j*k+1),11.502+.133*cos(j),.092,.075,.074,j%3?0xb44636:0xe3aa84)
+ }
+ if(detalle)for(const [u,v] of [[-.88,15.822],[-9.885,15.34],[7.12,11.596]]){
+  const y=rasante(u,v)+(u>0?.959:.112)
+  for(let j=0;j<27;j++){
+   const t=j*2.4,l=.35+(j%9)*.085
+   d.viga(u,y,v,u+sin(t)*l,y+1.622-l,v+cos(t)*l,.067,j%3?0x375238:0x557553)
+  }
+ }
+ d.orientar()
+}
+
+const [x,z]=situar(-7.46,26.15),[u,v]=situar(-.16,9.72)
+export const villaApartamentos=[{
+ id:'villa-danges',n:'Edificio Danges',dir:'Calle 103 #50-56',
+ x,z,a:atan2(u-x,z-v),elevacion:-.252,radio:126,
+ alcance:'Frente sobre la calle 103 · coronación, costados y fondo aproximados',
+ fuente:'https://cdn2.infocasas.com.uy/repo/img/6a0e07f99eea1_infocdn__97350-25-18795340jpeg.jpeg',
+ ocultar:[[X,Z]],pisosJuego:11,alturaJuego:35,
+ edificio:{x:X,z:Z,h:35,ancho:20.4,encuadre:.556,nombre:'Edificio Danges'},
+ dibujar:danges
+}]

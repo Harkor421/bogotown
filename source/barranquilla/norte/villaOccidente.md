@@ -1,0 +1,25 @@
+# Villa Santos en la carrera 48 y la calle 96A
+
+Los anclajes utilizan las plantas de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL, y la numeración del Distrito incorporada en `datos/numeracion.bin`. Los nombres de archivo y los enlaces identifican las referencias consultadas. El juego dibuja las fachadas y sus detalles con geometría propia, sin distribuir fotografías.
+
+| Destino | Planta | Anclaje local (m) | Niveles en el juego | Altura del cuerpo principal (m) |
+| --- | --- | --- | --- | --- |
+| `villa-elixir` | [751642947](https://www.openstreetmap.org/way/751642947) | −3257,6 / −867 | 3 | 9,45 |
+| `villa-the-point` | [674131274](https://www.openstreetmap.org/way/674131274) | −3071 / −1103,2 | 9 | 30,60 |
+
+## Casa Elixir Boutique, carrera 48 #96A-68
+
+La [galería de Planet of Hotels](https://es.planetofhotels.com/colombia/barranquilla/casa-elixir-boutique) publica la placa 96A-68. El punto `KR 48 / 96A-68` del inventario cae dentro de la planta, a unos 2,3 m a la derecha del centro y 1,5 m hacia el frente local. La cámara mira desde el retorno de la carrera 48.
+
+- La toma frontal 937260864.jpg muestra las bandas rosadas de distintos vuelos, la ranura vertical del costado derecho, los vidrios en sombra, las jardineras, el acceso enrejado a la derecha, el ladrillo del piso y la buganvilla sobre la medianera izquierda.
+- La vista oblicua 937468378.jpg permite distinguir los dos niveles del solario, los escalones, la hamaca, la mesa larga, el enrejado lateral y la pérgola. La vista 937260863.jpg muestra las cortinas de fibras.
+
+La huella cartográfica de unos 7 × 10 m resulta estrecha para el frente que se aprecia en la fotografía. El modelo prolonga el ala izquierda hacia el espacio libre entre las plantas 751642940 y 751642947 y conserva la casa del fondo 751642951. El ancho total de unos 16 m, los linderos, la cara posterior y las diferencias de altura de la terraza son aproximaciones visuales. La planta cartográfica permanece como anclaje. El acceso y las terrazas se ven desde fuera.
+
+## Edificio The Point, calle 96A #50-59
+
+El artículo primero de la [resolución distrital de inscripción de The Point](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2023/06/res-0575-2018.pdf#page=2) establece la placa 50-59. [Waze](https://www.waze.com/live-map/directions/edificio-the-point-calle-96-a-50-59-barranquilla?to=place.w.186908782.1868891213.23713799) coincide y permite distinguir el rótulo a la derecha del vestíbulo. La [constructora Martínez Angulo](https://martinezangulo.com/proyectos/edificio-the-point/) publica 50-58. Para la placa se dio prioridad al documento del Distrito.
+
+- La numeración local registra 50-27 y 50-75, pero carece de un punto específico para 50-59. La única planta alta en ese tramo es 674131274. Su eje proyectado sobre el de la calle queda unos 27,5 m a la derecha de Villa Santos Apartaestudios. La [vista desde su piscina](https://villasantosapartaestudios.com/img/4.jpg) muestra el mismo testero con pequeñas ventanas horizontales, la franja de lamas y los balcones del costado. La [foto frontal del vecino](https://villasantosapartaestudios.com/img/6.jpg) confirma el lado.
+- Se priorizó la [fotografía aérea del edificio terminado](https://martinezangulo.com/images/proyectos/the-point/02.webp) para el ritmo de los balcones y las masas de ladrillo, los cuerpos en tonos arena y gris, el enmarcado de la fachada, la terraza y la caseta. La [perspectiva del proyecto](https://martinezangulo.com/images/proyectos/the-point/01.webp) orienta la composición del vestíbulo y los accesos. Algunos colores, balcones y la posición del nombre difieren de la obra entregada.
+- Las nueve plantas reflejan la planta baja y ocho bandas de apartamentos. La terraza y la caseta de cubierta se modelan aparte. Las alturas en metros, el fondo, la simetría del costado opuesto y la distribución exacta de las rampas son estimaciones. No se verificaron interiores.

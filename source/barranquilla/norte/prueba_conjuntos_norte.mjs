@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-danges':1,'villa-the-point':1,'villa-elixir':1,'riomar-med-94':1,'riomar-casa-55-40':1,
  'riomar-aletas':1,'riomar-toldos':1,
  'villa-vecina-74':1,
  'villa-apartaestudios':1,'villa-fundanat':1,'buena-bonavista-salon':1,'riomar-langolo':1,'riomar-e57':1,'riomar-soho-84':1,

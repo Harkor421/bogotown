@@ -165,3 +165,7 @@ El visor consulta la [numeración distrital incluida en el proyecto](../direccio
 ## Numeración y accesos del norte
 
 La [galería de Villa Santos](villaPlacas.md) contrasta dos placas con las entradas y patios fotografiados. En [Riomar](rioNegocios.md) se sitúan L’Angolo 59, E57 y Soho 84 por su posición en cada cuadra. La [planta de Altos de Bonavista](buenaAnexos.md) ubica el salón 682830839. En [Alameda Campestre](conjuntos99.md) las 60 viviendas se clasifican por el folleto y la portería mantiene su [propia referencia fotográfica](buenaEste.md).
+
+## Verificación en la calle 94 y Villa Santos
+
+Las [dos vistas de la calle 94](rioEje.md) incluyen el acceso de Med Suites y los frentes del número 55-40 y su vecino. En Villa Santos se compararon la [terraza de Casa Elixir y los costados de The Point](villaOccidente.md). En la [ficha de Danges](villaApartamentos.md) se conserva la diferencia de número entre la fotografía y la resolución distrital. La [nueva representación de El Encanto](riomarFotos.md) distingue las hileras de apartamentos de los accesos de cada bloque.
