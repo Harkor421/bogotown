@@ -100,8 +100,74 @@ baldosa.onBeforeCompile=s=>{
   diffuseColor.rgb*=mix(.944,tonoP*granoP*(.56+.44*llaga),1.-smoothstep(.24,1.06,huellaP));
  `)
 }
+// Balcón de El Encanto. La silueta, la losa y los balaustres comparten
+// una sola geometría por distancia. El origen coincide con el vano del piso.
+function balconClasico(detalle){
+ const xyz=[],idx=[]
+ function vert(x,y,z){xyz.push(x,y,z);return xyz.length/3-1}
+ function cara(a,b,c,d){idx.push(a,b,c,a,c,d)}
+ const ancho=1.688,vuelo=x=>.923+.351*cos(x*PI/(ancho*2))**2
+ const n=detalle?14:6
+ // Cada segmento se recorre en sentido horario mirando desde arriba.
+ function cinta(y0,y1,anchoBarra,extra=0){
+  let i
+  for(let j=0;j<=n;j++){
+   const x=(j/n*2-1)*ancho,z=vuelo(x)+extra,fondo=anchoBarra?z-anchoBarra:-.072
+   i=vert(x,y0,z)
+   vert(x,y1,z);vert(x,y1,fondo);vert(x,y0,fondo)
+   if(!j)cara(i,i+1,i+2,i+3)
+   if(j)for(let t=0;t<4;t++)cara(i-4+t,i+t,i+(t+1)%4,i-4+(t+1)%4)
+  }
+  cara(i,i+3,i+2,i+1)
+  if(anchoBarra)for(const s of [-1,1]){
+   const x=s*(ancho-anchoBarra*.5),z=vuelo(ancho)-anchoBarra+extra
+   const a=vert(x-anchoBarra*.5,y0,-.06)
+   vert(x-anchoBarra*.5,y1,-.06);vert(x+anchoBarra*.5,y1,-.06);vert(x+anchoBarra*.5,y0,-.06)
+   for(const i of [0,1,2,3])vert(x+(i>1?1:-1)*anchoBarra*.5,i===1||i===2?y1:y0,z)
+   for(let t=0;t<4;t++)cara(a+t,a+4+t,a+4+(t+1)%4,a+(t+1)%4)
+  }
+ }
+ cinta(-.192,.014,0)
+ cinta(.01,.228,.152,-.027)
+ cinta(.884,1.014,.168,-.013)
+ if(detalle){
+  cinta(-.082,.011,0,.047)
+  cinta(.197,.268,.173,-.008)
+  function balaustre(x,z){
+   for(const [h,r] of [[.26,.071],[.381,.084],[.669,.037],[.799,.061],[.9,.052]]){
+    const i=vert(x-r,h,z+r);vert(x+r,h,z+r);vert(x+r,h,z-r);vert(x-r,h,z-r)
+    if(h>.26)for(let t=0;t<4;t++)cara(i-4+t,i-4+(t+1)%4,i+(t+1)%4,i+t)
+   }
+  }
+  for(let j=-7;j<=7;j++){
+   const x=j*.228
+   balaustre(x,vuelo(x)-.094)
+  }
+  for(const s of [-1,1])for(let i=0;i<4;i++)balaustre(s*1.596,.096+.187*i)
+ }
+ const m=new T.BufferGeometry()
+ m.setAttribute('position',new T.Float32BufferAttribute(xyz,3));m.setIndex(idx);m.computeVertexNormals()
+ return m
+}
+// La carpintería de cada ventanal repite tres montantes y dos travesaños.
+// Se agrupa para evitar cinco matrices por ventana. Las medidas de los
+// montantes se normalizan con respecto a un vano de 3,4 por 2,35 metros.
+function reticula(){
+ const geo=new T.BoxGeometry(),p=geo.attributes.position,xyz=[],indices=[]
+ function pieza(x,y,z,w,h,t){
+  const base=xyz.length/3
+  for(let i=0;i<p.count;i++)xyz.push(x+w*p.getX(i),y+h*p.getY(i),z+t*p.getZ(i))
+  for(const i of geo.index.array)indices.push(base+i)
+ }
+ for(const x of [-.25,0,.25])pieza(x,-.026,0,.015,.922,.044)
+ for(const y of [-.139,.182])pieza(0,y,.004,1,.02,.048)
+ geo.dispose()
+ const m=new T.BufferGeometry()
+ m.setAttribute('position',new T.Float32BufferAttribute(xyz,3));m.setIndex(indices);m.computeVertexNormals()
+ return m
+}
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
-formas.push(formas[0])
+formas.push(formas[0],balconClasico(true),balconClasico(false),reticula())
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -174,6 +240,8 @@ export function tallerUrbano(i,j,detalle){
   if(w>=l)anotar(5,x,y,z,w,h,l,0,c)
   else anotar(5,x,y,z,l,h,w,PI/2,c)
  }
+ function cuadricula(x,y,z,w,h,c){if(detalle)anotar(10,x,y,z,w,h,1,0,c)}
+ function balcon(x,y,z,w,f,c){anotar(detalle?8:9,x,y,z,w/3.376,1,f,0,c)}
  function ventanaArco(x,y,z,w,h,l,c,a=0){anotar(6,x,y,z,w,h,l,a,c)}
  function esfera(x,y,z,w,h,f,c){anotar(1,x,y,z,w,h,f,0,c)}
  function tronco(x,y,z,r,b,h,c){
@@ -299,11 +367,11 @@ export function tallerUrbano(i,j,detalle){
    const o=new T.InstancedMesh(formas[k],k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines'][k]
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,adoquin,tejado,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {caja,adoquin,tejado,balcon,cuadricula,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

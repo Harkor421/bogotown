@@ -24,7 +24,7 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Buenavista | 3 | 102 | 9 | 20 | 61 | 0 |
 | Total | 39 | 264 | 41 | 136 | 66 | 13 |
 
-344 huellas tienen alguna referencia visual del sitio o del conjunto, con 161 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 215 huellas con modelo.
+344 huellas tienen alguna referencia visual del sitio o del conjunto, con 163 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 215 huellas con modelo.
 
 503 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 

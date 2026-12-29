@@ -395,7 +395,7 @@ function biffi(d){
 }
 
 // Medidas de los cuerpos que flanquean la vía interior de El Encanto.
-// El mismo vocabulario de la casa de referencia se adapta a cada ancho.
+// Cada pieza es una franja de un volumen multifamiliar.
 // X, Z, ángulo de la puerta, ancho del frente y fondo útil en metros.
 const patios=[
   [-2331.35,-1330,.93,6.93,11.53],[-2325.09,-1336.92,.93,9.78,12.16],
@@ -410,67 +410,160 @@ const patios=[
   [-2235.5,-1383.5,-2.28,5.11,10.95],[-2232.5,-1391.8,-2.28,10.19,10.44]
 ]
 function encanto(d){
-  const teja=0xb75f4d,rosa=0xe7baa5
+  const teja=0xb96555,rosa=0xe8b7ac,calido=0xfff8e9
+  // Cada fila se compone de cuerpos de vivienda y franjas estrechas
+  // de escalera. No hay una numeración de bloques asociada a las huellas.
   for(const [j,[x,z,a,w,f]] of patios.entries()){
-    const {c,cuerpo,paño}=predio(d,x,z,a)
-    const v=f*.5,fachada=j%3===2?0xefd0b4:rosa
-    cuerpo(0,-.27,w,6.244,f-.54,fachada)
-    c(0,6.32,0,w+.05,.326,f+.11,teja)
-    c(0,1.316,v-.492,1.452,2.704,.147,0x503c37)
-    c(0,3.483,v+.283,3.54,.689,1.984,marfil)
-    c(0,3.957,v+.278,3.662,.247,2.048,teja)
-    c(0,5.127,v-.466,w*.543,1.38,.187,sombra)
-    c(0,4.347,v-.326,w*.574,.162,.578,marfil)
-    for(const s of lados){
-      d.tronco(s*1.407,1.37,v+.898,.129,.129,3.486,marfil)
-      if(w>5.5)c(s*w*.356,1.691,v-.487,w*.161,1.579,.151,sombra)
-      if(!d.detalle)continue
-      c(s*1.407,2.987,v+.898,.427,.199,.41,marfil)
-      c(s*1.407,2.818,v+.898,.333,.137,.326,hueso)
-      c(s*.367,5.126,v-.367,.051,1.39,.079,marfil)
-      c(s*.667,2.242,v-.369,.081,.608,.126,hueso)
-      d.esfera(s*1.887,.495,v+.531,.459,.592,.504,j%2?0x4f753d:0x6e8c42)
-    }
-    // Cerramiento de los testeros que dan hacia la acera de la 53.
-    if(j===0||j===9){
-      const s=j===0?-1:1
-      for(const y of [1.79,4.923])for(const b of [-1,0,1]){
-        const v=f*.305*b
-        c(s*(w*.5+.049),y,v,.109,1.579,2.093,sombra)
-        c(s*(w*.5+.117),y-.817,v,.339,.132,2.379,marfil)
-        c(s*(w*.5+.123),y+.859,v,.448,.185,2.482,marfil)
-        if(d.detalle)for(let k=-2;k<=2;k++)c(s*(w*.5+.143),y,v+.498*k,.094,1.62,.058,hueso)
+    const {c,cuerpo,jardin}=predio(d,x,z,a)
+    const v=f*.5-.461,estrecha=w<6.6
+    cuerpo(0,-.237,w,18.12,f-.46,rosa)
+    c(0,18.203,-.23,w+.027,.176,f-.419,0xf5c6b5)
+    const lado=j<9?-1:1
+    const bx=lado*w*.145,wx=-lado*w*.307,ancho=Math.min(w*.475,3.97)
+    // Las ventanas de las galerías dan hacia la vía interna. Los
+    // huecos de atrás y los de los testeros se estiman por ritmo.
+    for(let h=0;h<6;h++){
+      const base=h*3.02+.136
+      const alto=base+1.294
+      const u=estrecha?0:bx,an=estrecha?2.244:ancho
+      if(h===5||estrecha||!h)d.ventanaArco(u,alto,v+.038,an,2.299,.113,sombra)
+      else c(u,alto,v+.031,an,2.348,.143,sombra)
+      if(d.detalle){
+        d.cuadricula(u,alto,v+.135,an,2.348,marfil)
+        c(u,alto+1.209,v+.101,an+.264,.119,.24,0xf2cabc)
+        c(0,alto,-f*.5-.044,w*.593,1.584,.121,sombra)
+        c(0,alto-.812,-f*.5-.084,w*.628,.1,.228,calido)
+      }
+      if(!estrecha){
+        if(!h)c(wx,9.22,v+.258,w*.263,17.761,.585,rosa)
+        c(wx,alto+.147,v+.583,w*.199,1.375,.124,0x515f69)
+        if(d.detalle){
+          c(wx,alto+.149,v+.658,.047,1.397,.046,marfil)
+          c(wx,alto+.09,v+.654,w*.2,.042,.053,marfil)
+          c(wx,alto-.598,v+.689,w*.228,.123,.405,calido)
+        }
+        if(h){
+          d.balcon(u,base,v+.087,an+.351,1,calido)
+          if(h===5&&j%4!==3){
+            c(u,base+1.371,v+1.261,an+.427,.618,.093,0x158664)
+            c(u,base+2.417,v+.67,an+.475,.164,1.456,0xefc5b7)
+            if(d.detalle)for(const s of lados)d.tronco(u+s*an*.488,base+1.754,v+1.172,.036,.034,1.512,marfil)
+          }
+        }else if(d.detalle){
+          jardin(u,v+.571,an+.32,rosa,.332)
+        }
+      }else if(h){
+        c(0,base+.161,v+.166,2.561,.346,.467,calido)
+        c(0,base+.992,v+.349,2.648,.106,.192,calido)
+        if(d.detalle)for(let i=-4;i<=4;i++)d.tronco(i*.283,base+.616,v+.339,.051,.043,.72,calido)
+      }
+      if(j===5||j===14){
+        const s=j<9?-1:1
+        for(const b of [-1,0,1]){
+          const t=f*.288*b
+          c(s*(w*.5+.019),alto,t,.112,1.57,1.944,sombra)
+          if(d.detalle){
+            c(s*(w*.5+.107),alto-.819,t,.374,.142,2.217,calido)
+            c(s*(w*.5+.097),alto,t,.072,1.565,.064,marfil)
+          }
+        }
       }
     }
-    if(d.detalle){
-      paño(0,2.64,v-.386,1.41,.398,4,sombra,marfil)
-      for(let k=0;k<14;k++)d.viga(k*.255-1.671,4.159,v-.726,k*.255-1.671,3.907,v+1.364,.114,k%3?0xc97261:teja)
-      for(let k=0;k<6;k++)c(0,.11,v+.159+k*.326,2.563,.253,.311,0xb36757)
+    // En las dos esquinas que miran a la 53 continúa la balaustrada.
+    // La placa vecina de la derecha queda fuera del encuadre de la foto.
+    if(j===0||j===9){
+      const s=j===0?-1:1
+      d.orientar(x,z,a+s*PI*.5)
+      const frente=w*.5+.023
+      for(let i=0;i<6;i++){
+        const y=i*3.02+.136
+        for(const t of lados){
+          const u=t*f*.215
+          d.ventanaArco(u,y+1.207,frente,3.17,2.236,.144,sombra)
+          d.cuadricula(u,y+1.198,frente+.096,3.167,2.16,calido)
+          if(i)d.balcon(u,y,frente+.077,3.58,.93,calido)
+          if(i===5){
+            c(u,y+1.431,frente+1.165,3.707,.577,.081,0x16826b)
+            c(u,y+2.493,frente+.683,3.829,.163,1.58,0xf5d1c2)
+          }
+          if(d.detalle){
+            c(t*(f*.5-.73),y+1.602,frente+.093,1.012,1.538,.208,sombra)
+            c(t*(f*.5-.73),y+.814,frente+.174,1.294,.138,.364,calido)
+          }
+        }
+        if(d.detalle)d.ventanaArco(0,y+1.45,frente+.042,1.136,1.871,.177,sombra)
+      }
+      d.orientar(x,z,a)
+    }
+    // Retiro de la terraza superior. La altura de los áticos es aproximada.
+    if(!estrecha){
+      c(wx,19.221,v-.982,w*.289,2.109,2.267,rosa)
+      d.tejado(wx,20.224,v-.982,w*.317,.484,2.432,teja)
+      c(wx,19.132,v+.202,w*.171,1.481,.132,sombra)
+      if(d.detalle){
+        c(bx,18.912,v-.026,ancho+.35,.068,.067,grafito)
+        for(let i=-4;i<=4;i++)c(bx+i*ancho*.125,18.493,v-.026,.044,.84,.05,grafito)
+      }
+    }else{
+      // Vano común del bloque con pórtico blanco y teja de barro.
+      c(0,2.88,v+1.032,3.544,.427,2.13,calido)
+      d.tejado(0,3.074,v+1.074,3.934,.681,2.46,teja)
+      for(const s of lados){
+        d.tronco(s*1.448,1.216,v+1.838,.126,.126,3.219,calido)
+        c(s*1.448,2.558,v+1.838,.44,.185,.418,calido)
+        d.arbol(s*2.067,v+2.293,6.6,'palma')
+      }
+      d.adoquin(0,v+2.2,2.636,4.352,0xb36959)
     }
   }
-  // La reja coincide con el límite de colisión del conjunto en la capa residencial.
-  const {c,placa,jardin}=predio(d,-2324.8,-1314.6,-.55941)
-  c(0,3.579,-1.577,8.26,.594,3.411,marfil)
-  c(0,3.974,-1.823,8.385,.257,4.017,teja)
-  c(-5.447,1.112,.214,3.531,3.418,.694,rosa)
-  placa(-5.477,1.828,.576,3.043,.51,'El Encanto','#673e34','italic 600 116px Georgia,serif')
-  placa(-5.459,1.379,.576,2.406,.319,'90 B - 42','#653e34')
-  jardin(-5.463,1.024,3.71,marfil,.421)
-  if(d.detalle)for(let i=0;i<30;i++)d.viga(i*.277-4.019,4.338,-1.809,i*.277-4.019,4.019,.232,.117,i%3?0xcd7c65:teja)
+  accesoEncanto(d)
+  d.orientar()
+}
+
+function accesoEncanto(d){
+  const rosa=0xe8b7ac,teja=0xba6051,oscuro=0x372a2c
+  const {c,placa}=predio(d,-2324.8,-1314.6,-.55941)
+  // La garita separa las entradas. Los portones de barrotes dejan ver
+  // los bloques desde la calle y no alteran el límite de colisión existente.
+  c(-2.005,1.077,-1.526,3.148,4.416,4.888,rosa)
+  c(-2.005,3.104,-1.526,3.404,.243,5.068,marfil)
+  c(-2.005,3.299,-1.526,3.632,.161,5.256,0xf3d4c2)
+  d.tejado(-2.005,3.371,-1.526,4.253,1.112,5.797,teja)
+  d.ventanaArco(-2.042,1.807,.964,2.158,1.964,.158,marfil)
+  d.ventanaArco(-2.042,1.806,1.046,1.963,1.778,.079,sombra)
   for(const s of lados){
-    for(const y of [.147,1.339,2.473])c(s*1.786,y,-.031,3.561,.07,.079,grafito)
-    c(s*1.786,.741,-.045,3.543,1.133,.086,0x765145)
-    for(let i=0;i<15;i++)c(s*(.071+i*.242),1.892,-.037,.043,1.135,.046,grafito)
-    d.tronco(s*3.657,1.343,-.424,.18,.18,4.036,marfil)
-    c(s*3.657,3.162,-.425,.57,.235,.559,hueso)
-    d.arbol(s*6.344,-3.555,8.13,'palma')
+    const u=-2.005+s*1.607
+    for(const v of [-2.351,-.464])c(u,1.899,v,.108,1.446,1.518,sombra)
+    c(u,.992,-1.526,.161,.11,4.857,marfil)
+    d.arbol(-2.005+s*1.187,1.262,5.93,'palma')
   }
+  c(-2.005,1.728,1.117,.068,1.751,.079,oscuro)
+  for(const [u,w] of [[-5.242,3.262],[1.468,3.638],[4.994,2.059]]){
+    for(const y of [.16,1.34,2.573,2.724])c(u,y,.024,w,.072,.089,oscuro)
+    const n=Math.ceil(w/(d.detalle?.17:.38))
+    for(let i=0;i<=n;i++)c(u+w*(i/n-.5),1.414,.027,d.detalle?.047:.085,2.834,.061,oscuro)
+    c(u,1.349,.027,.099,2.698,.107,oscuro)
+  }
+  for(const u of [-7.088,3.637,6.311]){
+    const h=u===3.637?4.18:3.579
+    c(u,h*.5-.57,.008,.614,h+1.14,.676,rosa)
+    for(const y of [.11,.243,h-.208,h-.074])c(u,y,.008,.853,.152,.911,marfil)
+    d.esfera(u,h+.154,0,.209,.211,.209,marfil)
+  }
+  placa(3.637,3.398,.362,.519,.116,'90B-42','#69433b','700 96px serif')
+  c(-10.11,.685,-.06,5.68,2.695,.333,rosa)
+  c(-10.11,2.092,-.06,5.764,.149,.437,marfil)
+  for(const u of [-9.714,-12.776])c(u,1.143,-.063,.423,3.12,.453,rosa)
+  for(const u of [-6.211,1.583,4.984])d.adoquin(u,1.09,3.539,6.852,0xc38a72)
+  for(const u of [-3.427,-.57,3.63])c(u,.08,2.008,.139,.118,4.074,0xdba031)
+  for(let j=0;j<5;j++)for(const s of lados)d.esfera(-2+s*.574,.43,1.374+j*.558,.747,.562,.726,j%2?0x597638:0x395629)
+  for(const s of lados)for(let i=0;i<3;i++)d.arbol(s*(s<0?6.362:11.22),-5.7-i*7.674,10.79+i*.932,'palma')
+  // El pabellón pequeño conserva su huella y su escala propia.
   const b=predio(d,-2311.6,-1320.05,-.661)
-  b.cuerpo(0,0,4.803,3.516,7.044,hueso)
-  b.c(0,3.619,0,5.123,.276,7.466,teja)
+  b.cuerpo(0,0,4.803,4.102,7.044,rosa)
+  b.c(0,4.119,0,5.123,.13,7.466,marfil)
   b.paño(0,1.891,3.553,3.877,1.643,3,sombra,marfil)
   b.c(-2.421,1.873,0,.127,1.643,5.31,sombra)
-  d.orientar()
 }
 
 function vista(id,n,dir,dibujar,ocultar,x,z,X,Z,elevacion,fuente){
@@ -481,7 +574,7 @@ export const riomarFotos=[
   vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],-1316.63,-1151.8,-1334.32,-1156.49,-.104,'https://epocacafe.co/pages/epoca-plaza-59'),
   vista('amaria','Amaría Repostería','Calle 94 #53-44 · Altos de Riomar',amaria,[[-2499.9,-1429.7]],-2509.69,-1448.64,-2503.76,-1441.94,-.168,'https://amaria-reposteria.wheree.com/'),
   vista('biffi','Colegio Biffi La Salle','Calle 85 #53-71 · Riomar',biffi,[[-1834,-977],[-1815.9,-1000.8]],-1788.73,-954.1,-1808.06,-966.21,-.032,'https://www.elheraldo.co/tags/colegio-biffi-la-salle/'),
-  {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2330.3,-1308.1,-2328.36,-1317.05,-.039,'https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-conjunto-residencial-el-encanto-barranquilla-3162393'),residenciaPropia:845263051,radio:250},
+  {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2327.78,-1302.31,-2323.81,-1316.88,-.211,'https://cdn2.infocasas.com.uy/repo/img/67577ca4730a9_infocdn__413-2-104163136jpg.jpg'),residenciaPropia:845263051,radio:250},
   vista('boutique-m','Hotel Boutique M','Carrera 52 #92-111 · Altos de Riomar',boutique,[[-2657,-1127.3]],-2649.1,-1151.54,-2652.5,-1134.75,-.208,'https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891'),
   vista('casa-nico','Hotel Casa Nico','Carrera 52 #92-99 · Altos de Riomar',nico,[[-2633.4,-1125.9]],-2634.66,-1151.76,-2636.72,-1133.51,-.118,'https://www.booking.com/hotel/co/casa-nico.en-gb.html')
 ]

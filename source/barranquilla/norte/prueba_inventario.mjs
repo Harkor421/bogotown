@@ -28,6 +28,10 @@ import {admite,csvInventario} from '../../../dist/barranquilla/evidenciaNorte.js
 const plantas=inventarioNorte(red,true)
 const indicios=indiciosNorte(red,plantas)
 const casas=plantas.map(({huella,...q})=>q)
+const encanto=casas.filter(q=>q.modelo==='riomar-encanto')
+assert.equal(encanto.length,21)
+assert.equal(encanto.filter(q=>q.alto===18.12&&q.pisos===6).length,20)
+assert.equal(encanto.find(q=>q.id==='osm_-10006_675467258')?.pisos,1)
 const claves=new Set()
 for(const q of casas){
  const indicio=indicios.get(q.id)

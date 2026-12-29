@@ -1,3 +1,4 @@
+import {riomarFotos} from '../../../dist/barranquilla/riomarFotos.js'
 import {rioNegocios} from '../../../dist/barranquilla/rioNegocios.js'
 import {villaFenix} from '../../../dist/barranquilla/villaFenix.js'
 import {rioBalcones} from '../../../dist/barranquilla/rioBalcones.js'
@@ -26,7 +27,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
@@ -52,6 +53,12 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   const m={...original,volumenesNorte:new Map([[3800,[h,tono]]])}
   const [cerca]=lotes(m,false,true),[lejos]=lotes(m,true,true)
   assert.equal(cerca.h,6)
+  // Una pieza menor de 12 m se descarta en el horizonte estrecho de la prueba.
+  if(h<12){
+   assert.equal(lejos,undefined,id)
+   assert.ok(id==='riomar-encanto'&&j===0)
+   continue
+  }
   assert.equal(lejos.h,h);assert.equal(lejos.tonoNorte,tono)
   assert.equal(lejos.tipo,Math.round(h/3.12)>=5?'torre':'casa',id);cantidad++
  }

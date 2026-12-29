@@ -77,6 +77,14 @@ for(const p of riomarFotos){
     }
     calleCompleta.push(sectores.get(k))
   }
+  if(id==='riomar-encanto'){
+    const partes=propio.children.flatMap(g=>g.children)
+    const contar=n=>partes.filter(t=>t.name===n).reduce((s,t)=>s+t.count,0)
+    assert.equal(contar('Balaustrada curva'),100)
+    assert.equal(contar('Retículas de ventana'),144)
+    for(const m of partes)for(const atributo of Object.values(m.geometry.attributes))
+      assert.ok(atributo.array.every(Number.isFinite),m.name)
+  }
   propio.updateMatrixWorld()
   assert.ok(alta>baja&&baja>0,id)
   cerca+=alta;lejos+=baja

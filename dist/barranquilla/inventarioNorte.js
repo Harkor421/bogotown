@@ -33,8 +33,9 @@ export function inventarioNorte(red,conPlano=false){
   const enlace=c?enlacePanorama(c.x,c.z,modelo?c.a:Math.atan2(m.x-c.x,c.z-m.z)):''
   // La silueta se registra por pieza. La altura original del solar puede
   // ser la de una casa anterior o una estimación genérica de seis metros.
-  const altura=red.manzanas.get(k)?.volumenesNorte?.get(b.osm)?.[0]??modelo?.alturaJuego??b.h
-  const niveles=modelo?.pisosJuego??(b.pisos||0)
+  const volumen=red.manzanas.get(k)?.volumenesNorte?.get(b.osm)
+  const altura=volumen?.[0]??modelo?.alturaJuego??b.h
+  const niveles=volumen?.[2]??modelo?.pisosJuego??(b.pisos||0)
   const [lat,lon]=coordenadas(b.x,b.z)
   filas.push({id,barrio,nombre,direccion,huella:conPlano?b.huella:undefined,modelo:modelo?.id||'',x:b.x,z:b.z,lat,lon,
    pisos:niveles,alto:+altura.toFixed(2),tipo:b.tipo,material:b.materiales?.slice(1)||[],enlace})

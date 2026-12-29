@@ -142,7 +142,7 @@ export function prepararNorte(red,lotes){
    if(q.id==='riomar-duville')q.elevacion=-.255
    if(q.id==='riomar-vivace')q.elevacion=-.259
    if(q.id==='buena-reserva')q.alcance='Portería y vivienda de referencia del conjunto'
-   if(q.id==='riomar-encanto')q.alcance='Casa de referencia'
+   if(q.id==='riomar-encanto')q.alcance='Acceso y bloques de apartamentos · altura y reparto de vanos estimados'
    if(q.id==='villa-skorpio')q.alcance='Buscar fotos'
    if(q.id==='riomar-wynwood'||q.id==='riomar-lunique')q.alcance='Vista de proyecto'
    if(q.id==='riomar-puerta-sol')q.alcance='Ventanales'
