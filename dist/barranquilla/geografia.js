@@ -360,12 +360,50 @@ export function ruta(red,desde,hasta,peaton=false){
  }
  return []
 }
-export async function archivo(nombre){
- const directo=globalThis.BAQ_DATOS?.[nombre]
- const bytes=directo?Uint8Array.from(atob(directo),c=>c.charCodeAt(0)):new Uint8Array(await (await fetch('./datos/'+nombre+'.bin')).arrayBuffer())
+// Evita ráfagas de 70 descargas simultáneas. Cada espera por reintento
+// deja sitio a la siguiente petición. Las copias embebidas funcionan sin red.
+const pendientesMapa=[]
+let activasMapa=0
+async function turnoMapa(fn){
+ if(activasMapa>=8)await new Promise(resolve=>pendientesMapa.push(resolve))
+ else activasMapa++
+ try{return await fn()}
+ finally{
+  if(pendientesMapa.length)pendientesMapa.shift()()
+  else activasMapa--
+ }
+}
+async function leerMapa(nombre,bytes){
  if(bytes[0]!==31||bytes[1]!==139)throw Error('Mapa incompleto · '+nombre)
  const d=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
  return /^(casas|huellas)/.test(nombre)?d:JSON.parse(new TextDecoder().decode(d))
+}
+export async function archivo(nombre){
+ const directo=globalThis.BAQ_DATOS?.[nombre]
+ if(directo)return leerMapa(nombre,Uint8Array.from(atob(directo),c=>c.charCodeAt(0)))
+ const ruta='./datos/'+encodeURIComponent(nombre)+'.bin'
+ // En publicaciones de GitHack solo se admite la copia del mismo commit.
+ // Un servidor propio siempre se consulta en su propio origen.
+ const sitio=globalThis.location
+ const respaldo=sitio?.hostname==='raw.githack.com'&&
+  /^\/[\w.-]+\/[\w.-]+\/[a-f0-9]{40}\//i.test(sitio.pathname)
+ let causa
+ for(let i=0;i<4;i++){
+  if(i>0)await new Promise(listo=>setTimeout(listo,180*3**(i-1)))
+  const origen=respaldo&&i%2===1
+  const url=origen?new URL(ruta,sitio.href).href.replace('https://raw.githack.com/','https://raw.githubusercontent.com/'):ruta
+  try{
+   return await turnoMapa(async()=>{
+    const cancelar=new AbortController(),plazo=setTimeout(()=>cancelar.abort(),18000)
+    try{
+     const r=await fetch(url,{signal:cancelar.signal,cache:i>1?'reload':'default'})
+     if(!r.ok)throw Error('HTTP '+r.status)
+     return await leerMapa(nombre,new Uint8Array(await r.arrayBuffer()))
+    }finally{clearTimeout(plazo)}
+   })
+  }catch(error){causa=error}
+ }
+ throw Error('Mapa incompleto · '+nombre,{cause:causa})
 }
 export async function cargar(avance){
  const base=await archivo('base'),manzanas=new Map
@@ -377,8 +415,8 @@ export async function cargar(avance){
   leerLotes(c,manzanas)
   if(h)leerHuellas(h,manzanas)
  })
- const vias=(await Promise.all(listas)).flat();avance(55)
- const [[pisos,bajos,unidades,perfiles,pot,complemento,comercios,acabados,suelos,torresExtra,adiciones305,accesos,fotos,secuencias,numeracion,numeros,censo,nucleo,laderas,residencias,patios,pisosMargen,pisosAltos,cuerpos]]=await Promise.all([plantas,...casas])
+ const carreteras=Promise.all(listas).then(partes=>{avance(55);return partes.flat()})
+ const [vias,[pisos,bajos,unidades,perfiles,pot,complemento,comercios,acabados,suelos,torresExtra,adiciones305,accesos,fotos,secuencias,numeracion,numeros,censo,nucleo,laderas,residencias,patios,pisosMargen,pisosAltos,cuerpos]]=await Promise.all([carreteras,plantas,...casas])
  base.pot=pot
  const red=redVial(base,vias);red.manzanas=manzanas;red.comercios=comercios||[]
  red.numeracion=numeracion||{}
