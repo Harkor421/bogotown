@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-laureles-64':1,'riomar-torre-parque-64':1,'riomar-body-soul':1,'riomar-cochera-64':1,
  'riomar-arco-57':1,'riomar-palma-57':1,'riomar-casa-grande-57':1,'riomar-marbella-91':1,'riomar-trebol-91':1,'riomar-montpellier':1,'riomar-par-57':1,'villa-caminos-alcazar':1,'villa-104-terraza':1,'villa-104-piedra':1,
  'riomar-rigal':1,'riomar-areia':1,'villa-piacenza':1,'villa-cheveronni':1,'riomar-arte-57':0,
  'riomar-casa-85-25':1,'riomar-soho-53':1,'riomar-cayenas-96':18,

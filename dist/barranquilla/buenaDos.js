@@ -301,8 +301,9 @@ function alkosto(d){
 
 // El contorno 677562758 reúne Brizo y Altos de Bonavista. La planta
 // urbanística permite separar las tres torres estrechas de Bonavista.
-// La 1 mira a la carrera 58. Las otras dos se vuelven hacia la 59B.
-const altas=[[-2690.5,-1998.3,-.3415],[-2650.4,-2020,PI-.3415],[-2600.9,-2000.3,PI-.3415]]
+// Los balcones de la primera miran al acceso de Bonavista. Desde el de
+// Brizo se ve el alzado retranqueado con tres travesaños superiores.
+const altas=[[-2690.5,-1998.3,PI-.3415],[-2650.4,-2020,PI-.3415],[-2600.9,-2000.3,PI-.3415]]
 const portal99=[-2700.929,-2028.327,4.14362]
 function torreAlta(d,p){
  const {b,alta}=taller(d,p)
@@ -310,33 +311,56 @@ function torreAlta(d,p){
  b(0,h/2-1,0,35.21,h+2,11.92,blanco)
  // El paño central separa los dos balcones corridos en cada piso.
  b(0,h*.5,6.595,3.187,h+1.52,1.444,blanco)
- b(0,h*.5,-6.195,4.602,h+.79,1.411,frio)
+ b(0,h*.5,-6.038,2.068,h+.392,.591,frio)
  for(const s of pares){
   b(s*15.045,h*.5,6.203,5.101,h+.472,.853,blanco)
   b(s*10.377,h*.5,6.178,.538,h+.258,.636,frio)
-  b(s*9.577,h*.5,-6.169,1.431,h+.665,.593,blanco)
+  // El reverso visto desde Brizo tiene dos huecos verticales profundos.
+  b(s*3.08,h*.5,-6.527,4.032,h+.53,1.346,blanco)
+  b(s*15.388,h*.5,-6.516,4.434,h+.464,1.322,blanco)
+  for(let j=0;j<=3;j++){
+   const t=h-3.12*j
+   b(s*9.135,t-.118,-6.66,9.977,j?.369:1.108,1.548,blanco)
+   if(alta&&j)b(s*9.135,t-.057,-7.466,9.897,.083,.136,frio)
+  }
  }
  for(let i=1;i<17;i++){
   const y=i*3.12
   b(0,y+1.58,7.357,.214,1.25,.132,0x59686d)
-  b(0,y+1.59,-6.929,2.984,1.19,.124,vidrios[i%6])
+  b(0,y+1.59,-6.359,.663,.767,.124,vidrios[i%6])
   for(const s of pares){
    const cristal=vidrios[(i+2*s+8)%6]
    // Terraza y ventana pequeña horizontal junto a la alcoba exterior.
    b(s*5.769,y+1.337,5.973,7.726,2.467,.115,cristal)
    b(s*5.839,y+.078,6.856,8.694,.284,1.977,blanco)
-   b(s*5.839,y+.609,7.749,8.467,.905,.104,azul)
+   b(s*5.839,y+.313,7.736,8.57,.584,.199,blanco)
+   b(s*5.839,y+.851,7.749,8.467,.517,.104,azul)
    b(s*11.612,y+1.597,5.981,1.582,.855,.134,cristal)
    b(s*15.038,y+1.531,6.637,4.108,1.845,.133,cristal)
-   b(s*5.509,y+1.595,-5.996,4.316,1.472,.112,cristal)
-   b(s*13.557,y+1.594,-5.995,4.626,1.478,.109,cristal)
-   b(s*17.631,y+1.585,.215,.112,1.748,5.224,cristal)
+   // Cada entrante tiene una ventana de servicio, un vano ancho y
+   // una ranura junto al núcleo. Los testeros llevan un parasol en L.
+   b(s*3.054,y+1.57,-7.259,2.28,1.668,.127,cristal)
+   b(s*6.179,y+1.74,-6.011,1.348,.746,.13,cristal)
+   b(s*9.122,y+1.517,-6.014,3.573,1.513,.129,cristal)
+   b(s*11.941,y+1.564,-6.016,1.034,1.193,.127,cristal)
+   b(s*15.473,y+1.645,-7.221,2.343,1.657,.106,cristal)
+   b(s*17.649,y+1.519,-.35,.121,1.509,4.145,cristal)
+   b(s*17.68,y+1.547,-3.308,.153,1.139,.838,cristal)
+   b(s*17.827,y+2.419,-.964,.777,.281,5.978,blanco)
+   if(i>=14)b(s*15.197,y+.091,7.032,5.022,.526,1.816,blanco)
    if(!alta)continue
+   b(s*5.839,y+.618,7.82,8.526,.039,.081,frio)
+   b(s*17.869,y+.679,-.967,.623,.145,5.955,frio)
+   b(s*17.674,y+1.534,-.537,.128,1.521,.061,cal)
+   for(const [x,z] of [[3.036,-7.337],[9.123,-6.107],[15.476,-7.313]]){
+    b(s*x,y+1.547,z,.058,1.64,.067,acero)
+    b(s*x,y+.728,z,x===9.123?3.62:2.416,.076,.131,frio)
+   }
    b(s*5.839,y+1.092,7.763,8.568,.063,.082,acero)
    b(s*10.052,y+.61,6.861,.111,.926,1.791,azul)
    b(s*15.036,y+.592,6.718,4.32,.097,.214,frio)
    b(s*15.041,y+1.535,6.722,.073,1.863,.065,acero)
-   b(s*17.707,y+1.586,.206,.095,1.776,.071,acero)
+   b(s*17.753,y+1.586,-2.799,.095,1.751,.089,blanco)
    if(i<8){
     for(const j of [-1,0,1])b(s*5.839+j*2.116,y+.625,7.816,.058,.968,.072,acero)
     for(const j of [-1,1])b(s*5.839+j*1.617,y+1.358,6.054,.076,2.463,.059,acero)
@@ -352,7 +376,7 @@ function torreAlta(d,p){
   b(s*17.632,1.524,.062,.134,2.497,7.287,vidrios[1])
   if(alta)for(let j=0;j<7;j++)b(s*(2.021+2.174*j),1.531,6.156,.134,2.954,.241,cal)
  }
- b(0,h+.136,.36,35.656,.332,13.871,blanco)
+ b(0,h+.136,.203,35.656,.332,15.456,blanco)
  b(0,h+.467,.235,34.681,.343,12.936,frio)
  b(0,h+1.286,-.323,7.347,1.883,7.291,blanco)
  b(0,h+2.312,-.323,7.748,.214,7.522,frio)

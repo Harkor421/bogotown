@@ -386,17 +386,46 @@ function briTorres(d,t){
   b(0,H/2-1,s*6.72,30.51,H+2,7.61,cal)
   b(-9.05,H/2,s*10.64,2.4,H+1.09,.69,cobre)
   b(10.74,H/2,s*10.58,1.81,H+.62,.46,0xce7853)
+  // En la plaza se ven piezas de ladrillo que giran sobre los extremos
+  // de las alas. Entre ambas queda el paño de ventanas apaisadas.
+  for(const j of lados){
+   b(j*15.359,H*.5,s*9.464,.686,H+.341,2.093,cobre)
+   b(j*15.381,H*.5,s*3.864,.791,H+.347,1.776,0xca805b)
+   if(alta)b(j*15.357,2.429,s*6.674,.323,3.854,3.337,agua)
+  }
   for(let i=0;i<15;i++){
    const y=4.42+i*3.04
    for(const r of lados){
     ventana(r*12.94,y+1.46,s*10.56,2.54,1.57,tono(i,r+s),i<5)
-    if(alta)b(15.22*r,y+1.47,s*6.72,.144,1.57,3.55,tono(i+1,s+r))
+    b(15.291*r,y+1.47,s*6.593,.144,1.57,3.55,tono(i+1,s+r))
+    if(alta){
+     b(15.385*r,y+1.46,s*6.62,.067,1.551,.068,aluminio)
+     b(15.391*r,y+1.46,s*7.902,.067,1.551,.062,aluminio)
+     b(15.389*r,y+.663,s*6.589,.096,.091,3.609,estuco)
+    }
    }
+   // Dos logias por vano, separadas hasta el borde de la losa.
    ventana(-3.07,y+1.18,s*10.57,8.92,2.33,tono(i,s+3))
    terraza(-3.06,y,s*10.58,9.06,1.37,cal,0x789592)
-   ventana(5.38,y+1.36,s*10.55,7.98,1.57,tono(i,s))
-   if(alta)b(5.37,y+1.37,s*10.64,.16,1.63,.18,cal)
+   b(-3.214,y+1.506,s*11.218,.206,2.969,1.443,cal)
+   b(-3.064,y+.289,s*11.912,9.087,.571,.173,cal)
+   ventana(4.497,y+1.36,s*10.55,5.715,1.57,tono(i,s))
+   ventana(8.514,y+1.618,s*10.577,1.146,.508,tono(i+1,s))
+   if(alta){
+    d.perfiles(4.496,y+1.369,s*10.613,5.643,1.577,.045,5,false,aluminio)
+    for(const r of lados){
+     const u=r<0?-5.414:-.865
+     d.perfiles(u,y+1.24,s*10.634,4.146,2.292,.073,3,false,aluminio)
+     b(u,y+.677,s*11.973,4.188,.044,.073,aluminio)
+    }
+    d.perfiles(8.501,y+1.62,s*10.639,1.154,.49,.045,3,false,aluminio)
+    d.perfiles(-7.103,y+.973,s*11.957,.756,.922,.062,8,true,gris)
+   }
   }
+  // La visera de planta baja recorre el zócalo acristalado de la plaza.
+  b(.092,3.928,s*11.416,28.484,.196,1.994,estuco)
+  b(.036,2.081,s*10.569,25.634,2.995,.124,0x3d5f64)
+  if(alta)for(let k=-9;k<=9;k++)b(k*1.398,2.074,s*10.684,.079,3.062,.162,aluminio)
   remate(H,30.5,7.61,cal,0,s*6.72)
  }
 }
@@ -416,7 +445,19 @@ function briAcceso(d,p){
  }
  b(4.75,.26,-3.79,5.16,1.39,1.21,arena)
  b(4.74,1.66,-4.04,5.13,1.45,.21,0x2c505b)
+ // Isla ajardinada, lector y reflector junto al carril fotografiado.
+ b(-3.117,.039,1.667,1.459,.403,4.126,estuco)
+ b(-3.081,.258,1.636,1.337,.26,3.968,0x738443)
+ b(-2.987,.729,3.294,.179,1.472,.192,0x1f2a2a)
  if(alta){
+  b(-2.973,1.299,3.428,.232,.333,.113,0x343b39)
+  b(-2.981,1.328,3.495,.161,.143,.047,aluminio)
+  b(-2.624,.451,3.366,.229,.219,.18,basalto)
+  b(-2.619,.469,3.476,.189,.143,.056,cal)
+  for(let j=0;j<9;j++){
+   for(const s of lados)d.esfera(-3.102+s*.348,.379+.043*cos(j*1.32),.031+j*.356,.367,.274,.346,
+    j%3?0x9cac45:0xa3ad5b)
+  }
   for(const x of [3.54,5.91]){
    b(x,.65,-2.66,1.67,.15,.55,estuco)
    for(const s of lados)b(x+.67*s,.31,-2.66,.12,.75,.52,gris)
