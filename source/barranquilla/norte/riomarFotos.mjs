@@ -19,7 +19,8 @@ globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(f=>f.endsWith('.
 const red=await cargar(()=>{})
 delete globalThis.BAQ_DATOS
 globalThis.document={createElement:()=>({getContext:()=>new Proxy({
-  measureText:t=>({width:t.length*50})
+  measureText:t=>({width:t.length*50}),
+  createLinearGradient:()=>({addColorStop(){}}),createRadialGradient:()=>({addColorStop(){}})
 },{get:(obj,k)=>obj[k]??(()=>{})})})}
 
 const ids={

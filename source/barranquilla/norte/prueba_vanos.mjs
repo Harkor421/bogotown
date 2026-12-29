@@ -69,10 +69,9 @@ for(const [k,m] of red.manzanas){
    assert.equal(v.z,r.z)
    assert.ok(Math.cos(v.a-Math.atan2(b.x-r.x,r.z-b.z))>.79,v.n)
    accesos.add(v.n)
-   if(b.osm===751540777){
-    assert.equal(b.frente,8)
-    assert.equal(r.tramo.s.nombre,'Carrera 49C')
-    assert.ok(v.norte&&v.n==='Mykonos')
+   // La entrada de cada edificio que aún usa el generador debe quedar libre.
+   if(r.puerta){
+    assert.ok(v.norte&&v.n===r.n)
     for(let f=.04;f<1;f+=.04){
      const x=v.x+(r.puerta.x-v.x)*f,z=v.z+(r.puerta.z-v.z)*f
      assert.ok(red.despejarNorte(Math.floor(x/256)*1000+Math.floor(z/256),x,z))
@@ -104,7 +103,21 @@ for(const [k,m] of red.manzanas){
 }
 modelo.liberar()
 assert.ok(casos>200)
-assert.ok(accesos.has('Mykonos'))
+// Mykonos tiene ahora portería y malla propias. No debe sumarse a las genéricas.
+assert.ok(!accesos.has('Mykonos'))
+const torre=quienes.get('osm_-14005_751540777')
+assert.equal(torre.modelo,'villa-mykonos')
+assert.equal(torre.pisos,11)
+assert.equal(quienes.get('osm_-14005_751540776').pisos,11)
+for(const id of ['villa-mykonos','villa-mykonos-49d','villa-skorpio-49d']){
+ const v=red.norte.get(id)
+ assert.ok(v.norte&&v.fuente.startsWith('https://')&&Number.isFinite(v.a+v.x+v.z))
+ assert.ok(!red.sectores.bloqueo(v.x,v.z,.51,0,'pie'),id)
+}
+const acceso=red.residencias.get('residencia-1002707837')
+assert.equal(acceso.tramo.s.nombre,'Carrera 49C')
+assert.equal(acceso.x,red.norte.get('villa-mykonos').x)
+assert.equal(acceso.z,red.norte.get('villa-mykonos').z)
 console.log('Accesos desde la calle del conjunto',accesos.size,[...accesos])
 console.log('Huellas con profundidad adicional',casos,total)
 console.log('Triángulos adicionales en toda la zona',extras,'máximo por planta',maximo)

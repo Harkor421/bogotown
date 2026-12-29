@@ -1,3 +1,7 @@
+import {rioTorres} from './rioTorres.js'
+import {rioJardines} from './rioJardines.js'
+import {villaPareja} from './villaPareja.js'
+import {villaPatios47} from './villaPatios47.js'
 import {villaEje} from './villaEje.js'
 import {rioEje} from './rioEje.js'
 import {villaOccidente} from './villaOccidente.js'
@@ -140,14 +144,13 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
    if(q.id==='riomar-vivace')q.elevacion=-.259
    if(q.id==='buena-reserva')q.alcance='Portería y vivienda de referencia del conjunto'
    if(q.id==='riomar-encanto')q.alcance='Acceso y bloques de apartamentos · altura y reparto de vanos estimados'
-   if(q.id==='villa-skorpio')q.alcance='Buscar fotos'
    if(q.id==='riomar-wynwood'||q.id==='riomar-lunique')q.alcance='Vista de proyecto'
    if(q.id==='riomar-puerta-sol')q.alcance='Ventanales'
    if(q.id==='riomar-laureles')q.alcance='Barandas'

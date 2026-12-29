@@ -32,6 +32,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-skorpio':1,
+ 'riomar-ibiza-87':1,'riomar-monticello':1,'riomar-gardenias':1,'villa-mykonos':1,'villa-casa-98-110':1,'villa-costado-98-128':1,
  'villa-pasaje-47':1,'villa-clinialergias':1,'villa-vecina-fenix':1,
  'villa-danges':1,'villa-the-point':1,'villa-elixir':1,'riomar-med-94':1,'riomar-casa-55-40':1,
  'riomar-aletas':1,'riomar-toldos':1,

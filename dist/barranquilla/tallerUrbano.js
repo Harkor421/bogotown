@@ -152,22 +152,32 @@ function balconClasico(detalle){
 // La carpintería de cada ventanal repite tres montantes y dos travesaños.
 // Se agrupa para evitar cinco matrices por ventana. Las medidas de los
 // montantes se normalizan con respecto a un vano de 3,4 por 2,35 metros.
-function reticula(){
+// El ancho y el alto de una serie se miden de centro a centro en el
+// eje de repetición. Se conserva cada perfil en 3D con una matriz por paño.
+function reticula(n=0,horizontal=false,espesor=0){
  const geo=new T.BoxGeometry(),p=geo.attributes.position,xyz=[],indices=[]
  function pieza(x,y,z,w,h,t){
   const base=xyz.length/3
   for(let i=0;i<p.count;i++)xyz.push(x+w*p.getX(i),y+h*p.getY(i),z+t*p.getZ(i))
   for(const i of geo.index.array)indices.push(base+i)
  }
- for(const x of [-.25,0,.25])pieza(x,-.026,0,.015,.922,.044)
- for(const y of [-.139,.182])pieza(0,y,.004,1,.02,.048)
+ if(!n){
+  for(const x of [-.25,0,.25])pieza(x,-.026,0,.015,.922,.044)
+  for(const y of [-.139,.182])pieza(0,y,.004,1,.02,.048)
+ }else for(let j=0;j<n;j++){
+  const eje=j/(n-1)-.5,t=espesor/(n-1)
+  if(horizontal)pieza(0,eje,0,1,t,1)
+  else pieza(eje,0,0,t,1,1)
+ }
  geo.dispose()
  const m=new T.BufferGeometry()
  m.setAttribute('position',new T.Float32BufferAttribute(xyz,3));m.setIndex(indices);m.computeVertexNormals()
  return m
 }
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
-formas.push(formas[0],balconClasico(true),balconClasico(false),reticula())
+formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
+ reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011))
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -241,6 +251,12 @@ export function tallerUrbano(i,j,detalle){
   else anotar(5,x,y,z,l,h,w,PI/2,c)
  }
  function cuadricula(x,y,z,w,h,c){if(detalle)anotar(10,x,y,z,w,h,1,0,c)}
+ function perfiles(x,y,z,w,h,f,n,horizontal,c){
+  if(!detalle)return
+  const k=horizontal?(n===3?13:n===8?14:0):(n===3?11:n===5?12:n===22?15:n===2?16:0)
+  if(!k)throw Error('Cantidad de perfiles sin geometría '+n)
+  anotar(k,x,y,z,w,h,f,0,c)
+ }
  function balcon(x,y,z,w,f,c){anotar(detalle?8:9,x,y,z,w/3.376,1,f,0,c)}
  function ventanaArco(x,y,z,w,h,l,c,a=0){anotar(6,x,y,z,w,h,l,a,c)}
  function esfera(x,y,z,w,h,f,c){anotar(1,x,y,z,w,h,f,0,c)}
@@ -367,11 +383,11 @@ export function tallerUrbano(i,j,detalle){
    const o=new T.InstancedMesh(formas[k],k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||'Perfiles de fachada'
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {caja,adoquin,tejado,balcon,cuadricula,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {caja,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

@@ -34,7 +34,7 @@ function obra(d,x,z,a){
   if(baranda)c(u,y+.61,v+f,w-.08,.92,.052,baranda)
   else for(let k=0;k<3;k++)c(u,y+.31+k*.24,v+f,w,.037,.045,grafito)
   c(u,y+1.13,v+f,w,.055,.072,baranda?acero:grafito)
-  for(const s of [-1,1])c(u+s*(w*.5-.05),y+.64,v+f,.049,1.04,.058,baranda?acero:grafito)
+  d.perfiles(u,y+.64,v+f,w-.1,1.04,.058,2,false,baranda?acero:grafito)
  }
  function cuerpo(u,v,w,f,h,t){
   c(u,h*.5-1.6,v-f*.5,w,h+3.2,f,t)
@@ -316,11 +316,11 @@ function ria(d){
 }
 function skorpio(d){
  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3523.22,-1044.82,-.444)
- cuerpo(0,-2.16,37.62,20.96,35.45,blanco)
+ cuerpo(0,-2.16,37.62,19.48,35.45,blanco)
  for(const s of [-1,1]){
   const u=s*12.28
   cuerpo(s*21.64,-1.34,5.68,6.39,35.45,blanco)
-  cuerpo(s*21.64,-14.91,5.68,8.22,35.45,blanco)
+  cuerpo(s*21.64,-14.91,5.68,6.728,35.45,blanco)
   laterales(s*21.64,-1.34,5.68,6.39,10,3,5.45)
   c(u,20,-1.71,20.8,30.9,.74,blanco)
   for(const t of [-1,1]){
@@ -330,7 +330,7 @@ function skorpio(d){
     const y=5.45+3*i
     vidrio(u+t*9.18,y+1.54,-1.27,2.73,2.03,cristal,2)
     c(u+t*9.18,y,-.89,3.15,.35,1.14,blanco)
-    if(d.detalle)for(const j of [.49,.85,1.16])c(u+t*9.18,y+j,-.31,3.13,.052,.06,acero)
+    if(d.detalle)d.perfiles(u+t*9.18,y+.825,-.31,3.13,.67,.06,3,true,acero)
     vidrio(u+t*2.91,y+1.32,-1.28,5.4,2.4,i%4?cristal:agua,3)
     balcon(u+t*2.91,y,-1.34,5.68,blanco,0x38747b,1.41)
    }
@@ -340,6 +340,55 @@ function skorpio(d){
   c(u,35.48,-.16,12.18,.48,2.51,blanco)
   c(u,36.51,-7.3,5.04,2.36,5.73,marfil)
   if(d.detalle)for(let i=0;i<31;i++)c(u-5.81+i*.389,37.64,-1.97,.136,.2,3.88,blanco)
+ }
+ // Alzado visible desde el patinódromo. Los dos marcos del lado de la
+ // 49D se distinguen en la foto de villaPareja.md. Se conserva el paso
+ // entre los volúmenes laterales y la tapa no rebasa la línea del lote.
+ for(const s of [-1,1]){
+  const u=s*12.28
+  c(u,20.1,-21.672,20.92,30.831,.162,blanco)
+  // Ventanas pequeñas en la medianera y dos filas en el retranqueo.
+  for(let i=0;i<10;i++){
+   const y=6.98+3*i
+   c(s*24.532,y,-16.255,.111,1.292,1.639,cristal)
+   c(s*18.862,y,-11.22,.136,1.573,2.973,sombra)
+   if(d.detalle){
+    c(s*24.61,y,-16.255,.061,1.326,.054,acero)
+    c(s*24.554,y-.698,-16.255,.247,.074,1.789,marfil)
+    c(s*18.943,y,-11.22,.088,1.61,.06,acero)
+   }
+  }
+  for(const t of [-1,1]){
+   const m=u+t*6.64
+   c(m,20.72,-22.452,1.843,34.092,1.569,0xb1babf)
+   for(let i=0;i<10;i++){
+    const y=5.45+3*i,x=u+t*2.91,v=u+t*9.18
+    c(v,y+1.554,-21.818,2.615,2.04,.119,cristal)
+    c(v,y,-22.205,3.059,.299,1.153,blanco)
+    c(x,y+1.289,-21.818,5.379,2.361,.114,i%3?cristal:agua)
+    c(x,y,-22.409,5.702,.292,1.574,blanco)
+    c(x,y+.664,-23.105,5.593,.934,.061,0x457474)
+    c(x,y+1.166,-23.156,5.64,.057,.074,acero)
+    if(d.detalle){
+     d.perfiles(v,y+.751,-22.687,2.987,.723,.061,3,true,acero)
+     d.perfiles(x,y+.7,-23.146,5.476,.983,.058,5,false,acero)
+     d.perfiles(x,y+1.257,-21.894,2.686,2.424,.065,3,false,blanco)
+     c(v,y+1.556,-21.904,.051,2.055,.073,blanco)
+    }
+   }
+  }
+  c(u,37.591,-22.684,15.113,.621,.957,0xb1babf)
+  c(u,20.197,-22.157,.396,30.784,2.051,blanco)
+  c(u,35.547,-22.216,12.136,.451,2.122,blanco)
+  if(d.detalle)for(let i=0;i<27;i++)c(u-5.882+i*.452,37.523,-21.345,.117,.18,2.284,blanco)
+ }
+ for(let k=0;k<14;k++){
+  const x=(k-6.5)*3.48,h=nivel(x,-24.25)
+  c(x,1.021,-22.382,3.486,8.854,1.548,marfil)
+  c(x,3.12,-23.222,2.891,1.604,.146,sombra)
+  if(d.detalle)d.perfiles(x,3.1285,-23.314,2.926,1.407,.07,8,true,acero)
+  c(x,h+.368,-24.476,3.485,2.497,.321,marfil)
+  c(x,h+1.632,-24.476,3.489,.071,.39,blanco)
  }
  // La rasante de la 49C gana unos cinco metros de izquierda a derecha.
  // La placa de acceso queda al lado derecho y el portón corre por el izquierdo.
@@ -367,9 +416,9 @@ function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia,o
   dibujar(d){modelo(d);d.orientar()}}
 }
 export const villaFotos=[
- sitio('skorpio','Skorpio','Carrera 49C #99-30',
-  'https://www.google.com/search?tbm=isch&q=%2249C%22+%2299-30%22+Barranquilla+Villa+Santos+Skorpio',
-  [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838),
+ {...sitio('skorpio','Skorpio','Carrera 49C #99-30',
+  'https://cdn2.infocasas.com.uy/repo/img/682de8e278eb4_infocdn__ysp6dwcbdxvwdnvupykh6xekmixgqth20jdamihnjpg.jpg',
+  [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838),pisosJuego:11,alcance:'Marcos y terrazas de la 49D · acceso por la 49C estimado'},
  sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
   [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),
