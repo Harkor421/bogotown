@@ -5,9 +5,9 @@ const {sin,cos,atan2,hypot,PI}=Math
 const hueso=0xf6f3ed,hierro=0x323639,aluminio=0xbdbcb6,
  vidrio=0x496070,balcon=0x668081,carbon=0x242729,cemento=0xb7ab9c
 
-function piezas(d,[x,z,a]){
+function piezas(d,[x,z,a],escala=1,desplaza=0){
  const base=cota(x,z)
- const altura=(u,v)=>cota(x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a))-base
+ const altura=(u,v)=>cota(x+u*escala*cos(a)+(v+desplaza)*sin(a),z-u*escala*sin(a)+(v+desplaza)*cos(a))-base
  const b=(u,y,v,w,h,f,c,r=0)=>d.caja(u,y,v,w,h,f,r,c)
  // Cada vidrio se retranquea dentro del marco. Un montante queda en primer
  // plano. Las contraventanas solo se dibujan en las ventanas que las tienen.
@@ -46,10 +46,27 @@ function piezas(d,[x,z,a]){
  return {b,altura,ventana,jardin,escalera}
 }
 
+// Frente de 13,5 m. Las barandas y el andén conservan su espesor. El
+// ensanche de la planta hacia el fondo no estira las puertas ni los letreros.
+function ajustarBaskonia(d,p){
+ const escala=.854,desplaza=1.82
+ const local={
+  detalle:d.detalle,
+  caja(x,y,z,w,h,f,a,c){
+   const lateral=Math.abs(sin(a))>.5
+   d.caja(x*escala,y,z+desplaza,lateral?w:w*escala,h,lateral?f*escala:f,a,c)
+  },
+  esfera(x,y,z,...args){d.esfera(x*escala,y,z+desplaza,...args)},
+  arbol(x,z,...args){d.arbol(x*escala,z+desplaza,...args)},
+  panel(x,y,z,a,w,...args){d.panel(x*escala,y,z+desplaza,a,w*escala,...args)},
+  adoquin(x,z,w,...args){d.adoquin(x*escala,z+desplaza,w*escala,...args)}
+ }
+ baskonia(local,piezas(local,p,escala,desplaza))
+}
 function baskonia(d,{b,altura,ventana,jardin,escalera}){
  const ladrillo=0xa76c50,frente=0x906047
  // Cuerpo central y núcleo. El porche a la derecha de la rampa es más bajo.
- b(0,15.155,-.938,15.41,32.09,13.96,ladrillo)
+ b(0,15.155,-3.14,15.41,32.09,18.364,ladrillo)
  b(.194,1.315,6.799,14.81,4.43,1.65,frente)
  b(.246,3.448,7.652,15.09,.267,1.994,hueso)
  b(-2.185,17.218,7.089,3.888,27.576,2.147,ladrillo)
@@ -68,8 +85,8 @@ function baskonia(d,{b,altura,ventana,jardin,escalera}){
   b(-6.14,y+.789,8.175,3.902,.703,.053,balcon)
   b(-8.032,y+.789,4.632,.053,.703,7.071,balcon)
   ventana(-5.965,y+1.391,6.08,2.603,2.416)
-  for(const z of [-6.191,-2.724])ventana(-7.735,y+1.437,z,1.467,1.345,-PI/2)
-  for(const z of [-4.251,.411,4.38])ventana(7.726,y+1.548,z,1.227,1.568,PI/2)
+  for(const z of [-10.45,-6.47,-2.724])ventana(-7.735,y+1.437,z,1.467,1.345,-PI/2)
+  for(const z of [-9.831,-4.251,.411,4.38])ventana(7.726,y+1.548,z,1.227,1.568,PI/2)
   if(i<7){
    for(let j=0;j<2;j++){
     const u=1.227+3.052*j
@@ -89,7 +106,7 @@ function baskonia(d,{b,altura,ventana,jardin,escalera}){
    for(let j=0;j<=3;j++)b(-8.044+j*1.271,y+.79,8.176,.042,.74,.062,aluminio)
    for(let j=0;j<=5;j++)b(-8.033,y+.79,1.1+j*1.412,.058,.74,.047,aluminio)
    b(-5.966,y+2.833,7.34,.47,.044,.382,0xfff6e8)
-   for(const u of [-5.115,-1.79,2.143,5.384])ventana(u,y+1.5,-7.955,1.807,1.372,PI)
+   for(const u of [-5.115,-1.79,2.143,5.384])ventana(u,y+1.5,-12.359,1.807,1.372,PI)
   }
  }
  b(-6.12,30.95,7.205,4.15,.252,2.397,hueso)
@@ -134,7 +151,8 @@ function baskonia(d,{b,altura,ventana,jardin,escalera}){
  }
 }
 
-function forest(d,{b,ventana,jardin,escalera}){
+function forest(d,p){
+ const {b,ventana,jardin,escalera}=piezas(d,p)
  const terracota=0xbd6344,manteca=0xe6cfac,marfil=0xfff8ea
  // Dos pilas de terrazas tienen un chaflán exterior y parapeto de vidrio
  // ahumado. En el centro sobresale una caja vertical de ladrillo.
@@ -200,13 +218,13 @@ function vista(id,n,dir,p,pisosJuego,desde,objetivo,elevacion,alcance,imagen,dib
  return {id,n,dir,pisosJuego,x,z,a:atan2(u-x,z-v),elevacion,alcance,radio:108,
   fuente:'https://leconstruccion.com/wp-content/uploads/'+imagen,
   ocultar:[[X,Z]],
-  edificio:{x:X,z:Z,h:pisosJuego*3.12,ancho:id==='villa-baskonia'?15.65:21.4,encuadre:.57,nombre:n},
-  dibujar(d){d.orientar(...p);dibujar(d,piezas(d,p));d.orientar()}}
+  edificio:{x:X,z:Z,h:pisosJuego*3.12,ancho:id==='villa-baskonia'?13.5:21.4,encuadre:.57,nombre:n},
+  dibujar(d){d.orientar(...p);dibujar(d,p);d.orientar()}}
 }
 export const villaCincuenta=[
- vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3145.1,-1093,-.491],10,
-  [-7.54,23.94],[.38,7.58],-.258,'Foto del acceso y frente de la torre · altura estimada',
-  '2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg',baskonia),
+ vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3158.4,-1100.6,-.506],10,
+  [-6.18,25.41],[.38,9.4],-.249,'Foto del acceso y frente de la torre · altura estimada',
+  '2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg',ajustarBaskonia),
  vista('villa-forest-hills','Edificio Forest Hills','Calle 98 #50-50',[-3164.3,-1142.5,2.634],9,
   [21.56,18.51],[1.59,5.328],-.359,'Balcones y costado · acceso estimado',
   '2016/05/7-ed-forest-hills-560x385.png',forest)

@@ -1,0 +1,57 @@
+# Dinamarca, Inurbanas y Alhambra en Altos de Riomar
+
+Los tres centros están en Altos de Riomar según el POT del juego. La geometría base y los ejes de calle proceden de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Cada modelo conserva la huella de colisión y sustituye un solo edificio. Las fotos externas sirven para contrastar los frentes. El juego dibuja las piezas y los rótulos sin descargar las fotos. Las tres fachadas tienen cobertura parcial. Las medidas verticales se estimaron a partir de niveles y proporciones visibles.
+
+## Edificio Dinamarca
+
+| Dato | Referencia |
+| --- | --- |
+| Destino y pieza | `riomar-dinamarca` · `osm_-9007_674612042` |
+| Centro de planta | [11.015756, -74.820193](https://www.openstreetmap.org/way/674612042) |
+| Dirección | [Calle 94 #58-40 en Piso Real](https://pisoreal.com/venta/colombia/barranquilla/e2e4d0e4-b549-4159-96d5-6c6daf06e453) · [Directorio de Dinamarca](https://atlantico-departamento.cataloxy-co.com/firms/barrio-altos-de-riomar/edificio-dinamarca.40981_c.htm) |
+| Punto del directorio | [11.0158039, -74.820256](https://static-maps.yandex.ru/1.x/?l=map&lang=es&ll=-74.820256,11.0158039&size=650,450&spn=0.01,0.01) |
+| Foto | [Placa Dinamarca, fachada y cerramiento](https://pub-e6823531b2b743fc9269fccde17ec267.r2.dev/69a4314f-f3d1-4d46-a587-558c01c30f06.png) |
+
+El punto del directorio cae dentro de la planta, a 3,03 m de su borde. La segunda planta más próxima queda a 9,69 m del punto. Se conservan los cuatro pisos del juego y los 12,48 m de altura.
+
+La foto muestra el cuerpo salmón adelantado, los dos paños de celosía, el volumen blanco de la izquierda y la entrada con el nombre sobre el murete. En el cerramiento de la calle 94 se alternan montantes claros con pilastras de terracota. Los árboles ocultan parte de los pisos altos. Se estimaron los vanos tapados, los costados y el fondo.
+
+## Inurbanas
+
+| Dato | Referencia |
+| --- | --- |
+| Destino y pieza | `riomar-inurbanas` · `osm_-8007_674720631` |
+| Centro de planta | [11.015266, -74.817321](https://www.openstreetmap.org/way/674720631) |
+| Dirección | [Carrera 64 #90-25 en Inurbanas](https://inurbanas.com/contacto/) · [Catwalk Models](https://yandex.com/maps/org/catwalk_models_academia_y_agencia_de_modelos/105876012703/) |
+| Ubicación | [Galería de la sede](https://cl.theinformationspot.com/c/barranquilla/agencia-inmobiliaria/inmobiliaria-inurbanas-barranquilla-bogota-cartagena-medellin) · [11.015329, -74.8172546](https://www.google.com/maps/dir/?api=1&destination=11.015329,-74.8172546) |
+| Fotos | [Entrada y rótulos](https://lh5.googleusercontent.com/p/AF1QipO2xadQSSGSuN2CeJSBZGiTUiu5BxXcHz9dWGhM=w640-k-no) · [Remate calado y tres filas de ventanas](https://lh5.googleusercontent.com/p/AF1QipPsVhfdVy478x20-4Sg8RA7VF4zEtA_bI1fyL0H=w144-h144-k-no-p) |
+
+El punto de la galería está a 4,23 m del frente. Su perpendicular pasa 2,35 m a la derecha del centro de los 11,20 m de fachada. La siguiente planta queda a 9,13 m del punto. Los dos nombres que aparecen sobre la planta baja concuerdan con las direcciones consultadas.
+
+Se interpretaron cuatro niveles a partir de ambas vistas. El cuerpo blanco alcanza 12,48 m y el remate central llega a 13,94 m. El óculo inferior tiene vidrio y el superior deja ver el cielo. Se dibujaron los relieves escalonados, la jardinera entre locales y los escalones de la derecha. Las caras ocultas y las profundidades son aproximadas. Los letreros corresponden al momento de la foto.
+
+## Edificio Alhambra
+
+| Dato | Referencia |
+| --- | --- |
+| Destino y pieza | `riomar-alhambra` · `osm_-8006_674744512` |
+| Centro de planta | [11.013817, -74.818388](https://www.openstreetmap.org/way/674744512) |
+| Dirección | [Carrera 58 #90-48 en la ficha 040-238956 de la SAE](https://saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/apartamento-040-238956-1) · [Aptología](https://www.aptologia.com/edificio/barranquilla/alhambra) |
+| Descripción del predio | [Activos por Colombia, 0082-2025](https://activosporcolombia.com/es/unidad-inmobiliaria/82/apartamento-en-venta-barranquilla-atlantico) |
+| Foto | [SAE, vista desde la carrera 58 con placa, escalera y balcones](https://saesas.gov.co/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a14566-02c0-7336-bc1a-b46dcb3d8394/4-WhatsApp-Image-2022-02-20-at-8-29-57-PM.jpeg?size=original) |
+
+La ficha de Activos describe una torre medianera de cinco pisos y sótano. Se descartó el marcador de su mapa porque apunta a Medellín. En la acera par de la carrera 58, entre las calles 90 y 91, la huella de 304,45 m² es la única con cinco pisos registrados. La proyección del centro del frente sobre el eje vial queda a 49,89 m del cruce de la calle 90, coherente con la placa 48. La huella anterior es esquinera y la siguiente registra dos niveles.
+
+El modelo estima 18,60 m para los cinco pisos con el acceso elevado. La foto permite distinguir la piedra clara de la escalera, los pasamanos oscuros, la placa, la reja a la izquierda y las losas curvas entre pilares de ladrillo. Quedan por medir los radios y los escalones y por contrastar la parte alta, los costados y la cara posterior.
+
+## Frentes pendientes de confirmar
+
+Las distancias se miden desde el punto de cada directorio hasta el borde de la huella candidata. Se mantienen los modelos genéricos mientras faltan vistas de fachada o una posición inequívoca.
+
+| Sitio | Huella candidata | Evidencia y comprobación pendiente |
+| --- | --- | --- |
+| [Maya](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-maya) | [675042892](https://www.openstreetmap.org/way/675042892) | [Carrera 57 #94-53](https://atlantico-departamento.cataloxy-co.com/firms/barrio-altos-de-riomar/edificio-maya.41829_c.htm), punto 11.0151145, -74.8217151 a 1,69 m. Falta foto exterior. |
+| [Margui](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-margui) | [675042891](https://www.openstreetmap.org/way/675042891) | Calle 94, número publicado como 5653. Punto 11.0148342, -74.8214562 a 3,57 m. Faltan foto y confirmación de la placa. |
+| [Francesca](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-francesca) | [674645875](https://www.openstreetmap.org/way/674645875) | [Carrera 58 #91-141, nueve pisos](https://valortotal.com.co/edificio/barranquilla/carrera-58-91-141). Punto 11.0152863, -74.8203381 a 1,25 m. Falta foto exterior. |
+| [Monticello](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edf-monticello) | [675043626](https://www.openstreetmap.org/way/675043626) | [Carrera 58 #94-121](https://www.waze.com/es-419/live-map/directions/edificio-monticello-carrera-58-94-121-barranquilla?to=place.w.186908782.1868956750.15743128), [nueve pisos](https://valortotal.com.co/edificio/barranquilla/carrera-58-94-121). Punto 11.0159002, -74.821778 a 0,76 m. Falta foto exterior. |
+| [El Trébol](https://saesas.gov.co/index.php/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/apt-42a-fmi-040-105129) | [674283092](https://www.openstreetmap.org/way/674283092) o [674282585](https://www.openstreetmap.org/way/674282585) | Calle 91 #64-58. [La foto de la SAE](https://saesas.gov.co/index.php/files/9ecd29e0-9938-44f9-a12f-d8d4369f2022/9ecd2ef4-2196-4241-81b6-276ddeec284e/images-1.jpg?size=original) deja dudas sobre la placa. Hace falta comprobar en qué acera está el ingreso. |

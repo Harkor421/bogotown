@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {evidencia,admite} from '../../../dist/barranquilla/evidenciaNorte.js'
 import {vanosInventario} from '../../../dist/barranquilla/vanosInventario.js'
-export function informe(casas,zonas,red){
+export function informe(casas,zonas,red,indicios){
  const niveles=['frente','conjunto','detalle','sector','proyecto','planta']
  const fichas=casas.map(q=>({...q,ref:evidencia(q)}))
  const modelos=fichas.filter(q=>q.modelo)
@@ -24,6 +24,7 @@ export function informe(casas,zonas,red){
   const m=n(r,q=>q.modelo)
   fila(b,r.length,m,r.length-m,n(r,q=>vanosInventario.has(q.id)))
  }
+ resumen.push('',indicios.size+' huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.')
  const inicio=t=>resumen.push('','| '+t+' | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |','| --- | ---: | ---: | ---: | ---: | ---: | ---: |')
  resumen.push('','## Qué muestran las imágenes','',
   'Las columnas solo incluyen huellas con modelo. Una vista compartida puede documentar muchas casas sin mostrar cada una de ellas. Ejemplo de zona, proyecto y planta indican que falta una imagen identificable del exterior del sitio.')

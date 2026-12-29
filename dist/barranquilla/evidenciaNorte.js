@@ -2,9 +2,13 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "villa-fenix":{"nivel":"frente","nota":"El alzado de ladrillo, el acceso y la piscina de la terraza se documentan por separado. Altura estimada y fondo pendiente.","fuente":"norte/villaFenix","fotos":[["Fachada","https://cdn2.infocasas.com.uy/repo/img/696919c163256_infocdn__47fe3921-a056-4f57-a17d-10391595cfcb.jpeg"],["Acceso","https://images.wasi.co/inmuebles/b129051320210413122259.jpg"],["Piscina en la azotea","https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-f%C3%A9nix"],["Orientación hacia Alkosto","https://cdn2.infocasas.com.uy/repo/img/6aed4a1178f01_infocdn__gr-apartaestudio-villasantos-buen-1791490849-7294-8387jpeg.jpeg"]]},
+ "riomar-dinamarca":{"nivel":"frente","nota":"Placa, celosías y entrada. Los acabados de los laterales y del fondo se estiman.","fuente":"norte/rioBalcones","fotos":[["Placa Dinamarca, fachada y cerramiento","https://pub-e6823531b2b743fc9269fccde17ec267.r2.dev/69a4314f-f3d1-4d46-a587-558c01c30f06.png"]]},
+ "riomar-inurbanas":{"nivel":"frente","nota":"El acceso y el remate se reconocen en dos vistas. Los cuatro niveles son una interpretación del alzado.","fuente":"norte/rioBalcones","fotos":[["Entrada y rótulos","https://lh5.googleusercontent.com/p/AF1QipO2xadQSSGSuN2CeJSBZGiTUiu5BxXcHz9dWGhM=w640-k-no"],["Remate calado y tres filas de ventanas","https://lh5.googleusercontent.com/p/AF1QipPsVhfdVy478x20-4Sg8RA7VF4zEtA_bI1fyL0H=w144-h144-k-no-p"]]},
+ "riomar-alhambra":{"nivel":"frente","nota":"Escalera, balcones y placa. La huella se identificó por la numeración y las cinco plantas. El mapa del anuncio presenta un desplazamiento.","fuente":"norte/rioBalcones","fotos":[["SAE, vista desde la carrera 58 con placa, escalera y balcones","https://saesas.gov.co/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a14566-02c0-7336-bc1a-b46dcb3d8394/4-WhatsApp-Image-2022-02-20-at-8-29-57-PM.jpeg?size=original"]]},
  "villa-brizza":{"nivel":"frente","nota":"Dos fachadas y la terraza superior. Los 14 pisos corresponden a la ficha de la constructora. La altura en metros y el portal son estimados.","fuente":"norte/villaGalerias","fotos":[["Esquina y terrazas","https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-brizza"],["Ficha del proyecto","https://epycaltda.com/edificio-brizza/"]]},
  "villa-luisiana":{"nivel":"detalle","nota":"La foto 7 muestra el acceso con su letrero. Falta verificar el cuerpo superior y el número de pisos.","fuente":"norte/villaGalerias","fotos":[["Portal · foto 7","https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-luisiana"]]},
- "villa-baskonia":{"nivel":"frente","nota":"La foto de la constructora y la placa identifican el frente y el acceso. Altura y linderos estimados.","fuente":"norte/villaCincuenta","fotos":[["Frente y balcones","https://leconstruccion.com/wp-content/uploads/2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg"],["Placa y escalera","https://lh5.googleusercontent.com/p/AF1QipOQtTWX8ez0I178VMBsrIO_G7xbGXEBstnRLZyS=w640-k-no"]]},
+ "villa-baskonia":{"nivel":"frente","nota":"Frente y entrada con placa. Huella corregida entre los números 74 y 102. Altura y linderos estimados.","fuente":"norte/villaCincuenta","fotos":[["Frente y balcones","https://leconstruccion.com/wp-content/uploads/2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg"],["Placa y escalera","https://lh5.googleusercontent.com/p/AF1QipOQtTWX8ez0I178VMBsrIO_G7xbGXEBstnRLZyS=w640-k-no"]]},
  "villa-forest-hills":{"nivel":"frente","nota":"Foto de la esquina y de las dos filas de balcones. El vestíbulo y la trasera son aproximaciones.","fuente":"norte/villaCincuenta","fotos":[["Torre y costado","https://leconstruccion.com/wp-content/uploads/2016/05/7-ed-forest-hills-560x385.png"],["Balcones","https://lh5.googleusercontent.com/p/AF1QipPb3XD18wu6cEQwGT5MdpnycPG8enk_ZBAK3k6u=w144-h144-k-no-p"]]},
  "riomar-valladolid":{"nivel":"frente","nota":"Fachada de la carrera 58 con paño de arcilla y jardines a distintas alturas. Caras ocultas estimadas.","fuente":"norte/rioFachadas","fotos":[["Frente y antejardín desde el andén","https://lh5.googleusercontent.com/p/AF1QipNzJXBM61x0kdMynez_V-SjJjAiQllJCUBuJ4n3=w640-k-no"]]},
  "riomar-bambu-94":{"nivel":"frente","nota":"Frente sobre la carrera 64C y acceso elevado. Número de pisos y cubierta estimados.","fuente":"norte/rioFachadas","fotos":[["Fachada, acceso elevado y cerramiento","https://lh5.googleusercontent.com/p/AF1QipNe0mXX0XNqmPYdDHTFNUcLhAd9PtCvr-U8YjSz=w640-k-no"]]},
@@ -132,6 +136,7 @@ export function admite(q,filtro){
   case 'sinFoto':return !admite(q,'fotos')
   case 'sector':case 'proyecto':case 'conjunto':case 'detalle':case 'planta':
   case 'frente':return q.ref?.nivel===filtro
+  case 'catastro':return !!q.indicio
   case 'revision':return !!q.ref&&!q.modelo
   case 'patio':return q.patio
   case 'relieve':return q.automatico
@@ -150,14 +155,14 @@ function campo(valor){
  return '"'+s.replaceAll('"','""')+'"'
 }
 export function csvInventario(filas,raiz){
- const encabezados=['Huella','Barrio','Nombre','Dirección','Latitud','Longitud','Pisos de juego','Altura de juego (m)','Modelo','Referencia','Observación','Fuente','Fotos y galerías','Vista del juego','Street View']
+ const encabezados=['Huella','Barrio','Nombre','Dirección','Latitud','Longitud','Pisos de juego','Altura de juego (m)','Modelo','Referencia','Observación','Fuente','Fotos y galerías','Vista del juego','Street View','Punto cercano de Catastro (por verificar)','Separación al frente (m)','Vista desde el eje de la placa']
  const lineas=[encabezados]
  for(const q of filas){
   const r=q.ref
   lineas.push([q.id,q.barrio,q.nombre||r?.nombre,r?.dir||q.direccion,coordenada(q.lat),coordenada(q.lon),q.pisos||'',q.alto,
    q.modelo,etiquetaFoto(r),r?.nota||q.destino?.alcance,r?.ficha||q.destino?.fuente,
    r?.fotos.map(([titulo,url])=>titulo+' · '+url).join(' | '),
-   raiz+'index.html?idioma=es&lugar='+encodeURIComponent(accesoInventario(q)),q.enlace])
+   raiz+'index.html?idioma=es&lugar='+encodeURIComponent(accesoInventario(q)),q.enlace,q.indicio?.n,q.indicio?.separacion,q.indicio?.enlace])
  }
  return '\uFEFF'+lineas.map(row=>row.map(campo).join(';')).join('\r\n')+'\r\n'
 }

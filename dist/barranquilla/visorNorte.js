@@ -1,3 +1,4 @@
+import {indiciosNorte} from './indiciosNorte.js'
 import {evidencia,etiquetaFoto,admite,accesoInventario,csvInventario} from './evidenciaNorte.js'
 import {vanosInventario} from './vanosInventario.js'
 import {vistasPatio} from './vistasPatio.js'
@@ -22,11 +23,13 @@ async function iniciar(){
  const red=await cargar(n=>$('estado').textContent='Leyendo el mapa · '+n+' %')
  const todos=inventarioNorte(red,true)
  if(!todos.length)throw Error('Faltan las huellas de la zona')
+ const indicios=indiciosNorte(red,todos)
  const vias=red.segmentos.filter(s=>s.a.x<300&&s.a.x> -5500&&s.a.z<1400&&s.a.z> -4200)
  const bordes=red.base.pot.filter(([n])=>zonas.includes(n))
  for(const q of todos){
   q.destino=red.norte.get(q.modelo)
   q.ref=evidencia(q)
+  q.indicio=indicios.get(q.id)
   if(!q.modelo&&q.ref){
    q.nombre=q.ref.nombre||q.nombre
    q.direccion=q.ref.dir||q.direccion
@@ -34,7 +37,7 @@ async function iniciar(){
   q.estado=claseDe(q.destino)
   q.patio=!!vistasPatio[q.id]||!!q.destino?.plantasFijas
   q.automatico=!q.modelo&&vanosInventario.has(q.id)
-  q.clave=normal([q.nombre,q.direccion,q.barrio,q.id,q.modelo].join(' '))
+  q.clave=normal([q.nombre,q.direccion,q.barrio,q.id,q.modelo,q.indicio?.n,q.indicio?.clave].join(' '))
  }
  let barrio='',actual,filas=[],coinciden=new Set(),cantidad=0,escala=1,cx=0,cz=0,W,H,zoom=1
  const filtros=new Map()
@@ -98,6 +101,14 @@ async function iniciar(){
   panel.open=false
   fotos.replaceChildren()
   $('casas').hidden=true
+  $('pista').hidden=!q?.indicio
+  if(q?.indicio){
+   const {n,separacion,clave,enlace}=q.indicio
+   $('numeroCercano').textContent='Punto cercano de Catastro · '+n
+   $('distancia').textContent='A '+separacion.toLocaleString('es-CO')+' m del frente en el mapa. Puede corresponder a otro predio o a una entrada compartida.'
+   $('desdePlaca').href='./index.html?idioma=es&direccion='+encodeURIComponent(clave)+'&vista=calle'
+   $('panoramaPlaca').href=enlace
+  }
   if(q?.ref){
    const r=q.ref,n=r.fotos.length
    $('alcance').textContent=etiquetaFoto(r)+(n?' · Ver referencias ('+n+')':' · Ver pendientes')
@@ -151,7 +162,7 @@ async function iniciar(){
    const q=filas[cantidad],b=document.createElement('button'),i=document.createElement('i')
    b.className='fila';b.dataset.id=q.id;i.className=q.estado
    const t=document.createElement('span'),n=document.createElement('b'),a=document.createElement('small')
-   n.textContent=titulo(q);a.textContent=etiqueta(q.barrio)+' · '+(q.patio?'Vista de vivienda · '+q.id.split('_')[2]:q.direccion&&q.direccion!==titulo(q)?q.direccion:q.id)
+   n.textContent=titulo(q);a.textContent=etiqueta(q.barrio)+' · '+(q.patio?'Vista de vivienda · '+q.id.split('_')[2]:q.direccion&&q.direccion!==titulo(q)?q.direccion:q.indicio?'Cerca de '+q.indicio.n:q.id)
    b.onclick=()=>elegir(q,true);b.setAttribute('aria-current',String(actual===q))
    t.append(n,a);b.append(i,t);lista.append(b)
   }

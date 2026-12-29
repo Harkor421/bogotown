@@ -46,6 +46,9 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
  #ficha{max-height:none;padding:13px 15px;gap:6px}#tipo{font-size:10px}#detalle{font-size:12px}.linea{font-size:13px;gap:10px}#jugar{padding:9px 13px}#leyenda{font-size:10px;gap:8px;left:6px;bottom:6px}
  .busqueda{display:flex;flex-wrap:wrap;gap:6px;padding:9px}input,select{font-size:16px;padding:8px;width:100%;flex:1 1 155px}#estado{width:100%}footer{flex-wrap:wrap}#zona{max-width:45%}
 }
+#pista{margin:8px 0 12px;border-left:2px solid #e9bb75;padding:2px 10px;font-size:13px;color:#f1cb95}
+#pista p{font-size:12px;line-height:1.4;margin:5px 0 8px;color:#d7cddd}
+#pista[hidden]{display:none}
 </style>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
@@ -77,7 +80,7 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 <div class="busqueda">
 <input type="search" id="texto" placeholder="Edificio o dirección" aria-label="Buscar edificio o dirección" disabled>
 <select id="filtro" aria-label="Filtrar por referencia" disabled>
-<option value="">Todas las huellas</option><option value="fotos">Con foto del sitio o conjunto</option><option value="frente">Foto del frente</option><option value="conjunto">Vista del conjunto</option><option value="detalle">Vista parcial</option><option value="sinFoto">Sin foto del sitio</option><option value="sector">Ejemplo del barrio</option><option value="proyecto">Perspectiva del proyecto</option><option value="planta">Sin foto individual</option><option value="revision">Pistas sin modelo</option><option value="patio">Vista de vivienda</option><option value="propia">Modelo del sitio</option><option value="parcial">Referencia parcial</option><option value="relieve">Relieve automático</option><option value="base">Por revisar</option>
+<option value="">Todas las huellas</option><option value="fotos">Con foto del sitio o conjunto</option><option value="frente">Foto del frente</option><option value="conjunto">Vista del conjunto</option><option value="detalle">Vista parcial</option><option value="sinFoto">Sin foto del sitio</option><option value="sector">Ejemplo del barrio</option><option value="proyecto">Perspectiva del proyecto</option><option value="planta">Sin foto individual</option><option value="catastro">Puntos cercanos de Catastro</option><option value="revision">Pistas sin modelo</option><option value="patio">Vista de vivienda</option><option value="propia">Modelo del sitio</option><option value="parcial">Referencia parcial</option><option value="relieve">Relieve automático</option><option value="base">Por revisar</option>
 </select>
 <div class="linea"><span id="estado" role="status">Cargando la cartografía…</span><button id="csv" disabled aria-label="Descargar los resultados en CSV">CSV ↓</button></div></div>
 <div id="lista"></div>
@@ -91,6 +94,10 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 <div id="ficha">
 <div id="tipo">Barranquilla</div><h1 id="nombre">Fachadas del norte</h1>
 <p id="detalle">Elige una construcción para visitar su fachada.</p>
+<div id="pista" hidden>
+<strong id="numeroCercano"></strong><p id="distancia"></p>
+<div class="linea"><a id="desdePlaca">Ver desde la vía</a><a id="panoramaPlaca" target="_blank" rel="noopener noreferrer">Comparar en Street View ↗</a></div>
+</div>
 <details id="evidencia" hidden>
 <summary id="alcance"></summary><p id="nota"></p>
 <div id="fotos"></div>
@@ -104,7 +111,7 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 </div>
 </section>
 </main>
-<footer><p>El CSV guarda las filas del filtro actual. Las fotos se abren en el sitio de origen. Una vista de conjunto puede servir a varias casas. Cada huella representa una construcción o una de sus partes. Un mismo conjunto puede tener varias. «Ver vivienda» sitúa la cámara en la vía interna del juego. El filtro «Relieve automático» reúne frentes que recibieron vanos en 3D y aún necesitan fotos propias. Las caras ocultas de los modelos son aproximadas. Street View busca la panorámica más cercana y puede mostrar otra dirección.</p>
+<footer><p>Los puntos cercanos de <a href="https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105" target="_blank" rel="noopener noreferrer">Catastro distrital</a> son pistas de ubicación pendientes de comprobar. El CSV guarda las filas del filtro actual. Las fotos se abren en el sitio de origen. Una vista de conjunto puede servir a varias casas. Cada huella representa una construcción o una de sus partes. Un mismo conjunto puede tener varias. «Ver vivienda» sitúa la cámara en la vía interna del juego. El filtro «Relieve automático» reúne frentes que recibieron vanos en 3D y aún necesitan fotos propias. Las caras ocultas de los modelos son aproximadas. Street View busca la panorámica más cercana y puede mostrar otra dirección.</p>
 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap · ODbL</a><a href="https://www.datos.gov.co/d/qui6-qeux">POT de Barranquilla</a></footer>
 <script type="module" src="./visorNorte.js"></script>
 </body></html>

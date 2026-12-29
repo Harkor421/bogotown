@@ -32,6 +32,9 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-fenix':1,
+ 'riomar-dinamarca':1,'riomar-inurbanas':1,'riomar-alhambra':1,
+
  'villa-brizza':1,'villa-luisiana':1,
 
  'buena-reserva':49,

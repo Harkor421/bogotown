@@ -155,3 +155,9 @@ Al incorporar nuevos frentes, ejecutar `node source/barranquilla/norte/prueba_va
 Las [fachadas de Brizza y Luisiana](villaGalerias.md) conservan distintos grados de cobertura. La segunda solo dispone de una fotografía del portal. En Baskonia el acceso recibe adoquines con la pendiente de la calzada.
 
 El material de la piscina actúa sobre los cuatro vasos de [Buenavista](buenaPatios.md) y los tres de la terraza de [Reserva de San Bernardo](reservaSanBernardo.md). Usa una sola superficie por terraza y el mismo reloj que las nubes. La piedra mantiene las juntas fijas y el agua cambia con el ángulo de visión. Solo la calidad alta consulta el mapa de edificios para cambiar el reflejo sobre el agua. Los paneles estrechos de vidrio a la altura de una baranda de balcón omiten el fondo de habitación. El mortero de la fachada se modula según la dirección del sol. La [prueba de materiales](prueba_superficies.mjs) verifica la inserción en Three.js y los valores que comparten las superficies.
+
+## Puntos cercanos y nuevas visitas
+
+Se añadieron [Fénix en la carrera 51](villaFenix.md) y las vistas de [Dinamarca, Inurbanas y Alhambra](rioBalcones.md) y se revisó la posición de [Baskonia Lofts](villaCincuenta.md) con la numeración de la acera y las fotos del edificio.
+
+El visor consulta la [numeración distrital incluida en el proyecto](../direcciones/NUMERACION.md) y proyecta el punto desde su misma vía. La primera cara debe tener al menos 3,1 m, verse de frente y quedar a menos de nueve metros hacia el fondo o cuatro metros y medio hacia la vía. Se excluyen puntos repetidos, esquinas, marcas con más de una candidata cercana y edificios que ya tienen una dirección o un modelo. El filtro **Puntos cercanos de Catastro** permite mirar desde la vía e iniciar la comparación. La hipótesis de placa se mantiene en columnas independientes del CSV. La distancia indica la separación sobre la línea de visión entre el punto de nomenclatura y el borde de la huella.

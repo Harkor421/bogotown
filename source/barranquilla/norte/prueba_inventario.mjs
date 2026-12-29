@@ -23,7 +23,26 @@ const red=await cargar(()=>{})
 delete globalThis.BAQ_DATOS
 import {inventarioNorte,zonas} from '../../../dist/barranquilla/inventarioNorte.js'
 import {writeFileSync} from 'node:fs'
-const casas=inventarioNorte(red)
+import {indiciosNorte} from '../../../dist/barranquilla/indiciosNorte.js'
+import {admite,csvInventario} from '../../../dist/barranquilla/evidenciaNorte.js'
+const plantas=inventarioNorte(red,true)
+const indicios=indiciosNorte(red,plantas)
+const casas=plantas.map(({huella,...q})=>q)
+const claves=new Set()
+for(const q of casas){
+ const indicio=indicios.get(q.id)
+ assert.equal(admite({indicio},'catastro'),!!indicio)
+ if(!indicio)continue
+ assert.ok(!q.modelo&&!q.direccion,q.id)
+ assert.ok(indicio.separacion>=0&&indicio.separacion<=9)
+ assert.ok(indicio.enlace.includes('viewpoint=')&&!indicio.enlace.includes('NaN'))
+ assert.ok(!claves.has(indicio.clave))
+ claves.add(indicio.clave)
+ assert.ok(csvInventario([{...q,indicio}],'./').includes(indicio.n))
+}
+assert.equal(casas.find(q=>q.modelo==='villa-baskonia')?.id,'osm_-13005_674131142')
+assert.ok(!casas.find(q=>q.id==='osm_-13005_683777932')?.modelo)
+console.log('Puntos cercanos de Catastro pendientes de confirmar',indicios.size)
 for(const barrio of zonas){
  const grupo=casas.filter(q=>q.barrio===barrio)
  assert.ok(grupo.length>150,barrio)
@@ -37,7 +56,7 @@ assert.equal(new Set(casas.map(q=>q.id)).size,casas.length)
 console.log('Total',casas.length,'con material',casas.filter(q=>q.material.length).length)
 import {informe} from './cobertura.mjs'
 const ruta=new URL('./COBERTURA.md',import.meta.url)
-const contenido=informe(casas,zonas,red)
+const contenido=informe(casas,zonas,red,indicios)
 if(process.argv[2]==='--cobertura')writeFileSync(ruta,contenido)
 else if(!process.argv[2])assert.equal(readFileSync(ruta,'utf8'),contenido,'Revisar cobertura antes de publicar')
 else writeFileSync(process.argv[2],JSON.stringify(casas))
