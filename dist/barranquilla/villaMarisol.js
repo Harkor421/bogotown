@@ -464,10 +464,11 @@ function conjunto(detalle,marco,plano,caja,cy,avisos){
  caja(4.268,a+1.37,z+.101,.12,.262,.141,cal)
  frente(4.268,a+1.435,z+.173,.084,.148,0x42392c)
  caja(x,a+2.613,z-.88,3.69,.13,2.04,gris)
- caja(4.025,a+2.54,z+.017,4.22,.56,.302,0xe7d8c3,0,true)
+ const baseAviso=a+2.54,altoAviso=.56,letra=.318
+ caja(4.025,baseAviso,z+.017,4.22,altoAviso,.302,0xe7d8c3,0,true)
  caja(1.977,a-.085,z,.168,2.637,.204,ladrillo)
  const [bx,bz]=mundo(4.025,z+.181)
- avisos.push({nombre:'CONJUNTO VILLA MARISOL',x:bx,z:bz,y:a+2.814,dx:C,dz:S,w:4.01,h:.318,
+ avisos.push({nombre:'CONJUNTO VILLA MARISOL',x:bx,z:bz,y:baseAviso+(altoAviso-letra)*.5,dx:C,dz:S,w:4.01,h:letra,
   colores:[null,0,'#474743'],tipografia:'600',expandir:true,soloTexto:true})
  // Portillo gris abierto contra la reja del lado izquierdo. El paso
  // entre ambas jambas y su aproximación conservan el recorrido original.

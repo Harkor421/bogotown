@@ -105,3 +105,30 @@ La prueba `node source/barranquilla/norte/prueba_reflejos.mjs` verifica las altu
 - [Zaky, Lanzerotti, Maxxis y el 99-107](villa47.md) ocupan cinco huellas. Dos casas estaban absorbidas por el contorno de Maxxis. Falta corroborar las fachadas de cuatro piezas. [Olímpica y La Cosecha](villaTiendas.md) suman otras tres. La segunda pieza de La Cosecha se ha estimado por continuidad.
 - [Valle Real y Bariloche](rioSur.md) se ubican en Altos de Riomar. Queda pendiente contrastar la altura de Bariloche.
 - En calidad Equilibrada y Alta, el vidrio cercano muestra la pared del fondo, los laterales y las cortinas desde el ángulo de observación. Las habitaciones son un efecto visual genérico. Se calculan en el material, sin fotografías incrustadas ni mallas interiores. La calidad baja conserva su representación simplificada.
+
+## Fotografías por vista y por huella
+
+En [el visor](../../../dist/barranquilla/fachadas.html) se puede abrir el detalle de la referencia y elegir un ángulo. Cada enlace abre el sitio que publicó la foto o la galería. No se descargan fotografías al iniciar el juego. Algunas galerías pueden cambiar, requerir sesión o dejar de estar disponibles.
+
+El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) distingue 52 fichas por modelo. Hay 18 con foto del frente, 19 con vistas compartidas del conjunto, 11 con un detalle parcial y cuatro que solo documentan planta, dirección o materiales. Las 85 referencias visuales de esas fichas incluyen galerías y ángulos compartidos. Las categorías miden la evidencia disponible para comparar el exterior. No acreditan que una recreación sea exacta ni que cada vivienda se haya fotografiado.
+
+- **Con fotos o galerías** incluye referencias compartidas, vistas parciales y tomas frontales.
+- **Foto del frente** limita la selección a las fichas donde se identifica el frente en una vista exterior.
+- **Pistas sin modelo** muestra huellas pendientes con indicios de ubicación. La identificación de una huella puede ser provisional.
+- **CSV** exporta todas las filas del filtro, incluidas las que aún no se han desplegado, con coordenadas, fuente, enlaces al juego y las imágenes, observaciones y número de pisos utilizado en el modelo. Separador de campos de punto y coma y codificación UTF-8.
+
+### Siguiente revisión por huella
+
+Las pistas no alteran la geometría ni el recuento de cobertura. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
+
+| Sector | Identificadores de huella | Falta comprobar |
+| --- | --- | --- |
+| Riomar | 675452138, 697242594 | [Carrera 58](https://www.fincaraiz.com.co/casa-en-venta-en-riomar-barranquilla/194173370) y [carrera 59](https://activosporcolombia.com/es/inmueble/23125/kr-59-84-78). Contrastar las plantas, los portones y los retiros con las galerías. |
+| Altos de Riomar | 674643101 | [Forest 59](https://construiza.com/gal_forest/index.html). Hay [17 pisos registrados](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51). Distinguir las fotos de obra de la perspectiva comercial. |
+| Villa Santos | 751615045, 751615046, 751625243, 751625244, 751607561, 751607562 | [Los Alcatraces](https://edirectorio.net/empresa/conjunto-residencial-los-alcatraces), [Villa Sofía](https://valortotal.com.co/edificio/barranquilla/conjunto-villa-sofia) y [Bahamas](https://www.openstreetmap.org/way/814815362). Faltan fotos propias. La [dirección de Villa Sofía](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/09/res-0122-2010.pdf#page=2) requiere cotejar el acceso entre las calles 98B y 98C. |
+| Buenavista | 682830838, 682826417, 682947249, 682947248, 706183746 | Pabellones y accesos de Brizo, Altos de Bonavista, Santillana y Alameda Campestre. En Bonavista hace falta revisar la superposición de la vía de servicio y la escalera. |
+| Buenavista | 682830839, Catastro 288809, Catastro 32378, 679345398 | Anexos en el perímetro compartido, la cancha de Santillana y el cuerpo en L de Alameda Campestre. |
+| Buenavista | 677168962, 677168963, 677168964, 677161647, 677161648, 683448794 | Cuerpos vecinos a la entrada de Reserva de San Bernardo y a las zonas comunes de La Castellana. |
+| Buenavista | 1366735820, 682947246, 677169765 | Anexos de Palm Avenue y Vizcaya próximos a la cancha y las piscinas. |
+
+La prueba [prueba_evidencia.mjs](prueba_evidencia.mjs) revisa la separación entre las fotos de un frente y las de un anexo, los destinos de las casas, la selección y exportación y la altura del letrero dentro de la marquesina de Villa Marisol.

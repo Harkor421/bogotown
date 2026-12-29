@@ -25,7 +25,14 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
 .barra button{padding:6px 12px;font-weight:800;background:#201a31ed;pointer-events:auto;min-height:38px}
 #zona{margin-right:auto;border-radius:7px;padding:6px 9px;background:#181327e6;color:var(--d);font-size:12px}
 #leyenda{position:absolute;left:12px;bottom:10px;background:#181327e8;padding:6px 10px;border-radius:10px;display:flex;gap:15px;font-size:12px;color:var(--d);pointer-events:none}
-#ficha{padding:19px 21px;display:grid;gap:9px;min-height:138px}
+#evidencia{font-size:14px;line-height:1.45}
+#evidencia summary{cursor:pointer;color:var(--a);font-weight:700;min-height:23px}
+#evidencia p{margin:5px 0;color:var(--d)}
+#fotos{display:flex;flex-wrap:wrap;gap:4px 16px}
+#fotos a{padding:5px 0}
+#csv{font-size:12px;padding:8px 12px;border-radius:18px;margin-left:auto}
+#csv:disabled{opacity:.45}
+#ficha{overflow:auto;max-height:65%;padding:19px 21px;display:grid;gap:9px;min-height:138px}
 h1{font-size:clamp(20px,2vw,31px);margin:0;line-height:1.08;letter-spacing:-.035em}
 #detalle{color:var(--d);line-height:1.45;font-size:14px;margin:0}#tipo{color:var(--p);font-size:12px;font-weight:810;text-transform:uppercase;letter-spacing:.09em}
 .linea{justify-content:flex-start;flex-wrap:wrap;row-gap:6px;column-gap:17px;font-size:14px}
@@ -36,7 +43,7 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
  header{padding:12px 0}header svg{width:106px}header p{font-size:10px}header a{font-size:12px}
  nav{flex-wrap:nowrap;overflow:auto;padding-bottom:5px;scrollbar-width:none}nav button{white-space:nowrap;padding:7px 13px}
  main{display:flex;flex-direction:column;gap:10px;margin:8px 0 13px}.visor{height:auto;order:-1}.mapa{flex:none;height:clamp(205px,34svh,365px)}#panel{height:410px}
- #ficha{padding:13px 15px;gap:6px}#tipo{font-size:10px}#detalle{font-size:12px}.linea{font-size:13px;gap:10px}#jugar{padding:9px 13px}#leyenda{font-size:10px;gap:8px;left:6px;bottom:6px}
+ #ficha{max-height:none;padding:13px 15px;gap:6px}#tipo{font-size:10px}#detalle{font-size:12px}.linea{font-size:13px;gap:10px}#jugar{padding:9px 13px}#leyenda{font-size:10px;gap:8px;left:6px;bottom:6px}
  .busqueda{display:flex;flex-wrap:wrap;gap:6px;padding:9px}input,select{font-size:16px;padding:8px;width:100%;flex:1 1 155px}#estado{width:100%}footer{flex-wrap:wrap}#zona{max-width:45%}
 }
 </style>
@@ -70,9 +77,9 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 <div class="busqueda">
 <input type="search" id="texto" placeholder="Edificio o dirección" aria-label="Buscar edificio o dirección" disabled>
 <select id="filtro" aria-label="Filtrar por referencia" disabled>
-<option value="">Todas las huellas</option><option value="patio">Vista de vivienda</option><option value="propia">Modelo del sitio</option><option value="parcial">Referencia parcial</option><option value="relieve">Relieve automático</option><option value="base">Por revisar</option>
+<option value="">Todas las huellas</option><option value="fotos">Con fotos o galerías</option><option value="frente">Foto del frente</option><option value="revision">Pistas sin modelo</option><option value="patio">Vista de vivienda</option><option value="propia">Modelo del sitio</option><option value="parcial">Referencia parcial</option><option value="relieve">Relieve automático</option><option value="base">Por revisar</option>
 </select>
-<span id="estado" role="status">Cargando la cartografía…</span></div>
+<div class="linea"><span id="estado" role="status">Cargando la cartografía…</span><button id="csv" disabled aria-label="Descargar los resultados en CSV">CSV ↓</button></div></div>
 <div id="lista"></div>
 </section>
 <section class="visor" aria-label="Vista del norte">
@@ -84,6 +91,10 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 <div id="ficha">
 <div id="tipo">Barranquilla</div><h1 id="nombre">Fachadas del norte</h1>
 <p id="detalle">Elige una construcción para visitar su fachada.</p>
+<details id="evidencia" hidden>
+<summary id="alcance"></summary><p id="nota"></p>
+<div id="fotos"></div>
+</details>
 <div class="linea" id="casas" aria-label="Entradas de esta hilera" hidden></div>
 <div class="linea"><a id="jugar" href="./index.html?idioma=es&amp;lugar=villa-alameda-towers">Jugar aquí</a>
 <a id="conjunto" hidden>Ver conjunto</a>
@@ -93,7 +104,7 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 </div>
 </section>
 </main>
-<footer><p>Cada huella representa una construcción o una de sus partes. Un mismo conjunto puede tener varias. «Ver vivienda» sitúa la cámara en la vía interna del juego. El filtro «Relieve automático» reúne frentes que recibieron vanos en 3D y aún necesitan fotos propias. Las caras ocultas de los modelos son aproximadas. Street View busca la panorámica más cercana y puede mostrar otra dirección.</p>
+<footer><p>El CSV guarda las filas del filtro actual. Las fotos se abren en el sitio de origen. Una vista de conjunto puede servir a varias casas. Cada huella representa una construcción o una de sus partes. Un mismo conjunto puede tener varias. «Ver vivienda» sitúa la cámara en la vía interna del juego. El filtro «Relieve automático» reúne frentes que recibieron vanos en 3D y aún necesitan fotos propias. Las caras ocultas de los modelos son aproximadas. Street View busca la panorámica más cercana y puede mostrar otra dirección.</p>
 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap · ODbL</a><a href="https://www.datos.gov.co/d/qui6-qeux">POT de Barranquilla</a></footer>
 <script type="module" src="./visorNorte.js"></script>
 </body></html>

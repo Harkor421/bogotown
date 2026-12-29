@@ -1,3 +1,4 @@
+import {evidencia,etiquetaFoto,admite,accesoInventario,csvInventario} from './evidenciaNorte.js'
 import {vanosInventario} from './vanosInventario.js'
 import {vistasPatio} from './vistasPatio.js'
 // Solo se carga en el visor. El juego mantiene su propio presupuesto de memoria.
@@ -25,6 +26,11 @@ async function iniciar(){
  const bordes=red.base.pot.filter(([n])=>zonas.includes(n))
  for(const q of todos){
   q.destino=red.norte.get(q.modelo)
+  q.ref=evidencia(q)
+  if(!q.modelo&&q.ref){
+   q.nombre=q.ref.nombre||q.nombre
+   q.direccion=q.ref.dir||q.direccion
+  }
   q.estado=claseDe(q.destino)
   q.patio=!!vistasPatio[q.id]||!!q.destino?.plantasFijas
   q.automatico=!q.modelo&&vanosInventario.has(q.id)
@@ -87,13 +93,28 @@ async function iniciar(){
  }
  function elegir(q,centrar=false){
   actual=q
+  const panel=$('evidencia'),fotos=$('fotos')
+  panel.hidden=!q?.ref
+  panel.open=false
+  fotos.replaceChildren()
+  $('casas').hidden=true
+  if(q?.ref){
+   const r=q.ref,n=r.fotos.length
+   $('alcance').textContent=etiquetaFoto(r)+(n?' · Ver referencias ('+n+')':' · Ver pendientes')
+   $('nota').textContent=r.nota
+   for(const [titulo,url] of r.fotos){
+    const a=document.createElement('a')
+    a.textContent=titulo+' ↗';a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+    fotos.append(a)
+   }
+  }
   if(q){
    $('nombre').textContent=titulo(q)
    $('tipo').textContent=etiqueta(q.barrio)+' · '+(q.automatico?'Relieve automático · Por verificar':q.estado==='base'?'Por revisar':q.destino.alcance|| (q.estado==='propia'?'Modelo del sitio':'Referencia parcial'))
    const partes=[q.direccion!==titulo(q)?q.direccion:'',q.automatico&&q.pisos?q.pisos+(q.pisos===1?' piso':' pisos'):'',q.id.replace(/^osm_/,'OSM ').replace(/^cat_/,'Catastro ')]
    $('detalle').textContent=partes.filter(Boolean).join(' · ')
    const url='./index.html?idioma=es&lugar='
-   $('jugar').href=url+encodeURIComponent(q.destino?.plantasFijas?q.id:q.patio?'patio_'+q.id:q.modelo||q.id)
+   $('jugar').href=url+encodeURIComponent(accesoInventario(q))
    $('jugar').textContent=q.destino?.plantasFijas?'Ver hilera':q.patio?'Ver vivienda':'Jugar aquí'
    const casas=q.destino?.porBloque?.[q.id.split('_')[2]]||[]
    $('casas').hidden=!casas.length
@@ -106,9 +127,10 @@ async function iniciar(){
    $('conjunto').hidden=!q.patio
    $('conjunto').href=url+encodeURIComponent(q.modelo)
    $('porteria').hidden=q.modelo!=='buena-vizcaya'
-   $('fuente').hidden=!q.destino?.fuente
-   $('fuente').href=q.destino?.fuente||''
-   $('fuente').textContent=(q.destino?.alcance||'Referencia')+' ↗'
+   const fuente=q.ref?.ficha||q.destino?.fuente
+   $('fuente').hidden=!fuente
+   $('fuente').href=fuente||''
+   $('fuente').textContent=(q.ref?'Fuente':q.destino?.alcance||'Referencia')+' ↗'
    $('calle').hidden=!q.enlace;$('calle').href=q.enlace
    history.replaceState(null,'','#'+q.id)
    if(centrar)zoom=Math.max(zoom,3.4)
@@ -139,7 +161,7 @@ async function iniciar(){
  }
  function filtrar(inicio){
   const palabras=normal($('texto').value).split(' '),f=$('filtro').value
-  filas=todos.filter(q=>(!barrio||barrio===q.barrio)&&(!f||(f==='patio'?q.patio:f==='relieve'?q.automatico:f===q.estado))&&palabras.every(p=>q.clave.includes(p)))
+  filas=todos.filter(q=>(!barrio||barrio===q.barrio)&&admite(q,f)&&palabras.every(p=>q.clave.includes(p)))
   const peso=q=>q.estado==='propia'?0:q.estado==='parcial'?1:q.nombre?2:3
   filas.sort((a,b)=>peso(a)-peso(b)||b.alto-a.alto)
   const elegido=filas.find(q=>q.id===inicio||q.modelo===inicio)
@@ -148,6 +170,7 @@ async function iniciar(){
   lista.replaceChildren();cantidad=0;acumular();lista.scrollTop=0
   for(const [n,b] of filtros)b.setAttribute('aria-pressed',String(n===barrio))
   $('estado').textContent=miles(filas.length)+(f==='relieve'?' huellas · Falta verificar la fachada':' huellas · '+miles(filas.filter(q=>q.modelo).length)+' con modelo del norte')
+  $('csv').disabled=filas.length===0
   elegir(filas[0])
  }
  canvas.onclick=e=>{
@@ -163,6 +186,14 @@ async function iniciar(){
    const b=lista.querySelector('[aria-current=true]');if(b)lista.scrollTop=b.offsetTop-lista.firstElementChild.offsetTop-4
   }
  }
+ $('csv').onclick=()=>{
+  const texto=csvInventario(filas,new URL('.',location.href).href)
+  const url=URL.createObjectURL(new Blob([texto],{type:'text/csv;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.href=url;a.download='Quilla-Vice-Fachadas.csv'
+  document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }
  $('centrar').onclick=()=>{zoom=1;pintar()}
  $('acercar').onclick=()=>{zoom=Math.min(64,zoom*1.8);pintar()}
  $('alejar').onclick=()=>{zoom=Math.max(1,zoom/1.8);pintar()}
@@ -170,7 +201,8 @@ async function iniciar(){
  $('texto').oninput=$('filtro').onchange=()=>filtrar()
  const opciones=new URLSearchParams(location.search)
  const id=opciones.get('conjunto')
- if(opciones.get('filtro')==='relieve')$('filtro').value='relieve'
+ const filtro=opciones.get('filtro')
+ if(Array.from($('filtro').options).some(q=>q.value===filtro))$('filtro').value=filtro
  const conjunto=red.norte.get(id)
  if(conjunto&&todos.some(q=>q.modelo===id&&q.patio)){
   $('texto').value=conjunto.porBloque?conjunto.edificio.nombre:conjunto.n

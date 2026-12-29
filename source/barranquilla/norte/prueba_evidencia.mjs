@@ -1,0 +1,44 @@
+// Ejecutar desde la raíz de la distribución con Node 22.
+import assert from 'node:assert/strict'
+import {modelos,evidencia,etiquetaFoto,admite,accesoInventario,csvInventario} from '../../../dist/barranquilla/evidenciaNorte.js'
+import {prepararMarisol,alzadoMarisol} from '../../../dist/barranquilla/villaMarisol.js'
+
+for(const detalle of [false,true]){
+ const avisos=[],paneles=[]
+ for(const osm of [1244655652,1244655651,751892513,751892512]){
+  const b={osm,h:6.24,pisos:2}
+  prepararMarisol(b,false)
+  const vacio=()=>{}
+  alzadoMarisol(b,detalle,vacio,vacio,(x,y,z,w,h)=>{
+   if(w===4.22&&h===.56)paneles.push({y,w,h})
+  },vacio,b.y,avisos)
+ }
+ assert.equal(paneles.length,1)
+ assert.equal(avisos.length,1)
+ const [a]=avisos,[p]=paneles
+ assert.ok(a.w<p.w&&a.y>p.y&&a.y+a.h<p.y+p.h)
+ assert.ok(Math.abs(a.y-p.y-(p.h-a.h)/2)<1e-5)
+}
+for(const [modelo,r] of Object.entries(modelos)){
+ assert.ok(r.nota&&etiquetaFoto(r))
+ assert.equal(evidencia({modelo,id:'osm_-1004_0'}),r)
+ assert.equal(r.fotos.length===0,r.nivel==='planta')
+ for(const [t,url] of r.fotos)assert.ok(t&&url.startsWith('https://')&&!/[\\\r\n]/.test(url))
+}
+const anexo=evidencia({id:'osm_-1004_483867075',modelo:'villa-cosecha'})
+assert.equal(anexo.fotos.length,0)
+assert.equal(evidencia({id:'cat_-1004_32378_2',modelo:''}).nivel,'planta')
+const base={id:'osm_-8006_675452138',modelo:''}
+base.ref=evidencia(base)
+assert.ok(admite(base,'revision')&&admite(base,'fotos')&&!admite(base,'frente'))
+assert.equal(accesoInventario(base),base.id)
+const casa={id:'osm_-15004_674278658',modelo:'ipanema',patio:true,destino:{plantasFijas:[674278658]}}
+casa.ref=evidencia(casa)
+assert.equal(accesoInventario(casa),casa.id)
+assert.equal(accesoInventario({...casa,destino:{}}),'patio_'+casa.id)
+assert.ok(admite(casa,'patio')&&!admite(casa,'revision')&&admite(casa,'fotos'))
+const csv=csvInventario([base,casa,{...casa,nombre:'=2+2',direccion:'Calle "A"',lon:-74.8}],'./')
+assert.ok(csv.includes('Casa de la carrera 58')&&csv.includes('lugar=osm_-15004_674278658'))
+assert.ok(csv.includes("'=2+2")&&csv.includes('Calle ""A""')&&csv.includes('"-74.8"'))
+assert.equal(csv.split('\r\n').length,5)
+console.log('Fichas de modelos',Object.keys(modelos).length,'· Pasajes, filtros, enlaces y exportación comprobados')
