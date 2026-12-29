@@ -256,14 +256,14 @@ function remates(d,b){
  b(5.939,H-.092,11.693,5.646,.181,.174,grava)
 }
 
-const [x,z]=punto(1.371,25.182),[u,v]=punto(3.839,10.651)
+const [x,z]=punto(1.371,25.182),[u,v]=punto(.642,10.651)
 export const rioArte57=[{
  id:'riomar-arte-57',n:'Edificio Arte 57',dir:'Carrera 57 #85-82 · Riomar',
  fuente:'https://ddes.co/proyecto-arte57/',
  alcance:'Entrada, frente, balcones y costados según fotos de calle y dron · croquis y dimensiones estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.232,radio:145,
  ocultar:[],huella,alto:H+2.591,
- edificio:{x:X,z:Z,h:H,ancho:20.76,encuadre:.49,nombre:'Edificio Arte 57'},
+ edificio:{x:X,z:Z,h:H,ancho:20.76,encuadre:.679,nombre:'Edificio Arte 57'},
  dibujar(d){
   d.orientar(X,Z,A)
   const b=(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)

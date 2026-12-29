@@ -1,3 +1,8 @@
+import {rioCasas57} from '../../../dist/barranquilla/rioCasas57.js'
+import {rioVecinas58} from '../../../dist/barranquilla/rioVecinas58.js'
+import {rioMontpellier} from '../../../dist/barranquilla/rioMontpellier.js'
+import {rioLaurens} from '../../../dist/barranquilla/rioLaurens.js'
+import {villaVecinas100} from '../../../dist/barranquilla/villaVecinas100.js'
 import {rioAlturas} from '../../../dist/barranquilla/rioAlturas.js'
 import {villaNuevas} from '../../../dist/barranquilla/villaNuevas.js'
 import {rioSoho} from '../../../dist/barranquilla/rioSoho.js'
@@ -42,7 +47,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
@@ -59,12 +64,17 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   orientar(x=0,z=0,a=0){X=x;Z=z;A=a},
   caja(x,y,z,w,h,f,angulo,c){
    if(h<=4||w<=2.5||f<=2.5)return
-   cajas.push({x:X+x*Math.cos(A)+z*Math.sin(A),z:Z-x*Math.sin(A)+z*Math.cos(A),h:y+h/2,c})
+   cajas.push({origen:[X,Z],x:X+x*Math.cos(A)+z*Math.sin(A),z:Z-x*Math.sin(A)+z*Math.cos(A),h:y+h/2,c})
   }
  },{get:(o,k)=>o[k]??(()=>{})}))
  for(const [j,[h,tono]] of pares.entries()){
   const [x,z]=q.ocultar[j]
-  assert.ok(cajas.some(b=>Math.hypot(b.x-x,b.z-z)<10.1&&Math.abs(b.h-h)<.006&&b.c===tono),id+' · cuerpo '+j)
+  // En Casa Grande el machón continuo es excéntrico. Exigimos tanto
+  // el centro real de la torre como la distancia del machón a ese eje.
+  const alineada=b=>id==='riomar-casa-grande-57'
+   ? Math.hypot(b.origen[0]-x,b.origen[1]-z)<.01&&Math.abs(Math.hypot(b.x-x,b.z-z)-Math.hypot(6.944,9.087))<.01
+   : Math.hypot(b.x-x,b.z-z)<10.1
+  assert.ok(cajas.some(b=>alineada(b)&&Math.abs(b.h-h)<.006&&b.c===tono),id+' · cuerpo '+j)
   const m={...original,volumenesNorte:new Map([[3800,[h,tono]]])}
   const [cerca]=lotes(m,false,true),[lejos]=lotes(m,true,true)
   assert.equal(cerca.h,6)
