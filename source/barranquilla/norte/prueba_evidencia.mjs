@@ -100,11 +100,11 @@ for(const modelo of ['villa-pravia-102','villa-gala','riomar-sampdoria','riomar-
  const r=modelos[modelo]
  assert.ok(r.nivel==='planta'&&r.fotos.length===0&&r.ficha.startsWith('https://'))
 }
-for(const osm of [697240430]){
- const q={id:'osm_-1004_'+osm,modelo:''}
+for(const [osm,modelo] of [[697240430,'riomar-laurens'],[674612054,'riomar-elite-58'],[674644017,'riomar-tarragona']]){
+ const q={id:'osm_'+(osm===697240430?'-6004':'-9007')+'_'+osm,modelo}
  q.ref=evidencia(q)
- assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))
- assert.ok(admite(q,'revision')&&admite(q,'planta')&&admite(q,'sinFoto'))
+ assert.ok(modelos[modelo]&&q.ref.ficha.startsWith('https://'))
+ assert.ok(!admite(q,'revision')&&admite(q,'planta')&&admite(q,'sinFoto'))
  assert.ok(!admite(q,'fotos'))
 }
 assert.equal(modelos['riomar-messina'].nivel,'interior')
