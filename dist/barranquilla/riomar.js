@@ -1,3 +1,4 @@
+import {rioAmerican82} from './rioAmerican82.js'
 import {frenteDuville,patioDuville,vistasDuville} from './duvillePatio.js'
 // Barrio Riomar. Fondos, cuerpos y accesos en metros, a partir de las
 // plantas locales y las referencias de source/barranquilla/norte/RIOMAR.md.
@@ -258,107 +259,6 @@ function lUnique(d){
   d.orientar()
 }
 
-// Vitral estilizado: vidrio emplomado y figura formada por perfiles.
-// Se dibuja con la geometría local del juego, sin usar una foto en el muro.
-function vitral(d,t){
-  const {c,linea,fino}=t
-  c(0,8.13,15.822,2.61,8.91,.189,azul)
-  if(!fino)return
-  const tonos=[
-    [0x489666,0x8cb462,0x479378,0x7ea252],
-    [0x469382,0x74b593,0x97bd5a,0x73a458],
-    [0x5c9ebe,0x7ab6ce,0x8cc5d3,0x6ca8c3],
-    [0x87c8da,0x96d2d1,0x74b7c5,0x68a5be],
-    [0x88c6d1,0x5c9eba,0x90bfae,0x7ab5c7],
-    [0x65b3be,0xc5d089,0xf9c353,0xdb7060],
-    [0x7cb7b9,0xe9be58,0xfeb933,0xc34c52]
-  ]
-  for(let f=0;f<7;f++)for(let i=0;i<4;i++){
-    c((i-1.5)*.578,4.777+f*1.087,15.946,.554,1.046,.073,tonos[f][i])
-  }
-  for(let i=-5;i<=5;i++){
-    const x=.205*i,y=Math.sqrt(1.24**2-x*x)
-    c(x,11.835+y*.5,15.944,.191,y,.069,i<0?0xf1ca4a:0xe98549)
-  }
-  const p=(x,y,X,Y,r,color)=>linea(x,y,16.047,X,Y,16.047,r,color)
-  p(.19,7.48,-.91,5.1,.174,0x1f5487)
-  p(.14,7.44,.47,5.12,.19,0x286499)
-  p(.42,5.05,.83,5.04,.103,tiza)
-  p(-.94,5.01,-.71,4.94,.12,tiza)
-  p(.18,7.48,-.16,8.97,.426,tiza)
-  d.esfera(-.19,9.49,16.112,.273,.385,.106,0xd89d64)
-  p(-.56,9.78,.24,9.78,.095,tinta)
-  p(-.23,8.94,.71,9.71,.168,tiza)
-  p(.7,9.69,.11,10.39,.129,0xdfaa78)
-  p(.11,10.39,-.91,11.94,.041,tinta)
-  p(-.91,11.94,-.73,12.16,.074,tinta)
-}
-function americanGolf(d){
-  // El lado corto del volumen mira a la calle 82, no a la carrera 59.
-  const t=frente(d,-1257.85,-1121.45,1.24)
-  const {c,paneles,linea,maceta,bajo,fino}=t
-  bajo(0,-.38,18.91,14.19,0xdfded4,30.67)
-  c(0,8.99,15.23,5.33,10.68,1.09,0x646e76)
-  c(0,8.57,15.61,3.03,9.42,.27,caliza)
-  vitral(d,t)
-  c(0,13.67,15.56,3.66,1.83,.91,caliza)
-  d.aviso(0,16.031,0,'HOTEL',14.01,2.81)
-  d.aviso(0,16.031,0,'AMERICAN',13.45,3.19)
-  for(const s of [-1,1]){
-    for(const u of [3.54,8.32]){
-      for(let j=0;j<3;j++){
-        const y=4.42+j*3.04
-        c(s*u,y+1.11,15.021,1.65,2.39,.18,0x4a4947)
-        c(s*u,y+1.08,15.15,1.46,2.12,.07,0x836b58)
-        c(s*u,y,15.54,2.25,.24,1.58,0xe6dfd2)
-        c(s*u,y+.811,16.19,2.12,.104,.193,tiza)
-        if(fino){
-          for(let i=0;i<9;i++)c(s*u+(i-4)*.231,y+.43,16.19,.089,.692,.101,tiza)
-        }
-        c(s*u,y+2.74,15.35,2.31,.837,1.29,0x727980)
-      }
-    }
-    for(let j=0;j<3;j++){
-      const y=5.55+j*3.04
-      c(5.87*s,y,14.997,2.14,1.74,.142,azul)
-      c(5.87*s,y+.93,15.237,2.37,.57,.58,0x6c7684)
-      for(let i=0;i<7;i++)c(9.51*s,y,12.12-i*4.1,.137,1.71,2.33,azul)
-    }
-    paneles(s*6.88,2.07,15.01,4.16,3.58,4,0x446878,acero)
-    maceta(s*5.79,17.81,3.52)
-  }
-  paneles(0,2.14,15.047,6.76,3.14,6,0x477c80,plata)
-  for(let i=0;i<5;i++)c(0,.062+i*.12,18.86-i*.591,8.46,.189+i*.24,.671,caliza)
-  for(const s of [-1,1]){
-    c(s*3.88,1.988,18.91,.207,4.44,.199,gris)
-    for(let k=0;k<7;k++){
-      const u=k*.581,v=(k+1)*.581
-      const y=n=>4.57-.049*n*n
-      linea(u*s,y(u),19.18,v*s,y(v),19.18,.088,tiza)
-      linea(u*s,y(u)-.38,19.18,v*s,y(v)-.38,19.18,.081,acero)
-      c((u+v)*.5*s,y((u+v)/2)-.216,17.12,.621,.116,4.11,0x717880)
-      if(fino){
-        linea(u*s,y(u),19.19,u*s,y(u)-.39,19.19,.041,plata)
-        linea(u*s,y(u)-.39,19.19,v*s,y(v),19.19,.038,plata)
-      }
-    }
-  }
-  // Visera del último nivel sobre apoyos en V.
-  c(0,14.33,-.1,19.6,.239,32.37,0x657984)
-  c(0,15.42,-.1,19.79,.196,32.79,0x343f4a)
-  for(let i=-4;i<=4;i++)for(const s of [-1,1]){
-    linea(i*2.156,14.38,15.77,i*2.156+s*.447,15.43,15.77,.052,plata)
-  }
-  // Asta y jardinera al borde del acceso, dejando libre la entrada peatonal.
-  const banderas=[[0xf8c71e,0x285baf,0xc74d42],[0xd13e3d,tiza,0xd13e3d],[0x169571,tiza,0x169571]]
-  for(let i=0;i<3;i++){
-    const u=-8.42+1.42*i
-    d.tronco(u,1.41,18.7,.043,.041,3.17,plata)
-    for(let k=0;k<3;k++)c(u+.47,2.83-k*.17,18.68,.97,.189,.04,banderas[i][k])
-  }
-  d.orientar()
-}
-
 // Las ubicaciones del visitante están en la calzada. El ángulo sigue la
 // convención de la cámara del juego (hacia -Z), distinta de la del taller.
 function vista(id,n,dir,dibujar,ocultar,x,z,X,Z){
@@ -371,7 +271,6 @@ export const riomar=[
     plantasVivace.map(p=>p.slice(0,2)),-1285.85,-1261.71,-1285.59,-1276.63),
   vista('lunique','L’Unique','Carrera 59B #84-184 · Riomar',lUnique,
     [[-1430,-1386],[-1442,-1351],[-1407,-1363],[-1378,-1383]],-1442.4,-1328.2,-1449.56,-1341.66),
-  vista('american-golf','Hotel American Golf','Calle 82 #58-41 · Riomar',americanGolf,
-    [[-1257.85,-1121.45]],-1233.64,-1109.75,-1242.91,-1116.32)
+  ...rioAmerican82
 ]
 

@@ -12,7 +12,7 @@ const leer=nombre=>JSON.parse(bytes(nombre))
 instalarTerreno(leer('terreno'))
 const anillos=leer('barrios').find(([n])=>n==='Riomar')[3]
 const enBarrio=(x,z)=>anillos.some(p=>ocupa(p,x*10,z*10,0))
-const ids=[711807135,1159178227,1159178228,711807129,1159178226,674911429,674911430,711807133,711807134,562640475]
+const ids=[711807135,1159178227,1159178228,711807129,1159178226,674911429,674911430,711807133,711807134,697242600,562640475]
 const plantas=[]
 for(let q=0;q<leer('base').parte;q++){
   const b=bytes('huellas'+q)

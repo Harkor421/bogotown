@@ -38,7 +38,7 @@ function edificiosLejanos(red){
   }
   // Estos elementos no modifican el contorno de los edificios seleccionados.
   q.dibujar({detalle:false,orientar,caja,ventanaArco:omitir,planta:omitir,
-   esfera:omitir,adoquin:omitir,perfiles:omitir,panel:omitir,aviso:omitir,arbol:omitir,farol:omitir,tronco:omitir,viga:omitir,
+   losa:omitir,balaustre:omitir,esfera:omitir,adoquin:omitir,perfiles:omitir,panel:omitir,aviso:omitir,arbol:omitir,farol:omitir,tronco:omitir,viga:omitir,
    mata:omitir,bajoMarquesina:omitir,cieloRaso:omitir,cristalClaro:omitir,verja:omitir,tejado:omitir})
  }
  const generico=b=>b.osm!==682902319&&!incluidos.has(red.modeloNorte?.(b))

@@ -129,7 +129,7 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   // Una pieza menor de 12 m se descarta en el horizonte estrecho de la prueba.
   if(h<12){
    assert.equal(lejos,undefined,id)
-   assert.ok((id==='riomar-encanto'&&j===0)||(id==='riomar-edificio-85'&&j<2)||id==='riomar-samoa-2'||(id==='riomar-puerta-sol'&&j===0))
+   assert.ok((id==='riomar-american-golf'&&j===1)||(id==='riomar-encanto'&&j===0)||(id==='riomar-edificio-85'&&j<2)||id==='riomar-samoa-2'||(id==='riomar-puerta-sol'&&j===0))
    continue
   }
   assert.equal(lejos.h,h);assert.equal(lejos.tonoNorte,tono)

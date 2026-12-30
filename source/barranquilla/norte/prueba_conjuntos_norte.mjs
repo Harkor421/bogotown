@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-american-golf':2,
  'riomar-sant-gervasi':1,
  'villa-equus':1,
  'riomar-tejas-48':1,'riomar-tejas-64':1,'riomar-tejas-76':1,'riomar-hastial-85':1,'riomar-trama-58':1,'buena-palm-acceso':1,'buena-palm-cancha':1,'buena-castellana-chaflan':1,'buena-castellana-lindero':1,'buena-vizcaya-anexo':1,
