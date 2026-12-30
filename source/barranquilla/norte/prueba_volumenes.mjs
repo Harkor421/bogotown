@@ -1,3 +1,5 @@
+import {rioParque64B} from '../../../dist/barranquilla/rioParque64B.js'
+import {rioTorre64B} from '../../../dist/barranquilla/rioTorre64B.js'
 import {villaSantos110} from '../../../dist/barranquilla/villaSantos110.js'
 import {rioNati} from '../../../dist/barranquilla/rioNati.js'
 import {villaIsabella} from '../../../dist/barranquilla/villaIsabella.js'
@@ -70,7 +72,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...villaSantos110,...rioNati,...villaIsabella,...villaLemans,...villaArco100,...villaSantos,...rioCostados,...villaTower19,...rioTiendas,...rioVentanas57,...villa49Edificios,...villa48Altos,...rioAzalea,...villaCastilla,...rioTurkana,...villaGalicia,...rioAberdeen,...villaTeresita,...rio85Acceso,...rioComercio64,...villaVecinos,...villaCasasSur,...rioParque64,...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...rioParque64B,...rioTorre64B,...villaSantos110,...rioNati,...villaIsabella,...villaLemans,...villaArco100,...villaSantos,...rioCostados,...villaTower19,...rioTiendas,...rioVentanas57,...villa49Edificios,...villa48Altos,...rioAzalea,...villaCastilla,...rioTurkana,...villaGalicia,...rioAberdeen,...villaTeresita,...rio85Acceso,...rioComercio64,...villaVecinos,...villaCasasSur,...rioParque64,...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
@@ -100,7 +102,7 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   // Una pieza menor de 12 m se descarta en el horizonte estrecho de la prueba.
   if(h<12){
    assert.equal(lejos,undefined,id)
-   assert.ok((id==='riomar-encanto'&&j===0)||(id==='riomar-edificio-85'&&j<2)||id==='riomar-samoa-2')
+   assert.ok((id==='riomar-encanto'&&j===0)||(id==='riomar-edificio-85'&&j<2)||id==='riomar-samoa-2'||(id==='riomar-puerta-sol'&&j===0))
    continue
   }
   assert.equal(lejos.h,h);assert.equal(lejos.tonoNorte,tono)

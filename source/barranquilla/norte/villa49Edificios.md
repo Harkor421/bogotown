@@ -1,18 +1,19 @@
 # Calle 107 #49E-45 · Edificio Elisa
 
-El módulo `dist/barranquilla/villa49Edificios.js` añade el destino `villa-elisa`. Cubre dos plantas. La fotografía exterior se limita a una terraza de la torre 2. La fachada de acceso, su rótulo y la otra torre son estimaciones.
+El destino `villa-elisa` comprende dos plantas. La galería del apartamento permite modelar una terraza de la torre 2. Una panorámica desde La Ría sitúa dos volúmenes claros y la cubierta de un tercer edificio más bajo en la esquina de la 49E. El destino `villa-teja-107` muestra esa otra planta, que se trata por separado.
 
 ## Emplazamiento y numeración
 
 - El [registro de Edificio Elisa](https://edirectorio.net/empresa/edificio-elisa) indica calle 107 #49E-45 en Barranquilla. [Aptología](https://aptologia.com/conjunto/barranquilla/elisa) da #49E-29 y califica de aproximado el punto de su mapa. Para el juego se usa #49E-45 por la coincidencia del registro con la posición de las dos plantas.
 - La [ficha del inmueble de 105 m²](https://co.inmuebles.eu.org/propiedad/1574422-apartamento-en-venta-villa-santos-barranquilla) nombra Elisa. Su enlace «Cómo llegar» apunta a [11,0128422 / −74,8376083](https://www.openstreetmap.org/?mlat=11.0128422&mlon=-74.8376083#map=19/11.0128422/-74.8376083), es decir, −4110,14 / −1420,54 m con la proyección de `callejero.js`. El punto cae en [707107784](https://www.openstreetmap.org/way/707107784).
-- En sentido de la carrera 49E hacia la 50, los centros de esta planta y de la contigua [707107783](https://www.openstreetmap.org/way/707107783) proyectan a 38,9 y 53,5 m del cruce por la 107. La separación entre ellas es de unos 2,2 m. El paso central queda a unos 46 m del cruce. La planta adyacente 707107785 es más larga y queda más cerca de la esquina. Se conserva la del mapa. Cartografía © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
+- En sentido de la carrera 49E hacia la 50, los centros de esta planta y de la contigua [707107783](https://www.openstreetmap.org/way/707107783) proyectan a 38,9 y 53,5 m del cruce por la 107. La separación entre ellas es de unos 2,2 m. El paso central queda a unos 46 m del cruce. La planta adyacente 707107785 es más larga y queda más cerca de la esquina. Se comprueba por separado desde La Ría. Cartografía © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
 - La [galería del apartamento de la torre 2](https://colombia.mercad.net/aviso/edificio-elisa-apartamento-en-venta-en-villa-santos-barranquilla) acredita un cuarto piso con escaleras y parqueadero cubierto. La coincidencia entre las dos ofertas de 105 m² y la vista de la manzana hace probable que esta torre sea 707107784. Falta una placa exterior que confirme el orden de los bloques.
 
 | Registro | Centro local en metros | Correspondencia de trabajo |
 | --- | --- | --- |
 | `osm_-17006_707107784` | −4108,3 / −1415,8 | Torre 2 probable. Cuarto piso con terraza. El juego reproduce las piezas que se ven desde ella. |
-| `osm_-17006_707107783` | −4102,1 / −1429,0 | Segundo volumen contiguo. Altura y acabados por continuidad del conjunto. Sin vista propia confirmada. |
+| `osm_-17006_707107783` | −4102,1 / −1429,0 | Segundo volumen claro probable en la panorámica. Número de pisos y acabados del frente por comprobar. |
+| `osm_-17006_707107785` | −4127,2 / −1405,5 | [Tejado bajo](https://www.openstreetmap.org/way/707107785) junto a traseras y árboles. Sin nombre, uso ni dirección comprobados. |
 
 ## Referencias visuales
 
@@ -33,9 +34,27 @@ En la toma de 979 × 734 píxeles se distinguen una torre de color arena a la iz
 
 La diferencia en los dos últimos puntos deja incertidumbre en el ángulo de la cámara. La vista respalda la identificación del [fondo de Alpha](villaAlpha.md). No permite resolver por sí sola el número de cada torre de Elisa.
 
+## El ángulo desde La Ría
+
+[Comparar los tres tejados desde la esquina](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-teja-107&vista=cubierta). La vista del juego se ha acercado e inclinado para separar los edificios. En la [panorámica de La Ría](https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg) del [anuncio 191707653](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191707653) se distingue una franja roja alargada delante de dos volúmenes claros de diferente altura aparente, antes de la hilera de [Palmera Real](patiosNorte.md) y la torre de [Alpha](villaAlpha.md). La [otra vista](https://images.wasi.co/inmuebles/b355202020240820091747.jpeg) de [Nicasia](https://inmobiliarianicasia.com/apartamento-venta-villa-santos-barranquilla/8005748) repite el orden de las masas desde casi el mismo ángulo.
+
+Se ajustó el remate de ambos cuerpos de Elisa sin cambiar sus cuatro niveles ni la terraza. Se distinguen dos pequeños escalones en la parte superior y una banda de sombra con trazos verticales en el extremo que da hacia la calle 107. Se modelan como casetones claros, borde en sombra y jambas oscuras en el bloque contiguo. La resolución deja dudas sobre su altura, la forma exacta, los materiales y hasta dónde se prolongan hacia la planta baja. La atribución del cuerpo de atrás es probable. La sombra y el árbol no permiten separar los vanos del acceso.
+
+La huella 707107785 mide aproximadamente 41,5 × 16,1 m y corre paralela a la carrera 49E. Queda entre la calzada y la fachada lateral de Elisa. Su extremo hacia la 108 se pierde en la vegetación. Se dibuja una cubierta longitudinal rojiza y un volumen bajo de una planta. La cota entre las dos pendientes se estimó en 4,63 m sobre el centro del lote. Las puertas se ajustan al desnivel, con escalones en el lado más bajo. Los vanos, las rejas, los árboles y el cuerpo bajo las tejas son aproximaciones. Se desconoce cuántas puertas, pisos, viviendas o usos contiene el volumen. El mapa no registra número de pisos y mantiene la planta original. No se infiere una placa ni la pertenencia a Elisa.
+
+La cámara de [Lemans](villaLemans.md) proyecta sobre la foto de 1000 × 750 estos puntos. En la franja roja importa especialmente la inclinación de la cubierta respecto a la de los dos cuerpos blancos.
+
+| Rasgo | Lectura aproximada en píxeles | Proyección del modelo |
+| --- | --- | --- |
+| Escalón del lado de la 49E | (517, 458) | (527, 451) |
+| Escalón del fondo | (538, 452) | (541, 449) |
+| Franja rojiza | Visible entre x ≈ 493 y 540, cerca de y = 469–476 | Cumbrera desde (477, 466) hasta (541, 476). En x = 493 pasa por y ≈ 469. |
+
+El error de unos 12 px en el primer escalón es apreciable en esta escala. La fotografía orienta el remate y su color. La identidad del bloque a la derecha y la forma de los casetones necesitan otra toma.
+
 ## Verificación de geometría
 
-Con el terreno y las mallas de Three.js, los dos anclajes ocupan únicamente las plantas previstas. El rayo desde la calle 107 llega primero a 707107784 y el rótulo es visible. Se contaron 162 instancias a media distancia y 438 de cerca. Las 3.942 muestras de sus cajas no alcanzan plantas vecinas y quedan al menos a 2,14 m del borde de la vía. En una prueba conjunta de Elisa, Alpha y Santa Teresita, desde la terraza se alcanzaron con rayos el paño posterior de Alpha y la curva del remate de la parroquia. La prueba aislada no incluye el arbolado ni valida los materiales en el navegador.
+La prueba `node source/barranquilla/norte/prueba_elisa107.mjs` contrasta los tres anclajes, ambos niveles de detalle, los remates, la pendiente proyectada y los encuadres. El rayo desde la calle 107 llega primero a 707107784 y el rótulo es visible. Se contaron 181 instancias a media distancia y 469 de cerca para Elisa. El tejado vecino genera 49 y 189. Las 5922 muestras de detalle no alcanzaron plantas vecinas y quedaron al menos a 2,14 m del borde de las vías. En una prueba conjunta de Elisa, Alpha y Santa Teresita, desde la terraza se alcanzaron con rayos el paño posterior de Alpha y la curva del remate de la parroquia. La prueba aislada no incluye el arbolado ni valida los materiales en el navegador.
 
 ## Otros candidatos pendientes
 

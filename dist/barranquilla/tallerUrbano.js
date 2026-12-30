@@ -217,6 +217,39 @@ function roseta(){
  m.setIndex(idx);m.computeVertexNormals()
  return m
 }
+// Trinitaria. Tres brácteas plegadas alrededor de cada flor clara.
+// La variación queda en el molde, con rotación y color por racimo.
+function trinitaria(){
+ const xyz=[],idx=[],rgb=[]
+ for(let i=0;i<13;i++){
+  const a=2.4*i,y=1-(i+.5)*2/13,r=Math.sqrt(1-y*y)
+  const normal=new T.Vector3(r*cos(a),y,r*sin(a))
+  const u=new T.Vector3(-sin(a),0,cos(a)),v=normal.clone().cross(u)
+  const centro=normal.clone().multiplyScalar(.238+.061*sin(i*3.552))
+  function punto(t,p,l,tono){
+   const q=centro.clone().addScaledVector(normal,l).addScaledVector(u,t).addScaledVector(v,p)
+   xyz.push(q.x,q.y,q.z);rgb.push(...tono)
+   return xyz.length/3-1
+  }
+  for(let k=0;k<3;k++){
+   const rot=a+k*2*PI/3,tinte=.85+.21*sin(i*4.53+k)
+   const vert=(t,p,l,b)=>punto(t*cos(rot)-p*sin(rot),t*sin(rot)+p*cos(rot),l,[tinte*b,b*(.76+.22*cos(i)),b*(1.09+.17*sin(k))])
+   const n=vert(0,0,0,.53)
+   vert(.088,-.069,.094,.9);vert(.207,0,.129,1.39)
+   vert(.088,.069,.094,.95);vert(.106,0,.071,1.09)
+   idx.push(n,n+1,n+4,n+1,n+2,n+4,n+4,n+2,n+3,n+4,n+3,n)
+  }
+  // El centro recibe algo del tinte de las hojas exteriores.
+  const flor=[1.22,7.6,1.95],n=punto(0,.025,.097,flor)
+  punto(-.023,-.011,.097,flor);punto(.023,-.011,.097,flor)
+  idx.push(n,n+1,n+2)
+ }
+ const m=new T.BufferGeometry()
+ m.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ m.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ m.setIndex(idx);m.computeVertexNormals()
+ return m
+}
 const follaje=new T.MeshLambertMaterial({side:T.DoubleSide,vertexColors:true})
 // Voladizo con intradós curvo. El vacío por debajo del arco queda libre.
 function dintelCurvo(){
@@ -309,7 +342,7 @@ function balaustreTorneado(){
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
  reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
- reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0],formas[0],dosAguas(),balaustreTorneado())
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0],formas[0],dosAguas(),balaustreTorneado(),trinitaria())
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -411,6 +444,7 @@ export function tallerUrbano(i,j,detalle){
  function cieloRaso(x,y,z,w,h,f,c,a=0){anotar(detalle?19:0,x,y,z,w,h,f,a,c)}
  function dintel(x,y,z,w,h,f,a,c){anotar(18,x,y,z,w,h,f,a,c)}
  function verja(x,y,z,w,h,f,a,c){if(detalle)anotar(15,x,y,z,w,h,f,a,c)}
+ function racimo(x,y,z,h,a,c){if(detalle)anotar(24,x,y,z,h,h,h,a,c)}
  function mata(x,y,z,h,a,c){
   if(detalle)anotar(17,x,y,z,h,h,h,a,c)
   else esfera(x,y+.4*h,z,.32*h,.384*h,.32*h,c)
@@ -558,17 +592,17 @@ export function tallerUrbano(i,j,detalle){
    const vuelos=k===0&&detalle&&medirAleros(a,listas[19])
    const geo=vuelos?formas[k].clone():formas[k]
    if(vuelos)geo.setAttribute('alerosQV',new T.InstancedBufferAttribute(vuelos,4,true))
-   const o=new T.InstancedMesh(geo,vuelos?bajoAlero:k===23?piedraTorneada:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(geo,vuelos?bajoAlero:k===23?piedraTorneada:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:(k===17||k===24)?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    // El entorno libera las instancias al salir de la celda. Solo se
    // desecha la copia privada que lleva este atributo de sombra.
    if(vuelos)o.addEventListener('dispose',()=>geo.dispose())
    o.userData.compartida=!vuelos;o.receiveShadow=true;o.castShadow=detalle&&k!==21
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===23?'Balaustres de piedra':k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===24?'Flores de trinitaria':k===23?'Balaustres de piedra':k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {superficie,caja,cristalClaro,bajoMarquesina,cieloRaso,adoquin,tejado,balcon,balaustre,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {superficie,caja,cristalClaro,bajoMarquesina,cieloRaso,adoquin,tejado,balcon,balaustre,perfiles,cuadricula,ventanaArco,esfera,mata,racimo,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

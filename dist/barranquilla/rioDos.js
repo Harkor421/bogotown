@@ -258,8 +258,9 @@ function losLaureles(d){
   }
 }
 
-// Puerta del Sol. Ancho y fondo locales, giro y número de niveles según
-// la pieza original. No se intervienen las casas que rodean el conjunto.
+// Puerta del Sol. Se conservan las plantas y los giros. Para las dos
+// cubiertas de la fila cercana a la 64B sin plantas registradas se estima
+// la altura con la foto de Coninsa. Ver norte/rioParque64B.md.
 const bloquesSol=[
   [-2121.8,-1990.5,2.651,11.1,15.5,2,1.05,-1.2,1],
   [-2184,-1991,2.626,11.9,17.5,4],
@@ -267,15 +268,18 @@ const bloquesSol=[
   [-2149,-2009.2,2.663,12.7,19.2,4],
   [-2163.6,-2015,2.663,11.1,18.6,4,0,-1.5,1.56],
   [-2180.3,-2013.4,2.663,10.3,16.3,4,0.1,-1.6,1.75],
-  [-2197.6,-2024.1,2.651,14.1,19.6,2],
+  [-2197.6,-2024.1,2.651,14.1,19.6,4],
   [-2211.3,-2034,2.638,10.5,18.4,4,0,-2.1,1.5],
   [-2212.4,-2001.1,2.638,10.5,18.4,4,0,-2.1,1.5],
   [-2222.8,-2011.7,2.638,10.5,18.4,4,0,-2.1,1.5],
-  [-2226.1,-2034.8,2.626,10.6,18.5,2,0,-2.1,1.5]
+  [-2226.1,-2034.8,2.626,10.6,18.5,4,0,-2.1,1.5]
 ]
 function puertaSol(d){
-  const arcilla=0xc47c5a,terracota=0xb36143,durazno=0xf3ba91
-  for(const [x,z,a,w,l,n,tope,z0,z1] of bloquesSol){
+  const arcilla=0xe6c2a7,terracota=0xb36143,durazno=0xd99d75
+  for(const [i,[x,z,a,w,l,n,tope,z0,z1]] of bloquesSol.entries()){
+    // Las franjas grises del tejado se distinguen en la hilera próxima.
+    // Los remates de la segunda hilera y el de la esquina son claros.
+    const franjas=i===1||i===4||i===6||i===7,techo=franjas?0x85878a:0xdfded8
     const {c}=base(d,x,z,a),h=n===2?6:12.48,paso=h/n
     // Siete contornos en C. El centro de tres de ellos cae en su vano,
     // de ahí que se seleccione cada lote 3,12 m hacia el frente.
@@ -283,7 +287,14 @@ function puertaSol(d){
     function ala(u,v,b,f,remate){
       c(u,h/2-.685,v,b,h+1.37,f,arcilla)
       c(u,h+.151,v,b+.163,.299,f+remate,marfil)
-      c(u,h+(u ? .369 : .374),v,b+.259,.133,f+remate+.03,terracota)
+      c(u,h+(u ? .369 : .374),v,b+.259,.133,f+remate+.03,techo)
+      if(!d.detalle||u)return
+      if(franjas){
+        for(let j=-4;j<=4;j++)c(j*b*.108,h+.469,v,.135,.061,f+remate-.083,j%3?0xbdbdb9:0x6b6c6e)
+      }else{
+        c(-b*.261,h+.452,v,b*.19,.035,f*.707,0xc9c6bc)
+        c(b*.294,h+.453,v,b*.138,.039,f*.488,0xd2d0ca)
+      }
     }
     if(entrante){
       const u=tope/2-w/4,v=(z0+z1)*.5
@@ -293,7 +304,8 @@ function puertaSol(d){
       c(tope+.054,h*.539,v,.123,h*.862,z1-z0-.46,sombra)
       for(let j=0;j<n;j++)c(tope+.136,j*paso+.205,v,.306,.139,z1-z0,marfil)
     }else ala(0,0,w,l-1.944,1.999)
-    c(-w*.211,h+1.112,-1.947,w*.35,1.34,l*.292,durazno)
+    c(-w*.211,h+.866,-1.947,w*.35,.887,l*.209,0xc4b8a8)
+    c(-w*.211,h+1.375,-1.947,w*.364,.134,l*.217,marfil)
     for(const s of lados){
       const v=l/2*s
       c(-s*w*.28,h*.5,v-.623*s,w*.439,h,1.079,durazno)
@@ -301,7 +313,7 @@ function puertaSol(d){
       c(s*w*.507,h*.5,s>0&&entrante?z1+.855:1.267,.283,h,1.691,durazno)
       for(let j=0;j<n;j++){
         const y=.182+paso*j
-        c(-s*w*.286,y+1.67,v,w*.283,1.615,.157,vidrio)
+        c(-s*w*.286,y+1.67,v,w*.283,1.615,.157,(i+j)%3?0x504a47:sombra)
         // Ventanal de la sala visto desde dentro en la foto de la torre.
         // Antepecho bajo, tres paños negros y travesaño en el tercio inferior.
         c(s*w*.193,y+1.517,v-.912*s,w*.381,2.159,.147,sombra)
@@ -313,6 +325,8 @@ function puertaSol(d){
         }
         if(!d.detalle)continue
         c(-s*w*.286,y+.82,v+s*.052,w*.31,.131,.265,marfil)
+        c(s*w*.193,y+2.762,v-.569*s,w*.441,.204,.913,marfil)
+        c(s*w*.193,y+.593,v-.27*s,w*.464,.058,.074,0x57443a)
         c(-s*w*.286,y+1.631,v+s*.098,.072,1.612,.082,acero)
         for(let i=0;i<4;i++)c(s*w*(.193+.125*(i-1.5)),y+1.52,v-.817*s,.072,2.238,.083,negro)
         for(const b of [.446,2.597])c(s*w*.193,y+b,v-.81*s,w*.38,.074,.089,negro)
@@ -361,5 +375,7 @@ export const rioDos=[
   vista('meridiem','Le Meridiem · Dulcerna','Calle 84 #59-34 · Riomar',meridiem,[[-1262,-1190],[-1272.9,-1172.4]],-1296,-1183,-1276,-1195,-.12,'https://www.ciencuadras.com/inmueble/local-en-arriendo-en-riomar-barranquilla-3388735'),
   vista('wynwood','Wynwood','Carrera 59B #84-119 · Riomar',wynwood,[[-1383,-1275.2]],-1364,-1296.1,-1373.75,-1280,-.295,'https://cdn2.infocasas.com.uy/repo/img/67649531bd2da_infocdn__7869ccf8-76bf-446f-87e0-8b5c57c23600.jpeg'),
   {...vista('laureles','Los Laureles','Calle 92 #51B-85 · Altos de Riomar',losLaureles,laureles.map(p=>p.slice(0,2)),-2598,-1013.5,-2615,-1030.5,-.237,'https://www.properstar.es/vivienda/122315128'),residenciaPropia:698112562,radio:219},
-  {...vista('puerta-sol','Puerta del Sol','Carrera 64 #94-108 · Altos de Riomar',puertaSol,bloquesSol.map(([x,z,a])=>[x+3.12*sin(a),z+3.12*cos(a)]),-2227.52,-2061.67,-2229.2,-2052.94,-.047,'https://co.inmuebles.eu.org/propiedad/2849566-apartamento-en-venta-en-altos-de-riomar-barranquilla'),residenciaPropia:1342572767,radio:267}
+  {...vista('puerta-sol','Puerta del Sol','Carrera 64 #94-108 · Altos de Riomar',puertaSol,bloquesSol.map(([x,z,a])=>[x+3.12*sin(a),z+3.12*cos(a)]),-2227.52,-2061.67,-2229.2,-2052.94,-.047,'https://co.inmuebles.eu.org/propiedad/2849566-apartamento-en-venta-en-altos-de-riomar-barranquilla'),residenciaPropia:1342572767,radio:267,
+    perspectivas:[{vista:'cubiertas',nombre:'Hileras de la carrera 64B',origen:[-2197.6,-2024.1],
+      ojo:[-2153.43,39.89,-2039.82],rumbo:atan2(-44.17,-15.72),inclinacion:0.529,campo:49}]}
 ]

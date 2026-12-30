@@ -1,3 +1,6 @@
+import {villaRosa} from './villaRosa.js'
+import {rioParque64B} from './rioParque64B.js'
+import {rioTorre64B} from './rioTorre64B.js'
 import {villaTejas103} from './villaTejas103.js'
 import {villaSantos110} from './villaSantos110.js'
 import {rioTivoli64C} from './rioTivoli64C.js'
@@ -222,7 +225,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia,rioCanoa,rioTurkana,villaCastilla,rioAzalea,villa49Edificios,villa48Altos,villaCasas49D,rioVentanas57,villaPatios49D,villa49C98,rioTiendas,villaTower19,rioCostados,villaTejas106,rioMarymount,villaBulevar,rioPatios57,rioAzoteas58,villaArco100,rioAzoteas85,villaHastiales106,villaPatio103,rioPatios59B,villaPalmas96A,buenaPabellon,rioJohanna,rioBosques,villaCelosia49D,rioFila58,villaLemans,rioNati,villaBalaustres,villaIsabella,rioBiffi,villaEsquina109,villaSantos110,rioTivoli64C,villaSolar109,villaTejas103]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia,rioCanoa,rioTurkana,villaCastilla,rioAzalea,villa49Edificios,villa48Altos,villaCasas49D,rioVentanas57,villaPatios49D,villa49C98,rioTiendas,villaTower19,rioCostados,villaTejas106,rioMarymount,villaBulevar,rioPatios57,rioAzoteas58,villaArco100,rioAzoteas85,villaHastiales106,villaPatio103,rioPatios59B,villaPalmas96A,buenaPabellon,rioJohanna,rioBosques,villaCelosia49D,rioFila58,villaLemans,rioNati,villaBalaustres,villaIsabella,rioBiffi,villaEsquina109,villaSantos110,rioTivoli64C,villaSolar109,villaTejas103,villaRosa,rioParque64B,rioTorre64B]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -230,7 +233,7 @@ export function prepararNorte(red,lotes){
    if(q.id==='buena-reserva')q.alcance='Portería y vivienda de referencia del conjunto'
    if(q.id==='riomar-encanto')q.alcance='Acceso y bloques de apartamentos · altura y reparto de vanos estimados'
    if(q.id==='riomar-wynwood'||q.id==='riomar-lunique')q.alcance='Vista de proyecto'
-   if(q.id==='riomar-puerta-sol')q.alcance='Ventanales'
+   if(q.id==='riomar-puerta-sol')q.alcance='Ventanal, dos hileras de bloques y cubiertas según la vista desde Villa Tívoli · accesos estimados'
    if(q.id==='riomar-laureles')q.alcance='Barandas'
    if(norte.has(q.id))throw Error('Destino repetido '+q.id)
    norte.set(q.id,q)

@@ -36,6 +36,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-teja-107':1,
+ 'villa-rosa':1,'riomar-altos-parque':1,'riomar-valenti':1,'riomar-torre-64b':1,
  'villa-tejas-103':1,
  'villa-santos-110':1,'riomar-tivoli-hilera':1,'riomar-tivoli-salmon':1,'villa-solar-109':2,
  'riomar-biffi-37':1,'riomar-biffi-36':1,'riomar-biffi-32':1,'riomar-biffi-33':1,'riomar-biffi-34':1,'villa-esquina-109':1,
@@ -891,4 +893,43 @@ for(const [id,destino] of red.norte){
   }
   console.log('Boreal · rampa',pos.count,'muestras, distancias desde el andén',r)
  }
+}
+
+// Distinguir el acceso con nombre, la puerta bajo las flores y la malla.
+// Los cuatro puntos de la acera quedan fuera del muro incluso con radio.
+{
+ const q=red.norte.get('villa-rosa')
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['arco','flores','palmas','malla'])
+ for(const {ojo:[x,h,z]} of q.perspectivas){
+  assert.ok(h>1.4&&!red.solidosNorte(x,z,.51,0))
+  assert.ok(!red.sectores.bloqueo(x,z,.51,0,'pie'))
+ }
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-15,-6,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  const flor=g.getObjectByName('Flores de trinitaria')
+  for(const nombre of ['101B','101C']){
+   const arco=g.getObjectByName('Villa Rosa · arco '+nombre)
+   assert.ok(arco.geometry.isBufferGeometry)
+   assert.ok(arco.geometry.attributes.normal.array.every(Number.isFinite))
+   const {x,z}=arco.position
+   assert.ok(red.solidosNorte(x,z,.18,0),nombre)
+  }
+  if(detalle){
+   assert.ok(flor.count>200&&flor.count<600)
+   assert.ok(flor.geometry.attributes.normal.array.every(Number.isFinite))
+   assert.ok(flor.geometry.attributes.color.array.every(Number.isFinite))
+   const arboles=g.userData.vegetacion
+   assert.ok(arboles.filter(q=>q[3]).length>=12)
+   assert.ok(arboles.length>=30)
+  }else assert.equal(flor,undefined)
+ }
+ const id='riomar-altos-parque'
+ const [ancla]=red.norte.get(id).ocultar
+ assert.ok(ocupa(grupos.get(id)[0].huella,...ancla,0))
+ const s=red.norte.get('riomar-puerta-sol')
+ assert.equal(s.ocultar.length,11)
+ assert.equal(s.perspectivas[0].vista,'cubiertas')
+ console.log('Villa Rosa · dos arcos y cuatro vistas. Altos del Parque y Puerta del Sol anclados.')
 }

@@ -1,4 +1,4 @@
-// Villa Santos. Edificio Elisa. Plantas 707107784 y 707107783,
+// Villa Santos. Edificio Elisa y vecino. Plantas 707107783, 707107784 y 707107785,
 // © colaboradores de OpenStreetMap. Ver norte/villa49Edificios.md.
 import {cota} from './terreno.js'
 const {cos,sin,atan2}=Math
@@ -120,6 +120,7 @@ function elisa(d){
  bloque(d,b,-7.25,12.54,true)
  bloque(d,b,7.274,11.666,false)
  terraza(d,b)
+ remates(d,b)
  const suelo=cota(...mundo(.21,13.34))-cota(X,Z)
  b(.215,suelo-.37,11.713,2.366,.758,3.778,0xc8b5a2)
  b(.215,3.241,11.192,8.677,.335,2.868,blanco)
@@ -138,13 +139,102 @@ function elisa(d){
  })
  d.orientar()
 }
+// La Ría permite ver el extremo superior del volumen contiguo,
+// con el borde claro interrumpido por dos paños oscuros hacia la 107.
+// Las prolongaciones hacia la planta baja siguen siendo estimadas.
+function remates(d,b){
+ b(-9.97,remate+.719,-8.304,4.716,1.353,3.196,cal)
+ b(-9.97,remate+1.419,-8.304,4.94,.132,3.407,blanco)
+ b(5.641,remate+.573,-6.798,4.687,1.108,4.926,frio)
+ b(5.641,remate+1.161,-6.798,4.836,.143,5.138,blanco)
+ b(7.274,remate+.198,-10.334,11.64,.324,.239,cal)
+ b(1.532,remate+.196,.045,.22,.327,20.93,0xc5b3a4)
+ b(1.435,remate-.117,4.621,.186,.391,11.696,0x978276)
+ for(const x of [4.638,9.91]){
+  const oscuro=0x5c514a
+  for(const k of [-1,1])b(x+k*2.151,7.963,10.547,.207,9.316,.396,oscuro)
+  b(x,remate-.203,10.562,4.516,.482,.412,oscuro)
+  for(let i=1;i<4;i++){
+   const y=base+i*nivel
+   b(x,y+2.568,10.541,4.212,.41,.341,oscuro)
+   if(!d.detalle)continue
+   b(x,y+.728,10.696,4.224,.103,.212,cal)
+   b(x,y+2.348,10.721,4.276,.062,.221,0x433934)
+  }
+ }
+}
+
+// Las dimensiones de la franja baja de la 49E siguen 707107785.
+// La fotografía muestra la pendiente rojiza sobre la vegetación.
+// Los huecos quedan ocultos. No se rotula ni se divide en predios.
+const C=[-4127.2,-1405.5],giro=-.43055
+function punto(u,v){return [C[0]+u*cos(giro)+v*sin(giro),C[1]-u*sin(giro)+v*cos(giro)]}
+function teja107(d){
+ d.orientar(...C,giro)
+ const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ const tono=0xe9dcc5,alero=0x91503a,reja=0x625b54
+ b(0,1.02,0,39.967,4.38,14.619,tono)
+ b(0,-.021,0,40.109,.913,14.702,0xc0ab90)
+ b(0,3.161,0,40.948,.168,15.722,alero)
+ d.tejado(0,3.217,0,41.108,1.409,15.831,0xc4664b,true)
+ d.viga(-20.483,4.617,0,20.483,4.617,0,.114,0xa55336)
+ for(const k of [-1,1]){
+  b(0,3.06,k*7.774,40.86,.157,.183,0x724230)
+  b(k*19.991,1.521,0,.12,1.568,3.647,vidrio)
+  if(d.detalle){
+   for(const y of [.873,2.217])b(k*20.067,y,0,.081,.083,3.806,blanco)
+   for(let i=-4;i<=4;i++)b(k*20.057,1.54,i*.416,.064,1.376,.049,reja)
+  }
+ }
+ for(let i=0;i<6;i++){
+  const u=(i-2.5)*6.442
+  b(u,1.694,-7.345,2.763,1.218,.167,vidrio)
+  b(u,2.854,7.318,6.227,.219,.232,blanco)
+  const puerta=i===1||i===4
+  if(puerta){
+   const terreno=cota(...punto(u,7.964))-cota(...C),base=Math.max(.134,terreno+.107)
+   b(u,base+1.156,7.352,1.653,2.318,.16,sombra)
+   b(u,base+1.077,7.444,1.38,2.167,.077,0x87533d)
+   b(u,base-.372,7.67,2.404,.75,.746,frio)
+   if(base-terreno>.29){
+    b(u,base-.507,8.178,2.418,.716,.327,frio)
+    b(u,base-.601,8.493,2.441,.609,.329,frio)
+   }
+   if(d.detalle)b(u+.477,base+1.104,7.52,.046,.322,.092,acero)
+  }else{
+   b(u,1.546,7.352,3.792,1.694,.16,vidrio)
+   b(u,.652,7.436,4.052,.136,.263,blanco)
+   b(u,1.536,7.452,.124,1.717,.097,blanco)
+   if(d.detalle){
+    for(let j=-8;j<=8;j++)b(u+j*.223,1.551,7.55,.031,1.652,.052,reja)
+    for(const y of [1.003,2.11])b(u,y,7.546,3.852,.041,.057,reja)
+   }
+  }
+  if(!d.detalle)continue
+  b(u,1.688,-7.448,.058,1.224,.049,blanco)
+  for(let j=-3;j<=3;j++)b(u+j*.844,2.944,7.603,.112,.141,.63,alero)
+ }
+ d.orientar()
+ // La línea de árboles de la vista de La Ría tapa parte del tejado.
+ for(const [u,v,h] of [[-19.8,12.519,8.02],[-15.735,13.726,6.638],[11.942,12.912,6.942],[20.862,11.809,8.53]])
+  d.arbol(...punto(u,v),h,'almendro')
+}
+const [cx,cz]=punto(-3.68,26.554),[tx,tz]=punto(-1.58,7.373)
 const [x,z]=mundo(-4.7,20.9),[u,v]=mundo(-1.68,10.5)
 export const villa49Edificios=[{
  id:'villa-elisa',n:'Edificio Elisa',dir:'Calle 107 #49E-45',
  fuente:'https://colombia.mercad.net/aviso/edificio-elisa-apartamento-en-venta-en-villa-santos-barranquilla',
- alcance:'Terraza de torre 2 según foto · acceso, fachadas y otra torre estimados',
+ alcance:'Terraza de la torre 2 y ambos remates desde La Ría · entrada y bajos estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.228,radio:114,ocultar:lote,
  perspectivas:[{vista:'terraza',nombre:'Desde la terraza de Elisa',origen:[X,Z],
   ojo:[-4106,patio+1.56,-1419.46],rumbo:Math.PI/2+1.03,inclinacion:.008}],
  pisosJuego:4,alturaJuego:12.69,dibujar:elisa
+},{
+ id:'villa-teja-107',n:'Tejado junto a Elisa',dir:'Carrera 49E entre calles 107 y 108',
+ fuente:'https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191707653',
+ alcance:'Franja de teja entre la 49E y Elisa · planta probable, altura y puertas estimadas',
+ x:cx,z:cz,a:atan2(tx-cx,cz-tz),elevacion:-.055,radio:108,ocultar:[C],
+ perspectivas:[{vista:'cubierta',nombre:'La esquina desde la 49E',origen:C,
+  ojo:[-4119,19,-1353],rumbo:-.114,inclinacion:.289,campo:39}],
+ pisosJuego:1,alturaJuego:4.626,dibujar:teja107
 }]
