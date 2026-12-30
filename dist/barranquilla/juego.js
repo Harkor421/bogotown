@@ -563,12 +563,13 @@ async function iniciar(){
   // En vertical, mantener en pantalla los extremos del aviso al llegar a
   // un comercio. Recuperar el campo normal al salir del acceso o girar el móvil.
   const mostrar=primera&&edificio?.encuadre&&cam.aspect<1&&!sitio&&panelFotos.hidden
-  if(mostrar||campoAviso){
+  const campoToma=panorama&&edificio?.toma?.campo
+  if(mostrar||campoAviso||campoToma){
    const base=59+13*acotar((1-cam.aspect)*2.4,0,1)
    const cerca=mostrar?acotar(2-cercaDe(p,edificio.acceso),0,1):0
-   const campo=mostrar?base+cerca*(acotar(360/PI*Math.atan(edificio.encuadre/cam.aspect),base,111)-base):base
+   const campo=campoToma?campoToma+12*acotar(1-cam.aspect,0,1):mostrar?base+cerca*(acotar(360/PI*Math.atan(edificio.encuadre/cam.aspect),base,111)-base):base
    if(campo!==cam.fov&&panelFotos.hidden&&!sitio){cam.fov=campo;cam.updateProjectionMatrix()}
-   campoAviso=!!mostrar
+   campoAviso=!!(mostrar||campoToma)
   }
   let l=panorama?132:primera?0:pie?4.1:avion?18:bus?15.5:8.2
   // En vertical la botonera reserva el tercio inferior de la pantalla.

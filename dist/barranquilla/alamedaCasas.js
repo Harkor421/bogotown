@@ -1,7 +1,8 @@
-// Tres recintos de Villa Santos, por sus plantas y alzados estimados.
+// Tres recintos de Villa Santos. Frente de Villa Sofía en villaSofia.js.
 // Ver alamedaCasas.md para el alcance de las imágenes y las direcciones.
 // X, Z, giro hacia la calle, ancho y planta de OpenStreetMap.
 import {cota} from './terreno.js'
+import {villaSofia,ejeSofia} from './villaSofia.js'
 const {cos,sin,atan2,ceil,hypot}=Math
 const bahamas=[
  [-3306.5,-1125.4,1.104,19.4,751607561],
@@ -10,10 +11,6 @@ const bahamas=[
 const alcatraces=[
  [-3357.9,-1040.2,-.463,19.8,751615045],
  [-3342.4,-1058,1.117,32.2,751615046]
-]
-const sofia=[
- [-3375.6,-1046.2,-2.074,43,751625243],
- [-3357.5,-1071.8,-2.074,13.9,751625244]
 ]
 const cal=0xf6f2e8,marfil=0xede3c9,piedra=0xd7c2a0,arena=0xe1cb9f,
  ocre=0xcb9749,salmon=0xcf8861,teja=0xb45e41,verde=0x536f5f,
@@ -116,17 +113,41 @@ function alaAlcatraces(d,p,i){
   b(11.13,12.612,3.109,9.88,.288,4.972,piedra)
   b(11.13,13.041,5.375,9.648,.664,.244,marfil)
  }
+ // Ventana de la foto de Piazza. Se estiman los huecos en que se repite.
+ const ventanal=(u,y,v)=>{
+  b(u,y,v+.026,2.765,1.596,.108,0x2e3231)
+  b(u,y,v+.089,2.631,1.473,.054,cos(u+y)>.25?0x556b62:0x55666b)
+  if(!d.detalle)return
+  for(const t of [-1.026,-.725,-.418,-.077,.605])b(u+t,y,v+.142,.052,1.487,.046,0x242a2b)
+  b(u,y-.826,v+.078,2.831,.097,.187,cal)
+ }
  const ejes=i?[-13.416,-9.38,-5.65,-1.098,3.42,8.97,13.471]:[-7.53,-3.65,3.39,7.384]
  for(let j=0;j<4;j++){
   const y=j*3.12
   for(const [k,u] of ejes.entries()){
    const v=i&&u>6?5.484:z
    if(j&&k%3===1)balcon(u,y,v+.041,3.072,marfil,true)
+   else if(j&&k%2===0)ventanal(u,y+1.612,v)
    else hueco(u,y+1.612,v+.032,k%2?1.943:2.519,1.481,k%2?oscuro:vidrio,3,j===0)
    b(u,y+1.61,i?f-.035:u<0?-3.998:f-.044,1.846,1.472,.098,vidrio)
   }
   for(const s of [-1,1]){
-   costado(x+s*(w*.5+.023),y+1.608,i?-2.945:.728,2.316,s)
+   // Desde Villa Sofía asoma un testero claro con huecos oscuros y
+   // una banda horizontal. La ubicación es probable por la proyección.
+   if(!i&&s===-1){
+    const t=x-w*.5-.061
+    b(t,y+1.726,-.368,.161,1.758,2.876,oscuro)
+    b(t-.038,y+.897,-.368,.197,.242,3.055,marfil)
+    for(const k of [-1,1]){
+     costado(t,y+1.665,k*2.814,1.21,-1)
+     b(t-.095,y+1.746,k*.702-.368,.102,1.77,.113,cal)
+    }
+    b(t,y+2.901,-.021,.211,.137,7.49,cal)
+    if(d.detalle){
+     for(const k of [-1,0,1])b(t-.064,y+1.705,k*.822-.368,.051,1.515,.049,metal)
+     b(t-.122,y+1.651,1.583,.051,.789,.284,metal)
+    }
+   }else costado(x+s*(w*.5+.023),y+1.608,i?-2.945:.728,2.316,s)
    if(i)costado(s>0?15.998:6.297,y+1.629,3.18,1.792,s)
   }
   b(i?-4.82:x,y+2.968,z+.08,i?22.202:w,.11,.23,arena)
@@ -142,46 +163,12 @@ function alaAlcatraces(d,p,i){
  }
 }
 
-// El alzado corto se conserva con los dos niveles cartografiados. En el
-// pabellón largo se respeta el escalón de la planta hacia la carrera 49D.
-function bloqueSofia(d,p,i){
- const {b,balcon,hueco,costado,puerta}=alzado(d,p)
- const x=i?0:-1.035,w=i?13.722:40.88,z=i?5.339:5.596,f=i?-5.325:-5.581
- const h=i?6.24:12.48
- b(x,h/2-1,0,w,h+2,z-f,i?marfil:0xf3ead9)
- if(!i)b(20.32,5.24,-3.358,2.002,14.48,4.47,marfil)
- b(x,h+.045,0,w+.404,.194,z-f+.512,cal)
- const n=i?1:3,L=w/n
- for(let k=0;k<n;k++){
-  const u=x+L*(k+.5-n/2)
-  d.tejado(u,h+.143,0,L-.025,.947,z-f+.714,k%2?teja:0xad563b)
-  puerta(u,z+.029,2.21,madera)
-  for(const s of [-1,1]){
-   const eje=u+s*2.924
-   for(let j=0;j<(i?2:4);j++){
-    const y=3.12*j
-    if(j)balcon(eje,y,z+.021,3.354,cal,false)
-    else hueco(eje,y+1.561,z+.022,2.274,1.442,oscuro,3,true)
-    hueco(u+s*5.437,y+1.59,z+.028,1.29,1.493,vidrio,2,!j)
-    b(eje,y+1.589,f-.031,2.235,1.478,.119,vidrio)
-    if(j&&s>0)hueco(u,y+1.489,z+.024,1.426,1.686,oscuro,3)
-    if(!j&&d.detalle)for(const k of [-1,1])d.viga(eje,2.816,z+.244,eje+k*1.376,2.45,z+.244,.057,ocre)
-   }
-   b(u+s*1.048,h/2,z+.145,.255,h,.473,arena)
-  }
- }
- for(const s of [-1,1])for(let j=0;j<(i?2:4);j++){
-  costado(x+s*(w*.5+.023),j*3.12+1.51,2.11,2.931,s)
-  costado(!i&&s>0?21.35:x+s*(w*.5+.023),j*3.12+1.51,-3.291,1.961,s)
- }
-}
-
-// Las tres entradas se retranquean sobre su propio terreno. Mantener el
+// Las dos entradas estimadas se retranquean sobre su propio terreno. Mantener el
 // límite de la caseta separado de las huellas de los apartamentos.
 const punto=([x,z,a],u,v)=>[x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v]
 function acceso(d,e,i,n,numero){
- const {b,hueco}=alzado(d,e),pintura=[arena,cal,marfil][i]
- const af=[0x4d685c,0x344a44,0x835434][i],fondo=[2.41,2.79,2.22][i]
+ const {b,hueco}=alzado(d,e),pintura=[arena,cal][i]
+ const af=[0x4d685c,0x344a44][i],fondo=[2.41,2.79][i]
  const base=cota(e[0],e[1])
  const y=(u,v)=>cota(...punto(e,u,v))-base
  const liston=(x,v,w,t)=>{
@@ -196,14 +183,12 @@ function acceso(d,e,i,n,numero){
   for(let k=0;k<=n;k++){
    const u=x+w*(k/n-.5)
    b(u,1.033,-.093,.045,2.032,.069,af)
-   if(i===2&&d.detalle)d.tronco(u,2.087,-.092,.042,.008,.144,af)
   }
  }
  for(const x of [-3.19,-1.675,3.112])b(x,1.016,-.033,.283,2.677,.475,pintura)
  // La garita y el paño de letras se componen por separado.
  b(4.66,1.019,-fondo/2,3.02,3.178,fondo,pintura)
  b(4.66,2.676,-fondo/2,3.519,.214,fondo+.6,cal)
- if(i===2)d.tejado(4.66,2.783,-fondo/2,3.71,.552,fondo+.67,teja)
  hueco(4.66,1.569,.027,2.408,1.244,oscuro,3)
  b(3.144,1.562,-1.272,.082,1.211,1.674,oscuro)
  liston(-5.519,-.096,4.448,pintura)
@@ -221,7 +206,7 @@ function acceso(d,e,i,n,numero){
  for(let j=0;j<11;j++){
   const u=-7.29+j*.356
   d.esfera(u,.599,.301,.242,.214,.315,j%2?0x416333:0x5b782d)
-  if(d.detalle)d.esfera(u+.056,.781,.462,.071,.069,.071,i===2?0xd5896b:0xf6ebcc)
+  if(d.detalle)d.esfera(u+.056,.781,.462,.071,.069,.071,0xf6ebcc)
  }
  // Tramos cortos de cerramiento apoyados a la cota local del final.
  for(const s of [-1,1]){
@@ -232,7 +217,7 @@ function acceso(d,e,i,n,numero){
   const n=ceil(total/(d.detalle?.174:.393))
   for(let j=0;j<=n;j++)b(x+s*total*j/n,1.04+t*j/n,-.1,.043,1.46,.065,metal)
  }
- d.adoquin(0,-3.19,5.83,8.22,i===2?0xb97b60:0xb79c80)
+ d.adoquin(0,-3.19,5.83,8.22,0xb79c80)
 }
 
 
@@ -242,8 +227,9 @@ const cercas=[
  [[[-9.23,-.11],[-9.45,-4.32],[-12.89,-4.38],[-12.49,-48.31],[9.22,-49.63],[9.235,-.11]]],
  [[[-9.23,-.11],[-20.814,-.086],[-28.162,-2.941],[-33.11,-8.71],[-42.7,-27.19]],
   [[9.235,-.11],[33.71,-.078],[32.183,-23.47]]],
- [[[-9.23,-.11],[-28.77,-.106],[-38.143,-3.32],[-45.03,-7.324],[-49.616,-12.283],[-55.762,-23.118]],
-  [[9.235,-.11],[18.021,-.103],[18.312,-21.454]]]
+ // Extremos del frente fotografiado, en las coordenadas de ejeSofia.
+ [[[-17.67,9.998],[-27.18,6.17],[-34.22,2.44],[-39,-2.34],[-45.56,-12.93]],
+  [[25.31,8.334],[29.06,7.19],[28.52,-14.15]]]
 ]
 function tramos(e,i){
  return cercas[i].flatMap(r=>r.slice(1).map((p,j)=>{
@@ -253,7 +239,7 @@ function tramos(e,i){
  }))
 }
 function cerrar(d,{x,z,u,v,a,l},i){
- const n=ceil(l/2.62),w=l/n,dx=(u-x)/n,dz=(v-z)/n,color=[verde,metal,madera][i]
+ const n=ceil(l/2.62),w=l/n,dx=(u-x)/n,dz=(v-z)/n,color=[verde,metal,cal][i]
  for(let k=0;k<n;k++){
   const X=x+dx*k,Z=z+dz*k,U=X+dx*.5,V=Z+dz*.5
   d.caja(U,.031,V,w+.019,.642,.19,a,marfil)
@@ -270,7 +256,7 @@ function visita(id,n,dir,fuente,alcance,residenciaPropia,plantas,edificio,entrad
  const [x,z]=punto(entrada,...vista)
  const [u,v]=punto(entrada,placa[0]?-2.169:-3.19,-.033)
  const perimetro=tramos(entrada,placa[0])
- const f=[2.41,2.79,2.22][placa[0]]
+ const f=[2.41,2.79][placa[0]]
  return {
   id:'villa-'+id,n,dir,fuente,alcance,residenciaPropia,
   x,z,a:atan2(u-x,z-v),elevacion:-.124,radio:116,
@@ -288,17 +274,18 @@ function visita(id,n,dir,fuente,alcance,residenciaPropia,plantas,edificio,entrad
  }
 }
 
+const costadosSofia=tramos(ejeSofia,2)
 export const alamedaCasas=[
  visita('alcatraces','Los Alcatraces','Calle 98A #49D-25',
-  'https://www.piazzainmobiliaria.com/apartamento-en-arriendo-en-barranquilla-en-villa-santos-483',
-  'Plantas y jardines descritos · Fachadas estimadas',814815364,alcatraces,alaAlcatraces,
+  'https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-villa-santos-barranquilla-3852884',
+  'Ventana interior y arbolado · cuatro niveles por cuerpo, frentes pendientes de foto',814815364,alcatraces,alaAlcatraces,
   [-3337.28,-1043.881,1.134],[-2.9,12.576],[1,'Los Alcatraces','49D-25'],
   [[-3367.2,-1027.6,8.76],[-3355.3,-1020.7,7.51],[-3332.12,-1058.01,6.461],[-3353.12,-1060.13,5.375,1]]),
- visita('sofia-98b','Villa Sofía','Calle 98B #49D-18',
-  'https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/09/res-0122-2010.pdf#page=2',
-  'Dirección y plantas · Fachadas estimadas',814815365,sofia,bloqueSofia,
-  [-3392.43,-1044.01,-2.036],[1.021,12.662],[2,'Villa Sofía','49D-18'],
-  [[-3380.61,-1064.1,5.46,1],[-3368.11,-1076.46,6.13],[-3397.75,-1028.246,4.571,1]]),
+ {...villaSofia,solidos:[...villaSofia.solidos,...costadosSofia.map(t=>t.limite)],
+  dibujar(d){
+   villaSofia.dibujar(d)
+   for(const t of costadosSofia)cerrar(d,t,2)
+  }},
  visita('bahamas','Unidad Residencial Bahamas','Acceso estimado por Carrera 49E',
   'https://www.openstreetmap.org/way/814815362',
   'Plantas del conjunto · Fachadas estimadas',814815362,bahamas,bloqueBahamas,

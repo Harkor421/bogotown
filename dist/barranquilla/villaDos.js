@@ -575,7 +575,7 @@ function mosaicoALB(g,w,h){
 }
 
 function terrazaALB(d,b){
- const y=36.31,teca=0x8e5d38
+ const y=36.31,teca=0x926951
  b(.8,y-.22,-10.25,10,.42,13,marfil)
  if(d.detalle)d.losa(.8,y,-10.25,10,13,mosaicoALB,true)
  else b(2.71,y+.01,-11.53,4.27,.056,6.6,0x528b9a)
@@ -621,20 +621,38 @@ function recepcionALB(d,b,rotulo){
  for(const u of [-2.345,3.473])b(u,2.061,-1.068,.31,3.38,4.04,marfil)
  d.cristalClaro(.58,2.085,1.004,5.59,3.26,.051,0x93bebe)
  for(const x of [-2.24,-.46,.59,1.64,3.4])b(x,2.066,1.045,.057,3.3,.086,metal)
- b(-1.04,1.023,-1.34,2.154,1.037,.66,0x452f22)
+ b(-1.04,1.023,-1.34,2.154,1.037,.66,0x493732)
+ b(-1.04,.599,-1.003,2.1,.052,.031,metal)
+ b(-1.04,1.501,-1.003,2.1,.027,.031,metal)
  b(-1.04,1.589,-1.34,2.274,.088,.724,marfil)
  if(!d.detalle)return
  for(const x of [.48,.69])b(x,1.632,1.115,.031,.484,.047,metal)
  d.bajoMarquesina(-.38,2.07,-2.975,3.79,3.27,.206,0xf3e8d2)
  rotulo(-1.08,2.805,-2.862,1.973,'Lanzerotti 2','#867c71')
- d.tronco(2.747,2.06,-.524,.308,.308,3.25,0x4b382e)
+ d.tronco(2.827,2.06,-.514,.277,.277,3.25,0x4b382e)
+ for(const y of [.71,1.34,2.08,2.82,3.48])d.tronco(2.827,y,-.514,.279,.279,.011,0xad9f92)
+ b(2.385,.667,-2.653,.997,.311,.536,marfil)
+ b(2.385,.853,-2.653,.806,.075,.367,0x637875)
+ for(let i=0;i<22;i++)b(2.718,1+i*.113,-2.893,.97,.108,.12+.017*sin(i*3),[0xa29075,0x958267,0x837663][i%3])
+ d.tronco(.16,.717,-2.44,.143,.097,.422,0xd1c5b3)
+ d.tronco(.16,1.483,-2.44,.027,.024,1.116,0x806441)
+ for(let i=0;i<12;i++)d.mata(.16,1.4+.061*i,-2.44,.5,i*2.4,0x526947)
  b(1.484,.801,-2.142,2.029,.501,.977,blanco)
  b(1.484,1.253,-2.51,2.048,.495,.259,blanco)
+ for(const u of [.83,1.479,2.119])b(u,1.079,-2.044,.626,.159,.807,0xfcfaf4)
+ for(const u of [.662,1.894])d.caja(u,1.326,-2.183,.401,.418,.214,-.19,u<1?0xc7bca9:0x817c75)
  b(2.109,.8,-1.404,.784,.506,.64,blanco)
  for(const x of [.705,1.612]){
   b(x,2.293,-2.822,.729,1.048,.133,0x564535)
   b(x,2.293,-2.732,.629,.952,.072,blanco)
-  for(let j=0;j<6;j++)b(x,1.958+j*.132,-2.676,.53,.132,.059,[0x973426,0xce6339,0xa7441e,0xed9b42][j%4])
+  d.panel(x,2.293,-2.689,0,.523,.788,'alb-arte-'+x,g=>{
+   g.fillStyle='#86391e';g.fillRect(0,0,1024,128)
+   const paleta=['#bf432a','#ffb24e','#ff791e','#84221e','#56333b','#215258']
+   for(let j=0;j<63;j++){
+    g.fillStyle=paleta[Math.floor(Math.abs(sin(x*j*3.71))*5.998)]
+    g.fillRect(461+409*sin(j*x*.67),61+61*cos(j*.72),81+101*sin(j),16+12*cos(j*.339))
+   }
+  })
  }
 }
 
@@ -652,17 +670,20 @@ function lanzerotti(d){
  rotulo(.63,4.17,2.462,6.39,'LANZEROTTI 2','#393733')
  gradas(.64,1.21,4.91,.52,4,marfil)
  terrazaALB(d,b)
- b(-.4,37.35,-19.7,5.3,3.62,5.4,ladrillo)
+ b(-.4,36.32,-2.02,4.844,2.55,3.008,marfil)
  for(const s of [-1,1]){
   const u=s<0?-2.65:4.55,v=s<0?-.77:-1.05
   const {b,ventana}=base(d,x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v,a+(s<0?.191:-.12))
   b(0,20.1,-12.68,7.08,31.44,23.32,ladrillo)
   b(0,1.21,-15.08,7.08,6.34,18.52,ladrillo)
   b(s*2.56,1.21,-3.43,1.96,6.34,4.82,ladrillo)
-  b(0,35.95,-12.03,7.46,.46,24.2,marfil)
+  // Los pies de las dos alas están a cotas diferentes en la pendiente.
+  // Las cubiertas se nivelan con el centro de la piscina.
+  const desnivel=cota(x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v)-cota(x,z)
+  b(0,35.982-desnivel,-12.03,7.46,.46,24.2,marfil)
   b(0,36.76,-.37,7.13,1.1,.11,azul)
   b(s*2.21,20.48,-.58,2.66,30.5,1.13,barro)
-  b(-s*3.3,19.62,-.57,.36,32.03,1.11,ladrillo)
+  b(-s*3.3,20.12,-.57,.36,31.03,1.11,ladrillo)
   // Balcón junto al vano de la alcoba. El último par de niveles aloja
   // las unidades dúplex y tiene retornos adicionales en las caras cortas.
   for(let i=0;i<8;i++){
@@ -719,9 +740,9 @@ export const villaDos=[
   alcance:'Vestíbulo y piscina según el proyecto de ALB · fachada estimada',
   perspectivas:[
    {vista:'terraza',nombre:'Piscina · proyecto ALB',origen:[-3761.31,-1031.87],
-    ojo:[-3763.28,37.9,-1038.42],rumbo:.927,inclinacion:.227},
+    ojo:[-3763.28,37.9,-1038.42],rumbo:1.043,inclinacion:.203},
    {vista:'recepcion',nombre:'Vestíbulo · proyecto ALB',origen:[-3761.31,-1031.87],
-    ojo:[-3761.49,2.106,-1031.256],rumbo:.39,inclinacion:.068}
+    ojo:[-3762.738,2.001,-1031.419],rumbo:.711,inclinacion:.035,campo:77}
   ]},
  ficha('soho-102','Soho 102','Calle 102 #49E-89',
   'https://cdn2.infocasas.com.uy/repo/img/698b61d41f14b_infocdn__142b4e42-da18-41fc-b7cd-fb6c3a87b947.jpeg',

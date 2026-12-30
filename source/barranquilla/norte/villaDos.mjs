@@ -120,6 +120,18 @@ for(const v of villaDos){
    const claro=cuerpos.find(o=>o.name==='Cristal claro')
    assert.ok(claro?.material.transparent&&!claro.material.depthWrite&&!claro.castShadow,id)
    assert.ok(v.perspectivas.some(t=>t.vista==='recepcion')&&v.perspectivas.some(t=>t.vista==='terraza'))
+   // Los dos tramos del lote difieren en 43 cm de cota. El agua y el
+   // cielo raso se deben ver completos pese a ese escalón del terreno.
+   const [u,w]=v.perspectivas[0].origen,l=cota(u,w),a=-.231
+   const local=(x,y,z)=>new Vector3(u+x*Math.cos(a)+z*Math.sin(a),l+y,w-x*Math.sin(a)+z*Math.cos(a))
+   const libre=(x,y,z,dy,h)=>{
+    const r=new Raycaster(local(x,y,z),new Vector3(0,dy,0),0,h)
+    return !r.intersectObjects(cuerpos,false).length
+   }
+   for(let x=1.02;x<4.8;x+=.42)for(let z=-14.43;z<-8.65;z+=.48)
+    assert.ok(libre(x,37,z,-1,.695),id+' · cubierta sobre la piscina '+[x,z])
+   for(let x=-1.9;x<2.3;x+=.27)for(let z=-2.2;z<.85;z+=.22)
+    assert.ok(libre(x,3.135,z,1,.555),id+' · viga en la recepción '+[x,z])
   }
   assert.ok(detalle?textos>0:!textos,id)
   if(id==='villa-quintas-bellavista'){

@@ -13,12 +13,12 @@ const lote=[[-4108.3,-1415.8],[-4102.1,-1429]]
 // la derecha al mirar desde la vivienda hacia la calle 107 y Alpha.
 function terraza(d,b){
  const y=patio
- b(-7.27,y-.08,5.18,12.61,.153,10.77,0xd2a28c)
+ b(-7.27,y-.058,5.18,12.61,.154,10.77,0xead5bf)
  if(d.detalle)d.planta('elisa-baldosas',-7.27,y,5.18,0,1,c=>{
-  const tonos=[0xa34435,0xb55942,0xae4939,0xa84d3a,0xb4664c,0xb74d38]
+  const tonos=[0xb85647,0xc46554,0xb45344,0xb85e4d,0xc27160,0xbf5c4f]
   const w=12.56/24,f=10.68/20
   for(let i=0;i<24;i++)for(let j=0;j<20;j++)
-   c((i-11.5)*w,.013,(j-9.5)*f,w-.014,.034,f-.014,tonos[(i*i+5*j+3*i*j)%6])
+   c((i-11.5)*w,.013,(j-9.5)*f,w-.017,.034,f-.017,tonos[(i*i+5*j+3*i*j)%6])
  })
  else b(-7.27,y+.012,5.18,12.56,.036,10.68,terracota)
  for(const [u,z,w,f] of [[-7.27,10.53,12.65,.208],[-1.032,5.16,.19,10.82],[-13.5,7.32,.187,6.41]]){
@@ -145,6 +145,6 @@ export const villa49Edificios=[{
  alcance:'Terraza de torre 2 según foto · acceso, fachadas y otra torre estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.228,radio:114,ocultar:lote,
  perspectivas:[{vista:'terraza',nombre:'Desde la terraza de Elisa',origen:[X,Z],
-  ojo:[-4106,patio+1.56,-1419.46],rumbo:Math.PI/2+1.03,inclinacion:.098}],
+  ojo:[-4106,patio+1.56,-1419.46],rumbo:Math.PI/2+1.03,inclinacion:.008}],
  pisosJuego:4,alturaJuego:12.69,dibujar:elisa
 }]

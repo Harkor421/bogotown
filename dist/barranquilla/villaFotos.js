@@ -43,14 +43,14 @@ function obra(d,x,z,a){
  }
  // Las medianeras se modulan por piso. De lejos quedan solo los vanos
  // frontales, la silueta y los retranqueos de cada torre.
- function laterales(u,v,w,f,p,t=3.04,b=5){
+ function laterales(u,v,w,f,p,t=3.04,b=5,traseras=true){
   for(let i=0;i<p;i++){
    const y=b+i*t+1.69
    for(const s of [-1,1]){
     c(u+s*w*.5,y,v-f*.28,.12,1.47,2.45,cristal)
     if(detalle)c(u+s*w*.5,y,v-f*.72,.12,1.65,3.42,i%4?cristal:sombra)
    }
-   if(detalle)for(const s of [-1,1])c(u+s*w*.28,y,v-f,w*.22,1.6,.12,cristal)
+   if(detalle&&traseras)for(const s of [-1,1])c(u+s*w*.28,y,v-f,w*.22,1.6,.12,cristal)
   }
  }
  function escalinata(u,v,w,h,n,huella=.35,t=caliza){
@@ -238,13 +238,77 @@ function alameda(d){
   }
  }
 }
+// Foto de la terraza de Elisa. El saliente central rompe la repetición
+// de los dos laterales. El remate y las bandas superiores unen los vanos.
+function contrafrenteRia(d,c){
+ const bronce=0x674639,pilar=0x785440,vidrio=0x44555b,
+  filo=0x968b7a,alba=0xdbcdb6
+ for(let i=0;i<15;i++){
+  const remate=i>=13
+  d.planta(remate?'ria-corona':'ria-patio',0,5.41+3*i,0,0,1,b=>{
+   for(const [x,z,w] of [[16.96,-20.2,5.165],[2.296,-24.09,5.265],[-12.04,-20.2,5.329]]){
+    b(x,1.39,z-.056,w+.423,2.781,.169,oscuro)
+    b(x,1.406,z-.149,w-.174,2.503,.077,vidrio)
+    b(x,.044,z-.637,w+.548,.223,1.362,filo)
+    b(x,.695,z-1.245,w+.127,.972,.071,remate?cristal:0x57666a)
+    if(!d.detalle)continue
+    b(x,1.216,z-1.259,w+.19,.067,.079,grafito)
+    for(const s of [-1,1]){
+     b(x+s*w*.172,1.382,z-.219,.084,2.515,.074,acero)
+     b(x+s*w*.167,.713,z-1.29,.044,1.024,.04,acero)
+     b(x+s*(w*.5+.058),.665,z-.693,.07,1.021,1.181,vidrio)
+     b(x+s*(w*.5+.192),1.495,z-.572,.237,3.002,1.212,bronce)
+    }
+   }
+   for(const [x,z] of [[11.495,-20.2],[-2.307,-24.09],[-17.251,-20.2]]){
+    b(x,1.531,z-.061,1.796,2.719,.168,bronce)
+    b(x,1.537,z-.147,1.461,2.367,.087,remate?cristal:sombra)
+    if(d.detalle){
+     b(x,1.534,z-.203,.084,2.359,.062,alba)
+     b(x,.305,z-.182,1.729,.095,.213,filo)
+    }
+   }
+   if(remate)for(const [x,z,w] of [[14.57,-20.2,13.69],[-.19,-24.09,15.697],[-14.777,-20.2,13.465]]){
+    b(x,2.818,z-.236,w,.373,.404,bronce)
+    b(x,1.481,z-.023,w-.19,2.839,.111,pilar)
+   }
+  })
+ }
+ // Las copas ocultan la base en la toma. La ventilación inferior y
+ // los diferentes grados de apertura de las cortinas son estimaciones.
+ d.planta('ria-zocalo',0,0,0,0,1,b=>{
+  for(const [x,z,w] of [[14.618,-20.2,13.191],[-.19,-22.465,15.147],[-14.741,-20.2,12.845]]){
+   b(x,2.109,z-.115,w,6.153,.236,filo)
+   b(x,5.32,z-.334,w+.295,.234,.699,alba)
+   for(const j of [-1,0,1]){
+    const u=x+j*w/3
+    b(u,3.505,z-.219,w*.297,1.757,.132,oscuro)
+    if(d.detalle)for(let k=0;k<8;k++)b(u,2.763+k*.211,z-.352,w*.298,.077,.18,acero)
+   }
+  }
+ })
+ if(d.detalle)for(const [j,x,z,t] of [[3,16.032,-20.2,alba],[11,3.207,-24.09,filo],[6,-12.927,-20.2,acero],[8,17.831,-20.2,filo],[12,-11.111,-20.2,alba]]){
+  c(x,6.826+j*3,z-.205,1.597,2.412,.029,t)
+ }
+ // Los montantes de ladrillo cubren los testeros del volumen central.
+ for(const [x,z,w,f] of [[-21.286,-20.22,.527,.641],[21.297,-20.22,.502,.64],[-7.99,-22.226,.516,4.245],[7.571,-22.226,.512,4.24]])
+  c(x,27.886,z,w,45.633,f,pilar)
+ c(-.19,50.516,-24.148,15.792,.424,.59,bronce)
+ c(-.423,52.102,-16.942,4.765,2.867,4.125,alba)
+ c(-.433,53.636,-16.942,4.87,.212,4.233,marfil)
+}
 function ria(d){
  for(const [x,z] of [[-4110.64,-1156.92],[-4071.13,-1135.59]]){
   const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,x,z,-.519)
   const arena=0xc49d7b,losa=0xe1d5c0
   cuerpo(0,-7.52,43.03,12.68,50.41,arena)
-  cuerpo(-.19,-20.17,15.66,3.92,51.42,arena)
-  laterales(0,-7.52,43.03,12.68,15,3,5.41)
+  // El acceso de servicio hace un quiebre bajo el saliente occidental.
+  // El primer nivel se retira 1,625 m. Arriba se mantiene la planta larga.
+  c(-.19,1.105,-21.318,15.66,8.61,2.295,arena)
+  c(-.19,28.415,-22.13,15.66,46.01,3.92,arena)
+  c(-.19,51.58,-22.13,15.74,.32,4,marfil)
+  laterales(0,-7.52,43.03,12.68,15,3,5.41,false)
+  contrafrenteRia(d,c)
   c(.88,26.3,-3.12,.64,49.18,3.72,0x7f7367)
   for(const s of [-1,1]){
    const u=.85+s*10.87,m=.85+s*3.58
@@ -391,9 +455,10 @@ export const villaFotos=[
  sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),
- sitio('la-ria','La Ría','Carrera 47 #102-170',
+ {...sitio('la-ria','La Ría','Carrera 47 #102-170',
   'https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg',
   [-4093,-1112,-.291],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141,[-4075,-1139]),
+  alcance:'Acceso y alzado posterior desde Elisa · repetición de torres y detalles a distancia estimados'},
  sitio('onix','Ónix 48','Carrera 48 #100-174',
   'https://staticw.s3.amazonaws.com/inmuebles/gr129054420190321105724.jpg',
   [-3846,-1023,-.35],[[-3831.9,-1046.8]],onix),
