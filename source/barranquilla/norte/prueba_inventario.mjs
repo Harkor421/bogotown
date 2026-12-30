@@ -38,6 +38,21 @@ for(const q of red.norte.values())for(const t of q.perspectivas||[]){
  assert.ok(Math.abs(t.inclinacion)<1.4&&(!t.campo||(t.campo>=30&&t.campo<=95)),id)
 }
 assert.ok(tomas.has('villa-petropolis / cubiertas')&&tomas.has('villa-elisa / terraza'))
+const torre19=red.norte.get('villa-tower19')
+assert.deepEqual(torre19.perspectivas.map(t=>t.vista),['fachada','portal'])
+// Proyectar los extremos de puerta y rótulo para las dos orientaciones.
+const portal19=torre19.perspectivas[1]
+for(const aspecto of [360/800,390/844,844/390,16/9]){
+ const t=portal19
+ const angulo=Math.max(t.campo+12*Math.max(0,1-aspecto),Math.min(105,360/Math.PI*Math.atan(t.encuadre/aspecto)))
+ const [x,y,z]=t.ojo,dx=x-t.origen[0],dz=z-t.origen[1],a=-t.rumbo
+ const u=dx*Math.cos(a)-dz*Math.sin(a),v=dx*Math.sin(a)+dz*Math.cos(a)
+ const limite=Math.tan(angulo*Math.PI/360)*aspecto
+ for(const [px,py,pz] of [[.671,3.32,7.43],[1.61,.584,7.32],[8.78,2.18,7.75],[1.61,4.02,7.34]]){
+  const prof=(v-pz)*Math.cos(t.inclinacion)-(py-y)*Math.sin(t.inclinacion)
+  assert.ok(prof>0&&Math.abs(px-u)/prof<limite,'Portal de Tower 19 · ancho '+aspecto)
+ }
+}
 const plantas=inventarioNorte(red,true)
 const indicios=indiciosNorte(red,plantas)
 const casas=plantas.map(({huella,...q})=>q)

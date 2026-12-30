@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-tower19':1,'villa-106-balcon':1,'villa-106-ventanales':1,'villa-106-vitrina':1,
  'riomar-dazareth':1,'riomar-bernny':0,'riomar-samoa-2':1,
  'villa-49d-tejas':1,'villa-49d-vertientes':1,'villa-49d-85':1,'villa-49c-crema':1,'villa-49c-reja':1,
  'villa-49d-hastial':1,'villa-49d-patio':1,'riomar-azure':1,'riomar-casa-57-35':1,

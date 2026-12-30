@@ -567,7 +567,12 @@ async function iniciar(){
   if(mostrar||campoAviso||campoToma){
    const base=59+13*acotar((1-cam.aspect)*2.4,0,1)
    const cerca=mostrar?acotar(2-cercaDe(p,edificio.acceso),0,1):0
-   const campo=campoToma?campoToma+12*acotar(1-cam.aspect,0,1):mostrar?base+cerca*(acotar(360/PI*Math.atan(edificio.encuadre/cam.aspect),base,111)-base):base
+   // Una toma fija puede reservar el ancho de la placa y del acceso
+   // contiguo al girar el teléfono. El ángulo habitual se restaura al salir.
+   const marco=campoToma&&edificio.toma.encuadre
+   const campo=campoToma
+    ?max(campoToma+12*acotar(1-cam.aspect,0,1),marco?min(105,360/PI*Math.atan(marco/cam.aspect)):0)
+    :mostrar?base+cerca*(acotar(360/PI*Math.atan(edificio.encuadre/cam.aspect),base,111)-base):base
    if(campo!==cam.fov&&panelFotos.hidden&&!sitio){cam.fov=campo;cam.updateProjectionMatrix()}
    campoAviso=!!(mostrar||campoToma)
   }
