@@ -232,6 +232,13 @@ export function prepararSectores(red,datos){
       const lado=dx*cos(e.a)-dz*sin(e.a),fondo=dx*sin(e.a)+dz*cos(e.a)
       if(lado>11.43&&lado<12.32&&fondo>=0&&fondo<8.7)continue
      }
+     // La fachada de la 49C entre Mykonos y Skorpio tiene cerramiento
+     // propio de extremo a extremo. Se conserva el límite privado ya
+     // registrado, incluidas las otras tres caras de cada lote.
+     if(osm===1002707837||osm===1002707838){
+      const frente=.903*(f+1041.2)-.429*(m+3559)
+      if(Math.abs(frente)<.42&&Math.abs(u)>Math.abs(v))continue
+     }
      // El acceso de Bijao cruza la esquina en diagonal.
      if(osm===1002707834&&(m+3608.8)*-.889+(f+1348.3)*-.457>10.9)continue
      const tramo=frentesDobles.get(osm)

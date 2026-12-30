@@ -11,13 +11,73 @@ const blanco=0xf5f6f5,hueso=0xe3e6e1,sal=0xc9d0cf,gris=0x999e9f,
  cristal=0x568b8d,vidrio=0x497279,verde=0x478c8e,tinta=0x364e56
 const terraza=5.19,azotea=39.3
 
+// El piso que mira a los dos patios interrumpe el molde opaco para
+// dejar la corredera abierta y una sala con salida al balcón.
+function sala49C(d,b,u,v,k){
+ const y=terraza+8*3.05
+ const cristal=(x,h,z,w,l,t)=>d.cristalClaro(u+z,y+h,v-x*k,w*k,l,.036,t,PI/2)
+ const aluminioClaro=0xc7cece,rodapie=0xbbb8ac
+ const c=(x,h,z,w,l,f,t)=>b(x,y+h,z,w,l,f,t)
+ // El cuerpo común vuelve por debajo de la losa, sobre el cielo raso,
+ // a la derecha del salón y detrás de la puerta azul.
+ b(0,(5.032+y)*.5,-6.036,22.837,y-5.032,8.152,blanco)
+ b(0,(y+3.05+39.3)*.5,-6.036,22.837,39.3-y-3.05,8.152,blanco)
+ c(4.198,1.525,-6.036,14.443,3.05,8.152,blanco)
+ c(-7.216,1.525,-2.926,8.403,3.05,1.932,hueso)
+ c(-7.35,.058,-7.922,8.431,.129,8.104,hueso)
+ c(-7.35,2.982,-7.922,8.431,.151,8.104,blanco)
+ c(-7.325,.149,-7.913,8.418,.055,8.083,0xdad6cb)
+ c(-11.405,1.519,-7.87,.238,3.046,8.027,blanco)
+ c(-7.811,1.526,-11.039,.343,3.048,1.846,blanco)
+ c(-3.634,1.518,-11.043,1.171,3.044,1.864,blanco)
+ // El antepecho y el dintel de la ventana no se prolongan por el vano.
+ c(-9.609,.291,-11.829,3.523,.248,.206,hueso)
+ c(-9.609,2.807,-11.829,3.523,.238,.206,hueso)
+ for(let j=0;j<5;j++)c(-11.255+j*.828,1.551,-11.814,.058,2.37,.081,aluminio)
+ c(-9.602,1.238,-11.804,3.373,.091,.088,aluminio)
+ cristal(-9.606,1.546,-11.813,3.247,2.33,0xb9dce5)
+ // Baranda continua y puertas correderas de dos hojas.
+ c(-5.923,.322,-11.879,3.424,.298,.183,hueso)
+ c(-5.927,1.275,-11.889,3.467,.064,.097,aluminio)
+ c(-5.907,.844,-11.872,.049,.878,.061,aluminio)
+ cristal(-5.92,.846,-11.894,3.421,.824,0x67a0a2)
+ c(-5.903,2.848,-10.131,3.582,.178,.237,hueso)
+ for(const h of [.188,2.747])c(-5.923,h,-10.082,3.417,.057,.102,aluminio)
+ for(const j of [0,1])for(const s of [-1,1])c(-5.105+s*.818,1.46,-10.075-.072*j,.06,2.547,.057,aluminio)
+ cristal(-5.101,1.457,-10.072,1.572,2.518,0x78afae)
+ if(!d.detalle)return
+ // La galería tiene porcelanato claro. El paño principal da a −X
+ // en el sistema de la torre. El tabique perpendicular no tiene vano.
+ d.superficie(u-7.861,y+.181,v+7.17*k,'Piso de galería',T=>({
+  geometria:new T.PlaneGeometry(7.801,8.064*k).rotateX(-PI/2),
+  vanosEsquina:[[7.801,8.064*k],[.782,.234,3.878,2.526],[0,0,0,0]]
+ }))
+ // En la pared lateral se ve la toma junto al zócalo.
+ c(-4.211,.592,-10.719,.039,.112,.147,sal)
+ for(const r of [-1,1])c(-4.237,.592,-10.719+.029*r,.022,.048,.016,acero)
+ for(const x of [-7.524,-4.372])c(x,2.775,-10.018,.096,.095,.153,grafito)
+ c(-5.898,1.179,-9.999,.042,.266,.056,acero)
+ c(-11.272,.241,-7.914,.044,.134,7.945,rodapie)
+ c(-3.053,.241,-6.993,.069,.13,5.975,rodapie)
+ c(-7.162,.239,-3.913,8.21,.137,.054,rodapie)
+ c(-7.294,2.797,-9.615,8.18,.234,.293,blanco)
+ // Puerta azul, banquito y equipo mural de la galería.
+ c(-3.103,1.341,-5.126,.19,2.347,1.074,0x486578)
+ for(let j=0;j<16;j++)c(-3.206,.331+j*.137,-5.127,.027,.018,.972,0x385869)
+ c(-3.217,1.285,-5.54,.073,.046,.091,aluminioClaro)
+ c(-3.632,.535,-5.965,.365,.077,.355,0x232c34)
+ for(const s of [-1,1])for(const t of [-1,1])c(-3.632+s*.142,.353,-5.965+t*.141,.041,.36,.043,0x242b31)
+ c(-11.154,2.421,-8.462,.308,.343,1.034,hueso)
+ c(-11.004,2.327,-8.462,.052,.064,.923,acero)
+}
+
 // Dos alas con un vacío central en los costados. Los testeros dan
 // a la calle 100 y las fachadas más abiertas miran hacia la 48.
 function torre(d,c,u,v,escala){
  function b(x,y,z,w,h,f,t){
   c(u+z,y,v-x*escala,w*escala,h,f,t,PI/2)
  }
- for(let i=0;i<11;i++)d.planta('sunset-'+i%3,u,terraza+i*3.05,v,PI/2,escala,b=>{
+ for(let i=0;i<11;i++)d.planta(u&&i===8?'sunset-corrediza':'sunset-'+i%3,u,terraza+i*3.05,v,PI/2,escala,b=>{
   const y=0
   for(const s of [-1,1]){
    // Las esquinas conservan el retorno de la baranda turquesa.
@@ -28,6 +88,10 @@ function torre(d,c,u,v,escala){
     b(r*1.498,y+.107,s*11.001,2.974,.273,1.902,blanco)
     b(r*1.507,y+.723,s*11.914,2.738,.922,.075,verde)
     b(r*2.937,y+1.509,s*11.023,.262,3.048,1.81,blanco)
+    if(u&&i===8&&s<0&&r<0){
+     if(d.detalle)b(-1.502,y+1.234,-11.967,2.809,.057,.055,aluminio)
+     continue
+    }
     b(r*4.578,y+1.508,s*10.998,3.078,3.045,1.808,blanco)
     b(r*4.543,y+1.579,s*11.94,2.719,2.286,.09,tono)
     b(r*8.549,y+1.428,s*10.17,4.555,2.492,.134,tono)
@@ -53,7 +117,8 @@ function torre(d,c,u,v,escala){
  })
  b(.054,21.869,0,6.594,33.63,4.942,gris)
  for(const s of [-1,1]){
-  b(0,22.166,s*6.036,22.837,34.268,8.152,blanco)
+  if(u&&s<0)sala49C(d,b,u,v,escala)
+  else b(0,22.166,s*6.036,22.837,34.268,8.152,blanco)
   for(let i=9;i<11;i++)b(0,terraza+i*3.05+.223,s*11.421,23.491,.457,1.281,blanco)
   // Ventanas de las escaleras que se ven en el retranqueo lateral.
   for(let i=0;i<11;i++){
@@ -387,16 +452,22 @@ function tejadillo(d){
  d.orientar()
 }
 
+// Cámaras sobre la misma losa del piso modelado, en el segundo bloque.
+const [bx,bz]=punto(18.764,-18.377),[sx,sz]=punto(23.296,-15.465)
 const [ix,iz]=punto(13.27,3.07),[wx,wz]=punto(8.23,10.541)
 export const villa48Norte=[{
  vistasPorHuella:{751540778:'villa-sunset-48'},
  id:'villa-sunset-100',n:'Sunset 100',dir:'Calle 100 #48-34',
  fuente:'https://www.360agenciainmobiliaria.com/propiedad/venta-apartamento-sunset-100-barranquilla--313',
- alcance:'Dos torres, sala de espera y piscinas · dimensiones y caras traseras estimadas',
+ alcance:'Dos torres, vestíbulo, sala con balcón y piscinas · cotas y distribución estimadas',
  perspectivas:[{vista:'salon',nombre:'Sala de espera de la torre 1',origen:[X,Z],ojo:[ix,2.042,iz],
   rumbo:-2.345-A,inclinacion:.026,campo:49,encuadre:.791},
   {vista:'ventanal',nombre:'Vista de la calle 100 desde la sala',origen:[X,Z],ojo:[wx,2.238,wz],
-  rumbo:-3.118-A,inclinacion:.041,campo:30,encuadre:.432}],
+  rumbo:-3.118-A,inclinacion:.041,campo:30,encuadre:.432},
+  {vista:'balcon-49c',nombre:'Mykonos y Skorpio desde el balcón',origen:[X,Z],ojo:[bx,31.48,bz],
+   rumbo:.8216,inclinacion:-.0638,campo:62.574,encuadre:.657},
+  {vista:'sala-49c',nombre:'Sala con vista a las dos torres',origen:[X,Z],ojo:[sx,31.237,sz],
+   rumbo:1.064,inclinacion:.074,campo:68,encuadre:.79}],
  ocultar:[[X,Z],[-3610.8,-978.8]],x,z,a:atan2(u-x,z-v),radio:132,elevacion:-.335,
  alto:5.21,solidos:[
   planta(14.814,-.392,52.803,24.858),planta(14.62,12.913,7.26,1.88),

@@ -165,3 +165,42 @@ console.log('Instancias cercanas',total)
  assert.ok(rms<17,'Skorpio · desajuste de '+rms+' px')
  console.log('Skorpio · frente en la 49C',rms,'px')
 }
+
+// Las aberturas de la 49C forman dos pares de tamaño distinto. Las marcas
+// provienen del anuncio AABQ126, visto desde la segunda torre de Sunset 100.
+{
+ const origen=red.norte.get('villa-sunset-100')
+ const vista=origen.perspectivas.find(v=>v.vista==='balcon-49c')
+ const [x,h,z]=vista.ojo
+ const cam=new PerspectiveCamera(vista.campo,1000/563,.1,160)
+ cam.position.set(x,h+cota(...vista.origen),z)
+ cam.rotation.set(-vista.inclinacion,-vista.rumbo,0,'YXZ')
+ cam.updateMatrixWorld()
+ const C=Math.cos(-.444),S=Math.sin(-.444)
+ const torres=[
+  ['villa-mykonos',-3574.2,-1080.6,12.24,32.173,9.545,[[206,314],[370,309]],[-6.324,4.241,20.116,12.202,3.987]],
+  ['villa-skorpio',-3523.22,-1044.82,12.54,36.542,.084,[[548,249],[654,249]],[19.54,2.931,10.637,5.132,4.128]]
+ ]
+ for(const [id,X,Z,a,b,t,puntos,[u,y,v,w,l]] of torres){
+  const Y=cota(X,Z),pos=(u,y,v)=>new Vector3(X+C*u+S*v,Y+y,Z-S*u+C*v)
+  const errores=puntos.map(([px,py],i)=>{
+   const p=pos(i?a:-a,b,t).project(cam)
+   return Math.hypot(500+500*p.x-px,281.5-281.5*p.y-py)
+  })
+  const q=red.norte.get(id),mallas=[]
+  for(let i=Math.floor((X-55)/256);i<=Math.floor((X+55)/256);i++)
+  for(let j=Math.floor((Z-55)/256);j<=Math.floor((Z+55)/256);j++){
+   const d=tallerUrbano(i,j,true)
+   q.dibujar(d)
+   mallas.push(...d.terminar().children.filter(obj=>obj.isInstancedMesh))
+  }
+  const dir=new Vector3(0,-1,0)
+  for(let i=0;i<12;i++)for(let j=0;j<6;j++){
+   const o=pos(u+(i-5.5)*w/12,y+36,v+(j-2.5)*l/6)
+   const hit=new Raycaster(o,dir,.1,42).intersectObjects(mallas,false)[0]
+   assert.ok(hit&&Math.abs(hit.point.y-(Y+y+.047))<.009,id+' · cubierta sobre el agua')
+  }
+  console.log(id,'· 72 puntos de piscina, error de los círculos',errores)
+  assert.ok(Math.max(...errores)<17,id+' · contraste desde el balcón')
+ }
+}

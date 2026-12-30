@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 49 | 140 | 124 | 2 | 14 | 72 | 0 | 32 |
+| Villa Santos | 50 | 140 | 123 | 2 | 14 | 72 | 0 | 32 |
 | Riomar | 18 | 13 | 66 | 1 | 0 | 0 | 5 | 8 |
 | Altos De Riomar | 19 | 32 | 47 | 6 | 0 | 34 | 0 | 6 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 92 | 368 | 247 | 9 | 14 | 106 | 5 | 51 |
+| Total | 93 | 368 | 246 | 9 | 14 | 106 | 5 | 51 |
 
-716 huellas tienen alguna referencia visual del sitio o del conjunto, con 543 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
+716 huellas tienen alguna referencia visual del sitio o del conjunto, con 547 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
 
-[Revisar 1911 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1910 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 850 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -355,7 +355,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-melilla | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-monte-cassino | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-mykonos | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-mykonos | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-neptuno | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-obra-49d | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-onix | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

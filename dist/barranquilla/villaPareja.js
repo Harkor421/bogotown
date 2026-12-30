@@ -9,6 +9,55 @@ const punto=(u,v)=>[X+cos(A)*u+sin(A)*v,Z-sin(A)*u+cos(A)*v]
 const frente=0xf0f1ef,hueso=0xe3e6e3,humo=0xc7cdd0,vidrio=0x50666f,
  baranda=0x587d7d,sombra=0x354652,metal=0x889698,aluminio=0xdde0dc
 
+// Elementos que se ven separados en la foto del balcón de Sunset.
+// En cada predio las alturas se expresan respecto al origen de su torre.
+export function vaso49C(d,x,y,z,w,l){
+ d.caja(x,y-.091,z,w+.398,.177,l+.398,0,0xe6d5b6)
+ d.caja(x,y+.016,z,w,.062,l,0,0x2086ab)
+ d.losa(x,y+.053,z,w,l,(g,a,b)=>{
+  const f=g.createLinearGradient(0,0,0,b)
+  f.addColorStop(0,'#307f9e');f.addColorStop(.47,'#5fc5d6');f.addColorStop(1,'#348eac')
+  g.fillStyle=f;g.fillRect(0,0,a,b)
+  g.lineWidth=2;g.strokeStyle='rgba(208,246,255,.36)'
+  for(let i=0;i<241;i++){
+   const u=a*(.5+.496*cos(i*1.717)),v=b*(.5+.472*sin(i*2.398))
+   g.beginPath();g.moveTo(u,v);g.quadraticCurveTo(u+16,v+5,u+32,v-2);g.stroke()
+  }
+ },true)
+ for(const s of [-1,1]){
+  d.caja(x+s*(w+.21)/2,y+.063,z,.212,.133,l+.412,0,frente)
+  d.caja(x,y+.061,z+s*(l+.21)/2,w,.137,.212,0,frente)
+ }
+}
+
+// Una cubierta por cada fila. Se conservan los vanos libres del parqueadero.
+// Los coches son siluetas de contexto, sin identificar vehículos concretos.
+export function cubierta49C(d,x,y,z,n,coches){
+ const paso=2.687
+ for(let j=0;j<n;j++){
+  const u=x+(j-(n-1)*.5)*paso
+  d.planta('cubierta-49c',u,y,z,0,1,b=>{
+   b(0,2.581,0,paso+.005,.132,4.827,frente)
+   b(0,2.463,1.982,paso+.005,.129,.104,metal)
+   b(0,2.463,-1.982,paso+.005,.129,.104,metal)
+   b(1.302,1.254,-1.921,.079,2.525,.078,metal)
+   if(d.detalle)b(1.306,.012,.633,.052,.021,4.512,frente)
+  })
+  if(!d.detalle||!coches.includes(j))continue
+  d.planta('estacion-49c-'+j%2,u,y,z+.374,0,1,b=>{
+   const c=j%2?0x898d91:0xd8dbdc
+   b(0,.534,0,1.756,.719,4.091,c)
+   b(0,1.144,-.161,1.628,.514,2.206,0x374049)
+   b(0,1.406,-.183,1.621,.095,2.047,c)
+   for(const s of [-1,1]){
+    b(s*.631,.688,2.059,.429,.131,.049,0xefe9d8)
+    for(const t of [-1,1])b(s*.761,.227,t*1.247,.302,.417,.553,0x26272b)
+   }
+  })
+ }
+ d.caja(x-paso*n*.5+.042,y+1.254,z-1.921,.079,2.525,.078,0,metal)
+}
+
 function mykonos(d){
  d.orientar(X,Z,A)
  const b=(x,y,z,w,h,l,c,a=0)=>d.caja(x,y,z,w,h,l,a,c)
@@ -50,6 +99,7 @@ function mykonos(d){
    d.viga(x+r*cos(a),y+r*sin(a),t*9.545,x+r*cos(c),y+r*sin(c),t*9.545,d.detalle?.074:.122,aluminio)
   }
   b(x,y,t*8.561,.099,3.935,.076,aluminio)
+  if(t>0)b(x,y,9.514,4.43,1.123,.153,humo)
   b(x,y,t*8.558,3.942,.101,.059,aluminio)
  }
  function terraza(x,y,t,k){
@@ -63,8 +113,8 @@ function mykonos(d){
   b(x,y+2.723,t*8.112,5.492,.301,.217,hueso)
   b(x,y+2.893,t*8.755,.218,.051,.218,metal)
  }
- // La vista documentada es la cara a la carrera 49D (t = −1).
- // En la cara de acceso se prolonga el ritmo de los vanos como aproximación.
+ // Hay una referencia para cada cara. En la 49C (t = +1) los
+ // paños horizontales ocupan casi todo el ancho bajo los círculos.
  for(const t of [-1,1]){
   b(0,19.376,t*8.828,1.886,30.448,1.698,hueso)
   b(0,34.51,t*8.802,49.365,.365,1.674,frente)
@@ -75,7 +125,8 @@ function mykonos(d){
    b(u,34.212,t*8.771,4.495,.234,1.528,humo)
    for(let k=0;k<8;k++){
     const y=5.943+3*k
-    b(u,y,t*9.551,1.808,1.188,.084,vidrio)
+    b(u,y,t*9.551,t>0?4.126:1.808,1.188,.084,vidrio)
+    if(t>0&&d.detalle)for(const a of [-1,1])b(u+a*1.073,y,9.614,.041,1.216,.058,aluminio)
     if(d.detalle)b(u,y,t*9.619,.05,1.218,.059,aluminio)
    }
    for(const a of [-1,1]){
@@ -108,38 +159,76 @@ function mykonos(d){
   b(x,muro+1.603,z,3.09,.119,.422,humo)
   b(x+1.393,muro+.514,z,.22,2.356,.454,hueso)
  }
- // El portal de la 49C usa la placa del registro. Su diseño es provisional.
- b(0,.306,8.745,48.855,7.955,1.504,hueso)
+ // Lado 49C. La terraza se eleva sobre el sótano. El muro lateral
+ // absorbe el desnivel sin inclinar ni la lámina ni los automóviles.
+ const piso=4.161
+ b(0,1.559,8.745,48.855,5.311,1.504,hueso)
  for(let i=-4;i<=4;i++){
   const x=5.386*i
   b(x,2.557,9.527,4.998,3.153,.153,vidrio)
   for(const j of [-1,0,1])b(x+j*1.23,2.571,9.63,.067,3.165,.059,aluminio)
-  const y=rasante(x,9.923)
-  b(x,y-.406,9.69,5.411,2.806,.399,hueso)
  }
- b(-3.393,3.609,11.683,8.892,.471,4.581,frente)
- b(-3.388,3.329,11.531,8.24,.12,4.106,humo)
- for(const j of [-1,1])b(-3.39+j*3.864,1.389,13.44,.413,4.296,.418,frente)
- d.adoquin(-3.383,18.407,6.892,16.913,0xccc5bb)
- d.adoquin(-16.93,19.517,6.335,19.514,0xbbbab1)
- for(let j=0;j<15;j++){
-  const x=-26.88+j*3.824,z=27.55,y=rasante(x,z)
-  if(x< -21||x> -13&&x< -7||x>1){
-   b(x,y+.139,z,3.841,1.611,.46,hueso)
-   b(x,y+.995,z,3.855,.108,.595,frente)
-   if(d.detalle)d.perfiles(x,y+1.535,z,3.633,.994,.055,22,false,metal)
-   b(x,y+2.065,z,3.844,.065,.085,metal)
-   b(x,y+.106,z+.644,3.826,.613,.762,0x697947)
+ b(.809,.518,17.122,54.526,7.106,14.972,hueso)
+ b(.809,piso-.053,17.122,54.535,.106,14.981,0xc2b7a7)
+ b(-11.492,piso+.031,16.658,29.926,.072,14.025,0xe4d7bd)
+ // Mykonos, vaso 1002707835. A la derecha hay una fila cubierta y,
+ // entre la torre y la medianera, una zona verde con juegos.
+ vaso49C(d,-6.324,piso+.08,20.116,12.202,3.987)
+ for(let i=0;i<4;i++)d.planta('tumbona-mykonos',-10.728+i*2.092,piso+.079,15.912,0,1,b=>{
+  b(0,.213,0,.717,.198,1.986,0x9d8669)
+  b(0,.374,-.668,.72,.26,.718,0x81715b)
+ })
+ cubierta49C(d,15.176,piso,13.234,7,[0,1,4,5,6])
+ b(27.348,1.925,10.672,3.186,4.365,19.361,hueso)
+ b(27.35,piso+.039,10.672,3.107,.114,19.366,0x76935d)
+ for(const z of [8.752,9.938])for(const x of [26.485,27.687])b(x,piso+.97,z,.087,1.915,.087,metal)
+ b(27.086,piso+1.933,9.345,1.611,.26,1.561,0xd96b4f)
+ b(27.086,piso+.913,9.345,1.356,.144,1.34,0xeea844)
+ for(let i=-2;i<=2;i++)d.viga(27.086+.196*i,piso+.873,9.911,27.086+.196*i,piso+.182,11.587,.153,0xf5b638)
+ // Caseta central de cubierta plana, escalones de la acera y dos
+ // marquesinas con franjas de sombra en el borde del cerramiento.
+ b(3.798,2.221,23.397,7.173,5.871,9.985,hueso)
+ b(4.03,5.313,23.482,7.956,.397,10.634,frente)
+ b(4.027,5.561,23.484,7.809,.113,10.424,0xbdb7a7)
+ b(3.751,2.442,28.416,6.548,3.35,.141,sombra)
+ for(let i=-2;i<=2;i++)b(3.751+i*1.245,2.498,28.507,.089,3.313,.077,metal)
+ for(let i=0;i<5;i++)b(3.582,.842-i*.091,28.511+i*.312,4.624,.513+i*.036,.323,0xb7a998)
+ for(const [x,w] of [[-11.753,22.231],[15.235,15.249]]){
+  b(x,3.927,25.923,w,.209,2.828,frente)
+  if(d.detalle)for(let i=0;i<w/.617-1;i++)b(x-w*.5+.453+.617*i,4.071,25.973,.106,.144,2.717,humo)
+ }
+ // La línea de verja une los dos vértices frontales de la parcela
+ // 1002707837. Los paneles cortos se adaptan a la pendiente.
+ const borde=x=>29.36-(x+28.89)*.31/59.54
+ function reja(l,r){
+  const n=Math.ceil((r-l)/3.2),w=(r-l)/n
+  for(let j=0;j<n;j++){
+   const x=l+w*(j+.5),z=borde(x),y=rasante(x,z)
+   b(x,y+.084,z-.241,w+.005,1.31,.458,hueso)
+   b(x,y+.738,z-.231,w+.01,.089,.522,frente)
+   if(d.detalle)d.verja(x,y+1.346,z-.214,w,1.122,.053,0,metal)
+   b(x,y+1.93,z-.214,w,.068,.088,metal)
+   b(x,y+.219,z+.297,w-.02,.648,.587,0x5d783d)
   }
  }
- const z=27.625,piso=rasante(4.016,z)
- b(4.016,piso+.741,z,6.651,3.802,.837,humo)
- b(4.016,piso+1.583,z+.455,6.255,1.538,.159,0x435057)
- d.panel(4.016,piso+1.842,z+.56,0,5.393,.691,'nombre-mykonos',g=>{
+ reja(-28.89,-.536)
+ reja(6.999,16.99)
+ reja(22.729,30.65)
+ b(19.858,2.866,borde(19.858)-.183,5.802,2.584,.134,aluminio)
+ for(let i=0;i<7;i++)b(19.858,2.043+i*.308,borde(19.858)-.11,5.802,.074,.076,humo)
+ for(const x of [-1.753,1.114,6.445,16.883,22.951]){
+  const z=borde(x)-1.782
+  d.orientar(...punto(x,z),A);d.arbol(0,0,x<2?4.667:3.916,'palma')
+ }
+ d.orientar(X,Z,A)
+ const z=borde(9.63)-.474,p=rasante(9.63,z)
+ b(9.63,p+.841,z,5.242,3.373,.79,humo)
+ b(9.63,p+1.502,z+.424,4.936,1.612,.091,0x435057)
+ d.panel(9.63,p+1.809,z+.487,0,4.571,.604,'nombre-mykonos',g=>{
   g.textAlign='center';g.textBaseline='middle';g.font='500 98px system-ui'
   g.fillStyle='#f6f5ed';g.fillText('M Y K O N O S',512,64,982)
  })
- d.panel(4.016,piso+1.138,z+.566,0,3.308,.419,'placa-mykonos',g=>{
+ d.panel(9.63,p+1.147,z+.487,0,2.58,.36,'placa-mykonos',g=>{
   g.textAlign='center';g.textBaseline='middle';g.font='bold 88px system-ui'
   g.fillStyle='#f6f5ed';g.fillText('99-106',512,64)
  })
@@ -153,8 +242,8 @@ function camara(u,v,p,q,elevacion){
 }
 export const villaPareja=[
  {id:'villa-mykonos',n:'Mykonos',dir:'Carrera 49C #99-106',fuente,
-  alcance:'Vista documentada de la carrera 49D · acceso de la 49C aproximado',
-  ...camara(-6.562,41.613,2.419,19.85,-.285),radio:154,
+  alcance:'Dos alzados, piscina y parqueadero desde Sunset 100 · rótulo y alturas estimados',
+  ...camara(3.747,43.416,6.339,20.292,-.28),radio:154,
   ocultar:[[X,Z]],residenciaPropia:1002707837,pisosJuego:11,alturaJuego:37.34,
   edificio:{x:X,z:Z,h:37.34,ancho:49.2,encuadre:.557,nombre:'Mykonos'},
   dibujar:mykonos},
