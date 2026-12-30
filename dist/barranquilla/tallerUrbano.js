@@ -1,6 +1,6 @@
 import {medirAleros} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
+import {acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
@@ -9,7 +9,7 @@ const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
 // Setos recortados del separador. Se comparte el material e iluminan las
 // hojas hacia la copa, con variación por planta de la misma especie.
-const vidrioClaro=new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false})
+const vidrioClaro=acabadoTransparente(new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false}))
 const seto=new T.MeshLambertMaterial()
 seto.customProgramCacheKey=()=>'hoja-bulevar'
 seto.onBeforeCompile=s=>{

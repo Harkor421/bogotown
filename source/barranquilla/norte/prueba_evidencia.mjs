@@ -91,3 +91,11 @@ for(const [modelo,ids] of [['villa-santoral',[675053652,675053653,675053654,6750
   assert.ok(ref.fotos.some(([,url])=>url.includes('ghl_collection_hotel_barranquilla_cover')))
  }
 }
+
+for(const id of ['villa-salon-108','riomar-sol-64b']){
+ const q={modelo:id,ref:modelos[id]}
+ assert.ok(admite(q,'interior')&&admite(q,'sinFrente')&&admite(q,'fotos'))
+ assert.ok(!admite(q,'frente'))
+}
+assert.ok(admite({},'sinFrente'))
+assert.ok(!admite({modelo:'villa-latitud',ref:modelos['villa-latitud']},'sinFrente'))

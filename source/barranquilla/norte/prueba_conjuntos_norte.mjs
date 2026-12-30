@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-andrea':1,'riomar-tejas-156':1,'riomar-tejas-164':1,'riomar-tejas-180':1,'riomar-tejas-26':1,'villa-salon-108':1,'villa-cubiertas-108':3,
  'villa-latitud':1,'villa-esquina-101c':1,'villa-yerli':2,'villa-101b-balcon':1,
  'villa-delfoz':1,'villa-balcones-108':1,'villa-baja-109':1,
  'villa-teja-107':1,

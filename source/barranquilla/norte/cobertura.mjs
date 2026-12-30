@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {evidencia,admite} from '../../../dist/barranquilla/evidenciaNorte.js'
 import {vanosInventario} from '../../../dist/barranquilla/vanosInventario.js'
 export function informe(casas,zonas,red,indicios){
- const niveles=['frente','conjunto','detalle','indirecta','sector','proyecto','planta']
+ const niveles=['frente','conjunto','detalle','interior','indirecta','sector','proyecto','planta']
  const fichas=casas.map(q=>({...q,ref:evidencia(q)}))
  const modelos=fichas.filter(q=>q.modelo)
  const enlaces=new Set()
@@ -25,14 +25,16 @@ export function informe(casas,zonas,red,indicios){
   fila(b,r.length,m,r.length-m,n(r,q=>vanosInventario.has(q.id)))
  }
  resumen.push('',indicios.size+' huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.')
- const inicio=t=>resumen.push('','| '+t+' | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |','| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
+ const inicio=t=>resumen.push('','| '+t+' | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |','| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
  resumen.push('','## Qué muestran las imágenes','',
-  'Las columnas solo incluyen huellas con modelo. Una vista compartida puede documentar muchas casas sin mostrar cada una de ellas. Descripción indica que se pudo leer la descripción indexada, pero falta inspeccionar la foto directamente. Esas filas se excluyen del recuento de fotos. Ejemplo de zona, proyecto y planta indican que falta una imagen identificable del exterior del sitio.')
+  'Las columnas solo incluyen huellas con modelo. Una vista compartida puede documentar muchas casas sin mostrar cada una de ellas. Interior acredita una vista de adentro y deja pendiente la fachada. Descripción indica que se pudo leer la descripción indexada, pero falta inspeccionar la foto directamente. Esas filas se excluyen del recuento de fotos. Ejemplo de zona, proyecto y planta indican que falta una imagen identificable del exterior del sitio.')
  inicio('Barrio')
  for(const [b,r] of grupos)fila(b,...serie(r.filter(q=>q.modelo)))
  const fotos=n(modelos,q=>admite(q,'fotos'))
+ const pendientesFrente=n(fichas,q=>admite(q,'sinFrente'))
  const parcial=n(modelos,q=>red.norte.get(q.modelo)?.alcance||!red.norte.get(q.modelo)?.fuente)
  resumen.push('',fotos+' huellas tienen alguna referencia visual del sitio o del conjunto, con '+enlaces.size+' enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras '+(modelos.length-fotos)+' huellas con modelo.','',
+  '[Revisar '+pendientesFrente+' huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.','',
   parcial+' huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.','',
   '## Revisión por destino','',
   'El código de la primera columna permite localizar las construcciones en el buscador del visor. Las cifras cuentan huellas, no fotografías.')

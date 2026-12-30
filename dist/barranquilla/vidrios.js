@@ -46,6 +46,59 @@ export function acabadoMarquesina(material){
  return material
 }
 
+// Fachadas con interior construido y barandas vistas de cerca. El fondo
+// ya existe en la escena. Se conserva visible a través del vidrio.
+export function acabadoTransparente(material){
+ material.customProgramCacheKey=()=>'cristal-transparente-qv-1'
+ material.onBeforeCompile=s=>{
+  uniformesReflejos(s.uniforms)
+  s.uniforms.claridadQV=dia
+  const vars='varying vec3 lugarVidrio; varying vec3 normalVidrio; varying vec2 limiteVidrio;\n'
+  s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   vec4 pvQV=vec4(transformed,1.);
+   vec3 nvQV=normal;
+   vec3 tamQV=vec3(1.);
+   #ifdef USE_INSTANCING
+    pvQV=instanceMatrix*pvQV;
+    nvQV=mat3(instanceMatrix)*normal;
+    tamQV=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+   #endif
+   lugarVidrio=(modelMatrix*pvQV).xyz;
+   normalVidrio=normalize(mat3(modelMatrix)*nvQV);
+   vec3 eQV=position*tamQV;
+   // Distancias con signo al centro, antes de interpolar los vértices.
+   limiteVidrio=vec2(abs(normal.x)>.5?eQV.z:eQV.x,eQV.y);
+  `)
+  s.fragmentShader=vars+reflejoLocal+'uniform float claridadQV;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 ojoQV=lugarVidrio-cameraPosition;
+   float largoQV=max(.01,length(ojoQV));
+   vec3 dirQV=ojoQV/largoQV;
+   vec3 nQV=normalize(normalVidrio);
+   float cosenoQV=clamp(abs(dot(nQV,dirQV)),0.,1.);
+   float fresnelQV=.041+.959*pow(1.-cosenoQV,5.);
+   vec3 rQV=reflect(dirQV,nQV);
+   // Ondulación tenue del reflejo sobre un vidrio de gran formato.
+   rQV=normalize(rQV+vec3(.0017*sin(limiteVidrio.x*2.4),.0013*sin(limiteVidrio.y*3.2),0.));
+   float cieloQV=smoothstep(-.079,.33,rQV.y);
+   vec3 ambienteQV=mix(vec3(.057,.081,.086),vec3(.34,.576,.843),cieloQV);
+   ambienteQV=mix(ambienteQV,vec3(.85,.335,.232),qvTarde*cieloQV*.72);
+   vec3 reflejadoQV=ambienteQV;
+   if(qvZona.w>1.5&&largoQV<66.){
+    vec3 localQV=vidrioQV(lugarVidrio,rQV,ambienteQV,claridadQV);
+    reflejadoQV=mix(localQV,ambienteQV,smoothstep(48.,66.,largoQV));
+   }
+   reflejadoQV*=.046+.954*claridadQV;
+   float cantoQV=1.-smoothstep(.02,.26,cosenoQV);
+   outgoingLight=mix(outgoingLight,reflejadoQV,.46+.49*fresnelQV);
+   outgoingLight*=1.-.18*cantoQV;
+   diffuseColor.a=clamp(opacity*(.41+.15*claridadQV)+.642*fresnelQV+.071*cantoQV,.12,.89);
+   #include <opaque_fragment>
+  `)
+ }
+ return material
+}
+
 export function acabadoLocal(material,soloVidrio=false){
  material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-5':'frente-urbano-6'
  material.onBeforeCompile=s=>{

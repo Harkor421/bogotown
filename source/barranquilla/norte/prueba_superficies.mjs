@@ -231,3 +231,34 @@ console.log('Torres distantes · paños por planta y variación nocturna')
  assert.equal(comunes,0)
  console.log('Aleros · orientaciones opuestas, cubiertas altas, paso libre y liberación de la geometría')
 }
+
+// El vidrio transparente utiliza el mismo mapa de cubiertas que el opaco.
+// Al mirar de frente, hay que poder ver el interior construido.
+{
+ const t=tallerUrbano(0,0,true)
+ t.cristalClaro(4,1.8,6,2.5,3,.038,0xa8c9cb)
+ const g=t.terminar().children.find(m=>m.material.transparent)
+ assert.ok(g&&g.material.depthWrite===false&&!g.castShadow)
+ const s={...T.ShaderLib.lambert,uniforms:{}}
+ g.material.onBeforeCompile(s)
+ assert.equal(s.fragmentShader.match(/#include <opaque_fragment>/g)?.length,1)
+ assert.equal(s.vertexShader.match(/#include <project_vertex>/g)?.length,1)
+ assert.equal(s.fragmentShader.match(/uniform sampler2D qvTechos;/g)?.length,1)
+ assert.equal(s.uniforms.qvTechos,pared.uniforms.qvTechos)
+ assert.ok(s.vertexShader.includes('instanceMatrix*pvQV'))
+ assert.ok(s.fragmentShader.includes('qvZona.w>1.5&&largoQV<66.'))
+ assert.ok(s.fragmentShader.includes('diffuseColor.a=clamp(opacity'))
+ luzVidrios(.68,.1)
+ assert.equal(s.uniforms.claridadQV.value,.68)
+ luzVidrios(1,0)
+ for(const dia of [0,.5,1]){
+  let anterior=0
+  for(let i=0;i<=50;i++){
+   const c=1-i/50,f=.041+.959*(1-c)**5
+   const a=g.material.opacity*(.41+.15*dia)+.642*f
+   assert.ok(a>=anterior&&a<.85)
+   if(!i)assert.ok(a<.215)
+   anterior=a
+  }
+ }
+}
