@@ -88,7 +88,7 @@ assert.ok(evidencia({id:'osm_-7006_675205030',modelo:'riomar-edificio-85'}).nota
 
 assert.ok(modelos['riomar-lalique'].ficha.endsWith('carrera-56-82-104'))
 assert.ok(modelos['riomar-lalique'].nota.includes('estimados'))
-for(const osm of [1144259967,751625231,751625242,516502249,696644102,696644103]){
+for(const osm of [1144259967,751625231,751625242,516502249,697240430,696644102,696644103]){
  const q={id:'osm_-1004_'+osm,modelo:''}
  q.ref=evidencia(q)
  assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))
@@ -121,3 +121,10 @@ for(const nivel of niveles)for(const filtro of niveles){
  assert.equal(admite({modelo:'prueba',ref:{nivel}},filtro),nivel===filtro)
  assert.equal(admite({},filtro),false)
 }
+
+const frente58=evidencia({id:'osm_-6005_696644091',modelo:'riomar-saint-honore'})
+const fondo58=evidencia({id:'osm_-6005_696644092',modelo:'riomar-saint-honore'})
+assert.equal(frente58.nivel,'detalle')
+assert.ok(frente58.fotos.some(([,url])=>url.endsWith('Duville-T1-Pano1-A.jpg')))
+assert.equal(fondo58.nivel,'planta')
+assert.equal(fondo58.fotos.length,0)
