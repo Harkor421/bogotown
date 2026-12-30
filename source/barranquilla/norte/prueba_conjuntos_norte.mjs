@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-valentina':2,'villa-99-arcos-piedra':1,
  'villa-gala':1,'villa-pravia-102':1,'riomar-sampdoria':1,'riomar-fondo-59b':1,'villa-105-cubierta-gris':1,'villa-105-cubierta-vino':1,
  'riomar-mallorca':1,
  'riomar-blanca-58':1,'villa-esquina-49c-99':1,
@@ -1440,4 +1441,39 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  assert.ok(vidrio.distance>1&&vidrio.distance<2)
  assert.ok(alero.distance>27&&alero.distance<30)
  console.log('Desde Sunset 100 · cristal y casa de enfrente',vidrio.distance,alero.distance)
+}
+
+{
+ const casa=red.norte.get('villa-valentina')
+ assert.equal(casa.ocultar.length,2)
+ for(const [x,z] of casa.ocultar)assert.ok(red.solidosNorte(x,z,.2,0))
+ const d=tallerUrbano(-16,-5,true)
+ casa.dibujar(d)
+ const g=d.terminar(),p=g.getObjectByName('Baldosas de patio')
+ assert.equal(p.count,2)
+ const calle=tallerUrbano(-16,-5,true)
+ calle.orientar(-3854.3,-1081.1,Math.PI)
+ calle.adoquin(0,0,3.63,4.55,0xc98c63,.2)
+ const otro=calle.terminar().getObjectByName('Adoquines')
+ assert.notEqual(p.material.customProgramCacheKey(),otro.material.customProgramCacheKey())
+ for(const [suelo,cuadro] of [[p,true],[otro,false]]){
+  const sh={...T.ShaderLib.lambert,uniforms:{}}
+  suelo.material.onBeforeCompile(sh)
+  assert.ok(sh.vertexShader.includes('limitePatio')&&sh.fragmentShader.includes('juntaB'))
+  assert.equal(sh.fragmentShader.includes('vec2(.302,.302)'),cuadro)
+  assert.equal(sh.fragmentShader.includes('mod(floor(uvB.y)'),!cuadro)
+ }
+ const vecino=tallerUrbano(-15,-5,true)
+ casa.dibujar(vecino)
+ const a=vecino.terminar()
+ assert.equal(a.getObjectByName('Baldosas de patio'),undefined)
+ const t=casa.perspectivas.find(v=>v.vista==='porton')
+ const [x,h,z]=t.ojo
+ const r=new T.Raycaster(new T.Vector3(x,h+cota(...t.origen),z),
+  new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize())
+ g.updateMatrixWorld(true)
+ a.updateMatrixWorld(true)
+ const golpe=r.intersectObjects([...g.children,...a.children],false)[0]
+ assert.ok(golpe.distance>7.8&&golpe.distance<8.35)
+ console.log('Villa Valentina · dos casas, portón y dos paños de baldosas',golpe.distance)
 }
