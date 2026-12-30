@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-tejas-48':1,'riomar-tejas-64':1,'riomar-tejas-76':1,'riomar-hastial-85':1,'riomar-trama-58':1,'buena-palm-acceso':1,'buena-palm-cancha':1,'buena-castellana-chaflan':1,'buena-castellana-lindero':1,'buena-vizcaya-anexo':1,
  'villa-49d-gemela':1,'villa-49d-fondo':1,
  'riomar-saint-honore':2,'riomar-marfil-49':1,'riomar-franja-69':1,'riomar-casablanca-58':1,
  'riomar-antares-59':1,'riomar-retranqueo-59':1,'riomar-franja-59':1,'riomar-cubierta-ocre-59':1,'riomar-cinco-pisos-59':1,
@@ -1208,3 +1209,24 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
  }
  assert.equal(vistas,8)
 }
+
+// Los anexos se conservan como planta sin foto aunque ya tengan malla.
+for(const id of ["buena-palm-acceso","buena-palm-cancha","buena-castellana-chaflan","buena-castellana-lindero","buena-vizcaya-anexo"]){
+ const [b]=grupos.get(id),q=red.norte.get(id),[x,z]=q.ocultar[0]
+ const ref=evidencia({id:'osm_-1004_'+b.osm,modelo:id})
+ assert.equal(ref.nivel,'planta')
+ assert.equal(ref.fotos.length,0)
+ assert.ok(ref.ficha.endsWith('/'+b.osm))
+ const d=tallerUrbano(Math.floor(x/256),Math.floor(z/256),true)
+ q.dibujar(d)
+ const g=d.terminar(),techo=g.getObjectByName('Azotea · '+b.osm)
+ const pos=techo.geometry.attributes.position
+ assert.equal(pos.count*2,b.huella.length)
+ const v=new T.Vector3()
+ for(let j=0;j<pos.count;j++){
+  v.fromBufferAttribute(pos,j).add(techo.position)
+  assert.ok(Math.hypot(v.x-b.huella[j*2],v.z-b.huella[j*2+1])<.001,id)
+  assert.ok(techo.geometry.attributes.normal.getY(j)>.99)
+ }
+}
+console.log('Cinco anexos de Buenavista · 20 vértices de cubierta y referencias de planta')

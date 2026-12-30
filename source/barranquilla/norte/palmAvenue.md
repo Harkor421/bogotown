@@ -24,7 +24,7 @@ Las plantas de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org
 | 682888724 | 2,32 y 2,15 m |
 | 682888725 | 2,50 y 2,50 m |
 
-Las medidas corresponden a la diferencia entre las caras en la planta. Los vanos y antepechos se ajustan al largo de cada paño. La [ficha de alojamiento de la dirección](https://www.reservarhotel.com/colombia/hoteles-en-barranquilla/apartamento-buenavista-barranquilla.html) menciona un balcón con vista a la piscina, pero no identifica en cuál torre se encontraba. La [inspección de 2023](https://es.scribd.com/document/672940733/Revision-s-a-i-Edificio-Palm-Avenue-1-2) confirma la presencia de portería, administración, salón social y piscina, sin una planta que localice esos usos. Siguen pendientes los anexos [1366735820](https://www.openstreetmap.org/way/1366735820) y [682947246](https://www.openstreetmap.org/way/682947246).
+Las medidas corresponden a la diferencia entre las caras en la planta. Los vanos y antepechos se ajustan al largo de cada paño. La [ficha de alojamiento de la dirección](https://www.reservarhotel.com/colombia/hoteles-en-barranquilla/apartamento-buenavista-barranquilla.html) menciona un balcón con vista a la piscina, pero no identifica en cuál torre se encontraba. La [inspección de 2023](https://es.scribd.com/document/672940733/Revision-s-a-i-Edificio-Palm-Avenue-1-2) confirma la presencia de portería, administración, salón social y piscina, sin una planta que localice esos usos. Véanse las [plantas provisionales](buenaPlantas.md) de los anexos [1366735820](https://www.openstreetmap.org/way/1366735820) y [682947246](https://www.openstreetmap.org/way/682947246).
 
 ## Testero occidental de la planta 682888725
 

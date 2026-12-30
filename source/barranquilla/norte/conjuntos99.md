@@ -6,7 +6,7 @@ En el mapa del juego hay dos nuevas paradas. Las fotos y láminas se abren en su
 
 El [anuncio de la casa en Paseo de La Castellana](https://rossanaulloque.com/propiedad/9285013) identifica el conjunto y describe dos niveles. En la [imagen del acceso](https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzXC9nMTE0NzMyODIwMjUwNzAyMDkwMjU2LmpwZWciLCJlZGl0cyI6eyJyb3RhdGUiOjAsInJlc2l6ZSI6eyJ3aWR0aCI6NTU1LCJoZWlnaHQiOjQxNiwiZml0IjoiY29udGFpbiIsImJhY2tncm91bmQiOnsiciI6MjU1LCJnIjoyNTUsImIiOjI1NSwiYWxwaGEiOjF9fX19) se ve el número 98-187, la garita ocre, el vano oscuro, los portones blancos, los arcos rebajados, la jardinera con fuente y la casa contigua de tejas con marcos blancos. La entrada del mapa corresponde a la carrera 52. El nombre de la calle se mantiene como dato de búsqueda.
 
-Se modelaron la garita 677169760 y 35 huellas de vivienda del perímetro 490951148. Treinta y cuatro tienen dos pisos explícitos. En la pieza 677161649 se estiman dos según su altura y su posición. La 677169765 conserva el modelo anterior. Las dos vistas de la portería y las fotos de la vía interna permiten diferenciar las fachadas hacia la carrera 52 de las que dan al interior del conjunto.
+Se modelaron la garita 677169760 y 35 huellas de vivienda del perímetro 490951148. Treinta y cuatro tienen dos pisos explícitos. En la pieza 677161649 se estiman dos según su altura y su posición. La 677169765 tiene [un modelo de planta provisional](buenaPlantas.md). Las dos vistas de la portería y las fotos de la vía interna permiten diferenciar las fachadas hacia la carrera 52 de las que dan al interior del conjunto.
 
 ### Portería y fachadas interiores
 
