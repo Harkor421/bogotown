@@ -305,59 +305,66 @@ function alkosto(d){
 // Brizo se ve el alzado retranqueado con tres travesaños superiores.
 const altas=[[-2690.5,-1998.3,PI-.3415],[-2650.4,-2020,PI-.3415],[-2600.9,-2000.3,PI-.3415]]
 const portal99=[-2700.929,-2028.327,4.14362]
-function torreAlta(d,p){
+function torreAlta(d,p,pisos){
  const {b,alta}=taller(d,p)
- const h=53.04,blanco=0xf3f5ef,frio=0xdfe6e3,azul=0x44808a
- b(0,h/2-1,0,35.21,h+2,11.92,blanco)
- // El paño central separa los dos balcones corridos en cada piso.
+ const h=3.12*pisos,blanco=0xf3f5ef,frio=0xdfe6e3,verde=0x578c85
+ // En la foto desde Brizo las dos alas se separan por una ranura
+ // profunda. El núcleo une las plantas por detrás del entrante.
+ b(0,h/2-1,2.321,3.32,h+2,7.27,frio)
  b(0,h*.5,6.595,3.187,h+1.52,1.444,blanco)
- b(0,h*.5,-6.038,2.068,h+.392,.591,frio)
  for(const s of pares){
   b(s*15.045,h*.5,6.203,5.101,h+.472,.853,blanco)
   b(s*10.377,h*.5,6.178,.538,h+.258,.636,frio)
-  // El reverso visto desde Brizo tiene dos huecos verticales profundos.
-  b(s*3.08,h*.5,-6.527,4.032,h+.53,1.346,blanco)
-  b(s*15.388,h*.5,-6.516,4.434,h+.464,1.322,blanco)
+  b(s*9.603,h/2-1,0,16.004,h+2,11.92,blanco)
+  b(s*3.124,h*.5,-6.527,3.046,h+.53,1.346,blanco)
+  b(s*16.053,h*.5,-6.516,3.104,h+.464,1.322,blanco)
+  b(s*9.603,h+.136,.203,16.204,.332,15.456,blanco)
+  b(s*9.611,h+.467,.235,15.759,.343,12.936,frio)
   for(let j=0;j<=3;j++){
    const t=h-3.12*j
-   b(s*9.135,t-.118,-6.66,9.977,j?.369:1.108,1.548,blanco)
-   if(alta&&j)b(s*9.135,t-.057,-7.466,9.897,.083,.136,frio)
+   b(s*9.588,t-.118,-6.66,10.41,j?.365:1.096,1.548,blanco)
+   if(alta&&j)b(s*9.587,t-.057,-7.466,10.376,.083,.136,frio)
   }
  }
- for(let i=1;i<17;i++){
+ for(let i=1;i<pisos;i++){
   const y=i*3.12
   b(0,y+1.58,7.357,.214,1.25,.132,0x59686d)
-  b(0,y+1.59,-6.359,.663,.767,.124,vidrios[i%6])
+  b(0,y+1.59,-1.356,.789,.767,.124,vidrios[i%6])
   for(const s of pares){
    const cristal=vidrios[(i+2*s+8)%6]
    // Terraza y ventana pequeña horizontal junto a la alcoba exterior.
    b(s*5.769,y+1.337,5.973,7.726,2.467,.115,cristal)
    b(s*5.839,y+.078,6.856,8.694,.284,1.977,blanco)
    b(s*5.839,y+.313,7.736,8.57,.584,.199,blanco)
-   b(s*5.839,y+.851,7.749,8.467,.517,.104,azul)
+   b(s*5.839,y+.851,7.749,8.467,.517,.104,verde)
    b(s*11.612,y+1.597,5.981,1.582,.855,.134,cristal)
    b(s*15.038,y+1.531,6.637,4.108,1.845,.133,cristal)
-   // Cada entrante tiene una ventana de servicio, un vano ancho y
-   // una ranura junto al núcleo. Los testeros llevan un parasol en L.
-   b(s*3.054,y+1.57,-7.259,2.28,1.668,.127,cristal)
-   b(s*6.179,y+1.74,-6.011,1.348,.746,.13,cristal)
-   b(s*9.122,y+1.517,-6.014,3.573,1.513,.129,cristal)
-   b(s*11.941,y+1.564,-6.016,1.034,1.193,.127,cristal)
-   b(s*15.473,y+1.645,-7.221,2.343,1.657,.106,cristal)
+   // Del extremo al centro se ven cinco vanos de ancho desigual.
+   // La abertura pequeña y alta va junto a la ventana del extremo.
+   // El testero mantiene su parasol en L.
+   b(s*15.964,y+1.645,-7.221,1.998,1.657,.106,vidrios[(i+3)%6])
+   b(s*13.409,y+1.773,-6.011,.946,.793,.13,0x324046)
+   b(s*11.184,y+1.544,-6.016,1.786,1.436,.127,vidrios[(i+s+6)%6])
+   b(s*7.938,y+1.517,-6.014,3.065,1.513,.129,vidrios[(3*i+s+6)%6])
+   b(s*3.512,y+1.57,-7.259,1.712,1.547,.127,vidrios[(i+4)%6])
+   b(s*1.572,y+1.737,-5.457,.108,.765,1.572,vidrios[5])
+   b(s*1.572,y+1.737,-2.517,.108,.765,.578,vidrios[5])
    b(s*17.649,y+1.519,-.35,.121,1.509,4.145,cristal)
    b(s*17.68,y+1.547,-3.308,.153,1.139,.838,cristal)
    b(s*17.827,y+2.419,-.964,.777,.281,5.978,blanco)
-   if(i>=14)b(s*15.197,y+.091,7.032,5.022,.526,1.816,blanco)
+   if(i>=pisos-3)b(s*15.197,y+.091,7.032,5.022,.526,1.816,blanco)
    if(!alta)continue
    b(s*5.839,y+.618,7.82,8.526,.039,.081,frio)
    b(s*17.869,y+.679,-.967,.623,.145,5.955,frio)
    b(s*17.674,y+1.534,-.537,.128,1.521,.061,cal)
-   for(const [x,z] of [[3.036,-7.337],[9.123,-6.107],[15.476,-7.313]]){
-    b(s*x,y+1.547,z,.058,1.64,.067,acero)
-    b(s*x,y+.728,z,x===9.123?3.62:2.416,.076,.131,frio)
+   for(const [x,z,w] of [[3.512,-7.336,1.79],[7.938,-6.107,3.18],[11.184,-6.107,1.87],[15.964,-7.301,2.07]]){
+    b(s*x,y+1.547,z,.058,1.582,.067,acero)
+    b(s*x,y+.786,z,w,.076,.131,frio)
    }
+   b(s*7.938,y+1.207,-6.105,3.063,.054,.071,acero)
+   b(s*15.964,y+1.216,-7.308,2.012,.056,.072,acero)
    b(s*5.839,y+1.092,7.763,8.568,.063,.082,acero)
-   b(s*10.052,y+.61,6.861,.111,.926,1.791,azul)
+   b(s*10.052,y+.61,6.861,.111,.926,1.791,verde)
    b(s*15.036,y+.592,6.718,4.32,.097,.214,frio)
    b(s*15.041,y+1.535,6.722,.073,1.863,.065,acero)
    b(s*17.753,y+1.586,-2.799,.095,1.751,.089,blanco)
@@ -376,13 +383,14 @@ function torreAlta(d,p){
   b(s*17.632,1.524,.062,.134,2.497,7.287,vidrios[1])
   if(alta)for(let j=0;j<7;j++)b(s*(2.021+2.174*j),1.531,6.156,.134,2.954,.241,cal)
  }
- b(0,h+.136,.203,35.656,.332,15.456,blanco)
- b(0,h+.467,.235,34.681,.343,12.936,frio)
- b(0,h+1.286,-.323,7.347,1.883,7.291,blanco)
- b(0,h+2.312,-.323,7.748,.214,7.522,frio)
+ b(0,h+.175,3.276,3.811,.421,8.93,blanco)
+ b(0,h+1.286,2.172,7.347,1.883,6.169,blanco)
+ b(0,h+2.312,2.172,7.748,.214,6.351,frio)
 }
 function bonavista(d){
- for(const p of altas)torreAlta(d,p)
+ // Manual de Amarilo, §3.2. Quince y diecisiete pares de viviendas
+ // sobre la base común. Recuento de plantas documentado en buenaDos.md.
+ for(const [i,p] of altas.entries())torreAlta(d,p,i?18:16)
  const {b,alta,gradas,jardin,vidrio}=taller(d,portal99)
  const piedra=0x495058,oscuro=0x42454c
  // El vestíbulo se adosa al pabellón existente 682826417.

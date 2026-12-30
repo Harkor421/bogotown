@@ -2,7 +2,7 @@
 
 ## Altos de Bonavista · Salón y piscina
 
-El destino `buena-bonavista-salon` de [buenaAnexos.js](../../../dist/barranquilla/buenaAnexos.js) mira hacia el salón desde la terraza de la piscina. El nivel de evidencia es **planta y perspectiva de proyecto**. La [resolución distrital 0409 de 2011](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2011/06/res-0409-2011.pdf#page=2) identifica el conjunto en la calle 99 n.º 58-112 y menciona a Amarilo. La [entrada fotografiada](https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg) se documenta en [buenaDos.md](buenaDos.md). Desde ese punto no se distingue el salón.
+El destino `buena-bonavista-salon` de [buenaAnexos.js](../../../dist/barranquilla/buenaAnexos.js) mira hacia el salón desde la terraza de la piscina. Se usan la **planta, la perspectiva de proyecto y el manual del propietario**. La [resolución distrital 0409 de 2011](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2011/06/res-0409-2011.pdf#page=2) identifica el conjunto en la calle 99 n.º 58-112 y menciona a Amarilo. La [entrada fotografiada](https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg) se documenta en [buenaDos.md](buenaDos.md). Desde ese punto no se distingue el salón.
 
 ## Cómo se localizó el salón
 
@@ -19,13 +19,21 @@ La transformación afín para un punto de la imagen, con origen arriba a la izqu
 - `X = -2690.5 + (u - 243) / 6 - (v - 442) × 0.0665`
 - `Z = -1998.3 + (u - 243) × 0.06633 + (v - 442) × 0.16968`
 
-El punto 454, 448 del salón se transforma en −2655,73 y −1983,29. Cae dentro de [682830839](https://www.openstreetmap.org/way/682830839), a 3,86 m del centro de la huella. El modelo toma la plataforma cuadrada de 12,5 × 12,3 m del mapa. El volumen del salón principal y su ala corta se colocan siguiendo la planta de proyecto. La construcción se representa en un nivel con 4,34 m hasta el remate de cubierta. Los ventanales, marcos y colores del edificio son estimaciones. Falta una foto actual de esa fachada.
+El punto 454, 448 del salón se transforma en −2655,73 y −1983,29. Cae dentro de [682830839](https://www.openstreetmap.org/way/682830839), a 3,86 m del centro de la huella. El modelo toma la plataforma cuadrada de 12,5 × 12,3 m del mapa. El volumen del salón principal y su ala corta se colocan siguiendo la planta de proyecto. El apartado 3.2 del [manual del propietario de Amarilo](https://manualzilla.com/doc/6243677/pdf--428kb) describe dos niveles para el salón y el área de gimnasio. La [presentación de las zonas comunes](https://image3.slideserve.com/6495905/slide5-l.jpg) también asocia el gimnasio al salón comunal.
+
+En la planta del modelo el piso superior ocupa el cuerpo principal y deja descubierta el ala pequeña. Se conservan el piso de la terraza y el primer alero. La cubierta plana alcanza 7,48 m por encima del terreno tomado en el centro de la huella. Esta altura, el reparto de los espacios, los ventanales, marcos y colores son estimaciones. Falta una foto que muestre la fachada del salón desde la piscina.
 
 El contorno de ocho vértices del agua se obtuvo con los mismos controles, incluyendo el ensanche en el extremo. La [perspectiva de zonas comunes](https://image3.slideserve.com/6495905/slide5-l.jpg) orienta el color turquesa, la modulación del piso beige, las tres sombrillas rojas, los asientos y las palmas. Son imágenes del proyecto y la ejecución puede haber variado. El agua, las sillas, la vegetación y el piso son gráficos propios. No se descargan imágenes durante el recorrido. La geometría de los edificios usa datos de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright).
 
+### Lectura de la vista desde Brizo
+
+En la [vista del reverso de las torres](https://cdn2.infocasas.com.uy/repo/img/6a5fa5c5b9c3a_infocdn__gr-arriendo-apartamento-buenavist-1784644440-9337-9504jpeg.jpeg) se aprecia una cubierta gris por debajo de la torre blanca de la derecha. La [proyección de los edificios](buenaDos.md#vista-del-reverso-desde-un-balcón-de-brizo) sitúa el salón 682830839 entre las columnas de píxeles 460 y 523. En esa franja también se proyecta parte de la base de la torre 3. El techo gris se ve hacia la fila 425. Con la estimación de 7,48 m para el salón, su cubierta se proyecta más abajo, entre las filas 440 y 452, cerca del antepecho del balcón. Los datos de la cámara, las alturas y la pendiente no permiten decidir a qué volumen corresponde el techo.
+
+La planta catastral 288809, más próxima a Brizo, se proyecta hacia las columnas 746 a 843. Ese sector de la imagen queda cubierto por la pared de la terraza. Esta foto no resuelve el anexo de Brizo ni confirma el alzado del salón de Bonavista.
+
 ## Comprobaciones de geometría
 
-En la prueba aislada con el terreno y las mallas de Three.js se obtuvo una sola huella anclada. El modelo produjo 60 instancias en nivel intermedio y 332 en nivel próximo. La losa de detalle se dibuja aparte. El cuadro de 42 × 43 muestras de la terraza se mantiene dentro del predio y fuera de las demás plantas. El punto más alto muestreado queda 0,149 m por debajo del piso. El encuadre vertical de 9 a 19,5 incluye el ventanal y la zona central del agua. El límite físico añadido corresponde al contorno del agua. Se mantienen las colisiones catastrales y la entrada original.
+En la prueba aislada con el terreno y las mallas de Three.js se obtuvo una sola huella anclada. El modelo produjo 68 instancias en nivel intermedio y 366 en nivel próximo. La losa de detalle se dibuja aparte. El cuadro de 42 × 43 muestras de la terraza se mantiene dentro del predio y fuera de las demás plantas. El punto más alto muestreado queda 0,149 m por debajo del piso. Al ajustar la orientación de la cámara y conservar la posición de llegada, el encuadre vertical de 9 a 19,5 con 59° de campo incluye los ventanales de ambos niveles, la mesa central y la escalera de la piscina. El límite físico añadido corresponde al contorno del agua. Se mantienen las colisiones catastrales y la entrada original.
 
 ## Alameda Campestre · Pabellón, patio y juegos
 

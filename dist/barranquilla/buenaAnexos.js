@@ -24,7 +24,27 @@ function edificio(d,b){
  b(-3.76,3.76,-2.57,3.85,.213,3.46,marfil)
  b(-3.83,2.85,-.981,2.2,.667,.101,0x58727b)
  b(1.94,4.12,.62,8.61,.34,10.16,marfil)
- b(1.94,4.29,.62,8.07,.094,9.58,0xaaa499)
+ // Amarilo sitúa el salón y el espacio de gimnasio en dos niveles.
+ // El volumen superior se ajusta al cuerpo principal de la planta.
+ b(1.944,5.652,.621,7.849,2.946,9.417,marfil)
+ b(1.949,7.169,.615,8.742,.358,10.298,marfil)
+ b(1.95,7.392,.61,8.29,.176,9.837,0x9d9e98)
+ b(5.895,5.655,.611,.112,2.056,8.566,0x57787b)
+ b(-2.009,5.736,.612,.104,1.357,6.882,0x718685)
+ for(const s of pares){
+  const z=.616+s*4.739
+  b(1.972,5.66,z,6.892,2.011,.103,0x617d80)
+  b(1.964,4.581,z,7.096,.162,.354,marfil)
+  if(!d.detalle)continue
+  for(let j=-2;j<=2;j++)b(1.982+1.14*j,5.653,z+s*.069,.072,2.112,.089,aluminio)
+  b(1.974,6.135,z+s*.062,6.926,.069,.086,aluminio)
+ }
+ if(d.detalle){
+  for(let j=-3;j<=3;j++)b(5.992,5.657,.611+1.206*j,.114,2.093,.072,aluminio)
+  b(5.999,6.124,.611,.11,.073,8.562,aluminio)
+  b(5.938,4.558,.612,.334,.147,8.68,marfil)
+  for(let j=-2;j<=2;j++)b(-2.081,5.731,.614+j*1.369,.096,1.413,.067,aluminio)
+ }
  b(6.057,2.15,.62,.28,3.01,8.73,sombra)
  for(let j=0;j<6;j++){
   const v=.62+1.417*(j-2.5)
@@ -169,7 +189,7 @@ function dibujar(d){
   d.arbol(...sitio(x,z),h,'palma')
  }
 }
-const [x,z]=sitio(25.31,7.73),[X,Z]=sitio(5.95,-1.13)
+const [x,z]=sitio(25.31,7.73),[X,Z]=sitio(5.95,.897)
 
 // Alameda Campestre, planta en L 679345398. Los tres arcos se miran
 // desde el vaso grande. La terraza del vaso de niños se dibuja en buenaPatios.
@@ -340,9 +360,9 @@ const [xr,zr]=haciaPiscina(-24.879,19.457)
 const [ur,vr]=haciaPiscina(-23.807,5.933)
 export const buenaAnexos=[{
  id:'buena-bonavista-salon',n:'Altos de Bonavista · Salón y piscina',dir:'Calle 99 #58-112',
- x,z,a:atan2(X-x,z-Z),elevacion:.076,aPie:true,radio:99,
+ x,z,a:atan2(X-x,z-Z),elevacion:.049,aPie:true,radio:99,
  fuente:'https://image3.slideserve.com/6495905/slide6-l.jpg',
- alcance:'Planta y perspectiva de proyecto',alturaJuego:4.34,pisosJuego:1,
+ alcance:'Planta y manual de Amarilo · alzado estimado',alturaJuego:7.48,pisosJuego:2,
  ocultar:[salon.slice(0,2)],solidos:[solido],alto:.85,dibujar
 },{
  id:'buena-alameda-anexo',n:'Alameda Campestre · Pabellón de la piscina',dir:'Carrera 64 #98-90 · Patio',

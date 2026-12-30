@@ -26,13 +26,27 @@ Para `buena-alkosto` se usaron la [galería del constructor Coninsa](https://www
 
 En la [foto del frente de acceso](https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg) se lee «Altos de Bonavista» sobre piedra oscura, con la dirección bajo el nombre. Muestra también peldaños grises, barandas de acero, un vestíbulo de vidrio, una celosía blanca, palmas y una torre con balcones gemelos y antepechos de vidrio azul verdoso. La [ficha inmobiliaria](https://www.fincaraiz.com.co/apartamento-en-venta-en-buenavista-barranquilla/191306002) vincula la foto al sector.
 
-[Obycon](https://obycon.com/proyectos/conjunto-residencial-altos-de-bonavista/) identifica la dirección, tres torres de diecisiete pisos y al cliente Fideicomiso Altos de Buenavista. Se adoptan esos diecisiete niveles y una altura estimada de 3,12 m entre pisos, con 53,04 m de cuerpo principal. La foto de portada de Obycon presenta una arquitectura diferente a la del edificio identificado por su placa. Para el diseño de la fachada prevalece la foto de la entrada.
+[Obycon](https://obycon.com/proyectos/conjunto-residencial-altos-de-bonavista/) identifica la dirección, tres torres de diecisiete pisos y al cliente Fideicomiso Altos de Buenavista. El [manual del propietario de Amarilo](https://manualzilla.com/doc/6243677/pdf--428kb) permite afinar ese dato por torre. La foto de portada de Obycon presenta una arquitectura diferente a la del edificio identificado por su placa. Para el diseño de la fachada prevalece la foto de la entrada.
 
 El [plano de la promoción original](https://image3.slideserve.com/6495905/slide6-l.jpg) ubica la entrada sobre la calle 99, una torre a la derecha y dos hacia la carrera 59B. La [perspectiva del proyecto](https://image3.slideserve.com/6495905/slide4-l.jpg) muestra quince pisos en la propuesta preliminar. Su disposición coincide con las plantas del mapa. La [vista desde la piscina](https://image3.slideserve.com/6495905/slide5-l.jpg) aporta la posición de los paños retranqueados de la propuesta. La forma del remate y las ventanas se ajustaron con las fotografías de obra terminada.
 
 El destino `buena-bonavista` sustituye las plantas [682826418](https://www.openstreetmap.org/way/682826418), [682489582](https://www.openstreetmap.org/way/682489582) y [682489583](https://www.openstreetmap.org/way/682489583), antes representadas con volúmenes genéricos de 6 m. El [pabellón 682826417](buenaEste.md) tiene su propia geometría, tras el frente de la entrada. Las medidas de la entrada, los detalles de la cubierta, la ubicación exacta de las palmas y las plantas traseras son aproximados.
 
 En el mapa, el [polígono 677562758](https://www.openstreetmap.org/way/677562758) abarca también Brizo, en el n.º 58-46 de la calle 99. Se respeta la visita de Brizo como acceso de ese registro y se crea una visita independiente para Bonavista. El [otro módulo de Buenavista](buenaFotos.md) ajusta la posición de Brizo y retira la parte de cerramiento que antes atravesaba los accesos. La reja intermedia vuelve a apoyarse en el terreno cada tres metros para absorber el desnivel.
+
+### Número de plantas
+
+El [manual de Amarilo](https://manualzilla.com/doc/6243677/pdf--428kb) sitúa el conjunto en la calle 99 n.º 58-112. El apartado 3.2 describe torres de 16 y 18 plantas, aparcamiento en el primer nivel, una plazoleta sobre los parqueaderos y un sótano en la primera torre. Tanto el manual como [Gustavo Perry Arquitectos](https://www.gperryarquitectos.com/vivienda/altos-de-bonavista/) dan 98 viviendas. El apartado 5.1.8 del manual identifica la terminación blanca del exterior y el vidrio verde de las barandas.
+
+La [foto de la esquina en Templados](https://web-templado.s3.us-east-1.amazonaws.com/proyectos/09.webp) muestra dos testeros. En el de primer plano se cuentan quince filas de ventanas por encima de la base y en el de atrás unas diecisiete, con parte de los pisos bajos entre árboles. La distribución de dos apartamentos por piso de la [perspectiva comercial](https://image3.slideserve.com/6495905/slide4-l.jpg) da una segunda comprobación. Quince pares de viviendas en la primera torre y diecisiete en cada una de las otras dos suman 98 apartamentos. El número total de apartamentos de la lámina preliminar era 90, anterior al consignado en el manual.
+
+| Huella y posición en el plano | Plantas con vivienda | Total con la base | Altura estimada del cuerpo |
+| --- | ---: | ---: | ---: |
+| 682826418 · Junto al acceso | 15 | 16 | 49,92 m |
+| 682489582 · Fondo de la primera torre | 17 | 18 | 56,16 m |
+| 682489583 · Hacia la carrera 59B | 17 | 18 | 56,16 m |
+
+Se conservan 3,12 m por nivel como aproximación. El orden combina la planta y las fotografías. Los documentos consultados no enumeran las tres alturas en el orden de los identificadores de OpenStreetMap. El modelo representa las fachadas exteriores y la base común bajo cada torre. El sótano y la circulación interior del parqueadero quedan pendientes.
 
 ### Lectura de la primera torre desde los dos accesos
 
@@ -42,8 +56,25 @@ Se proyectaron los centros de ambos accesos respecto del centro de la torre [682
 
 En los tres cuerpos se distinguen ahora el antepecho blanco del balcón y la franja superior de cristal, las viseras de esquina en los pisos altos, la ventana y el vano menor bajo el parasol lateral, y los dos entrantes verticales del reverso con sus ventanas estrechas y remate de tres franjas. El orden de ventanas de los niveles que tapan los árboles y la repetición de la solución en las torres 2 y 3 son aproximaciones. La [planta del salón](buenaAnexos.md) y las colisiones se conservan.
 
+### Vista del reverso desde un balcón de Brizo
+
+El [anuncio del octavo piso de Brizo](https://co.inmuebles.eu.org/propiedad/2174404-apartamento-en-arriendo-en-riomar-barranquilla) da la dirección calle 99 n.º 58-46. Su [foto desde la terraza](https://cdn2.infocasas.com.uy/repo/img/6a5fa5c5b9c3a_infocdn__gr-arriendo-apartamento-buenavist-1784644440-9337-9504jpeg.jpeg) muestra las alas blancas en primer plano a la izquierda, una torre más alejada y el testero de ladrillo de otra torre de Brizo a la derecha. La [toma en sentido contrario](https://cdn2.infocasas.com.uy/repo/img/6a5fa5c66a357_infocdn__gr-arriendo-apartamento-buenavist-1784644443-816-9539jpeg.jpeg) permite reconocer la misma terraza por el vidrio, la malla exterior y el muro divisorio. No se usó el reflejo del vidrio para situar las otras torres.
+
+Se comparó la imagen con una proyección de las mallas en Three.js. De las dos torres de Brizo probadas, la mejor correspondencia se obtuvo en [682830845](https://www.openstreetmap.org/way/682830845), hacia el lado de Bonavista. Se usó la posición aproximada del juego X −2733,28, Y 94,00 y Z −1949,49, con 64,83° desde el norte hacia el este, inclinación ascendente de 0,46°, giro de −0,19° en la imagen y 86,08° de campo vertical. Es una reproducción aproximada del encuadre de 979 × 734 píxeles. Se desconocen la óptica y la altura de la cámara sobre el acceso.
+
+| Punto del alzado de la torre 1 | Píxeles estimados en la foto | Píxeles de la proyección |
+| --- | --- | --- |
+| Extremo superior izquierdo | 181, 130 | 178, 127 |
+| Borde superior del ala izquierda junto al hueco | 330, 176 | 327, 179 |
+| Borde superior del ala derecha junto al hueco | 355, 186 | 349, 186 |
+| Extremo superior derecho | 442, 224 | 439, 217 |
+
+La [nota sobre el anexo](buenaAnexos.md#lectura-de-la-vista-desde-brizo) explica la ambigüedad de la cubierta gris.
+
+La primera torre deja ver dos alas separadas por un hueco profundo con pequeñas ventanas en el muro interior. Se abrió la ranura en la malla y se retiró el tramo de cubierta que cruzaba su boca. Cada ala presenta cinco vanos por planta. Desde el extremo hacia el centro se distinguen la ventana exterior, la abertura pequeña y alta, dos paños de distinta anchura y la última ventana junto al hueco. La profundidad del entrante y su ancho de 3,20 m se estimaron a partir de las proporciones de la toma. La torre 3, a la derecha, aporta una segunda referencia lejana de las alas. El borde superior de ese volumen cae a menos de diez píxeles de los tres puntos de referencia seleccionados en la fotografía. El vidrio y el detalle de las plantas ocultas siguen siendo aproximaciones. La torre 2 conserva el mismo diseño por analogía.
+
 ## Comprobación
 
 Desde la raíz del repositorio se ejecuta `node source/barranquilla/norte/buenaDos.mjs`. Se comprueban las nueve correspondencias con las plantas, las llegadas a pie, las matrices de ambos niveles de detalle y las visuales con el terreno activo. Para cada destino se lanzan tres rayos hacia la fachada. También se contrastan cinco puntos de cada uno de los ocho rótulos, tanto en la geometría del modelo como frente a la capa de sectores. La proyección de esos puntos debe caber en una cámara vertical con proporción de 9 a 19,5 y campo de visión de 59 grados.
 
-El recuento es de 8.611 instancias en detalle cercano y 2.676 en intermedio. De ellas, Bonavista reúne 3.508 y 1.629 respectivamente. Sus tres rayos alcanzan el modelo a 25,4, 23,6 y 25,6 m. Los extremos muestreados de las tres torres no entran en ninguna de las plantas vecinas. La menor separación observada es de 8,20 m hasta la planta del pabellón. La prueba de geometría no mide la frecuencia de cuadros de un teléfono, la apariencia del material final ni la legibilidad tipográfica en cada pantalla. Los interiores no se modelaron en este bloque.
+El recuento es de 9.269 instancias en detalle cercano y 2.914 en intermedio. De ellas, Bonavista reúne 4.166 y 1.867 respectivamente. Sus tres rayos alcanzan el modelo a 25,4, 23,6 y 25,6 m. Los extremos muestreados de las tres torres no entran en ninguna de las plantas vecinas. Las alas conservan su contorno exterior y la entrada mantiene su posición. La prueba de geometría no mide la frecuencia de cuadros de un teléfono, la apariencia del material final ni la legibilidad tipográfica en cada pantalla. Los interiores no se modelaron en este bloque.

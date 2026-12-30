@@ -531,3 +531,28 @@ for(const [id,destino] of red.norte){
   if(i)assert.ok(Math.abs(z-balcones[i-2][2])>.95)
  }
 }
+
+{
+ const brizo=red.norte.get('buena-brizzo'),bonavista=red.norte.get('buena-bonavista')
+ const t=brizo.perspectivas.find(v=>v.vista==='balcon')
+ const [x,y,z]=t.ojo,[u,v]=t.origen
+ const planta=4.42+5*3.04
+ assert.ok(y>planta+1.2&&y<planta+2)
+ const a=2.7+Math.PI
+ const l=(x-u)*Math.cos(a)-(z-v)*Math.sin(a),m=(x-u)*Math.sin(a)+(z-v)*Math.cos(a)
+ assert.ok(l> -7.51&&l< -3.32&&m> -11.86&&m< -10.67,'Balcón de Brizo')
+ const torres=inventarioNorte(red).filter(q=>q.modelo===bonavista.id)
+ assert.deepEqual(torres.map(q=>q.pisos).sort((a,b)=>a-b),[16,18,18])
+ assert.equal(torres.reduce((n,q)=>n+2*(q.pisos-1),0),98)
+ const ojo=new T.Vector3(x,cota(u,v)+y,z)
+ const cam=new T.PerspectiveCamera(t.campo,979/734,.04,220)
+ cam.position.copy(ojo)
+ cam.lookAt(x+Math.sin(t.rumbo),ojo.y-Math.tan(t.inclinacion),z-Math.cos(t.rumbo))
+ cam.updateMatrixWorld()
+ // La primera torre queda al lado izquierdo de la foto. La última,
+ // más alejada, se proyecta entre ella y el edificio de ladrillo.
+ for(const [i,a,b] of [[0,-.58,-.05],[2,-.025,.19]]){
+  const [X,Z]=bonavista.ocultar[i],r=new T.Vector3(X,cota(X,Z)+34,Z).project(cam)
+  assert.ok(r.x>a&&r.x<b&&Math.abs(r.y)<.91&&r.z<1,'Bonavista '+i+' / '+r.x)
+ }
+}

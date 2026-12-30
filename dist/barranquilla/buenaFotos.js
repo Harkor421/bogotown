@@ -378,6 +378,53 @@ murano.ocultar.pop()
 
 // Brizo. La marquesina tiene dos lucernarios abiertos con lamas.
 // Las esquinas naranjas enmarcan la sucesión de balcones blancos.
+// El balcón es una referencia visual del conjunto. La fotografía no
+// identifica la unidad. Se conserva el ritmo del resto de la fachada.
+function balconBrizo(d,b,y){
+ const marfil=0xe4dfd8,antracita=0x282934,cojin=0x494555
+ // Losa y murete opaco con pasamanos redondo y paño transparente.
+ b(-3.06,y,-11.262,9.06,.245,1.539,cal)
+ b(-3.06,y+.378,-11.94,9.024,.592,.147,marfil)
+ b(-3.06,y+.68,-11.931,9.046,.043,.169,aluminio)
+ d.cristalClaro(-3.06,y+.922,-11.942,9.008,.473,.033,0x9fb5c1)
+ b(-3.06,y+1.178,-11.941,9.051,.042,.056,aluminio)
+ if(!d.detalle)return
+ d.viga(-7.537,y+1.18,-11.938,1.408,y+1.18,-11.938,.03,aluminio)
+ b(-3.173,y+1.463,-11.246,.09,2.918,1.385,marfil)
+ b(-3.227,y+1.468,-11.92,.086,2.918,.087,aluminio)
+ b(-3.361,y+1.458,-10.665,.085,2.812,.079,aluminio)
+ b(-3.352,y+.139,-11.277,.117,.029,1.199,arena)
+ d.cieloRaso(-5.443,y+2.869,-11.302,4.275,.057,1.316,marfil)
+ for(let i=0;i<7;i++)for(let j=0;j<2;j++)
+  b(-3.638-i*.594,y+.126,-11.042-j*.551,.589,.017,.545,0xd0c8be)
+ // Dos butacas de respaldo curvo con cojines y una mesa redonda.
+ for(const [x,a] of [[-3.868,-.47],[-4.965,.29]]){
+  const z=-11.169,r=.316
+  d.tronco(x,y+.388,z,.293,.281,.397,antracita)
+  d.tronco(x,y+.586,z,.295,.295,.069,cojin)
+  for(let j=0;j<=12;j++){
+   const t=a+(j-6)*.287,u=x+sin(t)*r,v=z+cos(t)*r
+   const al=.487-.194*(Math.abs(j-6)/6)**2
+   b(u,y+.538+al/2,v,.115,al,.059,antracita,t)
+   d.viga(u,y+.578,v,u+.017*sin(t),y+.545+al,v+.017*cos(t),.013,0x524d52)
+  }
+  b(x,y+.662,z,.307,.047,.29,x< -4?0x705f6f:0x746b86,a)
+ }
+ d.tronco(-4.406,y+.393,-11.54,.188,.171,.462,antracita)
+ d.tronco(-4.406,y+.632,-11.54,.246,.246,.058,0x5c514a)
+ d.tronco(-4.406,y+.667,-11.54,.226,.226,.017,0x7a8991)
+ // Asador esférico junto al borde izquierdo.
+ const x=-5.926,z=-11.592
+ for(let i=0;i<3;i++){
+  const a=i*2*PI/3
+  d.viga(x+.241*sin(a),y+.154,z+.241*cos(a),x+.128*sin(a),y+.648,z+.128*cos(a),.018,aluminio)
+ }
+ d.esfera(x,y+.762,z,.267,.219,.267,antracita)
+ d.tronco(x,y+.76,z,.269,.269,.042,0x151720)
+ b(x,y+1.006,z,.171,.037,.049,noche)
+ for(const r of lados)b(x+r*.061,y+.97,z,.019,.076,.024,noche)
+}
+
 function briTorres(d,t){
  const {b,ventana,terraza,remate,alta}=obra(d,t)
  const H=50.17
@@ -406,9 +453,11 @@ function briTorres(d,t){
    }
    // Dos logias por vano, separadas hasta el borde de la losa.
    ventana(-3.07,y+1.18,s*10.57,8.92,2.33,tono(i,s+3))
-   terraza(-3.06,y,s*10.58,9.06,1.37,cal,0x789592)
+   const balcon=t[2]>PI&&i===5&&s===-1
+   if(balcon)balconBrizo(d,b,y)
+   else terraza(-3.06,y,s*10.58,9.06,1.37,cal,0x789592)
    b(-3.214,y+1.506,s*11.218,.206,2.969,1.443,cal)
-   b(-3.064,y+.289,s*11.912,9.087,.571,.173,cal)
+   if(!balcon)b(-3.064,y+.289,s*11.912,9.087,.571,.173,cal)
    ventana(4.497,y+1.36,s*10.55,5.715,1.57,tono(i,s))
    ventana(8.514,y+1.618,s*10.577,1.146,.508,tono(i+1,s))
    if(alta){
@@ -416,7 +465,7 @@ function briTorres(d,t){
     for(const r of lados){
      const u=r<0?-5.414:-.865
      d.perfiles(u,y+1.24,s*10.634,4.146,2.292,.073,3,false,aluminio)
-     b(u,y+.677,s*11.973,4.188,.044,.073,aluminio)
+     if(!balcon)b(u,y+.677,s*11.973,4.188,.044,.073,aluminio)
     }
     d.perfiles(8.501,y+1.62,s*10.639,1.154,.49,.045,3,false,aluminio)
     d.perfiles(-7.103,y+.973,s*11.957,.756,.922,.062,8,true,gris)
@@ -494,9 +543,17 @@ const pBri=[-2732.4544,-1974.1821,4.2705]
 // La vía de servicio y la cancela peatonal de cada conjunto se mantienen
 // separadas. El cerramiento intermedio se repone en buenaDos.js.
 portales[677562758]={x:-2718.3526,z:-2001.07,ancho:89.12}
+// El cuello de 682830845 queda al lado opuesto de los otros dos.
+// Se invierte el alzado con el núcleo y las logias, sin mover su centro.
 const brizzo=visita('brizzo','Brizo','Calle 99 #58-46',677562758,pBri,[5,24,0,-5,-.093],
- [[-2699.7,-1921.2,2.7],[-2650.8,-1950.5,2.84],[-2732.7,-1936.8,2.7]],briTorres,briAcceso,
+ [[-2699.7,-1921.2,2.7],[-2650.8,-1950.5,2.84],[-2732.7,-1936.8,2.7+PI]],briTorres,briAcceso,
  [rect(pBri,0,-6.97,23.76,4.14)])
+
+const [bx,bz]=punto([-2732.7,-1936.8,2.7+PI],-5.948,-10.844)
+brizzo.perspectivas=[
+ {vista:'balcon',nombre:'Balcón hacia Bonavista',origen:[-2732.7,-1936.8],
+  ojo:[bx,21.051,bz],rumbo:64.83*PI/180,inclinacion:-.008,campo:86}
+]
 
 // La rampa del patio termina en la esquina que deja libre la torre.
 // La foto enseña el cerramiento lateral y el pasillo hasta el núcleo
