@@ -6,9 +6,9 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 433 | 396 | 342 |
 | Riomar | 358 | 110 | 248 | 111 |
-| Altos De Riomar | 612 | 143 | 469 | 227 |
+| Altos De Riomar | 612 | 144 | 468 | 227 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 890 | 1113 | 680 |
+| Total | 2003 | 891 | 1112 | 680 |
 
 298 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -20,15 +20,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 49 | 140 | 124 | 2 | 14 | 72 | 0 | 32 |
 | Riomar | 17 | 13 | 66 | 1 | 0 | 0 | 5 | 8 |
-| Altos De Riomar | 19 | 32 | 46 | 6 | 0 | 34 | 0 | 6 |
+| Altos De Riomar | 19 | 32 | 47 | 6 | 0 | 34 | 0 | 6 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 91 | 368 | 246 | 9 | 14 | 106 | 5 | 51 |
+| Total | 91 | 368 | 247 | 9 | 14 | 106 | 5 | 51 |
 
-714 huellas tienen alguna referencia visual del sitio o del conjunto, con 538 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
+715 huellas tienen alguna referencia visual del sitio o del conjunto, con 539 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
 
 [Revisar 1912 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-848 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+849 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -174,6 +174,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-merkakosta | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-messina | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-milan-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-minneapolis | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-montecarlo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-monticello | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-montpellier | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

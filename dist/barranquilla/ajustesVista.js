@@ -4,10 +4,6 @@ export const ajustesVista={
   71.92,
   9824.86
  ],
- "semaforo-68916": [
-  -3699.74,
-  -929.69
- ],
  "semaforo-106047": [
   -2095.47,
   -168.84

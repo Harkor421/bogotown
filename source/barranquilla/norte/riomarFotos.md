@@ -22,6 +22,8 @@ Las fotografías no permiten medir con precisión alturas, distancias, cubiertas
 
 ## El Encanto, Altos de Riomar
 
+La [cancha y la vista desde el bloque 6](rioMinneapolis.md) se reconstruyeron con la foto 3 de la misma galería de la SAE.
+
 La [dirección del conjunto en Waze](https://www.waze.com/es/live-map/directions/co/atlantico/barranquilla/conjunto-residencial-el-encanto?to=place.ChIJOy3M6LEt9I4Rcx9_tIwpeS4) coincide con el registro de la [Sociedad de Activos Especiales](https://saesas.gov.co/index.php/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/apartamento-040-321163). La ficha identifica un apartamento del quinto piso del bloque 6. En la foto 12 se ve la puerta de vidrio con retícula, arco y balaustrada. El [anuncio de Ciencuadras](https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-conjunto-residencial-el-encanto-barranquilla-3162393) aporta el pórtico de teja y el sendero rojo de una entrada interior. Su [ficha de ático](https://www.ciencuadras.com/inmueble/apartamento-en-venta-en-conjunto-residencial-el-encanto-barranquilla-3084374) documenta la existencia de dúplex y terraza.
 
 La [galería de Financar](https://www.fincaraiz.com.co/apartamento-en-arriendo-en-riomar-barranquilla/191776921) se atribuye al conjunto por la combinación del acceso, los paños salmón, los arcos, las barandas torneadas y las dos hileras a lo largo de la vía interior. El texto de ese anuncio solo identifica Riomar. La toma sitúa la garita entre los carriles y muestra el frente de varios pisos con balcones abombados, pasamanos blancos, toldos verdes arriba y palmeras. Se usó como referencia compartida.

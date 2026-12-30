@@ -4,7 +4,8 @@
 import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
-import {Group,Raycaster,Vector3} from '../../../dist/three.module.min.js'
+import {puntoEncanto} from '../../../dist/barranquilla/rioEncantoPatio.js'
+import {Group,Raycaster,Vector3,PerspectiveCamera} from '../../../dist/three.module.min.js'
 import {cargar,lotes} from '../../../dist/barranquilla/geografia.js'
 import {instalarTerreno,cota} from '../../../dist/barranquilla/terreno.js'
 import {ocupa} from '../../../dist/barranquilla/huellas.js'
@@ -82,6 +83,28 @@ for(const p of riomarFotos){
     const partes=propio.children.flatMap(g=>g.children)
     const contar=n=>partes.filter(t=>t.name===n).reduce((s,t)=>s+t.count,0)
     assert.equal(contar('Balaustrada curva'),100)
+    const vista=p.perspectivas.find(v=>v.vista==='cancha')
+    const cam=new PerspectiveCamera(vista.campo,576/768,.1,175)
+    const [cx,ch,cz]=vista.ojo,Y=cota(...vista.origen)
+    cam.position.set(cx,Y+ch,cz)
+    cam.rotation.set(-vista.inclinacion,-vista.rumbo,0,'YXZ')
+    cam.updateMatrixWorld()
+    propio.updateMatrixWorld()
+    assert.ok(!piezas.some(b=>ocupa(b.huella,cx,cz,.34)))
+    assert.equal(partes.filter(m=>m.name==='Cancha de El Encanto').length,1)
+    for(const [s,xFoto,yFoto] of [[-1,115,366],[1,388,503]]){
+      const [u,v]=puntoEncanto(59.84,-8.3+s*14.318)
+      const punto=new Vector3(u,Y+3.548,v)
+      const dir=punto.clone().sub(cam.position)
+      const l=dir.length(),rayo=new Raycaster(cam.position,dir.normalize(),.03,120)
+      const impacto=rayo.intersectObject(propio,true)[0]
+      assert.ok(impacto&&Math.abs(impacto.distance-l)<.4,'Canasta tapada '+s+' · '+impacto?.distance+' / '+l)
+      const pixel=punto.project(cam)
+      const error=hypot(288*(1+pixel.x)-xFoto,384*(1-pixel.y)-yFoto)
+      assert.ok(error<7,'Centro del tablero '+error)
+    }
+    for(let a=-8.305;a<=8.306;a+=.25)for(let b=-16.62;b<=16.621;b+=.25)
+      assert.ok(Math.abs(Y-cota(...puntoEncanto(59.84+a,-8.3+b)))<.001)
     assert.equal(contar('Retículas de ventana'),144)
     for(const m of partes)for(const atributo of Object.values(m.geometry.attributes))
       assert.ok(atributo.array.every(Number.isFinite),m.name)
