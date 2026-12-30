@@ -120,3 +120,25 @@ console.log({muestras,torres,materiales})
  assert.ok(get(lote[510].x,lote[510].z)[2]>=2)
  dibujar({x:0,y:1,z:0},new Map(),0)
 }
+
+// El reflejo cálido depende de la dirección y se conserva el color
+// de la lámina de los antepechos. Sin atlas ni muestreos adicionales.
+{
+ const frag=shader.fragmentShader
+ assert.ok(frag.includes('mix(opuesto,rojo,calidezQV(r))'))
+ assert.ok(frag.includes('ocasoNorte*.91*calidezQV(reflejo)'))
+ assert.ok(frag.includes('reflejado*factor*filtroV*solV'))
+ assert.ok(frag.includes('bordeV*nitido')&&frag.includes('brilloV*nitido*queda'))
+ const coef=frag.match(/return ([.0-9]+)\+([.0-9]+)\*smoothstep\(([-.0-9]+),([.0-9]+),hacia\);/)
+ assert.ok(coef)
+ const [base,ganancia,minimo,maximo]=coef.slice(1).map(Number)
+ let anterior=-1
+ for(let i=0;i<=200;i++){
+  const r=i*.01-1,t=Math.max(0,Math.min(1,(r-minimo)/(maximo-minimo)))
+  const peso=base+ganancia*t*t*(3-2*t)
+  assert.ok(peso>=anterior&&peso>=0&&peso<=1)
+  if(r<=0)assert.ok(peso<.2)
+  if(r>=.93)assert.ok(peso>.98)
+  anterior=peso
+ }
+}

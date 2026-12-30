@@ -113,7 +113,7 @@ export function acabadoMarquesina(material){
 // Fachadas con interior construido y barandas vistas de cerca. El fondo
 // ya existe en la escena. Se conserva visible a través del vidrio.
 export function acabadoTransparente(material){
- material.customProgramCacheKey=()=>'cristal-transparente-qv-1'
+ material.customProgramCacheKey=()=>'cristal-transparente-qv-2'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.claridadQV=dia
@@ -146,7 +146,7 @@ export function acabadoTransparente(material){
    rQV=normalize(rQV+vec3(.0017*sin(limiteVidrio.x*2.4),.0013*sin(limiteVidrio.y*3.2),0.));
    float cieloQV=smoothstep(-.079,.33,rQV.y);
    vec3 ambienteQV=mix(vec3(.057,.081,.086),vec3(.34,.576,.843),cieloQV);
-   ambienteQV=mix(ambienteQV,vec3(.85,.335,.232),qvTarde*cieloQV*.72);
+   ambienteQV=mix(ambienteQV,vec3(.85,.335,.232),qvTarde*cieloQV*.72*calidezQV(rQV));
    vec3 reflejadoQV=ambienteQV;
    if(qvZona.w>1.5&&largoQV<66.){
     vec3 localQV=vidrioQV(lugarVidrio,rQV,ambienteQV,claridadQV);
@@ -164,7 +164,7 @@ export function acabadoTransparente(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-6':'frente-urbano-7'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-8'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -299,7 +299,7 @@ export function acabadoLocal(material,soloVidrio=false){
      float banda=floor(az*8.45);
      float azotea=.019+.23*semillaFrente(vec2(banda,42.));
      vec3 cielo=mix(vec3(.52,.76,.99),vec3(.049,.25,.53),smoothstep(.02,.59,altura));
-     cielo=mix(cielo,mix(vec3(1.,.48,.33),vec3(.13,.18,.53),smoothstep(.01,.48,altura)),ocasoNorte*.91);
+     cielo=mix(cielo,mix(vec3(1.,.48,.33),vec3(.13,.18,.53),smoothstep(.01,.48,altura)),ocasoNorte*.91*calidezQV(reflejo));
      float linea=1.-smoothstep(azotea-.007,azotea+.007,altura);
      float pisoF=mod(altura*39.,1.);
      float ventana=step(.32,pisoF)*step(.31,fract(az*84.));
@@ -329,13 +329,19 @@ export function acabadoLocal(material,soloVidrio=false){
      float factor=clamp(.22+.65*pow(1.-frente,3.)+.044*panel,0.,.86);
      factor*=1.-.49*sombraV;
      float solV=.16+.84*solNorte;
+     // El tono propio del vidrio se aprecia sobre todo de frente.
+     // A ángulos rasantes domina el reflejo en la primera superficie.
+     float laminado=smoothstep(.022,.108,diffuseColor.g-diffuseColor.r)
+       *(1.-smoothstep(.045,.14,diffuseColor.b-diffuseColor.g));
+     vec3 filtroV=mix(vec3(.68,.89,1.),vec3(.35,.86,.805),laminado);
+     filtroV=mix(vec3(.96,.985,1.),filtroV,smoothstep(.06,.62,frente));
      vec3 vidrio=mix(outgoingLight*.46,fondo*solV+outgoingLight*.17,queda*.74)
-       +reflejado*factor*vec3(.68,.89,1.)*solV;
+       +reflejado*factor*filtroV*solV;
      float interior=0.;
      if(qvZona.w>.5 && vivienda>.1 && tieneF>.5 && anchoF<.09 && tamF.x<7.){
       interior=vivienda*(1.-smoothstep(.027,.09,anchoF))*smoothstep(.30,.69,frente);
       vec3 sala=habitacionQV(puntoV,luzV,direccion/max(.19,frente),habitacion,solNorte);
-      vidrio=mix(vidrio,sala*.72+outgoingLight*.11+reflejado*factor*vec3(.68,.89,1.)*solV,interior);
+      vidrio=mix(vidrio,sala*.72+outgoingLight*.11+reflejado*factor*filtroV*solV,interior);
      }
      vidrio+=vec3(.065,.068,.062)*persiana*(.21+.79*solNorte)*queda;
      float encendida=step(.71,semillaFrente(floor(perfil*vec2(.26,.3))));
@@ -346,8 +352,17 @@ export function acabadoLocal(material,soloVidrio=false){
      // Los paños bajos y finos corresponden a barandas. En ellos se
      // refleja la calle, sin el mobiliario ni la luz de una habitación.
      float baranda=tieneF*step(1.22,tamF.x)*(1.-step(1.22,tamF.y))*(1.-step(.13,min(tamCara.x,tamCara.z)));
-     vec3 ahumado=outgoingLight*.46+reflejado*vec3(.45,.64,.69)*(.35+factor*.75)*solV;
+     vec3 ahumado=outgoingLight*.32+diffuseColor.rgb*vec3(.138,.285,.261)*solV
+       +reflejado*filtroV*(.209+factor*.545)*solV;
+     // Juntas y canto pulido en módulos anchos sin añadir mallas.
+     // Las líneas se atenúan cuando su espesor es menor que el píxel.
+     float juntaV=min(puntoV.x,1.-puntoV.x)*metros;
+     float bordeV=1.-smoothstep(.001,.009+anchoF*.56,juntaV);
+     float brilloV=1.-smoothstep(.002,.016+anchoF*.48,abs(juntaV-.018));
+     float baseV=1.-smoothstep(.016,.18,locF.y+tamF.y*.5);
      ahumado*=1.-.32*(1.-smoothstep(.004,.088,cantoF))*queda;
+     ahumado*=1.-(.29*baseV+.41*bordeV*nitido)*queda;
+     ahumado+=vec3(.037,.069,.064)*brilloV*nitido*queda*solV;
      outgoingLight=mix(vidrio,ahumado,baranda);
     }else if(frenteClase>2.5){
      float veteado=locF.x+.007*sin(locF.y*5.63)+.004*sin(locF.y*1.12+locF.x*9.07);

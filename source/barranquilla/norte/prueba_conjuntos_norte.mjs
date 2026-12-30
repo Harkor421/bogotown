@@ -134,7 +134,7 @@ const destinos={
  'riomar-sol-64b':6, 'riomar-64c-91a':2, 'buena-homecenter':1, 'buena-constructor':1, 'villa-bio-banus':1, 'villa-stilo-k47':1, 'villa-bijao':1,
  'buena-palm-avenue':2, 'villa-altos':18,
  'buena-vizcaya':36, 'buena-alameda-casas':60, 'buena-la-castellana':20,
- 'villa-santoral':44, 'villa-castelo':26,
+ 'villa-santoral':44, 'villa-castelo':27,
  'villa-petropolis':14,'villa-rincon-parque':9,
  'villa-castilla-vieja':12,'buena-santillana':2,'villa-107-49e':9
 }

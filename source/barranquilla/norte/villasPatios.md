@@ -7,13 +7,13 @@ La portería de Santoral se documenta con fotos de calle. Una vista aérea de GH
 | Destino | Evidencia de identidad | Piezas sustituidas |
 | --- | --- | --- |
 | `villa-santoral` | [Carrera 50 #107-110 en datos catastrales](https://valortotal.com.co/edificio/barranquilla/edificio-santoral) y [contorno 666393505](https://www.openstreetmap.org/way/666393505) | 44, incluida la garita 675053156 entre los carriles separados 7,21 m |
-| `villa-castelo` | [Carrera 50 #107-40 en datos catastrales](https://valortotal.com.co/edificio/barranquilla/edificio-villa-castelo) y [contorno 1159069170](https://www.openstreetmap.org/way/1159069170) | 26, incluida la garita 707107811 entre los carriles separados 8,77 m |
+| `villa-castelo` | [Carrera 50 #107-40 en datos catastrales](https://valortotal.com.co/edificio/barranquilla/edificio-villa-castelo) y [contorno 1159069170](https://www.openstreetmap.org/way/1159069170) | 27, incluida la garita 707107811 entre los carriles separados 8,77 m y el anexo 624138786 |
 
 La dirección distingue Santoral de los predios de la carrera 49D. El nombre Villa Castelo, con una sola ele, sigue la ficha catastral y la cartografía. Algunas inmobiliarias usan «Villa Castello».
 
 En [la ficha de Santoral de Finden](https://finden.com.co/casa-venta-villa-santos-barranquilla/10583723) se describen una casa de dos niveles de 200 m², dos garajes cubiertos y zonas comunes. En los anuncios de Villa Castello de [Protal, 190 m²](https://aptologia.com/inmueble/800000302440) y [VG, 240 m²](https://vanessaguerrero.co/casa-venta-villa-santos-barranquilla/10454811) figuran casas de diferente superficie. Sirven para contrastar tamaños y usos. La rotulación de Villa Castelo sigue siendo orientativa.
 
-El módulo conserva los puntos originales de sustitución y la orientación de cada planta, con rectángulos de medidas locales. La primera fila y los ramales interiores giran de forma independiente. Los pisos del inventario se conservan donde hay dato. Para las piezas 676321480 y 676312368 se estimaron dos pisos por las hileras adyacentes. El volumen bajo 624138767 se representa en una sola planta. El 624138786 conserva su dibujo predeterminado porque su uso no está verificado. Una pieza del mapa no equivale necesariamente a una vivienda.
+El módulo conserva los puntos originales de sustitución y la orientación de cada planta, con rectángulos de medidas locales. La primera fila y los ramales interiores giran de forma independiente. Los pisos del inventario se conservan donde hay dato. Para las piezas 676321480 y 676312368 se estimaron dos pisos por las hileras adyacentes. El volumen bajo 624138767 se representa en una sola planta. La pieza 624138786 conserva su planta bajo una cubierta ajustada con dos tomas aéreas. Su uso sigue sin verificarse. Una pieza del mapa no equivale necesariamente a una vivienda.
 
 ## Hileras interiores desde el hotel de la calle 107
 
@@ -53,6 +53,16 @@ Las placas oscuras sobre la teja tienen bordes rectos y divisiones regulares. Se
 
 La atribución de una placa a un número de casa, el número de celdas y las dimensiones de cada módulo son aproximaciones. Los paneles se agrupan por celda del mapa y se inclinan con el faldón bajo ellos. Se mantiene el conteo de casas documentadas. Ver una cubierta no confirma la fachada individual.
 
+## Tejado bajo de Villa Castelo y testero de la última casa
+
+En la [primera vista de mayo](https://cbolivarstoragedev.blob.core.windows.net/fileslive-2023-20-11/imagenes/proyectos/avance-obra/avance-de-obra-mayo-castellan-51-3.webp) de Constructora Bolívar se distingue una cubierta de teja entre dos palmas y el testero de la hilera de casas con paneles. En la [otra toma de mayo, desde la 51B](https://cbolivarstorageprod.blob.core.windows.net/files-v2/2026-06/CASTELLANA%2051%203.webp) se repite la secuencia de pared clara, cubierta baja roja, muro alto y dos aguas. En esta segunda imagen de 768 × 512 el tejado aparece hacia (650, 154) y el muro alto hacia (666, 154).
+
+- [624138786](https://www.openstreetmap.org/way/624138786) es el único contorno aislado entre el testero y la carrera 51B, unos 17 m al sudeste del centro de la piscina. En la primera toma de 1000 × 667 la teja ocupa unos 36 píxeles alrededor de (443, 101). Tras ajustar localmente la cámara con los dos extremos de la hilera y los tres vasos, la cumbrera proyecta su centro en (442, 106). La desviación del centro de la piscina es de unos siete píxeles. Se dibuja una cubierta de 8,58 × 10,47 m a cuatro aguas. La pendiente, los remates y las dos palmas se estiman. No se puede saber qué uso tiene el volumen bajo la teja. La parte del jardín queda a la sombra y se interpreta con pilares y tres paños oscuros.
+- En el testero de [676311634](https://www.openstreetmap.org/way/676311634) aparecen un hueco alto hacia (460, 90) y una franja vertical oscura cerca de la cumbrera hacia (470, 92). Se añadieron solamente en ese extremo de la hilera. Las medidas y divisiones de los marcos son aproximadas.
+- La cámara de `vista=anexo` encuadra las cuatro esquinas del tejado, la cumbrera y las dos referencias del testero a 390 × 844 y 16∶9. El rayo central alcanza la cubierta. Los rayos a los dos huecos llegan a sus marcos. Las comprobaciones usan las mallas del taller sin el follaje que se coloca al cargar el sector. De 1 154 vértices de las instancias próximas al anexo, ninguno cayó en otra planta y el menor margen a la red de calles fue 8,41 m.
+
+Las fotografías documentan la silueta y los contrastes visibles. No se usan como texturas. La pieza pequeña es un anexo en el inventario, sin asignarle número de casa.
+
 ## Fotografías identificadas dentro de los conjuntos
 
 En los dos anuncios se identifica el conjunto, pero no el número de la casa. Las tomas se hicieron desde dentro de las viviendas. Sirven para reconstruir algunos vanos y puertas de viviendas semejantes. La asignación a una hilera sigue siendo una aproximación. Las fuentes de las porterías se distinguen en sus propias fichas.
@@ -79,15 +89,15 @@ La ficha 675053156 agrupa la evidencia de la entrada. Los dos ejes de acceso est
 
 ## Validación
 
-En la prueba JavaScript cada uno de los 70 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
+En la prueba JavaScript cada uno de los 71 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
 
-La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral, 543 y 1391 para Castelo. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
+La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral, 553 y 1428 para Castelo. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
 
 La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las tres superficies de agua en dos planos de textura, la posición de las cámaras y el ajuste de los 384 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
 
 ## Recorrido para comparar
 
 - Desde Santoral, «Piscina y jardines» muestra el vaso cartografiado y el pequeño, al otro lado del andén y «Las dos hileras» permite comparar la sucesión de cubiertas con la toma de GHL.
-- En Villa Castelo, `?idioma=es&lugar=villa-castelo&vista=patio` muestra la piscina común. Con `vista=tejados` se ven los paneles al otro lado del jardín.
+- En Villa Castelo, `?idioma=es&lugar=villa-castelo&vista=patio` muestra la piscina común. Con `vista=anexo` se ven el testero y el techo bajo junto a la piscina. Con `vista=tejados` se ven los paneles al otro lado del jardín.
 - Desde Villa Castelo, «Miradores de arco» acerca la cámara a los marcos turquesa. Se estimaron los accesos de las casas, ocultos en la panorámica.
 - La revisión mostró que las dos torres hoteleras usaban los ocho metros de la base del mapa en la lejanía. Se registran 43,59 m del cuerpo de GHL Collection y 42,48 m del de GHL Hotel. El remate de cada hotel tiene más altura. Son medidas de los modelos cercanos, con el número de franjas del horizonte ajustado a la proporción del edificio.

@@ -44,7 +44,7 @@ function margen(piso){
 }
 const todo=[],pisos=[],placas=[],tejados=[]
 for(const [i,q] of villasPatios.entries()){
- assert.equal(q.ocultar.length,i?26:44)
+ assert.equal(q.ocultar.length,i?27:44)
  for(const detalle of [false,true]){
   let n=0
   const cuerpos=[],rotulos=[]
@@ -130,6 +130,7 @@ const tres=new T.Vector3(-4070.7,pisos[1].position.y,-1647.35)
 revisar(camara(santoral,'piscina'),'Piso de galería',[uno,dos])
 revisar(camara(castelo,'patio'),'Piso de galería',[tres])
 revisar(camara(castelo,'tejados'),'Villa Santos · paneles solares')
+revisar(camara(castelo,'anexo'),'Tejados')
 // Aproximación de la cámara del avance de mayo a 1000 × 667.
 function centro(p,u,v){
  const a=2.77075,t=.679195,X=p.x+4158.617,Z=p.z+1852.201,h=148.082-p.y

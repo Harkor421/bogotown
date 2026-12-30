@@ -191,6 +191,15 @@ export const reflejoLocal=`${cubiertasQV}
  // El reflejo sale del punto del cristal. El primer volumen se excluye
  // cuando la ventana está hundida en su propio muro. Refinar el primer
  // cruce para reducir el escalón angular en el borde de la cubierta.
+ // En la tarde, el reflejo anaranjado se concentra en torno al sol.
+ // El vidrio de la cara opuesta sigue reflejando la bóveda fría.
+ vec3 solVidrioQV(){
+  return normalize(mix(qvSol,vec3(-.115,.16,-.98),qvTarde)+vec3(.0001));
+ }
+ float calidezQV(vec3 r){
+  float hacia=dot(solVidrioQV(),r);
+  return .135+.865*smoothstep(-.12,.88,hacia);
+ }
  vec3 vidrioQV(vec3 p,vec3 r,vec3 previo,float di){
   float d=distance(p,cameraPosition);
   if(qvZona.w<.5||d>106.||di<.02)return previo;
@@ -199,8 +208,9 @@ export const reflejoLocal=`${cubiertasQV}
   vec3 rojo=mix(vec3(1.27,.52,.207),vec3(.99,.173,.32),smoothstep(0.,.235,h));
   rojo=mix(rojo,vec3(.22,.132,.51),smoothstep(.137,.55,h));
   rojo=mix(rojo,vec3(.021,.067,.27),smoothstep(.43,.98,h));
-  cielo=mix(cielo,rojo,qvTarde);
-  vec3 sol=normalize(mix(qvSol,vec3(-.115,.16,-.98),qvTarde)+vec3(.0001));
+  vec3 opuesto=mix(vec3(.57,.68,.74),vec3(.051,.154,.322),smoothstep(.012,.57,h));
+  cielo=mix(cielo,mix(opuesto,rojo,calidezQV(r)),qvTarde);
+  vec3 sol=solVidrioQV();
   float a=max(0.,dot(sol,r));
   cielo+=vec3(1.,.61,.24)*(.28*pow(a,26.)+1.34*pow(a,420.)+1.72*smoothstep(.998,.999,a));
   vec3 color=mix(vec3(.127,.114,.097),cielo,smoothstep(-.082,.018,r.y));

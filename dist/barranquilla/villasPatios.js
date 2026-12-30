@@ -75,7 +75,8 @@ const castelo=[
  [-4098.5,-1635.5,1.49717,7.2,14.3,3,676311643],
  [-4097.9,-1642.7,1.49717,7.2,14.3,3,676311644],
  [-4063.4,-1626.6,-2.03713,7.6,11.4,3,676311634],
- [-4097.3,-1649.9,1.49717,7.2,14.3,3,624138781]
+ [-4097.3,-1649.9,1.49717,7.2,14.3,3,624138781],
+ [-4056,-1639.1,-.51,8.5,10.4,1,624138786]
 ]
 const blanco=0xf6f4ee,arena=0xe4ceae,crema=0xf2e7d4,teja=0xb45d40,
  barro=0x994931,ladrillo=0xcd8558,gris=0x7b7771,metal=0xe6e8e3,
@@ -559,6 +560,54 @@ function piscinaSantoral(d){
  }
 }
 
+// En las dos vistas desde Castellana 51 se distingue un tejado bajo,
+// separado de la hilera. Las palmas ocultan casi todo el nivel inferior.
+function anexoCastelo(d,b){
+ const teja=0xc56a49,remate=0xd17652
+ b(0,1.098,0,7.52,3.564,9.53,marfil)
+ b(0,2.837,0,8.332,.207,10.264,cal)
+ d.tejado(0,2.936,0,8.575,1.196,10.473,teja)
+ // Las dos palmas están junto al lindero que da a la 51B.
+ d.arbol(.761,-6.555,9.197,'palma')
+ d.arbol(-2.432,-6.633,8.741,'palma')
+ if(!d.detalle)return
+ const cumbrera=10.473*.17
+ d.viga(0,4.158,-cumbrera,0,4.158,cumbrera,.092,remate)
+ for(const k of [-1,1]){
+  for(const i of [-1,1])
+   d.viga(0,4.142,k*cumbrera,4.29*i,2.952,5.235*k,.074,remate)
+  b(0,2.931,5.137*k,8.373,.078,.102,barro)
+  b(4.176*k,2.931,0,.089,.078,10.257,barro)
+ }
+ // El paño al pie de la teja se lee claro desde la vía. Los retranqueos
+ // y los montantes en sombra del lado del jardín son aproximados.
+ b(0,.039,0,7.893,.731,9.782,0xc8b79c)
+ for(const z of [-3,0,3]){
+  d.bajoMarquesina(-3.814,1.569,z,.137,2.269,2.611,0x496163)
+  b(-3.891,1.562,z,.06,2.28,.073,metal)
+  b(-3.885,2.266,z,.055,.064,2.629,metal)
+ }
+ for(const z of [-4.5,-1.5,1.5,4.5])b(-3.893,1.248,z,.321,3.021,.34,cal)
+ b(-4.256,-.059,0,.805,.729,9.508,0xdfceb7)
+ for(const z of [-3.39,2.994]){
+  d.esfera(-4.994,.368,z,.578,.476,.959,verde)
+  d.mata(-5.367,.135,z-.384,1.196,z,0x6e8d3e)
+ }
+}
+
+// Testero de la pieza 676311634. Un vano corto arriba y una franja
+// oscura junto al extremo de la cumbrera se ven sobre la teja baja.
+function testeroCastelo(d,b,w){
+ const u=-w*.5
+ b(u-.047,6.875,-3.331,.119,1.312,1.596,cal)
+ b(u-.129,6.958,-3.331,.07,1.072,1.348,0x374856)
+ b(u-.047,7.678,.237,.12,2.583,.483,0x475462)
+ if(!d.detalle)return
+ b(u-.162,6.311,-3.331,.316,.109,1.747,cal)
+ b(u-.184,6.962,-3.336,.059,1.071,.054,metal)
+ b(u-.127,7.609,.243,.072,2.471,.053,gris)
+}
+
 function casa(d,[x,z,a,w,f,p,id],s,techos){
  const i=s?vistaPatio.indexOf(id):vistaFrente.indexOf(id)
  const arco=!s&&i>=0,hotel=filaHotel.has(id)
@@ -571,6 +620,7 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
  }
  const b=base(d,x,z,a)
  if(!p)return garita(d,b,w,f,s)
+ if(id===624138786)return anexoCastelo(d,b)
  const v=f*.5,alto=3*p,tercero=p===3
  const t=i>=0?cal:tercero?blanco:s?(id%4===1?0xe8deca:crema):(id%3===2?0xf3e9d9:0xefe6d9)
  const faldon=s?(id%4?teja:0xa35539):(id%3?barro:0xa04b35)
@@ -629,6 +679,7 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
   }
   b(aparca,alero,v+.486,w*.565,.281,1.156)
  }
+ if(id===676311634)testeroCastelo(d,b,w)
  if(calle){
   for(const k of [-1,1])for(let j=0;j<p;j++){
    const u=k*w*.5,h=1.536+j*3
@@ -703,7 +754,7 @@ function destino(s){
   dir:s?'Carrera 50 #107-110':'Carrera 50 #107-40',
   residenciaPropia:s?666393505:1159069170,
   x:s?-4172.06:-4126.71,z:s?-1545.75:-1524.27,a:s?.841:.768,
-  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50 · seis traseras, paneles y piscinas en vista aérea':'Arcos, paneles y piscina común en vista aérea · portería estimada',
+  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50 · seis traseras, paneles y piscinas en vista aérea':'Arcos, paneles y anexo junto a la piscina · portería estimada',
   fuente:s?'https://www.waze.com/es-419/live-map/directions/villas-de-santoral-carrera-50-107-110-barranquilla?to=place.w.186908782.1868825677.12318533':
    'https://co.linkedin.com/company/ghl-collection-hotel-barranquilla',
   perspectivas:s?[
@@ -716,6 +767,8 @@ function destino(s){
     ojo:[-4101.4,4.693,-1571.3],rumbo:-1.036,inclinacion:.054,campo:65},
    {vista:'patio',nombre:'Piscina y palmas',origen:[-4070.7,-1647.35],
     ojo:[-4084,14.91,-1635],rumbo:.822,inclinacion:.681,campo:53,encuadre:.451},
+   {vista:'anexo',nombre:'Anexo de la piscina',origen:[-4056,-1639.1],
+    ojo:[-4063.20,22.6,-1667.19],rumbo:2.9580,inclinacion:0.5717,campo:41,encuadre:0.48},
    {vista:'tejados',nombre:'Tejados de la 51B',origen:[-4087.9,-1575.5],
     ojo:[-4123.5,32.91,-1612.65],rumbo:2.373,inclinacion:.463,campo:48,encuadre:.603}
   ],

@@ -647,7 +647,7 @@ function materialCompartido(T) {
   // El atlas guarda color y brillo. El campo de cubiertas se comparte con las torres.
   const hora={value:new T.Vector2(1,0)}
   mat.userData.cieloBAQ=hora
-  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-4'
+  mat.customProgramCacheKey=()=> 'fachadas-baq-vidrio-5'
   mat.onBeforeCompile = programa => {
     uniformesReflejos(programa.uniforms)
     programa.uniforms.cieloBAQ=hora
@@ -706,7 +706,7 @@ function materialCompartido(T) {
           float reflejoBAQ = smoothstep(perfilBAQ-.017,perfilBAQ+.017,rayoBAQ.y);
           float alturaBAQ = smoothstep(.025,.67,rayoBAQ.y);
           vec3 cieloFachada = mix(vec3(.59,.78,.94),vec3(.075,.29,.59),alturaBAQ);
-          cieloFachada = mix(cieloFachada,mix(vec3(1.,.43,.23),vec3(.15,.18,.49),alturaBAQ),cieloBAQ.y);
+          cieloFachada = mix(cieloFachada,mix(vec3(1.,.43,.23),vec3(.15,.18,.49),alturaBAQ),cieloBAQ.y*calidezQV(rayoBAQ));
           vec3 ciudadBAQ = vec3(.067,.115,.13)*(.52+.51*semillaBAQ);
           // El plano de fondo se desplaza con la dirección del observador.
           // Compartimos la máscara de pulido para dejar los marcos opacos.
