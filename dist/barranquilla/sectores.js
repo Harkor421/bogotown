@@ -72,7 +72,7 @@ function muro(d,s){
  const {x,z,X,Z,h,frente,malla}=s
  const l=hypot(X-x,Z-z),a=atan2(z-Z,X-x)
  const n=ceil(l/(d.detalle?3.05:6)),u=(X-x)/n,v=(Z-z)/n
- const cal=frente?0xf0dfc3:0xd2bb9f,base=frente?0xb98764:0xba9e88
+ const cal=s.santillana?0xf0cd97:frente?0xf0dfc3:0xd2bb9f,base=s.santillana?0xb06448:frente?0xb98764:0xba9e88
  for(let i=0;i<n;i++){
   const m=x+u*(i+.5),b=z+v*(i+.5),w=l/n+.026
   if(!d.detalle){
@@ -83,6 +83,16 @@ function muro(d,s){
   d.caja(m,y*.5-.21,b,w,y+.42,.21,a,cal)
   d.caja(m,y-.038,b,w,.094,.271,a,base)
   d.caja(m-u*.5,h*.5-.12,b-v*.5,.244,h+.32,.242,a,base)
+  if(s.santillana){
+   // Paños blancos, pilastras de terracota y albardilla clara en la 57.
+   const arriba=h+.16
+   d.caja(m,.49,b,w,.073,.282,a,0xf1e5d2)
+   d.caja(m-u*.5,h*.5+.075,b-v*.5,.263,h+.294,.295,a,base)
+   d.caja(m-u*.5,h+.263,b-v*.5,.296,.091,.335,a,0xf3eadb)
+   for(const r of [.587,arriba-.243,arriba])d.caja(m,r,b,w,.042,.047,a,0xf5eee2)
+   d.verja(m,(arriba+.516)/2,b,w-.232,arriba-.37,.032,a,0xf2e9dd)
+   continue
+  }
   if(malla){
    for(const r of [.61,h-.065])d.caja(m,r,b,w,.055,.07,a,0x425455)
    const barras=ceil(w/.19)
@@ -214,6 +224,7 @@ export function prepararSectores(red,datos){
      const hueco=Math.abs(dx*cos(e.a)-dz*sin(e.a))<e.ancho*.5&&Math.abs(dx*sin(e.a)+dz*cos(e.a))<2.6
      const frente=dist<24
      const s={x:x+b*u,z:z+b*v,X:x+(b+1)*u,Z:z+(b+1)*v,h,frente,malla:tipo==='fence'||grado===2||frente}
+     if(osm===677562762){s.santillana=true;s.malla=true}
      indice(limites,s,[s.x,s.z,s.X,s.Z],2.4)
      // La pared con juntas de Vizcaya se prolonga hasta el giro de la
      // entrada. Se conserva la colisión del borde y se omite la reja superpuesta.

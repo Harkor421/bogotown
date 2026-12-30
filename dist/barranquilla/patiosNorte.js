@@ -42,12 +42,25 @@ function torre(d,[x,z,a,w,f,n]){
    }
   }
  }
+ // En la foto desde la 57, las alas de los últimos pisos son marfil.
+ // Se mantiene el cuerpo continuo de ocre para la silueta a distancia.
+ const remate=h-paso*3
+ for(const k of lados)for(const j of lados){
+  b(k*5.231,remate+4.65,j*13.181,6.781,9.293,4.163,0xeee9db)
+  b(k*10.067,remate+4.65,j*9.238,2.99,9.293,4.814,0xeee9db)
+ }
  // Cornisas escalonadas en los cambios de material y bajo los áticos.
- for(const y of [12.4,h-6.2,h]){
+ for(const y of [12.4,remate,h]){
   const t=y===h?.34:.23
   b(0,y,0,23.64,t,23.63,marfil)
-  for(const k of lados)for(const j of lados)
+  for(const k of lados)for(const j of lados){
    b(k*5.244,y,j*13.14,7.058,t,4.52,marfil)
+   if(d.detalle){
+    b(k*5.244,y-.165,j*13.14,6.961,.059,4.431,0x8a7865)
+    b(k*5.244,y-.233,j*13.14,7.006,.076,4.49,blanco)
+    b(k*10.071,y-.208,j*9.197,3.179,.061,4.943,0xb1a496)
+   }
+  }
  }
  for(const k of lados){
   b(k*10.637,h*.5,0,.06,h,12.88,0x91715e)
@@ -61,23 +74,37 @@ function torre(d,[x,z,a,w,f,n]){
  }
  // Repetir ventanas solo en las caras que tienen huecos en la planta.
  for(let i=0;i<n;i++){
-  const y=i*paso,ph=i>=n-2
+  const y=i*paso,ph=i>=n-3
   for(const k of lados){
    const cristal=(i+2*k)%4?azul:humo
    b(k*10.713,y+1.426,0,.126,2.407,11.54,cristal)
    b(k*11.483,y+.073,0,1.871,.225,13.48,marfil)
    b(k*12.366,y+.988,0,.112,.096,13.421,blanco)
-   b(k*12.357,y+.507,0,.083,.852,13.38,ph?0x746254:0x7e7770)
-   if(d.detalle){
-    b(k*12.411,y+.547,0,.048,.797,13.319,0x8e999d)
-    for(const j of [-1,0,1])b(k*12.425,y+.561,j*6.619,.084,.959,.097,blanco)
+   if(!d.detalle)b(k*12.357,y+.507,0,.083,.852,13.38,0xb4ac9e)
+   else{
+    // Las barandas son abiertas. Cuatro secciones por nivel y dos puertas
+    // correderas con un parteluz entre los apartamentos.
+    b(k*12.357,y+.219,0,.071,.059,13.33,blanco)
+    for(let j=-2;j<2;j++){
+     const z=(j+.5)*3.314
+     d.verja(k*12.366,y+.589,z,3.214,.761,.031,Math.PI*.5,0xf5f0e7)
+     b(k*10.813,y+1.314,z,.088,2.201,.068,0xddd9ca)
+    }
+    for(const j of [-2,-1,0,1,2])b(k*12.414,y+.561,j*3.309,.072,.959,.077,blanco)
+    b(k*11.538,y+1.456,0,1.822,2.803,.151,i<4?caoba:ph?marfil:0xc49668)
+    if(i===3){
+     for(const j of [-1.5,-.5,.5,1.5]){
+      d.dintel(k*12.241,y+2.766,j*3.258,3.264,.644,.278,Math.PI*.5,caoba)
+      d.dintel(k*12.389,y+2.774,j*3.258,3.278,.473,.074,marfil)
+     }
+    }
    }
    for(const j of lados){
     const v=j*9.181
     b(k*11.54,y+1.65,v,.156,1.492,2.925,cristal)
     b(k*8.647,y+1.617,j*13.318,.136,1.408,1.787,cristal)
     b(k*10.026,y+1.611,j*11.636,2.194,1.451,.141,cristal)
-    if(i<4||ph)b(k*12.243,y+1.55,j*6.47,.331,3.072,.302,i<4?caoba:ocre)
+    if(i<4||ph)b(k*12.243,y+1.55,j*6.47,.331,3.072,.302,i<4?caoba:marfil)
     if(!d.detalle)continue
     b(k*11.612,y+.877,v,.178,.113,3.128,marfil)
     b(k*8.725,y+.889,j*13.318,.204,.112,2.014,marfil)
@@ -87,6 +114,7 @@ function torre(d,[x,z,a,w,f,n]){
      b(k*10.017,y+1.616,j*11.721,.073,1.453,.054,marfil)
      b(k*12.319,y+1.555,j*3.2,.136,3.087,.125,i<4?caoba:marfil)
     }
+    if(i===3)d.dintel(k*11.636,y+2.389,v,3.02,.381,.105,Math.PI*.5,marfil)
     if(i<4||ph)b(k*5.236,y+.041,j*(r+.026),6.732,.053,.103,i<4?0x803d30:0xd5ad77)
    }
   }
@@ -118,10 +146,11 @@ function entrada(d){
   for(let j=-17;j<=17;j++)if(j)b(j*.179,1.099,.044,.038,1.889,.043,metal)
   d.panel(-6.648,1.625,.546,0,5.198,.781,'99-santillana',g=>{
    g.fillStyle='#fff5d7'
+   g.save();g.translate(512,0);g.scale(1.62,1);g.translate(-512,0)
    g.font='italic 600 121px Georgia,serif'
    g.textAlign='center'
    g.textBaseline='middle'
-   g.fillText('Santillana',512,61,984)
+   g.fillText('Santillana',512,61,604);g.restore()
   })
   d.panel(-6.648,.97,.545,0,2.563,.313,'99-santillana-dir',g=>{
    g.fillStyle='#ffe7ad'
@@ -280,7 +309,7 @@ export const patiosNorte=[{
 },{
  id:'buena-santillana',n:'Santillana',dir:'Calle 99 #56-48',
  x:-2845.845,z:-1825.325,a:1.958,elevacion:-.244,radio:144,
- residenciaPropia:677562762,alcance:'Conjunto de referencia',
+ residenciaPropia:677562762,alcance:'Balcones, cornisas y rejas según vista desde la esquina. Acceso y caras ocultas aproximados',
  fuente:'https://img1.wsimg.com/blobby/go/17ebe00b-f11c-48cd-b816-fd57c33b7a36/APTO%20SANTILLANA%201505%20T2%20FICHA%2028072020.pdf',
  ocultar:torres.map(([x,z])=>[x,z]),
  dibujar(d){
@@ -289,4 +318,10 @@ export const patiosNorte=[{
   piscina(d)
   d.orientar()
  }
+},{
+ id:'buena-santillana-57',n:'Santillana · Esquina de la 57',dir:'Carrera 57 con calle 99',
+ x:-2829.8,z:-1862.9,a:Math.atan2(30.45,-39.87),elevacion:-.438,
+ edificio:{x:-2801.6,z:-1821.3,h:55.8,ancho:32.44,encuadre:.54,nombre:'Santillana'},
+ alcance:'Esquina y costado de ambas torres según una fotografía exterior. Posición aproximada del observador',
+ fuente:'https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-santillana'
 }]

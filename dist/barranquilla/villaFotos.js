@@ -1,5 +1,6 @@
 // Villa Santos. +Z apunta a la acera y el origen está en el borde de cada
 // planta. Los puntos de ocultación son interiores a los contornos de OSM.
+import {villa48Norte} from './villa48Norte.js'
 import {cota} from './terreno.js'
 const marfil=0xf4efe6,caliza=0xe4d6ba,piedra=0xb29986,gres=0xb26243,
  acero=0xa8b3b5,grafito=0x35383e,oscuro=0x243037,cristal=0x51717b,
@@ -130,41 +131,6 @@ function onix(d){
  for(const u of [-4.42,5.92])jardin(u,.72,4.69,1.43)
  arbol(-5.39,2,3.8,'palma')
 }
-function sunset(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3630.74,-1022.17,-2.025)
- cuerpo(0,-1.89,23.34,22.05,49.97,blanco)
- laterales(0,-1.89,23.34,22.05,14,3.09,6.71)
- c(0,2.46,-.88,23.4,8.08,2.48,grafito)
- for(let i=0;i<14;i++){
-  const y=6.71+3.09*i
-  for(const s of [-1,1]){
-   vidrio(s*2.43,y+1.3,-1.83,4.29,2.44,cristal,2)
-   balcon(s*2.43,y,-1.9,4.57,blanco,agua,1.55)
-   c(s*6.31,y+1.57,-1,3.08,3.11,1.88,blanco)
-   vidrio(s*6.31,y+1.59,-.014,2.91,2.28,i%3?cristal:agua,2)
-   vidrio(s*9.81,y+1.33,-1.82,3.21,2.43,cristal,2)
-   balcon(s*9.81,y,-1.9,3.7,blanco,agua,1.78)
-   if(d.detalle)c(s*11.64,y+.63,-1.1,.08,.93,1.8,agua)
-  }
- }
- c(0,49.82,-.99,23.73,.58,2.35,blanco)
- c(0,51.15,-10.15,5.2,2.42,5.21,blanco)
- c(0,6.28,.16,23.61,.76,1.97,blanco)
- c(0,3.79,.412,22.5,3.41,.12,cristal)
- for(const u of [-9,-6,-3,3,6,9])c(u,3.79,.49,.089,3.42,.1,acero)
- for(const u of [-4.25,4.25])c(u,3.26,1.13,1.09,5.35,1.7,oscuro)
- c(0,5.73,1.81,9.77,1.34,3.33,grafito)
- c(0,6.85,3.36,9.63,1.05,.086,agua)
- nombre(-1.36,5.82,3.49,5.54,'SUNSET 100')
- for(let i=0;i<4;i++)c(1.98+i*.51,5.8,3.49,.44,.47,.068,[0xf3ebea,0x9ea6af,0xb6828d,0xba596b][i])
- for(const u of [-7.97,7.97]){
-  if(d.detalle)for(let i=0;i<11;i++)c(u,.35+i*.13,.51,6.9,.057,.08,acero)
-  jardin(u,1.21,6.76)
- }
- c(0,.68,1.49,7.54,2.06,2.58,grafito)
- escalinata(0,2.8,6.51,1.74,10,.29,grafito)
-}
-
 // Dos proyectos vecinos del mismo promotor. El primero remata con grandes
 // marcos alrededor de los dúplex y la segunda pareja tiene pérgolas abiertas.
 function towers(d){
@@ -434,7 +400,5 @@ export const villaFotos=[
  sitio('luxor','Luxor','Calle 106, Villa Santos',
   'https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg',
   [-4026,-1415,-.29],[[-4045.2,-1404.5]],luxor,undefined,[-4038,-1405]),
- sitio('sunset-100','Sunset 100','Calle 100 #48-34',
-  'https://cdn2.infocasas.com.uy/repo/img/685adb064a6e4_infocdn__aecb43ae-7f0c-465e-a43e-a4d0ab6f9e91.jpeg',
-  [-3649,-1023,-.286],[[-3619.9,-1016.9]],sunset,undefined,[-3631,-1022]),
+ ...villa48Norte,
 ]

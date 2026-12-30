@@ -10,7 +10,12 @@ export function acabadoLocal(material,soloVidrio=false){
   s.uniforms.solNorte=dia
   s.uniforms.ocasoNorte=tarde
   const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying vec2 claseYPatio; varying vec3 tamCara; varying vec3 localNormal;\n#define frenteClase claseYPatio.x\n'
-  s.vertexShader=luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
+  s.vertexShader=`
+   #ifdef PLANTA_QV
+    attribute vec3 medidasQV;
+    attribute vec3 posicionQV;
+   #endif
+  `+luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
    vec4 pf=vec4(transformed,1.);
    vec3 nf=normal;
@@ -20,8 +25,15 @@ export function acabadoLocal(material,soloVidrio=false){
     pf=instanceMatrix*pf;
     nf=normalize(mat3(instanceMatrix)*normal);
     vec3 tam=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-    frenteLocal=position*tam; tamCara=tam;
-    vec3 tinta=instanceColor;
+    #ifdef PLANTA_QV
+     frenteLocal=posicionQV*tam;
+     tam*=medidasQV;
+     vec3 tinta=color.rgb*instanceColor;
+    #else
+     frenteLocal=position*tam;
+     vec3 tinta=instanceColor;
+    #endif
+    tamCara=tam;
     bool pano=tinta.b>tinta.r*1.22 && tinta.b>tinta.g*.93 && tinta.b>.045 && tinta.g>tinta.b*.31 && min(tam.x,tam.z)<.55 && tam.y>.37 && max(tam.x,tam.z)>.41;
     bool ladrillo=tinta.r>tinta.g*1.92 && tinta.r<.66 && tinta.g>tinta.b*1.18 && tam.y>.36;
     bool madera=ladrillo&&min(tam.x,tam.z)<.235&&max(tam.x,tam.z)<2.75&&tam.y>1.45&&tam.y<3.4&&tinta.r<.31;

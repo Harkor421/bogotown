@@ -73,7 +73,7 @@ export const volumenesNorte={
  'villa-la-ria':[[50.41,0xc49d7b],[50.41,0xc49d7b]],
  'villa-onix':[[32,0xf4efe6]],
  'villa-luxor':[[29.2,0xe4d6ba]],
- 'villa-sunset-100':[[49.97,0xf5f6f5]],
+ 'villa-sunset-100':[[39.30,0xf5f6f5,16],[36.14,0xf5f6f5,16]],
  'buena-balcones':[[64.47,0xad5442],[64.47,0xad5442]],
  'buena-palmetto':[[57.6,0xf7f3e9],[57.6,0xf7f3e9]],
  'buena-portobelo':[[51.3,0xa8a6a0],[51.3,0xa8a6a0],[51.3,0xa8a6a0]],

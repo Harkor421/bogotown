@@ -32,6 +32,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-sunset-100':2,
+ 'riomar-autoservicio-64':0,'riomar-merkakosta':1,
  'riomar-trinitaria-64':1,'riomar-ladrillo-64':1,'villa-piamonti':1,'riomar-patio-64b':2,'riomar-casa-64b-44':1,
  'riomar-laureles-64':1,'riomar-torre-parque-64':1,'riomar-body-soul':1,'riomar-cochera-64':1,
  'riomar-arco-57':1,'riomar-palma-57':1,'riomar-casa-grande-57':1,'riomar-marbella-91':1,'riomar-trebol-91':1,'riomar-montpellier':1,'riomar-par-57':1,'villa-caminos-alcazar':1,'villa-104-terraza':1,'villa-104-piedra':1,
@@ -305,5 +307,35 @@ for(const [i,r,a,b] of [[96958,-642094108,14534,14535],[96953,-642094092,14533,1
   assert.ok(a.x<b.x&&b.x<c.x)
   assert.ok(Math.abs(b.z-a.z-1.75)<.001&&Math.abs(b.z-c.z-.75)<.001)
   assert.ok(Math.abs((a.w-.002)/(c.w-.002)-1.83/2.3)<.001)
+ }
+}
+
+// La cámara de esquina queda en la calle y mira al edificio, por encima
+// del cerramiento. La geografía mantiene el acceso original en la 99.
+{
+ const c=red.norte.get('buena-santillana-57')
+ const a=red.norte.get('buena-santillana')
+ assert.ok(c&&a&&red.cerca(c.x,c.z,1,1))
+ assert.ok(!red.sectores.bloqueo(c.x,c.z,.6,0,'pie'))
+ const direccion=new T.Vector3(Math.sin(c.a),Math.tan(-c.elevacion),-Math.cos(c.a)).normalize()
+ const rayo=new T.Raycaster(new T.Vector3(c.x,cota(c.x,c.z)+1.65,c.z),direccion,.055,85)
+ const v=tallerUrbano(-11,-8,true)
+ a.dibujar(v)
+ const g=v.terminar()
+ assert.ok(g.getObjectByName('Dinteles de arco'))
+ assert.ok(rayo.intersectObject(g,true).length,'El costado de Santillana queda fuera de la cámara')
+}
+
+// Las dos torres y el zócalo de la reja cierran el predio de Sunset.
+// Piamonti está al otro lado de la 48, fuera de esa reja.
+{
+ const sunset=red.norte.get('villa-sunset-100')
+ for(const [x,z] of sunset.ocultar)assert.ok(red.solidosNorte(x,z,.15,0))
+ for(const nombre of ['villa-piamonti','villa-maxxis']){
+  const {x,z}=red.norte.get(nombre)
+ const via=red.cerca(x,z,1,4)
+ assert.equal(via?.s.nombre,'Carrera 48')
+ assert.ok(!red.solidosNorte(x,z,.71,0))
+ assert.ok(!red.solidosNorte(via.x,via.z,via.s.an/2,0))
  }
 }

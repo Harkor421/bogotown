@@ -37,3 +37,31 @@ assert.equal(agua.uniforms.qvDiaAgua.value,.38)
 assert.equal(pared.uniforms.ocasoNorte.value,.81)
 assert.ok(!pared.uniforms.qvHoraAgua)
 console.log('Material de agua y acabados de balcones con luz y reflejos compartidos')
+
+// Un módulo de piso mantiene la información de cada vano. La escala
+// de la segunda torre no debe cambiar ni el color ni el centro local.
+import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
+const celda=tallerUrbano(0,0,true)
+const modulo=c=>{
+ c(3,.91,-.73,2.045,1.18,.072,0x4a7785)
+ c(-1,1,0,.208,2.97,.26,0xe6d5b9)
+}
+for(const [y,escala] of [[2,1],[5,.965]])celda.planta('prueba',12,y,14,0,escala,modulo)
+const pisos=celda.terminar().getObjectByName('Pisos de vivienda')
+assert.equal(pisos.count,2)
+assert.equal(pisos.material.defines.PLANTA_QV,1)
+const {position,color,medidasQV,posicionQV}=pisos.geometry.attributes
+assert.equal(position.count,48)
+assert.ok(medidasQV.array.every(v=>v>0))
+for(let i=0;i<position.count;i++){
+ const origen=position.getX(i)-posicionQV.getX(i)
+ assert.ok(Math.abs(origen-(i<24?3:-1))<.0001)
+ assert.ok(Math.abs(medidasQV.getZ(i)-(i<24?.072:.26))<.0001)
+ assert.equal(color.getZ(i)>color.getX(i),i<24)
+}
+const alzado={...T.ShaderLib.lambert,uniforms:{}}
+pisos.material.onBeforeCompile(alzado)
+assert.ok(alzado.vertexShader.includes('tam*=medidasQV;'))
+assert.ok(alzado.vertexShader.includes('frenteLocal=posicionQV*tam;'))
+assert.ok(alzado.vertexShader.includes('color.rgb*instanceColor'))
+console.log('Dos niveles comparten el molde sin perder posición local, medidas ni tono de los vanos')

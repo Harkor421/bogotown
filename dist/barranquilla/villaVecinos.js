@@ -134,11 +134,11 @@ function piamonti(d){
  d.orientar()
 }
 
-const [x,z]=punto(-5.9,29.7),[u,v]=punto(.356,8.778)
+const [x,z]=punto(-5.9,20.09),[u,v]=punto(.356,8.778)
 export const villaVecinos=[{
  id:'villa-piamonti',n:'Edificio Piamonti',dir:'Carrera 48 #99-155',
  fuente:'https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-villa-santos-barranquilla-3802616',
  alcance:'Acceso, balcones y retranqueo central · parte posterior y dimensiones estimadas',
- x,z,a:atan2(u-x,z-v),radio:108,elevacion:-.224,ocultar:[[X,Z]],pisosJuego:5,alturaJuego:15.8,
+ x,z,a:atan2(u-x,z-v),radio:108,elevacion:-.303,ocultar:[[X,Z]],pisosJuego:5,alturaJuego:15.8,
  edificio:{x:X,z:Z,h:15.8,ancho:25.43,nombre:'Edificio Piamonti'},dibujar:piamonti
 }]

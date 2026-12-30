@@ -326,7 +326,7 @@ export const villa47=[
   'Planta y dirección',[lan],1.88,24.54,-.29,lanzerotti),
  vista('maxxis','Edificio Maxxis','99-121',
   'https://cdn2.infocasas.com.uy/repo/img/6a7f6dfb670b0_infocdn__d67e37fc-a319-48dc-aa97-ce9e97e06bbe.jpeg',
-  'Balcón lateral y corredera · repetición por planta, acceso y remate estimados',[maxx],9.51,28.22,-.259,maxxis),
+  'Balcón lateral y corredera · repetición por planta, acceso y remate estimados',[maxx],9.51,26.22,-.28,maxxis),
  vista('99-107','Viviendas del 99-107','99-107',
   'https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310',
   'Plantas de las casas',casas,2.129,28.38,-.106,pareadas)

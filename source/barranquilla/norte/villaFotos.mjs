@@ -40,10 +40,11 @@ const registros={
  'villa-la-ria':[676318919,676318917],
  'villa-onix':[751884088],
  'villa-luxor':[703270352],
- 'villa-sunset-100':[751540779]
+ 'villa-sunset-100':[751540779,751540778]
 }
 assert.deepEqual(villaFotos.map(v=>v.id).sort(),Object.keys(registros).sort())
 globalThis.document={createElement(){return {getContext(){return {
+ createLinearGradient(){return {addColorStop(){}}},fillRect(){},moveTo(){},quadraticCurveTo(){},stroke(){},
  save(){},translate(){},beginPath(){},rect(){},clip(){},restore(){},fillText(){}
 }}}}}
 let total=0
@@ -57,6 +58,10 @@ for(const v of villaFotos){
  assert.ok([x,z,cota(x,z),a,v.elevacion].every(Number.isFinite),id)
  assert.equal(new URL(v.fuente).protocol,'https:')
  if(v.residenciaPropia)assert.equal(red.residencias.get('residencia-'+v.residenciaPropia)?.accesoPropio,true,id)
+ if(v.desnivel){
+  const cotas=v.ocultar.map(([x,z])=>cota(x,z))
+  for(const [j,y] of cotas.entries())assert.ok(Math.abs(y-cotas[0]-v.desnivel[j])<.025,'desnivel de '+id)
+ }
  const edificios=registros[id]
  assert.deepEqual(v.ocultar.map(([u,w])=>{
   const ids=enPunto(u,w,.024)
@@ -86,6 +91,7 @@ for(const v of villaFotos){
     }else{
      assert.ok(obj.geometry.attributes.position.array.every(Number.isFinite))
      const p=obj.geometry.attributes.position
+     if(obj.name==='Piso de galería')continue
      textos+=p.count/4
      for(let k=0;k<p.count;k+=4){
       const u=new Vector3().fromBufferAttribute(p,k),m=new Vector3().fromBufferAttribute(p,k+2)

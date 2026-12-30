@@ -32,3 +32,9 @@ Para el diseño se consultaron [esta ficha de Villa Santos](https://www.fincarai
 Se ejecutó `patiosNorte.js` en JavaScript con una implementación de prueba del taller urbano en los dos niveles de detalle. Cada uno de los once puntos de sustitución cae dentro de una sola planta, con el ID esperado. Se comprobó que las dimensiones fueran positivas, las coordenadas finitas y los centros de las instancias estuvieran dentro del radio de 144 m. Al terminar cada conjunto se restablece la orientación. Se ejecutaron las funciones de los tres rótulos. Esta prueba no evalúa la apariencia en pantalla ni las colisiones con objetos externos al módulo.
 
 Las referencias externas se consultaron para modelar. No se incluyen fotografías, planos ni imágenes de los anuncios en los recursos del juego.
+
+## Vista de la esquina de la carrera 57
+
+La [fotografía del frente y del costado](https://lh5.googleusercontent.com/p/AF1QipPdmLwXYyforet_yoYjXMhiN0HNjthngguySjzC=w640-k-no) en la [galería de Santillana](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-santillana) permite ubicar la fila de arcos sobre las terrazas de la base rojiza. Los pasamanos son claros y los huecos entre los barrotes dejan ver el ventanal. Más arriba se ven los cuerpos ocres, el remate marfil y las molduras bajo los cambios de color. Otra imagen de la misma galería muestra la acera con palmeras y una reja blanca entre pilastras terracota.
+
+Se añadieron los intradoses curvos y las barandas abiertas en las dos torres. El cerramiento sigue el límite y la pendiente existentes. Se conserva la cámara de la portería y se añade `buena-santillana-57` en el cruce. La perspectiva y la repetición del alzado hacia la cara opuesta son estimadas. La foto no permite confirmar la naturaleza de la planta 32378.

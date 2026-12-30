@@ -78,7 +78,7 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
   const alineada=b=>id==='riomar-casa-grande-57'
    ? Math.hypot(b.origen[0]-x,b.origen[1]-z)<.01&&Math.abs(Math.hypot(b.x-x,b.z-z)-Math.hypot(6.944,9.087))<.01
    : Math.hypot(b.x-x,b.z-z)<10.1
-  assert.ok(cajas.some(b=>alineada(b)&&Math.abs(b.h-h)<.006&&b.c===tono),id+' · cuerpo '+j)
+  assert.ok(cajas.some(b=>alineada(b)&&Math.abs(b.h-(q.desnivel?.[j]||0)-h)<.006&&b.c===tono),id+' · cuerpo '+j)
   const m={...original,volumenesNorte:new Map([[3800,[h,tono]]])}
   const [cerca]=lotes(m,false,true),[lejos]=lotes(m,true,true)
   assert.equal(cerca.h,6)
