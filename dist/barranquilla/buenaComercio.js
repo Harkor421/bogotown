@@ -42,7 +42,6 @@ function dibujarNave(d,patio){
  const c=(x,y,z,w,h,l,t)=>d.caja(x,y,z,w,h,l,0,t)
  const caja=(u,v,r,s,y,h,t)=>c((u+v)/2,(y+h)/2,(r+s)/2,v-u,h-y,s-r,t)
  const u0=patio?-58.45:0,u1=patio?0:114.04
- const color=patio?amarillo:azul
  const frente=patio?-46:58
  const pie=nivel(patio?-27:frente),altura=pie+(patio?15.6:15.25)
  // Los apoyos profundos se entierran en el relieve, que cae hacia el
@@ -74,11 +73,14 @@ function dibujarNave(d,patio){
  }
  const borde=patio?-58.45:114.04,lado=patio?-1:1
  const prof=patio?78.42:86.398
- c(borde+lado*.079,altura-3.185,-prof/2,.171,6.74,prof,patio?amarillo:plata)
+ if(patio){
+  // El retorno amarillo y las lamas cubren también el lateral de carga.
+  caja(borde-.165,borde+1,-prof,-.161,altura-6.55,altura+.185,amarillo)
+  caja(borde-.191,borde+1,-prof,-.161,-13,altura-6.55,0x252d36)
+ }else c(borde+lado*.079,altura-3.185,-prof/2,.171,6.74,prof,plata)
  for(let i=0;i<11;i++){
   const z=-(i+.5)*prof/11
   if(patio){
-   c(borde-.105,altura-10.51,z,.175,7.57,prof/11+.016,0x252d36)
    c(borde-.21,altura-10.59,z,.239,7.8,.221,acero)
    if(d.detalle)for(let j=0;j<7;j++)c(borde-.219,altura-6.98-j*1.12,z,.079,.066,prof/11,0x64737c)
   }else c(borde+lado*.133,(altura-13)/2,z,.304,altura+13.45,.307,0xb8b4a8)
@@ -87,22 +89,53 @@ function dibujarNave(d,patio){
  // carrera 53 corresponde al extremo occidental de la hilera.
  const n=patio?10:20
  const ancho=(u1-u0)/n
+ // En las dos tomas desde las canchas el perfil blanco ocupa algo
+ // menos de un quinto del ancho del Patio. La cornisa entra en la
+ // nave para conservar el color del frente en edificiosLejanos.
+ const junta=2*ancho,galeria=7*ancho,salida=13*ancho
+ if(patio){
+  caja(u0,u1,-1.16,.002,-13,altura-6.55,0x272e37)
+  caja(u0,u1,-.84,.346,altura-6.55,altura+.38,amarillo)
+ }else{
+  const tramo=(u,v,y,tono,fondo)=>{
+   caja(u,v,-.84,.346,y,altura+.38,tono)
+   caja(u,v,-1.16,.002,-13,y,fondo)
+  }
+  tramo(0,junta,pie-.7,claro,0xb3babe)
+  tramo(junta,galeria,pie+3.33,azul,0x273d51)
+  tramo(galeria,salida,pie+4.42,azul,cristal)
+  tramo(salida,u1,altura-6,azul,0xbbb6a8)
+  c(junta,altura-7.71,.387,.142,16.12,.119,plata)
+  c(.129,altura-8.52,.389,.229,17.75,.13,plata)
+ }
  for(let i=0;i<n;i++){
   const u=u0+(i+.5)*ancho
-  const y=nivel(u),entrada=patio?i===1:Math.abs(u-frente)<17
-  const bajo=patio?altura-6.55:entrada?pie+4.42:Math.min(altura-4.15,y+4.85)
-  caja(u-ancho*.5,u+ancho*.5,-.148,.002,-13,bajo,patio?0x272e37:entrada?cristal:0xbbb6a8)
-  caja(u-ancho*.5,u+ancho*.5,-.166,.346,bajo,altura+.38,color)
+  const y=nivel(u),acceso=u>=galeria&&u<salida,ventanal=u>=junta&&u<galeria
+  const bajo=patio?altura-6.55:acceso?pie+4.42:y+4.85
+  if(!patio){
+   const color=i<2?claro:azul
+   if(!acceso)caja(u-ancho*.5,u+ancho*.5,-.166,.346,bajo,i<2?pie-.7:ventanal?pie+3.33:altura-6,color)
+   if(ventanal)c(u-ancho*.5,y+1.574,.137,.334,6.554,.284,plata)
+  }
   c(u,bajo-.043,.181,ancho,.131,.466,plata)
   if(!d.detalle)continue
   for(let j=0;j<13;j++){
    const x=u-ancho/2+(j+.5)*ancho/13
-   c(x,(bajo+altura+.36)/2,.357,.047,altura+.36-bajo,.046,patio?0xe2a716:0x1469a5)
+   c(x,(bajo+altura+.36)/2,.357,.047,altura+.36-bajo,.046,patio?0xe2a716:i<2?0xcbd1d4:0x1469a5)
   }
   if(patio){
    c(u-ancho*.5,y+3.14,.08,.154,10.21,.16,acero)
    for(let j=1;j<9;j++)c(u,bajo-j*.98,.048,ancho,.054,.067,0x5b6977)
-  }else if(entrada){
+  }else if(ventanal){
+   // Paños oscuros con soportes blancos junto al área de carga.
+   c(u,y+1.65,.061,.11,6.38,.14,acero)
+   c(u,y+3.56,.093,ancho,.13,.147,plata)
+   c(u,y+3.12,.048,ancho,.05,.075,acero)
+   for(const t of [-1,1]){
+    c(u+1.461*t,y+2.17,.019,.42,4.41,.032,0x365261)
+    c(u+1.461*t,y+.28,.055,ancho*.469,1.55,.09,hormigon)
+   }
+  }else if(acceso){
    for(let j=0;j<3;j++){
     const x=u+(j-1)*ancho/3
     c(x,pie+1.92,.093,.092,5.008,.113,plata)
@@ -111,7 +144,7 @@ function dibujarNave(d,patio){
    if(y<pie+.25)caja(u-ancho*.5,u+ancho*.5,.007,.13,y-1.12,pie+.36,hormigon)
    c(u,pie+1.075,.091,ancho,.086,.106,plata)
    c(u,pie+3.188,.091,ancho,.071,.106,plata)
-  }else if(!entrada){
+  }else{
    c(u-ancho/2,y+1.69,.053,.091,6.302,.118,0x948e83)
    for(let j=0;j<5;j++)c(u,bajo-.29-j*.96,.023,ancho,.032,.041,0xa29f96)
   }

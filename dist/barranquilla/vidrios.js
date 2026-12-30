@@ -47,7 +47,7 @@ export function acabadoMarquesina(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-4':'frente-urbano-4'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-5':'frente-urbano-5'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -123,6 +123,43 @@ export function acabadoLocal(material,soloVidrio=false){
     sombraV=vueloF/(vueloF+.173+claseYPatio.w*1.24);
     outgoingLight*=1.-sombraV*vec3(.46,.414,.345)*(.52+.48*solNorte);
    #endif
+   // Las losas vistas desde las torres usan metros locales. Calcular
+   // la huella de píxel antes de bifurcar, incluso en cantos oblicuos.
+   vec2 pasoLosaQV=fwidth(frenteLocal.xz);
+   float pxLosaQV=max(pasoLosaQV.x,pasoLosaQV.y);
+   if(pared.y>.985&&min(tamCara.x,tamCara.z)>1.03&&tamCara.y>.048&&pxLosaQV<.61){
+    vec3 tintaLosaQV=diffuseColor.rgb;
+    bool neutraQV=tintaLosaQV.r>tintaLosaQV.g*.88&&tintaLosaQV.b<tintaLosaQV.r*1.23;
+    if(neutraQV){
+     vec2 metrosLosa=frenteLocal.xz+tamCara.xz*.5;
+     vec2 limiteLosa=max(vec2(0.),tamCara.xz*.5-abs(frenteLocal.xz));
+     float menorLosa=min(tamCara.x,tamCara.z);
+     float azoteaQV=smoothstep(2.45,4.85,menorLosa);
+     // La impermeabilización se dispone en tiras. Los descansos y
+     // las terrazas estrechas usan una junta cuadrada más pequeña.
+     vec2 piezaLosa=mix(vec2(.566),vec2(1.027,3.87),azoteaQV);
+     if(tamCara.x<tamCara.z)piezaLosa=piezaLosa.yx;
+     vec2 ptLosa=metrosLosa/piezaLosa;
+     vec2 idLosa=floor(ptLosa);
+     vec2 juntaLosa=abs(fract(ptLosa+.5)-.5)*piezaLosa;
+     vec2 pLosa=max(vec2(.001),pasoLosaQV*.57);
+     vec2 sombraLosa=vec2(1.)-smoothstep(vec2(.001),vec2(.009)+pLosa,juntaLosa);
+     sombraLosa*=min(vec2(1.),vec2(.016)/pLosa);
+     float juntaQV=max(sombraLosa.x,sombraLosa.y);
+     float semLosa=semillaFrente(idLosa+floor(frentePos.y*.29));
+     float granoLosa=semillaFrente(floor(metrosLosa*64.));
+     float bordeLosa=min(limiteLosa.x,limiteLosa.y);
+     float penumbraLosa=1.-smoothstep(0.,.34,bordeLosa);
+     float desgasteLosa=semillaFrente(floor(metrosLosa*vec2(.67,.44)));
+     float polvoLosa=sin(metrosLosa.x*1.47+cos(metrosLosa.y*2.27))*sin(metrosLosa.y*.81);
+     float cercaLosa=1.-smoothstep(.021,.08,pxLosaQV);
+     float visibleLosa=1.-smoothstep(.09,.61,pxLosaQV);
+     float capaLosa=(semLosa-.5)*.092-.278*juntaQV-.134*penumbraLosa
+       +azoteaQV*(polvoLosa*.048+(desgasteLosa-.5)*.034)
+       +cercaLosa*(.109*(granoLosa-.5)+.069*(1.-smoothstep(.001,.019,bordeLosa)));
+     outgoingLight*=1.+capaLosa*visibleLosa;
+    }
+   }
    if(pared.y<-.7)outgoingLight*=vec3(.58,.62,.72);
    if(abs(pared.y)<.3){
     if(frenteClase>.5&&frenteClase<1.5){

@@ -162,3 +162,18 @@ assert.ok(fachadaLejana.fragmentShader.indexOf('outgoingLight=mix')<fachadaLejan
 matLejano.userData.anochecer.value=.91
 assert.equal(fachadaLejana.uniforms.nocheLejana.value,.91)
 console.log('Torres distantes · paños por planta y variación nocturna')
+
+{
+ const s=pared.fragmentShader
+ const paso=s.indexOf('pasoLosaQV=fwidth(frenteLocal.xz)')
+ assert.ok(paso>0&&paso<s.indexOf('if(pared.y>.985'))
+ assert.equal(s.match(/capaLosa\*visibleLosa/g)?.length,1)
+ // No añadir lecturas de textura a los materiales horizontales.
+ const bloque=s.slice(paso,s.indexOf('if(pared.y<-.7)',paso))
+ assert.ok(bloque.includes('tamCara.xz*.5')&&!bloque.includes('texture'))
+ // A distancia la mezcla debe converger al material de la malla.
+ const atenuacion=px=>Math.min(1,.016/Math.max(.001,px*.57))
+ assert.ok(atenuacion(.005)===1&&atenuacion(.13)<.22)
+ assert.ok(atenuacion(.61)<.047)
+ console.log('Losas y azoteas · escala local y atenuación de juntas')
+}

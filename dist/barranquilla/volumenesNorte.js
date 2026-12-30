@@ -25,7 +25,7 @@ export const volumenesNorte={
  'villa-piamonti':[[15.4415,0xe0d5c1,5]],
  'villa-melilla':[[30.656,0xb96047,10]],
  'villa-tikay':[[29.4565,0xc97957,9]],
- 'riomar-torre-parque-64':[[28.08,0xe6e5da]],
+ 'riomar-torre-parque-64':[[31.08,0xe6e5da,9]],
  'riomar-casa-grande-57':[[22.56,0x895e4e,6]],
  'riomar-trebol-91':[[12.48,0xefdcb1]],
  'riomar-montpellier':[[12.48,0xb65653]],

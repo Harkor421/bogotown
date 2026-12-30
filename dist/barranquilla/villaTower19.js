@@ -150,13 +150,13 @@ function tower19(d){
 // Extremo contiguo al muro de Tower 19. La planta conserva el retranqueo
 // de casi tres metros entre las dos alas que miran a la calle.
 function casaBalcon(d){
- const {b,ventana,laterales,jardinera}=base(d,vecina)
+ const {b,ventana,laterales}=base(d,vecina)
  b(.013,2.553,-1.486,15.844,7.277,13.685,tiza)
  for(const [x,w] of [[-5.804,4.183],[4.669,6.45]]){
   b(x,2.561,6.348,w,7.252,2.48,cal)
   b(x,3.256,7.402,w+.118,.438,1.717,tiza)
   b(x,6.184,7.331,w+.172,.245,1.858,tiza)
-  ventana(x,4.889,7.627,w*.737,2.207,3,0x6f9996)
+  ventana(x,4.889,7.627,x>0?1.782:w*.737,2.207,x>0?2:3,0x6f9996)
   d.cristalClaro(x,4.016,8.281,w-.11,1.117,.081,agua)
   b(x,4.601,8.285,w+.016,.059,.079,acero)
   for(const s of [-1,1]){
@@ -182,8 +182,26 @@ function casaBalcon(d){
   d.verja(x,1.202,8.669,w,2.22,.085,0,gris)
   for(const s of [-1,1])b(x+s*(w*.5-.032),1.085,8.673,.118,2.558,.178,aluminio)
  }
- b(4.672,.407,8.674,6.673,1.45,.33,cal)
- jardinera(4.549,.11,9.365,6.131)
+ // La toma desde los hastiales permite completar la segunda terraza.
+ b(4.648,6.606,8.203,4.443,1.293,.256,tiza)
+ b(4.734,3.485,8.352,5.249,.619,.225,tiza)
+ for(const k of [-1,1]){
+  const u=4.702+1.787*k
+  b(u,3.799,7.925,.583,.329,.516,carbon)
+  if(d.detalle)b(u+.25*k,4.012,7.909,.093,.408,.534,sombra)
+ }
+ b(4.672,.753,8.674,6.673,2.067,.33,cal)
+ for(const x of [1.456,7.889])b(x,.878,8.689,.286,2.588,.421,tiza)
+ b(4.672,1.941,8.672,6.678,.182,.451,tiza)
+ d.verja(5.996,1.977,8.619,3.799,.566,.083,0,gris)
+ if(d.detalle){
+  for(const x of [2.241,3.403,4.565]){
+   b(x,1.132,8.866,1.007,1.294,.077,tiza)
+   b(x,1.187,8.918,.855,.844,.033,arena)
+   for(let j=0;j<3;j++)b(x,.478+.079*j,8.918,.598,.031,.052,gris)
+  }
+  d.verja(7.542,4.662,7.986,.651,.922,.049,0,aluminio)
+ }
  laterales(-7.928,7.911,15.892,2,3.082,.042)
  for(const x of [-5.331,.248,5.503])for(const y of [1.593,4.536])b(x,y,-8.407,2.471,1.472,.162,vidrio)
  d.orientar()
@@ -298,8 +316,8 @@ export const villaTower19=[
   'Acceso y frente según dos galerías · remate y fondo aproximados',tower19),
   perspectivas:[foto('fachada','Torre completa',.082,24.159,1.747,-.445,79),
    {...foto('portal','Placa y acceso',4.822,16.444,1.688,-.092,51),encuadre:.514}]},
- vista('villa-106-balcon','Casa de balcón acristalado','Calle 106 · junto a Tower 19',vecina,-5.314,22.042,-3.148,-.209,2,6.346,ficha,
-  'Balcón y portón junto a Tower 19 · resto aproximado',casaBalcon),
+ vista('villa-106-balcon','Casa de balcón acristalado','Calle 106 · junto a Tower 19',vecina,-5.314,22.042,-3.148,-.209,2,7.253,ficha,
+  'Dos alas según fotos de calle · fondo aproximado',casaBalcon),
  vista('villa-106-ventanales','Ventanales de la calle 106','Calle 106 · hacia la carrera 50',sede,12.674,22.979,12.319,-.197,2,6.571,esquina,
   'Extremo junto a Tower 19 según foto · otras secciones estimadas',bloque106),
  vista('villa-106-vitrina','Vitrina de Ericka Correa','Calle 106 #49E-89 · Local 1',tienda,-1.013,16.478,-1.146,-.094,1,3.614,vitrina,

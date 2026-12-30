@@ -5,7 +5,7 @@ El módulo `villaTower19.js` conserva las plantas de [OpenStreetMap y sus colabo
 | Destino | Huella · centro x / z | Cobertura visual | Altura de juego |
 | --- | --- | --- | ---: |
 | `villa-tower19` | [703270351](https://www.openstreetmap.org/way/703270351) · −3996,5 / −1402,2 | Frente y acceso con placa. Ocho filas de ventanas sobre el vestíbulo | 28,92 m de cuerpo, 30,98 m con casetón |
-| `villa-106-balcon` | [751942764](https://www.openstreetmap.org/way/751942764) · −4004,2 / −1385,6 | Primer balcón y reja contiguos a Tower 19 | 6,35 m |
+| `villa-106-balcon` | [751942764](https://www.openstreetmap.org/way/751942764) · −4004,2 / −1385,6 | Dos terrazas y cerramiento contiguos a Tower 19 | 7,25 m |
 | `villa-106-ventanales` | [445126020](https://www.openstreetmap.org/way/445126020) · −3984,0 / −1428,1 | Extremo de la fachada hacia la torre, visto desde la calle | 6,57 m |
 | `villa-106-vitrina` | [706644913](https://www.openstreetmap.org/way/706644913) · −4022,4 / −1440,1 | Vitrina de Ericka Correa. Asignación de local probable | 3,61 m |
 
@@ -21,7 +21,7 @@ La proyección longitudinal sobre el eje de la 106 desde la esquina con la 49E s
 
 ## Las dos fachadas contiguas
 
-Al mirar la entrada desde el bulevar, el balcón de vidrio queda a la derecha y los ventanales altos a la izquierda. En la foto del portal, después de la jardinera del rótulo se ve una reja gris con barras verticales, dos travesaños y puntas. Detrás aparecen la esquina de un balcón de vidrio verde, sus soportes oscuros y el alero blanco con un punto de luz. La planta de 751942764 dibuja un retranqueo central de unos 2,8 m. La segunda ala, los vanos hacia el interior y la repetición de la baranda más allá de la foto son aproximaciones.
+Al mirar la entrada desde el bulevar, el balcón de vidrio queda a la derecha y los ventanales altos a la izquierda. En la foto del portal, después de la jardinera del rótulo se ve una reja gris con barras verticales, dos travesaños y puntas. Detrás aparecen la esquina de un balcón de vidrio verde, sus soportes oscuros y el alero blanco con un punto de luz. La planta de 751942764 dibuja un retranqueo central de unos 2,8 m. La [toma de los dos hastiales de la 106](villaHastiales106.md) completa el ala del lado de la 49E. Se ven un antepecho de vidrio, un parapeto cuadrado sobre la terraza, una puerta estrecha detrás de la baranda y dos bultos oscuros en los extremos. Se interpretaron como asientos. El muro de abajo muestra tres paneles, recreados sin marcas ni texto. Las caras laterales y el fondo siguen siendo aproximaciones.
 
 La toma oblicua muestra el lado de 445126020 que colinda con Tower 19. Una ventana grande queda dentro de un marco claro, junto a una entrada oscura y una serie de huecos verticales. Una palma oculta parte del primer nivel. El resto de los aproximadamente 36 m de frente no se ve con detalle. El [directorio de sedes](https://clinicasyhospitales.com.co/ips/instituto-de-rehabilitacion-cardiopulomar-del-caribe) sitúa el instituto que registra el mapa en el #49E-116, cerca del otro extremo del cuerpo largo. La guía de la calle también [registra el instituto en la 106](https://callejero-colombia.openalfa.com/calles/calle-106-villa-santos-barranquilla). No se atribuye un mismo negocio a toda la fachada ni se modifica el nombre cartográfico de la sede.
 
@@ -33,7 +33,7 @@ El registro local de numeración contiene `CL 106 49-89` en −4030,6 / −1443,
 
 ## Control en memoria
 
-Con el terreno y la geometría de `tallerUrbano` se comprobó que cada cámara alcanza primero la huella prevista y que los rayos interceptan el modelo. El rótulo de Tower 19 queda visible. Todas las matrices y colores son finitos. Las instancias intermedias y cercanas en el orden de la tabla son 291/546, 77/122, 123/184 y 27/53. El muestreo de centros y extremos de las cajas de las instancias dejó al menos 1,55 m hasta la vía cartografiada más próxima y no alcanzó las huellas contiguas. Se mantienen las colisiones originales del mapa. El ensayo aislado no incluye los vehículos ni la vegetación del navegador.
+Con el terreno y la geometría de `tallerUrbano` se comprobó que cada cámara alcanza primero la huella prevista y que los rayos interceptan el modelo. El rótulo de Tower 19 queda visible. Todas las matrices y colores son finitos. Las instancias intermedias y cercanas en el orden de la tabla son 291/546, 69/132, 123/184 y 27/53. El muestreo de centros y extremos de las cajas de las instancias dejó al menos 1,55 m hasta la vía cartografiada más próxima y no alcanzó las huellas contiguas. Se mantienen las colisiones originales del mapa. El ensayo aislado no incluye los vehículos ni la vegetación del navegador.
 
 ## Vistas del juego
 

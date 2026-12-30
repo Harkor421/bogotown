@@ -35,6 +35,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-106-hastiales':1,'villa-106-local':1,
  'riomar-vecina-laureles':1,'riomar-aura-85':1,'riomar-esquina-59b-85':1,
  'riomar-pabellones-58':1,'riomar-toldo-58':1,'villa-100-arco':1,'villa-100-reja':1,'villa-100-antepecho':1,'villa-100-vecina':1,
  'riomar-oculo-57':1,'riomar-chaflan-85':1,'riomar-jardin-57':1,
