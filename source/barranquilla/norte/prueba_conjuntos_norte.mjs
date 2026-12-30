@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-carmen':1,
  'riomar-casa-portico-55':1,'riomar-ventana-esquina-55':1,'riomar-ala-patio-55':1,'riomar-patio-bajo-55':1,'riomar-voladizo-55':1,'riomar-dos-panos-55':1,'riomar-ala-estrecha-55':1,'riomar-vecina-pietra-55':1,
  'villa-50-medianera':1,'villa-50-retiro':1,'villa-50-102':1,'villa-50-116':1,'villa-50-hilera':1,'villa-98-anden':1,'villa-50-patio':1,'villa-50-angulo':1,'villa-98-corta':1,
  'riomar-ala-84':1,'riomar-escalones-58':1,'riomar-ocre-59b':1,'riomar-ala-clara-59b':1,'riomar-regines':1,'riomar-karen':1,
@@ -1124,6 +1125,7 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
 {
  const casa=red.norte.get('riomar-casa-59-84')
  const alameda=red.norte.get('buena-alameda-casas')
+ assert.deepEqual(alameda.perspectivas.map(q=>q.vista),['interior','cubiertas','balcon-98','comedor','lavadero','visitantes','estacionamiento'])
  assert.equal(grupos.get(alameda.id).length,60)
  assert.equal(alameda.solidos.length,6)
  assert.equal(alameda.pisosJuego,3)
@@ -1162,7 +1164,7 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
    if(q===casa)assert.ok(hit.point.y>cota(...q.ocultar[0])+5.9)
   }
  }
- console.log('Cancha de Riomar y Alameda Campestre · 8 vistas y 6 carros')
+ console.log('Cancha de Riomar y Alameda Campestre · 11 vistas y 6 carros')
 }
 
 // Duville. Dos cuerpos de agua independientes y seis cámaras con

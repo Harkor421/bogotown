@@ -894,6 +894,145 @@ function cubiertaHilera(d,b,id,a,w,fondo,u){
  b(lado+s*.098,.398,fondo+.11,.109,.645,.11,0xa29c90)
 }
 
+// La vivienda del anuncio tiene un número, pero falta su ubicación
+// en la hilera. Estas dos vistas son ejemplos, sin numeración en el mapa.
+const casaMuestra=alameda.find(p=>p[5]===675166483)
+function tomaCasa(vista,nombre,u,v,h,X,Z,inclinacion,campo,encuadre){
+ const [x,z]=puntoPatio(casaMuestra,u,v),[m,n]=puntoPatio(casaMuestra,X,Z)
+ return {vista,nombre,origen:casaMuestra.slice(0,2),ojo:[x,h,z],
+  rumbo:Math.atan2(m-x,z-n),inclinacion,campo,encuadre}
+}
+// El comedor mira hacia el patio de luz. La planta conserva su perímetro,
+// con la sala abierta en los últimos metros bajo el segundo nivel.
+function comedorAlameda(d,b,fondo,puerta,w){
+ const crema=0xf7e1cd,blanco=0xfff6ee,cuero=0x563832,laton=0xb39164,metal=0x473e39
+ const ancho=w-.084,z=fondo+1.92
+ const plano=(x,y,z,w,h,l,c)=>d.bajoMarquesina(x,y,z,w,h,l,c)
+ b(0,.97,(puerta+fondo+3.824)*.5,w-.084,3.581,puerta-fondo-3.824,crema)
+ b(0,-.295,z,ancho,.938,3.867,0xdbbc9c)
+ plano(0,2.726,z,ancho,.164,3.867,blanco)
+ for(const x of [-1.936,1.849])plano(x,1.361,z,.113,2.688,3.852,crema)
+ for(const s of [-1,1]){
+  b(s*2.452,1.063,z,1.284,3.466,3.867,crema)
+  plano(s*1.598,1.361,fondo,.554,2.688,.143,crema)
+  b(s*1.327,1.395,fondo,.079,2.496,.121,metal)
+ }
+ d.cristalClaro(.428,1.38,fondo-.037,1.763,2.367,.045,0xafd3cd)
+ plano(0,2.554,fondo,2.856,.131,.146,crema)
+ for(const x of [-.523,-.438])b(x,1.364,fondo,.052,2.346,.087,metal)
+ b(0,.191,fondo,2.883,.051,.151,metal)
+ // Palma en maceta alta, puerta de vidrio desplazada y perfiles oscuros.
+ d.tronco(.361,.447,fondo-.662,.285,.215,.541,0x674331)
+ for(let j=0;j<5;j++){
+  const a=j*1.257
+  d.viga(.36,.654,fondo-.653,.36+.341*cos(a),1.563+.223*sin(a),fondo-.653+.283*sin(a),.016,0x7b8146)
+  d.mata(.36+.283*cos(a),1.254+.196*sin(a),fondo-.653+.237*sin(a),1.05,a,0x5a7635)
+ }
+ d.tronco(1.479,.313,fondo+.384,.223,.184,.285,0x835a46)
+ d.mata(1.482,.448,fondo+.392,1.262,1.97,0x43562b)
+ // Espejo biselado sobre la pared derecha. El vidrio es una aproximación
+ // tonal para evitar una segunda cámara de reflejo en el recorrido móvil.
+ plano(1.774,1.657,z-.562,.052,1.07,1.694,0xadaeaa)
+ b(1.736,1.654,z-.562,.034,.901,1.532,0x707c79)
+ for(const s of [-1,1]){
+  b(1.715,1.657+s*.491,z-.562,.025,.078,1.676,0xb7b6ae)
+  b(1.715,1.657,z-.562+s*.802,.025,.893,.069,0x989c97)
+ }
+ // Lámparas cilíndricas a tres alturas, suspendidas sobre la mesa.
+ const centro=.058,m=z-.055
+ for(let i=-1;i<=1;i++){
+  const x=centro+.428*i,y=1.893-.184*i
+  d.tronco(x,(2.66+y)*.5,m,.009,.009,2.66-y,laton)
+  d.tronco(x,y,m,.17,.169,.141,0xffebc4)
+  for(const h of [-.072,.072])d.tronco(x,y+h,m,.172,.172,.012,laton)
+  for(let j=0;j<10;j++){
+   const a=.6283*j
+   d.tronco(x+.169*cos(a),y,m+.169*sin(a),.006,.006,.133,0xe1b891)
+  }
+ }
+ d.cristalClaro(centro,.949,m,1.894,.042,1.057,0xa7b9aa)
+ for(const s of [-1,1]){
+  b(centro+s*.684,.55,m,.184,.765,.734,0x745143)
+  b(centro+s*.684,.918,m,.23,.048,.781,0xc59878)
+  for(const k of [-1,1]){
+   const x=centro+s*.494,t=m+k*.324
+   b(x,.599,m+k*.741,.541,.109,.474,cuero)
+   b(x,.847,m+k*.973,.544,.598,.109,cuero)
+   for(const u of [-.208,.208])for(const v of [-.165,.165])
+    b(x+u,.363,m+k*.741+v,.041,.405,.041,metal)
+   plano(x,.976,t,.487,.014,.368,0xcaa483)
+   d.tronco(x,.994,t,.154,.146,.022,blanco)
+   d.tronco(x,1.023,t,.103,.087,.041,crema)
+   b(x-.185,.993,t,.016,.015,.237,0xb8b5ac)
+  }
+  const x=centro+s*.751
+  d.tronco(x,.992,m,.083,.096,.037,laton)
+  d.tronco(x,1.085,m,.019,.033,.162,0xd4c6aa)
+  d.tronco(x,1.179,m,.049,.035,.037,laton)
+  d.tronco(x,1.311,m,.029,.031,.227,blanco)
+ }
+}
+function patioLabores(d,b,v){
+ // Toma lateral desde la corredera. Lavadero y torre de lavado bajo
+ // la cubierta de listones. Se mantiene libre el vano del patio.
+ const blanco=0xeeeae1,acero=0x919797,gris=0x495358,azul=0x303943
+ const pared=-v+1.949
+ b(-2.382,1.331,-v+1.962,1.216,2.538,.16,blanco)
+ b(-2.361,.732,-v+1.854,1.187,1.074,.055,0xd7d4ca)
+ d.cristalClaro(-1.734,1.377,-v+1.872,.031,2.35,.116,0xb8d3cf)
+ for(const x of [-1.734,-1.771])b(x,1.412,-v+1.82,.045,2.395,.045,0x9d9c93)
+ b(-2.579,.621,-v+.680,.68,.913,.722,blanco)
+ b(-2.579,1.554,-v+.680,.68,.926,.722,0xe0e1de)
+ for(const y of [.586,1.529]){
+  b(-2.224,y+.315,-v+.682,.036,.14,.714,0xd2d1c8)
+  for(let j=0;j<6;j++)b(-2.196,y+.331,-v+.919-j*.048,.018,.026,.023,j%2?gris:acero)
+  d.viga(-2.237,y,-v+.682,-2.197,y,-v+.682,.288,acero)
+  d.viga(-2.196,y,-v+.682,-2.177,y,-v+.682,.249,gris)
+  d.viga(-2.176,y,-v+.682,-2.153,y,-v+.682,.221,azul)
+  for(let j=0;j<18;j++){
+   const a=j*PI/9
+   d.viga(-2.191,y+.277*cos(a),-v+.682+.277*sin(a),-2.191,y+.277*cos(a+PI/9),-v+.682+.277*sin(a+PI/9),.026,acero)
+  }
+  b(-2.19,y+.326,-v+.523,.054,.079,.082,acero)
+ }
+ b(-2.611,.878,-v+1.515,.608,.201,.654,blanco)
+ b(-2.611,.978,-v+1.515,.474,.023,.544,0xb4b5af)
+ b(-2.874,1.218,-v+1.401,.039,.279,.025,gris)
+ b(-2.813,1.359,-v+1.401,.151,.039,.028,acero)
+ b(-2.859,1.94,-v+1.493,.209,.507,.399,blanco)
+ b(-2.742,1.801,-v+1.500,.035,.082,.294,gris)
+ d.tronco(-2.541,.559,-v+1.503,.053,.052,.485,0xc1c1bc)
+ for(const s of [-1,1]){
+  d.viga(-2.578,1.909,-v+1.123,-2.578+s*.18,1.827,-v+1.123,.009,acero)
+  d.viga(-2.578+s*.18,1.827,-v+1.123,-2.578,1.819,-v+1.123,.009,acero)
+ }
+ d.tronco(-2.578,1.972,-v+1.123,.009,.009,.138,acero)
+ for(const z of [1.398,1.533,1.625])d.tronco(-2.852,1.465,-v+z,.018,.018,.443,0xb4a079)
+ for(const k of [0,1,2])d.tronco(-2.058,1.355,pared-1.657-.058*k,.018,.023,2.371,k===2?gris:acero)
+}
+// En la toma de la carrera 65 los techos claros avanzan hacia
+// los vehículos en batería. En el modelo terminan antes del carril.
+const viseras65=new Set([675166480,675166481,675166482,675166483,675166484,675166485,675166486])
+function visera(d,w,calle,id){
+ const armazon=0x706a60,gris=id===675166483
+ d.planta(gris?'alameda-visera65-gris':'alameda-visera65',0,3.055,calle,0,(w-.175)/6,b=>{
+  for(let j=0;j<15;j++){
+   b(0,-.022*j,.128+j*.227,5.937,.084,.24,gris?0xb0aba1:0xf1f0e8)
+  }
+  for(const u of [-2.886,2.886]){
+   b(u,-.367,3.411,.138,.137,.121,armazon)
+   for(let k=0;k<4;k++)b(u,-.079*k-.12,.434+.852*k,.114,.132,.868,armazon)
+  }
+  b(0,-.352,3.417,6,.154,.104,0xd8d6cb)
+ })
+ if(!d.detalle)return
+ for(const s of [-1,1]){
+  const x=s*(w*.5-.223)
+  d.viga(x,2.054,calle-.128,x,2.816,calle+1.646,.054,armazon)
+  d.viga(x,2.966,calle-.081,x,2.628,calle+3.401,.041,armazon)
+ }
+}
+
 // El frente alto tiene tres paños con dos cambios de profundidad.
 // Medidas y límites de la extrapolación en norte/conjuntos99.md.
 function hilera(d,[x,z,a,w,f,id]){
@@ -902,14 +1041,15 @@ function hilera(d,[x,z,a,w,f,id]){
  const muro=[0xf3efe8,0xf4f1ea,0xe9e4d6,0xeee7da][id%4]
  // La galería no identifica la hilera. Se alternan los dos patios como
  // variación visual, sin fijar la casa de la foto en un lote determinado.
- const piedra=id%5===1
+ const piedra=id%5===1,muestra=id===casaMuestra[5]&&d.detalle
  const fondo=-v+2.121,calle=v-.036,puerta=calle-4.871
  const escala=(w-.062)/6,origen=-3*escala
  const u=t=>origen+t*escala
  const frentes=[[0,1.83,6.05],[1.83,3.70,7.8],[3.7,6,7.05]]
  // La planta baja se retranquea para el garaje. Dos planos a escuadra
  // dejan la entrada bajo la parte más saliente de la sala de televisión.
- b(0,.961,(fondo+puerta)/2,w-.084,3.59,puerta-fondo,muro)
+ if(muestra)comedorAlameda(d,b,fondo,puerta,w)
+ else b(0,.961,(fondo+puerta)/2,w-.084,3.59,puerta-fondo,muro)
  b(u(4.865),1.289,puerta+.339,2.218*escala,2.804,.754,marfil)
  b(u(4.55),1.364,puerta+.755,1.069,2.395,.122,teca)
  b(u(5.44),1.653,puerta+.757,.59,1.726,.126,vidrio)
@@ -944,19 +1084,20 @@ function hilera(d,[x,z,a,w,f,id]){
  // Los dos cupos de la lámina quedan bajo la placa delantera.
  b(0,2.777,(puerta+calle)/2,w-.048,.219,calle-puerta+.134,marfil)
  b(u(1.84),2.927,calle,3.659*escala,.19,.122,0x745e4f)
- b(u(4.85),3.217,calle-.229,2.286*escala,.779,.146,muro)
- b(u(4.85),3.623,calle-.223,2.326*escala,.082,.206,marfil)
+ if(!viseras65.has(id))b(u(4.85),3.217,calle-.229,2.286*escala,.779,.146,muro)
+ if(!viseras65.has(id))b(u(4.85),3.623,calle-.223,2.326*escala,.082,.206,marfil)
  // Patio de luz continuo en las medianeras. El remate delantero se
  // recorta para que los huecos de la sala miren a cielo abierto.
  b(0,1.132,-v+.095,w-.037,3.636,.14,muro)
  // Dos ventanas de los dormitorios sobre el patio según la planta del
  // segundo piso y el alero con teja visto desde la habitación de enfrente.
- b(0,1.421,fondo-.043,w*.626,2.43,.073,piedra?0x679f94:vidrio)
+ if(!muestra)b(0,1.421,fondo-.043,w*.626,2.43,.073,piedra?0x679f94:vidrio)
  for(const s of [-1,1]){
   b(s*w*.231,4.271,fondo-.037,w*.286,1.728,.078,vidrio)
   if(d.detalle)d.planta('alameda-reja',s*w*.231,4.271,fondo-.122,PI,w*.286,celosiaAlameda)
  }
  b(0,7.19,fondo-.054,w*.488,1.488,.095,vidrio)
+ if(viseras65.has(id))visera(d,w,calle,id)
  cubiertaHilera(d,b,id,a,w,fondo,u)
  if(!d.detalle)return
  b(0,8.714,fondo-.056,w-.069,.128,.257,marfil)
@@ -975,16 +1116,17 @@ function hilera(d,[x,z,a,w,f,id]){
  }
  // Correderas a escuadra en los dos ejemplos fotografiados.
  d.adoquin(0,-v+1.129,w-.194,1.997,piedra?0xd8cebc:0xc68e5c,.169)
- b(-w*.274,1.421,fondo-.537,.053,2.421,1.072,piedra?0x639b90:0x49656b)
- d.perfiles(0,1.421,fondo-.099,w*.62,2.429,.045,3,false,piedra?marfil:metal)
- b(-w*.274,1.421,fondo-1.049,.061,2.421,.068,piedra?marfil:metal)
+ if(muestra)patioLabores(d,b,v)
+ else b(-w*.274,1.421,fondo-.537,.053,2.421,1.072,piedra?0x639b90:0x49656b)
+ if(!muestra)d.perfiles(0,1.421,fondo-.099,w*.62,2.429,.045,3,false,piedra?marfil:metal)
+ if(!muestra)b(-w*.274,1.421,fondo-1.049,.061,2.421,.068,piedra?marfil:metal)
  if(piedra){
   d.planta('alameda-patio-piedra',0,.182,-v,0,escala,patioPiedra)
   d.mata(-.429,.582,-v+.445,.388,1.81,0x446438)
  }else{
   d.perfiles(.106*w,2.817,-v+1.112,w*.741,.095,1.976,5,false,marfil)
-  d.tronco(.31*w,.401,-v+.584,.261,.209,.466,0x744a32)
-  d.mata(.31*w,.578,-v+.586,1.686,id*.3,0x577133)
+  if(!muestra)d.tronco(.31*w,.401,-v+.584,.261,.209,.466,0x744a32)
+  if(!muestra)d.mata(.31*w,.578,-v+.586,1.686,id*.3,0x577133)
  }
  const sitio=u(5.595)
  if(id%3){
@@ -1093,13 +1235,17 @@ export const conjuntos99=[
  {
   id:'buena-alameda-casas',n:'Casas de Alameda Campestre',dir:'Carrera 64 #98-90 · Vía interna',
   fuente:'https://colombia.slideprop.com/venta/casa/atlantico/barranquilla/id-3717552.php',
-  alcance:'Cubiertas y testeros según tres vistas. Fachadas y patios de referencia. Reformas por vivienda y distribución de plazas estimadas',
+  alcance:'Cubiertas y testeros según tres vistas. Fachadas, patios y comedor de referencia. La casa fotografiada no está localizada en una hilera concreta',
   x:-2547.1,z:-2129.2,a:2.294,elevacion:-.181,radio:205,pisosJuego:3,alturaJuego:10.166,
   perspectivas:[
    {vista:'interior',nombre:'Vía interna',origen:[-2547.1,-2129.2],
     ojo:[-2547.1,1.65,-2129.2],rumbo:2.294,inclinacion:-.181,campo:47,encuadre:.67},
    {vista:'cubiertas',nombre:'Cubiertas desde la calle 98',origen:[-2457.037,-2160.153],
     ojo:[-2396.824,20.27,-2115.572],rumbo:-.839,inclinacion:.209,campo:41,encuadre:.695},
+   {vista:'balcon-98',nombre:'Extremos de las hileras',origen:[-2374.3,-2085.4],
+    ojo:[-2391.394,23.39,-2096.056],rumbo:-.89,inclinacion:.181,campo:46,encuadre:.816},
+   tomaCasa('comedor','Comedor y patio de referencia',-.689,5.581,1.579,.364,2.216,.063,56,.61),
+   tomaCasa('lavadero','Patio de labores de referencia',-.655,1.134,1.502,-2.613,1.132,.119,55,.605),
    {vista:'visitantes',nombre:'Casas de la carrera 65',origen:[-2434.983,-2206.948],
     ojo:[-2434.983,1.73,-2206.948],rumbo:-2.218,inclinacion:-.198,campo:51,encuadre:.799},
    {vista:'estacionamiento',nombre:'Parqueo de visitas',origen:[-2416.388,-2193.614],
