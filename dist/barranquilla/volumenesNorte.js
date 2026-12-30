@@ -2,6 +2,7 @@
 // de sus anclajes. Se miden en el modelo de calle, no son datos de catastro.
 // El cambio de celda conserva la misma altura y la silueta de cada plaza.
 export const volumenesNorte={
+ 'riomar-k58':[[34.32,0xe2c5ad,11]],
  'villa-huesca':[[12.48,0xefece3,4]],
  'villa-monte-cassino':[[16,0xe7dfc9,5]],
  'villa-castellana-99':[[12.48,0xebe9de,4]],
@@ -146,3 +147,6 @@ export const volumenesNorte={
  'villa-soho-102':[[37.7,0xf3f1ea,12]],
  'buena-atlantis':[[38.76,0xf5f5ed]]
 }
+
+// Mantener cada pieza de Catastro separada de las claves numéricas de OSM.
+export const claveVolumenNorte=b=>b.osm||('c'+b.catastro+'_'+b.pieza)

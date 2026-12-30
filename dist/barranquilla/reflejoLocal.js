@@ -1,3 +1,4 @@
+import {claveVolumenNorte} from './volumenesNorte.js'
 // Campo local de cubiertas. Un texel corresponde a 62,5 cm. Los primeros
 // dos canales guardan la cota de la azotea a intervalos de 1/128 m.
 // Azul y alfa identifican el edificio. Las últimas dos filas guardan
@@ -105,7 +106,7 @@ export function campoReflejos(red){
   const tabla={usados:0}
   for(const [k,lista] of visibles){
    const alturas=red.manzanas.get(k)?.volumenesNorte
-   for(const b of lista)raster(datos,x,z,b,alturas?.get(b.osm),tabla)
+   for(const b of lista)raster(datos,x,z,b,alturas?.get(claveVolumenNorte(b)),tabla)
   }
   tex.needsUpdate=true
  }

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-k58':1,'villa-loft-109':1,
  'villa-huesca':1,'villa-maria-isabel':2,
  'villa-monte-cassino':1,
  'villa-bio-banus':1,
@@ -1303,4 +1304,19 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  }
  assert.equal(vertices,24)
  console.log('49C · dos conjuntos, tres plantas, 24 vértices de cubierta')
+}
+
+{
+ const b=grupos.get('riomar-k58')[0]
+ assert.equal(b.catastro,200604)
+ const lejano=lotes(red.manzanas.get(-6005),true,true).find(q=>q.catastro===200604)
+ assert.equal(lejano.tonoNorte,0xe2c5ad)
+ assert.equal(lejano.pisosVisuales,11)
+ assert.equal(lejano.h,34.32)
+ const loft=red.norte.get('villa-loft-109')
+ assert.deepEqual(loft.perspectivas.map(t=>t.vista),['portal','recibidor','cocina','salon'])
+ const [casa]=grupos.get(loft.id)
+ assert.equal(casa.osm,1244655646)
+ for(const {ojo:[x,h,z]} of loft.perspectivas.slice(1))assert.ok(ocupa(casa.huella,x,z,0)&&h<loft.alturaJuego)
+ console.log('K-58 · volumen de Catastro, loft de la 109 · tres vistas interiores')
 }

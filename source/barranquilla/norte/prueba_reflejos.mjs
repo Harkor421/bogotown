@@ -1,3 +1,4 @@
+import {claveVolumenNorte} from '../../../dist/barranquilla/volumenesNorte.js'
 import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -54,7 +55,7 @@ for(const id of ['villa-bio-banus','buena-vizcaya','buena-palm-avenue','riomar-l
  for(const [k,obj] of activos)for(const b of obj.userData.lista){
   if(!b.huella||Math.hypot(p.x-b.x,p.z-b.z)>108||!ocupa(b.huella,b.x,b.z,0))continue
   if(![-1,1].every(s=>[-1,1].every(r=>ocupa(b.huella,b.x+s*.4,b.z+r*.4,0))))continue
-  const v=red.manzanas.get(k)?.volumenesNorte?.get(b.osm)
+  const v=red.manzanas.get(k)?.volumenesNorte?.get(claveVolumenNorte(b))
   const [clave,h,fila]=get(b.x,b.z)
   assert.ok(clave&&h>=cota(b.x,b.z)+(b.y||0)+(v?.[0]||b.h)-.005,b.osm+' '+h)
   if(v){

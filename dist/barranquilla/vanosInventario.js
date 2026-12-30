@@ -1,6 +1,5 @@
 // Generado con prueba_vanos.mjs --actualizar. Sin verificación fotográfica individual.
 export const vanosInventario=new Set([
- "cat_-6005_200604",
  "cat_-6005_24471",
  "cat_-7005_24619",
  "cat_-8006_23842",
@@ -458,7 +457,6 @@ export const vanosInventario=new Set([
  "osm_-17006_707107800",
  "osm_-17006_707107802",
  "osm_-17006_707107808",
- "osm_-17007_1244655646",
  "osm_-17007_1244655647",
  "osm_-17007_707107806",
  "osm_-17007_707107807",

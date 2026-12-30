@@ -8,9 +8,26 @@ La [planta 814815363 de OpenStreetMap](https://www.openstreetmap.org/way/8148153
 
 Se conservaron los cambios de dirección de la planta, el frente retranqueado y la curvatura de la cara posterior mediante seis tramos por cara. El volumen principal mide 34,32 m, estimación de la capa base. Se nivelaron los pisos desde una sola cota para evitar escalones en las juntas.
 
-En las fotos del acceso se distinguen el ala izquierda de ladrillo con ventanas altas y balcones de vidrio, una franja ancha de color carbón, paños blancos con antepechos mostaza y una pieza acanalada de tono tierra. La entrada de vidrio está protegida por una marquesina con tirantes y una cerca de lamas claras. Se omitió el texto que no se distingue en las fotos. La posición exacta del acceso, las proporciones, la repetición de las ventanas en los pisos altos, la parte posterior y la cubierta son estimaciones. El modelo usa geometría propia y las fotos se consultan en el sitio original.
+En las fotos del acceso se distinguen el ala izquierda de ladrillo con ventanas altas y balcones de vidrio, una franja ancha de color carbón, paños blancos con antepechos mostaza y una pieza acanalada de tono tierra. La entrada de vidrio está protegida por una marquesina con tirantes y una cerca de lamas claras. Se omitió el texto que no se distingue en las fotos. La posición exacta del acceso, las proporciones, la repetición de las ventanas en los pisos altos del frente, el resto de la cara posterior y la cubierta son estimaciones. El modelo usa geometría propia y las fotos se consultan en el sitio original.
 
-Se verificó en la malla del juego que `(-3361, -1107.5)` cae en una única planta sin modelo anterior y que la vista desde `(-3349, -1084)` queda libre a pie. El rayo de la cámara intercepta la fachada en el nivel de detalle alto. Se generaron 325 instancias a media distancia y 988 de cerca, sin matrices ni colores no finitos.
+Se verificó en la malla del juego que `(-3361, -1107.5)` cae en una única planta sin modelo anterior y que la vista desde `(-3349, -1084)` queda libre a pie. El rayo de la cámara intercepta la fachada en el nivel de detalle alto. Se mantuvieron las once plantas. La vista `patio` permite ver el lado corto y las terrazas del extremo desde una posición elevada sobre la calle 99.
+
+## Costado de la calle 99 y balcones del extremo
+
+La [foto desde un balcón](https://cdn2.infocasas.com.uy/repo/img/682de8e278eb4_infocdn__ysp6dwcbdxvwdnvupykh6xekmixgqth20jdamihnjpg.jpg) del [anuncio 192424508 de Villa Santos](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/192424508) muestra estos detalles en sus primeros 111 píxeles de ancho. La asociación al edificio se hizo por posición con el encuadre que se usó para [Monte Cassino](villaMonteCassino.md), [las casas frente a las gradas](villaGradas.md) y [los edificios de la pista](villaPareja.md). El anuncio sirve para consultar la panorámica. No acredita por sí solo el nombre de la torre que aparece al fondo.
+
+En el sistema local de la pista se usó una cámara en (65, 90), altitud 94,25 m de juego, rumbo 0,37 radianes respecto a −v, inclinación hacia el suelo de 0,059 y focal de 458 píxeles sobre la foto de 1000 × 750. En la escala del juego, la proyección a cota 108 m atraviesa el centro de los pisos visibles.
+
+| De izquierda a derecha | Intervalo x en la fotografía | Proyección en píxeles |
+| --- | ---: | ---: |
+| Cantos claros de las terrazas | 18–44 | 11–37 |
+| Huecos angostos en el paño de ladrillo | 55–60 | Centro en 48 |
+| Banda blanca del lado corto | 75–92 | 68–85 |
+| Extremo de ladrillo hacia la 49E | 110–111 | 102 |
+
+El desfase horizontal ronda ocho píxeles en ese extremo de la foto. En vertical la cubierta del modelo se proyecta unos veinte píxeles más abajo que la de la referencia. Se mantiene la cota anterior porque la posición y el ángulo de la cámara son aproximados. La distancia entre los pisos proyectados ronda nueve píxeles, comparable a la separación entre losas en la imagen. La forma de las barandas, su material, la profundidad de los vanos y los detalles tras el tejado de la casa vecina son aproximaciones. El color y las proporciones de los paños proceden del recorte. La foto no se carga en el navegador.
+
+La prueba aislada con `tallerUrbano` produjo 371 instancias a media distancia y 1324 de cerca, sin coordenadas no finitas ni vértices en los edificios vecinos. El mínimo entre los vértices y el borde de la calzada fue 3,49 m. El rayo central de la cámara de patio llega al volumen a 41,73 m en ambas calidades. Se probaron además ocho puntos por piso en cuatro niveles. Desde esa vista se distinguen los vanos, la franja clara, el ladrillo y los planos de las barandas, cantos y puertas del fondo.
 
 ## Pendientes de verificación
 

@@ -1,3 +1,4 @@
+import {claveVolumenNorte} from './volumenesNorte.js'
 import {plantaCasaCujavante} from './pistaVillaTerreno.js'
 import {ajustarVilla47} from './villa47.js'
 import {plantaOlimpica,olimpicaVilla} from './villaTiendas.js'
@@ -214,10 +215,12 @@ export function lotes(m,lejos=false,silueta=false){
  }
  // Contornos adicionales del distrito, separados de los identificadores OSM.
  if(m.adiciones)for(const [catastro,pisos,u,v,ancho,fondo,angulo,frente,p,pieza] of m.adiciones){
-  const h=pisos*3.12
+  const volumen=lejos&&m.volumenesNorte?.get(claveVolumenNorte({catastro,pieza}))
+  const h=volumen?volumen[0]:pisos*3.12
   if(lejos&&h<12&&ancho<210)continue
   const b={catastro,pieza,pisos,x:u*.1,z:v*.1,w:ancho*.1,d:fondo*.1,a:angulo*Math.PI/256,h,frente,
    tipo:pisos>4?'torre':ancho>125?'edificio':'casa',semilla:catastro>>>0}
+  if(volumen){b.tonoNorte=volumen[1];b.pisosVisuales=volumen[2]||pisos}
   if(!silueta){b.huella=Float32Array.from(p,q=>q*.1);b.materiales=m.materiales?.catastro.get(catastro)}
   lista.push(b)
  }

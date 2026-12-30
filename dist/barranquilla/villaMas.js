@@ -30,16 +30,61 @@ function tramo(d,x,z,X,Z){
  }
  return {w,b,vano,y0}
 }
+// El lado corto que mira a la 99 comparte muro con el balcón de atrás.
+// Las coordenadas se refieren al primer tramo de la cara cóncava.
+function testero(d,b,w){
+ const u=-w*.5
+ b(u-.071,H*.5+1.962,-10.82,.156,H-3.92,6.96,0xe6e9e7)
+ b(u-.074,H+.176,-9.41,.246,.46,17.37,carbon)
+ for(let i=0;i<10;i++){
+  const y=3.92+i*3.04
+  for(const [v,an,al] of [[-2.76,1.21,1.36],[-6.59,.71,.79],[-10.63,1.94,2.04],[-13.72,.63,.76]]){
+   b(u-.106,y+1.63,v,.198,al,an,(i===5||i===7)&&an>1.5?0x65869d:vidrio)
+   if(!d.detalle)continue
+   b(u-.214,y+1.62-al*.5,v,.168,.083,an+.14,marco)
+   if(an>1.5){
+    b(u-.209,y+1.63,v,.062,al,.059,marco)
+    b(u-.216,y+2.13,v,.064,.047,an,marco)
+   }
+  }
+ }
+}
+function balconesPatio(d,{b,vano,w,y0}){
+ // Unos siete metros y medio de terraza entre el paño de ladrillo
+ // y el blanco. El cerramiento de vidrio queda detrás del canto.
+ const l=-w*.5,r=1.06,m=(l+r)*.5,an=r-l
+ b(0,1.23,-1.53,w+.093,5.39,3.15,arcilla)
+ b((r-l)*.5,H*.5+1.96,-1.535,-l-r+.036,H-3.92,3.155,arcilla)
+ b(m,H*.5+1.96,-2.183,an+.05,H-3.92,1.935,0x887364)
+ b(r+.03,H*.5+1.96,.09,.21,H-3.92,.57,arcilla)
+ b(0,H+.189,-1.141,w+.159,.526,4.471,carbon)
+ b(m,H-.313,.769,an,.648,.34,arcilla)
+ for(let i=0;i<10;i++){
+  const y=3.92+i*3.04
+  vano(m-.021,y+1.409,-1.153,an-1.017,2.466,5,i%4===1?vidrio:sombra)
+  vano(3.76,y+1.741,.1,1.04,1.398,1,i%3?vidrio:sombra)
+  b(m,y,-.173,an+.105,.254,2.333,blanco)
+  d.cristalClaro(m,y0+y+.639,.854,an-.128,1.033,.054,0x6d8995)
+  b(m,y+1.179,.861,an-.084,.068,.085,marco)
+  if(!d.detalle)continue
+  for(let k=0;k<=7;k++)b(l+.066+k*(an-.132)/7,y+.641,.887,.043,1.069,.052,marco)
+  b(m,y-.127,-.19,an-.031,.058,1.608,0xa89a82)
+  b(3.88,y,.068,5.377,.039,.046,0xa65440)
+  d.cristalClaro(l+.079,y0+y+.637,-.104,.057,1.035,1.911,0x567587)
+  b(l+.079,y+1.179,-.105,.085,.067,1.918,marco)
+ }
+}
 function torre(d){
  for(const [j,[x,z,X,Z,f,c]] of frente.entries()){
   const {w,b,vano}=tramo(d,x,z,X,Z)
   // La planta se ensancha hacia la cara convexa. Un núcleo más ancho
   // completa cada junta por detrás de la piel de las viviendas.
-  const retranqueo=j===0?1.29:0
-  b(0,H/2-1,-(f+retranqueo)/2,w+.12,H+2,f-retranqueo,c)
-  b(0,H/2-1,-f*.56,w+(j===0||j===5?0:2.62),H+2,f*.821,c)
-  b(0,H+.19,-f*.5,w+.29,.38,f+.39,blanco)
+  const retranqueo=j===0?1.29:0,fondo=j===0?16.84:f
+  b(0,H/2-1,-(fondo+retranqueo)/2,w+.12,H+2,fondo-retranqueo,c)
+  b(0,H/2-1,-fondo*.56,w+(j===0||j===5?0:2.62),H+2,fondo*.821,c)
+  b(0,H+.19,-f*.5,w+.29,.38,f+.39,j===0?carbon:blanco)
   if(j===0){
+   testero(d,b,w)
    b(-2.19,H*.5+1.96,-.65,8.76,H-3.92,1.42,arcilla)
    b(0,1.22,-.62,w,5.51,1.39,0xa8573e)
    for(const u of [-4.47,.12,4.42])vano(u,2.3,.121,2.59,1.31,2,sombra)
@@ -81,16 +126,14 @@ function torre(d){
     vano(0,y+1.7,.128,w-1.18,1.98,4,sombra)
     b(0,y+.33,.127,w-.06,.69,.27,miel)
    }
-   if(j===0||j===5){
-    const s=j===0?-1:1
-    for(let k=0;k<3;k++)b(s*w*.5+s*.083,y+1.56,-3.77-k*4.37,.113,1.52,1.76,vidrio)
-   }
+   if(j===5)for(let k=0;k<3;k++)b(w*.5+.083,y+1.56,-3.77-k*4.37,.113,1.52,1.76,vidrio)
   }
  }
  for(let j=0;j<trasera.length-1;j++){
-  const {w,b}=tramo(d,...trasera[j+1],...trasera[j])
-  const c=j===0?arcilla:blanco
-  b(0,H*.5-1,-1.54,w+.087,H+2,3.14,c)
+  const panel=tramo(d,...trasera[j+1],...trasera[j])
+  if(j===0){balconesPatio(d,panel);continue}
+  const {w,b}=panel
+  b(0,H*.5-1,-1.54,w+.087,H+2,3.14,blanco)
   b(0,H+.19,-1.45,w+.13,.38,3.33,blanco)
   for(let i=0;i<10;i++){
    const y=3.92+i*3.04
@@ -127,7 +170,9 @@ function acceso(d){
 export const villaMas=[{
  id:'villa-sunset-view',n:'Sunset View',dir:'Carrera 49E #98A-52',
  fuente:'https://hotelandplace.com/es/hotel/acogedor-apartamento-en-exclusivo-barrio-de-barranquilla',
- alcance:'Acceso y niveles bajos sobre la carrera 49E',
+ alcance:'Acceso en la 49E. Testero de la 99 y extremo de los balcones de atrás por posición.',
+ perspectivas:[{vista:'patio',nombre:'Balcones hacia la calle 99',origen:ancla,
+  ojo:[-3425.7,20.46,-1125.85],rumbo:Math.atan2(38.65,-15.86),inclinacion:.019,campo:48}],
  x:-3349,z:-1084,a:Math.atan2(-12,18),elevacion:-.319,radio:116,
  ocultar:[ancla],dibujar(d){torre(d);acceso(d)}
 }]

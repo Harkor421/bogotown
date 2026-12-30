@@ -1,3 +1,5 @@
+import {rioK58} from './rioK58.js'
+import {villaLoft109} from './villaLoft109.js'
 import {villaHuesca} from './villaHuesca.js'
 import {villaMonteCassino} from './villaMonteCassino.js'
 import {villaCastellana99} from './villaCastellana99.js'
@@ -143,7 +145,7 @@ import {laCastellana} from './laCastellana.js'
 import {patiosRio} from './patiosRio.js'
 import {patiosNorte} from './patiosNorte.js'
 import {castillaVieja} from './castillaVieja.js'
-import {volumenesNorte} from './volumenesNorte.js'
+import {volumenesNorte,claveVolumenNorte} from './volumenesNorte.js'
 import {villaDos} from './villaDos.js'
 import {rioDos} from './rioDos.js'
 import {buenaDos} from './buenaDos.js'
@@ -251,7 +253,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia,rioCanoa,rioTurkana,villaCastilla,rioAzalea,villa49Edificios,villa48Altos,villaCasas49D,rioVentanas57,villaPatios49D,villa49C98,rioTiendas,villaTower19,rioCostados,villaTejas106,rioMarymount,villaBulevar,rioPatios57,rioAzoteas58,villaArco100,rioAzoteas85,villaHastiales106,villaPatio103,rioPatios59B,villaPalmas96A,buenaPabellon,rioJohanna,rioBosques,villaCelosia49D,rioFila58,villaLemans,rioNati,villaBalaustres,villaIsabella,rioBiffi,villaEsquina109,villaSantos110,rioTivoli64C,villaSolar109,villaTejas103,villaRosa,rioParque64B,rioTorre64B,villaTorres50,villaLatitud,villaSalon,rioAndrea,villaSalon108,villa47Axis,rioMilan,villaParque100,villaGaleriaAltos,rioDuville84,patioBrizo,rioAltoPrado,rioLinea56,rioTrasCatalunya,villaCassandra,villaMarsellesa,rioImpares59,rioCarrera58,rioTejas59B,rioTrama85,buenaPlantas,villaEquus,rioSantGervasi,villaCastellana99,villaMonteCassino,villaHuesca]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia,rioCanoa,rioTurkana,villaCastilla,rioAzalea,villa49Edificios,villa48Altos,villaCasas49D,rioVentanas57,villaPatios49D,villa49C98,rioTiendas,villaTower19,rioCostados,villaTejas106,rioMarymount,villaBulevar,rioPatios57,rioAzoteas58,villaArco100,rioAzoteas85,villaHastiales106,villaPatio103,rioPatios59B,villaPalmas96A,buenaPabellon,rioJohanna,rioBosques,villaCelosia49D,rioFila58,villaLemans,rioNati,villaBalaustres,villaIsabella,rioBiffi,villaEsquina109,villaSantos110,rioTivoli64C,villaSolar109,villaTejas103,villaRosa,rioParque64B,rioTorre64B,villaTorres50,villaLatitud,villaSalon,rioAndrea,villaSalon108,villa47Axis,rioMilan,villaParque100,villaGaleriaAltos,rioDuville84,patioBrizo,rioAltoPrado,rioLinea56,rioTrasCatalunya,villaCassandra,villaMarsellesa,rioImpares59,rioCarrera58,rioTejas59B,rioTrama85,buenaPlantas,villaEquus,rioSantGervasi,villaCastellana99,villaMonteCassino,villaHuesca,rioK58,villaLoft109]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -296,10 +298,10 @@ export function prepararNorte(red,lotes){
      if(!red.modeloNorte(b)){
       red.frentePorHuella.set(token(b),q)
       const volumen=volumenesNorte[q.id]?.[indicePieza]
-      if(volumen&&b.osm){
+      if(volumen&&(b.osm||b.catastro)){
        const manzana=red.manzanas.get(k)
        manzana.volumenesNorte??=new Map()
-       manzana.volumenesNorte.set(b.osm,volumen)
+       manzana.volumenesNorte.set(claveVolumenNorte(b),volumen)
       }
      }
     }
