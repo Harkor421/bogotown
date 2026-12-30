@@ -1529,3 +1529,41 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
  }
  console.log('El Encanto · quince vértices, 416 cotas de andén y seis vistas')
 }
+
+// Perspectivas a dos escalas de Palm Avenue. El testero debe quedar
+// visible desde la franja del Crowne Plaza, sin cruzar el patio de la 99.
+{
+ const torre=red.norte.get('buena-palm-avenue')
+ const sector=new T.Group()
+ for(let i=-12;i<=-11;i++)for(let j=-8;j<=-7;j++){
+  const g=red.sectores.crear(i,j,true)
+  if(g)sector.add(g)
+ }
+ sector.updateMatrixWorld(true)
+ let impactos=0
+ for(const nombre of ['ventanas','desde-santillana']){
+  const t=torre.perspectivas.find(v=>v.vista===nombre)
+  const [x,h,z]=t.ojo
+  assert.ok(!red.sectores.bloqueo(x,z,.61,0,'pie'))
+  for(const aspecto of [16/9,390/844]){
+   const campo=Math.max(t.campo+12*Math.max(0,1-aspecto),Math.min(105,360/Math.PI*Math.atan(t.encuadre/aspecto)))
+   const cam=new T.PerspectiveCamera(campo,aspecto,.03,250)
+   cam.position.set(x,h+cota(...t.origen),z)
+   cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+   cam.updateMatrixWorld(true)
+   const r=new T.Raycaster()
+   for(const u of [-.28,0,.28]){
+    r.setFromCamera(new T.Vector2(u,0),cam)
+    const golpe=r.intersectObject(sector,true)[0]
+    const [X,Z]=torre.ocultar[nombre==='ventanas'||u<0?1:0]
+    assert.ok(Math.hypot(golpe.point.x-X,golpe.point.z-Z)<20.3)
+    if(nombre==='ventanas'){
+     assert.ok(Math.abs(golpe.point.x+2963.8)<.26)
+     if(!u)assert.equal(golpe.object.name,'Pisos de vivienda')
+    }else assert.ok(golpe.distance>70&&golpe.distance<125)
+    impactos++
+   }
+  }
+ }
+ console.log('Palm Avenue · testero y volumen de ambas torres en horizontal y vertical',impactos)
+}

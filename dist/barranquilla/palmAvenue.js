@@ -18,6 +18,46 @@ const perfilesPalm=[
   [[-3.6,7.1],[-1.5,3.4],[2.5,5.9],[4.6,3.4],[11.3,6.3],[15.4,5.4],[19.1,4.7]]
  ]
 ]
+// Ventana doble con antepecho claro entre vanos. La envolvente de
+// ladrillo llega hasta el recorte de las dos hojas. Se retrasa el cristal
+// para que el dintel le haga sombra al pasar el sol sobre la terraza.
+function testeroHotel(d,b,x,inicio,alto,techo){
+ const z=.34
+ b(x-.049,techo+.213,0,.161,.426,13.986,coral)
+ b(x-.078,techo+.444,0,.203,.059,14.036,0x8b624f)
+ if(d.detalle){
+  // Tapa del peto, paño retrasado y los perfiles que asoman en cubierta.
+  b(x+3.784,techo+.677,1.07,1.31,.554,4.262,0x978579)
+  b(x+3.77,techo+.958,1.07,1.55,.068,4.334,0xc5b098)
+  for(const v of [-5.702,-.817,4.479]){
+   b(x+.331,techo+.739,v,.025,.839,.027,0x76706d)
+   b(x+.331,techo+1.191,v,.041,.069,.041,0xa0978c)
+  }
+ }
+ for(let k=0;k<20;k++){
+  const y=inicio+k*alto,h=y+1.572
+  // El paño claro ocupa el espacio entre ventanas. Se interrumpe antes de la coronación.
+  if(k)b(x-.057,y+.046,z,.116,alto-1.258,1.758,0xe7bda2)
+  if(!d.detalle){
+   b(x-.056,h,z,.118,1.221,1.575,vidrio[(k+2)%7])
+   continue
+  }
+  // Abertura dividida, bisel, vierteaguas, pequeño canal de sombra y marco.
+  d.planta('palm-oeste-biseles',x,h,z,0,1,c=>{
+   for(const s of pares){
+    c(-.057,0,s*.834,.134,1.296,.108,0xc88461)
+    c(-.089,0,s*.771,.055,1.214,.043,0x9d9b99)
+    c(-.087,s*.585,0,.051,.046,1.571,0xb1afaa)
+   }
+   c(-.092,0,0,.059,1.204,.057,0xaba7a1)
+   c(-.088,-.635,0,.214,.063,1.763,0xe7d5c4)
+   c(-.111,-.683,0,.141,.029,1.725,0x9a7261)
+   c(-.073,.628,0,.167,.064,1.698,0xab7764)
+  })
+  // El ritmo de las hojas se mantiene aunque cambie su luminosidad.
+  for(const s of pares)b(x-.035,h,z+s*.389,.065,1.136,.747,vidrio[(k*3+(s<0?2:1))%7])
+ }
+}
 function torre(d,p,j){
  const [X,Z,a,w,f]=p
  d.orientar(X,Z,a)
@@ -86,17 +126,7 @@ function torre(d,p,j){
  // Se mantiene la estimación anterior donde no llega esa visual.
  for(const s of pares){
   if(j===1&&s===-1){
-   const u=-extremo,z=.34
-   b(u-.017,techo*.5,z,.076,techo,2.02,0xe6b598)
-   b(u-.086,techo+.213,0,.246,.426,f-.184,coral)
-   for(let k=0;k<20;k++){
-    const y=inicio+k*alto
-    b(u-.068,y+1.61,z,.097,1.211,1.538,vidrio[(k+2)%7])
-    if(alta){
-     b(u-.103,y+.968,z,.246,.091,1.758,arena)
-     b(u-.138,y+1.61,z,.062,1.216,.057,perfil)
-    }
-   }
+   testeroHotel(d,b,-extremo,inicio,alto,techo)
    continue
   }
   b(s*(extremo+.012),techo*.5,-.54,.071,techo,f*.217,tierra)
@@ -160,7 +190,12 @@ export const palmAvenue=[{
  id:'buena-palm-avenue',n:'Palm Avenue',dir:'Calle 99 #56-41',
  fuente:'https://noesis.uis.edu.co/server/api/core/bitstreams/51f7c9f1-c240-4e0f-a757-841b69a24a0f/content#page=23',
  x:x+14*sin(a),z:z+14*cos(a),a:-a,elevacion:-.169,radio:215,
- perspectivas:[{vista:'torres',nombre:'Ambas torres',origen:torres[0].slice(0,2),
+ perspectivas:[
+  {vista:'ventanas',nombre:'Ventanas hacia la terraza',origen:[-2944.7,-1863.8],
+   ojo:[-2971.96,59.083,-1857.071],rumbo:.904,inclinacion:-.086,campo:45,encuadre:.341},
+  {vista:'desde-santillana',nombre:'Desde el costado de Santillana',origen:[-2845.2,-1787.2],
+   ojo:[-2845.2,1.697,-1787.2],rumbo:-.636,inclinacion:-.329,campo:51.4,encuadre:.551},
+  {vista:'torres',nombre:'Ambas torres',origen:torres[0].slice(0,2),
   ojo:[-2916.46,36.29,-1760.38],rumbo:-.012,inclinacion:.034,campo:49,encuadre:.563}],
  residenciaPropia:670850177,ocultar:torres.map(([X,Z])=>[X,Z]),
  dibujar(d){
