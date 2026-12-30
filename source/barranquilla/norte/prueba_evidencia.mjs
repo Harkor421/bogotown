@@ -47,7 +47,10 @@ assert.equal(evidencia({id:'osm_-1004_682830839',modelo:'buena-bonavista-salon'}
 assert.equal(evidencia({id:'cat_-1004_288809_1',modelo:''}).nivel,'planta')
 const anexo=evidencia({id:'osm_-1004_483867075',modelo:'villa-cosecha'})
 assert.equal(anexo.fotos.length,0)
-assert.equal(evidencia({id:'cat_-1004_32378_2',modelo:''}).nivel,'planta')
+const cancha=evidencia({id:'cat_-11007_32378',modelo:'buena-santillana-piscina'})
+assert.equal(cancha.nivel,'conjunto')
+assert.ok(cancha.fotos.some(([,url])=>url.endsWith('19_Piscina_3652_00862081ac.jpg')))
+assert.equal(evidencia({id:'osm_-12007_682947248',modelo:'buena-santillana-entrada'}).fotos[0][0],'Juegos y pabellón')
 const base={id:'osm_-8006_675452138',modelo:''}
 base.ref=evidencia(base)
 assert.ok(admite(base,'revision')&&admite(base,'fotos')&&!admite(base,'frente'))

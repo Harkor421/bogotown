@@ -171,15 +171,33 @@ function pabellonBonavista(d){
 function pabellonesSantillana(d){
  for(const [x,z,a,w,f,j] of [[-2828.7,-1801.2,-1.9828,9.24,9.574,0],[-2834.9,-1789.3,-1.9848,10.31,8.19,1]]){
   d.orientar(x,z,a)
-  const {b}=cara(d,0,0),tono=j?ocre:0xecc782,h=3.297
+  const {b}=cara(d,0,0),tono=j?0xd7d0c1:0xecc782,h=3.297
   b(0,.812,0,w,4.937,f,tono)
-  b(0,-.398,0,w+.061,2.24,f+.061,0x994f3d)
+  b(0,-.398,0,w+.061,2.24,f+.061,j?0xbfb7a5:0x994f3d)
   b(0,.764,0,w+.168,.148,f+.162,hueso)
   b(0,h-.386,0,w+.224,.148,f+.213,hueso)
   b(0,h-.155,0,w+.57,.316,f+.584,hueso)
   if(j){
-   d.tejado(0,h+.018,0,w+.653,1.024,f+.65,arcilla)
-   b(0,h+1.042,0,w-f+.143,.169,.223,0x9d5236)
+   // Testero tras la pérgola. El balcón mira a la piscina y los juegos.
+   b(0,h+1.574,0,w-.28,3.103,f-.237,tono)
+   for(let i=-1;i<=1;i++){
+    const u=i*2.976
+    b(u,h+1.514,-f*.5+.083,2.684,2.586,.126,hueso)
+    b(u,h+1.51,-f*.5+.005,2.511,2.442,.101,0x586270)
+    b(u,h+1.51,-f*.5-.052,.067,2.41,.055,cal)
+    if(!d.detalle)b(u,h+.666,-f*.5-1.376,2.962,.974,.047,0xc7c4b8)
+    if(d.detalle)d.verja(u,h+.699,-f*.5-1.426,2.916,.926,.038,0,cal)
+   }
+   b(0,h+.087,-f*.5-.615,9.149,.251,1.742,cal)
+   b(0,h+1.19,-f*.5-1.415,9.031,.084,.091,cal)
+   for(const k of lado){
+    b(k*4.469,h+.702,-f*.5-.669,.071,.978,1.516,cal)
+    b(k*4.466,h+.72,-f*.5-1.41,.129,1.064,.122,cal)
+   }
+   b(0,h+3.113,0,w+.411,.243,f+.454,cal)
+   b(0,h+3.307,0,w+.594,.152,f+.566,hueso)
+   d.tejado(0,h+3.382,0,w+.653,1.024,f+.65,0xcfb9a4)
+   b(0,h+4.406,0,w-f+.143,.169,.223,0xc0af9f)
   }else{
    b(0,h+.041,0,w+.474,.103,f+.48,0xb8a68a)
    b(0,h+.193,0,w-.39,.254,f-.417,0xe0ca9f)
@@ -195,7 +213,7 @@ function pabellonesSantillana(d){
    }
    for(let t=0;t<=n;t++){
     const u=(L-.364)*(t/n-.5)
-    b(u,1.127,.082,.34,3.619,.272,j?0xc88b66:hueso)
+    b(u,1.127,.082,.34,3.619,.272,j?0xe5dfd2:hueso)
     b(u,2.858,.107,.465,.164,.358,hueso)
     if(d.detalle)b(u,.654,.129,.411,.218,.317,hueso)
    }
@@ -205,7 +223,7 @@ function pabellonesSantillana(d){
     const v=t*(f*.5+.215)
     for(let j=0;j<3;j++)b((j-1)*3.13,2.982,v,.217,.058,.182,luz)
     if(j){
-     for(let i=-23;i<=23;i++)d.viga(i*.228,3.319,v,i*.221,3.431,v-.45*t,.049,i%2?0xb86144:0xbe6a43)
+     for(let i=-23;i<=23;i++)d.viga(i*.228,6.718,v,i*.221,6.83,v-.45*t,.049,i%2?0xd4c5b3:0xc5b6a2)
     }
    }
    for(const t of lado){
@@ -356,7 +374,7 @@ export const buenaEste=[
   ocultar:[[-2691.8,-2022.9]],dibujar:pabellonBonavista},
  {id:'buena-santillana-entrada',n:'Santillana · Pabellones',dir:'Calle 99 #56-48 · Carrera 56',
   fuente:'https://image1.slideserve.com/1937231/slide6-l.jpg',
-  alcance:'Planta del proyecto y foto parcial',...vista(santillana,7.8,2.2,8.27,-9.3,.012,17,3.55),
+  alcance:'Planta del proyecto y vista desde los juegos. Frente y huecos estimados',...vista(santillana,7.8,2.2,8.27,-9.3,.012,17,6.68),
   ocultar:[[-2834.9,-1789.3],[-2828.7,-1801.2]],dibujar:pabellonesSantillana},
  {id:'buena-alameda-entrada',n:'Alameda Campestre · Pabellón de la carrera 64',dir:'Carrera 64 #98-90',
   fuente:'https://www.elheraldo.co/resizer/v2/JSVUXBQP2JCWJMVSECWOFBJK3Y.jpeg?auth=fa7a619bc5798f9168856333fba5f321e3c514c5fcc8883c1b00d0702807393d&height=675&quality=70&smart=true&width=1200',

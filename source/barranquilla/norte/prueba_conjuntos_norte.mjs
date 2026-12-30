@@ -1,3 +1,4 @@
+import {puntoSantillana,nivelPatio} from '../../../dist/barranquilla/santillanaSuelo.js'
 import {evidencia} from '../../../dist/barranquilla/evidenciaNorte.js'
 // Prueba de la capa de conjuntos y parques con las mallas reales y el terreno activado.
 // No se abre un navegador. El lienzo solo permite generar atlas y rótulos en memoria.
@@ -32,6 +33,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'buena-santillana-piscina':1,
  'riomar-carmen-adriana':1,'riomar-orsomarso':1,
  'villa-tower19':1,'villa-106-balcon':1,'villa-106-ventanales':1,'villa-106-vitrina':1,
  'riomar-dazareth':1,'riomar-bernny':0,'riomar-samoa-2':1,
@@ -421,4 +423,44 @@ for(const [id,destino] of red.norte){
   const hit=r.intersectObject(g,true)[0],[u,v]=destino.ocultar[indice]
   assert.ok(hit&&hit.distance>12&&hit.distance<37&&Math.hypot(hit.point.x-u,hit.point.z-v)<12,nombre+' · bloque de la 105, distancia '+hit?.distance)
  }
+}
+
+{
+ const patio=red.norte.get('buena-santillana-piscina'),nivel=nivelPatio(cota)+.105
+ assert.equal(patio.pisosJuego,0)
+ assert.deepEqual(patio.perspectivas.map(t=>t.vista),['juegos','terraza'])
+ for(const {ojo:[x,y,z],origen} of patio.perspectivas){
+  assert.ok(!red.solidosNorte(x,z,.19,0))
+  assert.ok(Math.abs(cota(...origen)-cota(x,z))<.04&&y>=1.6)
+ }
+ // Muestras del borde del andén de la 56 y la curva del acceso interior
+ // anteriores a nivelar. Cambios de terreno requieren revisar las pendientes.
+ for(const [x,z,h] of [[-2790.327,-1755.025,84.58376],
+  [-2782.662,-1752.328,84.22527],
+  [-2774.998,-1749.631,83.76042],
+  [-2769.649,-1747.688,83.34857],
+  [-2765.165,-1745.975,83.03322],
+  [-2760.681,-1744.261,82.85478],
+  [-2804.835,-1796.179,82.2403],
+  [-2799.83,-1793.17,81.9671],
+  [-2794.826,-1790.162,81.95258],
+  [-2791.312,-1787.441,81.71722],
+  [-2786.621,-1782.96,81.81064],
+  [-2781.931,-1778.479,81.71283],
+  [-2777.696,-1775.496,81.69804],
+  [-2776.157,-1775.078,81.65746],
+  [-2774.618,-1774.66,81.59862]])
+  assert.ok(Math.abs(cota(x,z)-h)<.001,'Vía junto a Santillana')
+ assert.ok(!red.solidosNorte(patio.x,patio.z,.25,0))
+ for(const [u,v] of [[22,-32],[23,-24.6],[17.38,-29.73]]){
+  const [x,z]=puntoSantillana(u,v)
+  assert.ok(red.solidosNorte(x,z,.1,0),'Santillana · borde del agua')
+ }
+ assert.ok(red.solidosNorte(-2792.2,-1769.2,.1,0))
+ for(const [u,v] of [[28.94,-35],[16.45,-38]]){
+  assert.ok(!red.solidosNorte(...puntoSantillana(u,v),.18,0),'Santillana · pasillo seco')
+ }
+ // El borde y el fondo del vaso deben quedar por encima de la ladera.
+ for(let u=10.6;u<30;u+=.22)for(let v=-48;v< -21;v+=.22)
+  assert.ok(cota(...puntoSantillana(u,v))<nivel+.022,'Terreno dentro del solado de Santillana')
 }

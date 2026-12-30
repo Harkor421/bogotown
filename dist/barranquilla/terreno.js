@@ -1,3 +1,4 @@
+import {nivelarSantillana} from './santillanaSuelo.js'
 import {nivelarCujavante} from './pistaVillaTerreno.js'
 import {nivelarPistas} from './pistasRaquetas.js'
 // Metros relativos al datum vertical del modelo, independientes de las alturas
@@ -16,6 +17,7 @@ export function instalarTerreno(d){
  if(d.terrazas)prepararTerrazas(d.terrazas)
  if(d.firenze)prepararTerrazas(d.firenze)
  if(d.x< -3400&&d.z< -1650&&d.x+d.ancho*32> -3170&&d.z+d.filas*32> -1480)prepararTerrazas(nivelarPistas(cota))
+ if(d.x< -2840&&d.z< -1810&&d.x+d.ancho*32> -2778&&d.z+d.filas*32> -1758)prepararTerrazas(nivelarSantillana(cota))
  if(d.x< -3546&&d.z< -1248&&d.x+d.ancho*32> -3396&&d.z+d.filas*32> -1102)prepararTerrazas(nivelarCujavante(cota))
 }
 export const hayTerreno=()=>!!datos

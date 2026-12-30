@@ -15,8 +15,8 @@ En los dos pabellones se estiman la altura del remate, las ventanas laterales, e
 La [planta urbanística de Marval](https://image1.slideserve.com/1937231/slide6-l.jpg) sitúa el acceso peatonal junto al carril vehicular y un pabellón transversal antes de la piscina. Tomando los ejes de [las torres de Santillana](patiosNorte.md), las dos piezas se hallan en la misma fila, a unos 14 y 13 m del borde de acceso. La [ficha fotográfica de la torre 2](https://img1.wsimg.com/blobby/go/17ebe00b-f11c-48cd-b816-fd57c33b7a36/APTO%20SANTILLANA%201505%20T2%20FICHA%2028072020.pdf) muestra un paño ocre con cornisa clara junto al edificio, el entorno de la piscina y una cubierta de teja sobre madera. Esta última ya se interpreta en la vista del conjunto.
 
 - [682947249](https://www.openstreetmap.org/way/682947249), la pieza más próxima al carril de entrada, se modela con cornisa plana y dos paños de ventana en cada cara.
-- [682947248](https://www.openstreetmap.org/way/682947248), entre la piscina y la esquina con carrera 56, se modela con tres paños y cubierta de teja. La diferencia de cota con la primera pieza es de unos 2,15 m.
-- El volumen catastral 32378 queda pendiente. La planta del proyecto muestra allí una cancha. Se necesita una foto posterior a la construcción para aclarar la diferencia.
+- [682947248](https://www.openstreetmap.org/way/682947248), entre la piscina y la esquina con carrera 56, se modela con tres paños, cubierta a cuatro aguas y el segundo nivel con baranda abierta visible desde los juegos. La diferencia de cota con la primera pieza es de unos 2,15 m.
+- La [comprobación de abril de 2026](santillanaPatio.md) sitúa la cancha elevada en la huella c32378. El uso del basamento queda pendiente.
 
 La vista `buena-santillana-entrada` conserva las dos plantas por separado. Su función exacta, el color de cada paño, los materiales y la forma de ambas cubiertas son aproximaciones. La planta comercial no demuestra que todos los detalles se mantuvieran en la obra.
 
@@ -45,7 +45,7 @@ Las cinco huellas coinciden de una en una con los puntos de sustitución. Se com
 | --- | ---: | ---: | ---: |
 | Brizo | 47 | 293 | 2,41 m |
 | Bonavista | 70 | 252 | 1,01 m |
-| Santillana | 130 | 300 | 3,46 m |
+| Santillana | 151 | 321 | 3,46 m |
 | Alameda Campestre | 64 | 325 | 1,19 m |
 
 En Alameda se retiró 1,18 m el costado del pabellón que linda con la vía interior. Los vértices de la cubierta conservan al menos 43 cm de margen. Al comprobar también las cajas de las plantas y las piezas nuevas, el elemento más próximo al carril es un seto a 39 cm del borde. Las cámaras de Alameda alcanzan los cinco puntos comprobados en cada uno de los tres textos del conjunto, contando las dos líneas del monolito y la placa de la recepción. En Altos de Bonavista la línea de servicio del mapa pasa por los peldaños que ya tiene la entrada. El pasamanos acompaña esos mismos peldaños. La incoherencia con el trazado vial sigue pendiente. Las cuatro vistas conservan los volúmenes de colisión anteriores.

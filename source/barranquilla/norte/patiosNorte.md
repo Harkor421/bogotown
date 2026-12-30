@@ -12,7 +12,7 @@ El [material comercial de Marval](https://www.slideserve.com/krikor/santillana-c
 
 El destino `buena-santillana` reemplaza únicamente las [plantas 682947251](https://www.openstreetmap.org/way/682947251) y [682947250](https://www.openstreetmap.org/way/682947250). Conserva la ubicación de la entrada en el [contorno 677562762](https://www.openstreetmap.org/way/677562762). Se estiman 3,10 m entre pisos, 55,8 m hasta el último forjado y 58,4 m hasta el remate del núcleo. La división de color en el cuarto piso, la reja y el letrero, los detalles del ático y las medidas del área de piscina son aproximaciones. El nivel de detalle lejano conserva los vanos, las cornisas y el volumen de los balcones.
 
-Se conservan los dos pabellones del mapa y la pieza catastral 32378 de dos pisos. El plano comercial muestra una cancha cerca de esta última, pero no hay una fotografía actual que permita sustituir el edificio por una cancha. El modelo omite los interiores.
+La [galería del 24 de abril de 2026](santillanaPatio.md) muestra las dos torres en beige claro, los juegos junto a la cancha azul y los tres vasos. Prevalece sobre los colores de las imágenes antiguas. Los dos pabellones conservan sus anclajes y la pieza catastral 32378 se dibuja como cancha elevada en el destino `buena-santillana-piscina`. El uso del espacio inferior sigue pendiente.
 
 ## Villa Santos · Conjunto Residencial Palmera Real, calle 107 #49E-60
 
@@ -31,7 +31,7 @@ Para el diseño se consultaron [esta ficha de Villa Santos](https://www.fincarai
 
 ## Pruebas del módulo
 
-Se ejecutó `patiosNorte.js` en JavaScript con una implementación de prueba del taller urbano en los dos niveles de detalle. Cada uno de los once puntos de sustitución cae dentro de una sola planta, con el ID esperado. Se comprobó que las dimensiones fueran positivas, las coordenadas finitas y los centros de las instancias estuvieran dentro del radio de 144 m. Al terminar cada conjunto se restablece la orientación. Se ejecutaron las funciones de los tres rótulos. Esta prueba no evalúa la apariencia en pantalla ni las colisiones con objetos externos al módulo.
+Antes de añadir la visita al patio se ejecutó `patiosNorte.js` en JavaScript con una implementación de prueba del taller urbano en los dos niveles de detalle. Cada uno de los once puntos de sustitución cae dentro de una sola planta, con el ID esperado. Se comprobó que las dimensiones fueran positivas, las coordenadas finitas y los centros de las instancias estuvieran dentro del radio de 144 m. Al terminar cada conjunto se restablece la orientación. Se ejecutaron las funciones de los tres rótulos. Esta prueba no evalúa la apariencia en pantalla ni las colisiones con objetos externos al módulo.
 
 Las referencias externas se consultaron para modelar. No se incluyen fotografías, planos ni imágenes de los anuncios en los recursos del juego.
 
@@ -39,4 +39,4 @@ Las referencias externas se consultaron para modelar. No se incluyen fotografía
 
 La [fotografía del frente y del costado](https://lh5.googleusercontent.com/p/AF1QipPdmLwXYyforet_yoYjXMhiN0HNjthngguySjzC=w640-k-no) en la [galería de Santillana](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-santillana) permite ubicar la fila de arcos sobre las terrazas de la base rojiza. Los pasamanos son claros y los huecos entre los barrotes dejan ver el ventanal. Más arriba se ven los cuerpos ocres, el remate marfil y las molduras bajo los cambios de color. Otra imagen de la misma galería muestra la acera con palmeras y una reja blanca entre pilastras terracota.
 
-Se añadieron los intradoses curvos y las barandas abiertas en las dos torres. El cerramiento sigue el límite y la pendiente existentes. Se conserva la cámara de la portería y se añade `buena-santillana-57` en el cruce. La perspectiva y la repetición del alzado hacia la cara opuesta son estimadas. La foto no permite confirmar la naturaleza de la planta 32378.
+Se añadieron los intradoses curvos y las barandas abiertas en las dos torres. El cerramiento sigue el límite y la pendiente existentes. Se conserva la cámara de la portería y se añade `buena-santillana-57` en el cruce. La perspectiva y la repetición del alzado hacia la cara opuesta son estimadas. La planta 32378 se contrastó posteriormente con la galería del patio.
