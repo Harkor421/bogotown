@@ -1,3 +1,5 @@
+import * as T from '../../../dist/three.module.min.js'
+import {villaEquus} from '../../../dist/barranquilla/villaEquus.js'
 import {rioTrama85} from '../../../dist/barranquilla/rioTrama85.js'
 import {rioCarrera58} from '../../../dist/barranquilla/rioCarrera58.js'
 import {rioImpares59} from '../../../dist/barranquilla/rioImpares59.js'
@@ -67,7 +69,7 @@ import {villaFrentes} from '../../../dist/barranquilla/villaFrentes.js'
 import {rioFrentes} from '../../../dist/barranquilla/rioFrentes.js'
 import {villa47} from '../../../dist/barranquilla/villa47.js'
 import {rioSur} from '../../../dist/barranquilla/rioSur.js'
-// Compara las cajas que realmente dibujan las fachadas con la silueta.
+// Compara las cajas y contornos extruidos de las fachadas con su silueta.
 // No necesita WebGL ni conexiones externas.
 import assert from 'node:assert/strict'
 import {lotes} from '../../../dist/barranquilla/geografia.js'
@@ -84,7 +86,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...rioTrama85,...rioCarrera58,...rioImpares59,...rioAltoPrado,...rioLinea56,...rioTrasCatalunya,...villaCassandra,...rioDuville84,...villaParque100,...rioMilan,...villaLatitud,...villaTorres50,...rioParque64B,...rioTorre64B,...villaSantos110,...rioNati,...villaIsabella,...villaLemans,...villaArco100,...villaSantos,...rioCostados,...villaTower19,...rioTiendas,...rioVentanas57,...villa49Edificios,...villa48Altos,...rioAzalea,...villaCastilla,...rioTurkana,...villaGalicia,...rioAberdeen,...villaTeresita,...rio85Acceso,...rioComercio64,...villaVecinos,...villaCasasSur,...rioParque64,...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...villaEquus,...rioTrama85,...rioCarrera58,...rioImpares59,...rioAltoPrado,...rioLinea56,...rioTrasCatalunya,...villaCassandra,...rioDuville84,...villaParque100,...rioMilan,...villaLatitud,...villaTorres50,...rioParque64B,...rioTorre64B,...villaSantos110,...rioNati,...villaIsabella,...villaLemans,...villaArco100,...villaSantos,...rioCostados,...villaTower19,...rioTiendas,...rioVentanas57,...villa49Edificios,...villa48Altos,...rioAzalea,...villaCastilla,...rioTurkana,...villaGalicia,...rioAberdeen,...villaTeresita,...rio85Acceso,...rioComercio64,...villaVecinos,...villaCasasSur,...rioParque64,...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
@@ -99,6 +101,18 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
  q.dibujar(new Proxy({
   detalle:false,
   orientar(x=0,z=0,a=0){X=x;Z=z;A=a},
+  superficie(x,y,z,nombre,crear,tono){
+   if(tono==null)return
+   const {geometria}=crear(T)
+   geometria.computeBoundingBox()
+   const caja=geometria.boundingBox,tam=caja.getSize(new T.Vector3()),o=caja.getCenter(new T.Vector3())
+   assert.ok(geometria.attributes.position.array.every(Number.isFinite),nombre)
+   if(tam.y>4&&tam.x>2.5&&tam.z>2.5)cajas.push({
+    x:X+(x+o.x)*Math.cos(A)+(z+o.z)*Math.sin(A),
+    z:Z-(x+o.x)*Math.sin(A)+(z+o.z)*Math.cos(A),
+    h:y+caja.max.y,c:tono})
+   geometria.dispose()
+  },
   caja(x,y,z,w,h,f,angulo,c){
    if(h<=4||w<=2.5||f<=2.5)return
    cajas.push({origen:[X,Z],x:X+x*Math.cos(A)+z*Math.sin(A),z:Z-x*Math.sin(A)+z*Math.cos(A),h:y+h/2,c})

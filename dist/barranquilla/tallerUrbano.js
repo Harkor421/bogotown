@@ -7,6 +7,7 @@ import {crearVehiculo} from './vehiculos.js'
 const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
+const macizo=new T.MeshLambertMaterial({flatShading:true,vertexColors:true})
 // Setos recortados del separador. Se comparte el material e iluminan las
 // hojas hacia la copa, con variación por planta de la misma especie.
 const vidrioClaro=acabadoTransparente(new T.MeshLambertMaterial({transparent:true,opacity:.32,depthWrite:false}))
@@ -550,11 +551,21 @@ export function tallerUrbano(i,j,detalle){
  }
  // Superficies no planas. Se construyen una sola vez en la celda de su
  // centro. Las texturas propias siguen el ciclo de vida de los rótulos.
- function superficie(x,y,z,nombre,crear){
+ function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
   const {geometria,map}=crear(T)
-  const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):material)
+  // Los contornos extruidos conservan el color de fachada del horizonte.
+  // Se asigna por vértice para compartir el material entre torres.
+  let base=material
+  if(!map&&tono!=null){
+   const color=new T.Color(tono),n=geometria.attributes.position.count
+   const rgb=new Float32Array(3*n)
+   for(let i=0;i<n;i++)color.toArray(rgb,3*i)
+   geometria.setAttribute('color',new T.BufferAttribute(rgb,3))
+   base=macizo
+  }
+  const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):base)
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A
   p.castShadow=!map;p.receiveShadow=true
   p.userData.rotulos=!!map;p.name=nombre;grupo.add(p)

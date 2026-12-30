@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-equus':1,
  'riomar-tejas-48':1,'riomar-tejas-64':1,'riomar-tejas-76':1,'riomar-hastial-85':1,'riomar-trama-58':1,'buena-palm-acceso':1,'buena-palm-cancha':1,'buena-castellana-chaflan':1,'buena-castellana-lindero':1,'buena-vizcaya-anexo':1,
  'villa-49d-gemela':1,'villa-49d-fondo':1,
  'riomar-saint-honore':2,'riomar-marfil-49':1,'riomar-franja-69':1,'riomar-casablanca-58':1,
@@ -1230,3 +1231,18 @@ for(const id of ["buena-palm-acceso","buena-palm-cancha","buena-castellana-chafl
  }
 }
 console.log('Cinco anexos de Buenavista · 20 vértices de cubierta y referencias de planta')
+
+// Equus tiene planta cóncava. Comparar su color lineal con el del volumen lejano.
+{
+ const q=red.norte.get('villa-equus'),[x,z]=q.ocultar[0]
+ const d=tallerUrbano(Math.floor(x/256),Math.floor(z/256),true)
+ q.dibujar(d)
+ const torre=d.terminar().getObjectByName('Contorno de Equus')
+ const g=torre.geometry,c=g.attributes.color
+ assert.ok(torre.material.vertexColors&&c.count===g.attributes.position.count)
+ const marfil=new T.Color(0xf3f1eb)
+ for(let i=0;i<c.count;i++)assert.ok(Math.hypot(c.getX(i)-marfil.r,c.getY(i)-marfil.g,c.getZ(i)-marfil.b)<.00001)
+ g.computeBoundingBox()
+ assert.ok(Math.abs(g.boundingBox.max.y-q.alturaJuego)<.001)
+ assert.equal(q.pisosJuego,12)
+}
