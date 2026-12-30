@@ -114,3 +114,25 @@ console.log('Luminarias de acceso al anochecer en un solo lote por celda, sin fo
  assert.ok(alzado.fragmentShader.includes('nocheP=1.-smoothstep'))
  console.log('La losa ocluye el vidrio inferior y deja libre el vano contiguo')
 }
+
+// El hastial de dos aguas recorre todo el ancho. No sustituir la
+// geometría de los techos a cuatro aguas del resto de la ciudad.
+for(const cerca of [false,true]){
+ const d=tallerUrbano(0,0,cerca)
+ d.tejado(30,4,30,8,1.15,10,0xad5a48,true)
+ d.tejado(18,4,18,8,1.15,10,0xad5a48)
+ const grupo=d.terminar(),par=grupo.getObjectByName('Cubiertas de dos aguas')
+ const clasico=grupo.getObjectByName('Tejados')
+ assert.equal(par.count,1)
+ assert.equal(clasico.count,1)
+ for(const [tejado,mitad] of [[par,.5],[clasico,.17]]){
+  const {position,normal}=tejado.geometry.attributes
+  const remate=[]
+  for(let i=0;i<position.count;i++){
+   assert.ok(Math.abs(new T.Vector3().fromBufferAttribute(normal,i).length()-1)<.001)
+   if(position.getY(i)>.99)remate.push(position.getX(i))
+  }
+  assert.ok(Math.abs(Math.max(...remate)-mitad)<.0001&&Math.abs(Math.min(...remate)+mitad)<.0001)
+ }
+}
+console.log('Cumbreras de dos y cuatro aguas a ambas distancias')

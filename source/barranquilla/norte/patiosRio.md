@@ -1,10 +1,27 @@
 # Petrópolis y Rincón del Parque en Villa Santos
 
-Los dos destinos se identifican como **Referencia del sector**. Las fotos enlazadas en el mapa muestran casas de Villa Santos. No se pudo identificar en ellas ninguna de las dos porterías. Se verificaron las direcciones y se usaron los perímetros, ejes viales internos, accesos y 23 huellas del mapa del juego. Las fachadas, los detalles del cerramiento, las cubiertas, la jardinería y los rótulos son interpretaciones. Todas las formas y los rótulos se dibujan en el cliente. No se distribuyen fotografías ni se descargan al conducir.
+La foto aérea muestra las cubiertas de una hilera de Petrópolis. Las demás casas y las dos porterías se aproximan con referencias del barrio. Se verificaron las direcciones y se usaron los perímetros, ejes viales internos, accesos y 23 huellas del mapa del juego. Los accesos, cerramientos, jardines y rótulos quedan por contrastar a nivel de calle. Todas las formas y los rótulos se dibujan en el cliente. No se distribuyen fotografías ni se descargan al conducir.
 
 ## Petrópolis
 
 - La [ficha de ValorTotal](https://valortotal.com.co/edificio/barranquilla/conjunto-residencial-petropolis) ubica al conjunto en la carrera 51 #98-300. Registra 16 unidades de 157 a 171 m² y el año 1987. El [perímetro en OpenStreetMap](https://www.openstreetmap.org/way/732229806) identifica la entrada y las hileras a ambos lados de la calle interior.
+### Hilera que da al patinódromo
+
+La [foto aérea de junio de 2018](https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg) muestra la carrera 51 a la derecha de la tribuna. Se ve el comienzo de una hilera entre la calle arbolada y la vía interior. La [foto de El Heraldo](https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/D2ZGCNC6ZVDO7AZPCSRVBPKRMI.jpg) aporta otro ángulo del extremo. La [vista cenital de la pista](https://barranquilla.gov.co/wp-content/uploads/2018/11/1dji_0032.jpg) sirve para orientar la curva y distinguir la piscina del lado opuesto. Las imágenes documentan el aspecto de entonces.
+
+El encaje usa el eje y los radios de [pistaVillaTerreno](../../../dist/barranquilla/pistaVillaTerreno.js), los bordes rojo y azul del óvalo y la pendiente del terreno. En una aproximación de perspectiva sobre la foto de 1.000 × 504 píxeles, el centro de la piscina de control cae cerca de (255, 393), unos 15 píxeles por debajo de la vista. Los límites entre techos admiten desplazamientos, especialmente hacia el fondo. Las correspondencias se deben revisar con una vista desde la carrera 51.
+
+| Planta | Señal observada | Interpretación en el juego |
+| --- | --- | --- |
+| 677169699 | Extremo de teja rojiza, remate claro y pequeño alero | Dos aguas y alero bajo. Altura y planta baja estimadas. |
+| 677169701 | Cubierta mixta y retícula clara | Teja y paño cubierto. Se estima el material del paño. |
+| 677169703 | Superficie acanalada, gris con una pieza clara | Posición aproximada en el tercer tramo. |
+| 677170761 | Tramo final rojizo bajo las copas | Asignación probable por orden y orientación. |
+
+[Ver las cuatro cubiertas desde la pista](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-petropolis&vista=cubiertas). La cámara se acerca a la hilera para distinguir los acabados. El botón Cámara regresa a la entrada de Petrópolis. Estas vistas no verifican los accesos privados ni el número de viviendas detrás de cada techo.
+
+### Resto del conjunto
+
 - Los colores minerales, las cubiertas inclinadas, los aleros blancos y las puertas de madera toman como referencia esta [galería de Villa Santos](https://www.fincaraiz.com.co/casa-en-venta-en-villa-santos-barranquilla/192957627) y su [foto exterior](https://cdn2.infocasas.com.uy/repo/img/68f147ee803ae_infocdn__gr89698620251007022159jpeg.jpeg). Se emplean dos frentes donde la planta continua admite casas adosadas. El ritmo de puertas no representa una división catastral.
 - Se conservan las ocho huellas con un piso registrado. Entre las seis restantes, las plantas 677169699 y 677169722 se estiman de dos pisos. El área construida mínima del conjunto según la ficha supera 2.500 m² y las 14 huellas suman unos 1.231 m², incluidos los anexos. Es un indicio de niveles adicionales o de cartografía incompleta. No demuestra cuáles viviendas tienen segunda planta. En la 677169722 se mantiene el entrante de la planta en L.
 - Se interpreta la 677169716 como anexo bajo, la 751602083 y la 751602084 como casetas a ambos lados de la entrada y la 751602085 como cubierta sobre el paso vehicular. La última coincide con el eje de circulación. La cubierta deja el vano libre debajo.

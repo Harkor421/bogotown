@@ -71,6 +71,57 @@ function piezas(d){
   return {c,matas,ventana,reja,aviso}
 }
 
+// Hilera junto a la carrera 51. La fotografía de 2018 muestra cuatro
+// techos sucesivos. La partición bajo las cubiertas no está documentada.
+function techosPista(d,c,j,w,l,h){
+ const cal=0xf0e2c9,aluminio=0xc4c1b4,plomo=0x666563
+ const ancho=w+.147,fondo=l+.115
+ const canal=(x,z,ancho,y=h+.23)=>c(x,y,z,ancho,.11,.119,cal)
+ if(j===0||j===3){
+  const subida=j===0?1.304:1.02
+  d.tejado(0,h+.13,0,ancho,subida,fondo,j===0?0xa85e4d:0x925141,true)
+  canal(0,0,ancho,h+subida+.137)
+  for(const t of lados)canal(0,t*(fondo*.5-.044),ancho,h+.13)
+  if(j===0){
+   const z=-fondo*.5+.79
+   d.tejado(-1.44,3.034,z,3.97,.561,1.91,0x844332)
+   c(-1.44,2.938,z,4.01,.234,1.94,cal)
+  }
+ }else{
+  // Faldón antiguo y paño de lámina en el costado del parque. Una
+  // estructura de perfiles claros cubre la ampliación de la segunda casa.
+  const mitad=j===1?.56:.7
+  const x0=-ancho*(1-mitad)*.5,x1=mitad*ancho*.5
+  const a=ancho*mitad,b=ancho-a
+  if(j===1){
+   d.tejado(x1,h+.156,0,b,.65,fondo,0x915b49,true)
+   canal(x1,0,b,h+.812)
+  }else{
+   c(x1,h+.199,0,b,.199,fondo,0x948d78)
+   c(x1,h+.322,1.42,b-.34,.066,1.531,0xb4b4a8)
+  }
+  c(x0,h+.172,0,a,.128,fondo,j===1?0x8c7870:0x727069)
+  if(j===1){
+   for(const s of lados)c(x0,h+.556,s*(fondo*.5-.077),a,.708,.108,0xb5ac94)
+   d.cristalClaro(x0,h+.87,0,a,.068,fondo,0xabc2be)
+   for(let i=0;i<=7;i++)canal(x0,(i-3.5)*(fondo-.13)/7,a,h+.918)
+   for(let n=0;n<=4;n++)c(x0+(n-2)*(a-.115)/4,h+.905,0,.106,.13,fondo,cal)
+   for(const x of [-.43,0,.43])c(x0+a*x,h+.571,0,.089,.632,.088,aluminio)
+  }else{
+   c(x0-.313,h+.345,-1.163,1.378,.201,1.461,cal)
+   c(x0-.313,h+.445,-1.163,1.081,.033,1.022,0xc7c5b2)
+   c(x0,h+.334,fondo*.263,a,.179,.142,plomo)
+  }
+  canal(x0,-fondo*.5+.042,a);canal(x0,fondo*.5-.042,a)
+  if(d.detalle){
+   const m=Math.floor(a/.172)
+   d.planta('lamina-petro-'+j,x0,h+.248,0,0,1,bloque=>{
+    for(let k=0;k<m;k++)bloque(((k+.5)/m-.5)*a,0,0,.055,.024,fondo-.18,k%5?0x8c8276:0xa59d90)
+   })
+  }
+ }
+}
+
 function casas(d,filas,teja){
   const {c,matas,ventana}=piezas(d)
   for(const [j,[,,X,Z,a,w,f,n,p]] of filas.entries()){
@@ -81,13 +132,15 @@ function casas(d,filas,teja){
     const retiro=filas===rincon?([1.81,.76][j]||0):0
     const ancho=w-.38, fondoCasa=f-corte-retiro-.26, frente=f/2-retiro-.13, atras=-f/2+corte+.13
     const eje=(corte-retiro)*.5, alto=p===2?6.08:2.99, pared=teja?(j%3===1?0xf2c1aa:coral):[marfil,0xede6d4,blanco][j%3]
+    const color=teja&&j<4?[0xe2d4b7,0xe4c585,0xb5ae99,0xeee0c2][j]:pared
     // El porche está retranqueado dentro de cada huella, incluso en los
     // extremos de las hileras donde el frente de las casas cambia de ángulo.
-    c(0,(alto-.42)*.5,eje-.58,ancho,alto+.42,fondoCasa-1.16,pared)
+    c(0,(alto-.42)*.5,eje-.58,ancho,alto+.42,fondoCasa-1.16,color)
     c(0,.02,frente-.61,ancho,.203,1.22,teja?0xc8876b:0xb87359)
     c(0,alto-.028,eje,ancho+.15,.246,fondoCasa+.104,blanco)
     if(teja){
-      d.tejado(0,alto+.095,eje,ancho+.157,p===2 ? .93 : .73,fondoCasa+.113,j%2?barro:0xa85842)
+      if(j<=3)techosPista(d,c,j,ancho,fondoCasa,alto)
+      else d.tejado(0,alto+.095,eje,ancho+.157,p===2 ? .93 : .73,fondoCasa+.113,j%2?barro:0xa85842)
       c(0,alto-.21,frente-.059,ancho+.097,.133,.163,0x994737)
     }else{
       c(0,alto+.144,eje,ancho,.079,fondoCasa-.09,0xb6aea1)
@@ -121,7 +174,7 @@ function casas(d,filas,teja){
       if(p===2){
         c(u,3.039,frente-.594,m,.216,1.232,blanco)
         ventana(u,4.382,z,m*.666,2.27,1,azul)
-        c(u,3.374,frente-.111,m,.454,.182,pared)
+        c(u,3.374,frente-.111,m,.454,.182,color)
         for(const h of [3.633,4.03])c(u,h,frente-.107,m,.074,.11,blanco)
         for(let k=0;k<=8;k++)c(u+m*(k/8-.5),3.82,frente-.107,.058,.424,.066,blanco)
       }
@@ -224,7 +277,9 @@ export const patiosRio=[
   {id:'villa-petropolis',n:'Petrópolis',dir:'Carrera 51 #98-300 · Villa Santos',
     residenciaPropia:732229806,ocultar:[...puntos(petro),[-3467.7,-1284.6],[-3451.1,-1249.5],[-3441.3,-1249.5],[-3446.8,-1249.5]],
     x:-3451.54,z:-1234.9,a:Math.atan2(5.85,8.74),elevacion:-.091,radio:163,dibujar:petropolis,
-    alcance:'Referencia del sector',fuente:'https://www.fincaraiz.com.co/casa-en-venta-en-villa-santos-barranquilla/192957627'},
+    perspectivas:[{vista:'cubiertas',nombre:'Cubiertas desde el patinódromo',origen:[-3471.986,-1174.126],
+     ojo:[-3453,26.8,-1213.16],rumbo:-.532,inclinacion:.435,campo:48}],
+    alcance:'Cuatro cubiertas junto a la pista según foto aérea · portería y demás casas estimadas',fuente:'https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg'},
   {id:'villa-rincon-parque',n:'Rincón del Parque',dir:'Carrera 51B #98-241 · Villa Santos',
     residenciaPropia:732229805,ocultar:puntos(rincon),
     x:-3447.58,z:-1236.46,a:Math.atan2(7.98,2.24),elevacion:-.111,radio:167,dibujar:parque,

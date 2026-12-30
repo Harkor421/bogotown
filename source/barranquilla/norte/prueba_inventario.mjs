@@ -25,6 +25,19 @@ import {inventarioNorte,zonas} from '../../../dist/barranquilla/inventarioNorte.
 import {writeFileSync} from 'node:fs'
 import {indiciosNorte} from '../../../dist/barranquilla/indiciosNorte.js'
 import {admite,csvInventario} from '../../../dist/barranquilla/evidenciaNorte.js'
+// El ojo se guarda en el orden X, altura local, Z. Un intercambio de
+// las últimas dos coordenadas deja al visitante mirando fuera de la ciudad.
+const tomas=new Set()
+for(const q of red.norte.values())for(const t of q.perspectivas||[]){
+ const id=q.id+' / '+t.vista
+ assert.ok(!tomas.has(id)&&t.vista&&t.nombre,id)
+ tomas.add(id)
+ const [u,v]=t.origen,[x,h,z]=t.ojo
+ assert.ok([u,v,x,h,z,t.rumbo,t.inclinacion].every(Number.isFinite),id)
+ assert.ok(h>0&&h<160&&Math.hypot(x-u,z-v)<120&&Math.hypot(x-q.x,z-q.z)<q.radio,id)
+ assert.ok(Math.abs(t.inclinacion)<1.4&&(!t.campo||(t.campo>=30&&t.campo<=95)),id)
+}
+assert.ok(tomas.has('villa-petropolis / cubiertas')&&tomas.has('villa-elisa / terraza'))
 const plantas=inventarioNorte(red,true)
 const indicios=indiciosNorte(red,plantas)
 const casas=plantas.map(({huella,...q})=>q)

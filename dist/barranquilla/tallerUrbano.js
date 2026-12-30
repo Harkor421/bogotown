@@ -49,6 +49,17 @@ function cubierta(){
  geo.computeVertexNormals()
  return geo
 }
+// Dos faldones planos y dos hastiales. La cumbrera recorre el eje X
+// completo y la cara inferior cierra el vuelo de los aleros.
+function dosAguas(){
+ const a=[-.5,0,-.5],b=[.5,0,-.5],c=[.5,0,.5],d=[-.5,0,.5]
+ const e=[-.5,1,0],f=[.5,1,0]
+ const puntos=[a,e,b,e,f,b,b,f,c,c,f,d,d,f,e,d,e,a,a,b,c,a,c,d]
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(puntos.flat(),3))
+ geo.computeVertexNormals()
+ return geo
+}
 function arco(){
  const s=new T.Shape()
  s.moveTo(-.5,-.5);s.lineTo(.5,-.5);s.lineTo(.5,.341)
@@ -56,7 +67,7 @@ function arco(){
  return new T.ExtrudeGeometry(s,{depth:1,curveSegments:9,bevelEnabled:false}).translate(0,0,-.5)
 }
 const teja=new T.MeshLambertMaterial({flatShading:true})
-teja.customProgramCacheKey=()=>'teja-curva-v1'
+teja.customProgramCacheKey=()=>'teja-curva-v2'
 teja.onBeforeCompile=s=>{
  const vars='varying vec3 tejaP; varying vec3 tejaN;\n'
  s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
@@ -72,7 +83,11 @@ teja.onBeforeCompile=s=>{
   float polvo=fract(sin(dot(floor(tc),vec2(127.1,311.7)))*43758.5453);
   float lomo=cos(tc.x*6.28318-.69);
   float junta=smoothstep(.0,.117,fract(tc.y));
-  diffuseColor.rgb*=mix(1.,(.91+.21*polvo+.124*lomo)*(.79+.21*junta),detalleT);
+  float tramo=dot(tejaP.xz,vec2(tejaN.z,-tejaN.x));
+  float mancha=sin(tramo*1.3+sin(tc.y*.47))*sin(tc.y*.35+tramo*.49);
+  float contraste=(.90+.21*polvo+.13*lomo)*(.76+.24*junta);
+  diffuseColor.rgb*=mix(1.,contraste,detalleT)*(.994+.061*mancha);
+  diffuseColor.gb*=1.+.039*mancha;
  `)
 }
 // El aparejo y el desgaste se mantienen a escala real al variar el ancho
@@ -282,7 +297,7 @@ function molde(emitir){
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
  reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
- reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0],formas[0])
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0],formas[0],dosAguas())
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -351,7 +366,8 @@ export function tallerUrbano(i,j,detalle){
   listas[k].push(mat.compose(u,q,v).clone(),c)
  }
  function caja(x,y,z,w,h,f,a,c){anotar(0,x,y,z,w,h,f,a,c)}
- function tejado(x,y,z,w,h,l,c){
+ function tejado(x,y,z,w,h,l,c,doble=false){
+  if(doble){anotar(22,x,y,z,w,h,l,0,c);return}
   if(w>=l)anotar(5,x,y,z,w,h,l,0,c)
   else anotar(5,x,y,z,l,h,w,PI/2,c)
  }
@@ -525,10 +541,10 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle&&k!==21
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
