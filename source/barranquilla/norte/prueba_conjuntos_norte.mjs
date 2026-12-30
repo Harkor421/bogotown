@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-palmetto':2,'riomar-barra-90':1,'riomar-montecarlo':1,
  'villa-valentina':2,'villa-99-arcos-piedra':1,
  'villa-gala':1,'villa-pravia-102':1,'riomar-sampdoria':1,'riomar-fondo-59b':1,'villa-105-cubierta-gris':1,'villa-105-cubierta-vino':1,
  'riomar-mallorca':1,

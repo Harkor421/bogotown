@@ -90,6 +90,41 @@ function herramientas(d,{x,z,a}){
 
 // Foto de Piazza Inmobiliaria. El ala del costado izquierdo solo se
 // prolonga cinco metros y deja libre la escotadura de la planta en L.
+// Ventanas y paños detrás de las casas de la 49C. La columna
+// izquierda cambia de ventanas pequeñas a ventanales corridos.
+function fondoZaky(d,b){
+ const beige=0xe2ca95,arcilla=0xcf9d78,vidrioClaro=0x72868b
+ b(1.745,16.094,-9.792,13.718,24.072,.174,arcilla)
+ b(2.212,16.074,-9.944,3.541,24.008,.213,beige)
+ for(let j=0;j<8;j++){
+  const alto=j>2
+  d.planta('zaky-posterior-'+(alto?'alto':'bajo'),0,4.08+j*3,-9.785,0,1,c=>{
+   function vano(x,y,z,w,h,n,t){
+    c(x,y,z,w,h,.077,t)
+    if(!d.detalle||n<2)return
+    for(let i=1;i<n;i++)c(x+w*(i/n-.5),y,z-.048,.047,h,.052,marco)
+    c(x,y-h*.5,z-.063,w+.028,.049,.14,marco)
+   }
+   if(alto){
+    vano(5.959,1.53,-.122,3.421,1.247,3,vidrioClaro)
+    vano(1.858,1.712,-.304,.926,.386,1,metal)
+   }else{
+    vano(4.811,1.841,-.124,.683,.431,1,metal)
+    vano(6.722,1.566,-.127,.965,1.387,2,vidrio)
+    vano(2.631,1.559,-.312,2.596,1.457,3,oscuro)
+   }
+   for(const x of [-.481,-2.358]){
+    vano(x,1.612,-.128,1.036,1.866,2,vidrio)
+    c(x,.739,-.181,1.063,.352,.128,oscuro)
+   }
+   c(-4.378,.064,-.604,1.461,.208,1.118,arcilla)
+   c(-4.279,1.421,-.137,1.268,2.678,.148,vidrio)
+   c(-4.394,.516,-1.117,1.424,.806,.17,arcilla)
+   if(d.detalle)c(-4.39,.976,-1.112,1.43,.045,.066,metal)
+  })
+ }
+}
+
 function zaky(d){
  const {b,vano,placa,jardin,escalera}=herramientas(d,zak)
  const ocre=0xdec18b,oro=0xe0bb54
@@ -116,9 +151,9 @@ function zaky(d){
     for(let k=0;k<3;k++)b(s===1?8.66:-5.15,y+1.62,2.33-k*4.76,.089,1.45,1.76,vidrio)
     vano(s*.31,y+1.74,10.014,.45,.92,1,oscuro)
    }
-   b(1.7+s*3.39,y+1.61,-9.786,2.36,1.56,.1,vidrio)
   }
  }
+ fondoZaky(d,b)
  // La placa se apoya en el frente de piedra por debajo del pasamanos.
  b(.29,3.96,9.35,17.32,.32,1.44,marfil)
  b(-.04,.541,10.18,11.09,2.01,3.17,0xa49577)
@@ -391,9 +426,11 @@ function vista(id,n,numero,fuente,alcance,piezas,u,v,elevacion,dibujar){
   dibujar(d){dibujar(d);d.orientar()}}
 }
 export const villa47=[
- vista('zaky','Edificio Zaky','100-202',
+ {...vista('zaky','Edificio Zaky','100-202',
   'https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-zaky',
-  'Acceso y balcones',[zak],-2.07,25.34,-.214,zaky),
+  'Acceso, balcones y azotea. Parte posterior desde Villa Valentina, pisos bajos y medidas estimados.',[zak],-2.07,25.34,-.214,zaky),
+  perspectivas:[{vista:'posterior',nombre:'Trasera desde la carrera 49C',origen:[-3840.5,-1082.7],
+   ojo:[-3843.95,2.308,-1096.493],rumbo:-2.896,inclinacion:-.402,campo:38,encuadre:.537}]},
  vista('lanzerotti','Lanzerotti','100-78',
   'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
   'Fotografía parcial de la esquina baja y escaleras · plantas altas estimadas',[lan],1.88,24.54,-.29,lanzerotti),

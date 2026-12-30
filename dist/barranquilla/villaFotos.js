@@ -98,10 +98,49 @@ function luxor(d){
  arbol(3.45,3.54,10,'palma')
  arbol(-8.76,3.79,7.5,'copa')
 }
+// Desde la carrera 49C se ve el testero detrás del portón de Villa
+// Valentina. Las piezas del mismo piso se agrupan en una sola malla.
+function fondoOnix(d,c){
+ const ladrillo=0xc48166,marco=0xe3dfd9
+ c(4.833,18.515,-21.547,6.896,27.044,.498,ladrillo)
+ c(-5.515,18.502,-21.748,2.417,27.024,.917,ladrillo)
+ c(-1.479,18.522,-21.368,5.676,27.062,.174,0xf6f5ed)
+ for(let i=0;i<9;i++){
+  const superior=i>=6
+  d.planta('onix-fondo-'+(superior?'vidrio':'muro'),0,5+3*i,-21.31,0,1,b=>{
+   function vano(x,y,z,w,h,tono){
+    b(x,y,z,w,h,.097,tono)
+    if(d.detalle&&w>.81){
+     b(x,y,z-.067,.046,h,.042,acero)
+     b(x,y-h*.5,z-.026,w+.054,.074,.118,marco)
+    }
+   }
+   vano(6.827,1.692,-.532,1.794,1.175,cristal)
+   vano(2.457,1.74,-.544,.511,.456,oscuro)
+   if(superior){
+    b(-1.184,1.492,-.358,4.771,2.993,.467,0x669395)
+    b(-1.194,.041,-.614,4.804,.102,.062,marco)
+    if(d.detalle)for(let j=-1;j<=1;j++)b(-1.164+j*1.214,1.487,-.633,.066,2.916,.058,marco)
+   }else{
+    vano(.191,1.582,-.182,1.817,1.289,cristal)
+    vano(-2.216,1.954,-.171,.552,.314,oscuro)
+    vano(-3.799,1.571,-.191,1.039,1.302,oscuro)
+    b(1.706,1.604,-.679,.938,1.584,.286,ladrillo)
+    b(1.777,.701,-.647,.974,.279,.303,0xaa7159)
+   }
+   // El extremo de la baranda aparece entre el muro y el lateral.
+   b(-7.019,.064,-.474,1.172,.187,.977,marfil)
+   b(-6.992,1.494,-.065,.563,2.543,.164,oscuro)
+   if(d.detalle)for(const h of [.391,.691,.992])b(-7.091,h,-.889,.973,.05,.061,grafito)
+  })
+ }
+}
+
 function onix(d){
  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3831.85,-1036.1,0)
  cuerpo(.52,-1.13,15.58,20.18,32,marfil)
- laterales(.52,-1.13,15.58,20.18,9,3,5)
+ laterales(.52,-1.13,15.58,20.18,9,3,5,false)
+ fondoOnix(d,c)
  // La caja blanca del último dúplex abraza la ranura vertical.
  for(const u of [-4.45,5.72])c(u,18.44,-.58,5.16,26.85,1.16,gres)
  c(-6.85,18.35,-10,2.84,27.24,1.62,0x954a36)
@@ -798,9 +837,12 @@ export const villaFotos=[
    ojo:[-4076.778,2.181,-1123.888],rumbo:.519,inclinacion:.043,campo:94.542,encuadre:.77},
    {vista:'anden',nombre:'Vista lateral de la 47',origen:[-4071.13,-1135.59],
     ojo:[-4084.498,2.039,-1130.975],rumbo:.519,inclinacion:.014,campo:75.024,encuadre:.462}]},
- sitio('onix','Ónix 48','Carrera 48 #100-174',
+ {...sitio('onix','Ónix 48','Carrera 48 #100-174',
   'https://staticw.s3.amazonaws.com/inmuebles/gr129054420190321105724.jpg',
   [-3846,-1023,-.35],[[-3831.9,-1046.8]],onix),
+  alcance:'Esquina de la 48 y parte superior de la trasera desde Villa Valentina. Plantas bajas traseras estimadas.',
+  perspectivas:[{vista:'fondo',nombre:'Desde el portón de Villa Valentina',origen:[-3840.5,-1082.7],
+   ojo:[-3843.95,2.308,-1096.493],rumbo:2.85,inclinacion:-.456,campo:41,encuadre:.575}]},
  sitio('luxor','Luxor','Calle 106, Villa Santos',
   'https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg',
   [-4026,-1415,-.29],[[-4045.2,-1404.5]],luxor,undefined,[-4038,-1405]),

@@ -74,6 +74,61 @@ function patio(d,b,y){
  d.orientar(...cassandra)
 }
 
+// Lateral hacia Villa Valentina. Balcones de esquina con balaustres
+// rectos, ventanas angostas de servicio y pretil de la terraza inferior.
+function costado(d,b){
+ const jaspe=0xc2a389,alero=0xd2ac80,metal=0x8d9290
+ function vano(z,y,w,h,t){
+  b(8.872,y,z,.118,h+.108,w+.094,blanco)
+  b(8.951,y,z,.067,h,w,t)
+  if(d.detalle)b(9.004,y,z,.048,h,.049,marco)
+ }
+ function baranda(x,y,z,f,n){
+  for(const h of [.023,.919])b(x,y+h,z,.193,.118,f+.136,marco)
+  if(d.detalle)for(let i=0;i<n;i++)d.balaustre(x,y+.067,z+f*((i+.5)/n-.5),.167,.803,marco)
+  else b(x,y+.456,z,.097,.801,f,blanco)
+ }
+ for(let j=0;j<5;j++){
+  const h=.954+2.849*j
+  if(j>=2)for(const z of [1.54,-1.164])vano(z,h+1.934,1.284,.418,j%2?cristal:oscuro)
+  if(j>=2)vano(-3.353,h+1.491,.791,1.362,cristal)
+  vano(-8.588,h+1.527,.708,1.201,cristal)
+  if(j>=2)vano(5.052,h+1.418,1.814,1.279,cristal)
+  vano(-5.811,h+1.154,3.417,2.346,oscuro)
+  if(j>0){
+   b(9.586,h-.142,-5.747,1.525,.292,3.795,blanco)
+   b(9.602,h-.063,-5.746,1.579,.096,3.884,marfil)
+   baranda(10.248,h+.016,-5.744,3.592,11)
+   for(const s of [-1,1]){
+    const z=-5.744+1.801*s
+    for(const k of [.035,.937])b(9.571,h+k,z,1.483,.113,.154,marco)
+    b(10.243,h+.462,z,.156,.917,.163,marco)
+    if(d.detalle)for(let m=0;m<4;m++)d.balaustre(9.129+m*.304,h+.072,z,.164,.802,blanco)
+   }
+  }
+  if(!d.detalle)continue
+  for(const z of [-6.683,-4.902])b(9.014,h+1.171,z,.069,2.284,.056,marco)
+  for(const z of (j>=2?[-3.336,-8.592]:[-8.592])){
+   for(let i=0;i<3;i++)b(9.027,h+1.513,z-.263+.263*i,.051,1.326,.03,blanco)
+   for(let i=0;i<4;i++)b(9.032,h+.989+.333*i,z,.036,.034,.793,blanco)
+  }
+ }
+ // Pequeña cubierta saliente del balcón superior.
+ b(9.783,15.244,-5.71,1.889,.214,4.59,alero)
+ for(const z of [-7.73,-3.672])b(9.837,15.143,z,1.746,.192,.09,jaspe)
+ b(10.724,15.333,-5.71,.081,.169,4.614,blanco)
+ for(const z of [1.914,3.667]){
+  b(9.149,9.628,z,.43,.612,.981,sombra)
+  b(9.397,9.585,z,.126,.519,.674,metal)
+  b(9.247,9.283,z,.658,.052,1.019,marco)
+  if(d.detalle)for(let i=0;i<6;i++)b(9.471,9.387+i*.079,z,.038,.021,.623,marco)
+ }
+ b(9.813,2.489,2.201,1.881,6.997,12.749,marfil)
+ b(10.741,3.284,4.106,.114,5.178,8.731,jaspe)
+ b(10.748,5.916,2.192,.195,.122,12.727,blanco)
+ baranda(10.704,5.989,2.192,12.633,33)
+}
+
 function edificio(d){
  const {caja:b,y}=preparar(d,cassandra)
  b(0,7.099,.04,17.708,16.302,18.418,marfil)
@@ -101,7 +156,7 @@ function edificio(d){
     b(x,h+2.616,10.121,.25,.028,.231,0xe2ddce)
     b(x,h+2.594,10.121,.146,.024,.14,0xffe7ab)
    }
-   for(const t of [-5.751,-.819,4.174]){
+   if(s<0)for(const t of [-5.751,-.819,4.174]){
     const a=PI*.5*s
     d.caja(8.845*s,h+1.415,t,2.407,1.379,.104,a,blanco)
     d.caja(8.896*s,h+1.415,t,2.264,1.212,.046,a,j%2?oscuro:cristal)
@@ -132,6 +187,7 @@ function edificio(d){
   for(let i=0;i<23;i++)b(-8.309,1.338+.198*i,9.454,.674,.011,.027,0xb8a684)
   for(let i=0;i<6;i++)b(-8.53+.096*i,3.49,9.452,.009,4.464,.023,0xb8a684)
  }
+ costado(d,b)
  patio(d,b,y)
  d.orientar()
 }
@@ -224,13 +280,14 @@ const jardin=visita(cassandra,'acceso','Desde la escalera',.535,12.593,1.391,-5.
 export const villaCassandra=[{
  id:'villa-cassandra',n:'Edificio Cassandra',dir:'Carrera 49C #100-185',
  fuente:'https://www.ciencuadras.com/inmueble/apartamento-en-venta-en-villa-santos-barranquilla-3813565',
- alcance:'Balaustres, balcón, arcos y jardín del acceso. Repetición en las plantas altas y lado derecho estimados.',
+ alcance:'Arcos y jardín del acceso. Lateral de balaustres hacia Villa Valentina. Alturas y parte posterior estimadas.',
  pisosJuego:5,alturaJuego:15.6,radio:115,
  x:central.ojo[0],z:central.ojo[2],a:central.rumbo,elevacion:central.inclinacion,
- perspectivas:[central,jardin],
+ perspectivas:[central,jardin,{vista:'lateral',nombre:'Balcones hacia Villa Valentina',origen:[-3840.5,-1082.7],
+  ojo:[-3843.95,2.308,-1096.493],rumbo:2.524,inclinacion:-.344,campo:35,encuadre:.507}],
  solidos:[[-1.56,1.56,9.276,11.67],[-1.55,-1.291,11.67,12.792],[1.291,1.55,11.67,12.792],
-  [-8.849,-8.591,9.293,13.45],[-7.96,-1.601,12.397,12.991]].map(v=>franja(cassandra,...v)),
- altosSolidos:[1.334,1.158,1.158,2.635,.712],alto:2.635,
+  [-8.849,-8.591,9.293,13.45],[-7.96,-1.601,12.397,12.991],[8.835,10.757,-4.174,8.576]].map(v=>franja(cassandra,...v)),
+ altosSolidos:[1.334,1.158,1.158,2.635,.712,6.978],alto:6.978,
  ocultar:[cassandra.slice(0,2)],dibujar:edificio
 },{
  id:'villa-palma-caoba',n:'Edificio Palma Caoba',dir:'Carrera 49C #100-11',
