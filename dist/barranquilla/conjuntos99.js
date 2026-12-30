@@ -427,67 +427,94 @@ function accesoVizcaya(d){
  }
 }
 
-// Los garajes quedan bajo el segundo nivel. Se conservan el ancho,
-// el giro y la separación particular de cada par de casas adosadas.
+// El frente alto tiene tres paños con dos cambios de profundidad.
+// Medidas y límites de la extrapolación en norte/conjuntos99.md.
 function hilera(d,[x,z,a,w,f,id]){
  d.orientar(x,z,a)
- const b=caja(d),v=f*.5,vidrio=cristal[id%5],r=id%2?-1:1
- const muro=id%4===3?0xe6d3af:0xeee2c8,alero=0x594336
- b(0,.948,-2.077,w-.051,3.75,f-4.2,muro)
- b(0,5.902,-.372,w-.081,6.028,f-.792,muro)
- b(0,2.925,0,w-.059,.29,f-.102,marfil)
- b(0,8.918,0,w-.023,.256,f+.039,alero)
- b(.231*r*w,5.764,v-.229,w*.465,5.401,.862,marfil)
- b(0,1.416,v-4.132,w-.35,2.742,.072,sombra)
- for(const s of [-1,1])b(s*(w*.5-.156),1.19,v-1.985,.237,3.426,3.85,marfil)
- for(const y of [4.531,7.325]){
-  b(.221*w*r,y,v+.222,w*.323,1.684,.086,vidrio)
-  b(-.226*w*r,y,v-.721,w*.386,y>6?2.32:1.691,.122,vidrio)
-  b(0,y,-v+.01,w*.671,1.63,.071,vidrio)
-  if(!d.detalle)continue
-  for(const s of [-1,1]){
-   b((.221+s*.054)*w*r,y,v+.278,.046,1.69,.059,marfil)
-   b((-.226+s*.068)*w*r,y,v-.64,.051,y>6?2.32:1.68,.067,alero)
+ const b=caja(d),v=f*.5,vidrio=cristal[id%5],metal=0x464344,teca=0x794c33
+ const muro=[0xf0e5d4,0xeee4cf,0xe5d7c6,0xe9dec9][id%4]
+ const fondo=-v+2.121,calle=v-.036,puerta=calle-4.871
+ const escala=(w-.062)/6,origen=-3*escala
+ const u=t=>origen+t*escala
+ const frentes=[[0,1.83,6.05],[1.83,3.70,7.8],[3.7,6,7.05]]
+ // La planta baja se retranquea para el garaje. Dos planos a escuadra
+ // dejan la entrada bajo la parte más saliente de la sala de televisión.
+ b(0,.961,(fondo+puerta)/2,w-.084,3.59,puerta-fondo,muro)
+ b(u(4.865),1.289,puerta+.339,2.218*escala,2.804,.754,marfil)
+ b(u(4.55),1.364,puerta+.755,1.069,2.395,.122,teca)
+ b(u(5.44),1.653,puerta+.757,.59,1.726,.126,vidrio)
+ b(u(1.856),1.384,puerta+.045,3.243*escala,2.404,.099,0x41424a)
+ for(const s of [-1,1])b(s*(w*.5-.105),1.035,(calle+puerta)/2,.159,3.374,4.883,marfil)
+ // Cuerpos de dos plantas y cornisas que doblan sobre los retranqueos.
+ for(const [ini,fin,l] of frentes){
+  const ancho=(fin-ini)*escala,centro=u((ini+fin)/2),cara=fondo+l
+  const medio=fondo+l/2,central=ini===1.83,der=fin===6
+  b(centro,5.799,medio,ancho+.002,5.966,l,central?marfil:muro)
+  b(centro,8.865,medio,ancho+.023,.197,l+.332,0x654e42)
+  for(let j=0;j<2;j++){
+   const alto=der&&j?2.243:1.725,y=4.271+2.878*j-(alto-1.725)*.47
+   const W=ancho*(central?.65:der?.804:.706)
+   b(centro,y,cara+.041,W,alto,.088,vidrio)
+   if(!d.detalle)continue
+   d.perfiles(centro,y,cara+.105,W-.051,alto,.052,3,false,central?metal:marfil)
+   b(centro,y-alto*.5,cara+.068,W+.113,.071,.192,0xd0c4b2)
   }
-  b(.221*w*r,y-.865,v+.264,w*.373,.109,.276,0xcab796)
-  b(0,y,-v-.042,.058,1.63,.052,marfil)
+  if(d.detalle){
+   b(centro,8.722,cara+.077,ancho+.009,.099,.24,marfil)
+   b(centro,5.778,cara+.027,ancho,.067,.068,0xd3bfa3)
+  }
  }
- b(-.229*w*r,6.02,v-.241,.477*w,.203,1.082,marfil)
- b(-.229*w*r,6.418,v+.219,.477*w,.676,.15,muro)
- b(-.229*w*r,7.053,v+.222,.477*w,.058,.066,alero)
+ // Balcón del tercer piso a la derecha, protegido por el machón central.
+ const bx=u(4.85),bz=fondo+7.05,bw=escala*2.3
+ b(bx,5.858,bz+.433,bw,.197,1.003,marfil)
+ b(bx,6.239,bz+.872,bw,.606,.129,muro)
+ b(bx,6.965,bz+.881,bw,.061,.074,metal)
+ b(u(5.93),6.464,bz+.469,.102,1.114,.895,marfil)
+ // Los dos cupos de la lámina quedan bajo la placa delantera.
+ b(0,2.777,(puerta+calle)/2,w-.048,.219,calle-puerta+.134,marfil)
+ b(u(1.84),2.927,calle,3.659*escala,.19,.122,0x745e4f)
+ b(u(4.85),3.217,calle-.229,2.286*escala,.779,.146,muro)
+ b(u(4.85),3.623,calle-.223,2.326*escala,.082,.206,marfil)
+ // Patio de luz continuo en las medianeras. El remate delantero se
+ // recorta para que los huecos de la sala miren a cielo abierto.
+ b(0,1.132,-v+.095,w-.037,3.636,.14,muro)
+ b(0,1.421,fondo-.043,w*.626,2.43,.073,vidrio)
+ for(const y of [4.27,7.19])b(0,y,fondo-.018,w*.657,1.596,.073,vidrio)
  if(!d.detalle)return
- for(let j=-3;j<=3;j++)b((-.229+.073*j)*w*r,6.874,v+.223,.049,.346,.054,alero)
- b(.231*r*w,8.561,v+.18,.476*w,.128,.511,0x926e53)
- b(0,8.743,v-.119,w-.041,.102,.845,marfil)
- d.adoquin(0,v-1.89,w-.147,4.43,0xb4a496,.124)
- // Jardines y autos de ambientación, sin numerar casas ni modificar vías.
- const lado=r*(.5*w-.47)
- b(lado,1.608,v-.105,.12,2.213,.121,0x918c7d)
- b(lado,1.554,v-.005,.219,.398,.123,0x51493d)
- b(lado,1.639,v+.065,.131,.101,.024,0xf5d3a3)
+ d.perfiles(bx,6.745,bz+.879,bw-.068,.424,.045,5,false,metal)
+ b(u(5.014),1.26,puerta+.842,.038,.478,.046,0xc8c0ad)
+ b(u(4.54),2.661,puerta+1.757,.46,.045,.24,0xffedcc)
+ d.perfiles(u(1.856),1.384,puerta+.113,3.11*escala,2.365,.042,3,false,metal)
+ d.adoquin(0,calle-2.457,w-.154,5.18,0xbca996,.084)
+ for(const s of [-1,1]){
+  const lado=s*(.5*w-.149)
+  b(lado,1.27,-v+1.115,.102,3.562,2.073,muro)
+  b(lado,1.545,calle+.028,.163,.251,.062,0x504941)
+  b(lado,1.555,calle+.068,.109,.119,.023,0xffe2b3)
+ }
+ // Perfilería, piso arcilla y parasoles como en el ejemplo de la casa 48.
+ d.adoquin(0,-v+1.129,w-.194,1.997,0xc68e5c,.169)
+ b(-w*.274,1.421,fondo-.537,.053,2.421,1.072,0x49656b)
+ d.perfiles(0,1.421,fondo-.099,w*.62,2.429,.045,3,false,metal)
+ b(-w*.274,1.421,fondo-1.049,.061,2.421,.068,metal)
+ // Pérgola de cinco apoyos ligeros. Reutiliza perfiles en sentido del fondo.
+ d.perfiles(.106*w,2.817,-v+1.112,w*.741,.095,1.976,5,false,marfil)
+ d.tronco(.31*w,.401,-v+.584,.261,.209,.466,0x744a32)
+ d.mata(.31*w,.578,-v+.586,1.686,id*.3,0x577133)
+ const sitio=u(5.595)
  if(id%3){
-  d.tronco(lado,.39,v-.314,.257,.252,.562,0x986346)
-  d.tronco(lado,.649,v-.314,.3,.291,.077,0xb98456)
-  for(const j of [-1,0,1]){
-   d.esfera(lado+j*.138,.944+.112*cos(id+j),v-.31,.187,.344,.223,j===0?hojas:0x6c863b)
-  }
+  d.tronco(sitio,.431,calle-.338,.241,.182,.657,0x915532)
+  d.mata(sitio,.722,calle-.333,.915+.136*cos(id),id*.12,0x637b32)
  }
  if(id%4===0||id%7===1){
   const tono=[0xb4c1c3,0xf9f7ed,0x4a505a,0x892729,0x20395d][id%5]
-  d.estacionado(-1.063*r,v-1.508,(id%3===0?PI:0)+.007*sin(id),tono,.142)
+  d.estacionado(u(1.365),calle-2.333,(id%3===0?PI:0)+.007*sin(id),tono,.113)
  }
  if(id%5===0||id%7===2){
-  b(-.23*w*r,6.765,v+.124,.25*w,.214,.262,0x876149)
-  for(let j=-2;j<=2;j++){
-   const u=-.23*w*r+j*.252
-   d.esfera(u,6.926,v+.13,.226,.164,.176,0x4a7737)
-   if(j%2)d.esfera(u,7.052,v+.195,.092,.076,.087,id%2?0xe49965:0xb63d58)
-  }
+  b(bx,6.709,bz+.905,bw*.627,.214,.264,0x876149)
+  for(let j=-1;j<=1;j++)d.mata(bx+j*.427,6.791,bz+.905,.574,.92*j,0x60772b)
  }
- b(r*(w*.5-.131),4.538,v+.261,.113,8.53,.107,0xb2a38e)
- b(.278*w*r,1.329,v-4.071,1.119,2.524,.11,0x744e36)
- b(-.181*w*r,1.649,v-4.071,1.854,1.43,.108,vidrio)
- b(0,2.736,v-.444,.814,.058,.147,0xffedbd)
+ b(u(.127),4.392,fondo+6.144,.091,8.837,.123,0xbeb4a4)
 }
 const puntos=gr=>gr.map(([x,z])=>[x,z])
 export const conjuntos99=[
@@ -512,7 +539,7 @@ export const conjuntos99=[
  },
  {
   id:'buena-alameda-casas',n:'Casas de Alameda Campestre',dir:'Carrera 64 #98-90 · Vía interna',
-  fuente:'https://es.slideshare.net/slideshow/alameda-campestre/1026283',alcance:'Lámina del proyecto',
+  fuente:'https://es.slideshare.net/slideshow/alameda-campestre/1026283',alcance:'Tres plantas y dos garajes según folleto. Medidas de un frente y foto de un patio del conjunto. Acabados y reformas por casa estimados',
   x:-2547.1,z:-2129.2,a:2.294,elevacion:-.181,radio:205,
   ocultar:puntos(alameda),
   dibujar(d){for(const p of alameda)hilera(d,p);d.orientar()}

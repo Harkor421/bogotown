@@ -287,3 +287,23 @@ for(const [i,r,a,b] of [[96958,-642094108,14534,14535],[96953,-642094092,14533,1
  assert.equal(red.segmentos[i].recinto,r)
  for(const k of [a,b])assert.ok(paraAuto(red.segmentos[k]),'El acceso bloqueó la calle '+k)
 }
+
+// Alameda. Cada vivienda tiene un frente en tres planos independientes.
+// Los planos se ordenan de izquierda a derecha, observando desde la vía.
+{
+ const piezas=[]
+ let fila
+ const lector=new Proxy({detalle:false,
+  orientar(x,z){if(x!=null){fila=[];piezas.push(fila)}},
+  caja(x,y,z,w,h,l){if(Math.abs(h-5.966)<.0001)fila.push({x,w,z:z+l/2})}
+ },{get:(o,k)=>o[k]??(()=>{})})
+ red.norte.get('buena-alameda-casas').dibujar(lector)
+ assert.equal(piezas.length,60)
+ for(const fila of piezas){
+  const [a,b,c]=fila
+  assert.equal(fila.length,3)
+  assert.ok(a.x<b.x&&b.x<c.x)
+  assert.ok(Math.abs(b.z-a.z-1.75)<.001&&Math.abs(b.z-c.z-.75)<.001)
+  assert.ok(Math.abs((a.w-.002)/(c.w-.002)-1.83/2.3)<.001)
+ }
+}

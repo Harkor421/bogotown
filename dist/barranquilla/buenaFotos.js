@@ -524,24 +524,55 @@ function alaTorres(d,t){
   remate(25.16,w,f+8,estuco,x,(f-8)/2)
  }
 }
+// El monolito y la reja están a la izquierda del pabellón de recepción.
+// El acceso con arco y ventanas se dibuja una sola vez en buenaEste.js.
+// Dos carriles atraviesan el tramo de la cerca que reemplaza este frente.
+const ejeAlameda=[-2573.79,-2114.51,5.93]
+const [xAlameda,zAlameda]=punto(ejeAlameda,6.278,0)
+portales[677562759]={x:xAlameda,z:zAlameda,ancho:33.5}
 function alaAcceso(d,p){
- const {b,placa,jardin,lobby}=obra(d,p)
- b(0,1.36,-2.63,8,3.92,3.33,arena)
- lobby(6.52,0,-.95,2.94)
- b(0,3.1,-2.11,12.3,.68,4.47,estuco)
- b(0,3.55,-2.11,12.67,.23,4.74,0x854c35)
- b(-6.61,.65,-.522,4.1,2.23,.56,0xd9bc88)
- placa('Alameda',-6.61,1.01,-.201,3.17,false,true)
- placa('Campestre',-6.61,.69,-.201,2.05,false,true)
- for(const s of lados){
-  jardin(s*9.31,-3.52,5,7.61)
-  if(d.detalle)for(let j=0;j<18;j++)b(s*(8.89+j*.146),.8,-.21,.061,1.92,.068,cal)
-  d.tronco(s*5.32,1.41,-.46,.176,.176,3.26,cal)
+ const {b,placa,alta}=obra(d,p)
+ const crema=0xe2c592,musgo=0x536f37
+ // Muro curvo con una moldura de mayor espesor y un pequeño distintivo.
+ d.ventanaArco(-6.61,.641,-.511,4.166,2.657,.595,0xbfa06e)
+ d.ventanaArco(-6.61,.62,-.463,3.922,2.551,.576,crema)
+ b(-6.61,.034,-.534,4.325,.405,.871,0xc3a779)
+ placa('Alameda',-6.61,1.014,-.141,2.825,false,true)
+ placa('Campestre',-6.61,.731,-.141,1.914,false,true)
+ b(-6.61,1.53,-.136,.318,.327,.086,0xf1e5c5)
+ if(alta){
+  for(const i of lados){
+   d.viga(-6.61,1.438,-.081,-6.61+.134*i,1.641,-.081,.019,basalto)
+   b(-6.61+i*1.851,.81,-.148,.081,1.479,.066,0xc9af85)
+  }
  }
+ // Tramos macizos cortos y barrotes del lado del jardín. Se deja libre
+ // el carril que desemboca en la calle frente al monolito.
+ for(const [u,l] of [[-9.572,1.856],[-3.565,1.873],[5.994,6.472]]){
+  b(u,-.055,-.405,l,.581,.288,estuco)
+  for(const y of [.31,1.83])b(u,y,-.405,l,.058,.102,cal)
+  for(const s of lados)b(u+s*(l*.5-.045),.823,-.405,.126,2.356,.139,cal)
+  const n=Math.ceil(l/(alta?.151:.45))
+  for(let j=1;j<n;j++)b(u+l*(j/n-.5),1.055,-.413,.052,1.547,.055,cal)
+ }
+ for(const [u,w] of [[-3.655,1.284],[5.373,4.785]]){
+  b(u,.193,.089,w,.658,.688,musgo)
+  if(alta)for(let j=.154;j<w;j+=.285)
+   d.esfera(u-w*.5+j,.561+.059*sin(j*12),.097,.233,.208,.382,cos(j*8)<0?0x385e35:musgo)
+ }
+ for(const u of [3.293,7.909]){
+  d.tronco(u,1.155,.124,.056,.056,2.843,cal)
+  d.tronco(u,2.541,.124,.278,.075,.127,cal)
+  d.esfera(u,2.439,.124,.112,.135,.119,0xf0e9b7)
+ }
+ d.arbol(5.145,-1.827,5.713,'palma')
+ d.arbol(5.75,-1.797,4.446,'palma')
 }
 const alameda=visita('alameda','Alameda Campestre','Carrera 64 #98-90',677562759,
- [-2573.79,-2114.51,5.93],[4,19,-3,-8,-.245],
- [[-2550.2,-2162.6,.759]],alaTorres,alaAcceso)
+ ejeAlameda,[4,19,-3,-8,-.245],
+ [[-2550.2,-2162.6,.759]],alaTorres,alaAcceso,
+ [rect(ejeAlameda,-6.61,-.511,4.166,.595),rect(ejeAlameda,5.994,-.405,6.472,.29)])
+
 
 // El número de la fachada de Toledo identifica la carrera 58. Se recorta
 // el muro aquí en vez de usar la llegada automática por la calle 99.
