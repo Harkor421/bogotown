@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 319 | 510 | 429 |
+| Villa Santos | 829 | 324 | 505 | 425 |
 | Riomar | 358 | 40 | 318 | 168 |
-| Altos De Riomar | 612 | 113 | 499 | 246 |
+| Altos De Riomar | 612 | 114 | 498 | 245 |
 | Buenavista | 204 | 196 | 8 | 1 |
-| Total | 2003 | 668 | 1335 | 844 |
+| Total | 2003 | 674 | 1329 | 839 |
 
-342 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+341 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 26 | 128 | 27 | 14 | 113 | 0 | 11 |
+| Villa Santos | 27 | 128 | 31 | 14 | 113 | 0 | 11 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 16 | 29 | 34 | 0 | 34 | 0 | 0 |
+| Altos De Riomar | 16 | 29 | 35 | 0 | 34 | 0 | 0 |
 | Buenavista | 5 | 104 | 6 | 0 | 20 | 61 | 0 |
-| Total | 60 | 270 | 80 | 14 | 167 | 66 | 11 |
+| Total | 61 | 270 | 85 | 14 | 167 | 66 | 11 |
 
-410 huellas tienen alguna referencia visual del sitio o del conjunto, con 288 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 258 huellas con modelo.
+416 huellas tienen alguna referencia visual del sitio o del conjunto, con 295 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 258 huellas con modelo.
 
-614 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+620 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -62,6 +62,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | olimpica-villa-santos | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plaza-del-parque | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-64c-91a | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| riomar-aberdeen | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-aletas | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-alhambra | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-altos-59 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
@@ -162,11 +163,13 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-curva-49d | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-danges | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-elixir | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-essencell | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-fenix | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-forest-hills | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-fundanat | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-gran-logia | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-hilera-49c | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
+| villa-home-designers | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-la-ria | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-lanzerotti | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-lanzerotti-2 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -200,6 +203,9 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-stilo-k47 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-sunset-100 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-sunset-view | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-teresita-marfil | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-teresita-ocre | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-teresita-teja | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-the-point | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-vecina-74 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-vecina-fenix | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
