@@ -128,3 +128,10 @@ assert.equal(frente58.nivel,'detalle')
 assert.ok(frente58.fotos.some(([,url])=>url.endsWith('Duville-T1-Pano1-A.jpg')))
 assert.equal(fondo58.nivel,'planta')
 assert.equal(fondo58.fotos.length,0)
+
+for(const [osm,modelo,nivel] of [[751918074,'villa-49d-85','frente'],[751899946,'villa-49d-gemela','frente'],[751899947,'villa-49d-fondo','detalle']]){
+ const ref=evidencia({id:'osm_-16005_'+osm,modelo})
+ assert.equal(ref.nivel,nivel)
+ assert.ok(ref.fotos.length>=2&&ref.fotos.every(([,url])=>url.startsWith('https://img.resemmedia.com/')))
+ assert.equal(ref.fuente,'norte/villaPatio85')
+}

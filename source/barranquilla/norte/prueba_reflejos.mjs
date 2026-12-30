@@ -31,11 +31,11 @@ uniformesReflejos(u)
 const actualizar=campoReflejos(red),activos=new Map()
 function get(x,z){
  const t=u.qvTechos.value.image,base=u.qvZona.value
- const i=Math.floor((x-base.x)*base.z*t.width),j=Math.floor((z-base.y)*base.z*t.height)
+ const i=Math.floor((x-base.x)*base.z*t.width),j=Math.floor((z-base.y)*base.z*t.width)
  const k=(j*t.width+i)*4
- return [t.data[k+3],(t.data[k]*256+t.data[k+1])/128-32]
+ return [t.data[k+3],(t.data[k]*256+t.data[k+1])/128-32,t.data[k+2]]
 }
-let muestras=0,torres=0
+let muestras=0,torres=0,materiales=0
 for(const id of ['villa-bio-banus','buena-vizcaya','buena-palm-avenue','riomar-laureles','riomar-sol-64b']){
  const p=red.norte.get(id)
  activos.clear()
@@ -55,9 +55,19 @@ for(const id of ['villa-bio-banus','buena-vizcaya','buena-palm-avenue','riomar-l
   if(!b.huella||Math.hypot(p.x-b.x,p.z-b.z)>108||!ocupa(b.huella,b.x,b.z,0))continue
   if(![-1,1].every(s=>[-1,1].every(r=>ocupa(b.huella,b.x+s*.4,b.z+r*.4,0))))continue
   const v=red.manzanas.get(k)?.volumenesNorte?.get(b.osm)
-  const [clave,h]=get(b.x,b.z)
+  const [clave,h,fila]=get(b.x,b.z)
   assert.ok(clave&&h>=cota(b.x,b.z)+(b.y||0)+(v?.[0]||b.h)-.005,b.osm+' '+h)
-  if(v)torres++
+  if(v){
+   torres++
+   if(fila<=1&&Math.abs(h-cota(b.x,b.z)-(b.y||0)-v[0])<.005){
+    const pos=4*((512+fila)*512+2*(clave-1))
+    const a=t.image.data
+    assert.equal(a[pos]*65536+a[pos+1]*256+a[pos+2],v[1])
+    assert.ok(Math.abs(Math.hypot(a[pos+4],a[pos+5])-255)<.77)
+    if(v[2])assert.ok(Math.abs(a[pos+3]/40-Math.min(5.8,Math.max(2.3,v[0]/v[2])))<.013)
+    materiales++
+   }
+  }
   muestras++;cerca++
  }
  assert.ok(cerca>1,id)
@@ -65,7 +75,7 @@ for(const id of ['villa-bio-banus','buena-vizcaya','buena-palm-avenue','riomar-l
  actualizar(p,new Map(),1)
  assert.ok(!u.qvTechos.value.image.data.some(Boolean))
 }
-assert.ok(torres>2)
+assert.ok(torres>2&&materiales>2)
 actualizar({y:0},activos,0)
 assert.equal(u.qvZona.value.w,0)
 assert.equal(u.qvTechos.value,null)
@@ -79,4 +89,33 @@ acabadoLocal(new T.MeshLambertMaterial()).onBeforeCompile(shader)
 assert.equal(shader.uniforms.qvTechos,u.qvTechos)
 assert.match(shader.fragmentShader,/vec3 reflejado=vidrioQV/)
 assert.match(shader.fragmentShader,/vec3 sala=habitacionQV/)
-console.log({muestras,torres})
+assert.ok(shader.fragmentShader.includes('texelFetch(qvTechos,ivec2(col,512+fila),0)'))
+assert.ok(shader.fragmentShader.includes('horizontal=dot(q.xz,eje+lateral)'))
+console.log({muestras,torres,materiales})
+
+// Dos pisos de tabla y un volumen adicional. No perder la última hilera
+// de la zona norte al escribir el color de los bloques ni confundir A=1
+// de la fila 0 con A=1 de la fila 1.
+{
+ const r={manzanas:new Map()},dibujar=campoReflejos(r)
+ const lote=Array.from({length:511},(_,k)=>{
+  const x=.625*(k-255)+.3125,z=159.6875
+  return {x,z,osm:k+1,h:9.6,pisos:3,ficha:{color:0xb27130+k},
+    huella:[x-.23,z-.28,x+.23,z-.28,x+.23,z+.28,x-.23,z+.28]}
+ })
+ dibujar({x:0,y:1,z:0},new Map([[0,{userData:{lista:lote}}]]),2)
+ const {data,width,height}=u.qvTechos.value.image
+ assert.equal(width,512)
+ assert.equal(height,514)
+ for(const k of [0,254,255,509]){
+  const [id,h,f]=get(lote[k].x,lote[k].z)
+  assert.equal(id,k%255+1)
+  assert.equal(f,Math.floor(k/255))
+  assert.ok(Math.abs(h-cota(lote[k].x,lote[k].z)-9.6)<.005)
+  const offset=4*(512*(512+f)+2*(id-1))
+  assert.equal((data[offset]<<16)+(data[offset+1]<<8)+data[offset+2],lote[k].ficha.color)
+  assert.equal(data[offset+3],128)
+ }
+ assert.ok(get(lote[510].x,lote[510].z)[2]>=2)
+ dibujar({x:0,y:1,z:0},new Map(),0)
+}

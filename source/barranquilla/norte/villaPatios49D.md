@@ -1,24 +1,26 @@
-# Villa Santos · tres viviendas de la carrera 49D
+# Villa Santos · viviendas de la carrera 49D
 
-Las tres vistas se ubican entre las calles 102 y 106. La evidencia del #102-85 es una galería del interior del conjunto. Para las otras dos viviendas solo se distinguen las cubiertas desde una torre cercana. Las alturas del juego incluyen el remate. La cartografía de referencia es de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright).
+Las cubiertas proceden de una vista desde La Ría. El [patio del #102-85](villaPatio85.md) se modela con la galería del interior del conjunto y las plantas de dos niveles. Las alturas de juego incluyen el remate. La cartografía de referencia es de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright).
 
 | Destino | Planta, centro x / z en metros | Altura en el juego | Cobertura |
 | --- | --- | ---: | --- |
 | `villa-49d-tejas` | [1244655640](https://www.openstreetmap.org/way/1244655640) · −3989,1 / −1232,2 | 7,67 m | Tejas y cuerpos escalonados por posición, dos niveles según `pisos_bajos` |
 | `villa-49d-vertientes` | [751899949](https://www.openstreetmap.org/way/751899949) · −3963,9 / −1220,6 | 4,88 m | Sección de cubierta en tonos gris, tierra y rojo, un nivel en `pisos_bajos` |
-| `villa-49d-85` | [751918074](https://www.openstreetmap.org/way/751918074) · −3921,4 / −1207,3 | 8,81 m | Porche, balcón y terraza de una casa del conjunto, ubicación de la casa por confirmar |
+| `villa-49d-85` | [751918074](https://www.openstreetmap.org/way/751918074) · −3921,4 / −1207,3 | 7,43 m | [Portería y casa a la izquierda](villaPatio85.md), junto a otras dos plantas en ese módulo |
 
-## Carrera 49D #102-85
+## Referencia anterior de la carrera 49D #102-85
+
+La siguiente galería no identifica el número de la casa ni deja ver su relación con la portería. Se retira su atribución a 751918074 por la vista directa desde el balcón de la casa de enfrente y las fotos de la entrada publicadas por Linesco. Se conservan aquí las referencias para investigar la ubicación de la casa de ladrillo.
 
 La [galería de Imnobi](https://imnobi.com/propiedades/venta/casa/barranquilla/casa-4-habitaciones-villa-santos-barranquilla-e56d8e4d) identifica la carrera 49D con calle 102-85. Corresponde al [aviso 193673570 de FincaRaíz](https://www.fincaraiz.com.co/casa-en-venta-en-villa-santos-barranquilla/193673570). Indica 144 m² en la ficha y 145 m² en la descripción. La posición del mapa del anuncio es aproximada. La galería conserva las 17 fotos. El servidor puede bloquear los enlaces directos fuera de la ficha.
 
-- [Foto 17, porche](https://cdn2.infocasas.com.uy/repo/img/6a5128a7141ba_infocdn__5127-17-1777062088jpg.jpg). El muro de ladrillo visto, la puerta oscura con bandas blancas, la cubierta plana con luminaria, las losetas cuadradas, la ventana reticulada y la jardinera con banca, palma y macetas se dibujan hacia la vía interna.
-- [Foto 16, balcón](https://cdn2.infocasas.com.uy/repo/img/6a5128a6a7295_infocdn__5127-16-1777062089jpg.jpg). Se tomaron como referencia las hojas corredizas con marco blanco, el peto de mampostería, la celosía lateral, la superficie verde y la vegetación.
+- [Foto 17, porche](https://cdn2.infocasas.com.uy/repo/img/6a5128a7141ba_infocdn__5127-17-1777062088jpg.jpg). El muro de ladrillo visto, la puerta oscura con bandas blancas, la cubierta plana con luminaria, las losetas cuadradas, la ventana reticulada y la jardinera con banca, palma y macetas se habían dibujado hacia la vía interna.
+- [Foto 16, balcón](https://cdn2.infocasas.com.uy/repo/img/6a5128a6a7295_infocdn__5127-16-1777062089jpg.jpg). Se habían tomado como referencia las hojas corredizas con marco blanco, el peto de mampostería, la celosía lateral, la superficie verde y la vegetación.
 - [Foto 11](https://cdn2.infocasas.com.uy/repo/img/6a5128a4b7fd6_infocdn__5127-11-1777062080jpg.jpg) y [foto 12](https://cdn2.infocasas.com.uy/repo/img/6a5128a5267c1_infocdn__5127-12-1777062077jpg.jpg). Las vistas de terraza muestran listones horizontales con postes metálicos, la lámina de cubierta, el toldo, la máquina de aire y las macetas. Se desconoce su nivel exacto.
 
 Para ubicar el acceso se proyectó la carrera en la dirección del segmento de (−3846, −1186) a (−4066,9, −1302). La entrada de 4,3 m se desprende de la vía unos 88,8 m después de la calle 102. El [directorio de direcciones](https://cl.theinformationspot.com/c/barranquilla/servicio-de-distribuci%C3%B3n/nutrifarm-de-colombia-sas) sitúa su [punto del #102-85](https://www.openstreetmap.org/?mlat=11.0109341&mlon=-74.8358642#map=20/11.0109341/-74.8358642) en (−3919,53, −1209,48), dentro de 751918074. En otro [registro de la misma dirección](https://empresas.portafolio.co/AMVAR-FOOD-DRINK-FUN-SAS.html) aparece numeración de casas. Los dos registros solo sirven para situar la dirección del conjunto. Se conserva el acceso sin rótulos comerciales ni números de casa.
 
-El anuncio no identifica la unidad concreta. La vivienda se presenta una vez, en la planta situada a la izquierda al entrar desde la carrera, con la cara documentada hacia el acceso. Las demás caras, la ubicación precisa del balcón y la extensión del garaje se estiman. El aviso menciona tres plantas y la capa cartográfica recoge dos. Se dibujó un tercer nivel parcial sobre las dos plantas sin alterar los datos de origen. El [registro de Waze](https://www.waze.com/live-map/directions/conjunto-residencial-quintas-de-bellavista-carrera-49-d-102-85-barranquilla?to=place.w.186908782.1868825677.5965632) asocia esa dirección a Quintas de Bellavista. La identificación queda pendiente por la discrepancia con la posición y la entrada del conjunto ya modelado en el #106-17. Las plantas [751899946](https://www.openstreetmap.org/way/751899946) y [751899947](https://www.openstreetmap.org/way/751899947) al otro lado y al fondo del acceso no se modificaron.
+La galería muestra una terraza y el anuncio menciona tres plantas. La cartografía recoge dos en las tres piezas del patio. El [registro de Waze](https://www.waze.com/live-map/directions/conjunto-residencial-quintas-de-bellavista-carrera-49-d-102-85-barranquilla?to=place.w.186908782.1868825677.5965632) asocia esa dirección a Quintas de Bellavista. La identificación queda pendiente por la discrepancia con la posición y la entrada del conjunto ya modelado en el #106-17. Véanse la [identificación de la casa enfrentada y los módulos del fondo](villaPatio85.md) y los límites de la nueva atribución.
 
 ## Cubiertas junto a Santa Teresita
 
@@ -33,4 +35,4 @@ Al desplazar el encuadre 12 píxeles a la izquierda y 6 hacia arriba para medir 
 
 ## Pruebas
 
-Se construyeron las mallas de `tallerUrbano` en detalle intermedio y cercano con el terreno activado. En el orden de la tabla se obtuvieron 49/109, 34/67 y 134/289 instancias, matrices y colores finitos. Los tres anclajes identifican una sola planta cada uno en la celda `-16005`. Las cámaras quedan fuera de las plantas con 0,71 m de margen y alcanzan la vivienda correspondiente antes que otra. Los rayos de Three.js interceptan su modelo. Al muestrear los límites y centros de las instancias cercanas, la distancia mínima al borde cartografiado de la vía interna fue de 0,32 m. Ninguna muestra entró en una planta vecina. Permanecen las colisiones del parcelario. La prueba aislada no comprueba la vegetación adicional ni la imagen final del navegador.
+Se construyeron las mallas de `tallerUrbano` en detalle intermedio y cercano con el terreno activado. Las dos cubiertas mantienen 49/109 y 34/67 instancias, respectivamente, con matrices y colores finitos. Cada anclaje identifica una sola planta y ambos rayos de frente interceptan la geometría. Los controles del patio se describen en [villaPatio85.md](villaPatio85.md).

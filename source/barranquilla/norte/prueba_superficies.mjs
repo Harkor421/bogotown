@@ -24,7 +24,7 @@ for(const etapa of [pared.vertexShader,pared.fragmentShader]){
  assert.ok(etapa.includes('varying vec4 claseYPatio;'))
 }
 assert.ok(pared.vertexShader.includes('obstruccionQV(frentePos,frenteNormal)'))
-assert.ok(pared.vertexShader.includes('b.a==origen'))
+assert.ok(pared.vertexShader.includes('claveQV(b)==origen'))
 assert.ok(pared.vertexShader.includes('qvZona.w<1.5'))
 assert.ok(!pared.fragmentShader.includes('vecinoQV('))
 assert.ok(pared.fragmentShader.includes('claseYPatio.y*solNorte'))

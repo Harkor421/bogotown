@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-49d-gemela':1,'villa-49d-fondo':1,
  'riomar-saint-honore':2,'riomar-marfil-49':1,'riomar-franja-69':1,'riomar-casablanca-58':1,
  'riomar-antares-59':1,'riomar-retranqueo-59':1,'riomar-franja-59':1,'riomar-cubierta-ocre-59':1,'riomar-cinco-pisos-59':1,
  'riomar-alto-prado':1,'riomar-alto-prado-interior':1,'riomar-malbec':1,'riomar-lalique':1,'riomar-diplomat':1,'riomar-portal-santillana':1,'riomar-ladrillo-84-58':1,'villa-cassandra':1,'villa-palma-caoba':1,'villa-marsellesa':1,

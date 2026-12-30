@@ -1,9 +1,10 @@
 // Campo local de cubiertas. Un texel corresponde a 62,5 cm. Los primeros
 // dos canales guardan la cota de la azotea a intervalos de 1/128 m.
-// El azul describe el tono de la pared y el alfa distingue cada volumen.
+// Azul y alfa identifican el edificio. Las últimas dos filas guardan
+// el color, la altura entre losas y el eje de su planta. Un solo sampler.
 import * as T from '../three.module.min.js'
 import {cota} from './terreno.js'
-const N=512,L=320,escala=N/L
+const N=512,L=320,escala=N/L,filas=N+2
 const zona={value:new T.Vector4()},mapa={value:null}
 const direccion={value:new T.Vector3()},hora={value:0}
 const u={qvTechos:mapa,qvZona:zona,qvSol:direccion,qvTarde:hora}
@@ -14,12 +15,14 @@ export function luzReflejos(dir,h){
  hora.value=t((h-15)/2.7)*(1-t((h-18)/1.8))
 }
 export function uniformesReflejos(destino){Object.assign(destino,u)}
-function raster(datos,baseX,baseZ,b,volumen){
+function raster(datos,baseX,baseZ,b,volumen,tabla){
  const p=b.huella,n=p?.length
  if(!n||n<6)return
- let a=Infinity,d=-Infinity,e=Infinity,f=-Infinity
+ let a=Infinity,d=-Infinity,e=Infinity,f=-Infinity,ux=1,uz=0,largo2=0
  for(let j=0;j<n;j+=2){
   a=min(a,p[j]);d=max(d,p[j]);e=min(e,p[j+1]);f=max(f,p[j+1])
+  const k=(j+2)%n,dx=p[k]-p[j],dz=p[k+1]-p[j+1],l=dx*dx+dz*dz
+  if(l>largo2){largo2=l;ux=dx;uz=dz}
  }
  if(a>=baseX+L||d<baseX||e>=baseZ+L||f<baseZ)return
  const h=cota(b.x,b.z)+(b.y||0)+(volumen?.[0]||b.h)
@@ -27,7 +30,26 @@ function raster(datos,baseX,baseZ,b,volumen){
  const altura=max(1,min(65535,round((h+32)*128)))
  const semilla=((b.osm||b.catastro||b.semilla||1)%251+251)%251+1
  const c=volumen?.[1]||b.ficha?.color
- const mat=typeof c==='number'?min(255,max(0,97+((c>>16)&255)-(c&255))):78+semilla%73
+ let mat=typeof c==='number'?min(255,max(0,97+((c>>16)&255)-(c&255))):78+semilla%73
+ // 510 referencias locales. En manzanas muy densas se conserva el
+ // material aproximado para las plantas restantes sin pisar la tabla.
+ let clave=semilla
+ if(tabla.usados<510){
+  const i=tabla.usados++,k=4*((N+floor(i/255))*N+2*(i%255))
+  mat=i<255?0:1
+  clave=i%255+1
+  const t=typeof c==='number'?c:[0xcebfac,0xc79778,0xd4d3ca,0xc7b6a6,0xaa6c54][semilla%5]
+  const pisos=volumen?.[2]||b.pisosVisuales||b.pisos
+  const paso=pisos>0?(volumen?.[0]||b.h)/pisos:3.12
+  datos[k]=t>>16;datos[k+1]=(t>>8)&255;datos[k+2]=t&255
+  datos[k+3]=round(40*max(2.3,min(5.8,paso)))
+  // Un giro de 90° conserva la retícula. Usar el lado mayor como eje
+  // y cuantizar solo un cuadrante para mantener el alineado a distancia.
+  if(ux*uz<0){const temp=ux;ux=uz;uz=temp}
+  const escalaEje=255/Math.hypot(ux,uz)
+  datos[k+4]=round(Math.abs(ux)*escalaEje);datos[k+5]=round(Math.abs(uz)*escalaEje)
+  datos[k+6]=semilla;datos[k+7]=min(255,pisos||0)
+ }else mat=max(2,mat)
  const x=[],fin=min(N,ceil((f-baseZ)*escala-.5))
  for(let j=max(0,ceil((e-baseZ)*escala-.5));j<fin;j++){
   const z=baseZ+(j+.5)/escala
@@ -42,7 +64,7 @@ function raster(datos,baseX,baseZ,b,volumen){
    let t=max(0,ceil(x[i-1]-.5))
    for(let k=(j*N+t)*4;t<finX;t++,k+=4){
     if(datos[k]*256+datos[k+1]>=altura)continue
-    datos[k]=altura>>8;datos[k+1]=altura&255;datos[k+2]=mat;datos[k+3]=semilla
+    datos[k]=altura>>8;datos[k+1]=altura&255;datos[k+2]=mat;datos[k+3]=clave
    }
   }
  }
@@ -70,8 +92,8 @@ export function campoReflejos(red){
    if(lista)visibles.set(k,lista);else visibles.delete(k)
   }
   if(!tex){
-   datos=new Uint8Array(N*N*4)
-   tex=new T.DataTexture(datos,N,N,T.RGBAFormat,T.UnsignedByteType)
+   datos=new Uint8Array(N*filas*4)
+   tex=new T.DataTexture(datos,N,filas,T.RGBAFormat,T.UnsignedByteType)
    tex.name='Quilla Vice · cubiertas del entorno'
    tex.magFilter=tex.minFilter=T.NearestFilter
    tex.generateMipmaps=false
@@ -80,9 +102,10 @@ export function campoReflejos(red){
   zona.value.set(x,z,1/L,nivel)
   if(!sucio)return
   datos.fill(0)
+  const tabla={usados:0}
   for(const [k,lista] of visibles){
    const alturas=red.manzanas.get(k)?.volumenesNorte
-   for(const b of lista)raster(datos,x,z,b,alturas?.get(b.osm))
+   for(const b of lista)raster(datos,x,z,b,alturas?.get(b.osm),tabla)
   }
   tex.needsUpdate=true
  }
@@ -95,7 +118,10 @@ const cubiertasQV=`
  vec4 mapaQV(vec3 p){
   vec2 t=(p.xz-qvZona.xy)*qvZona.z;
   if(any(lessThan(t,vec2(0.)))||any(greaterThanEqual(t,vec2(1.))))return vec4(0.);
-  return textureLod(qvTechos,t,0.);
+  return textureLod(qvTechos,t*vec2(1.,512./514.),0.);
+ }
+ float claveQV(vec4 b){
+  return dot(b.ba,vec2(256.,1.));
  }
 `
 // Se calcula en los vértices del muro. El raster de alturas y su origen son
@@ -103,7 +129,7 @@ const cubiertasQV=`
 export const luzPatio=`${cubiertasQV}
  float vecinoQV(vec3 p,vec2 delta,float origen){
   vec4 b=mapaQV(p+vec3(delta.x,0.,delta.y));
-  if(b.a==0.||b.a==origen)return 0.;
+  if(b.a==0.||claveQV(b)==origen)return 0.;
   return smoothstep(.035,1.41,(cotaQV(b)-p.y)/length(delta));
  }
  float obstruccionQV(vec3 p,vec3 normalF){
@@ -111,7 +137,7 @@ export const luzPatio=`${cubiertasQV}
   float radio=distance(cameraPosition,p);
   if(radio>=74.)return 0.;
   vec2 frente=normalize(normalF.xz);
-  float origen=mapaQV(p-vec3(frente.x,0.,frente.y)*1.34).a;
+  float origen=claveQV(mapaQV(p-vec3(frente.x,0.,frente.y)*1.34));
   vec2 lado=vec2(frente.y,-frente.x);
   float cielo=0.;
   for(int i=-1;i<=1;i++){
@@ -177,31 +203,57 @@ export const reflejoLocal=`${cubiertasQV}
   float a=max(0.,dot(sol,r));
   cielo+=vec3(1.,.61,.24)*(.28*pow(a,26.)+1.34*pow(a,420.)+1.72*smoothstep(.998,.999,a));
   vec3 color=mix(vec3(.127,.114,.097),cielo,smoothstep(-.082,.018,r.y));
-  float origen=mapaQV(p+1.45*r).a;
+  float origen=claveQV(mapaQV(p+1.45*r));
   float anterior=1.45;
   for(int i=0;i<17;i++){
    if(i==13&&qvZona.w<1.5)break;
    float s=float(i),t=3.05+s*(1.68+.36*s);
    vec3 q=p+t*r;
    vec4 b=mapaQV(q);
-   if(b.a!=origen)origen=0.;
+   if(claveQV(b)!=origen)origen=0.;
    if(b.a>0.&&origen==0.&&cotaQV(b)>q.y){
     for(int j=0;j<3;j++){
      float medio=.5*(anterior+t);
      vec3 m=p+medio*r;
      vec4 c=mapaQV(m);
-     if(c.a==b.a&&cotaQV(c)>m.y)t=medio;
+     if(claveQV(c)==claveQV(b)&&cotaQV(c)>m.y)t=medio;
      else anterior=medio;
     }
     q=p+t*r;
     float alto=cotaQV(b)-q.y;
-    vec2 panel=fract(vec2(dot(q.xz,vec2(.329,.313)),alto*.319));
-    float ventana=smoothstep(.12,.22,panel.x)*(1.-smoothstep(.79,.88,panel.x));
-    ventana*=smoothstep(.17,.24,panel.y)*(1.-smoothstep(.72,.81,panel.y));
-    vec3 fachada=mix(vec3(.51,.52,.54),vec3(.54,.233,.104),smoothstep(.42,.91,b.b));
-    fachada*=.48+.32*b.a;
-    fachada=mix(fachada,vec3(.047,.096,.139),ventana*.83);
-    fachada*=.7+.3*smoothstep(.02,.14,panel.y);
+    vec2 eje=vec2(1.,0.);
+    float paso=3.12,azar=b.a;
+    vec3 tono=mix(vec3(.51,.52,.54),vec3(.54,.233,.104),smoothstep(.42,.91,b.b));
+    float casa=0.;
+    if(b.b<1.5/255.){
+     int fila=int(round(b.b*255.));
+     int col=2*(int(round(b.a*255.))-1);
+     vec4 muro=texelFetch(qvTechos,ivec2(col,512+fila),0);
+     vec4 planta=texelFetch(qvTechos,ivec2(col+1,512+fila),0);
+     tono=muro.rgb*muro.rgb;
+     paso=max(2.3,muro.a*6.375);
+     eje=normalize(planta.rg);
+     azar=planta.b;
+     casa=1.-smoothstep(2.5,4.5,planta.a*255.);
+    }
+    // Retícula continua en las esquinas, alineada con los dos ejes
+    // principales. El origen en la cubierta mantiene la última losa.
+    vec2 lateral=vec2(-eje.y,eje.x);
+    float horizontal=dot(q.xz,eje+lateral);
+    vec2 plantaUV=vec2(horizontal/(2.91+azar*.55),alto/paso);
+    vec2 panel=fract(plantaUV);
+    float ancho=mix(.34,.244,casa);
+    float vidrioX=1.-smoothstep(ancho-.048,ancho+.042,abs(panel.x-.5));
+    float vidrioY=smoothstep(.13,.21,panel.y)*(1.-smoothstep(.7,.81,panel.y));
+    float montante=1.-smoothstep(.0,.042,abs(panel.x-.5));
+    float persiana=fract(dot(floor(plantaUV),vec2(.38197,.7347))+azar);
+    float losa=1.-smoothstep(.015,.072,min(panel.y,1.-panel.y));
+    float penumbra=1.-smoothstep(.07,.28,panel.y);
+    vec3 fachada=tono*(.67+.12*azar)*(1.-.3*penumbra);
+    vec3 vidrio=mix(vec3(.032,.064,.09),vec3(.173,.228,.264),persiana);
+    vidrio=mix(vidrio,tono*.55,.59*montante);
+    fachada=mix(fachada,vidrio,vidrioX*vidrioY);
+    fachada=mix(fachada,vec3(.54,.523,.484),.41*losa*(1.-casa));
     color=mix(color,fachada,(1.-.56*smoothstep(59.,126.,t))*smoothstep(.0,.47,alto));
     break;
    }
