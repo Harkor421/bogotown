@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-edificio-85':2,
  'villa-hilera-49c':14,'buena-alameda-anexo':1,
  'villa-sunset-100':2,
  'riomar-autoservicio-64':0,'riomar-merkakosta':1,
@@ -367,4 +368,22 @@ for(const [id,destino] of red.norte){
  const hit=r.intersectObject(grupo,true)[0]
  assert.ok(hit&&hit.distance>12&&hit.distance<36,'Segunda torre de Sunset · '+hit?.distance)
  assert.ok(Math.hypot(hit.point.x+3610.8,hit.point.z+978.8)<16,'El rayo no toca la segunda torre')
+}
+
+{
+ const q=red.norte.get('villa-quintas-piscina')
+ assert.ok(q.aPie&&!red.agua(q.x,q.z)&&!red.sectores.bloqueo(q.x,q.z,.71,0,'pie'))
+ assert.equal(red.sectores.en(q.x,q.z)?.residencia,814812906)
+ for(const [x,z] of [[-4104.23,-1246.8],[-4099.7,-1247.8]]){
+  assert.ok(red.solidosNorte(x,z,.25,0),'Quintas · vaso sin colisión')
+ }
+ const t=tallerUrbano(-17,-5,true)
+ red.norte.get('villa-quintas-bellavista').dibujar(t)
+ const g=t.terminar()
+ g.updateMatrixWorld(true)
+ const r=new T.Raycaster(new T.Vector3(q.x,cota(q.x,q.z)+1.65,q.z),
+  new T.Vector3(Math.sin(q.a),-Math.tan(q.elevacion),-Math.cos(q.a)).normalize(),.05,32)
+ const h=r.intersectObject(g,true)[0]
+ assert.equal(h?.object.name,'Piso de galería','Quintas · encuadre de la piscina')
+ assert.ok(red.solidosNorte(h.point.x,h.point.z,.02,0),'Quintas · la cámara apunta al borde')
 }

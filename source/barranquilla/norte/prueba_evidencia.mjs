@@ -58,3 +58,9 @@ assert.ok(csv.includes('Casa de la carrera 58')&&csv.includes('lugar=osm_-15004_
 assert.ok(csv.includes("'=2+2")&&csv.includes('Calle ""A""')&&csv.includes('"-74.8"'))
 assert.equal(csv.split('\r\n').length,5)
 console.log('Fichas de modelos',Object.keys(modelos).length,'· Pasajes, filtros, enlaces y exportación comprobados')
+
+const garita=evidencia({id:'osm_-17007_675053156',modelo:'villa-santoral'})
+assert.equal(garita.nivel,'detalle')
+assert.ok(admite({ref:garita},'fotos'))
+assert.equal(evidencia({id:'osm_-17007_675053652',modelo:'villa-santoral'}).nivel,'sector')
+assert.ok(evidencia({id:'osm_-7006_675205030',modelo:'riomar-edificio-85'}).nota.includes('confirmar'))

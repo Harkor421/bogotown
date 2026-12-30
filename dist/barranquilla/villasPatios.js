@@ -103,18 +103,96 @@ function garita(d,b,w,f,s){
  b(0,1.56,v,w,.074,.083,metal)
 }
 
-function acceso(d,s){
- const b=s?base(d,-4164.6,-1555.9,-.419139):base(d,-4118.4,-1534.5,-.447135)
- const otro=s?-7.21:-8.77,tono=s?arena:crema,acero=s?metal:0x435054
+// Las fotos de la 50 muestran las hojas blancas con un travesaño
+// en zigzag. El nombre está en el muro a la derecha del ingreso.
+function portadaSantoral(d){
+ const b=base(d,-4164.6,-1555.9,-.419139)
+ const piedra=0xe9d3ad,sillar=0xe1c6a4,laton=0xd8b377,
+       hierro=0x353335,cal=0xf0f0e9,cobre=0xa95e47
+ for(const x of [0,-7.21]){
+  d.adoquin(x,3.037,4.798,7.54,0x858281)
+  for(const s of [-1,1]){
+   const u=x+1.191*s
+   d.adoquin(x+2.477*s,3.037,.151,7.54,0xd5c6aa)
+   for(const y of [.144,.789,1.99])b(u,y,.144,2.371,.068,.101,cal)
+   for(const j of [-1,1])b(u+j*1.146,1.147,.124,.089,2.094,.114,cal)
+   if(!d.detalle)continue
+   for(let j=1;j<13;j++){
+    const v=u+(j-6.5)*.181
+    b(v,1.041,.118,.046,1.803,.05,cal)
+    if(j%2===0)b(v,2.071,.118,.049,.204,.056,cal)
+    if(j<12)d.viga(v,j%2?1.814:1.324,.161,v+.181,j%2?1.324:1.814,.161,.038,cal)
+   }
+   for(const y of [.533,1.842])b(u+1.123*s,y,.199,.148,.054,.051,gris)
+  }
+ }
+ // Pilarado de piedra con farol y remates en planos escalonados.
+ for(const [x,w] of [[-9.807,.456],[-3.606,2.391],[2.963,1.212],[6.579,.483],[8.639,.563]]){
+  b(x,.806,-.013,w,3.394,.758,piedra)
+  b(x,2.514,-.021,w+.086,.103,.862,crema)
+  b(x,2.606,-.015,w+.159,.086,.941,sillar)
+  if(!d.detalle)continue
+  for(let j=0;j<6;j++)b(x,.259+j*.39,.371,w,.011,.024,0xc2a889)
+  b(x,2.157,.448,.238,.449,.082,hierro)
+  b(x,2.194,.596,.219,.329,.211,0xffeac0)
+  for(const j of [-1,1])b(x+.109*j,2.195,.696,.021,.354,.022,hierro)
+  for(const y of [1.997,2.374])b(x,y,.558,.292,.052,.289,hierro)
+  d.tejado(x,2.411,.554,.352,.143,.316,hierro)
+ }
+ b(-3.612,1.245,.411,.224,.329,.063,0x3d4341)
+ b(-3.612,1.316,.447,.161,.085,.029,0x151c1a)
+ // Entre el paño terracota y el último pilar se ve una celosía.
+ b(4.941,.787,-.04,2.847,2.724,.518,cobre)
+ b(4.947,2.187,-.043,2.888,.099,.597,0xb57c5d)
+ b(7.58,.41,-.087,1.576,1.524,.582,arena)
+ b(7.562,1.726,-.092,1.741,1.111,.308,0x60533c)
+ if(d.detalle){
+  for(let j=-3;j<=3;j++){
+   const u=7.56+j*.257
+   d.viga(u-.12,1.26,.112,u+.12,1.711,.112,.029,arena)
+   d.viga(u+.12,1.711,.112,u-.12,2.164,.112,.029,arena)
+   d.viga(u+.12,1.26,.112,u-.12,1.711,.112,.029,arena)
+   d.viga(u-.12,1.711,.112,u+.12,2.164,.112,.029,arena)
+  }
+  // Insignia de color latón. La forma fina no se distingue en la miniatura.
+  for(const s of [-1,1]){
+   d.viga(4.933,1.507,.267,4.933+.35*s,1.701,.267,.039,laton)
+   d.viga(4.933+.35*s,1.701,.267,4.933,1.923,.267,.039,laton)
+  }
+  d.panel(4.935,1.712,.283,0,.482,.344,'santoral-inicial',g=>{
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f5d494'
+   g.font='italic 115px Georgia,serif';g.fillText('S',512,65,993)
+  })
+  d.panel(4.946,1.139,.257,0,2.265,.366,'santoral-frente',g=>{
+   g.textAlign='center';g.textBaseline='middle';g.font='600 108px Georgia,serif'
+   g.fillStyle='#643422';g.fillText('Santoral',516,71,992)
+   g.fillStyle='#e6c795';g.fillText('Santoral',512,65,992)
+  })
+ }
+ b(6.216,-.264,.917,5.248,.869,1.452,piedra)
+ b(6.213,.162,.915,5.035,.075,1.288,0x695c42)
+ for(const x of [3.914,4.498,5.378,5.984,6.567,7.705,8.15]){
+  d.esfera(x,.318,.754,.433,.262,.398,0x416131)
+  if(!d.detalle)continue
+  for(let j=0;j<8;j++)d.mata(x,.214,.949,.475+.209*cos(j+3*x),j*PI/4,j%2?0x6f8a37:0x3d6d33)
+ }
+ d.arbol(6.983,-1.91,7.032,'almendro')
+ d.arbol(2.134,-1.935,5.368,'palma')
+ d.arbol(-12.689,-1.289,6.59,'almendro')
+}
+
+function entradaCastelo(d){
+ const b=base(d,-4118.4,-1534.5,-.447135)
+ const otro=-8.77,tono=crema,acero=0x435054
  // Las vías de entrada y salida figuran por separado en el mapa.
  for(const eje of [0,otro]){
-  d.adoquin(eje,3.037,4.798,7.54,s?0xb19a87:0xb59883)
+  d.adoquin(eje,3.037,4.798,7.54,0xb59883)
   for(const lado of [-1,1])d.adoquin(eje+lado*2.478,3.037,.151,7.54,0xd6c7ac)
   for(const k of [-1,1]){
    const u=eje+k*2.609
    b(u,.47,-.094,.455,3.576,.637,tono)
    b(u,2.285,-.094,.55,.13,.726)
-   b(u,.348,-.094,.5,.545,.703,s?0xb39876:ladrillo)
+   b(u,.348,-.094,.5,.545,.703,ladrillo)
   }
   for(const u of [-2.38,0,2.38])b(u+eje,1.191,.11,.077,2.03,.105,acero)
   for(const h of [.226,1.091,2.122])b(eje,h,.119,4.83,.063,.101,acero)
@@ -129,20 +207,20 @@ function acceso(d,s){
  // Rótulos orientativos. No se dispone de una foto frontal del nombre.
  b(5.711,.475,0,5.83,3.236,.663,tono)
  b(5.711,2.114,0,5.95,.169,.866)
- b(5.711,.681,.352,5.71,1.298,.081,s?0xb69972:ladrillo)
+ b(5.711,.681,.352,5.71,1.298,.081,ladrillo)
  b(5.711,1.333,.38,5.73,.097,.113)
  b(8.77,.474,0,.451,3.579,.773,tono)
  b(8.77,2.287,0,.532,.126,.906)
  if(d.detalle){
-  d.panel(5.751,1.729,.37,0,4.735,.581,s?'santoral-nombre':'castelo-nombre',g=>{
+  d.panel(5.751,1.729,.37,0,4.735,.581,'castelo-nombre',g=>{
    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#3d3126'
    g.font='600 99px Georgia,serif'
-   g.fillText(s?'S A N T O R A L':'VILLA CASTELO',512,69,988)
+   g.fillText('VILLA CASTELO',512,69,988)
   })
-  d.panel(5.751,1.121,.427,0,2.591,.346,s?'santoral-dir':'castelo-dir',g=>{
+  d.panel(5.751,1.121,.427,0,2.591,.346,'castelo-dir',g=>{
    g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fffcf2'
    g.font='600 102px system-ui'
-   g.fillText(s?'50 · 107-110':'50 · 107-40',512,68,976)
+   g.fillText('50 · 107-40',512,68,976)
   })
  }
  for(const [x,v,h] of [[8.2,-1.64,6.21],[3.62,-1.53,5.38],[otro-3.52,-1.21,6.32]])
@@ -152,7 +230,7 @@ function acceso(d,s){
  if(d.detalle)for(let j=0;j<15;j++){
   const u=3.179+.356*j
   d.esfera(u,.359,.947,.305,.225+.112*cos(3*j),.331,j%3?verde:0x759034)
-  if(j%3===1)d.esfera(u,.629,.929,.142,.132,.135,s?0xc44947:0xe5af4b)
+  if(j%3===1)d.esfera(u,.629,.929,.142,.132,.135,0xe5af4b)
  }
 }
 
@@ -321,13 +399,14 @@ function destino(s){
   id:s?'villa-santoral':'villa-castelo',n:s?'Santoral':'Villa Castelo',
   dir:s?'Carrera 50 #107-110':'Carrera 50 #107-40',
   residenciaPropia:s?666393505:1159069170,
-  x:s?-4172.06:-4126.71,z:s?-1545.75:-1524.27,a:s?.733:.768,
-  elevacion:-.085,radio:186,alcance:'Referencia del sector',
-  fuente:s?'https://finden.com.co/casa-venta-villa-santos-barranquilla/10583723':
+  x:s?-4172.06:-4126.71,z:s?-1545.75:-1524.27,a:s?.841:.768,
+  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa en fotografías de la 50 · hileras interiores estimadas':'Referencia del sector',
+  fuente:s?'https://www.waze.com/es-419/live-map/directions/villas-de-santoral-carrera-50-107-110-barranquilla?to=place.w.186908782.1868825677.12318533':
    'https://aptologia.com/inmueble/800000302440',
   ocultar:piezas.map(([x,z])=>[x,z]),
   dibujar(d){
-   acceso(d,s)
+   if(s)portadaSantoral(d)
+   else entradaCastelo(d)
    for(const p of piezas)casa(d,p,s)
    d.orientar()
   }

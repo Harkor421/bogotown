@@ -33,8 +33,14 @@ Las superficies de las envolventes se usan para escoger una tipología compatibl
 
 Estas son referencias de tipología y materiales. Quedan sin verificar los colores y la correspondencia de los vanos con cada unidad, los logotipos, las puertas exactas y la posición de las piscinas. Las fotos no forman parte de los recursos del juego. La geometría de cubierta, arcos, ventanas y rótulos se dibuja en el navegador. No se representa el interior de las viviendas.
 
+## Portones de Santoral en la carrera 50
+
+Las [cinco miniaturas geolocalizadas de Waze](https://www.waze.com/es-419/live-map/directions/villas-de-santoral-carrera-50-107-110-barranquilla?to=place.w.186908782.1868825677.12318533) muestran el acceso desde la carrera 50. Las vistas [segunda](https://venue-image.waze.com/thumbs/thumb100_e08ec77e-a98f-465d-932f-6623abbc0ae5) y [quinta](https://venue-image.waze.com/thumbs/thumb100_3a582ad2-2bd5-4378-993e-9670cb019d9c) permiten distinguir el portón blanco, los pilares crema, el farol y la placa de la derecha. La [primera](https://venue-image.waze.com/thumbs/thumb100_42e16f28-4b01-43d5-9ccc-61bc23c33898) y la [tercera](https://venue-image.waze.com/thumbs/thumb100_5ec01799-7c1d-487b-96d0-02e5626461ed) muestran el nombre en color dorado sobre el muro rojizo y las plantas de la jardinera. La [cuarta toma](https://venue-image.waze.com/thumbs/thumb100_f186937d-b0bc-4ec9-8960-00519361ffd4) da contexto sobre la aproximación por la calle. La forma exacta del emblema y de la trama metálica es aproximada.
+
+La ficha 675053156 agrupa la evidencia de la entrada. Los dos ejes de acceso están separados por 7,21 m en la red vial. Los portones conservan sus accesos privados. La vista del portón no permite afirmar cómo son las otras 43 piezas, que conservan sus referencias de zona.
+
 ## Validación
 
 En la prueba JavaScript cada uno de los 70 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
 
-La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Registró 544 y 1776 instancias en Santoral, 380 y 1187 en Villa Castelo, con matrices finitas y rótulos visibles. Se revisó también la proyección de la entrada 675053652 y de la cara trasera 676311639.
+La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 562 y 1975 instancias para Santoral, con la placa a la vista. Se exigieron matrices finitas y rótulos visibles en ambos accesos. Se revisó también la proyección de la entrada 675053652 y de la cara trasera 676311639.

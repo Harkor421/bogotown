@@ -54,7 +54,9 @@ const registros={
 }
 assert.deepEqual(villaDos.map(v=>v.id).sort(),Object.keys(registros).sort())
 globalThis.document={createElement(){return {getContext(){return {
- save(){},translate(){},beginPath(){},rect(){},clip(){},restore(){},fillText(){}
+ save(){},translate(){},beginPath(){},rect(){},clip(){},restore(){},fillText(){},
+ scale(){},rotate(){},fillRect(){},moveTo(){},lineTo(){},bezierCurveTo(){},stroke(){},
+ closePath(){},arc(){},createLinearGradient(){return {addColorStop(){}}}
 }}}}}
 let total=0
 for(const v of villaDos){
@@ -81,7 +83,7 @@ for(const v of villaDos){
  assert.ok(hit.some(k=>edificios.includes(k)),id+' · obstrucción '+hit)
  const cantidad=[]
  for(const detalle of [false,true]){
-  let n=0,textos=0
+  let n=0,textos=0,piscinas=0
   const cuerpos=[],centros=[]
   for(let i=Math.floor((x-radio)/256);i<=Math.floor((x+radio)/256);i++)
   for(let j=Math.floor((z-radio)/256);j<=Math.floor((z+radio)/256);j++){
@@ -95,6 +97,12 @@ for(const v of villaDos){
      cuerpos.push(obj)
     }else{
      assert.ok(obj.geometry.attributes.position.array.every(Number.isFinite))
+     if(obj.name==='Piso de galería'){
+      piscinas++
+      assert.ok(Math.hypot(obj.position.x+4101.45,obj.position.z+1249)<.01,id)
+      assert.ok(obj.material.map.isCanvasTexture&&obj.material.customProgramCacheKey().startsWith('piscina-'),id)
+      continue
+     }
      const p=obj.geometry.attributes.position
      textos+=p.count/4
      for(let k=0;k<p.count;k+=4){
@@ -104,7 +112,16 @@ for(const v of villaDos){
     }
    }
   }
+  assert.equal(piscinas,detalle&&id==='villa-quintas-bellavista'?1:0,id)
   assert.ok(detalle?textos>0:!textos,id)
+  if(id==='villa-quintas-bellavista'){
+   // El cuerpo junto al vaso es bajo. Evitar que vuelva a heredar
+   // las dos plantas de las hileras contiguas en uno de los niveles.
+   const [u,w]=v.ocultar[edificios.indexOf(707252865)]
+   const origen=new Vector3(u,cota(u,w)+12,w)
+   const [techo]=new Raycaster(origen,new Vector3(0,-1,0),0,12).intersectObjects(cuerpos,false)
+   assert.ok(techo?.object.name==='Tejados'&&techo.distance>7&&techo.distance<9,id+' · pabellón')
+  }
   if(detalle){
    const ojo=new Vector3(x,cota(x,z)+1.65,z)
    // Umbral de composición. Al menos un rótulo a menos de 17° del eje

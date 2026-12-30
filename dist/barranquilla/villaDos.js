@@ -183,9 +183,119 @@ const piezas=[
  [-4094.2,-1217.3,5.3,6.1,-1.57],[-4093.8,-1222.2,4.1,6.8,-1.57],[-4093.8,-1229.2,5.6,7,-1.57],
 ]
 const altos=new Set([0,7,13,16,18,20,22,23,27,31,32,33,39,44,45,46,47,54,55,56,58,62,66,75,86,89,90,91])
+// Piscina 1244655641. La lámina usa los ejes X y Z del mapa, en metros.
+// El vaso infantil circular y la escalera se distinguen en la vista alta.
+function terrazaQuintas(g,w,h){
+ g.save()
+ g.scale(w/15,h/9.7)
+ g.translate(7.5,4.85)
+ g.rotate(-Math.PI/2)
+ g.fillStyle='#965538'
+ g.fillRect(-4.85,-7.5,9.7,15)
+ g.beginPath()
+ for(let n=-20;n<=20;n++){
+  const l=n*.394
+  g.moveTo(l,-7.5);g.lineTo(l,7.5)
+  g.moveTo(-4.85,l);g.lineTo(4.85,l)
+ }
+ g.strokeStyle='#b77b5d';g.lineWidth=.022;g.stroke()
+ g.beginPath()
+ g.moveTo(-.15,6)
+ g.lineTo(3.65,5.9);g.lineTo(3.55,-2.5)
+ g.lineTo(-1.35,-6);g.lineTo(-4.35,-5.7)
+ g.lineTo(-4.16,-4.08)
+ g.bezierCurveTo(-4.9,-3.77,-4.7,-2.38,-3.87,-2.36)
+ g.lineTo(-3.65,-1.1);g.lineTo(-1.45,-.3)
+ g.lineTo(-.55,1.6);g.closePath()
+ g.moveTo(-1.12,2.2);g.arc(-2.78,2.2,1.66,0,Math.PI*2);g.closePath()
+ g.strokeStyle='#fcf5e6';g.lineWidth=.49;g.stroke()
+ g.clip()
+ const degradado=g.createLinearGradient(-4.7,1.6,3.65,2.7)
+ degradado.addColorStop(0,'#77dce5')
+ degradado.addColorStop(1,'#1caaca')
+ g.fillStyle=degradado;g.fillRect(-4.85,-7.5,9.7,15)
+ g.strokeStyle='#2c8b9e';g.lineWidth=.123;g.stroke()
+ g.beginPath()
+ for(let n=-40;n<=40;n++){
+  const l=n*.16
+  g.moveTo(l,-6);g.lineTo(l,6)
+  g.moveTo(-4.85,l);g.lineTo(4.85,l)
+ }
+ g.lineWidth=.013;g.strokeStyle='rgba(235,255,255,.4)';g.stroke()
+ g.restore()
+}
+
+function recreoQuintas(d){
+ // El extremo largo del lienzo sigue el eje Z. La terraza cubre el
+ // relleno genérico del vaso sin alterar las vías ni el terreno.
+ const {b}=base(d,-4101.45,-1249,-Math.PI/2)
+ b(0,-.195,0,15,.81,9.7,0x965538)
+ if(d.detalle)d.losa(0,.221,0,15,9.7,terrazaQuintas,true)
+ else{
+  b(1.76,.215,-1.91,8.42,.061,3.88,0x2dabc4)
+  d.caja(-3.1,.222,.52,6.39,.078,3.82,-.56,0x3ebace)
+  d.tronco(2.2,.216,2.78,1.66,1.66,.081,0x78d9df)
+ }
+ // Borde de los dos vasos. Se aprecia un canto blanco sobre el solado.
+ if(d.detalle){
+  const borde=(x,z,u,v)=>{
+   const w=Math.hypot(u-x,v-z)
+   d.caja((z+v)*.5,.244,-(x+u)*.5,w+.037,.061,.214,Math.atan2(u-x,v-z),0xfaf3e0)
+  }
+  const m=[[-.15,6],[3.65,5.9],[3.55,-2.5],[-1.35,-6],[-4.35,-5.7],[-4.16,-4.08],
+   [-4.498,-3.782],[-4.638,-3.316],[-4.539,-2.897],[-4.342,-2.552],[-3.87,-2.36],[-3.65,-1.1],[-1.45,-.3],[-.55,1.6]]
+  for(let i=0;i<m.length;i++)borde(...m[i],...m[(i+1)%m.length])
+  const circulo=i=>[-2.78+1.66*Math.cos(i*Math.PI/16),2.2+1.66*Math.sin(i*Math.PI/16)]
+  for(let i=0;i<32;i++)borde(...circulo(i),...circulo(i+1))
+ }
+ // La cancha azul y la marca roja asoman entre los árboles de la 106.
+ const cancha=base(d,-4095.1,-1283,-.28).b
+ cancha(0,-.248,0,8.4,.93,14.6,0x396596)
+ if(d.detalle){
+  for(const s of [-1,1]){
+   cancha(s*3.88,.225,0,.06,.017,13.96)
+   cancha(0,.225,s*6.95,7.76,.017,.063)
+   cancha(0,.228,s*5.47,2.85,.021,2.84,0xa64b46)
+   d.tronco(0,.227,s*4.06,1.06,1.06,.035,blanco)
+   d.tronco(0,.236,s*4.06,1,1,.035,0xa64b46)
+  }
+  d.tronco(0,.231,0,.92,.92,.041,blanco)
+  d.tronco(0,.238,0,.86,.86,.041,0xa64b46)
+  cancha(0,.252,0,7.76,.022,.055)
+ }
+ for(const [x,z,h] of [[-4091.9,-1267,6.4],[-4103.3,-1273.5,5.7],[-4095,-1293.3,6.9]]){
+  d.orientar(x,z);d.arbol(0,0,h,'arbol')
+ }
+}
+
+// El cuerpo 707252865 tiene una crujía baja abierta hacia el agua.
+// El paño de la izquierda queda retranqueado como en la planta.
+function pabellonQuintas(d,x,z){
+ const {b}=base(d,x,z,.116)
+ b(.63,1.08,0,8.54,4.16,7.76,marfil)
+ b(-3.84,1.061,-1.41,.44,4.13,4.94,marfil)
+ b(.56,3.145,0,8.93,.182,8.26)
+ d.tejado(.56,3.23,0,9.07,1.42,8.45,0xad5338)
+ b(-.19,1.84,3.92,6.42,1.76,.13,marino)
+ b(-.19,.91,3.96,6.68,.14,.21)
+ b(3.82,1.58,3.911,1.54,2.63,.13,cristal)
+ if(!d.detalle)return
+ for(let j=-3;j<=3;j++)b(-.19+j*1.07,1.81,4.014,.134,1.97,.116)
+ b(-.19,1.99,4.03,6.48,.074,.093)
+ b(3.82,1.59,4,.069,2.64,.073)
+ b(.28,.18,4.422,8.58,.29,.82,0x9b533a)
+ for(let j=-1;j<=1;j++){
+  b(4.933,1.88,j*2.2,.124,1.57,1.63,cristal)
+  b(5,1.88,j*2.2,.092,1.62,.069)
+ }
+}
+
+const tejasQuintas=[0xb0573d,0x9b4933,0xb15a40,0xa34c36]
 function quintas(d){
+ recreoQuintas(d)
  const rosa=0xe7beba,rosado=0xdeb1ac
  piezas.forEach(([x,z,w,f,a],i)=>{
+  if(i===35)return pabellonQuintas(d,x,z)
   // La garita del costado oriental de la puerta tiene su propia planta.
   const {b}=base(d,x,z,a),v=f*.5,t=i%3===0?rosado:rosa
   if(i===87){
@@ -195,21 +305,34 @@ function quintas(d){
    b(0,3.18,0,w+.36,.3,f+.48,terracota)
    return
   }
-  b(0,2,0,w,8,f,blanco)
+  // La hilera junto a la piscina mira hacia la calle privada.
+  // Ventanas corridas hacia el frente y aleros claros bajo la teja.
+  const borde=i>=52&&i<=56
+  const teja=tejasQuintas[i%4]
+  b(0,2,0,w,8,f,borde?0xe5ddd0:blanco)
   b(w*.192,4.59,v,w*.556,3.06,1.05,t)
-  b(0,6.16,0,w+.23,.26,f+.61,terracota)
-  b(w*.192,4.63,v+.533,w*.238,1.34,.115,cristal)
+  b(0,6.13,0,w+.23,.21,f+.61)
+  d.tejado(0,6.221,0,w+.32,altos.has(i) ? .57:Math.min(1.63,w*.235,f*.26),f+.69,teja)
+  b(w*.192,4.63,v+.533,w*(borde ? .48:.238),1.34,.115,borde?marino:cristal)
   b(-w*.29,4.4,v,w*.282,2.35,.1,marino)
   b(-w*.265,3.32,v+.39,w*.45,.75,.66,marfil)
   b(-w*.23,1.45,v+.04,.94,2.37,.14,0x734731)
   b(w*.204,1.65,v+.03,w*.419,1.56,.15,i%4?cristal:marino)
   if(altos.has(i)){
    b(0,7.35,-f*.108,w*.98,2.57,f*.7,marfil)
-   b(0,8.72,-f*.108,w+.12,.21,f*.76,terracota)
+   b(0,8.72,-f*.108,w+.12,.21,f*.76)
+   d.tejado(0,8.812,-f*.108,w+.265,Math.min(1.23,w*.19),f*.79,teja)
    b(.03,7.45,f*.24,w*.51,1.34,.115,cristal)
   }
   if(!d.detalle)return
-  b(w*.192,4.63,v+.617,.06,1.35,.045)
+  if(borde){
+   d.perfiles(w*.192,4.63,v+.617,w*.48,1.36,.065,5,false,blanco)
+   b(w*.192,4.68,v+.637,w*.48,.067,.073)
+   b(-w*.37,4.391,v+.039,w*.045,2.36,.113)
+   b(-w*.225,4.391,v+.039,w*.042,2.36,.113)
+   b(w*.192,5.39,v+.644,w*.49,.184,.215)
+   if(altos.has(i))d.perfiles(.03,7.45,f*.24+.086,w*.51,1.38,.073,5,false,blanco)
+  }else b(w*.192,4.63,v+.617,.06,1.35,.045)
   b(w*.204,1.65,v+.13,.072,1.59,.068)
   b(w*.204,1.65,v+.13,w*.421,.072,.07)
   b(-w*.26,3.44,v+.732,w*.437,.082,.036,antracita)
@@ -217,10 +340,13 @@ function quintas(d){
   b(-w*.24,.003,v+1.21,1.47,.33,.37,terracota)
   b(-w*.43,1.58,v+.53,.17,2.76,.17)
   b(w*.192,6.068,v+.388,w*.602,.18,.79)
-  // Faldones escalonados y canalones del saliente rosa.
-  for(let k=0;k<4;k++)b(w*.192,6.245+k*.15,v+.26,w*(.57-k*.14),.167,1.11,t)
-  for(const s of [-1,1])
-   d.viga(w*.192,6.88,v+.854,w*(.192+.302*s),6.158,v+.854,.095,terracota)
+  // Faldones y canalones del saliente.
+  if(borde)d.tejado(w*.192,6.21,v+.284,w*.614,.72,1.15,teja)
+  else{
+   for(let k=0;k<4;k++)b(w*.192,6.245+k*.15,v+.26,w*(.57-k*.14),.167,1.11,t)
+   for(const s of [-1,1])
+    d.viga(w*.192,6.88,v+.854,w*(.192+.302*s),6.158,v+.854,.095,terracota)
+  }
   if(i%2===0){
    d.esfera(w*.23,.52,v+.97,w*.21,.33,.28,i%4?0x44682d:0x56783e)
    if(i%4===0)d.arbol(w*.33,v+1.19,3.28,'palma')
@@ -392,7 +518,7 @@ export const villaDos=[
  {...ficha('quintas-bellavista','Quintas de Bellavista','Carrera 49D #106-17',
   'https://cdn2.infocasas.com.uy/repo/img/68f147ee803ae_infocdn__gr89698620251007022159jpeg.jpeg',
   [-4095,-1321,-.115],[-4112,-1292],piezas.map(([x,z])=>[x,z]),quintas,814812906),
-  radio:206,alcance:'Casa de referencia'},
+  radio:206,alcance:'Viviendas, terraza y cancha junto a la 106 · portería y detalles interiores estimados'},
  ficha('gran-logia','Gran Logia Nacional de Colombia','Carrera 49E #102-30',
   'https://granlogianacionaldecolombia.com/Images/GLNC03.jpeg',
   [-3839,-1239,-.198],[-3851,-1257],[[-3843,-1265.2]],logia),
@@ -407,3 +533,17 @@ export const villaDos=[
   'https://i0.wp.com/agendacolombia.com/wp-content/uploads/2022/08/santa-teresita-barranquilla.jpg?resize=768%2C480&ssl=1',
   [-4089,-1264,-.207],[-4058,-1262],[[-4048.7,-1265.1]],teresita)
 ]
+
+// El polígono principal conserva el trazado de OSM 1244655641.
+// El vaso infantil se aproxima con el círculo visible en la fotografía.
+const infantil=Array.from({length:24},(_,j)=>{
+ const a=j*Math.PI/12
+ return [-4104.23+1.66*Math.cos(a),-1246.8+1.66*Math.sin(a)]
+}).flat()
+export const patioQuintas=[{
+ id:'villa-quintas-piscina',n:'Quintas de Bellavista · Piscinas y terraza',dir:'Carrera 49D #106-17 · Patio',
+ x:-4101.24,z:-1238.84,a:Math.atan2(.381,10.16),elevacion:.148,alto:.82,
+ solidos:[[-4101.6,-1243,-4097.8,-1243.1,-4097.9,-1251.5,-4102.8,-1255,-4105.8,-1254.7,-4105.1,-1250.1,-4102.9,-1249.3,-4102,-1247.4],infantil],
+ fuente:'https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg',
+ alcance:'Vaso grande según cartografía y cubierta del pabellón según foto · vaso infantil estimado'
+}]
