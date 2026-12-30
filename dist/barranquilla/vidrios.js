@@ -593,3 +593,65 @@ export function acabadoGranito(material){
  }
  return material
 }
+
+// Espiga verdadera de rectángulos 2:1 en las dos entradas izquierdas.
+// La puerta lateral tiene barro cuadrado. Los tres paños se dibujan juntos.
+export function acabadoArcilla(material){
+ material.customProgramCacheKey=()=>'acceso-arcilla-1'
+ material.onBeforeCompile=s=>{
+  const v='varying vec2 metrosPatio; varying float espigaPatio;\n'
+  s.vertexShader=v+s.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   metrosPatio=position.xz;
+   espigaPatio=uv.x;
+  `)
+  s.fragmentShader=v+`
+   float tintaPatio(vec2 id){
+    vec3 r=fract(id.xyx*vec3(.1031,.103,.0973));
+    r+=dot(r,r.yzx+33.33);
+    return fract((r.x+r.y)*r.z);
+   }
+  `+s.fragmentShader.replace('#include <opaque_fragment>',`
+   vec2 pasoA=max(vec2(.0004),fwidth(metrosPatio));
+   float escalaA=max(pasoA.x,pasoA.y);
+   vec2 cuentaA=metrosPatio/.342;
+   vec2 piezaA=floor(cuentaA),tamA=vec2(1.);
+   float ladoA=.342;
+   if(espigaPatio>.5){
+    ladoA=.137;
+    vec2 planoA=metrosPatio+vec2(.09,-5.937);
+    cuentaA=.70710678*vec2(planoA.x+planoA.y,planoA.y-planoA.x)/ladoA;
+    piezaA=floor(cuentaA);
+    // Fases 0 y 1 comparten el ladrillo paralelo al primer eje.
+    // La 3 empieza el perpendicular y la 2 es su segunda mitad.
+    float faseA=mod(piezaA.x-piezaA.y,4.);
+    if(faseA<2.){
+     piezaA.x-=faseA;
+     tamA.x=2.;
+    }else{
+     piezaA.y-=3.-faseA;
+     tamA.y=2.;
+    }
+    pasoA=vec2(.70710678*(pasoA.x+pasoA.y));
+   }
+   vec2 relativoA=cuentaA-piezaA;
+   vec2 cantoA=min(relativoA,tamA-relativoA)*ladoA;
+   vec2 morteroA=clamp((.0047+.5*pasoA-cantoA)/pasoA,vec2(0.),vec2(1.));
+   morteroA=min(morteroA,.0094/pasoA);
+   float juntaA=morteroA.x+(1.-morteroA.x)*morteroA.y;
+   float luzA=dot(sign(relativoA-tamA*.5)*(1.-smoothstep(vec2(.004),vec2(.011),cantoA)),vec2(.07,-.101));
+   float bordeA=luzA*(1.-smoothstep(.002,.021,escalaA));
+   float visibleA=1.-smoothstep(.22,.91,escalaA/ladoA);
+   float polvoA=(tintaPatio(floor(metrosPatio*169.))-.5)*(1.-smoothstep(.003,.015,escalaA));
+   float colorA=tintaPatio(piezaA);
+   // Normalizar respecto al color de arcilla de la malla para que la
+   // lechada y el ladrillo compartan las sombras y la luz de la escena.
+   vec3 barroA=mix(vec3(.76,.678,.649),vec3(1.147,1.327,1.383),colorA);
+   barroA*=1.+bordeA+.108*polvoA;
+   vec3 finalA=mix(barroA,vec3(1.18,3.42,4.87),juntaA*.91);
+   outgoingLight*=mix(vec3(.967,1.186,1.304),finalA,visibleA);
+   #include <opaque_fragment>
+  `)
+ }
+ return material
+}

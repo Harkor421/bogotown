@@ -8,6 +8,7 @@ function foto(vista,nombre,u,v,h,a,inclinacion,campo){
 export const vistasAlojamiento=[
  foto('jardin','Jardín hasta el arco',-.018,15.148,2.627,-.009,-.124,48),
  foto('garaje','Entrepaños y alero',-6.867,13.362,2.341,.536,-.146,58),
+ foto('lateral','Patio de baldosas y muro lateral',5.444,13.587,1.789,-.661676,-.005954,83.199),
  foto('mosaico','Terraza hacia The Point',-5.17,2.783,8.009,1.078,.168,69)
 ]
 // Una textura de fragmentos vidriados para el muro largo y el paño del fondo.
@@ -94,4 +95,25 @@ export function bordePiscina(d,b){
   d.viga(u,6.696,-.343,u,7.132,-.343,.025,0xc9d4d4)
   for(let i=0;i<12;i++)d.viga(...p(PI*i/12),...p(PI*(i+1)/12),.025,0xc9d4d4)
  }
+}
+// Un único conjunto de triángulos para los tres paños del antejardín.
+export function patioAlojamiento(d){
+ d.superficie(0,0,0,'Apartaestudios · pisos de arcilla',T=>{
+  const p=[],uv=[],ind=[]
+  function cara(x,y,z,w,l,espiga){
+   const i=p.length/3,a=x-w*.5,b=x+w*.5,h=z-l*.5,k=z+l*.5
+   p.push(a,y,h,b,y,h,b,y,k,a,y,k)
+   for(let j=0;j<4;j++)uv.push(espiga,0)
+   ind.push(i,i+2,i+1,i,i+3,i+2)
+  }
+  cara(-.09,1.103,11.041,1.875,10.258,1)
+  cara(-6.102,1.174,11.986,5.591,7.641,1)
+  cara(4.256,1.078,10.369,4.091,11.123,0)
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  g.setIndex(ind)
+  g.computeVertexNormals()
+  return {geometria:g,arcilla:true}
+ })
 }

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-96a-teja-clara':1,
  'villa-carmen':1,
  'riomar-casa-portico-55':1,'riomar-ventana-esquina-55':1,'riomar-ala-patio-55':1,'riomar-patio-bajo-55':1,'riomar-voladizo-55':1,'riomar-dos-panos-55':1,'riomar-ala-estrecha-55':1,'riomar-vecina-pietra-55':1,
  'villa-50-medianera':1,'villa-50-retiro':1,'villa-50-102':1,'villa-50-116':1,'villa-50-hilera':1,'villa-98-anden':1,'villa-50-patio':1,'villa-50-angulo':1,'villa-98-corta':1,
@@ -1582,7 +1583,7 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
 
 // Foto de la obra terminada de The Point y vistas del alojamiento vecino.
 {
- const modelos=['villa-apartaestudios','villa-the-point','villa-96a-terraza'].map(id=>red.norte.get(id))
+ const modelos=['villa-apartaestudios','villa-the-point','villa-96a-terraza','villa-96a-teja-clara'].map(id=>red.norte.get(id))
  const calle=new T.Group()
  for(let i=-13;i<=-12;i++)for(const q of modelos){
   const d=tallerUrbano(i,-5,true)
@@ -1597,6 +1598,10 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
  assert.ok(pared.geometry.attributes.normal.array.every(Number.isFinite))
  let n=0
  for(const [i,id,muestras] of [
+  [0,'lateral',[[174,175,3],[224,173,3],[256,185,3],[232,221,0],[410,221,0,'Arcos rebajados'],
+   [500,402,0,'Apartaestudios · pisos de arcilla'],[692,398,0,'Apartaestudios · pisos de arcilla'],
+   [635,218,0],[720,106,0]].map(([u,v,i,n])=>[u/384-1,1-v/256,i,n])],
+  [3,'alero',[[0,0,3,'Tejados']]],
   [0,'jardin',[[0,0,0],[.4,-.52,0]]],
   [0,'garaje',[[0,0,0],[.78,.17,1]]],
   [0,'mosaico',[[-.4,.17,0,'Apartaestudios · mosaico'],[0,-.52,0,'Piso de galería'],[.4,.47,1]]],
@@ -1604,7 +1609,7 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   [2,'terraza',[[0,0,2],[-.4,0,0,'Pisos de vivienda'],[-.78,0,0,'Piso de galería'],[.4,0,1]]]
  ]){
   const t=modelos[i].perspectivas.find(v=>v.vista===id)
-  const cam=new T.PerspectiveCamera(t.campo,id==='vuelo'?563/1000:4/3,.04,140)
+  const cam=new T.PerspectiveCamera(t.campo,id==='vuelo'?563/1000:id==='lateral'?1.5:4/3,.04,140)
   const [x,h,z]=t.ojo
   cam.position.set(x,cota(...t.origen)+h,z)
   cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
@@ -1619,7 +1624,30 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
    n++
   }
  }
- console.log('Calle 96A · jardín, piscina, losa y The Point en cinco vistas',n)
+ const paño=calle.getObjectByName('Apartaestudios · pisos de arcilla')
+ assert.equal(paño.geometry.index.count,18)
+ assert.equal(paño.material.customProgramCacheKey(),'acceso-arcilla-1')
+ const terra={...T.ShaderLib.lambert,uniforms:{}}
+ paño.material.onBeforeCompile(terra)
+ assert.ok(terra.fragmentShader.includes('float faseA=mod(piezaA.x-piezaA.y,4.)'))
+ // Cada cuadrado del retículo, incluso con índices negativos, pertenece
+ // a un único ladrillo de dos celdas adyacentes, sin grietas ni solapes.
+ const baldosas=new Map()
+ for(let x=-24;x<24;x++)for(let y=-24;y<24;y++){
+  const fase=((x-y)%4+4)%4
+  const a=fase<2?x-fase:x,b=fase<2?y:y-(3-fase)
+  const id=a+','+b
+  const grupo=baldosas.get(id)||[]
+  grupo.push([x,y])
+  baldosas.set(id,grupo)
+ }
+ for(const grupo of baldosas.values()){
+  const [[x,y],[u,v]=[]]=grupo
+  if(Math.max(Math.abs(x),Math.abs(y))>=23)continue
+  assert.equal(grupo.length,2)
+  assert.equal(Math.abs(x-u)+Math.abs(y-v),1)
+ }
+ console.log('Calle 96A · jardín, terraza, patio derecho y casa colindante en siete vistas',n)
 }
 
 // Desde ambas rectas y desde el interior de la curva de Cujavante.

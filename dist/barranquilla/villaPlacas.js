@@ -1,4 +1,4 @@
-import {vistasAlojamiento,bordePiscina} from './villaMosaico.js'
+import {vistasAlojamiento,bordePiscina,patioAlojamiento} from './villaMosaico.js'
 // Villa Santos. Huellas © colaboradores de OpenStreetMap (ODbL).
 // Fuentes, placas y márgenes de error en source/barranquilla/norte/villaPlacas.md.
 import {cota} from './terreno.js'
@@ -32,11 +32,22 @@ function apartaestudios(d,b){
  b(2.52,5.452,5.65,4.42,2.945,1.25,ladrillo)
  b(-.474,6.286,5.181,.968,.63,1.43,blanco)
  b(2.11,5.386,6.294,2.12,2.8,.073,blanco)
- b(4.91,2.339,4.758,1.56,2.875,.097,blanco)
- b(4.91,1.56,4.812,1.56,1.32,.039,0xa8553b)
- b(5.07,2.117,4.854,.993,2.231,.13,caoba)
- b(5.07,2.113,4.935,.858,2.134,.056,0x302b29)
- b(5.07,1.02,5.051,1.141,.16,.495,cal)
+ // Junto a la puerta de servicio se ven una abertura baja con reja,
+ // un cajetín y una bajante. El muro vuelve hacia la cámara sin hueco.
+ b(5.158,2.394,4.755,2.118,3.095,.112,blanco)
+ b(5.158,1.574,4.821,2.118,1.423,.053,0xa8553b)
+ b(5.487,2.184,4.854,1.001,2.255,.135,caoba)
+ b(5.487,2.178,4.935,.851,2.151,.059,0x302b29)
+ b(5.487,1.054,5.051,1.141,.121,.486,cal)
+ ventana(4.593,2.132,4.878,.562,.923,2)
+ b(4.51,3.335,4.863,.237,.363,.126,0xb4b0ab)
+ b(4.519,3.33,4.939,.126,.228,.053,forja)
+ if(d.detalle){
+  d.viga(4.799,3.683,5.829,4.799,6.818,5.829,.043,cal)
+  d.viga(4.799,6.818,5.829,4.814,6.948,6.812,.049,cal)
+  for(const y of [4.441,5.986])b(4.798,y,5.837,.099,.035,.098,forja)
+  for(const r of [1.843,2.118,2.382])b(4.593,r,5.058,.602,.032,.037,forja)
+ }
  // Garaje con cuatro hileras de entrepaños. Zócalos continuos en las esquinas.
  b(-6.049,1.45,6.28,5.5,4.9,3.88,ladrillo)
  b(-6.06,2.33,8.28,5.09,2.37,.16,caoba)
@@ -74,7 +85,7 @@ function apartaestudios(d,b){
  ventana(-1.97,5.164,6.195,1.206,1.736,2)
  ventana(2.068,5.792,6.36,1.797,1.605,3)
  ventana(2.54,2.65,5.748,2.224,2.164,4)
- ventana(5.297,5.244,4.762,.718,1.078,2)
+ ventana(5.425,5.244,4.762,.82,1.078,2)
  d.ventanaArco(-.115,3.194,5.025,1.828,4.036,.125,caoba)
  d.ventanaArco(-.115,3.186,5.106,1.669,3.845,.071,0x2e3034)
  for(const y of [1.438,3.625,4.35])b(-.115,y,5.193,1.713,.062,.057,forja)
@@ -109,16 +120,9 @@ function jardin(d,b){
   d.adoquin(x,z,w,f,0xad5a42)
  }
  b(6.21,1.28,10.117,.115,1.478,10.832,0xad573b)
- b(6.21,2.49,10.117,.124,.985,10.832,blanco)
- if(d.detalle){
-  d.adoquin(-6.102,11.986,5.601,7.644,0xbf7058,1.174)
-  for(let i=0;i<10;i++)b(2.239+i*.449,1.074,10.364,.017,.011,11.121,0xc5ac8e)
-  for(let i=0;i<25;i++)b(4.25,1.075,5.109+i*.442,4.072,.012,.018,0xd0b499)
-  for(let j=0;j<36;j++)for(let i=-2;i<=2;i++){
-   const u=-.09+i*.382
-   d.caja(u,1.105,6.505+j*.255+(i%2 ? .127 : 0),.347,.027,.166,(i%2?1:-1)*PI/4,(i+j)%3?0xb85b42:0xc66950)
-  }
- }
+ b(6.21,2.749,10.117,.124,1.505,10.832,blanco)
+ b(6.21,3.522,10.117,.173,.076,10.866,moldura)
+ if(d.detalle)patioAlojamiento(d)
  for(const s of [-1,1]){
   const x=s*1.689-.238
   b(x,.99,11.103,1.382,.864,9.592,blanco)
@@ -132,9 +136,10 @@ function jardin(d,b){
    b(u,1.234,z,.227,.226,.622,0x93442c)
    for(let j=0;j<3;j++){
     d.esfera(u,1.44,z+(j-1)*.172,.157,.149,.135,0x5f7b3c)
-    d.esfera(u-s*.047,1.539+.047*(j%2),z+(j-1)*.163,.109,.116,.113,
+    d.racimo(u-s*.047,1.589+.057*sin(i+3*j),z+(j-1)*.163,.329+.066*sin(i+j),i+j*1.79,
      [0xfef5df,0xe88741,0xad3c86,0xecdfde][(j+i)%4])
-    d.esfera(x+.416*cos(i+j*4),2.127,z+.364*sin(i+4*j),.133,.094,.128,j%2?0xbd4933:0x95a347)
+    d.racimo(x+.416*cos(i+j*4),2.146,z+.364*sin(i+4*j),.367,i+j*2.389,j%2?0xbd4933:0xdd643e)
+    if(!j)d.mata(u,1.349,z,.371,i*3.82,0x627d3d)
    }
   }
  }

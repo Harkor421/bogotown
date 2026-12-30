@@ -1,12 +1,13 @@
 import {medirAleros,medirJambas} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoGranito,acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
+import {acabadoArcilla,acabadoGranito,acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
 const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
+const arcillaExterior=acabadoArcilla(new T.MeshLambertMaterial({color:0xb8553c}))
 const granitoExpuesto=acabadoGranito(new T.MeshLambertMaterial({color:0xd9d6c9}))
 const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
 const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),true)
@@ -580,10 +581,10 @@ export function tallerUrbano(i,j,detalle){
  function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
-  const {geometria,map,vanosEsquina,coloresPropios,terrazo,granito}=crear(T)
+  const {geometria,map,vanosEsquina,coloresPropios,terrazo,granito,arcilla}=crear(T)
   // Los contornos extruidos conservan el color de fachada del horizonte.
   // Se asigna por vértice para compartir el material entre torres.
-  let base=granito?granitoExpuesto:coloresPropios?macizo:material
+  let base=arcilla?arcillaExterior:granito?granitoExpuesto:coloresPropios?macizo:material
   if(!map&&tono!=null){
    const color=new T.Color(tono),n=geometria.attributes.position.count
    const rgb=new Float32Array(3*n)
