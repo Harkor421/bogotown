@@ -190,3 +190,31 @@ import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
  assert.ok(marco.vertexShader.includes('jambasQV.wz'))
  assert.ok(marco.fragmentShader.includes('contactoJ*ambienteJ'))
 }
+
+// En Laura Patricia el grano debe quedar en el antepecho y el paño
+// de entrada. El vidrio, el bronce y las rejas conservan sus acabados.
+{
+ for(const detalle of [true,false]){
+  const d=tallerUrbano(-14,-4,detalle)
+  red.norte.get('villa-saliente-98').dibujar(d)
+  const m=d.terminar().getObjectByName('Cerramientos y mobiliario')
+  const a=m.geometry.attributes.gravillaQV
+  if(!detalle){assert.ok(!a);continue}
+  assert.ok(a.normalized&&a.itemSize===1&&a.count===m.count)
+  assert.equal(m.material.defines.GRAVILLA_QV,1)
+  assert.equal(m.material.defines.ALEROS_QV,1)
+  const t=new T.Color(),tipos=new Set()
+  for(let i=0;i<a.count;i++)if(a.array[i]===255){
+   m.getColorAt(i,t)
+   tipos.add(t.getHex())
+  }
+  assert.equal(tipos.size,3)
+  for(const c of [0xab9f93,0x976e58,0x986e54])assert.ok(tipos.has(c))
+  const shader={...T.ShaderLib.lambert,uniforms:{}}
+  m.material.onBeforeCompile(shader)
+  assert.ok(shader.vertexShader.includes('if(gravillaQV>.5)frenteClase=4.;'))
+  assert.ok(shader.fragmentShader.includes('vec2 gravaQV=locF*116.'))
+  assert.ok(shader.fragmentShader.indexOf('frenteClase>3.5')<shader.fragmentShader.indexOf('frenteClase>2.5'))
+  console.log('Laura Patricia · paños de grano expuesto',a.array.filter(n=>n).length)
+ }
+}

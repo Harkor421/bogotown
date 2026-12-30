@@ -2,6 +2,7 @@
 // 49D y el eje V hacia la calle. Contraste de posición en villaArco100.md.
 // Plantas © colaboradores de OpenStreetMap.
 import {cota} from './terreno.js'
+import {lamina,toma100} from './villaAzoteas100.js'
 const {sin,cos,PI,atan2}=Math
 const A=1.135,S=sin(A),C=cos(A)
 const centro=[-3625.1,-1112.2],norte=[-3616,-1129.6],sur=[-3631.9,-1102.6],extremo=[-3635.9,-1094.8]
@@ -63,7 +64,25 @@ function arco(d){
  b(-.64,5.927,-.607,13.075,14.235,16.497,cal)
  b(6.481,5.936,-.958,1.513,14.249,2.369,blanco)
  b(-.647,13.16,-.583,13.289,.358,16.781,blanco)
- b(-.61,13.398,-.533,13.407,.137,16.91,humo)
+ // Paño largo bajo el pretil blanco y bocas oscuras hacia la calle.
+ b(-.61,13.392,-.533,13.407,.124,16.91,metal)
+ d.orientar(...centro,A+PI/2)
+ lamina(d,.768,13.483,-.634,16.095,12.941,0x928576)
+ d.orientar(...centro,A)
+ b(-.641,13.625,-8.862,13.346,.321,.198)
+ for(const k of [-1,1])b(-.616+6.59*k,13.587,-.526,.191,.284,16.955)
+ for(let i=0;i<10;i++)b(-6.508+i*1.303,13.563,7.551,.814,.239,.719,humo)
+ // El costado sur se ve en la toma de la calle 100. La fila baja
+ // y el extremo junto al patio se completan detrás de la casa vecina.
+ d.orientar(...centro,A-PI/2)
+ b(-7.961,6.671,7.266,1.476,13.513,.286,blanco)
+ for(const y of [5.936,8.807,11.672]){
+  vano(-4.637,y,7.198,1.073,1.224,2,0x46525a)
+  vano(-1.568,y,7.198,.947,1.153,1)
+  vano(1.081,y,7.198,.813,1.112,1)
+  vano(2.679,y+.046,7.198,.389,.602,1)
+ }
+ d.orientar(...centro,A)
  for(const s of [-1,1]){
   const u=-.683+4.289*s
   b(u,12.92,8.321,4.463,.91,1.902)
@@ -148,8 +167,6 @@ function arco(d){
   for(let j=0;j<4;j++)for(const u of [-3.522,2.804,5.679])vano(u,3.132+j*2.846,8.862,1.661,1.399,2)
   d.orientar(...centro,A+PI/2)
   for(const y of [5.917,8.772,11.639])vano(.977,y,7.255,1.582,1.112,2)
-  d.orientar(...centro,A-PI/2)
-  for(const u of [-4.612,.087,4.021])for(const y of [5.936,8.807,11.672])vano(u,y,7.198,1.513,1.279,2)
  }
  d.orientar()
 }
@@ -160,6 +177,8 @@ function balconOscuro(d){
  b(-.052,4.291,-.054,15.285,10.911,14.039,cal)
  b(.548,4.306,-7.649,5.961,10.886,1.479)
  b(-.029,9.81,-.021,15.429,.294,14.211)
+ lamina(d,-.046,10.012,-.174,14.756,13.376,0x777167)
+ for(const k of [-1,1])b(-.034+7.555*k,10.061,-.021,.255,.221,14.204,0x9f998f)
  b(1.972,9.818,7.713,6.483,.605,1.571,cal)
  b(1.976,10.161,7.733,6.535,.099,1.626,blanco)
  vano(-4.266,2.599,7.003,1.628,2.393,2)
@@ -197,7 +216,23 @@ function viviendas(d,esquina){
  const w=esquina?7.071:6.586,f=esquina?7.327:8.024
  b(0,3.128,-.541,w,8.287,f*2-1.114,marfil)
  b(0,7.334,-.112,w+.173,.414,2*f+.061)
- b(0,7.599,-.099,w+.137,.181,f*2+.071,cal)
+ // Las cubiertas de los dos balcones no forman una sola losa.
+ // El alero blanco conserva la altura del frente visto en Evendo.
+ b(0,7.595,f-.127,w+.137,.19,.526,cal)
+
+ b(0,7.532,-f+.183,w+.116,.221,.525,marfil)
+ for(const s of [-1,1]){
+  b(s*(w*.5+.01),7.546,-.093,.204,.257,f*2+.071,blanco)
+  const v=f*.494
+  d.orientar(...o,A+PI/2)
+  lamina(d,.036-s*v,7.581,0,f-.451,w-.266,esquina?0x92897c:0x81796e)
+  d.orientar(...o,A)
+ }
+ b(0,7.595,-.041,w-.154,.179,.297,marfil)
+ if(d.detalle){
+  b(esquina?.887:-1.125,7.613,1.651,.856,.108,1.807,0xada89a)
+  b(esquina?-1.113:.386,7.623,-4.386,1.233,.081,2.11,0xaaa297)
+ }
  b(0,4.042,f-.243,w+.164,.243,1.016,blanco)
  vano(esquina?-.383:.062,5.495,f-1.074,3.481,2.394,3,esquina?0x484744:0x343837)
  for(const k of [-1,1])b(k*(w*.5-.214),5.541,f-.444,.446,3.091,1.077,blanco)
@@ -304,7 +339,7 @@ function punto(id,n,o,u,v,elevacion,pisosJuego,alturaJuego,dibujar,alcance){
   fuente:foto,ocultar:[o],pisosJuego,alturaJuego,dibujar,alcance}
 }
 export const villaArco100=[
- punto('villa-100-arco','Edificio del arco color arena',centro,2.996,21.449,-.307,4,14.011,arco,'Cuatro niveles y jardín desde la calle · acceso y fondo estimados'),
+ punto('villa-100-arco','Edificio del arco color arena',centro,2.996,21.449,-.307,4,14.011,arco,'Cuatro niveles, costado, cubierta y jardín. Acceso y fondo estimados'),
  punto('villa-100-reja','Edificio de las franjas rojas',norte,-4.514,20.348,-.239,3,10.211,balconOscuro,'Tres niveles, reja y pavimento · extremo derecho fuera de foto'),
  punto('villa-100-antepecho','Balcón y pilar ocre',sur,.923,22.107,-.177,2,7.69,d=>viviendas(d,false),'Balcón y puerta de pilar en piedra · resto aproximado'),
  punto('villa-100-vecina','Casa junto al pilar',extremo,-1.329,22.842,-.172,2,7.69,d=>viviendas(d,true),'Portón oscuro y entrada tras el árbol · límite entre casas estimado'),
@@ -317,7 +352,8 @@ villaArco100[3].perspectivas=[{vista:'patios',nombre:'Portones de la 100',origen
 const [ox,oz]=sitio(centro,10.476,24.152),[tx,tz]=sitio(centro,2.25,8.8)
 villaArco100[0].perspectivas=[
  {vista:'cuadra',nombre:'Calle 100 desde la 49D',origen:centro,
-  ojo:[ox,2.527,oz],rumbo:atan2(tx-ox,oz-tz),inclinacion:-.147,campo:69}]
+  ojo:[ox,2.527,oz],rumbo:atan2(tx-ox,oz-tz),inclinacion:-.147,campo:69},
+ toma100(centro,10.272,'La cuadra desde Sunset 100',.389)]
 
 // Superficie visible junto al edificio del arco. El parche reproduce
 // contrastes de color en la losa. No modifica alturas, tráfico ni daños.

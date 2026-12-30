@@ -42,7 +42,16 @@ Al proyectar las plantas con el ojo en −3613,60 / −1086,35, rumbo −1,135 y
 
 La palma y el poste ocultan el extremo derecho del edificio del arco. Las plantas bajas de las dos construcciones menores tienen vegetación delante. Se aproximaron accesos, divisiones de vidrios, proporciones de gradas, predios posteriores y caras fuera del encuadre. No se copiaron marcas ni se atribuyó el muro de un inmueble a una empresa.
 
-Se inspeccionó en perspectiva el grupo de cinco mallas. Con terreno y Three.js, las cinco cámaras apuntan a la planta prevista y alcanzan su propia malla en el ensayo de rayos. En el orden de la tabla se obtuvieron 129/457 con el tendido, 69/182, 38/84, 51/78 y 28/137 instancias en detalle intermedio y cercano, con matrices y colores finitos. Los centros y extremos de las cajas de las instancias próximas no alcanzaron otras huellas y quedaron al menos a 1,13 m del borde vial. Se conservaron los cinco contornos de colisión. La prueba aislada no simula la vegetación que añade el resto de la escena.
+Se inspeccionó en perspectiva el grupo de cinco mallas. Con terreno y Three.js, las cinco cámaras apuntan a la planta prevista y alcanzan su propia malla en el ensayo de rayos. En el orden de la tabla se obtuvieron 168/479 con el tendido, 72/186, 44/94, 57/88 y 28/137 instancias en detalle intermedio y cercano, con matrices y colores finitos. Los vértices de las mallas de detalle próximo no alcanzaron otras huellas y quedaron al menos a 1,13 m del borde vial. Se conservaron los cinco contornos de colisión. La prueba aislada no simula la vegetación que añade el resto de la escena.
+
+## Vista de las cubiertas
+
+La [toma desde Sunset 100](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-100-arco&vista=azoteas) permite contrastar dos pisos del costado del arco y los tejados de las casas que antes solo se distinguían desde la calle. Véanse la [foto 9 de Imnobi](https://cdn2.infocasas.com.uy/repo/img/6a972e2fdef58_infocdn__gr-venta-de-apartamento-pent-hous-1785377008-108-2137jpeg.jpeg) y el [encaje con las tres plantas vecinas](villaAzoteas100.md).
+
+- En 751585035 se distinguen tres ventanas y una abertura menor por nivel, un paño vertical hacia el fondo y la secuencia de juntas del techo entre un pretil claro y varias bocas oscuras hacia el balcón. Una parte de la segunda planta y toda la primera están detrás de las casas. El ritmo de los pisos ocultos se ha estimado.
+- En 751585033 y 751540760 aparecen dos cubiertas grises contiguas con una junta longitudinal oscura. Se conserva la altura de las cornisas. Las zonas de otro color se modelan como parches de la cubierta, sin identificar su material.
+- En 751585034 se ve el borde y una parte del paño gris oscuro superior. La terraza de 751540759 sigue parcialmente fuera de cuadro. Se mantiene la cubierta de teja naranja que aparecía en la vista frontal.
+- La copa lejana de la palma junto al arco sobresale 60 cm en proyección sobre la calzada. El tronco, el poste y los soportes no entran en la vía.
 
 ## Calzada y postes
 

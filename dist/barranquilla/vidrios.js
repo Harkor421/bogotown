@@ -185,7 +185,7 @@ export function acabadoTransparente(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-9'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-10'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -199,6 +199,9 @@ export function acabadoLocal(material,soloVidrio=false){
    #elif defined(ALEROS_QV)
     attribute vec4 alerosQV;
     attribute vec4 jambasQV;
+    #ifdef GRAVILLA_QV
+     attribute float gravillaQV;
+    #endif
     varying vec2 resalteQV;
    #endif
   `+luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
@@ -237,6 +240,9 @@ export function acabadoLocal(material,soloVidrio=false){
     bool ladrillo=tinta.r>tinta.g*1.92 && tinta.r<.66 && tinta.g>tinta.b*1.18 && tam.y>.36;
     bool madera=ladrillo&&min(tam.x,tam.z)<.235&&max(tam.x,tam.z)<2.75&&tam.y>1.45&&tam.y<3.4&&tinta.r<.31;
     frenteClase=pano?1.:(madera?3.:(ladrillo?2.:0.));
+    #ifdef GRAVILLA_QV
+     if(gravillaQV>.5)frenteClase=4.;
+    #endif
    #endif
    frentePos=(modelMatrix*pf).xyz;
    frenteNormal=normalize(mat3(modelMatrix)*nf);
@@ -394,6 +400,31 @@ export function acabadoLocal(material,soloVidrio=false){
      ahumado*=1.-(.29*baseV+.41*bordeV*nitido)*queda;
      ahumado+=vec3(.037,.069,.064)*brilloV*nitido*queda*solV;
      outgoingLight=mix(vidrio,ahumado,baranda);
+    }else if(frenteClase>3.5){
+     // Mármol triturado en cemento. Trabajar en el eje local reduce la
+     // pérdida de precisión al dibujar fragmentos de menos de un cm.
+     vec2 gravaQV=locF*116.;
+     float resQV=clamp(escalaF*116.,.018,1.);
+     float cercaQV=1.-smoothstep(.35,1.1,resQV);
+     float lejosQV=1.-smoothstep(.009,.048,escalaF);
+     float moteadoQV=semillaFrente(floor(locF*36.))-.5;
+     vec3 patronQV=vec3(1.+.21*moteadoQV*lejosQV);
+     if(cercaQV>.001){
+      vec2 idQV=floor(gravaQV);
+      vec3 semQV=fract(idQV.xyx*vec3(.131,.149,.109));
+      semQV+=dot(semQV,semQV.yzx+24.47);
+      vec3 azarQV=fract((semQV.xxy+semQV.yzz)*semQV.zyx);
+      vec2 dQV=fract(gravaQV)-.5+.247*(azarQV.xy-.5);
+      dQV.x+=dQV.y*(azarQV.x-.5)*.77;
+      float disQV=max(length(dQV)*.885,max(abs(dQV.x),abs(dQV.y)));
+      float tamQV=.135+.293*azarQV.x;
+      float chipQV=1.-smoothstep(tamQV-resQV*.46,tamQV+resQV*.46,disQV);
+      vec3 piedraQV=mix(vec3(.27,.241,.215),vec3(1.74,1.71,1.63),azarQV.z);
+      float bordeQV=dot(dQV,vec2(dot(qvSol.xz,vec2(pared.z,-pared.x)),qvSol.y));
+      piedraQV*=1.+.46*solNorte*bordeQV;
+      patronQV*=mix(vec3(1.),piedraQV,chipQV*cercaQV);
+     }
+     outgoingLight*=patronQV;
     }else if(frenteClase>2.5){
      float veteado=locF.x+.007*sin(locF.y*5.63)+.004*sin(locF.y*1.12+locF.x*9.07);
      float juntaM=abs(fract((locF.y+.5*tamF.y)*5.57)-.5);

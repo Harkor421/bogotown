@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-49c-100-castillete':1,'villa-101-panos':1,'villa-101-remate':1,
  'villa-46-bloque-largo':1,'villa-46-retiro':1,'villa-47-tres-plantas':1,'villa-47-pareja':1,'villa-46-pareja':1,'villa-47-medianera':1,'villa-46-medianera':1,'villa-foscari':1,'villa-98-sur-1':1,'villa-98-sur-2':1,'villa-98-sur-3':1,'villa-jardin-47-98':1,'villa-costado-98-47':1,'villa-fila-48-oeste':4,'villa-fila-48-este':4,
  'riomar-patio-90':1,'riomar-geraldine-1':1,'riomar-geraldine-2':1,'villa-48-gemelas':1,
  'villa-49c-101-64':1,'villa-49d-101-87':1,'villa-102-49c-25':1,'villa-49c-cruce-101':1,'villa-49c-lote-24535':1,'villa-49c-frente-14':1,'villa-49c-angosto':1,'villa-49c-curva':1,'villa-49c-frente-86':1,'villa-49c-rasante':1,'villa-49c-altafulla':1,'villa-102-intermedia':1,'villa-49d-102-15':1,'villa-102-esquina-49d':1,'villa-49d-entrantes':1,'villa-49d-escalon':1,'villa-49d-contigua':1,'villa-49d-retranqueo':1,'villa-49d-patio-u':1,'villa-49c-101-giro':1,'villa-49c-101-larga':1,'villa-101-giro-49d':1,'villa-101-pareada':1,'villa-101-patio':1,'villa-101-retiro':1,'villa-49d-teresita':1,'villa-49d-teresita-fondo':1,'villa-49d-teresita-lado':1,

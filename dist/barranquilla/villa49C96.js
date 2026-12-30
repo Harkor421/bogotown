@@ -18,7 +18,8 @@ const reflejos=[0x52636c,0x575b5d,0x384756,0x786d61,0x3d505b]
 // El panel está en la cara del antepecho, fuera de la piedra de fondo.
 function acceso98(d,serie,hueco){
  const u=-3.096,v=5.978,piedra=0xab9f93,bronce=0xae946d,barro=0xb56b46
- const b=(x,y,z,w,l,f,c)=>d.caja(u+x,y,v+z,w,l,f,0,c)
+ const b=(x,y,z,w,l,f,c)=>d.caja(u+x,y,v+z,w,l,f,0,c,
+  c===piedra||c===0x976e58||c===0x986e54?'lavado':undefined)
  // Paño de juntas claras y arco metálico con abanico sobre el paso.
  b(-.0765,1.973,-.16,3.685,3.166,.32,0x976e58)
  b(0,1.868,.032,1.324,2.429,.065,0x2a2423)

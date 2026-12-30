@@ -56,3 +56,5 @@ Ejecutar `node source/barranquilla/norte/prueba_villa49C96.mjs`. La prueba recup
 En la vista del jardín se cotejan 25 controles del portal, balcones, rótulo y ventanal con la foto de 1000 × 750 píxeles. El error de reproyección RMS fue de 12,63 píxeles y el máximo inferior a 25. La cámara y las proporciones se ajustaron con esos mismos controles. Este valor mide el encuadre y la forma proyectada, sin validar la dirección postal ni las dimensiones absolutas. A corta distancia se comprueba además por intersección que el rótulo quede visible desde la cámara y la llegada a pie.
 
 La silueta lejana toma la altura hasta el borde superior del muro (12,192 m). El remate y la placa de cubierta completan los 12,48 m de los cinco modelos cercanos.
+
+En la foto del acceso de Laura Patricia el paramento junto al arco y el frente de los balcones tienen un grano pétreo de alto contraste. Se marcaron solo esos paños y su jardinera. El material simula los fragmentos claros y oscuros a escala local. Su contraste se atenúa al alejar la cámara. Los perfiles de la reja, el vidrio, las juntas y los balaustres conservan sus materiales. La granulometría es aproximada.
