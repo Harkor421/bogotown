@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-102-buhardillas':1,'villa-102-palmas':1,'villa-nenane-49c':1,'villa-49c-104':1,'villa-49c-36':1,'villa-49c-60':1,
  'villa-gaviotas-49c':1,'villa-49c-148':1,'villa-49c-99-interior':1,'villa-interior-96a':1,
  'riomar-terraza-90':1,'riomar-baru':1,
  'villa-49e-32':1,'villa-49e-42':1,'villa-amplio-102':1,'villa-50-101c-35':1,'villa-101c-49e':1,'villa-49e-101c-20':1,'villa-102-logia':1,'villa-102-baja':1,'villa-102-junto-soho':1,'villa-103-tres':1,'villa-103-logia':1,
@@ -1963,4 +1964,54 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Villa Santos · vano de la terraza y cocina, diez puntos en dos calidades')
+}
+
+// Foto 28 de la casa bifamiliar. La baranda queda en primer plano.
+// Ambos frentes opuestos deben ser visibles a través de la abertura.
+{
+ const ids=['villa-102-buhardillas','villa-102-palmas','villa-102-retiro']
+ const t=red.norte.get(ids[0]).perspectivas.find(q=>q.vista==='buhardilla')
+ for(const detalle of [true,false]){
+  const g=new T.Group()
+  for(const id of ids){
+   const d=tallerUrbano(-15,-6,detalle)
+   red.norte.get(id).dibujar(d)
+   const h=d.terminar()
+   h.name=id
+   g.add(h)
+  }
+  g.updateMatrixWorld(true)
+  const angulo=Math.max(t.campo,Math.min(105,360/Math.PI*Math.atan(t.encuadre*.75)))
+  const cam=new T.PerspectiveCamera(angulo,4/3,.04,150)
+  const [x,y,z]=t.ojo
+  cam.position.set(x,cota(...t.origen)+y,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld()
+  for(const [u,v,i] of [[485,331,2],[543,334,2],[690,344,1],[768,373,1],[500,495,0]]){
+   const r=new T.Raycaster()
+   r.setFromCamera({x:u/500-1,y:1-v/375},cam)
+   assert.equal(r.intersectObject(g,true)[0]?.object.parent.name,ids[i],'Desde la buhardilla · '+[u,v])
+  }
+ }
+ const jardin=red.norte.get('villa-nenane-49c')
+ const d=tallerUrbano(-14,-4,true)
+ jardin.dibujar(d)
+ const g=d.terminar()
+ g.updateMatrixWorld(true)
+ for(const t of jardin.perspectivas.slice(1)){
+  const [x,h,z]=t.ojo
+  const cam=new T.PerspectiveCamera(t.campo,1.5,.035,40)
+  cam.position.set(x,cota(...t.origen)+h,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld()
+  const r=new T.Raycaster()
+  r.setFromCamera({x:0,y:0},cam)
+  const hits=r.intersectObject(g,true)
+  assert.ok(hits[0]?.distance>1.5,'Cámara obstruida · '+t.vista)
+  if(t.vista==='espejo'){
+   assert.ok(hits[0].object.material.transparent)
+   assert.ok(hits.find(h=>!h.object.material.transparent).distance>4.5)
+  }
+ }
+ console.log('Calle 102 y carrera 49C · fotos opuestas, espejo y aula')
 }

@@ -1,5 +1,6 @@
-// Villa Santos. Contornos © colaboradores de OpenStreetMap. Solo el
-// costado de la 101C se contrasta en foto. Ver norte/villaEntreCalles.md.
+// Villa Santos. Contornos © colaboradores de OpenStreetMap.
+// El destino frente al #50-39 se documenta en norte/villaBuhardillas.md.
+import {retiro102} from './villaBuhardillas.js'
 import {destinoPlanta} from './plantasNorte.js'
 
 const {sin,cos,atan2,hypot}=Math
@@ -9,8 +10,6 @@ const directorio='https://www.google.com/maps/search/?api=1&query=Vita+3+Barranq
 
 const arena={x:-3707.4,z:-1373.7,filas:4,h:12.48,t:0xdcc8aa,ancho:16.23,frente:0,salida:.669,
  p:[[3.2,10.6],[10.5,-3.9],[-3.1,-10.7],[-10.4,3.8]]}
-const retiro={x:-3729,z:-1383.9,filas:2,h:6.24,t:0xe2ddd1,ancho:16.23,frente:2,salida:.793,
- p:[[3.1,10.6],[10.4,-3.9],[-3.2,-10.7],[-10.5,3.8]]}
 const tres={x:-3709.9,z:-1357.4,filas:3,h:9.36,t:0xe9e4d8,ancho:8.45,acceso:0,
  p:[[2.6,6.1],[6.5,-1.4],[-2.7,-6.2],[-6.6,1.3]]}
 const fondo={x:-3827.4,z:-1325.2,filas:4,h:12.48,t:0xebe3d9,ancho:7.203,acceso:1,
@@ -100,7 +99,7 @@ function acceso(d,q,ladoCasa,l){
  d.adoquin(u+puerta,v+l*.5,1.775,l,0xc1b5a2)
  d.adoquin(u+garaje,v+l*.5,angosto?w*.426:4.451,l,0xb2aaa0)
  if(!angosto){
-  const m=q===par||q===retiro?-5.842:5.279
+  const m=q===par?-5.842:5.279
   d.orientar(x+m*cos(a)+1.082*sin(a),z-m*sin(a)+1.082*cos(a),a)
   d.caja(0,.083,0,1.186,.558,1.842,0,0xaea28f)
   d.caja(0,.391,0,1.264,.11,1.908,0,0xe4decc)
@@ -137,9 +136,7 @@ export const villaEntreCalles=[
  ficha(tres,'villa-101c-tres','Frente angosto de la calle 101C','Calle 101C #50-21 · probable',callejero,
   'Tres plantas en el mapa · entrada y ventanas estimadas, sin fotografía',
   [-3694.728,-1344.744],[-3706.55,-1355.526],[-3702.632,20.451,-1350.754],3.637),
- ficha(retiro,'villa-102-retiro','Casa de la 102 junto a la 50','Calle 102 #50-38 · probable',callejero,
-  'Dos pisos en el mapa · retiro aproximado y frente por contrastar en foto',
-  [-3748.589,-1396.716],[-3736.425,-1386.322],[-3743.6,22.24,-1386.081],4.995),
+ retiro102,
  ficha(fondo,'villa-103-fondo','Bloque angosto de la calle 103','Calle 103 junto al #49E-70',callejero,
   'Cuatro pisos en el mapa · placa probable y alzados pendientes de foto',
   [-3849.634,-1329.483],[-3833.636,-1329.263],[-3839.121,25.7,-1324.681],2.827),
