@@ -1,4 +1,4 @@
-// Calle 91 #53-176 · ver rioEncantoPatio.md. La cara del bloque mira a
+// Calle 91 #53-176 · ver rioMinneapolis.md. La cara del bloque mira a
 // la cancha, con el eje longitudinal hacia la calle 90B.
 const {abs,sin,cos,atan2,PI}=Math
 const X=-2229.9,Z=-1453.5,A=atan2(.8,.6)-PI*.5+.026

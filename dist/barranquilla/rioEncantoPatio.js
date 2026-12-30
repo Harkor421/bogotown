@@ -158,10 +158,10 @@ export function canchaEncanto(d){
  }
  d.orientar()
 }
-const [px,pz]=puntoEncanto(44.82,18.992),[cx,cz]=sitio(-6.239,14.118)
+const [px,pz]=puntoEncanto(43.923,18.537),[cx,cz]=sitio(-6.239,14.118)
 export const vistasEncanto=[
- {vista:'cancha',nombre:'La cancha desde el bloque 6',origen:[X,Z],ojo:[px,14.793,pz],
-  rumbo:.663-A,inclinacion:.303,campo:70.237},
+ {vista:'cancha',nombre:'La cancha desde el bloque 6',origen:[X,Z],ojo:[px,15.082,pz],
+  rumbo:.695027-A,inclinacion:.306026,campo:71.623},
  {vista:'tablero',nombre:'Junto a la línea de fondo',origen:[X,Z],ojo:[cx,1.764,cz],
   rumbo:.321-A,inclinacion:-.056,campo:64}
 ]

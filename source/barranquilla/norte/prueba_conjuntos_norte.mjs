@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-mauro':1,'riomar-alexander':1,'riomar-casa-59-47':1,
  'riomar-pentium':1,
  'riomar-minneapolis':1,
  'riomar-contemporary':1,'riomar-ventanas-91':1,'riomar-retiro-57':1,
