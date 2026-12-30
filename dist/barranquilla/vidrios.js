@@ -6,8 +6,9 @@ export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 // Piso pulido para una esquina con dos vanos ortogonales. El rectángulo
 // de cada abertura se describe en metros en la pared -X o -Z. Se calcula
 // el cruce de la vista reflejada con el primer muro, sin cámara auxiliar.
-export function acabadoPulido(material){
- material.customProgramCacheKey=()=>'pulido-esquina-qv-1'
+export function acabadoPulido(material,terrazo=false){
+ if(terrazo)material.defines={...material.defines,QV_TERRAZO:1}
+ material.customProgramCacheKey=()=>terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
  material.onBeforeCompile=s=>{
   s.uniforms.diaPulido=dia
   s.uniforms.tardePulido=tarde
@@ -56,6 +57,26 @@ export function acabadoPulido(material){
    vec2 cantoP=bordePiso-abs(pisoUV);
    float aoP=1.-.41*exp(-8.*max(0.,min(cantoP.x,cantoP.y)));
    float desgasteP=.95+.045*celdaP-.21*(1.-juntasP);
+   // Fragmentos de piedra de varios milímetros y pérdida de contraste
+   // al reducirse su tamaño aparente por debajo de un píxel.
+   #ifdef QV_TERRAZO
+    vec2 celdaT=inicioPiso*41.;
+    vec2 indiceT=floor(celdaT);
+    vec3 semT=fract(vec3(indiceT.xyx)*vec3(.1031,.1030,.0973));
+    semT+=dot(semT,semT.yzx+33.33);
+    vec3 azarT=fract((semT.xxy+semT.yzz)*semT.zyx);
+    vec2 localT=fract(celdaT)-.22-.56*azarT.xy;
+    localT.x+=localT.y*(azarT.y-.5);
+    float radioT=.044+.177*azarT.z;
+    float escalaT=clamp(length(anchoP)*15.,.012,.45);
+    float piedraT=1.-smoothstep(radioT-escalaT,radioT+escalaT,length(localT));
+    float visibleT=1.-smoothstep(.006,.027,length(anchoP));
+    desgasteP*=mix(.974,1.-piedraT*(.13+.53*azarT.x),visibleT);
+    if(izquierda){
+     float barraT=abs(fract(muestra.x+.5)-.5);
+     perfilP=smoothstep(.022-blandoP,.022+blandoP,barraT);
+    }
+   #endif
    vec3 luzP=mix(vec3(.63,.81,1.),vec3(1.,.665,.403),clamp(tardePulido,0.,1.));
    float brilloP=.085+.218*pow(1.-abs(rPiso.y),3.);
    float abiertoP=claroP*(.19+.81*perfilP)*(.67+.33*smoothstep(.52,1.76,muestra.y));

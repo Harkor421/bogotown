@@ -8,6 +8,7 @@ const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
 const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
+const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),true)
 const macizo=new T.MeshLambertMaterial({flatShading:true,vertexColors:true})
 // Setos recortados del separador. Se comparte el material e iluminan las
 // hojas hacia la copa, con variación por planta de la misma especie.
@@ -578,7 +579,7 @@ export function tallerUrbano(i,j,detalle){
  function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
-  const {geometria,map,vanosEsquina,coloresPropios}=crear(T)
+  const {geometria,map,vanosEsquina,coloresPropios,terrazo}=crear(T)
   // Los contornos extruidos conservan el color de fachada del horizonte.
   // Se asigna por vértice para compartir el material entre torres.
   let base=coloresPropios?macizo:material
@@ -599,7 +600,7 @@ export function tallerUrbano(i,j,detalle){
    atributo('tamPiso',vanosEsquina[0])
    atributo('puertaX',vanosEsquina[1])
    atributo('puertaZ',vanosEsquina[2])
-   base=pulido
+   base=terrazo?pulidoTerrazo:pulido
   }
   const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):base)
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A

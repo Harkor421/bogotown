@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-la-rebeca':1,'villa-fondo-rebeca':1,
  'villa-101c-arena':1,'villa-101c-tres':1,'villa-102-retiro':1,'villa-103-fondo':1,'villa-103-90':1,'villa-103-50':1,'villa-vita-3':1,'riomar-palmarosa-58':1,'riomar-ala-84-58':1,'riomar-58-84-18':1,'riomar-59-junto-angolo':1,'riomar-58-84-62':1,'riomar-58-84-38':1,'riomar-gaitana':1,'riomar-mar-plata':1,
  'villa-51-cubierta':1,'villa-96a-retiro':1,'villa-96a-75':1,'villa-96a-91':1,'villa-96a-51b':1,'villa-51-interior':1,'villa-51b-baja':1,'villa-51b-par':1,'villa-51-retorno':1,'riomar-pietra-bianca':1,'riomar-obra-bosques':1,
  'riomar-57-85-77':1,'riomar-57-85-85':1,'riomar-57-85-115':1,'riomar-57-85-135':1,'riomar-57-85-163':1,'riomar-57-86-27':1,'riomar-57-86-41':1,'riomar-57-86-61':3,'riomar-57-86-81':1,
@@ -1698,4 +1699,55 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Retorno de la 51 y torres desde las canchas de Bosques del Norte',muestras)
+}
+
+// Dos galerías del mismo edificio y el paño claro al fondo de la 49D.
+{
+ const ids=['villa-la-rebeca','villa-fondo-rebeca']
+ const cuadra=new T.Group()
+ for(const id of ids)for(let j=-5;j<=-4;j++){
+  const d=tallerUrbano(-13,j,true)
+  red.norte.get(id).dibujar(d)
+  const g=d.terminar()
+  g.name=id
+  cuadra.add(g)
+ }
+ cuadra.updateMatrixWorld(true)
+ const piso=cuadra.getObjectByName('La Rebeca · terrazo')
+ assert.equal(piso.material.customProgramCacheKey(),'pulido-terrazo-qv-1')
+ assert.equal(piso.material.defines.QV_TERRAZO,1)
+ const shader={uniforms:{},vertexShader:T.ShaderLib.lambert.vertexShader,fragmentShader:T.ShaderLib.lambert.fragmentShader}
+ piso.material.onBeforeCompile(shader)
+ assert.ok(shader.fragmentShader.includes('float piedraT='))
+ const isla=cuadra.getObjectByName('La Rebeca · separador de la 49D')
+ assert.ok(isla.geometry.attributes.normal.array.every(Number.isFinite))
+ const color=isla.geometry.attributes.color
+ assert.equal(color.count,isla.geometry.attributes.position.count)
+ const puntos=[
+  ['foto',[[0,0,0],[.55,.35,0],[-.55,0,0]]],
+  ['retorno',[[.19,-.08,1],[.26,-.08,0],[-.19,-.43,0,'La Rebeca · separador de la 49D']]],
+  ['jardin',[[0,0,0]]],['sala',[[0,-.43,0,'La Rebeca · terrazo'],[.19,0,0]]],
+  ['ventanal',[[0,0,0,'Cristal claro'],[0,-.43,0,'La Rebeca · terrazo']]],
+  ['arco',[[-.19,0,0]]],['costado',[[0,0,1],[.19,0,0]]]
+ ]
+ let n=0
+ for(const [id,muestras] of puntos){
+  const q=red.norte.get(ids[id==='costado'?1:0])
+  const t=q.perspectivas.find(v=>v.vista===id)
+  const [x,h,z]=t.ojo
+  const cam=new T.PerspectiveCamera(t.campo,4/3,.03,180)
+  cam.position.set(x,h+cota(...t.origen),z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld(true)
+  for(const [u,v,i,material] of muestras){
+   const ray=new T.Raycaster()
+   ray.setFromCamera(new T.Vector2(u,v),cam)
+   const a=ray.intersectObject(cuadra,true)[0]
+   assert.equal(a.object.parent.name,ids[i],id)
+   assert.ok(a.distance>1.5&&a.distance<72,id)
+   if(material)assert.equal(a.object.name,material,id)
+   n++
+  }
+ }
+ console.log('La Rebeca · separador, torre, vecino y sala en siete ángulos',n)
 }
