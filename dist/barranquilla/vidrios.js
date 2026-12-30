@@ -3,6 +3,70 @@ import {luzPatio,reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 // cada pared. El vidrio simula cielo y edificios cercanos según el ángulo.
 const dia={value:1},tarde={value:.5}
 export function luzVidrios(d,t){dia.value=d;tarde.value=t}
+// Piso pulido para una esquina con dos vanos ortogonales. El rectángulo
+// de cada abertura se describe en metros en la pared -X o -Z. Se calcula
+// el cruce de la vista reflejada con el primer muro, sin cámara auxiliar.
+export function acabadoPulido(material){
+ material.customProgramCacheKey=()=>'pulido-esquina-qv-1'
+ material.onBeforeCompile=s=>{
+  s.uniforms.diaPulido=dia
+  s.uniforms.tardePulido=tarde
+  const datos=`
+   varying vec3 dirPulido;
+   varying vec2 pisoUV;
+   varying vec2 bordePiso;
+   varying vec4 vanoIzq;
+   varying vec4 vanoDer;
+  `
+  s.vertexShader=datos+`
+   attribute vec4 puertaX;
+   attribute vec4 puertaZ;
+   attribute vec2 tamPiso;
+  `+s.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   vec3 desde=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;
+   dirPulido=vec3(dot(desde,modelMatrix[0].xyz),-desde.y,dot(desde,modelMatrix[2].xyz));
+   pisoUV=position.xz;
+   bordePiso=tamPiso*.5;
+   vanoIzq=puertaX;
+   vanoDer=puertaZ;
+  `)
+  s.fragmentShader=datos+'uniform float diaPulido; uniform float tardePulido;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 rPiso=normalize(dirPulido);
+   vec2 inicioPiso=pisoUV+bordePiso;
+   vec2 avance=inicioPiso/max(-rPiso.xz,vec2(.0002));
+   bool izquierda=avance.x<avance.y;
+   float distanciaPiso=min(min(avance.x,avance.y),65.);
+   vec3 golpe=vec3(pisoUV.x,0.,pisoUV.y)+distanciaPiso*rPiso;
+   vec2 muestra=vec2(izquierda?golpe.z:golpe.x,golpe.y);
+   vec4 vanoP=izquierda?vanoIzq:vanoDer;
+   vec2 limitesP=min(muestra-vanoP.xy,vanoP.zw-muestra);
+   float blandoP=.019+.017*distanciaPiso+.43*min(.1,length(fwidth(muestra)));
+   float claroP=smoothstep(-blandoP,blandoP,min(limitesP.x,limitesP.y));
+   float centroP=.5*(vanoP.x+vanoP.z);
+   float perfilP=smoothstep(.022-blandoP,.022+blandoP,abs(muestra.x-centroP));
+   float bandaP=izquierda?1.08:1.226;
+   perfilP*=smoothstep(.025-blandoP,.025+blandoP,abs(muestra.y-bandaP));
+   // Juntas finas y variación discreta del tono de baldosa.
+   vec2 anchoP=max(fwidth(inicioPiso),vec2(.0002));
+   vec2 juntaP=abs(fract(inicioPiso/.596+.5)-.5)*.596;
+   vec2 lienzoP=smoothstep(vec2(.001)-anchoP*.72,vec2(.002)+anchoP*.72,juntaP);
+   float celdaP=fract(dot(floor(inicioPiso/.596),vec2(.7149,.5983)));
+   float juntasP=mix(1.,lienzoP.x*lienzoP.y,1.-smoothstep(.006,.054,length(anchoP)));
+   vec2 cantoP=bordePiso-abs(pisoUV);
+   float aoP=1.-.41*exp(-8.*max(0.,min(cantoP.x,cantoP.y)));
+   float desgasteP=.95+.045*celdaP-.21*(1.-juntasP);
+   vec3 luzP=mix(vec3(.63,.81,1.),vec3(1.,.665,.403),clamp(tardePulido,0.,1.));
+   float brilloP=.085+.218*pow(1.-abs(rPiso.y),3.);
+   float abiertoP=claroP*(.19+.81*perfilP)*(.67+.33*smoothstep(.52,1.76,muestra.y));
+   outgoingLight=outgoingLight*desgasteP*aoP+
+    luzP*diaPulido*(.019+brilloP*abiertoP)*aoP*juntasP;
+   #include <opaque_fragment>
+  `)
+ }
+ return material
+}
+
 // Ojos de buey empotrados. La distribución usa metros de la losa y la
 // iluminación del juego. No se crean luces dinámicas por cada bombilla.
 export function acabadoMarquesina(material){

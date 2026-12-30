@@ -1,12 +1,13 @@
 import {medirAleros} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
+import {acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
 const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
+const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
 const macizo=new T.MeshLambertMaterial({flatShading:true,vertexColors:true})
 // Setos recortados del separador. Se comparte el material e iluminan las
 // hojas hacia la copa, con variación por planta de la misma especie.
@@ -554,7 +555,7 @@ export function tallerUrbano(i,j,detalle){
  function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
-  const {geometria,map}=crear(T)
+  const {geometria,map,vanosEsquina}=crear(T)
   // Los contornos extruidos conservan el color de fachada del horizonte.
   // Se asigna por vértice para compartir el material entre torres.
   let base=material
@@ -564,6 +565,18 @@ export function tallerUrbano(i,j,detalle){
    for(let i=0;i<n;i++)color.toArray(rgb,3*i)
    geometria.setAttribute('color',new T.BufferAttribute(rgb,3))
    base=macizo
+  }
+  if(vanosEsquina&&detalle){
+   const n=geometria.attributes.position.count
+   const atributo=(clave,datos)=>{
+    const a=new Float32Array(n*datos.length)
+    for(let i=0;i<n;i++)a.set(datos,i*datos.length)
+    geometria.setAttribute(clave,new T.BufferAttribute(a,datos.length))
+   }
+   atributo('tamPiso',vanosEsquina[0])
+   atributo('puertaX',vanosEsquina[1])
+   atributo('puertaZ',vanosEsquina[2])
+   base=pulido
   }
   const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):base)
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A

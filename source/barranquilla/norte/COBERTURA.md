@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 411 | 418 | 363 |
-| Riomar | 358 | 101 | 257 | 120 |
+| Villa Santos | 829 | 415 | 414 | 359 |
+| Riomar | 358 | 103 | 255 | 118 |
 | Altos De Riomar | 612 | 135 | 477 | 233 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 851 | 1152 | 716 |
+| Total | 2003 | 857 | 1146 | 710 |
 
-304 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+302 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 45 | 136 | 119 | 2 | 14 | 72 | 1 | 22 |
-| Riomar | 17 | 13 | 64 | 0 | 0 | 0 | 5 | 2 |
+| Villa Santos | 45 | 140 | 119 | 2 | 14 | 72 | 1 | 22 |
+| Riomar | 17 | 13 | 64 | 1 | 0 | 0 | 5 | 3 |
 | Altos De Riomar | 18 | 32 | 43 | 6 | 0 | 34 | 1 | 1 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 86 | 364 | 236 | 8 | 14 | 106 | 7 | 30 |
+| Total | 86 | 368 | 236 | 9 | 14 | 106 | 7 | 31 |
 
-694 huellas tienen alguna referencia visual del sitio o del conjunto, con 502 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 157 huellas con modelo.
+699 huellas tienen alguna referencia visual del sitio o del conjunto, con 503 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 158 huellas con modelo.
 
 [Revisar 1917 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-808 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+814 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -164,6 +164,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-med-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-meridiem | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-merkakosta | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-messina | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-milan-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-monticello | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-montpellier | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -202,6 +203,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-tejas-76 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-terraza-115 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-terraza-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-tesseract | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-tivoli-hilera | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tivoli-salmon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-toldo-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -364,6 +366,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-teresita-ocre | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-teresita-teja | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-the-point | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-torre-gaia | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-tower19 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-vecina-74 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-vecina-fenix | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -384,7 +387,5 @@ Las siguientes piezas admiten una revisión más precisa. Los nombres provisiona
 | [osm_-14004_751630094](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630094) | Villa Santos | Tajamares | [Consultar](https://www.mineducacion.gov.co/1759/articles-397373_pdf.pdf#page=4) | Cuatro niveles en la planta y dirección registrada. Falta fotografía exterior. |
 | [osm_-14004_751625236](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751625236) | Villa Santos | Nenane Kindergarten | [Consultar](https://www.waze.com/es/live-map/directions/co/atlantico/barranquilla/nenane-kindergarten-or-villa-santos?to=place.ChIJt4NGA1At9I4RAQjfAMN8snI) | Dirección y punto de lugar compatibles. Falta verificar el exterior y las alturas. |
 | [osm_-14004_751630091](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630091) | Villa Santos | El Velero · probable | [Consultar](https://www.google.com/maps/search/?api=1&query=Edificio+El+Velero+Barranquilla&query_place_id=ChIJa2HRbQAt9I4RoCM0TI3hYZ0) | Placa probable. El aviso no basta para asignarle con certeza la planta ni la fachada. |
-| [osm_-6004_696644102](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_696644102) | Riomar | Messina · por confirmar | [Consultar](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0669-2011.pdf#page=2) | La proyección sobre la carrera 56 coincide con la placa de la resolución. Falta distinguir su contorno de las torres vecinas en una foto. |
 | [osm_-6004_697240430](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_697240430) | Riomar | Edificio Laurens · por confirmar | [Consultar](https://www.google.com/maps/search/?api=1&query=Edificio%20Laurens&query_place_id=ChIJo1X-IO0t9I4RDrScrHyBLYg) | El punto cae a unos cuatro metros del centro de una torre de 13 niveles en el mapa. Hay otra grafía, St. Laurent. Falta verificar la placa en una foto del frente. |
-| [osm_-6004_696644103](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_696644103) | Riomar | Tesseract · por confirmar | [Consultar](https://valortotal.com.co/edificio/barranquilla/carrera-56-82-174) | Coincide la secuencia de placas. La ficha del #82-174 indica 14 pisos frente a los 10 del mapa. El vínculo está pendiente de confirmación visual. |
 | [osm_-8005_516502249](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-8005_516502249) | Riomar | Edificio Mallorca | [Consultar](https://mapcarta.com/W516502249) | Nombre por identificador de OpenStreetMap. Falta confirmar la dirección del acceso y las dos caras de la esquina. |

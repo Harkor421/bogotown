@@ -9,7 +9,7 @@ import {acabadoLejano,volumenesLejanos} from './horizonte.js'
 const perfiles=new Map([
  ['ghl-collection',1],['ghl-barranquilla',1],['villa-alameda-towers',1],
  ['buena-palm-avenue',1],['buena-bonavista',1],
- ['riomar-lunique',1],['riomar-american-golf',1],
+ ['riomar-lunique',1],['riomar-american-golf',1],['villa-torre-gaia',1],
  ['plaza-del-parque',-1],['buena-homecenter',-1],['buena-constructor',-1],
  ['buena-alkosto',-1],['villa-santa-teresita',-1],['riomar-marymount',-1]
 ])

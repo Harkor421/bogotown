@@ -90,14 +90,17 @@ assert.ok(modelos['riomar-lalique'].ficha.endsWith('carrera-56-82-104'))
 assert.ok(modelos['riomar-lalique'].nota.includes('estimados'))
 const cassino=evidencia({id:'osm_-14005_751625231',modelo:'villa-monte-cassino'})
 assert.ok(cassino.ficha.includes('17137')&&cassino.nivel==='detalle'&&cassino.fotos.length>0)
-for(const osm of [1144259967,751625242,516502249,697240430,696644102,696644103]){
+for(const osm of [1144259967,751625242,516502249,697240430]){
  const q={id:'osm_-1004_'+osm,modelo:''}
  q.ref=evidencia(q)
  assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))
  assert.ok(admite(q,'revision')&&admite(q,'planta')&&admite(q,'sinFoto'))
  assert.ok(!admite(q,'fotos'))
- if(osm>=696644102&&osm<=696644103)assert.ok(q.ref.nombre.includes('por confirmar'))
 }
+assert.equal(modelos['riomar-messina'].nivel,'interior')
+assert.ok(modelos['riomar-messina'].fotos[0][1].startsWith('https://images.ciencuadras.com/'))
+assert.equal(modelos['riomar-tesseract'].nivel,'planta')
+assert.equal(modelos['riomar-tesseract'].fotos.length,0)
 
 for(const [modelo,ids] of [['villa-santoral',[675053652,675053653,675053654,675053655,675053656,675053657]],
  ['villa-castelo',[624138783,676311636,676311637,676311638,676311639,676311640,676311641]]]){

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-messina':1,'riomar-tesseract':1,'villa-torre-gaia':4,
  'riomar-k58':1,'villa-loft-109':1,
  'villa-huesca':1,'villa-maria-isabel':2,
  'villa-monte-cassino':1,
@@ -1319,4 +1320,45 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  assert.equal(casa.osm,1244655646)
  for(const {ojo:[x,h,z]} of loft.perspectivas.slice(1))assert.ok(ocupa(casa.huella,x,z,0)&&h<loft.alturaJuego)
  console.log('K-58 · volumen de Catastro, loft de la 109 · tres vistas interiores')
+}
+
+{
+ const gaia=red.norte.get('villa-torre-gaia')
+ assert.equal(gaia.ocultar.length,4)
+ for(const [x,z] of gaia.ocultar)assert.ok(red.solidosNorte(x,z,.15,0))
+ const q=red.norte.get('riomar-messina'),[X,Z]=q.ocultar[0]
+ const d=tallerUrbano(-6,-4,true)
+ q.dibujar(d)
+ const g=d.terminar(),piso=g.getObjectByName('Sala de Messina · piso')
+ g.updateMatrixWorld(true)
+ for(const clave of ['puertaX','puertaZ','tamPiso']){
+  const a=piso.geometry.getAttribute(clave)
+  assert.ok(a.count===4&&a.array.every(Number.isFinite))
+ }
+ const shader={...T.ShaderLib.lambert,uniforms:{}}
+ piso.material.onBeforeCompile(shader)
+ assert.ok(shader.fragmentShader.includes('claroP')&&shader.vertexShader.includes('puertaX')&&shader.uniforms.diaPulido)
+ const toma=q.perspectivas.find(t=>t.vista==='sala')
+ const {ojo:[x,h,z],campo,rumbo,inclinacion}=toma
+ const cam=new T.PerspectiveCamera(campo,2,.03,160)
+ cam.position.set(x,cota(X,Z)+h,z)
+ cam.lookAt(x+Math.sin(rumbo),cam.position.y-Math.tan(inclinacion),z-Math.cos(rumbo))
+ cam.updateMatrixWorld(true)
+ const rayo=new T.Raycaster()
+ for(const [u,v,objeto] of [[-.38,0,'Cristal claro'],[.24,0,'Cristal claro'],[0,-.8,piso.name]]){
+  rayo.setFromCamera(new T.Vector2(u,v),cam)
+  assert.equal(rayo.intersectObjects(g.children,false)[0]?.object.name,objeto)
+ }
+ const muestras=[[-4.847,2.408,-10.755,64,32],[-4.847,.032,-10.755,70,156],
+  [-4.847,2.408,-13.521,175,43],[-4.847,.032,-13.521,175,136],
+  [-3.44,2.222,-14.074,230,53],[-3.44,.801,-14.074,230,108],
+  [-2.16,2.222,-14.074,278,44],[-2.16,.801,-14.074,278,114]]
+ const errores=muestras.map(([u,y,v,i,j])=>{
+  const C=Math.cos(-.431),S=Math.sin(-.431)
+  const a=new T.Vector3(X+u*C+v*S,cota(X,Z)+22.28+y,Z-u*S+v*C).project(cam)
+  return Math.hypot((a.x+1)*200-i,(1-a.y)*100-j)
+ })
+ const rms=Math.sqrt(errores.reduce((s,e)=>s+e*e,0)/errores.length)
+ assert.ok(rms<3&&Math.max(...errores)<6)
+ console.log('Messina · ocho esquinas de la sala y primer impacto en puerta, ventana y baldosa',rms)
 }
