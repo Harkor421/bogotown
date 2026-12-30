@@ -6,11 +6,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 349 | 480 | 414 |
 | Riomar | 358 | 40 | 318 | 168 |
-| Altos De Riomar | 612 | 119 | 493 | 242 |
+| Altos De Riomar | 612 | 121 | 491 | 241 |
 | Buenavista | 204 | 196 | 8 | 1 |
-| Total | 2003 | 704 | 1299 | 825 |
+| Total | 2003 | 706 | 1297 | 824 |
 
-337 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+335 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -20,13 +20,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 29 | 128 | 47 | 14 | 109 | 1 | 21 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 17 | 29 | 38 | 0 | 34 | 1 | 0 |
+| Altos De Riomar | 18 | 29 | 39 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 104 | 6 | 0 | 20 | 61 | 0 |
-| Total | 64 | 270 | 104 | 14 | 163 | 68 | 21 |
+| Total | 65 | 270 | 105 | 14 | 163 | 68 | 21 |
 
-438 huellas tienen alguna referencia visual del sitio o del conjunto, con 327 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 266 huellas con modelo.
+440 huellas tienen alguna referencia visual del sitio o del conjunto, con 330 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 266 huellas con modelo.
 
-652 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+654 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -92,6 +92,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-catalunya | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-cayenas-96 | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
 | riomar-cochera-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-dazareth | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-dinamarca | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-duville | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | riomar-e57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -124,6 +125,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-portarossa | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-puerta-sol | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
 | riomar-rigal | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-samoa-2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-soho-53 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
