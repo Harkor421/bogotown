@@ -1,6 +1,6 @@
 # Las torres a ambos lados de la carrera 58, Riomar
 
-**Tres alzados parciales.** Las dos torres de la 57 se ven desde atrás. De la tercera se distinguen el costado de la calle 84 y parte de la cara vecina de L’Angolo, sin placa legible. Las mallas no usan imágenes descargadas. Las plantas y los ejes del juego provienen de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright).
+**Tres alzados parciales.** Las dos torres de la 57 se ven desde atrás y hay además una foto de parte del frente de Diplomat. De la tercera se distinguen el costado de la calle 84 y parte de la cara vecina de L’Angolo, sin placa legible. Las mallas no usan imágenes descargadas. Las plantas y los ejes del juego provienen de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright).
 
 | Destino | Planta | X, Z en metros | Niveles | Altura de cuerpo y tono |
 | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Los intervalos son de la planta entera. Hay solapes y sectores ocultos. Se contr
 
 El [directorio del edificio](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-diplomat) indica carrera 57 #82-52 y lleva a un [punto dentro de la planta](https://www.google.com/maps/dir/?api=1&destination=11.0091043,-74.8122084). Su ubicación es coherente con el [marcador de Diplomat](https://www.google.com/maps/search/?api=1&query=Edificio%20Diplomat%20Barranquilla&query_place_id=ChIJwTH06FYt9I4RCIlgzyz1Dik) y con los once pisos del [registro de la placa](https://valortotal.com.co/edificio/barranquilla/carrera-57-82-52).
 
-La vista «Paños y balcones del fondo» recoge las franjas de tono rosado y las hileras oscuras del alzado posterior. La saliente angular del otro extremo y el retranqueo del frente siguen el contorno de la planta. La izquierda de la silueta se solapa con la proyección de Gaia, con lo que el límite exacto del cuerpo en la foto es incierto. El acceso, el despiece de los balcones y los paños hacia la 57 son interpretaciones. Se mantienen los once niveles y la altura del inventario.
+La vista «Paños y balcones del fondo» recoge las franjas de tono rosado y las hileras oscuras del alzado posterior. La saliente angular del otro extremo y el retranqueo del frente siguen el contorno de la planta. La izquierda de la silueta se solapa con la proyección de Gaia, con lo que el límite exacto del cuerpo en la foto es incierto. La [foto de CTV Barranquilla](https://api.ctvbarranquilla.com/uploads/dda7d3ff-1291-4889-a893-f9c800c5fb32.jpeg) del [10 de abril de 2026](https://ctvbarranquilla.com/article/aparatoso-accidente-en-barranquilla-furg-n-termin-volcado-tras-fuerte-choque-con-camioneta) añade el ángulo opuesto desde la [esquina de La Economía](rioEconomia.md). La cara oblicua de ladrillo anaranjado ocupa aproximadamente las columnas 200 a 292. Se distinguen dos franjas de tres ventanas bajas y, a la izquierda, un balcón con canto claro, fondo oscuro y baranda. El modelo recoge estos rasgos en el chaflán y el balcón más cercano. La prueba de la esquina reproyecta los centros de ambas franjas con un margen de doce píxeles. El acceso, la repetición en los demás niveles y el resto del frente siguen siendo interpretaciones. Se mantienen los once niveles, la altura y el color a distancia.
 
 ## Portal de Santillana
 
@@ -43,11 +43,11 @@ La [planta siguiente hacia la calle 82](https://www.openstreetmap.org/way/697240
 
 ## Pruebas de geometría
 
-Se ejecutaron las mallas de Three.js en las dos calidades con el terreno y las calles del juego. Los doce rayos centrales alcanzaron su objetivo en cada calidad. Se repitió el control con los volúmenes vecinos del inventario. Las tres cámaras iniciales quedan a menos de un centímetro de sus ejes de calle. No se detectaron vértices de instancias en las plantas adyacentes. El vértice más próximo al borde de calzada quedó a 2,36 m.
+Se ejecutaron las mallas de Three.js en las dos calidades con el terreno y las calles del juego. Los doce rayos centrales alcanzaron su objetivo en cada calidad. Se repitió el control con los volúmenes vecinos del inventario. Las tres cámaras iniciales quedan a menos de un centímetro de sus ejes de calle. No se detectaron vértices de instancias en las plantas adyacentes. Se mantiene un mínimo de 2,36 m hasta la calzada. Tras ampliar el balcón y ajustar el chaflán se repitieron en `prueba_rioEconomia.mjs` los rayos de Diplomat y el control de vértices contra las huellas vecinas.
 
 | Destino | Instancias a media distancia | Instancias cerca | Cámaras |
 | --- | --- | --- | --- |
-| Diplomat | 662 | 1362 | 4 |
+| Diplomat | 713 | 1503 | 4 |
 | Portal de Santillana | 383 | 749 | 4 |
 | Torre de ladrillo | 545 | 1253 | 4 |
 

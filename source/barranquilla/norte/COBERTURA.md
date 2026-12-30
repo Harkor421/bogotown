@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 447 | 382 | 333 |
-| Riomar | 358 | 117 | 241 | 106 |
+| Villa Santos | 829 | 451 | 378 | 329 |
+| Riomar | 358 | 122 | 236 | 103 |
 | Altos De Riomar | 612 | 175 | 437 | 209 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 943 | 1060 | 648 |
+| Total | 2003 | 952 | 1051 | 641 |
 
-288 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+283 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 50 | 149 | 129 | 2 | 14 | 72 | 0 | 31 |
-| Riomar | 19 | 13 | 70 | 1 | 0 | 0 | 5 | 9 |
+| Villa Santos | 50 | 149 | 129 | 2 | 14 | 72 | 0 | 35 |
+| Riomar | 20 | 13 | 71 | 1 | 0 | 0 | 5 | 12 |
 | Altos De Riomar | 22 | 31 | 54 | 6 | 0 | 37 | 0 | 25 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 97 | 376 | 263 | 9 | 14 | 109 | 5 | 70 |
+| Total | 98 | 376 | 264 | 9 | 14 | 109 | 5 | 77 |
 
-745 huellas tienen alguna referencia visual del sitio o del conjunto, con 565 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 198 huellas con modelo.
+747 huellas tienen alguna referencia visual del sitio o del conjunto, con 566 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 205 huellas con modelo.
 
-[Revisar 1906 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1905 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-901 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+910 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -103,6 +103,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-azalea | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-azotea-celeste-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-azure | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-bajo-82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-bambu-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bariloche | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-barra-90 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -126,6 +127,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-casa-59-47 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-59-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-64b-44 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-casa-82-41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-casa-85-25 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-grande-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-nico | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -146,7 +148,9 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-dos-arcos-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-duville | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-e57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-economia-66 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-edificio-85 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| riomar-ele-82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-elite-58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-encanto | 0 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-encanto-piscina | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
@@ -161,6 +165,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-franja-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-franja-69 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gaia-58 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-galeria-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-garajes-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gardenias | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-golan | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -275,6 +280,8 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-100-reja | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-tejadillo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-vecina | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-101-49c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-101-50-16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-101b-balcon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-103-alero | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-103-damero | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -306,6 +313,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49d-vertientes | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49e-balaustres | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-50-100-23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| villa-50-100-36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-51-junto-munich | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-alero | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-96a-arco | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -341,6 +349,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-castilla-cubiertas | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-castilla-vieja | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 1 |
 | villa-cheveronni | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-claudia-marcela | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-clinialergias | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-cosecha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | villa-costado-98-128 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

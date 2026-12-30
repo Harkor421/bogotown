@@ -86,15 +86,34 @@ function taller(d,o){
 function edificioDiplomat(d){
  const {c,cuerpo,cubierta,vano,testero,balcon,ingreso,seto}=taller(d,diplomat)
  const alto=34.32
+ // La foto de la esquina de la 82 muestra tres paños bajos en el
+ // chaflán de ladrillo y los cantos claros de los balcones hacia la 57.
+ const ocre=0xc3673d,piedra=0xedd7ad,angulo=.739-Math.PI*.5
+ function chaflan(t,y,v,w,h,f,color){
+  c(11.782+t*cos(angulo)+v*sin(angulo),y,2.026-t*sin(angulo)+v*cos(angulo),w,h,f,color,angulo)
+ }
+ function balconClaro(y){
+  c(7.925,y-.054,11.868,7.321,.227,1.821,piedra)
+  c(7.924,y+.115,11.823,7.312,.149,1.729,cal)
+  c(7.924,y+.997,12.596,7.233,.076,.091,metal)
+  c(7.924,y+.374,12.583,7.21,.373,.135,piedra)
+  for(const x of [4.377,11.479]){
+   c(x,y+.372,11.866,.146,.387,1.542,piedra)
+   c(x,y+.998,11.866,.083,.077,1.542,metal)
+   if(d.detalle)for(const z of [11.402,11.96,12.55])c(x,y+.756,z,.044,.479,.04,metal)
+  }
+  if(d.detalle)d.perfiles(7.924,y+.752,12.599,7.109,.475,.047,22,false,metal)
+ }
  // El alzado de Duville corresponde al fondo -Z y parte del testero -X.
  cuerpo(-2.773,-1.517,28.813,18.924,alto,barro)
- cuerpo(1.952,9.489,19.381,3.124,alto,rosa)
+ cuerpo(1.952,9.489,19.381,3.124,alto,ocre)
  cuerpo(-12.138,-11.377,3.966,1.559,alto,arcilla)
  cuerpo(-4.821,-11.464,1.282,1.403,alto,rosa)
  cuerpo(-16.582,-11.468,1.129,1.421,alto,barro)
  cuerpo(-16.699,-.886,.918,1.409,alto,arcilla)
  // La saliente del lado de la 82 queda entre dos caras oblicuas.
  c(11.782,16.615,2.026,7.803,35.374,7.706,arcilla,.739)
+ chaflan(3.874,16.62,0,.114,35.386,7.802,ocre)
  cubierta(-2.773,-1.508,28.968,19.092,alto,barro)
  cubierta(1.952,9.408,19.455,3.313,alto,rosa)
  c(11.782,alto+.036,2.026,7.92,.125,7.821,lino,.739)
@@ -114,14 +133,21 @@ function edificioDiplomat(d){
    for(const z of [-6.463,-3.281,1.974,5.641])
     testero(-17.21,v,z,1.925,1.581,-1,i%3?azul:humo)
    testero(11.665,v,-7.284,2.491,1.726,1,azul)
-   for(const t of [-1,1]){
-    const a=.739+(t===1?0:-Math.PI*.5)
-    c(11.782+3.928*cos(a),v,2.026-3.928*sin(a),.135,1.952,4.439,azul,a)
-    if(d.detalle)c(11.782+4.024*cos(a),v,2.026-4.024*sin(a),.067,1.965,.091,peltre,a)
+   const a=.739
+   c(11.782+3.928*cos(a),v,2.026-3.928*sin(a),.135,1.952,4.439,azul,a)
+   if(d.detalle)c(11.782+4.024*cos(a),v,2.026-4.024*sin(a),.067,1.965,.091,peltre,a)
+   chaflan(3.967,v-.224,.391,.089,.959,4.871,metal)
+   for(const j of [-1,0,1]){
+    const z=.391+j*1.616
+    chaflan(4.031,v-.225,z,.057,.792,1.475,i%3?0x7b8481:0xb0b0a8)
+    if(d.detalle)d.cristalClaro(11.782+4.074*cos(angulo)+z*sin(angulo),v-.225,
+     2.026-4.074*sin(angulo)+z*cos(angulo),.038,.795,1.483,humo,angulo)
    }
+   if(d.detalle)chaflan(4.027,v-.723,.391,.29,.067,4.973,piedra)
    for(const [x,w] of [[-4.827,3.619],[.12,3.879],[4.117,1.879],[8.479,4.112]])
     vano(x,y+1.266,11.071,w,2.296,i%3?azul:humo,1)
-   for(const x of [-4.8,.211,8.477])balcon(x,y,11.05,4.649,1.263,1,arcilla,false)
+   balconClaro(y)
+   for(const x of [-4.8,.211])balcon(x,y,11.05,4.649,1.263,1,arcilla,false)
    vano(-12.329,v,7.965,6.016,1.851,humo,1,5)
   }
  }
@@ -237,7 +263,7 @@ export const rioTrasCatalunya=[
    ['respaldo','Paños y balcones del fondo',-8.162,-24.179,20.427,-9.379,-11.497,.067,65],
    ['proa','Saliente de la esquina',17.841,24.338,11.427,10.432,4.693,-.212,66],
    ['acera','Frente de la carrera 57',-2.16,22.271,2.584,.561,11.213,-.08,58]
-  ],'Parte trasera de tono rojizo y once niveles junto a Portal de Santillana. La vista es lejana. Vanos, reparto del frente y acceso estimados.'),
+  ],'Respaldo rojizo desde Duville. Balcones de canto claro y ventanas horizontales del chaflán desde la calle 82. Acceso y repetición de módulos estimados.'),
  destino(portal,'portal-santillana','Portal de Santillana','Carrera 57 entre calles 82 y 84',12.45,24.96,8,27.35,portalSantillana,
   [-4.73,27.313,-1.147,11.814,-.279],[
    ['ocre','Testero ocre y franjas claras',-5.166,-21.032,13.711,-1.044,-11.347,-.073,61],

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-economia-66':1,'riomar-galeria-57':1,'riomar-casa-82-41':1,'riomar-bajo-82':1,'riomar-ele-82':1,'villa-claudia-marcela':1,'villa-50-100-36':1,'villa-101-50-16':1,'villa-101-49c':1,
  'villa-munich':1,'villa-51-junto-munich':1,'villa-50-100-23':3,'riomar-56-retorno':1,'riomar-56-pareja':1,'riomar-56-ventana':1,'riomar-56-galeria':1,
  'riomar-maya':1,'riomar-vecino-paris':1,'riomar-64c-89':3,'riomar-64c-131':4,'riomar-64c-167':5,'villa-casas-frente-fenix':4,'villa-casas-curva-51':2,
  'riomar-encanto-piscina':3,

@@ -2,6 +2,8 @@
 // de sus anclajes. Se miden en el modelo de calle, no son datos de catastro.
 // El cambio de celda conserva la misma altura y la silueta de cada plaza.
 export const volumenesNorte={
+ 'riomar-ele-82':[[12.48,0xe2d9c6,4]],
+ 'villa-claudia-marcela':[[12.48,0xe2d8c7,4]],
  'villa-munich':[[12.48,0xe4dacb,4]],
  'villa-51-junto-munich':[[12.48,0xdcdad1,4]],
  'villa-50-100-23':[[12.48,0xebe7dc,4],[12.48,0xe2ded2,4],[12.48,0xe8e3d6,4]],
