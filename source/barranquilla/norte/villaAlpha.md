@@ -16,7 +16,13 @@ Los índices corresponden a las dieciséis imágenes de la galería de PuntoProp
 - Las fotos 5, 11 y 13 muestran el acabado claro, las ventanas de marcos oscuros y la galería hacia el arbolado. En la 11 se ven la escalera de vidrio verdoso, el sofá bajo el descanso, la doble altura y el juego infantil tras un ventanal. Se representa lo visible del vestíbulo desde la acera, con aberturas entre los marcos. No se habilita circulación interior.
 - Las fotos 14 y 15 muestran la piscina, el vaso elevado con tres escalones, el murete de borde, la pérgola oscura de listones y los asientos de obra. La foto 16 muestra ventanales en esquina en el gimnasio de la terraza. El [anuncio de Metrocuadrado](https://www.metrocuadrado.com/inmueble/venta-apartamento-barranquilla-villa-santos-2-habitaciones-2-banos-1-garajes/21332-M6165225) también describe estas zonas comunes.
 
-La posición exacta de la piscina y el gimnasio, la parte derecha fuera de la foto, las fachadas laterales y el fondo quedan pendientes de otras vistas. Se omiten las decoraciones navideñas temporales. La zona infantil se interpreta hacia el costado del edificio.
+La posición exacta de la piscina y el gimnasio, la parte derecha fuera de la foto, las fachadas laterales y el arranque de la cara posterior quedan pendientes de otras vistas. Se omiten las decoraciones navideñas temporales. La zona infantil se interpreta hacia el costado del edificio.
+
+## Cara posterior desde la calle 107
+
+La foto 6 de la [terraza de Elisa](https://colombia.mercad.net/aviso/edificio-elisa-apartamento-en-venta-en-villa-santos-barranquilla) muestra un paño de color arena con una franja vertical estrecha, huecos de distintos tamaños y una serie de bandejas salientes con barandilla oscura y equipos de climatización. A su lado se ven unos paños de vidrio verde más anchos en la parte baja de la toma. En el modelo se retiraron las hileras de ventanas genéricas del fondo y se añadieron estos relieves. El extremo hacia Luxor queda a la izquierda en la imagen.
+
+La correspondencia con el edificio es probable por la proyección conjunta de [Elisa, Alpha, Santa Teresita y La Ría](villa49Edificios.md). La foto carece de placa en este costado. La repetición en las plantas que quedan fuera de cuadro, el número y la ubicación de los equipos, el nivel de cambio de las galerías y los colores a la sombra son aproximados. Se mantienen la altura, el acceso, el punto de vista y la cubierta anteriores.
 
 ## Pistas de las calles 101C a 103
 

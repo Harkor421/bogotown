@@ -129,11 +129,12 @@ async function iniciar(){
    $('jugar').textContent=q.destino?.plantasFijas?'Ver hilera':q.patio?'Ver vivienda':'Jugar aquí'
    const casas=q.destino?.porBloque?.[q.id.split('_')[2]]||[]
    const otras=otrasVistas(q)
+   for(const v of q.destino?.perspectivas||[])otras.push([q.modelo,v.nombre,v.vista])
    $('casas').hidden=!casas.length&&!otras.length
    const enlaces=casas.map(([n,id])=>[id,'Casa '+n]).concat(otras)
-   $('casas').replaceChildren(...enlaces.map(([id,titulo])=>{
+   $('casas').replaceChildren(...enlaces.map(([id,titulo,vista])=>{
     const enlace=document.createElement('a')
-    enlace.href=url+encodeURIComponent(id)
+    enlace.href=url+encodeURIComponent(id)+(vista?'&vista='+encodeURIComponent(vista):'')
     enlace.textContent=titulo
     return enlace
    }))

@@ -287,6 +287,13 @@ async function iniciar(){
    panorama=!!q.aerea||q.id===parametros.get('lugar')&&parametros.get('vista')==='aerea'
    if(panorama&&q.residencia)elevacion=.02
   }
+  // Las vistas desde terrazas mantienen al peatón en el acceso. No afectan
+  // las colisiones ni permiten caminar por el aire al mover el control.
+  const toma=q.id===parametros.get('lugar')&&q.perspectivas?.find(t=>t.vista===parametros.get('vista'))
+  if(toma&&q.aPie&&!q.recorrer){
+   edificio={...q.edificio,x:toma.origen[0],z:toma.origen[1],acceso:{x:p.x,z:p.z},toma}
+   panorama=true;orbita=0;elevacion=toma.inclinacion
+  }
   if(q.recorrer){
    const h=lugares.find(t=>t[0]===q.id)
    panorama=false;edificio=null;camara=2;orbita=0
@@ -517,6 +524,7 @@ async function iniciar(){
   }
   if(modo==='pausa'&&c==='KeyK')cerrar()
   if(modo)return
+  if((c==='KeyC'||c==='KeyV')&&edificio?.toma){panorama=false;orbita=0;elevacion=-.08;camara=2;edificio=null;return}
   if(c==='KeyC'&&!p.recinto){camara=panorama&&edificio?2:(camara+1)%3;orbita=0;panorama=false}
   if(c==='KeyE')puerta()
   if(c==='KeyK')sitio&&!mision?abrir('interiores'):trabajo()
@@ -550,7 +558,7 @@ async function iniciar(){
    if(panorama){panorama=false;orbita=0;elevacion=-.08}
    edificio=null
   }
-  if(panorama&&!tactil.mirando)orbita+=dt*.08
+  if(panorama&&!edificio?.toma&&!tactil.mirando)orbita+=dt*.08
   const a=p.a+orbita,primera=!!p.recinto||camara===2&&!panorama
   // En vertical, mantener en pantalla los extremos del aviso al llegar a
   // un comercio. Recuperar el campo normal al salir del acceso o girar el móvil.
@@ -572,7 +580,12 @@ async function iniciar(){
   const f=primera?(bus?5.95:avion?2.8:pie?0:1.6):0
   pos.set(p.x+sin(a)*(f-l),p.y+(primera?h:pendiente),p.z-cos(a)*(f-l))
   objetivo.set(p.x+sin(a)*(primera?18:panorama?0:6),p.y+(primera?h+(.05-elevacion)*18:panorama?1:pie?1.32:bus?2.84:avion?1.74:2.14),p.z-cos(a)*(primera?18:panorama?0:6))
-  if(panorama&&edificio){
+  if(panorama&&edificio?.toma){
+   const {ojo:[x,y,z],rumbo}=edificio.toma
+   const giro=rumbo+orbita,angulo=acotar(elevacion,-1.4,1.4)
+   pos.set(x,y,z)
+   objetivo.set(x+sin(giro),y-Math.tan(angulo),z-cos(giro))
+  }else if(panorama&&edificio){
    const b=edificio,radio=max(13,b.ancho*.97,b.h*.84)/min(1,max(.56,cam.aspect*1.17))
    const giro=a+.51
    pos.set(b.x-sin(giro)*radio,b.h*.83+radio*acotar(.89+elevacion,.32,1.95),b.z+cos(giro)*radio)

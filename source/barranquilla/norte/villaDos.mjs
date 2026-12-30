@@ -55,7 +55,7 @@ const registros={
 assert.deepEqual(villaDos.map(v=>v.id).sort(),Object.keys(registros).sort())
 globalThis.document={createElement(){return {getContext(){return {
  save(){},translate(){},beginPath(){},rect(){},clip(){},restore(){},fillText(){},
- scale(){},rotate(){},fillRect(){},moveTo(){},lineTo(){},bezierCurveTo(){},stroke(){},
+ scale(){},rotate(){},fillRect(){},moveTo(){},lineTo(){},bezierCurveTo(){},quadraticCurveTo(){},stroke(){},
  closePath(){},arc(){},createLinearGradient(){return {addColorStop(){}}}
 }}}}}
 let total=0
@@ -99,7 +99,10 @@ for(const v of villaDos){
      assert.ok(obj.geometry.attributes.position.array.every(Number.isFinite))
      if(obj.name==='Piso de galería'){
       piscinas++
-      assert.ok(Math.hypot(obj.position.x+4101.45,obj.position.z+1249)<.01,id)
+      const [u,v]=id==='villa-lanzerotti-2'
+       ?[-3761.31+.8*Math.cos(-.231)-10.25*Math.sin(-.231),-1031.87-.8*Math.sin(-.231)-10.25*Math.cos(-.231)]
+       :[-4101.45,-1249]
+      assert.ok(Math.hypot(obj.position.x-u,obj.position.z-v)<.01,id)
       assert.ok(obj.material.map.isCanvasTexture&&obj.material.customProgramCacheKey().startsWith('piscina-'),id)
       continue
      }
@@ -112,7 +115,12 @@ for(const v of villaDos){
     }
    }
   }
-  assert.equal(piscinas,detalle&&id==='villa-quintas-bellavista'?1:0,id)
+  assert.equal(piscinas,detalle&&['villa-quintas-bellavista','villa-lanzerotti-2'].includes(id)?1:0,id)
+  if(id==='villa-lanzerotti-2'&&detalle){
+   const claro=cuerpos.find(o=>o.name==='Cristal claro')
+   assert.ok(claro?.material.transparent&&!claro.material.depthWrite&&!claro.castShadow,id)
+   assert.ok(v.perspectivas.some(t=>t.vista==='recepcion')&&v.perspectivas.some(t=>t.vista==='terraza'))
+  }
   assert.ok(detalle?textos>0:!textos,id)
   if(id==='villa-quintas-bellavista'){
    // El cuerpo junto al vaso es bajo. Evitar que vuelva a heredar

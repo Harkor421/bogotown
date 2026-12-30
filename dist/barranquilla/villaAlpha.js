@@ -164,17 +164,62 @@ function pisos(d,b){
     if(d.detalle)b(s*12.509,y+1.579,z,.032,1.191,.047,perfil)
    }
    b(s*12.493,y+1.918,-1.582,.102,.532,1.186,vidrio)
-   for(const x of [2.077,5.216,8.812,11.045]){
-    const w=x>10?1.143:2.194
-    if(d.detalle)b(s*x,y+1.577,-7.614,w,1.427,.143,perfil)
-    b(s*x,y+1.588,-7.695,w-.117,1.315,.057,tono)
-    if(d.detalle)b(s*x,y+1.574,-7.749,.045,1.328,.041,perfil)
-   }
    if(!d.detalle)continue
    b(s*6.269,y+.301,7.689,5.146,.012,.019,0xb7a99a)
    b(s*1.992,y+.286,7.612,3.323,.013,.021,0xa99a8d)
    for(let j=0;j<2;j++)b(s*12.491,y+.322+j*.244,-.887,.044,.018,3.629,0x9f856d)
   }
+ }
+}
+
+// Vista de la cara trasera desde la terraza de Elisa. El lado que
+// mira hacia Luxor reúne las bandejas de los equipos de climatización.
+function fondo(d,b){
+ const muro=0xe4c797,aluminio=0x574b41,opaco=0x2f3c3d,gris=0xd8d0bd
+ b(0,(alzado+H)*.5,-7.608,24.712,H-alzado,.117,muro)
+ b(-2.264,(alzado+H)*.5,-7.827,.467,H-alzado,.571,0xc19e82)
+ b(-2.47,(alzado+H)*.5,-8.112,.112,H-alzado,.079,aluminio)
+ function ventana(x,y,w,h,t,doble=false){
+  b(x,y,-7.718,w,h,.131,t)
+  if(!d.detalle)return
+  b(x,y+h*.5,-7.785,w+.153,.093,.191,gris)
+  b(x,y-h*.5,-7.769,w+.128,.066,.145,aluminio)
+  if(doble)b(x,y,-7.796,.064,h,.065,aluminio)
+ }
+ for(let i=0;i<14;i++){
+  const y=alzado+i*alto
+  const tono=[0x63838a,0x485758,0x67807b,0x8eabad][i%4]
+  // Las galerías de los niveles inferiores son más anchas. En los
+  // superiores se distingue un hueco de dos hojas, sin vuelo.
+  if(i<5){
+   ventana(3.31,y+1.391,2.754,2.21,i%2?0x3f7877:0x56837f,true)
+   b(3.315,y+.859,-7.833,2.754,.094,.115,aluminio)
+   ventana(.359,y+1.557,.857,1.02,tono)
+  }else ventana(1.769,y+1.624,2.033,1.198,tono,true)
+  ventana(6.682,y+1.481,1.154,1.802,opaco)
+  ventana(10.903,y+1.976,.803,.409,opaco,true)
+  ventana(-1.082,y+1.44,1.351,.864,opaco,true)
+  ventana(-3.579,y+1.44,.914,.857,i%3?opaco:tono)
+  ventana(-5.58,y+1.679,.879,1.117,i%2?tono:opaco)
+  ventana(-8.873,y+1.519,.936,1.142,i%3?tono:opaco)
+  if(i%4!==2)ventana(-8.052,y+1.781,.546,.485,opaco)
+  if(i>4)ventana(4.39,y+1.99,.745,.379,opaco,true)
+  // Agrupar la losa bicolor y los perfiles de cada bandeja.
+  d.planta('alpha-bandeja',6.122,y,-7.727,0,1,c=>{
+   c(0,.098,-.503,3.242,.223,1.193,0xd4bb9f)
+   c(0,.461,-1.061,3.218,.579,.144,0xf2dcba)
+   c(0,.594,-1.143,3.221,.116,.056,aluminio)
+   c(0,.241,-1.131,3.241,.095,.065,0x876951)
+   c(0,.818,-1.067,3.255,.084,.099,aluminio)
+   c(0,1.044,-1.067,3.255,.075,.099,aluminio)
+   if(d.detalle)for(const x of [-1.55,-.53,.53,1.55])c(x,.907,-1.082,.05,.341,.073,aluminio)
+  })
+  if(!d.detalle||![1,2,3,5,8,12].includes(i))continue
+  const x=6.071+(i%3-1)*.474
+  b(x,y+.987,-8.152,1.11,.816,.558,gris)
+  d.esfera(x+.126,y+1.009,-8.433,.307,.307,.054,0x66645c)
+  d.esfera(x+.126,y+1.009,-8.487,.224,.224,.039,gris)
+  if(i===2||i===3)b(x,y+1.769,-8.134,1.005,.698,.506,0xd6d6c8)
  }
 }
 
@@ -291,7 +336,7 @@ const [x,z]=punto(5.185,17.124),[u,v]=punto(-.477,6.209)
 export const villaAlpha=[{
  id:'villa-alpha',n:'Edificio Alpha',dir:'Calle 106 #49E-21',
  fuente:'https://www.puntopropiedad.com/inmueble/8cce-8e53-19a9fb9-187564ee025-7eb7',
- alcance:'Acceso, vestíbulo y terraza según fotos · remate y caras restantes estimados',
+ alcance:'Acceso y terraza en la galería de Alpha · cara posterior probable desde Elisa · laterales y remate estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.261,radio:151,
  ocultar:[[X,Z]],alturaJuego:H,pisosJuego:16,
  edificio:{x:X,z:Z,h:H,ancho:24.962,encuadre:.51,nombre:'Edificio Alpha'},
@@ -301,6 +346,7 @@ export const villaAlpha=[{
   acceso(d,b)
   jardines(d,b)
   pisos(d,b)
+  fondo(d,b)
   azotea(d,b)
   d.orientar()
  }
