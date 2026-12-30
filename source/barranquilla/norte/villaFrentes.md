@@ -5,7 +5,7 @@ Se contrastaron las fotografías con la dirección, la orientación de la vía y
 | Destino | Dirección | Huella de juego | Anclaje X, Z | Altura del cuerpo |
 | --- | --- | --- | --- | --- |
 | `villa-antilia` | Calle 102 #50-15 | [751928666](https://www.openstreetmap.org/way/751928666) | −3779,553 y −1383,566 | 37,80 m |
-| `villa-montearagon` | Carrera 49C #100-103 | [751924493](https://www.openstreetmap.org/way/751924493), planta 310-24535 | −3737,798 y −1127,714 | 21,84 m |
+| `villa-montearagon` | Carrera 49C #100-103 | [751892504](https://www.openstreetmap.org/way/751892504) | −3740,3 y −1077 | 21,84 m |
 | `villa-palmagua` | Calle 110 #49E-104 | [1244655645](https://www.openstreetmap.org/way/1244655645), conjunto [707107805](https://www.openstreetmap.org/way/707107805) | −4242,507 y −1561,036 | 12,48 m más tejado |
 
 ## Edificio Antilia
@@ -18,9 +18,21 @@ El anuncio de la esquina indica doce pisos. [ValorTotal](https://valortotal.com.
 
 ## Edificio Montearagón
 
-Una [oferta de venta durante la construcción](https://es.scribd.com/document/71764715/CLASIFICADOSWEB1106) relaciona el nombre con la dirección. [ValorTotal](https://valortotal.com.co/edificio/barranquilla/carrera-49c-100-103) registra siete pisos. La [foto exterior de la galería](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-montearag%C3%B3n) muestra el paño blanco, una columna central de balcones hundidos con barrotes blancos, vanos dobles verdosos a ambos lados y una palma a la derecha. El punto 11.0101029, −74.8341643 cae delante del borde de la planta que mira a la carrera 49C.
+La [oferta durante la construcción](https://es.scribd.com/document/71764715/CLASIFICADOSWEB1106) y la [galería del edificio](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-montearag%C3%B3n) asocian el nombre a la carrera 49C #100-103. La [segunda foto](https://lh5.googleusercontent.com/p/AF1QipPr4f13EzOR_Ca4he7ki5GnQkc_kzU95iO85VLC=w144-h144-k-no-p) muestra el frente blanco, balcones centrales retranqueados con barrotes blancos, ventanas dobles de tono verdoso y una palma a la derecha. Se usó esta foto subida al directorio como referencia del alzado. El encuadre no cubre el acceso ni la azotea. La cantidad de barrotes, el tamaño de las ventanas, el fondo, los laterales y el nivel de acceso son aproximados.
 
-La vista disponible es pequeña y está recortada. El nivel de acceso, las dimensiones de las ventanas, el número de barrotes y los vanos traseros son aproximados. Se conservó el quiebre de la pared posterior de la planta distrital. No se añadió un letrero sin evidencia.
+[ValorTotal en el #100-103](https://valortotal.com.co/edificio/barranquilla/carrera-49c-100-103) registra 23 apartamentos en los pisos 2 al 7 y da unos 40 m a la carrera 48 #100-78. La [ficha del #100-79](https://valortotal.com.co/edificio/barranquilla/carrera-49c-100-79) sitúa Montearagón a 20 m y la carrera 48 #100-78 a 30 m. La separación entre los centros de las plantas permite comprobar el lado de la vía.
+
+| Trayecto | Distancia en el juego | En las fichas |
+| --- | ---: | ---: |
+| Montearagón a [Lanzerotti](villa47.md), planta 751892510 | 40,4 m | 40 m |
+| Montearagón a la planta vecina 751892507 | 21,8 m | 20 m |
+| Planta 751892507 a Lanzerotti | 33,9 m | 30 m |
+
+El [marcador actual de Montearagón](https://www.google.com/maps/search/?api=1&query=Edificio+Montearagon+Barranquilla&query_place_id=ChIJde2NIOYt9I4RX6GTbMUMqEg) dio 36, 45, 79 y 67 m desde (−3710, −1062), (−3738, −1128), (−3698, −1015) y (−3675, −1103). Por mínimos cuadrados cae en torno a (−3739, −1082,9), dentro de 751892504. La planta presenta una cara a la carrera de unos 15,12 m y fondo de 24,9 m, con un estrechamiento por la derecha.
+
+La asignación inicial seguía el punto 11,0101029, −74,8341643 del directorio junto al frente de la [planta 751924493](https://www.openstreetmap.org/way/751924493), adaptada de la planta 310-24535 del Distrito. Ese lado de la carrera tiene las placas pares #101-36 y #101-50. Desde allí hasta Lanzerotti hay 90,7 m. Se retiró la sustitución de esa planta y queda pendiente su identificación. Las medidas de siete pisos y 21,84 m se aplican únicamente a la 751892504.
+
+Se probaron las perspectivas `calle` y `balcones` en Three.js. Sus rayos centrales llegan a la fachada a 23,48 y 15,41 m. Ambos ojos quedan fuera de las construcciones y a 1,25 y 1,90 m del borde de las calzadas. La segunda cámara, desde el separador, aproxima el ángulo de la foto. La palma y el otro árbol se apoyan en sus respectivas cotas de suelo. Falta contrastar su altura y el aspecto de la vegetación en el navegador.
 
 ## Conjunto Trifamiliar Palmagua
 
@@ -30,6 +42,6 @@ La [primera foto de la galería](https://cl.theinformationspot.com/c/barranquill
 
 ## Geometría y comprobación
 
-Los identificadores, vías y plantas proceden de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright), ODbL. La planta 24535 se adaptó de la [capa 310 de Catastro distrital de Barranquilla](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310), CC BY-SA 4.0, según la geometría incluida en el proyecto. Cada destino reemplaza un solo cuerpo del inventario.
+Los identificadores, vías y plantas proceden de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright), ODbL. La antigua planta 24535 se adaptó de la [capa 310 de Catastro distrital de Barranquilla](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310), CC BY-SA 4.0, según la geometría incluida en el proyecto. Cada destino reemplaza un solo cuerpo del inventario.
 
-En la prueba aislada con el relieve y las mallas del juego se verificaron la pertenencia de cada anclaje a su huella, las matrices finitas, la vista frontal y la visibilidad del rótulo de Antilia desde la cámara. Los dos grados de detalle generan 289 y 920 instancias en Antilia, 151 y 334 en Montearagón, 171 y 245 en Palmagua. La fotografía no cubre las caras ocultas ni permite certificar medidas a escala.
+En la prueba aislada con el relieve y las mallas del juego se verificaron la pertenencia de cada anclaje a su huella, las matrices finitas, la vista frontal y la visibilidad del rótulo de Antilia desde la cámara. Los dos grados de detalle generan 289 y 920 instancias en Antilia, 26 y 80 en Montearagón, 171 y 245 en Palmagua. La fotografía no cubre las caras ocultas ni permite certificar medidas a escala.

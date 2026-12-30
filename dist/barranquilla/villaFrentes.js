@@ -1,4 +1,4 @@
-// Villa Santos · OSM y Catastro distrital, planta 310-24535 (CC BY-SA 4.0).
+// Villa Santos · © colaboradores de OpenStreetMap, ODbL.
 // Fuentes, discrepancias y límites de cada alzado en source/barranquilla/norte/villaFrentes.md.
 import {cota} from './terreno.js'
 const {sin,cos,atan2,PI}=Math
@@ -163,59 +163,83 @@ function antilia(d,{caja:b,escalones}){
  parqueInfantil(d,b)
 }
 
+// La cara hacia la carrera 49C tiene 15,12 m y el fondo se estrecha por la derecha.
+const monte=[-3740.3,-1077,2.780472]
+function balconMonte(b,cerca){
+ b(.09,0,11.586,4.544,.245,2.032,hielo)
+ if(cerca)b(.09,-.132,11.568,4.397,.033,1.748,0xb9c6c6)
+ b(.09,1.436,10.703,4.285,2.573,.108,0x69868a)
+ b(.09,1.144,12.482,4.482,.068,.076,marco)
+ b(.09,.251,12.482,4.484,.073,.069,marco)
+ for(const s of [-1,1]){
+  const x=.09+s*4.453
+  b(x,1.568,12.528,2.147,1.571,.122,0x648080)
+  b(x,1.568,12.593,2.04,1.452,.08,0x87abae)
+  b(x,1.558,12.646,.042,1.521,.039,marco)
+  for(const z of [-9.322,-4.939,.49,5.743]){
+   const t=s<0?-7.45:5.87
+   b(t,1.612,z,.132,1.53,1.589,0x657c7f)
+   if(cerca)b(t+s*.071,1.603,z,.056,1.552,.045,marco)
+  }
+  const a=-.79+s*3.09
+  b(a,1.556,-12.428,2.344,1.466,.12,vidrio)
+  if(!cerca)continue
+  b(a,1.556,-12.493,.039,1.472,.046,marco)
+  b(.09+s*1.047,1.448,10.786,.057,2.612,.087,marco)
+  b(x,.785,12.542,2.228,.061,.249,marco)
+  b(x,2.346,12.603,2.197,.04,.091,hielo)
+  b(.09+s*2.071,1.175,11.307,.047,2.053,1.302,0xc7d2d0)
+  b(.09+s*2.194,.689,12.482,.079,.992,.092,marco)
+ }
+ if(!cerca)for(let j=-4;j<=4;j++)b(.09+j*.478,.687,12.482,.042,.96,.044,marco)
+}
+
 function montearagon(d,{caja:b,escalones}){
  const H=21.84,turquesa=0x87abae
- // Siete niveles. La medianera posterior tiene dos fondos según la planta 24535.
- b(-.019,(H+3.6)/2,-.187,15.227,H-3.6,10.461,hielo)
- b(-2.992,(H+3.6)/2,-6.158,9.238,H-3.6,1.476,hielo)
- b(0,1.483,-.441,14.853,5.286,10.426,0xbfcac6)
+ b(-.79,(H+3.6)/2,-.889,13.32,H-3.6,23.113,hielo)
+ b(6.737,(H+3.6)/2,9.127,1.864,H-3.6,3.084,hielo)
+ b(-.79,1.336,-.778,13.193,5.161,23.174,0xbfcac6)
+ b(6.632,1.348,9.365,1.872,5.122,3.462,0xbfcac6)
  for(const s of [-1,1]){
-  b(s*4.934,(H+3.62)/2,5.94,5.432,H-3.62,1.867,hielo)
-  b(s*4.919,2.316,5.548,5.397,3.157,1.722,hielo)
+  b(.09+s*4.879,(H+3.594)/2,11.534,5.363,H-3.594,1.871,hielo)
+  b(.09+s*4.88,1.396,11.456,5.378,4.797,1.723,hielo)
  }
  for(let j=0;j<6;j++){
   const y=3.6+j*3.04
-  b(0,y,6.06,4.53,.245,2.148,hielo)
-  b(0,y+1.436,5.094,4.2,2.572,.108,j%3===1?0x6c979f:vidrio)
-  b(0,y+1.144,7.011,4.469,.068,.076,marco)
-  b(0,y+.251,7.011,4.475,.073,.069,marco)
+  d.planta('montearagon-49c-balcon',0,y,0,0,1,c=>balconMonte(c,d.detalle))
+  if(d.detalle)d.verja(.09,y+.687,12.481,4.196,.891,.037,0,blanco)
+ }
+ b(.095,H-.134,11.611,15.263,.268,2.194,hielo)
+ b(.092,3.682,11.794,15.271,.284,2.653,hielo)
+ b(.09,1.835,10.87,4.417,2.918,.14,vidrio)
+ b(-4.741,1.728,12.352,4.247,2.999,.184,oscuro)
+ b(4.781,1.956,12.356,3.898,1.972,.167,turquesa)
+ b(.09,-.359,11.698,4.435,1.528,1.882,0xc1bbb0)
+ escalones(.09,12.639,3.645,.405,2)
+ d.adoquin(-4.75,12.878,4.465,1.025,0xbdbaaf)
+ if(d.detalle){
+  for(const x of [-2.03,-.824,.09,1.004,2.21])b(x,1.828,10.967,.064,2.857,.078,marco)
+  for(const x of [-.022,.211])b(x,1.839,11.052,.033,.512,.077,metal)
+  for(let i=0;i<23;i++)b(-4.738,.359+i*.124,12.478,4.173,.043,.064,0x636862)
   for(const s of [-1,1]){
-   const x=s*4.702
-   b(x,y+1.568,6.918,2.008,1.578,.123,0x648080)
-   b(x,y+1.568,6.992,1.94,1.503,.085,j%3===0?0x8cabb0:turquesa)
-   b(x,y+1.558,7.047,.044,1.52,.039,marco)
-   b(s*7.618,y+1.612,-2.031,.103,1.533,1.463,vidrio)
-   b(s*3.738,y+1.556,s<0?-6.91:-5.468,2.353,1.466,.111,vidrio)
-   if(!d.detalle)continue
-   b(s*1.047,y+1.448,5.185,.057,2.612,.087,marco)
-   b(x,y+.785,6.979,2.092,.061,.249,marco)
-   b(x,y+2.346,7.011,2.068,.04,.091,hielo)
+   b(4.781+s*.674,1.956,12.469,.064,1.991,.071,marco)
+   b(.09+s*1.451,3.518,11.662,.175,.052,.171,luz)
   }
-  const n=d.detalle?26:9
-  for(let k=1;k<n;k++)b(-2.23+4.46*k/n,y+.687,7.011,.035,.96,.044,marco)
+  b(4.658,-.223,12.852,4.618,.943,.784,0xd6d5cb)
+  for(let i=0;i<14;i++)d.esfera(2.718+i*.297,.342,12.828,.208,.153+.079*sin(i*1.44),.264,
+   i%3===1?0x607435:0x486531)
  }
- b(.012,H-.134,6.009,15.447,.268,2.293,hielo)
- b(0,3.682,6.611,15.624,.284,2.792,hielo)
- b(.01,2.086,4.832,4.417,2.849,.14,vidrio)
- b(-4.683,1.707,6.515,4.477,2.441,.221,oscuro)
- b(4.729,2.041,6.483,3.894,1.822,.167,turquesa)
- b(0,.325,7.46,4.468,.738,5.438,0xc1bbb0)
- escalones(0,10.178,3.645,.694,2)
- d.adoquin(0,13.44,3.682,5.43,0xc7bda9)
- d.adoquin(-4.76,11.54,4.557,9.817,0xbdbaaf)
- d.arbol(5.27,10.847,6.72,'palma')
- d.arbol(-7.17,13.379,5.71,'arbol')
- if(!d.detalle)return
- for(const x of [-2.121,-.914,0,.914,2.121])b(x,2.125,4.947,.064,2.857,.078,marco)
- for(const x of [-.122,.122])b(x,1.949,4.999,.033,.512,.077,metal)
- for(let i=0;i<19;i++)b(-4.682,.59+i*.125,6.661,4.434,.041,.067,0x636862)
- for(const s of [-1,1]){
-  b(4.746+s*.672,2.041,6.592,.064,1.85,.074,marco)
-  b(s*1.451,3.508,6.662,.175,.051,.172,luz)
- }
- b(4.837,.534,11.003,4.33,.549,2.713,0xd6d5cb)
- for(let i=0;i<14;i++)d.esfera(2.951+i*.288,.901,12.142,.224,.145+.079*sin(i*1.44),.26,
-  i%3===1?0x607435:0x486531)
+ d.orientar()
+ d.arbol(...posicion(monte,4.523,12.947),8.673,'palma')
+ d.arbol(...posicion(monte,-8.069,12.441),6.022,'arbol')
+}
+
+function vistasMonte(){
+ return [[1.478,32.721,-.376,55,.62,'calle','Frente de la carrera 49C'],
+  [9.142,21.87,-.608,40.7,.407,'balcones','Balcones y palma']].map(([u,v,inclinacion,campo,encuadre,vista,nombre])=>{
+  const [x,z]=posicion(monte,u,v),[r,s]=posicion(monte,vista==='calle'?0:1.576,12.436)
+  return {vista,nombre,origen:[x,z],ojo:[x,1.65,z],rumbo:atan2(r-x,z-s),inclinacion,campo,encuadre}
+ })
 }
 
 function palmagua(d,{caja:b,piso}){
@@ -300,9 +324,9 @@ export const villaFrentes=[
  frente('antilia','Edificio Antilia','Calle 102 #50-15','edificio/edificio-antilia',
   'Esquina, recepción y zona de juegos · altura estimada',
   [-3779.553,-1383.566,1.142848],-17.75,30.94,9.24,-.224,antilia,12),
- frente('montearagon','Edificio Montearagón','Carrera 49C #100-103','edificio/edificio-montearag%C3%B3n',
+ {...frente('montearagon','Edificio Montearagón','Carrera 49C #100-103','edificio/edificio-montearag%C3%B3n',
   'Balcones y ventanas · acceso estimado',
-  [-3737.798,-1127.714,-.280957],5.42,25.04,6.58,-.315,montearagon,7),
+  monte,1.478,32.721,12.436,-.376,montearagon,7),alturaJuego:21.84,perspectivas:vistasMonte()},
  {...frente('palmagua','Conjunto Trifamiliar Palmagua','Calle 110 #49E-104','edificio-de-apartamentos/palmagua',
    'Portón, balcones y ventanas en arco',
    [-4242.507,-1561.036,-2.014839],-4.46,19.76,4.64,-.21,palmagua,4),
