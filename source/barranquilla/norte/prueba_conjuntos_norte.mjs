@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-huesca':1,'villa-maria-isabel':2,
  'villa-monte-cassino':1,
  'villa-bio-banus':1,
  'villa-castellana-99':1,
@@ -1273,3 +1274,33 @@ console.log('Cinco anexos de Buenavista · 20 vértices de cubierta y referencia
  }
 }
 console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detalle')
+
+{
+ let vertices=0
+ for(const id of ['villa-huesca','villa-maria-isabel']){
+  const q=red.norte.get(id)
+  const d=tallerUrbano(-16,-5,true)
+  q.dibujar(d)
+  const g=d.terminar()
+  for(const b of grupos.get(id)){
+   const m=g.getObjectByName('Planta 49C · '+b.osm)
+   const pos=m.geometry.attributes.position,v=new T.Vector3()
+   assert.ok(pos.array.every(Number.isFinite)&&m.material.vertexColors)
+   const h=b.osm===751899945?12.48:9.36
+   for(let j=0;j<b.huella.length;j+=2){
+    let error=Infinity
+    for(let i=0;i<pos.count;i++){
+     v.fromBufferAttribute(pos,i).add(m.position)
+     if(Math.abs(v.y-m.position.y-h)<.001)error=Math.min(error,Math.hypot(v.x-b.huella[j],v.z-b.huella[j+1]))
+    }
+    assert.ok(error<.001,id+' · vértice de la cubierta '+j)
+    vertices++
+   }
+   const ref=evidencia({id:'osm_-16005_'+b.osm,modelo:id})
+   assert.equal(ref.nivel,'planta')
+   assert.equal(ref.fotos.length,0)
+  }
+ }
+ assert.equal(vertices,24)
+ console.log('49C · dos conjuntos, tres plantas, 24 vértices de cubierta')
+}
