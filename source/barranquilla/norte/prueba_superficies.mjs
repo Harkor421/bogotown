@@ -262,3 +262,23 @@ console.log('Torres distantes · paños por planta y variación nocturna')
   }
  }
 }
+
+// Las juntas deben ocupar la misma fracción de pared a distintas
+// distancias. Se simulan desplazamientos entre la retícula y los píxeles.
+assert.ok(pared.fragmentShader.includes('visibleL.x*=visibleL.y'))
+assert.ok(pared.fragmentShader.includes('mezclaL=vec3(1.53,1.35,1.21)*luzBarro'))
+for(const frecuencia of [3.68,10.8])for(const paso of [.001,.003,.009,.018,.04,.096,.19,.36]){
+ const media=.009*frecuencia
+ const t=Math.max(0,Math.min(1,(paso*frecuencia-.28)/.55))
+ const mezclar=t*t*(3-2*t)
+ let suma=0
+ for(let j=0;j<4096;j++){
+  const local=(j+.5)/4096
+  const metros=Math.min(local,1-local)/frecuencia
+  const cobertura=Math.max(0,Math.min(1,.009/paso,(.0045+.5*paso-metros)/paso))
+  const junta=media*mezclar+cobertura*(1-mezclar)
+  assert.ok(Number.isFinite(junta)&&junta>=0&&junta<=1)
+  suma+=junta
+ }
+ assert.ok(Math.abs(suma/4096-media)<.0001)
+}

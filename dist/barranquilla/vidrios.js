@@ -100,7 +100,7 @@ export function acabadoTransparente(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-5':'frente-urbano-6'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-6':'frente-urbano-7'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -163,7 +163,8 @@ export function acabadoLocal(material,soloVidrio=false){
    vec3 dirF=normalize(frentePos-cameraPosition);
    vec3 pared=normalize(frenteNormal);
    vec2 perfil=vec2(dot(frentePos.xz,vec2(pared.z,-pared.x)),frentePos.y);
-   float escalaF=max(fwidth(perfil.x),fwidth(perfil.y));
+   vec2 pasoPerfil=fwidth(perfil);
+   float escalaF=max(pasoPerfil.x,pasoPerfil.y);
    float ruidoF=semillaFrente(floor(perfil*59.))-.5;
    // Distancias en metros hasta los cuatro bordes del propio paño.
    vec2 tamF=vec2(abs(localNormal.z)*tamCara.x+abs(localNormal.x)*tamCara.z,tamCara.y);
@@ -291,24 +292,34 @@ export function acabadoLocal(material,soloVidrio=false){
      float vetaM=.39*sin(veteado*93.)+.57*cos(veteado*213.)+.41*cos(57.*veteado);
      outgoingLight*=1.+nitido*(.081*vetaM+.063*ruidoF-.27*ranura);
     }else if(frenteClase>1.5){
-     vec2 bal=perfil*vec2(3.68,10.8);
+     // Módulo 27,2 × 9,26 cm con junta de 9 mm. Filtrar cada eje en
+     // metros antes de combinar las dos juntas reduce los destellos
+     // en las hileras al recorrer la calle en diagonal.
+     const vec2 frecuenciaL=vec2(3.68,10.8);
+     vec2 bal=perfil*frecuenciaL;
      bal.x+=.5*mod(floor(bal.y),2.);
-     vec2 costura=abs(fract(bal)-.5);
-     float mezcla=smoothstep(.1,.28,escalaF);
-     float ladrillo=semillaFrente(floor(bal));
      vec2 eF=fract(bal);
-     float junta=smoothstep(.425,.47,costura.y)+smoothstep(.458,.496,costura.x);
-     float filo=(smoothstep(.05,.096,eF.y)-smoothstep(.096,.18,eF.y))
-      -(smoothstep(.74,.9,eF.y)-smoothstep(.9,.97,eF.y));
-     outgoingLight*=1.+filo*.18*(1.-smoothstep(.008,.035,escalaF));
-     // Mortero claro y relieve de la junta horizontal según el sol.
-     float occlusion=1.-smoothstep(.0,.023,min(eF.y,1.-eF.y));
-     vec2 normalJ=sign(eF-.5)*smoothstep(vec2(.431,.365),vec2(.477,.462),costura);
+     vec2 metrosL=min(eF,1.-eF)/frecuenciaL;
+     vec2 pixelL=max(vec2(.0008),pasoPerfil);
+     vec2 cubreL=clamp((.0045+.5*pixelL-metrosL)/pixelL,vec2(0.),vec2(1.));
+     cubreL=min(cubreL,.009/pixelL);
+     vec2 visibleL=1.-smoothstep(vec2(.28),vec2(.83),pixelL*frecuenciaL);
+     visibleL.x*=visibleL.y;
+     vec2 surcosL=mix(.009*frecuenciaL,cubreL,visibleL);
+     float junta=surcosL.y+(1.-surcosL.y)*surcosL.x;
+     float ladrillo=semillaFrente(floor(bal))-.5;
+     float granoL=1.-smoothstep(.006,.021,escalaF);
+     float cantoJ=1.-smoothstep(.009,.044,escalaF);
+     vec2 crestaL=1.-smoothstep(vec2(.0045),vec2(.0125),metrosL);
+     vec2 normalJ=sign(eF-.5)*crestaL;
      float luzJ=dot(normalJ,vec2(dot(qvSol.xz,vec2(pared.z,-pared.x)),qvSol.y));
-     float cantoJ=1.-smoothstep(.008,.049,escalaF);
-     outgoingLight*=1.+(1.-mezcla)*((ladrillo-.5)*.29+min(1.,junta)*.17+ruidoF*.09-.059)
-          +cantoJ*(.168*luzJ*solNorte-.14*occlusion);
-     outgoingLight=mix(outgoingLight,vec3(.43,.385,.31)*(.13+.87*solNorte),min(1.,junta)*cantoJ*.23);
+     float relieveL=.176*luzJ*solNorte*(.22+.78*luzDirectaF);
+     // Variación de cocción entre piezas. El mortero conserva la
+     // iluminación recibida por el paño, incluso bajo un balcón.
+     vec3 barroL=outgoingLight*(1.+ladrillo*visibleL.y*vec3(.205,.316,.367)+ruidoF*.091*granoL);
+     float luzBarro=dot(barroL,vec3(.299,.587,.114));
+     vec3 mezclaL=vec3(1.53,1.35,1.21)*luzBarro;
+     outgoingLight=mix(barroL,mezclaL,junta*.83)*(1.+cantoJ*(relieveL-.126*junta));
     }else{
      // Estuco y juntas sutiles. Atenuar antes de que el detalle sea subpíxel.
      float cerca=1.-smoothstep(.029,.09,escalaF);

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-antares-59':1,'riomar-retranqueo-59':1,'riomar-franja-59':1,'riomar-cubierta-ocre-59':1,'riomar-cinco-pisos-59':1,
  'riomar-alto-prado':1,'riomar-alto-prado-interior':1,'riomar-malbec':1,'riomar-lalique':1,'riomar-diplomat':1,'riomar-portal-santillana':1,'riomar-ladrillo-84-58':1,'villa-cassandra':1,'villa-palma-caoba':1,'villa-marsellesa':1,
  'riomar-playa-blanca':1,'riomar-turin':1,'riomar-gris-84':1,'riomar-cubierta-39':1,'riomar-ala-61':1,'riomar-patio-42':1,'riomar-terraza-115':1,'riomar-palmas-133':1,'riomar-patios-178':1,
  'villa-park-curva':1,'villa-mauray-ladrillo':1,'villa-mauray-cubierta':1,'villa-altos-galeria':1,
@@ -1161,4 +1162,47 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
   }
  }
  console.log('Duville · tres torres, dos piscinas, seis puntos de vista y placa visible')
+}
+
+// La ubicación de la cámara sobre la 59B se conserva en coordenadas
+// de mundo. Se cotejan las columnas de la cubierta de cada predio,
+// incluso en la última huella que rebasa el recorte de la foto.
+{
+ const centros=[
+  ['antares-59',516,596],['retranqueo-59',577,638],['franja-59',624,679],
+  ['cubierta-ocre-59',902,996],['cinco-pisos-59',986,1053]
+ ]
+ const capa=new T.Group()
+ for(const [clave,a,b] of centros){
+  const q=red.norte.get('riomar-'+clave)
+  const [f]=grupos.get(q.id),cols=[]
+  for(let j=0;j<f.huella.length;j+=2){
+   const x=f.huella[j]+1377.589,z=f.huella[j+1]+1299.17
+   cols.push(500+348.879*(Math.atan2(z,x)-1.2991156))
+  }
+  assert.ok(Math.abs(Math.min(...cols)-a)<2&&Math.abs(Math.max(...cols)-b)<2,clave)
+  for(let i=-7;i<=-6;i++){
+   const d=tallerUrbano(i,-5,true)
+   q.dibujar(d)
+   const g=d.terminar()
+   g.name=clave
+   capa.add(g)
+  }
+ }
+ capa.updateMatrixWorld(true)
+ let vistas=0
+ for(const [clave] of centros){
+  const q=red.norte.get('riomar-'+clave)
+  for(const v of q.perspectivas){
+   const [x,h,z]=v.ojo
+   const ojo=new T.Vector3(x,h+cota(...v.origen),z)
+   const dir=new T.Vector3(Math.sin(v.rumbo),-Math.tan(v.inclinacion),-Math.cos(v.rumbo)).normalize()
+   const r=new T.Raycaster(ojo,dir,.04,100)
+   const hit=r.intersectObject(capa,true)[0]
+   assert.ok(hit&&hit.distance>2,clave+' '+v.vista)
+   assert.equal(hit.object.parent.name,clave)
+   vistas++
+  }
+ }
+ assert.equal(vistas,8)
 }

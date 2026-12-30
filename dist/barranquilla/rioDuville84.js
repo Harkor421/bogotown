@@ -18,7 +18,7 @@ const losa=0xddd7c8,blanco=0xf0ede1,sombra=0x737271,metal=0x47474a,
 const lado=[-1,1]
 const punto=([x,z,a],u,v)=>[x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a)]
 
-function taller(d,o){
+export function taller(d,o){
  d.orientar(...o)
  const c=(x,y,z,w,h,f,t,a=0)=>d.caja(x,y,z,w,h,f,a,t)
  function ventana(x,y,z,w,h,t,n=3,s=1,borde=metal){
@@ -403,7 +403,7 @@ function patiosAzules(d){
  d.orientar()
 }
 
-function destino(o,id,n,dir,ancho,h,pisosJuego,alto,dibujar,calle,vistas,alcance){
+export function destino(o,id,n,dir,ancho,h,pisosJuego,alto,dibujar,calle,vistas,alcance){
  const [X,Z]=o,[u,v,i,j,elevacion]=calle,[x,z]=punto(o,u,v),[a,b]=punto(o,i,j)
  return {id:'riomar-'+id,n,dir:dir+' · Riomar',
   x,z,a:atan2(a-x,z-b),elevacion,radio:166,ocultar:[[X,Z]],fuente:foto,alcance,
