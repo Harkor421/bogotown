@@ -102,7 +102,7 @@ export function destinoPlanta(q,id,n,dir,fuente,alcance,calle,mira,alturas){
   dibujar(d){
    d.orientar(q.x,q.z,0)
    d.superficie(0,0,0,id+' · planta',T=>extruir(T,q.p,q.h),q.t)
-   for(let i=0;i<q.p.length;i++)if(i!==q.frentePropio)pared(d,q,i)
+   for(let i=0;i<q.p.length;i++)if(i!==q.frentePropio&&!q.medianeras?.includes(i))pared(d,q,i)
    d.orientar()
   }}
 }

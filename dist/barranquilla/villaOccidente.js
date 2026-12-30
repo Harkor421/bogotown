@@ -155,6 +155,42 @@ function thePoint(d,b){
    for(let i=0;i<=n;i++)b(x+w*(i/n-.5),y+.555,z+.034,.034,.87,.047,aluminio)
   }
  }
+ // Fondo que asoma entre las palmas de la carrera 50. La espina
+ // interrumpe la serie de huecos pequeños. Los balcones son más
+ // cortos que los de la fachada de la calle 96A.
+ b(0,15.854,-10.452,1.694,23.271,1.769,0xe7d5ab)
+ b(0,27.44,-10.442,1.809,.168,1.939,cal)
+ for(const s of [-1,1]){
+  const u=(x,y,z,w,h,f,c)=>b(s*x,y,z,w,h,f,c)
+  u(4.245,15.793,-9.778,6.85,22.657,.562,0xf0e5cd)
+  u(6.918,15.784,-10.382,1.553,22.625,1.106,0xe4d9c3)
+  u(2.801,15.811,-10.368,.338,22.669,1.117,cal)
+  u(7.979,15.788,-10.984,.641,22.632,.231,ladrillo)
+  u(4.286,27.11,-10.085,6.965,.202,2.206,cal)
+  for(let j=0;j<8;j++){
+   const y=y0+j*p
+   const vidrio=(x,h,z,w,l,n)=>{
+    u(x,y+h,z,w+.173,l+.171,.091,oscuro)
+    u(x,y+h,z-.054,w,l,.071,j%4===1?0x748491:0x505e6a)
+    if(!d.detalle)return
+    for(let k=0;k<=n;k++)u(x+w*(k/n-.5),y+h,z-.104,.046,l,.045,aluminio)
+    u(x,y+h-l*.5-.048,z-.066,w+.218,.089,.234,cal)
+   }
+   vidrio(1.632,1.617,-10.092,.777,1.154,1)
+   vidrio(7.007,1.606,-10.972,.95,1.298,2)
+   const balcon=j<7&&j!==0
+   vidrio(4.492,balcon?1.273:1.522,-10.087,2.702,balcon?2.089:1.405,3)
+   u(4.555,y+.085,-10.526,3.251,.195,1.37,arena)
+   if(!balcon)continue
+   u(4.551,y+.364,-11.1,3.315,.415,.148,0xe9ddc7)
+   u(4.553,y+.797,-11.135,3.208,.471,.055,claro)
+   u(4.551,y+1.051,-11.154,3.276,.049,.064,aluminio)
+   if(d.detalle){
+    for(let a=0;a<=3;a++)u(2.986+1.041*a,y+.793,-11.179,.042,.493,.044,aluminio)
+    for(let a=0;a<4;a++)u(2.139,y+.549+.082*a,-10.147,.681,.038,.122,aluminio)
+   }
+  }
+ }
  // El paño principal queda en retranqueo. Los testeros ocupan las esquinas.
  b(0,12.837,-1.244,21.849,28.474,16.741,arena)
  b(.013,15.056,-2.091,10.956,31.088,13.849,gris)
@@ -204,7 +240,6 @@ function thePoint(d,b){
     for(let j=0;j<5;j++)l(12.158,y+.784,-3.88+j*1.01,.041,.58,.046,aluminio)
     for(let j=0;j<6;j++)for(const z of [2.191,-3.921])
      l(z>0?11.701:11.153,y+.63+j*.095,z,.05,.043,.968,aluminio)
-    for(const x of [1.825,5.623])b(s*x,y+1.43,-9.634,1.551,1.324,.074,azulado)
     for(const z of [4.573,.839,-1.378,-2.318])
      l(z>4?11.561:z>0?11.709:11.046,y+1.49,z,.043,1.376,.034,aluminio)
    }
@@ -262,6 +297,7 @@ export const villaOccidente=[
    'https://martinezangulo.com/proyectos/edificio-the-point/',
    'Frente y costado · placa confirmada por el Distrito, altura y acceso estimados',
    [-3071,-1103.2,1.0491],30.6,23.06,-20.327,24.75,.353,7.327,-.328,thePoint),
-   perspectivas:[vueloPoint],
+   perspectivas:[vueloPoint,{vista:'posterior',nombre:'Balcones hacia la carrera 50',origen:[-3071,-1103.2],
+    ojo:[-3099.631,17.948,-1111.583],rumbo:1.7395,inclinacion:.027,campo:57,encuadre:.62}],
    pisosJuego:9}
 ]

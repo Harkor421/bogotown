@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-50-medianera':1,'villa-50-retiro':1,'villa-50-102':1,'villa-50-116':1,'villa-50-hilera':1,'villa-98-anden':1,'villa-50-patio':1,'villa-50-angulo':1,'villa-98-corta':1,
  'riomar-ala-84':1,'riomar-escalones-58':1,'riomar-ocre-59b':1,'riomar-ala-clara-59b':1,'riomar-regines':1,'riomar-karen':1,
  'villa-la-rebeca':1,'villa-fondo-rebeca':1,
  'villa-101c-arena':1,'villa-101c-tres':1,'villa-102-retiro':1,'villa-103-fondo':1,'villa-103-90':1,'villa-103-50':1,'villa-vita-3':1,'riomar-palmarosa-58':1,'riomar-ala-84-58':1,'riomar-58-84-18':1,'riomar-59-junto-angolo':1,'riomar-58-84-62':1,'riomar-58-84-38':1,'riomar-gaitana':1,'riomar-mar-plata':1,
@@ -1774,4 +1775,49 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   assert.equal(a?.object.name,n)
   assert.ok(Math.abs(a.distance-l)<.21,'Vizcaya · profundidad de '+n)
  }
+}
+
+// La misma perspectiva debe mostrar los otros cuatro predios y no solo la casa.
+{
+ const ids=['villa-vecina-74','villa-baskonia','villa-fenix','villa-the-point',
+  'villa-50-medianera','villa-50-retiro','villa-50-102','villa-50-116','villa-50-hilera',
+  'villa-98-anden','villa-50-patio','villa-50-angulo','villa-98-corta','villa-51-cubierta',
+  'villa-96a-terraza','villa-vecina-fenix','villa-forest-hills']
+ const g=new T.Group()
+ for(const id of ids)for(const i of [-13,-12]){
+  const d=tallerUrbano(i,-5,true)
+  red.norte.get(id).dibujar(d)
+  const h=d.terminar()
+  h.name=id
+  g.add(h)
+ }
+ g.updateMatrixWorld(true)
+ function camara(t,aspecto){
+  const cam=new T.PerspectiveCamera(t.campo,aspecto,.03,180)
+  const [x,h,z]=t.ojo
+  cam.position.set(x,cota(...t.origen)+h,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld()
+  return cam
+ }
+ function toca(cam,x,y,id){
+  const r=new T.Raycaster()
+  r.setFromCamera({x,y},cam)
+  const h=r.intersectObject(g,true)[0]
+  assert.equal(h?.object.parent.name,id,'Vista tapada · '+id+' en '+[x,y])
+  assert.ok(h.distance>1.75&&h.distance<120)
+ }
+ const archivo=red.norte.get(ids[0]).perspectivas.find(t=>t.vista==='archivo')
+ const cam=camara(archivo,1000/563)
+ const muestras=[[100,70,1],[310,84,2],[500,156,0],[389,252,0],[507,262,0],[675,260,0],
+  [793,91,3],[844,92,3],[874,119,3],[917,59,3],[838,226,4],[916,307,4],[976,189,4]]
+ for(const [u,v,j] of muestras)toca(cam,u/500-1,1-v/281.5,ids[j])
+ for(const id of ids.slice(4,13)){
+  const q=red.norte.get(id)
+  const inicial={campo:59,origen:[q.x,q.z],ojo:[q.x,1.65,q.z],rumbo:q.a,inclinacion:q.elevacion}
+  for(const t of [inicial,...q.perspectivas])toca(camara(t,16/9),0,0,id)
+ }
+ const t=red.norte.get(ids[3]).perspectivas.find(v=>v.vista==='posterior')
+ toca(camara(t,9/16),0,0,ids[3])
+ console.log('Carrera 50 · cinco predios en la vista de archivo y 19 vistas individuales')
 }
