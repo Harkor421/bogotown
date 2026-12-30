@@ -2,6 +2,8 @@
 // de sus anclajes. Se miden en el modelo de calle, no son datos de catastro.
 // El cambio de celda conserva la misma altura y la silueta de cada plaza.
 export const volumenesNorte={
+ 'ghl-barranquilla':[[42.48,0xfaf6eb,13]],
+ 'ghl-collection':[[43.59,0xe9e7dd,14]],
  'riomar-carmen-adriana':[[15.104,0xdecfb5,5]],
  'riomar-orsomarso':[[15.033,0xe4d4b8,5]],
  'villa-tower19':[[28.919,0xeae8dd,9]],

@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 353 | 476 | 412 |
+| Villa Santos | 829 | 355 | 474 | 410 |
 | Riomar | 358 | 40 | 318 | 168 |
 | Altos De Riomar | 612 | 123 | 489 | 239 |
 | Buenavista | 204 | 197 | 7 | 0 |
-| Total | 2003 | 713 | 1290 | 819 |
+| Total | 2003 | 715 | 1288 | 817 |
 
-335 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+333 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 30 | 128 | 50 | 14 | 109 | 1 | 21 |
+| Villa Santos | 30 | 128 | 65 | 14 | 96 | 1 | 21 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 29 | 41 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 165 | 6 | 0 | 20 | 1 | 0 |
-| Total | 66 | 331 | 110 | 14 | 163 | 8 | 21 |
+| Total | 66 | 331 | 125 | 14 | 150 | 8 | 21 |
 
-507 huellas tienen alguna referencia visual del sitio o del conjunto, con 347 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 206 huellas con modelo.
+522 huellas tienen alguna referencia visual del sitio o del conjunto, con 349 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 193 huellas con modelo.
 
-661 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+663 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -177,7 +177,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-brizza | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-caminos-alcazar | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-casa-98-110 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| villa-castelo | 0 | 0 | 0 | 0 | 26 | 0 | 0 |
+| villa-castelo | 0 | 0 | 7 | 0 | 19 | 0 | 0 |
 | villa-castilla-cubiertas | 0 | 0 | 0 | 0 | 0 | 0 | 9 |
 | villa-castilla-vieja | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 | villa-cheveronni | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -222,13 +222,15 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-recta-ventana | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-rincon-parque | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-santoral | 0 | 0 | 1 | 0 | 43 | 0 | 0 |
+| villa-santoral | 0 | 0 | 7 | 0 | 37 | 0 | 0 |
 | villa-skorpio | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-sofia-98b | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-soho-102 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-stilo-k47 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-sunset-100 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-sunset-view | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-tejas-106 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-tejas-50 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-teresita-marfil | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-teresita-ocre | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-teresita-teja | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

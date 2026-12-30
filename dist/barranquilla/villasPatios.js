@@ -236,7 +236,6 @@ function entradaCastelo(d){
 
 // Dos variantes de las hileras de dúplex. Las fotos muestran el lado interior
 // de los vanos, sin identificar números de casa. Ver villasPatios.md.
-const filaSantoral=new Set([675053652,675053653,675053654,675053655,675053656,675053657])
 const filaCastelo=new Set([676311639,676311638,676311637,676311636])
 
 function entradaSantoral(d,b,w,v){
@@ -284,17 +283,191 @@ function patioCastelo(d,b,w,v){
  b(0,3.826,-v-.142,2.397,.075,.229,blanco)
 }
 
+// En la vista aérea de GHL se distinguen seis traseras de Santoral
+// detrás de la fila con arcos de Castelo. Las medianeras dan el ritmo.
+// Los índices cuentan desde la carrera 50, no son números de casa.
+const vistaPatio=[675053652,675053653,675053654,675053655,675053656,675053657]
+const vistaFrente=[624138783,676311641,676311640,676311639,676311638,676311637,676311636]
+const cal=0xf5f0e5,marfil=0xebe5d9,agua=0x479a9e,azul=0x285861
+const terracotas=[0xc16b4b,0xbf6445,0xb96145,0xc87151,0xbe674a,0xb85e42,0xc76b4b]
+function dosAguas(d,b,w,f,i,s){
+ const ancho=s?[9.57,10.53,10.42,10.33,10.36,9.17][i]:w+.101
+ const h=s?1.627:1.877,l=f+.733
+ const tono=terracotas[s?5-i:i],x=s&&i===0?-.531:0
+ b(x,6.037,0,ancho,.177,l-.087,cal)
+ d.tejado(x,6.121,0,ancho,h,l,tono,true)
+ if(!d.detalle)return
+ // Remate de cumbrera y tapajuntas claros en las uniones visibles.
+ d.viga(x-ancho*.5,6.141+h,0,x+ancho*.5,6.141+h,0,.089,tono)
+ if(s||i===2||i===3||i===4)for(const lado of [-1,1]){
+  const u=x+(s?-1:1)*ancho*.494
+  d.viga(u,6.147,l*.5*lado,u,6.159+h,0,.087,s?marfil:cal)
+ }
+}
+
+function ventanaPatio(d,b,x,y,z,w,h,t){
+ b(x,y,z,w+.147,h+.124,.133,cal)
+ d.cristalClaro(x,y,z+.077,w,h,.061,t)
+ if(!d.detalle)return
+ b(x,y,z+.121,.051,h,.051,metal)
+ b(x,y+h*.243,z+.122,w,.045,.042,metal)
+ b(x,y-h*.5-.048,z+.046,w+.165,.073,.291,marfil)
+}
+
+function dorsoSantoral(d,b,w,v,i){
+ // Segundo nivel por el lado contiguo a Castelo. El primer nivel
+ // queda tras otras cubiertas y conserva la tipología de zona.
+ const vidrio=i%3?0x485459:0x596b70
+ for(const k of [-1,1]){
+  const u=w*(k*.237+(i===2?.032:0))
+  const l=w*(k<0?.202:.255)
+  b(u,4.607,-v-.038,l+.17,1.492,.122,cal)
+  d.cristalClaro(u,4.605,-v-.107,l,1.327,.049,vidrio)
+  if(!d.detalle)continue
+  b(u,4.605,-v-.142,.054,1.335,.046,metal)
+  b(u,3.906,-v-.113,l+.192,.086,.268,marfil)
+  if(k===1)b(u,4.983,-v-.144,l,.048,.043,metal)
+ }
+ b(0,2.951,-v-.039,w,.157,.194,marfil)
+ if(d.detalle){
+  b(0,1.538,-v-.045,w*.364,1.366,.134,vidrio)
+  b(0,1.538,-v-.138,.058,1.368,.054,metal)
+ }
+}
+
+function frenteCastelo(d,b,w,v,i,x,z,a){
+ const mirador=i===2||i===3||i===6
+ const lado=i===3||i===6?-1:1
+ const u=lado*w*(mirador?.231:.124),fondo=mirador?1.145:.762
+ const l=mirador?3.245:2.311,ala=-lado*w*.213
+ const t=i===3?0x7bb9b2:agua
+ // En la imagen cada grupo de ventanas comparte un alero con la casa
+ // vecina. El color fuerte se concentra en los tres miradores altos.
+ b(ala,1.231,v+.025,w*.453,2.57,.211,0x776e62)
+ b(ala,1.159,v+.123,w*.427,2.374,.097,i===1?0xc5c1b5:0xaaa396)
+ b(ala,2.631,v+.365,w*.477,.253,1.043,cal)
+ b(u,1.308,v+.032,1.363,2.588,.145,sombra)
+ b(u,1.294,v+.115,1.076,2.479,.086,madera)
+ for(const k of [-1,1]){
+  const j=u+k*(l*.5-.126)
+  b(j,1.361,v+fondo-.185,.258,2.879,.354,cal)
+  b(j,.28,v+fondo-.185,.316,.796,.41,marfil)
+ }
+ d.dintel(u,2.472,v+fondo-.186,l-.496,.771,.352,0,cal)
+ b(u,2.897,v+fondo*.47,l+.193,.185,fondo+.146,cal)
+ ventanaPatio(d,b,ala,4.551,v+.057,w*.232,1.317,mirador?0x8eabad:0x5c7277)
+ if(mirador){
+  b(u,4.462,v+.337,l,2.969,.756,t)
+  d.ventanaArco(u,4.534,v+.749,l-.337,2.514,.103,cal)
+  d.ventanaArco(u,4.491,v+.826,l-.546,2.372,.098,azul)
+  b(u,3.306,v+.901,l-.127,.583,.155,t)
+  b(u,3.641,v+.93,l-.101,.099,.176,cal)
+  // El frontón es perpendicular a la cumbrera de la hilera.
+  for(const k of [-1,1]){
+   const j=u+k*(l*.5-.124)
+   b(j,4.526,v+.827,.215,3.037,.317,cal)
+   d.viga(u,6.573,v+1.041,u+k*(l*.5+.196),5.973,v+1.041,.137,cal)
+  }
+  d.orientar(x,z,a+PI*.5)
+  d.tejado(-v-.053,5.97,u,2.12,.689,l+.423,terracotas[i],true)
+  d.orientar(x,z,a)
+  if(d.detalle){
+   for(const k of [-1,1])b(u+k*.468,4.557,v+.901,.059,2.019,.057,metal)
+   b(u,4.832,v+.902,l-.561,.061,.066,metal)
+  }
+ }else{
+  // Cuerpos blancos de menor vuelo, con un hueco estrecho junto al paño ancho.
+  b(u,4.435,v+.315,l,2.877,.792,cal)
+  ventanaPatio(d,b,u,4.588,v+.714,.831,1.472,0x44575e)
+  d.tejado(u,2.967,v+.527,l+.388,.491,1.422,terracotas[i])
+  d.tejado(u,5.854,v+.414,l+.398,.532,1.552,terracotas[i])
+ }
+ if(!d.detalle)return
+ for(let j=1;j<=4;j++)b(ala,j*.479,v+.181,w*.421,.027,.028,gris)
+ b(u,1.129,v+.173,.076,.235,.048,0xb29455)
+ b(u,.057,v+.511,1.951,.209,1.145,marfil)
+ b(ala,3.154,v+.192,w*.468,.094,.487,cal)
+ // Setos interrumpidos junto al paso de ingreso.
+ const borde=lado*(w*.5-.752)
+ b(borde,.041,v+.529,1.236,.573,.981,marfil)
+ for(const k of [-1,0,1])d.esfera(borde+k*.401,.536,v+.525,.309,.383,.358,k?0x476333:0x628337)
+}
+
+// Dos tramos del jardín longitudinal de Castelo. El hueco central
+// coincide con el primer paso transversal entre las dos calzadas.
+function jardinCastelo(d){
+ const b=base(d,-4107.5,-1566.7,1.129)
+ for(const u of [-21,-10,8,19,27,35])d.arbol(u,.188,4.895+.966*cos(u),u===-10||u===27?'palma':'almendro')
+ if(!d.detalle)return
+ for(const [x,w] of [[-13.6,19.36],[20,32.43]]){
+  b(x,-.118,.034,w,.414,2.437,marfil)
+  b(x,.098,.034,w-.22,.078,2.228,0x667841)
+  const n=Math.ceil(w*.62)
+  for(let i=0;i<n;i++){
+   const u=x+((i+.5)/n-.5)*w
+   d.esfera(u,.374,.577*cos(i*4.21),.853,.548+.161*cos(i),.641,i%3?0x426636:0x688440)
+   if(i%3!==2)d.mata(u,.201,-.362,1.042+.31*cos(i*1.71),i*1.752,0x52813e)
+  }
+ }
+}
+
+function piscinaSantoral(d){
+ if(!d.detalle)return
+ // Los seis vértices coinciden con la silueta de suelos.bin 624138769.
+ // La losa se dibuja sobre el mismo vaso y solo a corta distancia.
+ const b=base(d,-4170.65,-1617.65,-.459)
+ b(0,-.048,.243,14.839,.388,9.827,0xd8c9b3)
+ d.losa(0,.152,.243,14.82,9.81,(g,W,H)=>{
+  g.scale(W/14.82,H/9.81);g.translate(7.41,4.662)
+  g.fillStyle='#e3d7c6';g.fillRect(-7.41,-4.662,14.82,9.81)
+  g.strokeStyle='#cdbaa7';g.lineWidth=.013
+  for(let i=-12;i<=12;i++){
+   g.beginPath();g.moveTo(.625*i,-4.67);g.lineTo(.625*i,5.17);g.stroke()
+   g.beginPath();g.moveTo(-7.42,.625*i);g.lineTo(7.42,.625*i);g.stroke()
+  }
+  g.beginPath()
+  const p=[[6.24,.32],[4.64,-3.13],[-.15,-1.99],[-3.99,-2.55],[-5.57,1.25],[.94,4.05]]
+  for(const [i,[x,z]] of p.entries()){
+   if(i)g.lineTo(x,z)
+   else g.moveTo(x,z)
+  }
+  g.closePath();g.lineJoin='round'
+  g.strokeStyle='#faf6e9';g.lineWidth=.847;g.stroke()
+  g.strokeStyle='#82ccde';g.lineWidth=.184;g.stroke()
+  g.clip()
+  const agua=g.createLinearGradient(-4.4,-2,3.24,3.57)
+  agua.addColorStop(0,'#187dbe');agua.addColorStop(.49,'#28adc9');agua.addColorStop(1,'#216fa7')
+  g.fillStyle=agua;g.fillRect(-7,-4.21,14,9)
+ },true)
+ for(const [x,z,h] of [[-8.341,-2.646,6.72],[-7.89,2.869,5.39],[3.068,-5.701,6.12]]){
+  d.arbol(x,z,h,'palma')
+  for(let i=-2;i<=2;i++)d.mata(x+i*.412,.018,z,1.192-.041*i,i*.987,0x597637)
+ }
+}
+
 function casa(d,[x,z,a,w,f,p,id],s){
+ const i=s?vistaPatio.indexOf(id):vistaFrente.indexOf(id)
+ const arco=!s&&i>=0
+ if(arco){
+  // Retraer la pared respecto a la huella de cubierta para que los
+  // salientes no invadan la calzada interior ni el paso transversal.
+  const retiro=[1.947,1.783,1.095,.61,.59,1.103,1.857][i]
+  x-=Math.sin(a)*retiro*.5;z-=cos(a)*retiro*.5
+  f-=retiro
+ }
  const b=base(d,x,z,a)
  if(!p)return garita(d,b,w,f,s)
  const v=f*.5,alto=3*p,tercero=p===3
- const t=tercero?blanco:s?(id%4===1?0xe8deca:crema):(id%3===2?0xf3e9d9:0xefe6d9)
+ const t=i>=0?cal:tercero?blanco:s?(id%4===1?0xe8deca:crema):(id%3===2?0xf3e9d9:0xefe6d9)
  const faldon=s?(id%4?teja:0xa35539):(id%3?barro:0xa04b35)
  // Los testeros que dan a la 50 quedan muy expuestos en la vista de llegada.
  const calle=[675053652,676321485,676321490,624138783,676311798].includes(id)
  b(0,alto*.5-1,0,w,alto+2,f,t)
- d.tejado(0,alto+.158,0,w+.683,p===1?1.438:1.011,f+.79,faldon)
- b(0,alto+.051,0,w+.58,.241,f+.674)
+ if(i>=0)dosAguas(d,b,w,f,i,s)
+ else{
+  d.tejado(0,alto+.158,0,w+.683,p===1?1.438:1.011,f+.79,faldon)
+  b(0,alto+.051,0,w+.58,.241,f+.674)
+ }
  if(p===1){
   // Volumen bajo junto al ramal trasero.
   for(const j of [-1,0,1]){
@@ -304,29 +477,34 @@ function casa(d,[x,z,a,w,f,p,id],s){
   return
  }
  const aparca=-w*.201,portal=w*.203,alero=tercero?2.727:2.611
- const entrada=filaSantoral.has(id),patio=filaCastelo.has(id)
+ const entrada=s&&i>=0,patio=filaCastelo.has(id)
+ if(entrada)dorsoSantoral(d,b,w,v,i)
  const colorGaraje=tercero?sombra:s?0xf1efdf:0xd7d4cd
  // La crujía sobre el garaje alterna un balcón y un mirador.
- b(aparca,1.257,v,w*.5,2.526,.181,colorGaraje)
- if(!tercero){
-  b(aparca,4.46,v,w*.563,2.986,1.345,s?arena:0xc08263)
-  d.ventanaArco(aparca,4.622,v+.686,w*.292,1.649,.128,vidrio)
-  if(entrada)entradaSantoral(d,b,w,v)
-  else d.ventanaArco(portal,1.327,v,w*.198,2.602,.129,sombra)
+ if(arco){
+  frenteCastelo(d,b,w,v,i,x,z,a)
   if(patio)patioCastelo(d,b,w,v)
-  b(portal,4.58,v,w*.181,1.579,.116,vidrio)
  }else{
-  b(aparca,4.55,v,w*.582,3.04,1.09,s?ladrillo:0xd69768)
-  d.ventanaArco(aparca,4.52,v+.559,w*.296,1.525,.113,vidrio)
-  b(portal,1.173,v,w*.141,2.35,.158,madera)
-  b(portal,4.512,v,w*.184,1.389,.135,vidrio)
-  b(aparca,6.089,v+.415,w*.55,.222,1.16)
-  b(aparca,7.288,v,w*.388,2.208,.121,vidrio)
-  b(portal,7.461,v,.84,.821,.103,vidrio)
+  b(aparca,1.257,v,w*.5,2.526,.181,colorGaraje)
+  if(!tercero){
+   b(aparca,4.46,v,w*.563,2.986,1.345,s?arena:0xc08263)
+   d.ventanaArco(aparca,4.622,v+.686,w*.292,1.649,.128,vidrio)
+   if(entrada)entradaSantoral(d,b,w,v)
+   else d.ventanaArco(portal,1.327,v,w*.198,2.602,.129,sombra)
+   b(portal,4.58,v,w*.181,1.579,.116,vidrio)
+  }else{
+   b(aparca,4.55,v,w*.582,3.04,1.09,s?ladrillo:0xd69768)
+   d.ventanaArco(aparca,4.52,v+.559,w*.296,1.525,.113,vidrio)
+   b(portal,1.173,v,w*.141,2.35,.158,madera)
+   b(portal,4.512,v,w*.184,1.389,.135,vidrio)
+   b(aparca,6.089,v+.415,w*.55,.222,1.16)
+   b(aparca,7.288,v,w*.388,2.208,.121,vidrio)
+   b(portal,7.461,v,.84,.821,.103,vidrio)
+  }
+  // Dintel, zócalo de balcón y pórtico. Los elementos finos solo se
+  // generan para las celdas próximas al jugador.
+  b(aparca,alero,v+.486,w*.565,.281,1.156)
  }
- // Dintel, zócalo de balcón y pórtico. Los elementos finos solo se
- // generan para las celdas próximas al jugador.
- b(aparca,alero,v+.486,w*.565,.281,1.156)
  if(calle){
   for(const k of [-1,1])for(let j=0;j<p;j++){
    const u=k*w*.5,h=1.536+j*3
@@ -351,8 +529,9 @@ function casa(d,[x,z,a,w,f,p,id],s){
   }
  }
  if(!d.detalle)return
- if(!patio)for(let j=0;j<p;j++)
+ if(!patio&&!entrada)for(let j=0;j<p;j++)
   b(0,1.491+j*3,-v,w*.284,1.337,.126,vidrio)
+ if(arco)return
  const vuelo=tercero?.638:.763
  for(const j of [-1,0,1])
   b(aparca+j*.078*w,4.527,v+vuelo,.038,1.384,.049,metal)
@@ -400,13 +579,22 @@ function destino(s){
   dir:s?'Carrera 50 #107-110':'Carrera 50 #107-40',
   residenciaPropia:s?666393505:1159069170,
   x:s?-4172.06:-4126.71,z:s?-1545.75:-1524.27,a:s?.841:.768,
-  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa en fotografías de la 50 · hileras interiores estimadas':'Referencia del sector',
+  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50 · seis traseras y piscina en vista aérea':'Arcos y cubiertas en vista aérea · portería estimada',
   fuente:s?'https://www.waze.com/es-419/live-map/directions/villas-de-santoral-carrera-50-107-110-barranquilla?to=place.w.186908782.1868825677.12318533':
-   'https://aptologia.com/inmueble/800000302440',
+   'https://co.linkedin.com/company/ghl-collection-hotel-barranquilla',
+  perspectivas:s?[
+   {vista:'piscina',nombre:'Piscina y jardines',origen:[-4170.65,-1617.65],
+    ojo:[-4159.9,12.43,-1609.8],rumbo:-.925,inclinacion:.653,campo:57},
+   {vista:'cubiertas',nombre:'Las dos hileras',origen:[-4140,-1576.9],
+    ojo:[-4061.5,31.38,-1545.7],rumbo:-1.07,inclinacion:.393,campo:49}
+  ]:[
+   {vista:'arcos',nombre:'Miradores de arco',origen:[-4118.1,-1580.1],
+    ojo:[-4101.4,4.693,-1571.3],rumbo:-1.036,inclinacion:.054,campo:65}
+  ],
   ocultar:piezas.map(([x,z])=>[x,z]),
   dibujar(d){
-   if(s)portadaSantoral(d)
-   else entradaCastelo(d)
+   if(s){portadaSantoral(d);piscinaSantoral(d)}
+   else{entradaCastelo(d);jardinCastelo(d)}
    for(const p of piezas)casa(d,p,s)
    d.orientar()
   }

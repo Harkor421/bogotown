@@ -69,7 +69,8 @@ console.log('Fichas de modelos',Object.keys(modelos).length,'· Pasajes, filtros
 const garita=evidencia({id:'osm_-17007_675053156',modelo:'villa-santoral'})
 assert.equal(garita.nivel,'detalle')
 assert.ok(admite({ref:garita},'fotos'))
-assert.equal(evidencia({id:'osm_-17007_675053652',modelo:'villa-santoral'}).nivel,'sector')
+assert.equal(evidencia({id:'osm_-17007_675053652',modelo:'villa-santoral'}).nivel,'detalle')
+assert.equal(evidencia({id:'osm_-17007_676312371',modelo:'villa-santoral'}).nivel,'sector')
 assert.ok(evidencia({id:'osm_-7006_675205030',modelo:'riomar-edificio-85'}).nota.includes('confirmar'))
 
 for(const osm of [1144259967,751625231,751625242,516502249,696644101,696644102,696644103]){
@@ -79,4 +80,14 @@ for(const osm of [1144259967,751625231,751625242,516502249,696644101,696644102,6
  assert.ok(admite(q,'revision')&&admite(q,'planta')&&admite(q,'sinFoto'))
  assert.ok(!admite(q,'fotos'))
  if(osm>=696644101&&osm<=696644103)assert.ok(q.ref.nombre.includes('por confirmar'))
+}
+
+for(const [modelo,ids] of [['villa-santoral',[675053652,675053653,675053654,675053655,675053656,675053657]],
+ ['villa-castelo',[624138783,676311636,676311637,676311638,676311639,676311640,676311641]]]){
+ assert.equal(modelos[modelo].nivel,'sector')
+ for(const id of ids){
+  const ref=evidencia({modelo,id:'osm_'+(modelo==='villa-santoral'?'-17007_':'-16007_')+id})
+  assert.equal(ref.nivel,'detalle')
+  assert.ok(ref.fotos.some(([,url])=>url.includes('ghl_collection_hotel_barranquilla_cover')))
+ }
 }

@@ -33,6 +33,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-tejas-106':1,'villa-tejas-50':1,
  'buena-santillana-piscina':1,
  'riomar-carmen-adriana':1,'riomar-orsomarso':1,
  'villa-tower19':1,'villa-106-balcon':1,'villa-106-ventanales':1,'villa-106-vitrina':1,
