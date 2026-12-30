@@ -658,13 +658,62 @@ function recepcionALB(d,b,rotulo){
 
 // Lanzerotti 2. Las dos caras de la planta no comparten el eje de la
 // calle. Se giran por separado sobre los dos tramos de la huella de OSM.
+// Dos ángulos del apartamento bajo que da al 100-78. Los retornos
+// laterales hacia el fondo, el otro cuerpo y la repetición se estiman.
+function lateral102(d,b,ladrillo){
+ const junta=0xd39b7b,negro=0x272b33,acero=0xbec0bc
+ for(let i=0;i<10;i++){
+  const y=4.259+3.142*i
+  d.planta('lanzerotti-2-lateral',3.547,y,-7.312,Math.PI/2,1,m=>{
+   const c=(x,y,z,w,h,f,t)=>m(-x,y,z,w,h,f,t)
+   c(0,.059,.755,4.581,.198,1.592,ladrillo)
+   c(0,.177,.822,4.241,.055,1.51,0xcfc0b6)
+   c(0,2.941,.771,4.482,.209,1.543,marfil)
+   for(const k of [-1,1])c(k*2.19,1.53,.746,.227,3.033,1.551,ladrillo)
+   c(0,1.444,.023,3.256,2.542,.136,marino)
+   c(.865,1.457,.103,.046,2.48,.048,acero)
+   c(0,.184,1.461,4.247,.27,.192,ladrillo)
+   c(.012,1.202,1.462,4.311,.054,.06,acero)
+   c(0,2.836,1.458,4.206,.223,.159,ladrillo)
+   c(1.637,.764,1.457,.074,.91,.059,acero)
+   for(const t of [.49,.731,.974])c(1.868,t,1.453,.441,.031,.043,negro)
+   c(-4.274,1.569,.041,1.553,1.456,.103,cristal)
+   c(-8.534,1.761,.047,1.344,1.417,.106,marino)
+   if(!d.detalle)return
+   c(-4.284,1.563,.104,.048,1.494,.052,acero)
+   c(-4.284,.873,.114,1.631,.055,.169,acero)
+   for(let j=0;j<21;j++)c(-1.985+j*.194,2.837,1.545,.013,.211,.032,junta)
+   for(let j=0;j<24;j++)c(2.066,.319+j*.104,.807,.023,.009,1.425,junta)
+   c(-.374,.744,1.478,.023,.913,.029,acero)
+   c(-.356,1.378,.129,.053,2.363,.074,negro)
+  })
+  d.cristalClaro(5.012,y+.76,-7.529,3.706,.894,.051,0x98aab2,Math.PI/2)
+ }
+ // Divisoria junto a la bajada del garaje y banda de precaución.
+ b(8.024,1.176,-6.892,.22,4.389,18.085,blanco)
+ b(8.032,3.917,-6.91,.233,1.115,18.026,0xaf9283)
+ b(8.025,4.492,-6.925,.266,.092,18.062,0xc2aa97)
+ for(const [y,h,c] of [[1.764,.194,0xe4ac31],[1.762,.084,negro]])
+  b(7.897-(c===negro?.016:0),y,-6.874,.024,h,18.024,c)
+ b(7.937,1.838,2.111,.328,3.012,.236,marfil)
+ b(5.807,3.297,2.112,4.396,.174,.141,metal)
+ b(7.005,3.079,2.104,.391,.323,.441,gris)
+ d.adoquin(5.767,-3.151,4.154,16.379,0xb3ada2)
+ if(!d.detalle)return
+ for(let j=0;j<8;j++)b(5.835,.534+j*.321,-11.46,4.083,.326,.113,j%2?gris:metal)
+ for(let j=0;j<6;j++)b(5.817,.871+j*.372,2.107,4.164,.058,.072,antracita)
+ for(const u of [3.741,5.81,7.861])b(u,1.997,2.107,.064,2.507,.063,metal)
+ for(let j=0;j<14;j++)b(7.899,3.908,-9.594+.379*j,.048,1.059,.022,0xb59e8c)
+}
+
 function lanzerotti(d){
  const x=-3761.31,z=-1031.87,a=-.231
- const ladrillo=0xb5694c,barro=0xa85e43,aluminio=0x83979e
+ const ladrillo=0xb5694c,barro=0xa85e43
  const {b,rotulo,ventana,gradas,seto}=base(d,x,z,a)
- b(1,17.07,-14.12,8.17,37.21,21.42,barro)
- b(1,5.35,-12.08,7.1,14.5,17.8,antracita)
- b(.64,8.175,-1.55,6.063,8.85,3.18,antracita)
+ b(1,17.07,-14.376,8.17,37.21,20.908,barro)
+ b(1,5.35,-12.481,7.1,14.5,16.998,antracita)
+ b(.64,4.086,-1.55,6.063,.663,3.18,antracita)
+ b(.66,19.877,-1.711,1.842,31.18,3.113,antracita)
  recepcionALB(d,b,rotulo)
  b(.63,4.19,1.54,7,.84,1.8,gris)
  rotulo(.63,4.17,2.462,6.39,'LANZEROTTI 2','#393733')
@@ -674,7 +723,10 @@ function lanzerotti(d){
  for(const s of [-1,1]){
   const u=s<0?-2.65:4.55,v=s<0?-.77:-1.05
   const {b,ventana}=base(d,x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v,a+(s<0?.191:-.12))
-  b(0,20.1,-12.68,7.08,31.44,23.32,ladrillo)
+  b(0,20.1,-13.92,7.08,31.44,20.84,ladrillo)
+  b(0,21.68,-2.26,7.08,28.28,2.496,ladrillo)
+  // Reserva media alcoba en la planta de la fotografía.
+  b(s*1.783,5.955,-2.261,3.521,3.187,2.494,ladrillo)
   b(0,1.21,-15.08,7.08,6.34,18.52,ladrillo)
   b(s*2.56,1.21,-3.43,1.96,6.34,4.82,ladrillo)
   // Los pies de las dos alas están a cotas diferentes en la pendiente.
@@ -682,36 +734,49 @@ function lanzerotti(d){
   const desnivel=cota(x+cos(a)*u+sin(a)*v,z-sin(a)*u+cos(a)*v)-cota(x,z)
   b(0,35.982-desnivel,-12.03,7.46,.46,24.2,marfil)
   b(0,36.76,-.37,7.13,1.1,.11,azul)
-  b(s*2.21,20.48,-.58,2.66,30.5,1.13,barro)
-  b(-s*3.3,20.12,-.57,.36,31.03,1.11,ladrillo)
-  // Balcón junto al vano de la alcoba. El último par de niveles aloja
-  // las unidades dúplex y tiene retornos adicionales en las caras cortas.
-  for(let i=0;i<8;i++){
-   const y=11.82+3*i
-   ventana(-s*1.25,y+1.26,-.98,3.48,2.36,i%4?cristal:marino,3)
+  b(s*2.21,20.138,-.58,2.66,31.31,1.13,barro)
+  b(-s*3.3,20.12,-1.533,.36,31.03,3.22,ladrillo)
+  // El 100-102 registra apartamentos desde el piso 2. La vista
+  // hacia la 48 muestra vidrio continuo, pasamanos y ladrillo a sardinel.
+  if(s===1)lateral102(d,b,ladrillo)
+  for(let i=0;i<10;i++){
+   const y=4.259+3.142*i
+   if(i)ventana(-s*1.263,y+1.326,-.984,3.454,2.439,i%4?cristal:marino,3)
+   else{
+    b(-s*1.617,5.811,-3.463,3.081,2.852,.141,marfil)
+    b(-s*1.617,4.36,-2.16,3.081,.126,2.528,marfil)
+    b(-s*1.617,7.258,-2.16,3.081,.143,2.528,blanco)
+    b(-s*.091,5.814,-2.24,.214,2.931,2.529,marfil)
+    b(-s*2.823,5.751,-1.019,.561,2.637,.145,antracita)
+    b(-s*2.819,5.748,-1.104,.596,2.644,.064,blanco)
+    b(-s*.092,5.771,-1.042,.231,2.729,.112,blanco)
+   }
    ventana(s*2.24,y+1.57,.009,1.74,1.6,cristal)
-   b(-s*1.18,y,-.43,4.22,.24,1.42,marfil)
-   b(-s*1.18,y+.64,.229,4.07,.97,.061,0x73989e)
-   b(s*3.52,y+1.57,-5.62,.1,1.52,2.56,marino)
+   d.planta('lanzerotti-2-48',-s*1.139,y,0,0,1,c=>{
+    c(0,.012,-.262,4.182,.219,1.616,barro)
+    c(0,.136,-.279,4.119,.069,1.518,0xd6cbbb)
+    c(0,2.967,-.261,4.136,.208,1.628,marfil)
+    c(0,.192,.413,4.105,.253,.193,ladrillo)
+    c(0,2.851,.397,4.136,.224,.194,ladrillo)
+    c(0,1.215,.419,4.116,.055,.074,metal)
+    for(const j of [-1,1]){
+     c(j*1.985,1.514,-.269,.189,2.987,1.554,ladrillo)
+     if(!d.detalle)continue
+     c(j*.713,.764,.419,.022,.881,.023,metal)
+     for(let v=0;v<26;v++)c(j*1.889,.229+v*.101,-.278,.032,.009,1.509,0xcf9573)
+    }
+    if(!d.detalle)return
+    for(let j=-9;j<10;j++)for(const h of [.218,2.842])
+     c(j*.198,h,.506,.014,.207,.019,0xd3a178)
+   })
+   d.cristalClaro(-s*1.137,y+.748,.414,3.968,.882,.043,0x97acb6)
+   if(s<0)b(-3.52,y+1.57,-5.62,.1,1.52,2.56,marino)
    b(s*3.52,y+1.57,-17.6,.1,1.73,2.15,cristal)
    if(!d.detalle)continue
-   b(-s*1.17,y+1.146,.26,4.14,.057,.068,metal)
-   for(const k of [-1.49,.015,1.49])b(-s*1.17+k,y+.62,.256,.047,1.055,.056,metal)
-   for(const p of [-9.12,-12.32,-21])b(s*3.52,y+1.36,p,.1,1.48,1.17,cristal)
+   for(const p of s<0?[-9.12,-12.32,-21]:[-3.21,-21])b(s*3.52,y+1.36,p,.1,1.48,1.17,cristal)
    for(const p of [-1.83,1.45])b(p,y+1.52,-24.33,1.96,1.71,.11,marino)
    b(s*3.55,y+.08,-12.42,.08,.068,23.8,0x8f4e39)
    b(2.2*s,y+.08,.04,2.58,.063,.042,0x8f4e39)
-   if(i>=6){
-    b(s*3.86,y,-4.72,.86,.23,4.46,marfil)
-    b(s*4.23,y+.63,-4.72,.065,1.03,4.41,0x70989a)
-   }
-  }
-  for(let j=0;j<2;j++){
-   const y=6.99+j*2.9
-   b(0,y,-.184,6.28,2.13,.22,antracita)
-   if(d.detalle)for(let i=0;i<9;i++)
-    b(0,y-.9+i*.222,-.051,6.34,.072,.108,aluminio)
-   b(0,y-1.27,-.43,7.13,.28,1.51,marfil)
   }
   b(s*2.18,1.98,-.11,2.51,4.43,.16,cristal)
   b(s*3.17,2.02,.06,.63,4.51,.7,ladrillo)
@@ -737,12 +802,16 @@ export const villaDos=[
  {...ficha('lanzerotti-2','Lanzerotti 2','Carrera 48 #100-102',
   'https://www.metrocuadrado.com/m2-content/microsites/proyectos/temp/lanzeroty2/img/listGallery/plantaph.jpg',
   [-3753,-1015,-.283],[-3760,-1033],[[-3756.1,-1044.1]],lanzerotti),
-  alcance:'Vestíbulo y piscina según el proyecto de ALB · fachada estimada',
+  alcance:'Balcones hacia la carrera 48 y la rampa. Vestíbulo y piscina según proyecto de ALB.',
   perspectivas:[
    {vista:'terraza',nombre:'Piscina · proyecto ALB',origen:[-3761.31,-1031.87],
     ojo:[-3763.28,37.9,-1038.42],rumbo:1.043,inclinacion:.203},
    {vista:'recepcion',nombre:'Vestíbulo · proyecto ALB',origen:[-3761.31,-1031.87],
-    ojo:[-3762.738,2.001,-1031.419],rumbo:.711,inclinacion:.035,campo:77}
+    ojo:[-3762.738,2.001,-1031.419],rumbo:.711,inclinacion:.035,campo:77},
+   {vista:'alcoba',nombre:'Balcón hacia Alameda Towers',origen:[-3756.64046,-1031.85038],
+    ojo:[-3757.736,6.06,-1034.181],rumbo:3.116,inclinacion:.04,campo:59.21,encuadre:.613},
+   {vista:'lateral',nombre:'Balcón sobre el garaje',origen:[-3756.64046,-1031.85038],
+    ojo:[-3749.877,5.926,-1038.775],rumbo:2.481,inclinacion:.182,campo:84.33,encuadre:.788}
   ]},
  ficha('soho-102','Soho 102','Calle 102 #49E-89',
   'https://cdn2.infocasas.com.uy/repo/img/698b61d41f14b_infocdn__142b4e42-da18-41fc-b7cd-fb6c3a87b947.jpeg',

@@ -240,6 +240,138 @@ function cercaAlameda(d){
  d.tronco(8.655,nivel(8.655,1.363)+3.681,1.363,.129,.102,7.617,0x8e8674)
  d.orientar()
 }
+// Torre oriental, detrás de la tapia de la carrera 48. Se ven cinco
+// líneas de balcones en la foto tomada desde Lanzerotti 2. Los pisos
+// superiores prolongan ese ritmo, sin atribuirles ventanas concretas.
+function traseraTowers(d,c){
+ const ladrillo=0xb15e46,hueso=0xefe6db
+ for(let i=0;i<15;i++){
+  const y=4.7+3*i
+  d.planta('alameda-towers-patio',0,y,-21.81,Math.PI,1,b=>{
+   for(const u of [-11.064,-7.573,-4.029]){
+    b(u,1.488,.057,1.256,1.619,.132,cristal)
+    if(d.detalle){
+     b(u,1.492,.124,.046,1.631,.036,acero)
+     b(u,1.99,.123,1.262,.047,.044,acero)
+    }
+   }
+   b(-5.978,1.615,.038,.561,.536,.103,sombra)
+   b(-1.817,1.69,.045,1.354,1.41,.101,oscuro)
+   b(11.219,1.491,.037,1.915,1.549,.122,cristal)
+   b(4.301,1.431,.347,.393,3.178,.781,ladrillo)
+   for(const u of [1.641,7.081]){
+    b(u,1.361,.066,4.653,2.388,.172,sombra)
+    if(!d.detalle)continue
+    for(const k of [-1.073,.018,1.112])b(u+k,1.414,.158,.052,2.347,.042,acero)
+    b(u,1.929,.158,4.553,.04,.048,acero)
+   }
+   b(4.457,.086,.591,10.792,.273,1.295,hueso)
+   b(4.464,.228,1.134,10.833,.513,.243,hueso)
+   b(4.461,1.214,1.155,10.823,.062,.071,acero)
+   if(!d.detalle)return
+   for(let j=0;j<9;j++)b(-.876+1.329*j,.846,1.149,.037,.776,.036,acero)
+   b(4.463,.516,1.153,10.782,.039,.061,acero)
+  })
+  d.cristalClaro(-4.466,y+.839,-22.953,10.682,.715,.053,0x608388)
+ }
+ c(-4.507,2.533,-21.874,10.739,2.717,.153,cristal)
+ c(-4.503,1.277,-22.371,10.864,.479,1.314,blanco)
+ c(-4.508,2.253,-22.952,10.837,.072,.054,acero)
+ d.cristalClaro(-4.45,1.875,-22.936,10.764,.673,.053,0x62897e)
+ for(const u of [-8.355,-5.199,-2.088])c(u,2.527,-21.968,.161,2.739,.046,ladrillo)
+ for(const u of [2.36,6.519,10.106])c(u,2.414,-21.883,1.143,1.151,.166,sombra)
+}
+
+// El tobogán del fondo y el arco de los columpios se ven entre la
+// ventana de la torre y las rejas. La foto del patio aporta el resto.
+function juegosTowers(d,c,arbol){
+ const pasto=0x488640,rojo=0xba3932,oro=0xe5b523,azul=0x286895,barro=0xb16b51,claro=0xd5cebd
+ const v=(x,y,z,a,b,f,r,t)=>d.viga(x,y,z,a,b,f,r,t)
+ const piso=(x1,x2,z,y)=>{
+  const u=(x1+x2)/2,w=x2-x1,l=-21.91-z
+  c(u,(y-.884)*.5,z+l*.5,w,y+.884,l,barro)
+  c(u,y+.015,z+l*.5,w,.044,l,pasto)
+ }
+ piso(-4.571,1.125,-25.985,.456)
+ piso(1.121,5.948,-27.591,1.031)
+ piso(5.94,12.401,-28.992,1.623)
+ for(const [u,y,z,l] of [[1.134,.449,-24.021,1.711],[5.949,1.035,-25.189,1.949]]){
+  for(let k=0;k<3;k++)c(u-.855+.319*k,y+.094*k,z,.353,.183+.187*k,l,pasto)
+  c(u-.095,y+.163,z-l*.5-.149,.279,1.156,.264,barro)
+ }
+ // Banco corrido bajo las jardineras, y dos tramos de tres gradas.
+ c(-1.584,.894,-22.704,5.226,.916,.213,barro)
+ c(-1.573,.846,-22.981,5.196,.129,.412,claro)
+ c(3.517,1.429,-22.572,4.81,1.163,.226,barro)
+ c(3.529,1.897,-22.599,4.908,.209,.536,claro)
+ c(2.453,1.398,-26.379,2.657,.806,1.992,barro)
+ c(2.454,1.816,-26.386,2.676,.096,2.044,claro)
+ if(d.detalle){
+  for(let i=0;i<10;i++){
+   const x=1.358+i*.47
+   c(x,2.119,-22.635,.431,.24,.396,grafito)
+   d.mata(x,2.213,-22.635,.641+.138*cos(i),i,0x5e8136)
+  }
+  for(let k=0;k<4;k++)for(let j=0;j<2;j++)d.mata(1.491+.62*k,1.864,-26.836+.934*j,.618,1.71*k,0x577d37)
+  for(let k=0;k<6;k++)c(-1.551,.508+.136*k,-22.814,5.177,.016,.033,0xcb9475)
+ }
+ // Columpios, tubos curvados en las cabeceras y tres bandas negras.
+ for(const z of [-25.638,-23.273]){
+  let x=-2.147,h=2.324
+  for(const lado of [-1,1])v(-1.658+.489*lado,.489,z,-1.658+.489*lado,h,z,.037,rojo)
+  for(let i=1;i<=8;i++){
+   const u=-1.658-.489*cos(i*Math.PI/8),y=2.324+.469*Math.sin(i*Math.PI/8)
+   v(x,h,z,u,y,z,.038,rojo)
+   x=u;h=y
+  }
+ }
+ v(-1.658,2.784,-25.681,-1.658,2.784,-23.232,.046,oro)
+ for(const z of [-25.218,-24.459,-23.701]){
+  for(const a of [-1,1]){
+   v(-1.658,1.114,z+.212*a,-1.658,2.754,z+.237*a,.011,acero)
+   v(-1.658,1.114,z+.212*a,-1.658,.982,z+.093*a,.027,grafito)
+  }
+  c(-1.658,.984,z,.223,.048,.236,grafito)
+ }
+ // Pasarela, techos de color y bajada curva hacia el lindero.
+ for(const [u,z,t] of [[8.146,-27.004,rojo],[10.816,-23.438,azul]]){
+  c(u,2.529,z,1.037,.126,1.056,azul)
+  for(const x of [-.502,.502])for(const w of [-.496,.496])d.tronco(u+x,2.998,z+w,.028,.028,2.733,rojo)
+  d.tejado(u,4.367,z,1.345,.474,1.324,t)
+ }
+ c(9.456,2.511,-25.427,3.499,.112,1.048,azul)
+ for(const x of [8.146,10.817])c(x,2.526,-25.348,1.001,.12,2.821,azul)
+ for(const z of [-25.935,-24.946]){
+  c(9.482,3.232,z,2.862,.047,.047,oro)
+  if(d.detalle)for(let k=0;k<19;k++)c(8.105+k*.15,2.877,z,.032,.654,.034,oro)
+ }
+ // La superficie amarilla se inclina entre dos pasamanos bajos.
+ for(let k=0;k<7;k++){
+  const z=-27.476-.178*k,y=2.533-.137*k
+  if(!d.detalle)c(8.148,y,z,.656,.162,.225,oro)
+  else for(let i=-4;i<=4;i++){
+   const p=8.148+i*.081
+   const h=t=>2.482-.74*(1-Math.cos(t*Math.PI/7))*.5
+   v(p,h(k),z,p,h(k+1),z-.184,.053,oro)
+   if(Math.abs(i)===4)v(p,h(k)+.094,z,p,h(k+1)+.094,z-.184,.06,oro)
+  }
+ }
+ c(8.146,1.714,-28.739,.73,.15,.451,oro)
+ for(let k=0;k<5;k++)c(7.582-k*.228,2.498-.187*k,-25.351,.26,.192,.856,k%2?oro:azul)
+ c(12.271,2.132,-25.371,.169,4.003,7.737,marfil)
+ for(const z of [-23.849,-27.214]){
+  c(12.154,3.778,z,.096,.176,.186,grafito)
+  c(12.099,3.772,z,.068,.102,.114,0xffe1a3)
+ }
+ if(d.detalle)for(let k=0;k<10;k++){
+  const x=-3.842+k*.438
+  c(x,1.491,-22.772,.383,.294,.354,grafito)
+  d.mata(x,1.624,-22.772,.359+.158*Math.sin(x)**2,x,0x638346)
+ }
+ arbol(10.553,-28.69,5.478,'copa')
+ arbol(-8.26,-24.372,5.07,'copa')
+}
+
 function towers(d){
  cercaAlameda(d)
  for(const oeste of [true,false]){
@@ -253,28 +385,36 @@ function towers(d){
    laterales(12.01,-.07,10.57,19.21,15,3,4.7)
   }else{
    cuerpo(0,-1.06,25.21,20.75,49.7,ladrillo)
-   laterales(0,-1.06,25.21,20.75,15,3,4.7)
+   laterales(0,-1.06,25.21,20.75,15,3,4.7,false)
+   traseraTowers(d,c)
+   juegosTowers(d,c,arbol)
   }
   const u=oeste?.42:-3.57,v=oeste?-2.87:-.93
   c(u,26.75,v,6.24,54.22,3.11,ladrillo)
   if(oeste)c(-2.17,25.21,-1.38,4.42,50.86,.53,claro)
+  // Cada modulación frontal se comparte en todos los pisos iguales.
+  // Esto libera instancias para el patio sin simplificar la fachada.
   for(let i=0;i<15;i++){
-   const y=4.7+3*i
-   vidrio(u+(oeste?1.19:0),y+1.47,v+1.59,1.49,1.56,i%4?cristal:sombra,2)
-   if(oeste){
-    vidrio(-2.4,y+1.61,-1.07,.4,.62,sombra)
-    vidrio(-8.31,y+1.49,-2.975,2.14,1.68,sombra,2)
-    vidrio(9.04,y+1.24,-.017,3.78,2.36,cristal,2)
-    balcon(9.05,y,-.03,4.1,claro,0x526f77)
-    vidrio(13.51,y+1.48,-.02,2.06,1.66,cristal,2)
-   }else{
-    for(const [m,w] of [[-8.09,3.01],[1.85,4.31]]){
-     vidrio(m,y+1.22,-1,w-.17,2.34,i%3?cristal:sombra,2)
-     balcon(m,y,-1.01,w,claro,0x55747b,1.19)
+   const y=4.7+3*i,tono=i%4?cristal:sombra,ala=i%3?cristal:sombra
+   d.planta('alameda-47-'+(oeste?'o':'e')+tono+'-'+ala,0,y,0,0,1,b=>{
+    const vano=(x,h,z,w,k,t)=>{
+     b(x,h,z,w,k,.11,t)
+     if(d.detalle)b(x,h,z+.064,.046,k,.045,acero)
     }
-    for(const m of [5.6,9.73])vidrio(m,y+1.46,-1.005,1.97,1.72,cristal,2)
-    if(d.detalle)vidrio(7.61,y+1.49,-1.005,.52,.57,sombra)
-   }
+    vano(u+(oeste?1.19:0),1.47,v+1.59,1.49,1.56,tono)
+    if(oeste){
+     b(-2.4,1.61,-1.07,.4,.62,.11,sombra)
+     vano(-8.31,1.49,-2.975,2.14,1.68,sombra)
+     vano(9.04,1.24,-.017,3.78,2.36,cristal)
+     vano(13.51,1.48,-.02,2.06,1.66,cristal)
+    }else{
+     for(const [m,w] of [[-8.09,3.01],[1.85,4.31]])vano(m,1.22,-1,w-.17,2.34,ala)
+     for(const m of [5.6,9.73])vano(m,1.46,-1.005,1.97,1.72,cristal)
+     if(d.detalle)b(7.61,1.49,-1.005,.52,.57,.11,sombra)
+    }
+   })
+   if(oeste)balcon(9.05,y,-.03,4.1,claro,0x526f77)
+   else for(const [m,w] of [[-8.09,3.01],[1.85,4.31]])balcon(m,y,-1.01,w,claro,0x55747b,1.19)
   }
   for(const [m,w,b] of oeste?[[11.97,10.26,1.27],[-9.26,5.42,-2.7]]:[[-9.42,6.45,.39],[6.03,12.79,.39]]){
    for(const y of [43.71,49.94])c(m,y,b,w,.73,1.36,claro)
@@ -901,9 +1041,13 @@ export const villaFotos=[
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
   [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),
   solidos:tramosAlameda.map(t=>t.poligono),alto:2.38,
-  alcance:'Torres, reja y tapia escalonada de la 48 · accesos y extremos estimados',
+  alcance:'Torres, parque infantil y cerramiento sobre la 48 · pisos altos y medidas estimados',
   perspectivas:[{vista:'tapias',nombre:'Cerramiento de la 48',origen:[-3781.8375,-1011.875],
-   ojo:[-3785.939,2.202,-1019.556],rumbo:3.12196,inclinacion:.02457,campo:70.652,encuadre:.56}]},
+   ojo:[-3785.939,2.202,-1019.556],rumbo:3.12196,inclinacion:.02457,campo:70.652,encuadre:.56},
+   {vista:'juegos',nombre:'Columpios y tobogán',origen:[-3775.33,-982.98],
+    ojo:[-3766.287,2.929,-1005.203],rumbo:2.201,inclinacion:.224,campo:66,encuadre:.873},
+   {vista:'vecina',nombre:'Balcones desde Lanzerotti 2',origen:[-3756.64046,-1031.85038],
+    ojo:[-3757.736,6.06,-1034.181],rumbo:3.116,inclinacion:.04,campo:59.21,encuadre:.613}]},
  {...sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),

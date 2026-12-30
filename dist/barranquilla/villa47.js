@@ -304,6 +304,54 @@ function maxxis(d){
 // En el extremo derecho de la fachada se reconocen la escalera clara,
 // el retorno de vidrio del segundo nivel y el frente de ladrillo que
 // aparece en la foto del Boreal. El resto del alzado sigue estimado.
+// En el lateral hacia el 100-102 hay dos barandas distintas. Los
+// vanos angostos quedan entre ellas, con uno solo de baño por nivel.
+function costadoLanzerotti(d,b){
+ const pared=0xbd6d51,aluminio=0xd4d2c8
+ b(-8.212,13.544,-.534,.094,29.104,23.083,pared)
+ b(-8.264,14.112,10.772,.193,27.874,.418,pared)
+ b(-8.286,14.087,4.641,.191,27.859,.261,0xac624b)
+ b(-8.269,14.112,2.091,.154,27.891,.154,rojo)
+ // Las dos fotos cubren el nivel bajo y parte del siguiente.
+ // La repetición superior y el último tramo del fondo se infieren.
+ for(let i=0;i<8;i++){
+  const y=4.08+3*i
+  d.planta('lanzerotti-costado-48',-8.263,y,0,-Math.PI/2,1,c=>{
+   c(3.201,1.994,.036,.728,.322,.088,oscuro)
+   c(5.67,1.205,.05,.788,2.249,.106,rojo)
+   c(5.64,1.138,.112,.641,1.929,.033,0x513c36)
+   c(5.632,.751,.144,.638,.23,.037,0x312d2e)
+   c(8.242,1.344,.051,1.814,1.835,.104,metal)
+   c(8.152,1.315,.109,1.597,1.667,.036,0x808581)
+   c(8.513,.23,.079,2.517,.55,.169,pared)
+   if(!d.detalle)c(8.536,.91,.214,2.424,.526,.057,aluminio)
+   c(8.543,2.824,.231,2.568,.123,.496,marfil)
+   c(-.584,1.422,.053,2.216,1.643,.093,vidrio)
+   c(-.591,.031,.519,3.533,.198,1.12,marfil)
+   c(-.593,.251,1.012,3.496,.401,.183,pared)
+   c(-.572,1.042,1.026,3.512,.047,.046,marco)
+   c(-.586,1.971,.123,2.104,.047,.048,marco)
+   for(const z of [-5.347,-9.187])c(z,1.497,.035,1.965,1.361,.113,vidrio)
+   if(!d.detalle)return
+   c(3.202,1.992,.089,.042,.335,.035,aluminio)
+   c(5.633,.761,.151,.599,.047,.045,marfil)
+   c(8.103,1.355,.137,.046,1.77,.061,marfil)
+   for(let k=0;k<5;k++)c(8.537,.704+.105*k,.251,2.4,.04,.046,0xa7a79e)
+   for(const z of [7.341,8.277,9.738])c(z,.914,.255,.038,.624,.046,marco)
+   for(const z of [-2.263,-.568,1.073])c(z,.686,1.029,.038,.714,.043,aluminio)
+   for(const z of [-1.102,-.065])c(z,1.341,.114,.042,1.475,.041,marfil)
+   for(let j=0;j<8;j++)c(-.576+j*.193,.231,1.108,.009,.342,.014,0x985743)
+  })
+  if(i>0)b(-8.817,y-.013,-.586,1.147,.113,3.578,0xd1bfa9)
+  if(d.detalle&&i%3===1)for(let j=0;j<3;j++)
+   d.mata(-9.018,y+.218,-1.46+.764*j,.475+.28*(j%2),j,0x59632b)
+ }
+ // Zócalo oscuro y ventanilla en el testero que da al garaje.
+ b(-8.721,2.104,10.434,1.025,4.212,1.082,pared)
+ b(-9.248,2.994,10.429,.085,.679,.841,0x44574f)
+ b(-8.269,2.294,8.084,.091,1.647,1.323,vidrio)
+ b(-8.289,3.247,3.208,.087,.311,.713,oscuro)
+}
 function lanzerotti(d){
  const {b,vano,placa,piso,jardin,escalera}=herramientas(d,lan)
  const beige=0xb49b7c,arcilla=0xbc7344,piedraClara=0xe9ddc3
@@ -335,14 +383,15 @@ function lanzerotti(d){
    b(u,y+1.105,12.265,w+.05,.058,.097,marco)
    b(s*4.16,y+1.59,-12.196,3.21,1.74,.08,oscuro)
    for(let k=0;k<4;k++){
-    b(s*8.241,y+1.58,8.09-k*5.89,.09,1.53,2.17,vidrio)
+    if(s>0)b(s*8.241,y+1.58,8.09-k*5.89,.09,1.53,2.17,vidrio)
     if(!d.detalle)continue
-    b(s*8.307,y+1.58,8.09-k*5.89,.055,1.56,.047,marco)
+    if(s>0)b(s*8.307,y+1.58,8.09-k*5.89,.055,1.56,.047,marco)
     b(u+w*(k/3-.5)*.934,y+.619,12.32,.053,.946,.069,marco)
    }
   }
  }
  for(let i=0;i<8;i++)vano(0,5.69+3*i,12.222,2.85,1.82,3,i%2?vidrio:oscuro)
+ costadoLanzerotti(d,b)
  const y=piso(0,12)+.49
  vano(0,y+1.29,12.218,2.96,2.52,3,oscuro)
  b(0,y+2.964,12.84,6.57,.664,2.01,marfil)
@@ -431,9 +480,11 @@ export const villa47=[
   'Acceso, balcones y azotea. Parte posterior desde Villa Valentina, pisos bajos y medidas estimados.',[zak],-2.07,25.34,-.214,zaky),
   perspectivas:[{vista:'posterior',nombre:'Trasera desde la carrera 49C',origen:[-3840.5,-1082.7],
    ojo:[-3843.95,2.308,-1096.493],rumbo:-2.896,inclinacion:-.402,campo:38,encuadre:.537}]},
- vista('lanzerotti','Lanzerotti','100-78',
+ {...vista('lanzerotti','Lanzerotti','100-78',
   'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
-  'Fotografía parcial de la esquina baja y escaleras · plantas altas estimadas',[lan],1.88,24.54,-.29,lanzerotti),
+  'Escaleras y esquina junto a Boreal, costado de ladrillo hacia Lanzerotti 2 · pisos altos estimados',[lan],1.88,24.54,-.29,lanzerotti),
+  perspectivas:[{vista:'costado',nombre:'Costado desde Lanzerotti 2',origen:[-3756.64046,-1031.85038],
+   ojo:[-3749.877,5.926,-1038.775],rumbo:2.481,inclinacion:.182,campo:84.33,encuadre:.788}]},
  {...vista('maxxis','Edificio Maxxis','99-121',
   'https://cdn2.infocasas.com.uy/repo/img/6a7f6dfb670b0_infocdn__d67e37fc-a319-48dc-aa97-ce9e97e06bbe.jpeg',
   'Balcones laterales, testero y garaje abierto desde Brizza · acceso y remate estimados',[maxx],9.51,26.22,-.28,maxxis),
