@@ -67,6 +67,186 @@ function mosaico(g,w,h){
  }
 }
 
+// El local de la carrera 58 usa su propio eje. x apunta a la 82 y z hacia la acera.
+// La dirección consta en la web del local. Se desconoce el reparto de espacios dentro del edificio.
+function sala(d){
+ d.orientar(X,Z,A-PI*.5)
+ const c=(x,y,z,w,h,f,t,a=0)=>d.caja(x,y,z,w,h,f,a,t)
+ const madera=0x6a3e29,roble=0x9f653c,cedro=0x472c20,caoba=0x34221c,
+  fondo=0x1b1513,laton=0xdcad5d,marfil=0xeadbc2,granate=0x861d27,luz=0xffdc97,
+  cafe=0x50372b,pizarra=0x372e29
+ const piso=.924,techo=3.884
+ c(-1.844,7.07,13.623,15.893,6.384,18.643,gris)
+ c(-1.844,-.098,13.623,15.893,2.044,18.643,madera)
+ c(-1.844,2.439,6.132,15.893,3.168,3.66,gris)
+ c(-5.552,2.399,15.452,8.477,3.064,15.043,gris)
+ c(5.958,2.418,15.381,.27,3.043,15.071,cedro)
+ c(2.298,techo,15.413,7.249,.078,15.001,madera)
+ // Dintel y puerta abierta. El retranqueo asegura una visual desde la acera.
+ c(2.265,3.756,22.832,7.578,.384,.288,pizarra)
+ c(-.569,2.208,22.837,1.79,2.679,.274,pizarra)
+ c(4.563,2.205,22.834,2.959,2.804,.281,pizarra)
+ c(1.704,3.591,23.042,3.103,.184,.398,gris)
+ for(const x of [.277,3.115])c(x,2.212,22.88,.102,2.619,.294,caoba)
+ c(1.678,.823,23.558,3.433,.203,1.486,caliza)
+ c(1.671,.76,24.568,3.424,.241,.597,0xc8baa3)
+ for(const [x,w] of [[-.588,1.663],[4.619,2.821]]){
+  let y=.869
+  for(let j=0;j<14;j++){
+   const h=[.162,.239,.347,.121,.323][j%5]
+   const b=x-w*.5,paso=w/(j%3===2?2:3)
+   if(d.detalle){
+    let i=0
+    for(let u=b;u<b+w-.01;i++){
+     const largo=Math.min((i===0&&j%2?.544:1)*paso,b+w-u)
+     const t=[0x544236,0x493829,0x564638,0x47382e,0x564839,0x3d3027][(i+j*5+i*j)%6]
+     c(u+largo*.5,y+h*.5,23.003+.009*sin(i+8*j),largo-.012,h-.012,.107,t)
+     u+=largo
+    }
+   }else c(x,y+h*.5,23.004,w-.018,h-.015,.093,cafe)
+   y+=h
+  }
+ }
+ // Letras de latón y farol de caras inclinadas sobre las juntas de piedra.
+ d.panel(4.481,2.552,23.098,0,1.836,.561,'sala-58',g=>{
+  g.textAlign='center';g.textBaseline='middle';g.font='116px Georgia,serif'
+  g.scale(2.456,1)
+  for(let i=0;i<4;i++)for(const s of [1,0]){
+   g.fillStyle=s?'#20170e':'#e8b35c'
+   g.fillText('SALA'[i],54+i*103+s*1.65,71+s*3,99)
+  }
+ })
+ c(4.481,3.223,23.083,.176,.218,.15,metal)
+ d.esfera(4.481,3.214,23.332,.138,.207,.138,luz)
+ for(const s of [-1,1]){
+  const r=s<0?.096:.17
+  d.tronco(4.481,3.226+s*.195,23.318,r,r,.056,metal)
+  if(d.detalle)for(let j=0;j<3;j++){
+   const a=j*PI/3+(s<0?PI:0)
+   d.viga(4.481+.093*cos(a),3.036,23.325+.093*sin(a),4.481+.158*cos(a),3.409,23.325+.158*sin(a),.015,metal)
+  }
+ }
+ // Nicho al fondo, mesas de mármol y estantería de discos.
+ c(2.184,2.381,8.089,7.208,2.957,.304,caoba)
+ c(1.652,2.452,8.267,2.522,2.309,.095,fondo)
+ c(1.672,2.503,8.342,1.498,1.86,.091,cafe)
+ for(const s of [-1,1]){
+  const u=1.75+s*2.552
+  c(u,2.427,11.692,.19,2.984,7.098,roble)
+  c(u-s*.078,1.411,11.704,.135,1.031,7.027,caoba)
+  c(u-s*.12,1.941,11.704,.136,.058,7.046,laton)
+  c(1.682+s*2.297,2.43,15.287,1.647,2.99,.224,madera)
+  for(let i=0;i<(d.detalle?7:3);i++){
+   const x=1.682+s*(1.226+i*(d.detalle?.074:.225))
+   d.tronco(x,2.463,15.442,d.detalle?.078:.158,d.detalle?.078:.158,2.908,i%2?granate:0x5d1a24)
+  }
+ }
+ const asiento=(x,z,w,t)=>{
+  c(x,1.146,z,w,.381,.719,t)
+  c(x,1.364,z+.056,w,.106,.646,t)
+  c(x,1.493,z-.331,w,.682,.157,t)
+  for(const s of [-1,1])c(x+s*(w*.5-.081),1.384,z,.156,.385,.726,t)
+  if(d.detalle)for(let i=0;i<6;i++)d.esfera(x+(i-2.5)*w*.136,1.65,z-.236,.021,.021,.015,caoba)
+ }
+ for(let i=0;i<3;i++)asiento(.566+1.099*i,8.876,.946,madera)
+ asiento(4.698,17.811,1.956,granate)
+ asiento(-.411,16.641,1.326,madera)
+ for(const [u,v] of [[4.174,18.889],[5.081,18.58],[-.469,17.683]]){
+  d.tronco(u,1.193,v,.104,.104,.521,metal)
+  d.tronco(u,1.465,v,.345,.345,.057,marfil)
+  d.tronco(u,1.596,v,.026,.026,.212,laton)
+  d.esfera(u,1.712,v,.114,.061,.114,laton)
+  d.tronco(u,1.667,v,.087,.087,.018,luz)
+ }
+ const tapas=[0xb95337,0x365862,0xc6ab6e,0x847154,0x61343e,0x856750,0xb38d56]
+ for(let j=0;j<5;j++){
+  const y=1.255+j*.495
+  c(5.635,y,20.189,.454,.061,4.281,caoba)
+  c(5.491,y-.044,20.198,.049,.043,4.109,luz)
+  if(j===4)break
+  for(let i=0;i<7;i++){
+   const v=18.412+i*.59
+   c(5.637,y+.253,v,.082,.381,.397,tapas[(i+j*3)%7])
+   if(d.detalle){
+    d.esfera(5.581,y+.236,v,.024,.139,.139,fondo)
+    d.esfera(5.546,y+.236,v,.016,.043,.043,laton)
+   }
+  }
+ }
+ if(d.detalle){
+  // Los cambios leves de tono marcan juntas de la tarima y del revestimiento.
+  for(let i=0;i<23;i++){
+   c(-1.104+i*.3,piso+.007,15.469,.291,.016,14.172,[0x75482c,0x805133,0x7b4d31][i%3])
+   for(const s of [-1,1])c(1.75+s*2.449,2.887,8.503+.282*i,.016,1.816,.022,0x74412b)
+  }
+  for(let j=0;j<5;j++)c(2.266,3.783,16.423+j*1.458,7.038,.16,.1,cedro)
+  for(let j=0;j<4;j++)c(-.463+j*1.809,3.789,18.971,.116,.143,7.142,cedro)
+  c(-1.221,2.288,19.211,.196,2.927,7.127,cedro)
+  c(-1.107,1.642,19.137,.108,1.438,6.948,madera)
+  c(-1.082,2.38,19.181,.145,.076,7.033,laton)
+  for(const z of [18.094,20.655]){
+   c(-1.124,3.043,z,.179,.612,.105,metal)
+   d.esfera(-.978,3.012,z,.108,.159,.147,luz)
+  }
+  // Gramófono frente al sofá de la biblioteca.
+  c(-.339,1.173,19.384,.728,.46,1.035,caoba)
+  c(-.339,1.431,19.384,.807,.074,1.072,marfil)
+  c(-.344,1.526,19.361,.492,.148,.503,madera)
+  d.tronco(-.344,1.626,19.361,.206,.206,.052,fondo)
+  d.tronco(-.344,1.657,19.361,.066,.066,.013,laton)
+  d.viga(-.521,1.597,19.181,-.521,1.914,19.181,.039,laton)
+  const borde=a=>[-.272+.22*cos(a),2.125+.235*sin(a),19.455-.11*cos(a)-.081*sin(a)]
+  for(let j=0;j<24;j++){
+   const b=borde(j*PI/12)
+   d.viga(-.521,1.89,19.181,...b,.032,j%2?0xb18635:laton)
+   d.viga(...b,...borde((j+1)*PI/12),.018,laton)
+  }
+ }
+ // Araña de ocho brazos en el salón.
+ d.tronco(1.793,3.543,18.519,.023,.023,.613,laton)
+ d.esfera(1.793,3.312,18.519,.167,.198,.166,laton)
+ for(let i=0;i<8;i++){
+  const a=i*PI/4,x=1.793+.545*cos(a),z=18.519+.545*sin(a)
+  d.viga(1.793,3.346,18.519,x,3.271,z,.018,laton)
+  d.esfera(x,3.312,z,.074,.124,.074,luz)
+  if(d.detalle){
+   d.tronco(x,3.268,z,.117,.117,.025,laton)
+   for(let n=0;n<3;n++)d.esfera(x,3.199-n*.059,z,.031,.032,.031,marfil)
+  }
+ }
+ // Mesa blanca redondeada y paño rojo. Las troneras se apoyan sobre el borde interior.
+ const u=1.681,v=12.097
+ c(u,1.558,v,1.356,.345,2.716,marfil)
+ c(u,1.732,v,1.315,.062,2.682,cedro)
+ c(u,1.762,v,1.177,.055,2.477,granate)
+ for(const s of [-1,1]){
+  c(u+s*.646,1.793,v,.104,.105,2.628,madera)
+  c(u,1.793,v+s*1.299,1.332,.107,.105,madera)
+  c(u+s*.575,1.812,v,.046,.045,2.522,granate)
+  c(u,1.812,v+s*1.241,1.187,.044,.05,granate)
+  d.esfera(u+s*.655,1.574,v,.106,.16,1.319,marfil)
+  d.esfera(u,1.574,v+s*1.348,.677,.16,.088,marfil)
+  for(const t of [-1,1]){
+   d.tronco(u+t*.436,1.165,v+s*1.096,.116,.116,.474,marfil)
+   d.tronco(u+t*.44,.954,v+s*1.096,.117,.117,.058,gris)
+  }
+  for(const k of [-1,0,1])d.tronco(u+s*.547,1.829,v+k*1.218,.059,.059,.031,fondo)
+ }
+ d.tronco(u,3.798,v,.621,.621,.12,marfil)
+ d.tronco(u,3.735,v,.567,.567,.036,luz)
+ if(d.detalle){
+  for(const s of [-1,1]){
+   d.viga(u-.174+s*.051,1.812,v+1.127,u+.201+s*.049,1.812,v-.017,.012,laton)
+   d.viga(u-.218+s*.051,1.812,v+1.223,u-.108+s*.049,1.812,v+.874,.018,madera)
+  }
+  const bolas=[marfil,0xdd9934,0x165697,0xce3826,0x244a31,fondo,0x5d2150]
+  for(const [i,t] of bolas.entries())d.esfera(u+.295*sin(i*3.79),1.824,v-.433-i*.096,.035,.035,.035,t)
+  for(let i=0;i<5;i++)c(1.37+i*.154,1.963,8.457,.024,1.806,.028,laton)
+  c(1.668,2.624,8.512,.811,.055,.084,caoba)
+ }
+ d.orientar(X,Z,A)
+}
+
 function hotel(d){
  d.orientar(X,Z,A)
  const c=(x,y,z,w,h,f,t,r=0)=>d.caja(x,y,z,w,h,f,r,t)
@@ -224,7 +404,7 @@ function hotel(d){
   })
  }
  // Salones, a la izquierda de la entrada. Se ven los pilares torneados bajo el mosaico.
- c(-13.623,4.068,-1.844,18.643,10.388,15.893,gris)
+ sala(d)
  c(-11.482,7.217,9.354,22.827,6.107,6.505,plata)
  c(-11.48,10.346,1.783,22.938,.272,22.924,gris)
  c(-11.43,.002,9.405,22.857,1.244,6.848,0xad9f84)
@@ -386,13 +566,17 @@ export const rioAmerican82=[{
  ocultar:[[X,Z],[-1257.8,-1121.4]],fuente,dibujar:hotel,
  desnivel:[0,-1.1905],alturaJuego:13.96,pisosJuego:4,alto:16.083,
  edificio:{x:X,z:Z,h:13.96,ancho:46.04,nombre:'Hotel American Golf',encuadre:.439},
- alcance:'Fachada, centro de eventos, ala de dos niveles, recepción, escalera y piscina según fotos. Profundidades, conexión interior y posición de la piscina aproximadas.',
+ alcance:'Fachada, centro de eventos, ala de dos niveles, recepción, escalera, piscina y local SALA según fotos. Profundidades, conexión interior y posición de la piscina aproximadas.',
  perspectivas:[
   toma('fachada','Vitral, balcones y marquesina',10.651,5.347,42.663,11.846,17.487,-.078,49),
   toma('entrada','Banderas y acceso',20.684,1.074,27.149,12.32,17.549,-.155,60),
   toma('recepcion','Recepción y escalera',10.732,1.764,15.158,15.262,7.13,.005,74),
   toma('eventos','Columnas del centro de eventos',-6.113,2.145,12.063,-14.772,8.795,-.029,75),
   toma('piscina','Patio con piscina',-.598,2.402,-15.171,10.132,-13.415,.06,66),
+  toma('sala','SALA desde la carrera 58',-29.885,2.514,1.681,-23.104,2.198,.036,42),
+  toma('farol','SALA · farol y piedra',-25.61,2.421,3.037,-23.075,4.346,-.148,42),
+  toma('salon','SALA · luz y vinilos',-22.338,2.327,1.732,-17.627,1.931,.043,61),
+  toma('billar','SALA · mesa de billar',-15.65,2.167,1.619,-11.896,1.658,.097,67),
   toma('ala','Ala baja hacia la carrera 59',38.45,7.946,26.177,28.543,12.963,.266,61)
  ]
 }]

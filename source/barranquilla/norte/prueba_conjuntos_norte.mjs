@@ -1363,3 +1363,35 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  assert.ok(rms<3&&Math.max(...errores)<6)
  console.log('Messina · ocho esquinas de la sala y primer impacto en puerta, ventana y baldosa',rms)
 }
+
+{
+ const q=red.norte.get('villa-maxxis')
+ const mallas=[q,red.norte.get('villa-piamonti'),red.norte.get('villa-brizza')].map(modelo=>{
+  const d=tallerUrbano(-15,-4,true)
+  modelo.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  return g
+ })
+ const rayo=new T.Raycaster()
+ function distancias(vista,u=0){
+  const t=q.perspectivas.find(t=>t.vista===vista)
+  const [x,h,z]=t.ojo,y=cota(...t.origen)+h
+  const cam=new T.PerspectiveCamera(t.campo,4/3,.05,180)
+  cam.position.set(x,y,z)
+  cam.lookAt(x+Math.sin(t.rumbo),y-Math.tan(t.inclinacion),z-Math.cos(t.rumbo))
+  cam.updateMatrixWorld(true)
+  rayo.setFromCamera(new T.Vector2(u,0),cam)
+  return mallas.map(g=>rayo.intersectObjects(g.children,false)[0]?.distance??Infinity)
+ }
+ const [a,b,c]=distancias('brizza')
+ assert.ok(a>15&&a<20&&b>a&&c>a)
+ const [izq,pi]=distancias('brizza',-.29)
+ assert.ok(pi<izq&&pi>10&&pi<16)
+ assert.ok(distancias('brizza',.6)[2]<3)
+ const garaje=distancias('garaje')[0],ventana=distancias('ventanas')[0]
+ assert.ok(garaje>16&&garaje<24&&ventana>7&&ventana<10)
+ const hotel=red.norte.get('riomar-american-golf')
+ for(const v of ['sala','farol','salon','billar'])assert.ok(hotel.perspectivas.some(t=>t.vista===v))
+ console.log('Maxxis · eje desde Brizza, interior del garaje y ventanas en metros',a,garaje,ventana)
+}

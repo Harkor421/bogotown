@@ -29,3 +29,11 @@ El tramo 97410, entre (−3579,9, −938,2) y (−3590,5, −913,5), sigue la [v
 ## Comprobaciones
 
 Las dos vistas se probaron juntas en el terreno del juego. Cada ancla cae dentro de una planta. Los dos frentes quedan visibles desde la carrera y se mantiene la línea visual hacia el letrero de Maxxis. La prueba aislada produjo 494 y 1641 instancias en Piamonti y la prueba previa dio 186 y 535 en Maxxis a detalle intermedio y cercano. Desde el balcón el primer plano que corta el eje de la cámara pertenece a Piamonti y está a 16,44 m. Las imágenes sirven de referencia externa y el módulo funciona sin descargarlas.
+
+## Maxxis desde el cuarto piso de Brizza
+
+En la [vista al fondo de Piamonti y a Maxxis](https://images.wasi.co/inmuebles/78896320250829085029.jpeg) del [anuncio de JBM](https://jbmgrupoempresarial.com/inmueble/apartamento-en-venta-villa-santos-barranquilla_9425833/) se distinguen dos caras de ladrillo. La de la derecha muestra tres ejes de ventanas, un cambio de plano en el central y el nivel abierto sobre columnas al fondo. La que mira hacia Piamonti tiene vanos estrechos altos junto a los balcones y barandas horizontales claras en la parte baja. En la vista [desde Brizza](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-maxxis&vista=brizza) aparece el paño de celosías de Piamonti a la izquierda. El lateral de Brizza cierra la foto a la derecha. En la reconstrucción queda algo más de espacio entre los dos edificios del fondo.
+
+En la planta de Catastro, los tramos de la cara posterior miden aproximadamente 3,5, 4 y 3,5 m. Se respetan los avances centrales de unos 30 cm. El juego conserva nueve pisos y 28,08 m. Ahora se ven las ventanas del [testero](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-maxxis&vista=ventanas) y los carros bajo el [primer piso](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-maxxis&vista=garaje). Altura libre, sección de los apoyos, distribución de puestos y vehículos son estimaciones. El terreno varía cerca de un metro de lado a lado y la plataforma es horizontal. Se conserva la colisión de edificio. La entrada de la carrera 48, la cara opuesta y la azotea siguen pendientes.
+
+La prueba de las tres mallas comprueba las intersecciones a los lados y en el centro de la toma. La lente y el encuadre exacto de la foto no se conocen.

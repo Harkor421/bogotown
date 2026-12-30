@@ -161,21 +161,39 @@ function zaky(d){
 // Placas y alturas contrastadas, alzados estimados. Los dos predios tienen
 // distinta proporción y escalonamiento, además de sentidos de frente opuestos.
 function maxxis(d){
- const {b,vano,placa,piso,escalera,jardin}=herramientas(d,maxx)
- // En el costado que mira a Piamonti el balcón queda dentro del muro.
- // Se libera el vano completo en lugar de pegar la baranda a una ventana.
- b(-.614,H/2-1,-.37,9.742,H+2,20.76,rojo)
- b(4.858,H/2-1,-3.062,1.254,H+2,15.377,rojo)
- b(4.858,H/2-1,8.901,1.254,H+2,2.218,rojo)
- b(4.856,1.062,6.219,1.254,6.119,3.196,rojo)
- b(4.857,H-.107,6.219,1.254,.218,3.196,rojo)
- b(0,H/2-1,0,3.99,H+2,22.1,rojo)
- b(0,H/2-1,0,11.61,H+2,6,rojo)
+ const {b,vano,piso,escalera,jardin}=herramientas(d,maxx)
+ // Tres bandas de ventanas en el testero y paso abierto bajo la losa.
+ // Los apoyos quedan metidos respecto al ladrillo. La losa compensa
+ // el desnivel transversal del terreno sin tapar las ruedas.
+ const forjado=3.83,base=.753
+ b(0,(H+forjado)/2,0,3.99,H-forjado,22.1,rojo)
+ b(-3.73,(H+forjado)/2,-.37,3.504,H-forjado,20.76,rojo)
+ b(-5.633,(H+forjado)/2,0,.345,H-forjado,6,rojo)
+ b(3.013,(H+forjado)/2,-.37,2.054,H-forjado,20.76,rojo)
+ for(const [u,v,f] of [[5.49,-9.09,3.32],[5.49,-3.556,2.277],[5.805,-2.49,1.036],
+  [5.805,2.526,.953],[5.49,3.803,1.754],[5.49,8.89,2.24]]){
+  b((u+4)*.5,(H+forjado)*.5,v,u-4,H-forjado,f,rojo)
+ }
+ b(0,-.083,-.03,11.568,2*base+.166,22.145,0x787778)
+ b(0,3.937,-.22,10.98,.215,21.031,rojo)
+ b(0,3.94,.015,11.61,.207,5.966,rojo)
+ b(0,2.118,5.824,4.163,3.445,10.736,0x7b6154)
+ for(const x of [-4.244,0,4.244])for(const z of [-9.228,-3.762,1.67,7.615]){
+  b(x,2.299,z,.428,3.137,.529,0xd5cec0)
+  b(x,3.764,z,.591,.192,.709,0xbeb7ad)
+  b(x,.928,z,.447,.36,.557,0x62564c)
+ }
+ if(d.detalle){
+  for(const x of [-3.769,-1.31,1.31,3.769])b(x,base+.006,-6.431,.091,.013,4.82,0xddd9cc)
+  d.estacionado(-2.613,-6.401,0,0x394557,base,true)
+  d.estacionado(2.663,-6.196,Math.PI,0x25262b,base)
+  d.estacionado(3.53,-.89,0,0xc5c1bb,base,true,.94)
+ }
  b(0,H+.26,0,3.99,.53,22.1,rojo)
  b(0,H+.94,-.14,4.25,2.07,4.89,rojo)
  b(0,H+2.04,-.14,4.68,.17,5.12,arena)
  for(const s of [-1,1]){
-  b(5.26*s,H/2-.5,10.22,.49,H+1,1.1,rojo)
+  b(5.26*s,(H+forjado)/2,10.22,.49,H-forjado,1.1,rojo)
   b(3.51*s,H+.33,10.6,3.04,.68,.24,rojo)
   for(let i=0;i<8;i++){
    const y=4.08+3*i
@@ -184,30 +202,52 @@ function maxxis(d){
    b(s*3.51,y+.025,10.39,3.11,.21,.79,piedra)
    b(s*3.51,y+.502,10.672,3.11,.79,.221,rojo)
    b(s*3.51,y+.98,10.672,3.11,.098,.114,metal)
-   b(s*3.55,y+1.53,-10.783,2.22,1.65,.084,vidrio)
-   for(const k of [-1,1]){
-    if(s===1&&k===1){
-     b(4.874,y+.006,6.213,1.242,.154,3.191,0xc6bfb6)
-     b(4.291,y+1.243,6.216,.084,2.311,3.034,i%3?0x536976:0x3b4d57)
-     b(5.378,y+.571,6.212,.063,.888,3.134,0x758c91)
-     b(5.384,y+1.056,6.212,.081,.074,3.176,metal)
-     if(d.detalle){
-      for(let j=0;j<4;j++)b(4.376,y+1.241,4.716+j*.998,.061,2.324,.055,marco)
-      for(const v of [.118,2.379])b(4.37,y+v,6.211,.062,.079,3.074,marco)
-      for(const v of [4.67,7.741])b(5.413,y+.578,v,.049,1.017,.057,metal)
-      b(5.357,y+.142,6.21,.196,.107,3.162,piedra)
-      b(5.84,y+1.68,1.63,.116,.77,.93,oscuro)
-     }
-     continue
-    }
-    b(s*5.505,y+1.61,6.218*k,.088,1.47,2.23,vidrio)
+   if(s<0)for(const k of [-1,1]){
+    b(-5.505,y+1.61,6.218*k,.088,1.47,2.23,vidrio)
     if(d.detalle){
-     b(s*5.56,y+1.61,6.218*k,.067,1.51,.047,marco)
-     b(s*5.53,y+.876,6.218*k,.16,.072,2.34,piedra)
-     b(s*5.84,y+1.68,k*1.63,.116,.77,.93,oscuro)
+     b(-5.56,y+1.61,6.218*k,.067,1.51,.047,marco)
+     b(-5.53,y+.876,6.218*k,.16,.072,2.34,piedra)
+     b(-5.84,y+1.68,k*1.63,.116,.77,.93,oscuro)
     }
    }
    if(d.detalle)b(s*3.51,y+.855,10.68,3.12,.084,.29,arena)
+  }
+ }
+ // Al fondo se ven ocho bandas. En las de abajo, los dos huecos
+ // contiguos tienen las barandas horizontales más claras.
+ for(let i=0;i<8;i++){
+  const y=4.08+i*3
+  for(const [x,z,w] of [[-3.558,-10.801,1.759],[-.081,-11.098,1.729],[3.581,-10.801,1.899]]){
+   const yy=y+1.594,t=i===1&&x>0?oscuro:(i+(x<0?1:0))%4===0?0x799099:0x6e8088
+   b(x,yy,z,w+.062,1.316,.084,0x784932)
+   b(x,yy,z-.048,w,1.243,.052,t)
+   if(!d.detalle)continue
+   b(x,yy-.641,z-.067,w+.087,.051,.108,0xb98466)
+   b(x,yy+.625,z-.063,w+.035,.044,.084,metal)
+   for(let k=-1;k<=1;k++)b(x+k*w*.487,yy,z-.087,.042,1.238,.049,marco)
+  }
+  // Las jambas tienen fondo real. La abertura central de la planta
+  // catastral avanza unos 30 cm respecto a las dos laterales.
+  for(const [z,w,x] of [[-5.998,2.728,5.49],[-1.10,1.78,5.805],[1.152,1.856,5.805],[6.218,3.125,5.49]]){
+   const mitad=Math.abs(z)<2
+   const x0=4.018,a=x-x0,m=(a*.5+x0)
+   b(m,y+2.737,z,a,.535,w+.059,rojo)
+   b(m,y+.044,z,a,.126,w+.042,0xbe8665)
+   if(mitad&&z<0)b(m,y+1.466,0,a,2.985,.46,rojo)
+   if(z<0&&!mitad)b(m,y+1.43,-7.342,a,2.859,.275,rojo)
+   b(x0+.046,y+1.256,z,.072,2.425,w,i%3?0x536976:0x3b4d57)
+   b(x-.093,y+.591,z,.051,.957,w-.039,i===0?0x73685f:0x758c91)
+   b(x-.084,y+1.091,z,.084,.067,w,metal)
+   if(!d.detalle)continue
+   for(let j=0;j<4;j++)b(x0+.132,y+1.273,z+(j/3-.5)*(w-.08),.064,2.378,.058,marco)
+   for(const v of [.123,2.424])b(x0+.126,y+v,z,.063,.071,w,marco)
+   for(const u of [-.481,.481])b(x-.064,y+.58,z+u*w,.053,1.034,.056,metal)
+   b(x-.127,y+.158,z,.197,.103,w-.028,piedra)
+   if(i<2)for(let j=0;j<4;j++)b(x-.041,y+.323+j*.186,z,.051,.052,w-.043,marco)
+  }
+  for(const z of [-7.912,-3.564,3.726,8.42]){
+   b(5.509,y+1.984,z,.066,.386,1.024,oscuro)
+   if(d.detalle)b(5.552,y+1.772,z,.109,.048,1.082,0xb97455)
   }
  }
  const y=piso(1,11)+.43
@@ -215,7 +255,6 @@ function maxxis(d){
  vano(0,y+1.39,11.281,2.41,2.71,2,oscuro)
  b(0,y+3.09,11.72,5.24,.39,1.96,piedra)
  b(0,y+3.184,12.59,4.03,.61,.29,metal)
- placa(0,y+3.19,12.746,3.06,'MAXXIS','#f7e9cb')
  for(const s of [-1,1]){
   b(s*2.34,y+1.25,12.348,.29,3.39,.4,rojo)
   b(s*3.55,1.37,10.18,3.06,3.64,.29,metal)
@@ -358,9 +397,17 @@ export const villa47=[
  vista('lanzerotti','Lanzerotti','100-78',
   'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
   'Fotografía parcial de la esquina baja y escaleras · plantas altas estimadas',[lan],1.88,24.54,-.29,lanzerotti),
- vista('maxxis','Edificio Maxxis','99-121',
+ {...vista('maxxis','Edificio Maxxis','99-121',
   'https://cdn2.infocasas.com.uy/repo/img/6a7f6dfb670b0_infocdn__d67e37fc-a319-48dc-aa97-ce9e97e06bbe.jpeg',
-  'Balcón lateral y corredera · repetición por planta, acceso y remate estimados',[maxx],9.51,26.22,-.28,maxxis),
+  'Balcones laterales, testero y garaje abierto desde Brizza · acceso y remate estimados',[maxx],9.51,26.22,-.28,maxxis),
+  perspectivas:[
+   {vista:'brizza',nombre:'Desde el balcón de Brizza',origen:[-3661.1,-921],
+    ojo:[-3649.554,11.162,-928.85],rumbo:1.335,inclinacion:.0658,campo:94.47},
+   {vista:'garaje',nombre:'Parqueaderos y columnas',origen:[maxx.x,maxx.z],
+    ojo:[-3634.123,2.477,-918.712],rumbo:Math.PI-maxx.a+.006,inclinacion:.009,campo:63},
+   {vista:'ventanas',nombre:'Ventanales del fondo',origen:[maxx.x,maxx.z],
+    ojo:[-3635.899,10.462,-918.382],rumbo:Math.PI-maxx.a+.091,inclinacion:-.199,campo:74}
+  ]},
  vista('99-107','Viviendas del 99-107','99-107',
   'https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310',
   'Plantas de las casas',casas,2.129,28.38,-.106,pareadas)
