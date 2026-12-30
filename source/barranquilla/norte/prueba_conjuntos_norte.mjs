@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-46-bloque-largo':1,'villa-46-retiro':1,'villa-47-tres-plantas':1,'villa-47-pareja':1,'villa-46-pareja':1,'villa-47-medianera':1,'villa-46-medianera':1,'villa-foscari':1,'villa-98-sur-1':1,'villa-98-sur-2':1,'villa-98-sur-3':1,'villa-jardin-47-98':1,'villa-costado-98-47':1,'villa-fila-48-oeste':4,'villa-fila-48-este':4,
  'riomar-patio-90':1,'riomar-geraldine-1':1,'riomar-geraldine-2':1,'villa-48-gemelas':1,
  'villa-49c-101-64':1,'villa-49d-101-87':1,'villa-102-49c-25':1,'villa-49c-cruce-101':1,'villa-49c-lote-24535':1,'villa-49c-frente-14':1,'villa-49c-angosto':1,'villa-49c-curva':1,'villa-49c-frente-86':1,'villa-49c-rasante':1,'villa-49c-altafulla':1,'villa-102-intermedia':1,'villa-49d-102-15':1,'villa-102-esquina-49d':1,'villa-49d-entrantes':1,'villa-49d-escalon':1,'villa-49d-contigua':1,'villa-49d-retranqueo':1,'villa-49d-patio-u':1,'villa-49c-101-giro':1,'villa-49c-101-larga':1,'villa-101-giro-49d':1,'villa-101-pareada':1,'villa-101-patio':1,'villa-101-retiro':1,'villa-49d-teresita':1,'villa-49d-teresita-fondo':1,'villa-49d-teresita-lado':1,
  'riomar-arcos-56':1,'riomar-lateral-56':1,'riomar-tejas-56':1,
@@ -2082,4 +2083,51 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  assert.equal(n,2)
+}
+
+// La foto del tramo de la 46 se compara en 1000 por 563 píxeles.
+// No se usa la posición aparente de los árboles para inferir la parcela.
+{
+ const q=red.norte.get('villa-46-bloque-largo')
+ const t=q.perspectivas.find(o=>o.vista==='anden')
+ const cam=new T.PerspectiveCamera(t.campo,1000/563,.05,200)
+ const [x,h,z]=t.ojo
+ cam.position.set(x,h+cota(...t.origen),z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ');cam.updateMatrixWorld(true)
+ const d=tallerUrbano(-13,-3,true)
+ q.dibujar(d)
+ const and=d.terminar().children.find(m=>m.name==='46 · andén y sardineles')
+ assert.ok(and)
+ and.updateMatrixWorld(true)
+ const p=and.geometry.attributes.position
+ assert.ok(p.array.every(Number.isFinite))
+ assert.ok(and.geometry.attributes.normal.array.every(Number.isFinite))
+ const C=.8908525437263676,S=.4542925768007444
+ let err=0
+ const control=[[7.6,.844,61,448],[7.6,-.774,476,493],[9.944,.844,204,296],[9.944,-.774,443,309],
+  [13.006,.844,273,207],[13.006,-.774,428,211],[16,.844,306,145],[16,-.774,414,159],
+  [21,1.694,318,114],[21,.076,372,120],[31,1.694,328,90],[31,.076,368,92]]
+ for(const [u,v,a,b] of control){
+  const m=-3376.8+C*u+S*v,n=-736.7+S*u-C*v
+  const vec=new T.Vector3(m,cota(m,n)+.164,n).project(cam)
+  err+=((vec.x+1)*500-a)**2+((1-vec.y)*281.5-b)**2
+ }
+ const rms=Math.sqrt(err/control.length)
+ assert.ok(rms<21,'46 · encuadre del andén '+rms)
+ for(let j=0;j<p.count;j++){
+  const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(and.matrixWorld)
+  const altura=v.y-cota(v.x,v.z)
+  assert.ok(altura>=-.02&&altura<.166,'Sardinel fuera de rasante')
+ }
+ console.log('Andén de la 46 · 12 puntos de referencia, RMS',rms.toFixed(2))
+}
+
+{
+ for(let j=0;j<205;j++){
+  const u=4+.5*j
+  assert.ok(!red.solidosNorte(-3376.8+.89085254*u,-736.7+.45429258*u,.55,0),'Andén obstruido')
+ }
+ for(const [u,ocupa] of [[7,true],[20,false],[25,false],[28,true],[32,false],[37,false],[43,true],[55,false],[59,false],[63,true],[70,false],[74,false],[81,true]]){
+  assert.equal(red.solidosNorte(-3376.8+.89085254*u+.45429258*4.16,-736.7+.45429258*u-.89085254*4.16,.25,0),ocupa,'Acceso 46 · '+u)
+ }
 }

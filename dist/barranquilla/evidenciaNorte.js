@@ -2,6 +2,21 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "villa-46-bloque-largo":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Planta de 35 m entre las dos carreras. El mapa asigna 16 m sin confirmar los niveles. La foto de 2019 documenta el andén de este tramo. Altura, accesos, color y vanos por confirmar.","fotos":[]},
+ "villa-46-retiro":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Bloque de tres plantas con un retiro de 30 m al andén. Fachada, jardín y acceso estimados.","fotos":[]},
+ "villa-47-tres-plantas":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Bloque de tres pisos. El espacio al fondo con la otra casa mide 1,3 m. Fachada y acceso estimados.","fotos":[]},
+ "villa-47-pareja":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Planta de 11,91 por 13,86 m. Altura, vanos y puertas estimados.","fotos":[]},
+ "villa-46-pareja":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Planta de 11,59 por 19,11 m. Altura, vanos y puertas estimados.","fotos":[]},
+ "villa-47-medianera":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Dos plantas y medianera estrecha sobre la casa que da a la 46. Acceso y acabados estimados.","fotos":[]},
+ "villa-46-medianera":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Planta profunda con casi 19 m entre el frente y el eje peatonal. Alzado y puertas estimados.","fotos":[]},
+ "villa-foscari":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"El punto del directorio está a medio metro del borde de esta planta, junto a Melilla. Se conservan los seis metros provisionales. Faltan pisos, foto exterior y ubicación exacta de la puerta.","fotos":[],"ficha":"https://www.google.com/maps/search/?api=1&query=Edificio+Foscari+Barranquilla&query_place_id=ChIJPUuzDwAt9I4R0x3Sri9l1Sc"},
+ "villa-98-sur-1":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Primer elemento de la hilera desde la avenida. Altura y vanos estimados. Dos placas distintas coinciden en un punto y no se identifican con esta puerta.","fotos":[]},
+ "villa-98-sur-2":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Planta de 9,56 por 7,5 m. El punto común de las placas 46-08 y 46-20 no identifica una puerta. Frente provisional.","fotos":[]},
+ "villa-98-sur-3":{"nivel":"planta","fuente":"norte/villaAvenida46","nota":"Último módulo de la hilera hacia la 47. Altura, color y puertas estimados.","fotos":[]},
+ "villa-jardin-47-98":{"nivel":"planta","fuente":"norte/villaPatio98","nota":"Dirección de un jardín infantil en dos directorios. Nombre actual y fachada por verificar.","fotos":[],"ficha":"https://www.colegioscolombianos.com/jardin-infantil-happy-kids-atlantico-barranquilla"},
+ "villa-costado-98-47":{"nivel":"planta","fuente":"norte/villaPatio98","nota":"Dos pisos según la cartografía. Fachada estimada, sin atribuir a la casa contigua.","fotos":[]},
+ "villa-fila-48-oeste":{"nivel":"planta","fuente":"norte/villaPatio98","nota":"Contornos y separación del patio. Uso, reparto de vanos y sentido de las entradas sin confirmar.","fotos":[]},
+ "villa-fila-48-este":{"nivel":"planta","fuente":"norte/villaPatio98","nota":"Contornos y separación del patio. Uso, reparto de vanos y sentido de las entradas sin confirmar.","fotos":[]},
  "riomar-patio-90":{"nivel":"planta","fuente":"norte/rioGeraldine","nota":"Cuatro niveles y dos salientes en el mapa. Placa y relación con la cuadra por comprobar. Acceso, materiales y fachadas aproximados.","fotos":[]},
  "riomar-geraldine-1":{"nivel":"planta","fuente":"norte/rioGeraldine","nota":"Nombre y dirección en dos directorios. Cuatro pisos según el anuncio. Asociación a la planta por posición. Alzados, cerramiento y acceso sin foto.","fotos":[]},
  "riomar-geraldine-2":{"nivel":"planta","fuente":"norte/rioGeraldine","nota":"Nombre del marcador de esquina y dirección en registro empresarial. Se mantienen los 8 m provisionales. Sin recuento de pisos ni foto de los alzados.","fotos":[]},
