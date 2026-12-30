@@ -5,8 +5,8 @@ const A=atan2(.8,.6),U=59.84,V=-8.3,W=16.61,L=33.24
 export const puntoEncanto=(u,v)=>[-2271+.6*u+.8*v,-1374-.8*u+.6*v]
 const [X,Z]=puntoEncanto(U,V)
 
-// La malla base cae 1,6 m de una caja a otra. Se aplana solo el campo
-// de juego. La transición termina antes de la vía y de los otros bloques.
+// La malla base cae 1,6 m de una caja a otra. Se aplana el campo de juego
+// y la zona de baño. La transición termina antes de la vía y de los otros bloques.
 export function nivelarEncanto(cota){
  const nodos=[],nivel=cota(X,Z)
  for(let x=-2268;x<=-2216;x+=2)for(let z=-1454;z<=-1400;z+=2){
@@ -15,6 +15,16 @@ export function nivelarEncanto(cota){
   if(d>=7.42)continue
   const t=max(0,(d-2.915)/(7.42-2.915))
   nodos.push([x,z,Math.round(1000*(nivel+(cota(x,z)-nivel)*t*t*(3-2*t)))])
+ }
+ // El agua y el andén comparten cota. Franja de enlace con el césped
+ // exterior, sin desplazar la cancha ni las viviendas a ambos lados.
+ const [px,pz]=puntoEncanto(1.6,.8),y=cota(-2271,-1374)
+ for(let x=-2296;x<=-2242;x+=2)for(let z=-1400;z<=-1348;z+=2){
+  const u=.6*(x-px)-.8*(z-pz),v=.8*(x-px)+.6*(z-pz)
+  const d=hypot(max(0,abs(u)-12.8),max(0,abs(v)-7.36))
+  if(d>=6.9)continue
+  const t=max(0,(d-2.915)/(6.9-2.915))
+  nodos.push([x,z,Math.round(1000*(y+(cota(x,z)-y)*t*t*(3-2*t)))])
  }
  return nodos
 }

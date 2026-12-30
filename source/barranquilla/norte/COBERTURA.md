@@ -6,9 +6,9 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 436 | 393 | 342 |
 | Riomar | 358 | 117 | 241 | 106 |
-| Altos De Riomar | 612 | 154 | 458 | 217 |
+| Altos De Riomar | 612 | 157 | 455 | 216 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 911 | 1092 | 665 |
+| Total | 2003 | 914 | 1089 | 664 |
 
 293 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -20,15 +20,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 50 | 149 | 125 | 2 | 14 | 72 | 0 | 24 |
 | Riomar | 19 | 13 | 70 | 1 | 0 | 0 | 5 | 9 |
-| Altos De Riomar | 21 | 32 | 51 | 6 | 0 | 34 | 0 | 10 |
+| Altos De Riomar | 21 | 32 | 51 | 6 | 0 | 34 | 0 | 13 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 96 | 377 | 256 | 9 | 14 | 106 | 5 | 48 |
+| Total | 96 | 377 | 256 | 9 | 14 | 106 | 5 | 51 |
 
-738 huellas tienen alguna referencia visual del sitio o del conjunto, con 564 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
+738 huellas tienen alguna referencia visual del sitio o del conjunto, con 564 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
 
 [Revisar 1907 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-869 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+872 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -142,6 +142,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-edificio-85 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | riomar-elite-58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-encanto | 0 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-encanto-piscina | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | riomar-epoca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-espiritu-santo | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-esquina-59b-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

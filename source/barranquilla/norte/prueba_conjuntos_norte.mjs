@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-encanto-piscina':3,
  'riomar-castello':1,'riomar-cubierta-155':1,'riomar-ala-118':1,'riomar-planta-185':1,'riomar-grove-iii':1,'riomar-retiro-72':1,'riomar-olarte':1,
  'riomar-grove-ii':1,
  'riomar-garajes-59b':1,'riomar-59b-156':2,'riomar-golan':1,'riomar-esquina-64c-94':1,
@@ -1489,4 +1490,40 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  const golpe=r.intersectObjects([...g.children,...a.children],false)[0]
  assert.ok(golpe.distance>7.8&&golpe.distance<8.35)
  console.log('Villa Valentina · dos casas, portón y dos paños de baldosas',golpe.distance)
+}
+
+import {puntoEncanto} from '../../../dist/barranquilla/rioEncantoPatio.js'
+import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
+{
+ const q=red.norte.get('riomar-encanto-piscina')
+ const suelo=red.suelos.get(-9006).find(s=>s.osm===1002762020)
+ assert.equal(suelo.tipo,9)
+ assert.equal(vasoEncanto.length*2+2,suelo.p.length)
+ for(const [i,[u,v]] of vasoEncanto.entries()){
+  const [x,z]=puntoEncanto(u,v)
+  assert.ok(Math.hypot(x-suelo.p[2*i],z-suelo.p[2*i+1])<.001)
+ }
+ const y=cota(-2271,-1374)
+ for(let i=0;i<=25;i++)for(let j=0;j<=15;j++)
+  assert.ok(Math.abs(cota(...puntoEncanto(i*25.6/25-11.2,j*14.72/15-6.56))-y)<.002)
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-9,-6,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  for(const t of q.perspectivas){
+   const [x,h,z]=t.ojo
+   const dir=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
+   const r=new T.Raycaster(new T.Vector3(x,y+h,z),dir,.01,45)
+   const hit=r.intersectObjects(g.children,false)[0]
+   if(t.vista==='alero'){
+    assert.ok(hit.distance>8&&hit.distance<9.5)
+   }else{
+    assert.equal(hit.object.name,detalle?'Piso de galería':'El Encanto · espejo de agua')
+    assert.ok(ocupa(suelo.p,hit.point.x,hit.point.z,0))
+    if(detalle)assert.equal(hit.object.material.customProgramCacheKey(),'piscina-norte-1')
+   }
+  }
+ }
+ console.log('El Encanto · quince vértices, 416 cotas de andén y seis vistas')
 }
