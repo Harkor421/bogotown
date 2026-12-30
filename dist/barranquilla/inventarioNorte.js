@@ -38,7 +38,7 @@ export function inventarioNorte(red,conPlano=false){
   const niveles=volumen?.[2]??modelo?.pisosJuego??(b.pisos||0)
   const [lat,lon]=coordenadas(b.x,b.z)
   filas.push({id,barrio,nombre,direccion,huella:conPlano?b.huella:undefined,modelo:modelo?.id||'',x:b.x,z:b.z,lat,lon,
-   pisos:niveles,alto:+altura.toFixed(2),tipo:b.tipo,material:b.materiales?.slice(1)||[],enlace})
+   pisos:niveles,alto:+altura.toFixed(2),tipo:modelo?.tipoJuego??b.tipo,material:b.materiales?.slice(1)||[],enlace})
  }
  return filas.sort((a,b)=>zonas.indexOf(a.barrio)-zonas.indexOf(b.barrio)||b.alto-a.alto||a.id.localeCompare(b.id))
 }

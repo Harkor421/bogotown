@@ -41,7 +41,7 @@ function edificiosLejanos(red){
    esfera:omitir,adoquin:omitir,perfiles:omitir,panel:omitir,aviso:omitir,arbol:omitir,farol:omitir,tronco:omitir,viga:omitir,
    mata:omitir,bajoMarquesina:omitir,cieloRaso:omitir,cristalClaro:omitir,verja:omitir,tejado:omitir})
  }
- const generico=b=>!incluidos.has(red.modeloNorte?.(b))
+ const generico=b=>b.osm!==682902319&&!incluidos.has(red.modeloNorte?.(b))
  return {celdas,generico,incluidos}
 }
 

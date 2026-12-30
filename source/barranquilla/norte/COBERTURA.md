@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 369 | 460 | 398 |
-| Riomar | 358 | 52 | 306 | 159 |
-| Altos De Riomar | 612 | 123 | 489 | 239 |
-| Buenavista | 204 | 197 | 7 | 0 |
-| Total | 2003 | 741 | 1262 | 796 |
+| Villa Santos | 829 | 370 | 459 | 398 |
+| Riomar | 358 | 53 | 305 | 158 |
+| Altos De Riomar | 612 | 124 | 488 | 238 |
+| Buenavista | 204 | 198 | 6 | 0 |
+| Total | 2003 | 745 | 1258 | 794 |
 
-323 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+322 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 35 | 128 | 74 | 14 | 96 | 1 | 21 |
-| Riomar | 15 | 9 | 23 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 18 | 29 | 41 | 0 | 34 | 1 | 0 |
-| Buenavista | 5 | 165 | 6 | 0 | 20 | 1 | 0 |
-| Total | 73 | 331 | 144 | 14 | 150 | 8 | 21 |
+| Villa Santos | 35 | 128 | 75 | 14 | 96 | 1 | 21 |
+| Riomar | 15 | 9 | 24 | 0 | 0 | 5 | 0 |
+| Altos De Riomar | 18 | 29 | 42 | 0 | 34 | 1 | 0 |
+| Buenavista | 5 | 184 | 8 | 0 | 0 | 1 | 0 |
+| Total | 73 | 350 | 149 | 14 | 130 | 8 | 21 |
 
-548 huellas tienen alguna referencia visual del sitio o del conjunto, con 374 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 193 huellas con modelo.
+572 huellas tienen alguna referencia visual del sitio o del conjunto, con 389 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
 
-689 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+693 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -46,9 +46,10 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-bonavista-salon | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | buena-brizo-pabellon | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | buena-brizzo | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| buena-castellana-anexo | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | buena-constructor | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | buena-homecenter | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| buena-la-castellana | 0 | 0 | 0 | 0 | 20 | 0 | 0 |
+| buena-la-castellana | 0 | 19 | 1 | 0 | 0 | 0 | 0 |
 | buena-palm-avenue | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-raquetas | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | buena-reserva | 0 | 49 | 0 | 0 | 0 | 0 | 0 |
@@ -114,6 +115,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-ibiza-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-inurbanas | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-jardin-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-juegos-bosques | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-ladrillo-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-langolo | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-laureles | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
@@ -139,6 +141,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-puerta-sol | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
 | riomar-rigal | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-samoa-2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-sister-johanna | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-soho-53 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
@@ -160,6 +163,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | torres-atlantico | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-antepecho | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-100-arco | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-100-granate | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-100-reja | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-100-vecina | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-103-alero | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -283,9 +287,8 @@ Las siguientes piezas admiten una revisión más precisa. Los nombres provisiona
 | [osm_-8005_516502249](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-8005_516502249) | Riomar | Edificio Mallorca | [Consultar](https://mapcarta.com/W516502249) | Nombre por identificador de OpenStreetMap. Falta confirmar la dirección del acceso y las dos caras de la esquina. |
 | [osm_-6005_697242589](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6005_697242589) | Riomar | Edificio Turín | [Consultar](https://www.aptologia.com/edificio/barranquilla/turin) | Posición probable por placa y directorio. Falta contrastar el frente y el número de niveles. |
 | [cat_-11008_288809](../../../dist/barranquilla/fachadas.html?filtro=revision#cat_-11008_288809) | Buenavista | Brizo y Altos de Bonavista | [Consultar](https://www.openstreetmap.org/way/677562758) | Predio compartido. Falta identificar el edificio y conseguir su foto. |
-| [osm_-13006_683448794](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_683448794) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | El anuncio de la vivienda no permite confirmar las instalaciones comunes. |
 | [osm_-12008_1366735820](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-12008_1366735820) | Buenavista | Palm Avenue · Anexo | [Consultar](https://www.openstreetmap.org/way/1366735822) | Las fotografías de las torres dejan pendiente esta pieza baja. |
 | [osm_-12008_682947246](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-12008_682947246) | Buenavista | Palm Avenue · Anexo | [Consultar](https://www.openstreetmap.org/way/1366735822) | Las fotografías de las torres dejan pendiente esta pieza baja. |
-| [osm_-13006_677161647](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_677161647) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | El anuncio de la vivienda no permite confirmar las instalaciones comunes. |
-| [osm_-13006_677161648](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_677161648) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | El anuncio de la vivienda no permite confirmar las instalaciones comunes. |
+| [osm_-13006_677161647](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_677161647) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | Dos piezas pequeñas en el extremo opuesto al pabellón. Las fotos de la piscina no muestran su función. |
+| [osm_-13006_677161648](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_677161648) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | Dos piezas pequeñas en el extremo opuesto al pabellón. Las fotos de la piscina no muestran su función. |
 | [osm_-14006_677169765](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14006_677169765) | Buenavista | Vizcaya · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655626) | Junto a las piscinas. La fotografía de la entrada no cubre esta zona. |

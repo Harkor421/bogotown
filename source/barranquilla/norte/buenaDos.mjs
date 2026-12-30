@@ -54,6 +54,7 @@ function primeraSuperficie(r,dist){
 }
 let total=0,medio=0,rotulos=0
 const errores=[]
+let rotulos52b=0
 for(const [k,q] of buenaDos.entries()){
  const grupo=new T.Group()
  const {id,x,z,a,elevacion:e,radio}=q
@@ -96,6 +97,31 @@ for(const [k,q] of buenaDos.entries()){
  retrato.position.copy(ojo)
  retrato.lookAt(x+sin(a),ojo.y+.05-e,z-cos(a))
  retrato.updateMatrixWorld()
+ // La esquina de la 52B tiene una cámara peatonal y dos rótulos en
+ // el retorno de la marquesina. En cada cara usamos su propia llegada.
+ if(id==='buena-luxury'){
+  assert.deepEqual(q.perspectivas.map(v=>v.vista),['jardines','52b'])
+  for(const t of q.perspectivas){
+   const [X,Y,Z]=t.ojo,base=cota(...t.origen)+Y
+   assert.ok(!red.sectores.bloqueo(X,Z,.71,0,'pie'),id+' · cámara '+t.vista)
+   assert.ok(base-cota(X,Z)>1.32&&base-cota(X,Z)<1.91)
+   const dir=new T.Vector3(sin(t.rumbo),-Math.tan(t.inclinacion),-cos(t.rumbo)).normalize()
+   const r=new T.Raycaster(new T.Vector3(X,base,Z),dir,.08,50)
+   const hit=r.intersectObject(grupo,true)[0]
+   assert.ok(hit&&hit.distance>17&&hit.distance<25,id+' · centro de '+t.vista)
+   const vecino=primeraSuperficie(r,hit.distance)
+   assert.ok(vecino&&Math.abs(hit.distance-vecino.distance)<.055,id+' · vista de '+t.vista)
+  }
+ }
+ const esquina=q.perspectivas?.find(v=>v.vista==='52b')
+ let lateral
+ if(esquina){
+  const [x,y,z]=esquina.ojo
+  lateral=retrato.clone()
+  lateral.position.set(x,cota(...esquina.origen)+y,z)
+  lateral.lookAt(x+sin(esquina.rumbo),lateral.position.y-Math.tan(esquina.inclinacion),z-cos(esquina.rumbo))
+  lateral.updateMatrixWorld()
+ }
  // Centro y cuatro puntos interiores de cada rótulo.
  grupo.traverse(mesh=>{
   if(mesh.name!=='Paños de fachada')return
@@ -104,14 +130,17 @@ for(const [k,q] of buenaDos.entries()){
    const vertices=Array.from({length:4},(_,j)=>new T.Vector3().fromBufferAttribute(pos,i+j))
    const [a,,c]=vertices
    const p=a.clone().lerp(c,.5)
+   const desde52b=lateral&&p.distanceTo(lateral.position)<p.distanceTo(ojo)
+   if(desde52b)rotulos52b++
+   const cam=desde52b?lateral:retrato,origen=cam.position
    rotulos++
    for(const v of [p,...vertices.map(w=>w.lerp(p,.28))]){
-    const encuadre=v.clone().project(retrato)
+    const encuadre=v.clone().project(cam)
     if(Math.max(Math.abs(encuadre.x),Math.abs(encuadre.y))>1)errores.push([id,'retrato',encuadre.x,encuadre.y])
-    const ray=new T.Raycaster(ojo,v.clone().sub(ojo).normalize(),.03,v.distanceTo(ojo)+.03)
+    const ray=new T.Raycaster(origen,v.clone().sub(origen).normalize(),.03,v.distanceTo(origen)+.03)
     if(ray.intersectObject(grupo,true)[0]?.object!==mesh)errores.push([id,'rótulo tapado',i])
-    const sector=primeraSuperficie(ray,v.distanceTo(ojo))
-    if(!sector||Math.abs(sector.distance-v.distanceTo(ojo))>.035)errores.push([id,'rótulo desde la calle',i])
+    const sector=primeraSuperficie(ray,v.distanceTo(origen))
+    if(!sector||Math.abs(sector.distance-v.distanceTo(origen))>.035)errores.push([id,'rótulo desde la calle',i])
    }
   }
  })
@@ -135,6 +164,7 @@ for(const [k,q] of buenaDos.entries()){
  console.log({id,cuerpos,bajos,ms:Math.round(ms),vistas})
 }
 console.log({total,medio,rotulos})
-assert.equal(rotulos,8)
+assert.equal(rotulos,10)
+assert.equal(rotulos52b,2)
 assert.deepEqual(errores,[])
 assert.ok(total<10000&&medio<3300)

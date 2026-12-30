@@ -209,13 +209,42 @@ function vizcaya(d,h,[mayor,menor]){
  maceta(d,7.963,-5.415,h)
 }
 function castellana(d,h,[p]){
- escalera(d,p,1,h)
- baranda(d,-5.467,-3.893,5.527,-3.893,h)
- baranda(d,-5.469,-3.889,-5.469,3.627,h)
- baranda(d,-5.462,3.639,-1.968,3.639,h)
- baranda(d,5.531,-3.89,5.531,.957,h)
- maceta(d,4.981,-3.266,h)
+ // El vaso pequeño elevado está dentro del perímetro 1244655635.
+ // Se ve contra el borde del fondo, junto a la escalera de acero.
+ escalera(d,p,10,h)
+ const n=d.detalle?28:14
+ for(let i=0;i<n;i++){
+  const a=2*PI*i/n
+  const aro=(r,y,t,f,color)=>d.caja(-.266+r*sin(a),h+y,-2.061+r*cos(a),2*r*Math.tan(PI/n)+.034,t,f,a,color)
+  aro(1.146,.094,.221,.177,0x214d82)
+  aro(1.147,.209,.075,.24,marfil)
+  if(d.detalle)aro(1.228,.11,.067,.043,i%2?0x2f4e7e:0x223b6c)
+ }
+ function balaustrada(x,z,X,Z){
+  const a=atan2(z-Z,X-x),l=hypot(X-x,Z-z),n=ceil(l/.376)
+  for(const y of [.082,.79])d.caja((x+X)/2,h+y,(z+Z)/2,l+.045,.137,.188,a,marfil)
+  for(let i=0;i<n;i++){
+   const u=x+i*(X-x)/n,v=z+i*(Z-z)/n
+   d.tronco(u,h+.422,v,.057,.057,.633,marfil)
+   if(d.detalle){
+    d.tronco(u,h+.238,v,.097,.056,.249,marfil)
+    d.esfera(u,h+.64,v,.086,.093,.086,piedra)
+   }
+  }
+ }
+ balaustrada(-5.611,1.517,-5.611,-1.674)
+ balaustrada(-5.611,-1.674,-5.496,-3.877)
+ balaustrada(-3.324,-3.891,1.487,-3.891)
+ // Foco negro de pie y setos bajos. La vista queda entre las dos matas.
+ d.tronco(-5.697,h+1.138,-1.386,.054,.041,2.344,0x313234)
+ d.tronco(-5.697,h+2.349,-1.386,.123,.109,.281,marfil)
+ d.tronco(-5.697,h+2.56,-1.386,.197,.037,.163,0x272c30)
+ for(const [x,z] of [[-5.651,2.907],[3.96,3.28],[5.418,-1.011]]){
+  for(const k of [-1,0,1])d.esfera(x+.19*k,h+.331+k*.036,z+.295*k,.469,.482,.458,k?0x58853d:0x436930)
+  if(d.detalle)for(let j=0;j<10;j++)d.esfera(x+.46*sin(3*j),h+.571+.188*sin(j),z+.44*cos(5*j),.155,.17,.184,j%3?0x688635:0x365b28)
+ }
 }
+const fotoCastellana='https://img.fazwaz.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJpbmdlc3RlclwvMGI3MmEzODktY2QxMi00MmVkLWIxMmQtZGY5M2YxZmYxNWRkXC8yZjc1MzJlYTQ3MDI0NWNiYTM0NjAzN2IyN2NmYTU0ZjMyNDY2MzViMTliYjkwMzYyMGM2NjIyZWZmOGEyYjZmLmpwZWciLCJlZGl0cyI6eyJyb3RhdGUiOm51bGx9fQ=='
 // La planta cartográfica solo registra el vaso grande. El vaso de niños
 // de la fotografía se mantiene aparte del inventario de polígonos OSM.
 // +x hacia el anexo y +z hacia la terraza con las sombrillas.
@@ -282,8 +311,8 @@ function alameda(d,h,[p]){
 function visita(id,n,dir,s,ids,h,cam,extra){
  const [u,v,U,V,elevacion]=cam,[x,z]=punto(s,u,v),[X,Z]=punto(s,U,V)
  return {id:'buena-'+id+'-piscina',n,dir,x,z,a:atan2(X-x,z-Z),elevacion,radio:76,
-  alcance:s===ejeAlameda?'Vaso principal del mapa · infantil, terraza y parasoles según fotografía, dimensiones estimadas':'Contorno cartográfico y materiales del sector',
-  fuente:s===ejeAlameda?patioAlameda.foto:'https://www.openstreetmap.org/way/'+ids[0],
+  alcance:extra===castellana?'Vaso del mapa · borde circular y balaustrada según fotografía':s===ejeAlameda?'Vaso principal del mapa · infantil, terraza y parasoles según fotografía, dimensiones estimadas':'Contorno cartográfico y materiales del sector',
+  fuente:extra===castellana?fotoCastellana:s===ejeAlameda?patioAlameda.foto:'https://www.openstreetmap.org/way/'+ids[0],
   ocultar:[],solidos:ids.map(i=>vasos.get(i).map(v=>v*.1)),alto:.72,
   dibujar:d=>conjunto(d,s,ids,h,extra)}
 }
@@ -293,7 +322,7 @@ export const buenaPatios=[
   [10.81,-5.76,-.1,0,.164],vizcaya),
  visita('castellana','La Castellana · Piscina','Carrera 52 #98-105 · Patio',
   [-3184,-1328,-.412,11.63,8.16,-.105],[1244655635],.156,
-  [7.07,5.38,0,1.15,.154],castellana),
+  [8.86,.61,0,-1.911,.219],castellana),
  visita('alameda','Alameda Campestre · Piscina','Carrera 64 #98-90 · Patio',
   ejeAlameda,[1275818921],.218,
   [-9.971,7.933,6.423,2.152,.151],alameda)

@@ -235,27 +235,121 @@ function luxury(d){
   const v=-23.58+5.22*j,x=borde(v)+.5,w=12.41-x
   b(x+w*.5,2.18,v,w,8.04,5.24,0xbebcb5)
   b(x+w*.5,6.25,v,w+.08,.16,5.22,cal)
-  if(alta)for(let t=0;t<7;t++)b(x+w*.5,6.35,v-.39*t,w,.052,.05,0xd2d0c9)
+  if(alta)for(let t=-5;t<=5;t++)b(x+w*.5,6.35,v-.459*t,w,.052,.05,0xd2d0c9)
  }
- b(2.23,2.62,26.11,16.17,6.11,.44,negro)
- vidrio(1.95,2.08,26.35,14.76,3.95,10)
- b(1.95,4.18,26.46,14.76,.58,.15,0xad392a)
- b(-.11,5.92,26.41,20.49,2.24,.93,negro)
- b(-2.4,4.94,27.42,21,.195,4.84,antracita)
- if(alta)for(let i=0;i<5;i++)b(-.11,5.03+.423*i,26.887,20.21,.039,.066,0x171d1f)
- for(const u of [-11.72,-6,9.15])b(u,2.33,29.51,.2,5.06,.18,acero)
- jardin(-5.7,30.19,13)
- d.arbol(-10.44,30.17,5.31,'palma')
- d.arbol(8.74,29.64,4.66,'palma')
+ // Carrera 52. Vanos bajo el voladizo oscuro y el retorno hacia la 98.
+ const canto=0x292b2e,arena=0xb59b7d,metal=0x7f8583
+ b(-1.283,2.54,26.161,22.183,6.22,.334,negro)
+ b(-.382,2.723,26.346,16.138,4.671,.28,arena)
+ vidrio(-.384,2.311,26.516,15.808,3.032,10,1)
+ b(-.381,4.184,26.665,15.729,.67,.105,0x942c23)
+ for(const y of [3.817,4.545])b(-.383,y,26.706,15.787,.057,.067,0xd1ab77)
+ b(-.428,.694,26.684,16.081,.396,.145,arena)
+ b(8.772,2.457,26.574,2.69,5.317,.657,arena)
+ b(-10.172,2.392,26.542,3.451,5.275,.491,arena)
+ b(-1.278,5.92,26.41,22.825,2.24,.93,negro)
+ b(-1.031,5.07,27.933,22.544,.316,3.978,antracita)
+ b(-1.03,5.524,29.811,22.551,1.015,.263,canto)
+ b(-12.154,5.534,27.917,.296,1.031,3.966,canto)
+ for(const u of [-11.835,-7.362,.672,9.614]){
+  b(u,2.363,29.279,.23,5.256,.226,metal)
+  if(alta){
+   b(u,.501,29.275,.354,.488,.357,arena)
+   b(u,4.774,29.297,.321,.332,.327,canto)
+  }
+ }
+ if(alta){
+  for(let i=0;i<5;i++)b(-1.278,5.034+.422*i,26.887,22.814,.039,.066,0x171d1f)
+  for(const y of [5.276,5.618,5.927])b(-1.029,y,29.954,22.543,.044,.064,0x485358)
+  for(let i=-4;i<=4;i++){
+   b(-.384+i*1.582,2.327,26.701,.069,3.038,.066,arena)
+   b(-.373+i*1.542,4.876,28.469,.252,.054,.244,0xffedca)
+   b(-.382+i*1.58,1.49,26.674,1.281,.543,.038,i%3?0x585448:0x735232)
+  }
+  for(const u of [-10.645,-9.821,8.068,8.782,9.483]){
+   b(u,2.776,26.949,.27,.418,.103,0x92958a)
+   b(u,2.736,27.005,.232,.28,.027,0xe1d4b6)
+  }
+ }
+ // La jardinera baja sobre el andén devuelve la esquina. Un segundo
+ // seto delimita el pequeño estacionamiento sin invadir su carril.
+ b(-1.041,.456,28.893,21.443,.351,3.873,0x967a68)
+ b(1.92,.664,30.221,16.512,.651,1.113,0x65493b)
+ b(1.92,.974,30.228,16.619,.103,1.203,0x96674f)
+ b(1.92,1.16,30.253,16.49,.409,1.083,0x527435)
+ b(5.691,1.327,30.245,8.309,.421,1.12,0xd34221)
+ if(alta){
+  for(let k=0;k<41;k++){
+   const u=-6.061+k*.399,r=.281+.049*cos(k)
+   d.esfera(u,1.326+.061*sin(k*4),30.249,r,.249,.438,k>18?0xc9431a:0x6d863a)
+   d.esfera(u+.059,1.429+.069*cos(9*k),30.427,.201,.157,.224,k>18?(k%3?0xef4923:0xff8319):k%2?0x91a23d:0xd5a82a)
+  }
+  for(let i=-3;i<=3;i++)b(-1.17+2.946*i,.655,28.391,.037,.06,2.344,arena)
+ }
+ jardin(-9.534,30.91,5.793,.135)
+ d.arbol(-10.428,29.994,5.987,'palma')
+ d.arbol(-8.624,30.123,5.338,'palma')
+ d.arbol(6.044,28.718,4.901,'palma')
+ // Jardín, pedestal del armario y postes de la isleta en el cruce.
+ jardin(-24.442,30.72,6.921,-.062)
+ b(-25.437,.179,31.417,1.038,.928,.878,0xbdb5a4)
+ b(-25.443,1.073,31.398,.744,.918,.439,0xd1d0c6)
+ b(-25.433,1.55,31.401,.819,.085,.515,metal)
+ if(alta){
+  b(-25.453,1.082,31.641,.609,.742,.034,0xc1c1b9)
+  b(-25.184,1.117,31.67,.041,.172,.036,negro)
+  for(let i=0;i<7;i++){
+   const u=-29.114+1.666*i
+   d.tronco(u,.296,32.384,.053,.048,1.113,canto)
+   d.tronco(u,.765,32.384,.061,.059,.078,metal)
+  }
+ }
+ // Retorno a la carrera 52B. La foto de 2019 sí permite leer
+ // los dos avisos. El amarillo se limita a esta cara.
+ b(4.837,2.36,-26.256,15.02,5.269,.395,canto)
+ b(4.824,5.912,-26.418,15.218,2.217,.643,negro)
+ b(4.762,4.821,-27.08,15.364,.161,2.246,canto)
+ b(-1.039,2.124,-26.54,3.21,5.312,.659,arena)
+ b(3.611,2.026,-26.533,6.046,3.796,.216,0x3b4647)
+ b(3.611,4.187,-26.601,6.046,.672,.245,0xefa823)
+ b(9.481,2.348,-26.471,5.501,5.258,.231,0x45494a)
+ b(3.618,.156,-27.116,6.112,.551,1.917,0xbaac97)
+ if(alta){
+  for(let i=0;i<5;i++)b(4.84,5.047+.4*i,-26.761,15.276,.041,.064,canto)
+  for(let j=-2;j<=2;j++){
+   b(3.601+j*1.203,2.076,-26.663,.069,3.534,.07,metal)
+   d.tronco(3.61+j*1.124,3.425,-26.776,.16,.092,.152,0xf4dbb3)
+  }
+  for(const s of pares)b(3.605+.148*s,1.54,-26.724,.047,.817,.065,acero)
+  for(let j=0;j<9;j++)b(7.161+j*.572,2.362,-26.61,.345,4.986,.184,0x3b3d40)
+ }
+ d.panel(-1.024,3.068,-26.899,PI,2.927,.959,'luxury-nombre',g=>{
+  g.textAlign='center';g.textBaseline='middle'
+  for(const j of [1,0]){
+   g.fillStyle=j?'#775e46':'#f3e6d0'
+   g.font='85px Georgia,serif';g.fillText('L U X U R Y',512+j*6,52+j*4,951)
+   g.font='32px Georgia,serif';g.fillText('P L A Z A',801+j*6,105+j*4,269)
+  }
+ })
+ d.panel(2.645,4.186,-26.768,PI,2.582,.576,'locales-1-2',g=>{
+  g.textAlign='center';g.textBaseline='middle';g.font='italic bold 114px Arial'
+  g.fillStyle='#fff8e6';g.fillText('Frisby',511,72,892)
+  g.fillStyle='#b31921';g.fillText('Frisby',511,68,865)
+ })
  // Ocho módulos visibles desde la calle. Los locales 4 y 5 comparten marca.
  const a=-PI/2-.1877
  for(let i=0;i<8;i++){
   const v=22.83-6.5*i,x=borde(v)
   b(x,1.74,v,6.67,5.94,.64,negro,a)
-  b(x-.31,2.13,v-.059,6.22,4.23,.112,vidrios[i%6],a)
+  b(x-.31,2.13,v-.059,6.22,4.23,.112,[0x35413c,0x384542,0x293638][i%3],a)
+  if(i!==3&&i!==4)b(x-.941,2.011,v+2.861,.488,5.505,.796,arena,a)
+  b(x-.409,.417,v-.082,6.533,.929,.187,0x856a57,a)
   b(x-.16,5.84,v-.035,6.709,2.17,.48,negro,a)
   b(x-1.4,4.72,v-.26,6.67,.16,3.63,negro,a)
-  if(alta)for(let t=-3;t<=3;t++)b(x+.187*t-.387,2.18,v-.982*t-.071,.08,4.2,.066,acero,a)
+  if(alta){
+   for(let t=-3;t<=3;t++)b(x+.187*t-.387,2.18,v-.982*t-.071,.06,4.2,.066,0x777465,a)
+   for(let k=0;k<4;k++)b(x-.41,5.219+k*.409,v-.092,6.608,.042,.063,0x252525,a)
+  }
  }
  const v=22.83-6.5*3.5
  d.panel(borde(v)-.52,5.99,v-.095, a,9.7,1.1,'dl98',g=>{
@@ -523,7 +617,13 @@ export const buenaDos=[
   perspectivas:[{vista:'escalera',nombre:'Escalera de Atlantis Suites',origen:torre.slice(0,2),
    ojo:[mundo(torre,2.528,16.821)[0],1.977,mundo(torre,2.528,16.821)[1]],rumbo:-torre[2],inclinacion:-.047,campo:67,encuadre:.424}],
   ...camara(torre,-2.1,40,0,10.9,-.348),ocultar:[torre.slice(0,2)],dibujar:atlantis},
- {id:'buena-luxury',n:'Luxury Plaza',dir:'Calle 98 #52-12',fuente:foto52,alcance:'Vista desde la carrera 52',
+ {id:'buena-luxury',n:'Luxury Plaza',dir:'Calle 98 #52-12',fuente:foto52,alcance:'Esquina y jardín de la carrera 52',
+  perspectivas:[{vista:'jardines',nombre:'Jardines de Luxury Plaza',origen:locales.slice(0,2),
+   ojo:[mundo(locales,-23.27,42.581)[0],1.438,mundo(locales,-23.27,42.581)[1]],
+   rumbo:-locales[2]+atan2(14.1,18.1),inclinacion:-.129,campo:56,encuadre:.516},
+   {vista:'52b',nombre:'Locales de la carrera 52B',origen:locales.slice(0,2),
+   ojo:[mundo(locales,-4.61,-47.03)[0],1.39,mundo(locales,-4.61,-47.03)[1]],
+   rumbo:-locales[2]+atan2(6.02,-20.5),inclinacion:-.102,campo:59,encuadre:.482}],
   ...camara(locales,-44,16,-8,3,-.025),ocultar:[locales.slice(0,2)],dibujar:luxury},
  {id:'buena-casas52',n:'Casas de la carrera 52',dir:'Junto a Atlantis Suites',fuente:foto52,alcance:'A la derecha de la torre',
   ...camara(casas,-2,30.2,0,13,-.018),ocultar:[casas.slice(0,2)],dibujar:casas52},

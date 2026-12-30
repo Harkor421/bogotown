@@ -120,7 +120,7 @@ El [índice de referencias](../../../dist/barranquilla/evidenciaNorte.js) reúne
 
 ### Seguimiento por huella
 
-Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rioVillas.md), [Los Alcatraces, Villa Sofía y Bahamas](alamedaCasas.md) y los [pabellones de Buenavista](buenaEste.md). Las nueve huellas que aún no tienen modelo en Buenavista corresponden a los pabellones de la zona compartida, Santillana, Alameda, La Castellana, Palm Avenue y Vizcaya. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
+Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rioVillas.md), [Los Alcatraces, Villa Sofía y Bahamas](alamedaCasas.md) y los [pabellones de Buenavista](buenaEste.md). Las seis huellas que siguen sin modelo en Buenavista son dos de Palm Avenue, dos de La Castellana, una de Brizo y una de Vizcaya. La ficha de cada anexo tiene prioridad sobre la galería del conjunto. En particular, la esquina de La Cosecha no acredita el frente de 483867075.
 
 | Sector | Identificadores de huella | Falta comprobar |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ Las primeras cuatro filas corresponden a los modelos de [Riomar y Forest 59](rio
 | Villa Santos | 751615045, 751615046, 751625243, 751625244, 751607561, 751607562 | [Los Alcatraces](https://edirectorio.net/empresa/conjunto-residencial-los-alcatraces), [Villa Sofía](https://valortotal.com.co/edificio/barranquilla/conjunto-villa-sofia) y [Bahamas](https://www.openstreetmap.org/way/814815362). Faltan fotos propias. La [dirección de Villa Sofía](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/09/res-0122-2010.pdf#page=2) requiere cotejar el acceso entre las calles 98B y 98C. |
 | Buenavista | 682830838, 682826417, 682947249, 682947248, 706183746 | Pabellones y accesos de Brizo, Altos de Bonavista, Santillana y Alameda Campestre. Faltan vistas de los costados y los fondos de los accesos. |
 | Buenavista | Catastro 288809, Catastro 32378, 679345398 | Anexos en el perímetro compartido, la cancha de Santillana y el cuerpo en L de Alameda Campestre. |
-| Buenavista | 677168962, 677168963, 677168964, 677161647, 677161648, 683448794 | Los tres primeros corresponden a anexos ya modelados de [Reserva de San Bernardo](reservaSanBernardo.md). Falta la validación individual. Los restantes son de La Castellana. |
+| Buenavista | 677168962, 677168963, 677168964, 677161647, 677161648, 683448794 | Los tres primeros corresponden a anexos ya modelados de [Reserva de San Bernardo](reservaSanBernardo.md). Falta la validación individual. En La Castellana se identificó el [pabellón 683448794](buenaPabellon.md) junto a la piscina. Los dos anexos pequeños quedan por identificar. |
 | Buenavista | 1366735820, 682947246, 677169765 | Anexos de Palm Avenue y Vizcaya próximos a la cancha y las piscinas. |
 
 La prueba [prueba_evidencia.mjs](prueba_evidencia.mjs) revisa la separación entre las fotos de un frente y las de un anexo, los destinos de las casas, la selección y exportación y la altura del letrero dentro de la marquesina de Villa Marisol.
@@ -138,6 +138,7 @@ La prueba [prueba_evidencia.mjs](prueba_evidencia.mjs) revisa la separación ent
 
 - [Antilia, Montearagón y Palmagua](villaFrentes.md) tienen tres accesos y frentes diferenciados. El número de pisos de Antilia es provisional. El inventario usa la altura visible del cuerpo modelado cuando se conoce.
 - [Ventanal y terraza de Mimi en Plaza Catalunya](rioFrentes.md) incluyen dos vistas parciales de la carrera 58. La placa 86-30 es el punto desde el que se fotografió la casa de enfrente.
+- [La Castellana](buenaPabellon.md) incluye una vista de la casa situada al fondo de la piscina, la balaustrada y el pabellón. La prueba conjunta de las tres mallas está en [prueba_buenaPabellon.mjs](prueba_buenaPabellon.mjs).
 - [Piscinas de Vizcaya, La Castellana y Alameda](buenaPatios.md) agrega tres destinos peatonales y cuatro vasos. La [prueba de contornos](prueba_buenaPatios.mjs) compara los 51 vértices, las colisiones y el campo de visión. Estas visitas no aumentan el total de edificios.
 
 ## Puertas y ventanas de las viviendas
@@ -169,3 +170,9 @@ La [galería de Villa Santos](villaPlacas.md) contrasta dos placas con las entra
 ## Verificación en la calle 94 y Villa Santos
 
 Las [dos vistas de la calle 94](rioEje.md) incluyen el acceso de Med Suites y los frentes del número 55-40 y su vecino. En Villa Santos se compararon la [terraza de Casa Elixir y los costados de The Point](villaOccidente.md). En la [ficha de Danges](villaApartamentos.md) se conserva la diferencia de número entre la fotografía y la resolución distrital. La [nueva representación de El Encanto](riomarFotos.md) distingue las hileras de apartamentos de los accesos de cada bloque.
+
+## Otras vistas del norte
+
+- [Colegio Sister Johanna](rioJohanna.md) y [juegos de Bosques del Norte](rioBosques.md).
+- [Viviendas en la calle 100](villaArco100.md), [La Ría](villaFotos.md), [River View y Ellenton](villaTeresita.md).
+- [Acceso de Luxury Plaza y esquina de la 52B](buenaDos.md).

@@ -1,3 +1,4 @@
+import {lotesConEdificios} from '../../../dist/barranquilla/rioBosques.js'
 import {calzada100} from '../../../dist/barranquilla/villaArco100.js'
 import {crearHorizonte} from '../../../dist/barranquilla/edificiosLejanos.js'
 import {puntoSantillana,nivelPatio} from '../../../dist/barranquilla/santillanaSuelo.js'
@@ -35,6 +36,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'buena-castellana-anexo':1,'riomar-sister-johanna':1,'riomar-juegos-bosques':1,'villa-100-granate':1,
  'villa-103-damero':1,'villa-103-alero':1,'riomar-59b-201':1,'riomar-59b-185':1,'riomar-59b-157':1,'villa-96a-palmas':1,'villa-96a-alero':1,'villa-96a-arco':1,
  'villa-106-hastiales':1,'villa-106-local':1,
  'riomar-vecina-laureles':1,'riomar-aura-85':1,'riomar-esquina-59b-85':1,
@@ -627,4 +629,34 @@ for(const [id,destino] of red.norte){
   for(const ed of [rio,vecino])for(const h of [1.5,ed.alturaJuego])
    assert.ok(Math.abs(proyectar(ed,h).y)<1,'Altura visible desde la 49D')
  }
+}
+
+{
+ const juegos=red.norte.get('riomar-juegos-bosques')
+ const [x,z]=juegos.ocultar[0]
+ assert.equal(juegos.tipoJuego,'juegos')
+ assert.equal(juegos.pisosJuego,0)
+ const k=-10007,m=red.manzanas.get(k)
+ for(const lejos of [false,true]){
+  const lista=lotes(m,lejos),visibles=lotesConEdificios(k,lista)
+  assert.ok(!visibles.some(b=>b.osm===682902319))
+  assert.equal(visibles.length,lista.length-lista.filter(b=>b.osm===682902319).length)
+  if(!lejos)assert.equal(lista.length-visibles.length,1)
+  assert.equal(lotesConEdificios(k+1,lista),lista)
+ }
+ assert.ok(!red.solidosNorte(x,z,.36,0),'Sin pared en el suelo de caucho')
+ assert.ok(!red.sectores.bloqueo(x,z,.36,0,'pie'),'Se puede acceder al centro de la plaza')
+ const deCasa=id=>evidencia({id:'osm_-13006_'+id,modelo:'buena-la-castellana'})
+ assert.equal(deCasa(677161634).nivel,'detalle')
+ assert.equal(deCasa(677161635).nivel,'conjunto')
+ assert.equal(deCasa(677161647).nivel,'planta')
+}
+
+{
+ const pabellon=red.norte.get('buena-castellana-anexo')
+ assert.equal(pabellon.pisosJuego,1)
+ assert.ok(Math.abs(pabellon.alturaJuego-5.486-1.345)<.001)
+ const planta=inventarioNorte(red).find(q=>q.modelo==='riomar-juegos-bosques')
+ assert.equal(planta.tipo,'juegos')
+ assert.equal(planta.pisos,0)
 }

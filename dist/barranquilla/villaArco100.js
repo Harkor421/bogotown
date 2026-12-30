@@ -122,8 +122,9 @@ function arco(d){
   // Poste de concreto que queda entre la palma y la reja. Los hilos
   // siguen el bordillo y se elevan hacia las dos sujeciones vecinas.
   const alto=8.434,xp=8.184,zp=16.57
-  for(const u of [xp-22.491,xp,xp+19.047]){
-   const v=zp-(u-xp)*.009,base=cota(...sitio(centro,u,v))-cota(...centro)
+  const apoyo=u=>zp-(u-xp)*.009+Math.min(u-xp,0)*.074
+  for(const u of [xp-32.224,xp,xp+19.047]){
+   const v=apoyo(u),base=cota(...sitio(centro,u,v))-cota(...centro)
    d.tronco(u,base+alto*.5-.143,v,.113,.098,alto+.286,0x827f77)
    for(const h of [5.9,6.48,7.89])b(u,base+h,v,.26,.103,.24,humo)
    b(u,base+7.93,v,.176,.117,1.029,0x807666)
@@ -137,10 +138,10 @@ function arco(d){
    }
   }
   const cables=[[5.946,.06,.035],[6.472,.057,.024],[8.053,-.38,.019],[8.091,.381,.019]]
-  for(const L of [-22.491,19.047])for(const [h,z,r] of cables){
-   const base=u=>cota(...sitio(centro,u,zp-(u-xp)*.009))-cota(...centro)
+  for(const L of [-32.224,19.047])for(const [h,z,r] of cables){
+   const base=u=>cota(...sitio(centro,u,apoyo(u)))-cota(...centro)
    const a=base(xp),b=base(xp+L)
-   const p=t=>[xp+t*L,h+a*(1-t)+b*t-t*(1-t)*1.794,zp+z-t*L*.009]
+   const p=t=>[xp+t*L,h+a*(1-t)+b*t-t*(1-t)*1.794,apoyo(xp+t*L)+z]
    for(let j=0;j<6;j++)d.viga(...p(j/6),...p((j+1)/6),r,0x323433)
   }
   d.orientar(...centro,A+PI)
@@ -202,18 +203,97 @@ function viviendas(d,esquina){
  for(const k of [-1,1])b(k*(w*.5-.214),5.541,f-.444,.446,3.091,1.077,blanco)
  b(0,4.426,f+.098,w,.617,.146,cal)
  reja(0,f+.127,w-.102,.559,5.016,metal)
- const u=esquina?.942:-.816
- vano(u,2.426,f-1.065,1.414,2.413,2)
- vano(-u*1.74,2.757,f-1.067,1.422,1.272,2,0x676351)
+ const nogal=0x754632,carbon=0x2c2928
+ const u=esquina?1.068:-.841
+ if(esquina){
+  vano(-1.789,2.566,f-1.061,1.752,1.914,3,0x5a4134)
+  b(-1.774,2.832,f-.903,1.887,.092,.095,nogal)
+  b(.214,2.468,f-1.011,.814,2.491,.194,0x482f2b)
+  b(1.324,2.469,f-1.01,1.238,2.433,.181,nogal)
+  for(const x of [-2.782,-.568,1.959])b(x,2.546,f-.361,.168,2.947,.743,cal)
+ }else{
+  vano(u,2.426,f-1.065,1.414,2.413,2)
+  vano(1.367,2.628,f-1.067,1.783,1.146,2,0x5f513e)
+ }
  const h=nivel(0,14.484)
  b(0,h-.504,f+3.531,w+.146,1.261,7.117,0xc5c0b2)
  escalera(u,f+.021,2.093,4,1.43,1.658)
- reja(.04,14.219,w-.095,1.589,h+.902,blanco)
- for(const lado of [-1,1])b(lado*(w*.5-.093),h+.816,14.174,.333,2.233,.425,cal)
- if(!esquina)b(-w*.5+.223,3.987,f+.101,.537,6.704,.427,0xc28943)
+ if(esquina){
+  // Hoja peatonal y portón de dos cuerpos en hierro oscuro. El árbol
+  // ocupa el alcorque de la acera, entre la reja negra y la blanca.
+  reja(-2.886,14.219,1.031,1.686,h+.917,carbon)
+  for(const x of [-.883,2.094])reja(x,14.217,2.926,1.686,h+.917,carbon)
+  for(const x of [-3.477,-2.301,.628,3.583])b(x,h+.932,14.219,.139,1.892,.163,carbon)
+  b(-4.166,h+.951,14.091,1.328,1.991,.358,blanco)
+  b(-4.122,h+1.987,14.122,1.459,.145,.543,cal)
+  const y=nivel(4.211,17.183)
+  b(4.219,y-.195,17.176,2.143,.665,3.332,0x5e6b3a)
+  for(const t of [-1,1]){
+   b(4.211+t*1.059,y+.031,17.168,.139,.317,3.417,0x968778)
+   b(4.211,y+.034,17.174+t*1.649,2.074,.332,.127,0x968778)
+  }
+  d.orientar()
+  const [x,z]=sitio(extremo,4.131,17.276)
+  d.arbol(x,z,6.361,'copa')
+  d.orientar(...o,A)
+  if(d.detalle)b(-4.119,h+1.37,14.292,.337,.294,.051,0x715847)
+ }else{
+  b(-w*.5+.223,3.987,f+.101,.537,6.704,.427,0xc28943)
+  reja(-2.442,14.199,1.529,1.596,h+.895,blanco)
+  for(const x of [-.136,2.041])reja(x,14.229,2.144,1.596,h+.895,blanco)
+  b(-1.351,h+.882,14.188,.666,1.898,.587,0x988e7a)
+  b(-1.351,h+1.861,14.188,.788,.139,.716,blanco)
+  if(d.detalle)for(let j=0;j<8;j++)for(let k=0;k<2;k++)
+   b(-1.521+k*.34,h+.206+j*.208,14.491,.313,.185,.071,[0xbdb39f,0xc5baa4,0xab9e90][(j+k)%3])
+  b(3.173,h+.843,14.209,.241,1.994,.321,blanco)
+ }
  if(d.detalle){
   d.orientar(...o,A+PI)
   for(const y of [2.735,5.691])vano(.379,y,f,2.388,1.464,3)
+ }
+ d.orientar()
+}
+
+const arcos=[-3638.9,-1083.1]
+const fotoPatios='https://evendo.com/locations/colombia/barranquilla/villa-santos/shop/la-tienda'
+function rojos(d){
+ const {b,vano,nivel,reja}=piezas(d,arcos)
+ const h=nivel(0,12.011)
+ b(.009,2.693,-.611,11.697,7.258,17.211,cal)
+ b(.009,6.301,-.742,11.912,.228,17.534,marfil)
+ d.tejado(.01,6.382,-.426,12.068,.734,18.807,0xc97353)
+ b(.357,3.164,8.507,5.341,.314,2.331,blanco)
+ b(.251,3.403,9.337,5.078,.353,.413,cal)
+ // El vano en arco de la segunda planta cae encima de la puerta granate.
+ function hueco(x,y,w,alto,color){
+  d.ventanaArco(x,y,8.047,w+.182,alto+.218,.186,blanco)
+  d.ventanaArco(x,y,8.163,w,alto,.141,color)
+  if(d.detalle){
+   b(x,y+alto*.239,8.271,w,.057,.053,metal)
+   for(const s of [-1,1])b(x+s*w*.194,y-.046,8.243,.052,alto-.172,.073,0x74675b)
+  }
+ }
+ hueco(1.938,2.095,1.121,2.484,0x702d28)
+ hueco(1.632,5.146,1.062,1.574,0x434341)
+ hueco(.096,5.122,1.251,1.559,0x596061)
+ b(3.461,3.295,8.395,.644,6.205,1.094,blanco)
+ b(-.944,3.227,8.427,.233,5.997,.937,cal)
+ for(const y of [2.091,4.967])vano(-3.478,y,8.046,2.756,1.419,3)
+ b(4.716,3.169,8.682,2.123,6.306,1.287,marfil)
+ b(4.731,1.965,9.365,1.187,1.557,.116,0x655747)
+ b(4.691,2.943,9.482,1.988,.172,.786,blanco)
+ b(1.628,h-.261,10.877,7.801,.954,3.356,0xc5bcab)
+ reja(-2.123,11.789,3.735,1.529,h+.969,metal)
+ b(-1.308,h+.496,11.787,.556,1.721,.381,cal)
+ d.arbol(-.433,11.933,9.477,'palma')
+ if(d.detalle){
+  for(const x of [4.155,4.586,5.022])b(x,1.986,9.461,.102,1.371,.057,0xc39882)
+  for(const k of [-1,1]){
+   d.orientar(...arcos,A+k*PI/2)
+   for(const v of [-4.873,.172,4.995])for(const y of [2.202,5.107])vano(v,y,5.893,1.482,1.434,2)
+  }
+  d.orientar(...arcos,A+PI)
+  for(const v of [-3.129,.588,3.773])for(const y of [2.383,5.211])vano(v,y,9.243,1.45,1.451,2)
  }
  d.orientar()
 }
@@ -226,9 +306,13 @@ function punto(id,n,o,u,v,elevacion,pisosJuego,alturaJuego,dibujar,alcance){
 export const villaArco100=[
  punto('villa-100-arco','Edificio del arco color arena',centro,2.996,21.449,-.307,4,14.011,arco,'Cuatro niveles y jardín desde la calle · acceso y fondo estimados'),
  punto('villa-100-reja','Edificio de las franjas rojas',norte,-4.514,20.348,-.239,3,10.211,balconOscuro,'Tres niveles, reja y pavimento · extremo derecho fuera de foto'),
- punto('villa-100-antepecho','Balcón y pilar ocre',sur,.923,22.107,-.177,2,7.69,d=>viviendas(d,false),'Parte del balcón en la vista oblicua · planta baja estimada'),
- punto('villa-100-vecina','Casa junto al pilar',extremo,-1.329,22.842,-.172,2,7.69,d=>viviendas(d,true),'Porción alta detrás de la palma · límite entre viviendas estimado')
+ punto('villa-100-antepecho','Balcón y pilar ocre',sur,.923,22.107,-.177,2,7.69,d=>viviendas(d,false),'Balcón y puerta de pilar en piedra · resto aproximado'),
+ punto('villa-100-vecina','Casa junto al pilar',extremo,-1.329,22.842,-.172,2,7.69,d=>viviendas(d,true),'Portón oscuro y entrada tras el árbol · límite entre casas estimado'),
+ {...punto('villa-100-granate','Puerta granate bajo los arcos',arcos,2.569,26.715,-.177,2,7.116,rojos,'Alzado parcial con arcos · lado hacia la 49C estimado'),fuente:fotoPatios}
 ]
+
+villaArco100[3].perspectivas=[{vista:'patios',nombre:'Portones de la 100',origen:extremo,
+ ojo:[-3613.604,2.841,-1086.348],rumbo:-A,inclinacion:.002,campo:67.06,encuadre:.632}]
 
 const [ox,oz]=sitio(centro,10.476,24.152),[tx,tz]=sitio(centro,2.25,8.8)
 villaArco100[0].perspectivas=[

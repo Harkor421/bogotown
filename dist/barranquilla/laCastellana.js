@@ -1,4 +1,4 @@
-// La Castellana · referencia del sector. Ver source/barranquilla/norte/laCastellana.md.
+// La Castellana · fotografías de referencia del conjunto. Ver source/barranquilla/norte/laCastellana.md.
 // ID OSM, x, z, normal de acceso al circuito privado (+Z), ancho, fondo,
 // jardín posterior, retiro frontal y recortes izquierdo, derecho y de fondo.
 const casas=[
@@ -25,7 +25,7 @@ const casas=[
 ]
 const puerta=[-3176.6,-1388.3,2.750601125]
 const crema=0xfff5de,moldura=0xf5e5c7,sombra=0x997d5e,teca=0x81523a
-const muro=[0xecc584,0xe9c992,0xe8bf80,0xf1d49a],baldosa=0xce9879
+const muro=[0xf7df9a,0xf2d491,0xf8dc96,0xf4d591],baldosa=0xce9879
 const teja=[0xb95837,0xbd613d,0xc36740,0xb95636]
 const cristal=[0x58727a,0x527980,0x709299,0x446372,0x66878a,0x446572,0x78979b]
 const pares=[-1,1]
@@ -35,7 +35,10 @@ function casa(d,p){
  const [id,X,Z,a,w,f,patio,retiro,izq=0,der=0,corte=0]=p
  d.orientar(X,Z,a)
  const b=caja(d),alta=d.detalle,u=muro[id%4],t=teja[id%4]
- const lateral=w*.5,frente=f*.5-.16,atras=-frente
+ // El recorte del primer solar junto al ramal oeste deja libre
+ // la curva de la vía. Se conserva el límite del patio trasero.
+ const ajuste=id===677161654?1.23:0
+ const lateral=w*.5,atras=.16-f*.5,frente=-atras-ajuste
  const diagonal=id===677161632
  // La primera casa deja libre el chaflán junto a la entrada. Las siguientes
  // conservan los retranqueos de la huella, incluidos los de un solo lado.
@@ -44,11 +47,11 @@ function casa(d,p){
  const j=corte?der:lado===1?0:w*.318
  const x=(i-j)*.5,an=w-i-j-.37,r=corte||1.27,z=frente-r
  const alto=6.29,ala=6.44
- b(0,2.69,-r*.5,w-.42,7.2,f-.32-r,u)
+ b(0,2.69,-(r+ajuste)*.5,w-.42,7.2,f-.32-r-ajuste,u)
  b(x,2.785,frente-r*.5-.18,an,7.31,r+.36,u)
- b(0,alto-.01,-r*.5,w+.14,.224,f+.54-r,crema)
+ b(0,alto-.01,-(r+ajuste)*.5,w+.14,.224,f+.54-r-ajuste,crema)
  b(x,ala-.01,frente-r*.5-.62,an+.52,.223,r+2.11,crema)
- d.tejado(0,alto+.096,-r*.5,w+.2,1.73,f+.67-r,t)
+ d.tejado(0,alto+.096,-(r+ajuste)*.5,w+.2,1.73,f+.67-r-ajuste,t)
  d.tejado(x,ala+.096,frente-r*.5-1.57,an+.63,1.06,r+4.08,t)
  // El chaflán se aproxima con tres gradas y una fascia sobre el borde real.
  if(diagonal){
@@ -87,7 +90,6 @@ function casa(d,p){
   b(cx,y+h*.29,z1,l+.014,.052,.064,crema)
   if(l>2.1)for(const s of pares)b(cx+s*l*.264,y-.043,z1,.052,h-.078,.045,crema)
  }
- for(const s of pares)ventana(x+s*an*.233,4.86,frente,Math.min(3.1,an*.311),1.83)
  for(const s of pares){
   const ancho=s<0?i:j
   const cx=s*(lateral-ancho*.5)
@@ -102,30 +104,58 @@ function casa(d,p){
   b(s*(lateral-.12),4.69,-f*.154,.055,1.04,1.32,cristal[(v+1)%7])
   if(alta)b(s*(lateral-.08),4.69,-f*.154,.048,1.05,.051,crema)
  }
- const garage=x-lado*an*.164,acceso=x+lado*an*.3
- const porton=Math.min(5.34,an*.598)
- b(garage,1.328,frente+.049,porton+.33,2.749,.16,crema)
- b(garage,1.242,frente+.136,porton,2.49,.081,0xc6b395)
- b(acceso,1.49,frente+.019,1.99,2.814,.141,sombra)
- b(acceso,1.321,frente+.085,1.32,2.394,.128,teca)
- b(acceso,2.696,frente+.113,1.56,.282,.095,cristal[3])
- b(x,3.19,frente+.185,an+.28,.193,.859,crema)
+ // En la foto del estanque el garaje de la vivienda de enfrente está
+ // a la derecha y el acceso tiene dos hojas claras con arco superior.
+ const garage=x-lado*an*.217,acceso=x+lado*an*.283
+ const porton=Math.min(5.34,an*.47),luz=Math.min(3.157,an*.282)
+ ventana(garage,4.824,frente,Math.min(2.43,porton*.58),1.863)
+ b(garage,1.302,frente+.049,porton+.33,2.757,.16,crema)
+ b(garage,1.249,frente+.136,porton,2.503,.081,0xe8e4df)
+ b(garage,2.971,frente+.214,porton+.574,.574,.729,u)
+ b(garage,3.273,frente+.254,porton+.661,.133,.798,crema)
+ d.tejado(garage,3.338,frente+.075,porton+.758,.403,1.521,t)
+ for(let i=0;i<4;i++)b(garage+porton*(i-1.5)*.241,2.283,frente+.193,porton*.205,.184,.048,0x484940)
+ // Vano alto con imposta, celosía de la sobrepuerta y jambas laterales.
+ d.ventanaArco(acceso,2.681,frente+.078,luz+.478,4.88,.17,crema)
+ d.ventanaArco(acceso,2.634,frente+.168,luz+.213,4.642,.068,0xcfad72)
+ d.ventanaArco(acceso,3.655,frente+.222,luz*.807,1.758,.056,crema)
+ d.ventanaArco(acceso,3.646,frente+.263,luz*.747,1.614,.058,0x3c4951)
+ b(acceso,1.579,frente+.215,luz*.817,2.499,.184,0xf6f1ea)
+ b(acceso,2.812,frente+.299,luz*.838,.141,.17,crema)
+ b(acceso,3.643,frente+.309,.063,1.577,.071,crema)
+ b(acceso,5.331,frente+.351,luz+.792,.214,.83,crema)
+ d.tejado(acceso,5.446,frente-.128,luz+.981,.482,1.923,t)
  b(garage,-.159,frente+retiro*.5,porton+.407,.493,retiro+.25,baldosa)
- b(acceso,-.132,frente+retiro*.5,1.67,.47,retiro+.23,0xe1b893)
+ const fondo=Math.min(1.33,retiro*.814)
+ for(let j=0;j<3;j++){
+  const l=fondo*(1-j*.229)
+  b(acceso,.119*j-.075,frente+l*.5,luz+.214-j*.059,.385,l,0xe1c19d)
+ }
  if(alta){
-  for(let m=1;m<=6;m++)b(garage,m*.353,frente+.189,porton,.029,.03,sombra)
-  b(garage,1.238,frente+.196,.074,2.48,.064,moldura)
-  b(acceso+lado*.423,1.274,frente+.185,.058,.591,.085,moldura)
-  b(acceso,3.034,frente+.202,2.32,.129,1.19,baldosa)
+  for(let m=1;m<=6;m++)b(garage,m*.336,frente+.189,porton,.024,.03,0xb2a98f)
+  b(garage,1.238,frente+.196,.044,2.48,.064,moldura)
+  b(acceso,1.59,frente+.318,.022,2.426,.026,sombra)
+  b(acceso,4.021,frente+.314,luz*.734,.053,.061,crema)
+  b(acceso,5.082,frente+.198,.22,.228,.213,moldura)
   for(const s of pares){
-   b(acceso+s*.813,1.302,frente+.119,.22,2.28,.118,cristal[4])
-   const u=x+s*(an*.5-.117)
-   b(u,1.906,frente+.212,.159,.391,.186,0x4e4036)
-   b(u,1.945,frente+.316,.133,.152,.061,0xffedbf)
-   b(u,4.8,frente+.069,.277,3.04,.163,moldura)
+   d.viga(acceso,4.031,frente+.329,acceso+s*luz*.242,4.292,frente+.329,.029,crema)
+   b(acceso+s*.068,1.407,frente+.347,.046,.462,.078,0x735b42)
+   b(acceso+s*luz*.201,3.59,frente+.31,.047,1.447,.059,crema)
+   b(acceso+s*(luz*.5+.172),2.33,frente+.189,.226,4.443,.29,u)
+   const u1=garage+s*(porton*.5+.184)
+   b(u1,2.523,frente+.276,.149,.374,.158,0x4e4036)
+   b(u1,2.541,frente+.371,.131,.159,.074,0xffedbf)
+   const maceta=acceso+s*(luz*.5-.101),v=frente+fondo*.795
+   d.tronco(maceta,.208,v,.188,.133,.171,crema)
+   d.tronco(maceta,.422,v,.149,.094,.319,moldura)
+   d.esfera(maceta,.609,v,.274,.187,.274,moldura)
+   d.tronco(maceta,.726,v,.291,.273,.088,crema)
+   d.esfera(maceta,.806,v,.212,.139,.231,0x6d8037)
   }
-  // Molduras de junta horizontal del paño de la escalera.
-  for(let y=3.61;y<6.17;y+=.484)b(x,y,frente+.03,an*.118,.025,.065,0xc39767)
+  // Juntas claras de las esquinas, visibles sobre el amarillo pálido.
+  for(let i=0;i<10;i++)b(x+lado*(an*.5-.142),.53+.549*i,frente+.101,.284+.143*(i%2),.514,.171,0xf1e5ce)
+  const n=Math.floor((retiro-fondo)/.566)
+  for(let i=0;i<n;i++)b(acceso,.097,frente+fondo+.281+i*.567,1.164,.103,.348,0xd6b493)
  }
  // La terraza y los arcos del jardín quedan al opuesto de la calle interna.
  for(let k=-1;k<=1;k++){
@@ -135,10 +165,13 @@ function casa(d,p){
  b(0,3.172,atras-.32,w-.6,.179,1.197,moldura)
  b(0,-.142,atras-.759,w-.7,.614,1.72,0xdab692)
  b(0,-.264,atras-patio*.5,w-.94,.68,patio,0x699141)
- b(0,.631,atras-patio,w-1.17,2.513,.348,0x416532)
+ b(0,.631,atras-patio,w-1.17,2.513,.348,0x993f38)
  const planta=.315*w*lado
  d.arbol(planta,atras-patio+1.69,4.7+id%5*.348,'palma')
- if(retiro>2.21)d.arbol(x<0?w*.364:-w*.364,frente+retiro*.519,3.44+id%4*.37)
+ if(id===677161634){
+  d.arbol(-5.482,frente+1.148,4.728,'palma')
+  d.arbol(-7.383,frente-.417,6.67)
+ }else if(retiro>2.21)d.arbol(x<0?w*.364:-w*.364,frente+retiro*.519,3.44+id%4*.37)
  if(alta){
   b(0,.17,atras-1.593,w-.76,.045,.105,crema)
   for(const s of pares){
@@ -193,7 +226,7 @@ function acceso(d){
 const [X,Z,a]=puerta
 export const laCastellana=[{
  id:'buena-la-castellana',n:'Conjunto Residencial La Castellana',dir:'Carrera 52 #98-105',
- alcance:'Referencia del sector',fuente:'https://mchaileh.com/wp-content/uploads/2026/10/12930_1_1790948395-1.jpg',
+ alcance:'Casa y piscina de referencia del conjunto',fuente:'https://img.fazwaz.com/eyJidWNrZXQiOiJwcmQtbGlmdWxsY29ubmVjdC1iYWNrZW5kLWIyYi1pbWFnZXMiLCJrZXkiOiJpbmdlc3RlclwvMGI3MmEzODktY2QxMi00MmVkLWIxMmQtZGY5M2YxZmYxNWRkXC83ZWUyMWUxZTQyYWE1ZDUxYTE1Y2I5OWZlNmY3OGEwZTQ5NWZlMmE4NjZiNjVkNTk1Y2NhOTQzMTA5OTJkMjlkLmpwZWciLCJlZGl0cyI6eyJyb3RhdGUiOm51bGx9fQ==',
  residenciaPropia:697896845,x:X+12*Math.sin(a)+4*Math.cos(a),
  z:Z+12*Math.cos(a)-4*Math.sin(a),a:-a-.474,elevacion:-.089,radio:231,
  ocultar:casas.map(([,x,z])=>[x,z]),

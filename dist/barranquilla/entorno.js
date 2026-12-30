@@ -1,3 +1,4 @@
+import {lotesConEdificios} from './rioBosques.js'
 import {calzada100} from './villaArco100.js'
 import {crearHorizonte} from './edificiosLejanos.js'
 import {bordeMarisol} from './villaMarisol.js'
@@ -359,7 +360,7 @@ export function entorno(escena,red,calidad=1){
  function construir({i,j,k,nivel}){
   const previo=activos.get(k)
   if(previo){liberar(previo);activos.delete(k)}
-  const lista=lotes(red.manzanas.get(k),nivel===0),g=new T.Group()
+  const lista=lotesConEdificios(k,lotes(red.manzanas.get(k),nivel===0)),g=new T.Group()
   if(nivel>0){
    const ctx=lienzo(nivel===2?(calidad===2?2048:calidad===0?768:1536):384)
    pintar(ctx,red,i*256,j*256,256,nivel===2,lista)
