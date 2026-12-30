@@ -91,13 +91,28 @@ function torre(d){
     d.cristalClaro(-10.3,centro,v,.032,1.523,k===3?2.337:1.229,cielo)
    }
   }
-  for(const u of [-7.734,-4.401,.12,5.63,8.662]){
+  for(const u of [-7.734,-4.401,.12]){
    c(u,centro,-6.911,2.023,1.561,.156,humo)
    if(d.detalle)d.perfiles(u,centro,-7.012,1.881,1.512,.049,2,false,perfil)
   }
-  for(const v of [-5.031,-2.351,.346]){
-   c(10.391,centro,v,.153,1.381,1.812,humo)
-   if(d.detalle)c(10.482,centro,v,.052,1.359,.068,perfil)
+  // Hacia la carrera 59. La vista desde L’Angolo muestra un vano
+  // turquesa ancho junto a la curva y el muro liso a su derecha.
+  const v=.027,tono=j<2?humo:agua
+  c(10.347,base+.031,-2.066,.128,.071,9.397,junta)
+  c(10.382,base+.125,-2.053,.146,.106,9.427,blanco)
+  c(10.445,centro,v,.389,1.812,3.142,perfil)
+  c(10.666,centro,v,.095,1.678,3.039,tono)
+  c(10.585,centro-.924,v,.402,.104,3.231,blanco)
+  if(d.detalle){
+   d.cristalClaro(10.743,centro,v,.039,1.617,2.998,j===7?humo:cielo)
+   c(10.781,centro-.232,v,.059,.051,3.017,perfil)
+   for(const t of [-1,0,1])c(10.782,centro,v+t*.755,.054,1.677,.055,perfil)
+  }
+  // Huecos pequeños vistos al volver la esquina. La repetición
+  // exacta se estima en las franjas que quedan fuera del encuadre.
+  for(const u of [6.458,8.773]){
+   c(u,centro+.146,-6.911,1.061,1.137,.153,humo)
+   if(d.detalle)c(u,centro+.145,-7.013,.047,1.114,.046,perfil)
   }
  }
  // Remates. La foto recorta la última fila, no permite ubicar cuartos de máquinas.
@@ -157,11 +172,12 @@ export const rioBlanca58=[{
  dibujar:torre,alturaJuego:46.8,pisosJuego:14,alto:46.978,
  edificio:{x:X,z:Z,h:46.8,nombre:'Torre blanca de la carrera 58',ancho:14.47,encuadre:.47},
  fuente:'https://www.hotelamericangolf.com/templates/cadenas/smartnew/images/fotos_hotels/SYN1379/photos/slide.jpg',
- alcance:'Lateral alto probable detrás de American Golf, con dos ángulos de la calle 82. Niveles, parte baja, ingreso y cubierta por verificar. Placa y nombre reales desconocidos.',
+ alcance:'Lateral alto probable detrás de American Golf, con dos ángulos de la calle 82 y una vista desde L’Angolo. Niveles, parte baja, ingreso y cubierta por verificar. Placa y nombre reales desconocidos.',
  perspectivas:[
   vista('calle82','Esquinas sobre el hotel',14.208,1.239,66.15,2.741,6.894,-.582,30),
   vista('balcones','Balcones de la derecha',8.704,1.276,65.88,8.192,6.512,-.592,30),
   vista('curva','Ventana curva y paños turquesa',-15.773,36.162,20.721,-5.321,6.921,-.084,44),
+  vista('patio82','Ventanal hacia L’Angolo',45.973,9.631,-0.867,10.781,.027,-.06,36),
   vista('lateral','Bandas de ventanas altas',-.544,35.215,25.173,1.143,6.912,-.063,53)
  ]
 }]

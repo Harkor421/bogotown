@@ -288,7 +288,7 @@ function hotel(d){
 
  // Centro a la izquierda de la junta de la parcela, recepción en el cuerpo adelantado.
  c(9.27,8.831,3.326,18.34,10.258,26.01,blanco)
- c(20.646,8.831,3.326,4.487,10.258,26.01,blanco)
+ c(20.308,8.831,3.326,3.817,10.258,26.01,blanco)
  c(-2.061,8.831,-1.707,4.333,10.258,15.915,blanco)
  c(9.294,1.119,-1.901,27.167,5.196,15.592,blanco)
  c(11.48,-.708,11.782,22.895,1.49,12.271,caliza)
@@ -322,21 +322,80 @@ function hotel(d){
   c(5.227,y+1.447,16.918,2.548,2.889,1.236,blanco)
   luz(5.227,y+1.343,17.55,2.222,1.469,1,0x7a6151,3)
   c(5.227,y+2.74,17.467,2.653,.751,1.243,antracita)
-  for(let k=0;k<6;k++){
-   const x=1.615+k*3.943
-   luz(x,y+1.304,-9.681,2.045,1.891,-1,0x594a40,2)
-   if(k%2===0){
-    c(x,y,-10.186,3.338,.178,1.174,cal)
-    balaustrada(x,y+.055,-10.601,3.179,-1)
-    c(x,y+2.89,-10.184,3.247,.842,1.241,gris)
+  // En la cara de la piscina las cajas vuelan a distinta profundidad.
+  for(const [x,w,l] of [[-2.354,3.225,1.209],[2.396,3.276,1.713],[11.224,3.102,1.362],[15.854,3.609,2.012]]){
+   const z=-9.604-l*.5
+   luz(x,y+1.305,-9.692,w-.667,1.995,-1,0x594a40,2)
+   c(x,y,z,w,.18,l,cal)
+   balaustrada(x,y+.051,-9.54-l,w-.15,-1)
+   c(x,y+2.876,z,w-.057,.925,l+.017,antracita)
+   c(x,y+2.41,z,w,.056,l+.041,cal)
+   if(d.detalle)for(const signo of [-1,1]){
+    // Las ménsulas se estrechan bajo las losas hacia el borde exterior.
+    for(let t=0;t<4;t++)
+     c(x+signo*(w*.5-.194),y+2.181+t*.062,z+.19-t*.05,.326,.071,l-.39+t*.1,cal)
    }
   }
+  if(j<2)luz(5.17,y+1.323,-9.687,1.723,1.29,-1,0x6a5a4b,2)
+  // Lateral de la carrera 59. Volúmenes en voladizo y pequeñas
+  // franjas de ventilación entre las cortinas del piso superior.
   for(let k=0;k<6;k++){
-   const z=-7.195+k*4.198
-   c(22.896,y+1.241,z,.09,1.57,2.293,ventana)
-   d.cristalClaro(22.955,y+1.243,z,.042,1.408,2.185,vidrio)
+   const z=-7.436+k*4.185
+   c(22.246,y+1.465,z,.084,2.493,3.861,metal)
+   c(22.314,y+1.446,z,.067,2.329,3.646,k%3?0x94a4a6:0xb7b3aa)
+   c(22.518,y+.04,z,.744,.157,4.175,cal)
+   c(22.551,y+.037,z,.79,.919,3.588,0x787e86)
+   c(22.578,y+.486,z,.808,.069,3.616,cal)
+   if(d.detalle){
+    if(k%2===0||j===2)c(22.371,y+1.495,z,.062,2.274,3.337,0xdedacb)
+    d.cristalClaro(22.436,y+1.519,z,.039,2.233,3.756,vidrio)
+    for(let a of [-1,1])c(22.482,y+1.485,z+a*1.784,.067,2.426,.064,plata)
+    c(22.511,y+1.478,z,.072,2.487,.053,plata)
+   }
   }
  }
+ // Condensadoras bajo las ventanas del lateral. En la toma se
+ // reconocen las unidades claras. Las rejillas son esquemáticas.
+ if(d.detalle)for(const [y,z] of [[4.812,9.863],[4.795,6.835],[7.983,3.728]]){
+  c(22.718,y,z,.445,.591,.858,cal)
+  d.esfera(22.952,y,z-.073,.036,.211,.211,gris)
+  for(let j=0;j<4;j++)c(22.982,y+(j-1.5)*.096,z-.073,.018,.021,.354,plata)
+  for(const t of [-1,1])c(22.667,y-.345,z+t*.276,.614,.066,.057,antracita)
+ }
+ // Remate visto en la toma de Vivesco desde L’Angolo. La elevación
+ // del ojo de buey y la profundidad del paño alto son aproximadas.
+ c(13.93,12.155,-11.651,7.431,3.131,.215,0x737985)
+ c(13.927,13.751,-11.677,7.556,.117,.302,cal)
+ c(13.93,10.565,-11.414,7.422,.16,.712,cal)
+ c(13.931,12.762,-10.536,7.292,2.015,2.116,0x656c72)
+ c(2.346,12.489,-11.266,3.402,2.303,.193,0x737985)
+ c(-2.313,12.458,-10.887,3.583,2.342,.161,0x737985)
+ c(2.311,13.741,-11.248,3.47,.157,.307,cal)
+ c(-2.301,13.742,-10.879,3.723,.167,.307,cal)
+ const centro=6.319,alto=12.582
+ c(centro,12.094,-9.881,3.589,4.348,.526,blanco)
+ c(centro,10.164,-10.183,3.62,.267,.113,cal)
+ d.esfera(centro,alto,-10.165,1.059,1.077,.049,ventana)
+ const radio=1.021,p=t=>[centro+radio*cos(t),alto+radio*sin(t),-10.221]
+ const n=d.detalle?24:16
+ for(let k=0;k<n;k++)v(...p(2*k*PI/n),...p(2*(k+1)*PI/n),.093,metal)
+ c(centro,alto,-10.259,.071,1.981,.057,metal)
+ c(centro,alto-.173,-10.267,1.943,.069,.049,metal)
+ if(d.detalle)for(const s of [-1,1]){
+  c(centro+s*.524,alto,-10.244,.051,1.725,.057,metal)
+  c(centro+s*.157,alto+.254,-10.229,.19,.452,.021,0x72878a)
+ }
+ c(15.526,14.709,-6.197,14.588,1.137,6.231,0xe5e3da)
+ c(15.498,15.442,-6.152,14.927,.784,6.881,0x939898)
+ c(15.463,15.028,-6.14,15.074,.092,7.011,cal)
+ for(const u of [8.72,11.396,14.121,16.769,19.428,22.141]){
+  c(u,14.523,-9.36,2.535,1.011,.119,0xdcd8ce)
+  if(d.detalle){
+   c(u,14.491,-9.472,.051,1.017,.091,plata)
+   c(u-1.302,14.533,-9.426,.093,1.085,.104,metal)
+  }
+ }
+ c(2.204,14.359,-9.401,12.415,.382,.739,0x8f9495)
  // Marquesina en V del último nivel, con un cuerpo blanco más alto al fondo.
  c(11.515,14.08,4.168,23.001,.251,27.877,gris)
  c(-2.061,14.08,-1.707,4.291,.251,15.915,gris)
@@ -566,13 +625,15 @@ export const rioAmerican82=[{
  ocultar:[[X,Z],[-1257.8,-1121.4]],fuente,dibujar:hotel,
  desnivel:[0,-1.1905],alturaJuego:13.96,pisosJuego:4,alto:16.083,
  edificio:{x:X,z:Z,h:13.96,ancho:46.04,nombre:'Hotel American Golf',encuadre:.439},
- alcance:'Fachada, centro de eventos, ala de dos niveles, recepción, escalera, piscina y local SALA según fotos. Profundidades, conexión interior y posición de la piscina aproximadas.',
+ alcance:'Fachada, centro de eventos, ala de dos niveles, recepción, escalera, piscina, remate posterior y local SALA según fotos. Profundidades, conexión interior y posición de la piscina aproximadas.',
  perspectivas:[
   toma('fachada','Vitral, balcones y marquesina',10.651,5.347,42.663,11.846,17.487,-.078,49),
   toma('entrada','Banderas y acceso',20.684,1.074,27.149,12.32,17.549,-.155,60),
   toma('recepcion','Recepción y escalera',10.732,1.764,15.158,15.262,7.13,.005,74),
   toma('eventos','Columnas del centro de eventos',-6.113,2.145,12.063,-14.772,8.795,-.029,75),
   toma('piscina','Patio con piscina',-.598,2.402,-15.171,10.132,-13.415,.06,66),
+  toma('trasera','Vista elevada del hotel hacia la 58',38.54,10.211,-30.666,6.319,-10.221,-.062,82),
+  toma('circular','Ventana circular sobre la piscina',7.022,11.144,-17.346,6.319,-10.221,-.197,43),
   toma('sala','SALA desde la carrera 58',-29.885,2.514,1.681,-23.104,2.198,.036,42),
   toma('farol','SALA · farol y piedra',-25.61,2.421,3.037,-23.075,4.346,-.148,42),
   toma('salon','SALA · luz y vinilos',-22.338,2.327,1.732,-17.627,1.931,.043,61),

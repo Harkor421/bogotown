@@ -85,16 +85,16 @@ function fachada(d){
  }
  // Dos coronaciones diferentes, la cercha clara y el techo azul oscuro.
  b(-5.984,12.55,8.535,10.732,.162,6.129,arena)
- b(-5.984,13.301,10.891,9.486,.124,.148,cal)
+ b(-5.984,13.722,11.452,9.486,.124,.148,cal)
  for(let j=0;j<8;j++){
   const x=-10.635+j*1.329
-  b(x,12.923,10.88,.114,.77,.165,claro)
+  b(x,13.122,11.44,.114,1.174,.165,claro)
   if(d.detalle&&j!==7)for(const s of [-1,1])
-   d.viga(x+.664,12.632,10.88,x+.664+s*.536,13.299,10.88,.045,gris)
+   d.viga(x+.664,12.589,11.44,x+.664+s*.536,13.698,11.44,.045,gris)
  }
- b(5.013,13.126,7.493,9.491,.143,6.864,0x345056)
- b(5.013,13.213,10.919,9.498,.09,.109,0x537478)
- for(let i=-3;i<=3;i++)b(5.013+i*1.526,12.793,10.859,.061,.637,.07,gris)
+ b(5.013,13.556,8.124,9.491,.143,6.864,0x345056)
+ b(5.013,13.607,11.55,9.498,.09,.109,0x537478)
+ for(let i=-3;i<=3;i++)b(5.013+i*1.526,13.039,11.496,.061,1.12,.07,gris)
  for(const s of [-1,1]){
   const u=s<0?-11.94:11.948
   b(u,8.21,5.204,.188,8.479,12.461,arena)
@@ -134,11 +134,11 @@ function entrada(d){
    if(d.detalle)for(let j=-1;j<=1;j++)b(x,y+.184+i*.026,z+j*.188,2.918,.018,.044,0x766e66)
   }
  }
- b(-2.347,.81,11.79,2.301,2.289,.211,0x3b3029)
- b(-2.347,.79,11.94,1.674,2.022,.114,0x304144)
- b(-2.347,1.959,12.182,2.231,.232,1.148,arena)
+ b(-2.347,1.047,11.79,2.301,2.364,.211,0x302929)
+ b(-2.347,1.03,11.94,1.674,2.125,.125,0x232222)
+ b(-2.347,2.255,12.182,2.231,.232,1.148,arena)
  for(let s of [-1,1]){
-  b(-2.347+s*.966,.721,12.023,.202,2.248,.539,cal)
+  b(-2.347+s*.966,1.027,12.023,.202,2.489,.539,cal)
   if(d.detalle)b(-2.347+s*.083,.912,12.038,.047,.647,.065,gris)
  }
  for(let i=0;i<7;i++)b(-2.274,-.265+i*.064,12.758+.648*i,1.861,.607,.662,0x9e7963)
@@ -147,28 +147,37 @@ function entrada(d){
   b(x,y-.016,14.041,w+.068,.139,4.531,arena)
   b(x,y+.045,14.058,w-.169,.084,4.265,cesped)
  }
- for(let j=0;j<17;j++){
-  const x=-6.296+.604*j
+ for(let j=0;j<16;j++){
+  const x=-5.404+.608*j
   b(x,.077+x*.064,16.857,.594,.391,1.077,teja)
   if(d.detalle)for(let k=0;k<2;k++)b(x,.283+x*.064,16.591+.527*k,.586,.032,.511,(j+k)%2?0xb16c58:teja)
  }
  // Ficus recortado y pequeño jardín a los pies de la palma.
- d.viga(-4.687,.328,14.764,-4.388,2.554,14.596,.245,0x695343)
- for(let i=-1;i<=1;i++)d.viga(-4.444,1.927,14.596,-4.442+i*.944,3.078,14.521,.118,0x614f3e)
- for(let i=0;i<11;i++)for(let j=0;j<4;j++){
-  if(!d.detalle&&j%2)continue
-  let x=-6.373+i*.39,z=13.86+j*.433
-  d.esfera(x,3.401+.059*cos(3*i-j),z,.92,1.64+.086*sin(j+i),.921,
-   [0x3c652c,0x4e7134,0x406832,0x577c32][(i+3*j)%4])
-  if(d.detalle)d.mata(x,3.641+.153*sin(i-j),z,.736,1.811*i+j,0x4f783c)
+ d.viga(-3.531,.38,13.94,-3.198,2.466,13.627,.137,0x604f39)
+ for(let i=-1;i<=1;i++)d.viga(-3.221,1.827,13.624,-3.112+i*1.222,2.995,13.637,.066,0x66513d)
+ // Agrupar volúmenes pequeños bajo el perfil de la poda. La palma es
+ // de menor porte que las palmeras de las vías principales.
+ const hojas=[0x476b2a,0x546f32,0x42602c,0x587933,0x4a6530]
+ for(let i=0;i<9;i++)for(let j=0;j<3;j++){
+  const x=-5.534+i*.555,z=13.023+j*.51,r=sin(7*i+3*j)
+  d.esfera(x,3.142+.121*r,z,.595+.041*r,.847+.084*r,.639,hojas[(i+2*j)%5])
+  if(d.detalle){
+   d.mata(x,3.618+.164*r,z+.29,.811,i*.728+j,hojas[(i+2*j+2)%5])
+   d.mata(x,2.712+.157*r,z+.34,.784,i*.946+j,hojas[(i+j)%5])
+   for(let k=0;k<3;k++)d.esfera(x+.153*cos(i-k),3.61-.362*k+.168*r,z+.418+.19*sin(3*i-j+k),.356,.389,.349,hojas[(i+2*j+k)%5])
+  }
  }
- d.arbol(2.442,13.728,6.952,'palma')
- for(let j=0;j<15;j++)d.mata(.486+j*.163,1.193,13.013+.438*cos(j*4),.627+.03*sin(j),j*.916,0x425d34)
+ d.arbol(3.187,13.445,5.226,'palma')
+ for(let j=0;j<12;j++){
+  const x=1.064+j*.203,z=13.577+.286*cos(j*4)
+  d.esfera(x,1.289,z,.323,.304+.073*sin(j),.422,hojas[(j+1)%5])
+  d.mata(x,1.294,z,.738+.076*sin(j),j*.916,0x425d34)
+ }
  if(!d.detalle)return
  b(-1.17,2.357,11.769,.198,.415,.168,carbon)
  for(let i=0;i<3;i++)b(-1.17,2.279+i*.102,11.869,.114,.055,.057,0xdeceaf)
  b(-4.784,.558,14.687,1.343,.126,.781,0x556b37)
- d.bajoMarquesina(-2.347,1.821,12.137,2.011,.042,.854,claro,0)
+ d.bajoMarquesina(-2.347,2.113,12.137,2.011,.042,.854,claro,0)
 }
 
 // El apartamento es una reconstrucción parcial. La posición dentro de la
@@ -301,15 +310,15 @@ function isla(d){
  for(let j=0;j<p.length;j++)d.viga(...punto(p[j],.208),...punto(p[(j+1)%p.length],.208),.127,0xddd9c9)
  const [u,h,v]=punto([14.687,27.446],0)
  const rama=(x,y,z,X,Y,Z,r)=>d.viga(u+x,h+y,v+z,u+X,h+Y,v+Z,r,0x6e574a)
- rama(0,0,0,-.27,2.51,.26,.402)
+ rama(0,0,0,-.27,2.51,.26,.205)
  for(let i=0;i<6;i++){
   const t=i*2.4,x=1.25*cos(t),z=1.57*sin(t),y=4.013+i*.382
-  rama(-.27,2.51,.26,x,y,z,.137)
+  rama(-.27,2.51,.26,x,y,z,.079)
   if(!d.detalle)continue
   for(let j=-1;j<=1;j++){
    const a=t+.672*j,U=x+1.884*cos(a),V=z+1.549*sin(a),H=y+2.778-.717*j
-   rama(x,y,z,U,H,V,.052)
-   for(let s of [-1,1])rama(U,H,V,U+1.1*cos(a+s),H+1.23,V+.883*sin(a+s),.024)
+   rama(x,y,z,U,H,V,.037)
+   for(let s of [-1,1])rama(U,H,V,U+1.1*cos(a+s),H+1.23,V+.883*sin(a+s),.013)
   }
  }
  for(let [x,z,altura] of [[3.865,27.148,8.29],[-.53,28.83,7.143],[8.776,28.984,6.965]]){
@@ -318,7 +327,7 @@ function isla(d){
   d.arbol(0,0,altura)
  }
  d.orientar(...mundo(12.539,26.771),A)
- d.tronco(0,4.049,0,.137,.093,8.225,0xada38f)
+ d.tronco(0,4.049,0,.095,.068,8.225,0xada38f)
  d.caja(0,7.993,0,.099,.143,1.479,0,0x7c705d)
  for(let z of [-.598,0,.598])d.tronco(0,8.133,z,.076,.081,.211,carbon)
  d.orientar()

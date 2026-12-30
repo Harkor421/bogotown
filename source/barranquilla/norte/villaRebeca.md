@@ -24,3 +24,7 @@ En la toma a lo largo de la calle la proyección del volumen de 751617076 detrá
 La [vista de la consola](https://images.wasi.co/inmuebles/gr1907654620260905052500.jpeg), la [ventana al patio](https://images.wasi.co/inmuebles/gr1907654520260905052458.jpeg) y el [arco y la puerta](https://images.wasi.co/inmuebles/gr1907653720260905052442.jpeg) se complementan con la [segunda descripción del apartamento](https://co.inmuebles.eu.org/propiedad/3225629-apartamento-en-venta-villa-santos-noroccidente-barranquilla). Se distinguen las cortinas, dos ventiladores, los perfiles oscuros del ventanal, una pilastra estriada y el piso pulido moteado. El material de terrazo reproduce ese aspecto con variación a escala milimétrica y un reflejo calculado desde los vanos. No identifica la composición exacta del suelo.
 
 La sala es una interpretación de un apartamento. La asignación a un ala, la profundidad del pasillo y el patio de luz son hipotéticos. La piscina y el salón social se mencionan en el anuncio, pero no se conoce su posición y no se colocaron en el modelo. Las fotografías externas se usan como referencia y no se distribuyen con el juego.
+
+## Revisión en el navegador
+
+Se contrastaron el frente, la sala y el retorno con el juego en WebGL a 1280 × 720. La primera palma ocultaba las ventanas y el ficus tenía copas redondeadas repetidas. Se redujeron ambos, se reubicaron respecto a los garajes, se afinaron el tronco y las ramas de la isleta y se realzaron los remates de la azotea para que asomen desde la acera.

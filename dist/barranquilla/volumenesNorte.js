@@ -9,7 +9,7 @@ export const volumenesNorte={
  'villa-vita-3':[[12.48,0xe4d8c8,4]],
  'riomar-gaitana':[[12.48,0xd6c4a9,4]],
  'riomar-mar-plata':[[12.48,0xebe9df,4]],
- 'riomar-pietra-bianca':[[40.46,0xeeeae0,13]],
+ 'riomar-pietra-bianca':[[40.46,0xeee5d2,12]],
  'riomar-obra-bosques':[[27.64,0xada69b,9]],
  'riomar-56-44':[[12.48,0xe5daca,4]],
  'riomar-56-romana':[[12.48,0xece5d7,4]],

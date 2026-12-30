@@ -20,13 +20,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 51 | 149 | 133 | 2 | 14 | 72 | 0 | 49 |
 | Riomar | 20 | 13 | 71 | 1 | 0 | 0 | 5 | 29 |
-| Altos De Riomar | 22 | 31 | 56 | 6 | 0 | 37 | 0 | 31 |
+| Altos De Riomar | 23 | 31 | 55 | 6 | 0 | 37 | 0 | 31 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 99 | 376 | 270 | 9 | 14 | 109 | 5 | 114 |
+| Total | 100 | 376 | 269 | 9 | 14 | 109 | 5 | 114 |
 
-754 huellas tienen alguna referencia visual del sitio o del conjunto, con 575 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 242 huellas con modelo.
+754 huellas tienen alguna referencia visual del sitio o del conjunto, con 579 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 242 huellas con modelo.
 
-[Revisar 1904 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1903 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 954 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -241,7 +241,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-patio-64b | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | riomar-patios-178 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-pentium | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| riomar-pietra-bianca | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-pietra-bianca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-planta-185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-playa-blanca | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-plaza-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

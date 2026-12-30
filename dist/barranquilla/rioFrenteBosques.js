@@ -1,15 +1,27 @@
-// Dos siluetas superpuestas en las vistas de las canchas del parque.
-// La obra de la derecha se representa en la etapa de la foto, no terminada.
-// Véanse las correspondencias, fechas y límites en rioFrenteBosques.md.
-const {sin,cos,atan2,PI}=Math
-const cal=0xeeeae0,piedra=0xd0cabe,gris=0x938b80,borde=0xc3bdaf,
-      sombra=0x343637,antracita=0x454948,metal=0xabaeaa,hormigon=0xada69b
-const frente=[-2409,-1508.7,-2.519],obra=[-2422.8,-1494.7,-2.455]
+// Planta del chaflán y accesos según la galería de la carrera 55.
+// La estructura contigua se representa en la etapa visible en las fotos.
+// Para la diferencia de nombres y pisos véase rioFrenteBosques.md.
+const {sin,cos,atan2,hypot,PI}=Math
+const cal=0xeee5d2,piedra=0xd0cabe,gris=0x938b80,borde=0xc3bdaf,
+      sombra=0x343637,antracita=0x454948,metal=0xabaeaa,hormigon=0xada69b,
+      yeso=0xf3f1eb,zocalo=0x837e75,terra=0x6d6a61
+const frente=[-2409,-1508.7,-2.88],obra=[-2422.8,-1494.7,-2.455]
 const alto=40.46,forjado=27.64
 function pietra(d){
  d.orientar(...frente)
  const c=(x,y,z,w,h,f,t,a=0)=>d.caja(x,y,z,w,h,f,a,t)
- const vidrios=[0x3b5056,0x536469,0x45565d,0x535957,0x334447,0x5c6666]
+ function tramo(x,z,X,Z){
+  const l=hypot(X-x,Z-z),m=(X-x)/l,s=(z-Z)/l,g=atan2(s,m)
+  const pieza=(u,y,v,w,h,f,t)=>c(x+m*u+s*v,y,z-s*u+m*v,w,h,f,t,g)
+  return {l,pieza}
+ }
+ const prism=(p,y,h,t,etiqueta)=>d.superficie(0,y,0,'Pietra · '+etiqueta,T=>{
+  const s=new T.Shape()
+  p.forEach(([x,z],i)=>i?s.lineTo(x,-z):s.moveTo(x,-z));s.closePath()
+  const geometria=new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:false})
+  return {geometria:geometria.rotateX(-PI*.5)}
+ },t)
+ const vidrios=[0x3d5558,0x46646b,0x496770,0x50686a,0x384e55,0x576d73]
  function vano(x,y,z,w,h,i,partes=2,a=0){
   const p=(u,j,v,l,m,s,t)=>c(x+cos(a)*u+sin(a)*v,y+j,z-sin(a)*u+cos(a)*v,l,m,s,t,a)
   p(0,0,.031,w+.125,h+.129,.095,antracita)
@@ -18,86 +30,169 @@ function pietra(d){
    for(let k=1;k<partes;k++)p(w*(k/partes-.5),0,.135,.046,h,.039,metal)
    p(0,-h*.5-.056,.109,w+.215,.078,.251,piedra)
    if(w>2.61)p(0,h*.5-.334,.121,w,.044,.045,metal)
-   else if(i%4===1)p(-w*.28,0,.118,w*.393,h-.022,.012,0x8e8e83)
+   if(i%4===1)p(-w*.28,0,.118,w*.291,h-.022,.012,0x93908a)
+   d.cristalClaro(x+sin(a)*.172,y,z+cos(a)*.172,w-.026,h-.025,.021,0x82adb8,a)
   }
  }
- // El cuerpo se retira de la huella por el balcón y la esquina del estar.
- c(0,(alto+3.44)*.5,-.938,14.62,alto-3.44,15.378,cal)
- c(-6.886,(alto+3.44)*.5,6.41,.852,alto-3.44,5.29,cal)
- c(2.119,(alto+3.44)*.5,7.751,3.15,alto-3.44,2.11,cal)
- c(6.319,(alto+3.44)*.5,7.563,1.982,alto-3.44,1.83,cal)
- c(.206,(alto+3.44)*.5,7.552,.719,alto-3.44,3.024,piedra)
- c(.049,24.216,9.197,.482,41.642,.388,cal)
- c(.045,43.648,7.001,.459,1.024,4.604,cal)
- c(-7.319,21.922,-1.236,.274,37.144,4.892,piedra)
- // Zócalo opaco detrás de los vanos de estacionamiento.
- c(0,1.172,-.242,15.947,4.39,17.427,piedra)
- c(0,3.286,0,16.463,.308,18.24,cal)
- c(0,.146,.39,16.658,1.843,18.363,gris)
- for(const x of [-6.434,5.637]){
-  const w=x<0?2.334:3.946
-  c(x,1.824,8.491,w,2.591,.14,sombra)
-  if(d.detalle)for(let i=0;i<12;i++)c(x,.661+i*.211,8.597,w,.034,.086,metal)
- }
- c(-1.594,1.611,8.613,5.9,2.91,.508,0x797568)
- vano(-1.63,1.827,8.89,4.863,2.404,4,4)
- c(-1.616,3.161,10.984,6.649,.289,4.868,cal)
- d.cieloRaso(-1.62,3.005,11.194,6.513,.065,4.404,0xd9c9a9)
- for(const x of [-4.431,1.199])c(x,1.303,12.977,.255,3.408,.288,antracita)
- c(-1.601,-.258,11.575,5.237,1.574,5.788,borde)
- for(let k=0;k<4;k++)c(-1.601,-.484-k*.079,14.613+k*.359,5.29,1.51-k*.138,.364,piedra)
- // Dos bandas ajardinadas a los lados de la plataforma, sin portería común.
- for(const x of [-5.896,2.833]){
-  c(x,-.281,12.317,2.247,1.758,5.082,gris)
-  c(x,.608,12.317,2.362,.185,5.184,cal)
-  c(x,.711,12.317,2.066,.046,4.933,0x534235)
-  for(let i=0;i<6;i++)d.mata(x+.341*sin(i*7),.713,10.382+i*.746,.82+.44*cos(x+i*2),i*3.822,[0x5f8641,0x7f983e,0x426b40][i%3])
- }
- for(let i=0;i<12;i++){
-  const y=3.44+i*3.085
-  // El extremo derecho es una pareja de ventanas cuadradas a distinta profundidad.
-  vano(5.51,y+1.538,8.5,1.585,1.389,i+2)
-  c(4.473,y+1.501,7.534,1.582,3.084,1.58,cal)
-  c(3.693,y+1.48,8.524,.269,3.08,.728,cal)
-  c(5.047,y+1.55,8.389,2.02,3.084,.298,cal)
-  vano(2.392,y+1.615,8.808,1.306,1.509,i+3,1)
-  c(2.227,y+2.49,9.075,2.759,.135,.604,piedra)
-  // Logia profunda. El vidrio queda detrás del canto del forjado.
-  vano(-3.389,y+1.403,6.749,5.672,2.49,i,4)
-  c(-3.32,y+.038,8.018,6.273,.199,2.598,cal)
-  c(-3.32,y+.218,9.282,6.292,.255,.181,piedra)
-  d.cristalClaro(-3.3,y+.648,9.312,6.056,.795,.104,0x6c949f)
-  c(-3.301,y+1.064,9.315,6.14,.055,.081,metal)
+ // Diez plantas tipo. La fila superior acristalada ocupa dos módulos
+ // en altura, sin otra línea de balcones intermedia.
+ const base=4.46,paso=3
+ const p=[[-10.124,-4.841],[-7.684,1.713],[-8.115,3.756],[-4.537,7.514],
+          [-4.516,8.821],[-3.939,8.821],[-3.939,7.217],[1.154,7.217],
+          [1.154,8.157],[4.197,8.157],[4.197,6.79],[6.32,6.79],
+          [8.936,5.416],[4.033,-10.176]]
+ prism(p,base,alto-base,cal,'chaflanes')
+ // El testigo interior da la misma cota y tono al volumen lejano.
+ c(-.224,(base+alto)*.5,-.862,10.776,alto-base,10.315,cal)
+ c(1.348,24.699,9.038,.511,40.478,2.935,0xb3a993)
+ c(1.329,43.768,6.431,.451,.796,3.877,cal)
+ const izquierda=tramo(-8.115,3.756,-4.537,7.514)
+ const derecha=tramo(6.32,6.79,8.936,5.416)
+ const logia=tramo(-3.934,8.774,1.099,9.743)
+ const baranda=tramo(4.146,8.165,6.467,7.664)
+ function hueco(t,y,h,i,col){
+  const {l,pieza:b}=t
+  b(l*.5,y,.023,l-.384,h+.132,.072,antracita)
+  b(l*.5,y,.076,l-.469,h,.053,vidrios[i%6])
+  b(l*.5,y-h*.5-.094,.145,l-.202,.125,.32,cal)
   if(d.detalle){
-   for(const x of [-6.24,-4.771,-3.304,-1.835,-.366])c(x,y+.677,9.368,.039,.791,.044,antracita)
-   for(const x of [-4.728,-1.859])d.cieloRaso(x,y+2.969,8.04,2.846,.056,2.337,0xd6d5cc)
-   if(i%4===0){
-    c(-5.574,y+.348,8.482,.97,.461,.638,0x956f55)
-    d.mata(-5.551,y+.566,8.452,.976,i*1.75,0x4e6b43)
-   }
+   for(let j=1;j<col;j++)b(.232+(l-.464)*j/col,y,.128,.055,h,.047,metal)
+   b(l*.5,y+h*.5+.044,.134,l-.239,.061,.283,piedra)
+   if(i%3===1)b(l*.701,y,.111,l*.215,h-.022,.025,0x97928a)
+   if(h>3)b(l*.5,y+.313,.148,l-.379,.088,.061,metal)
   }
-  // El paño junto a la torre en construcción se ve casi ciego desde las canchas.
-  vano(-7.325,y+1.56,5.849,1.97,1.895,i+1,2,-PI*.5)
-  vano(-7.325,y+1.484,-5.653,2.421,1.509,i+5,2,-PI*.5)
-  vano(7.323,y+1.564,-7.145,1.284,1.356,i+3,2,PI*.5)
-  for(const x of [-5.413,-1.542,3.519])vano(x,y+1.603,-8.626,x<0?2.527:3.957,1.447,i+Math.round(x)+8,x<0?2:3,PI)
  }
- // Se toman las superficies de los cuartos superiores del acta. Encaje estimado.
- c(0,alto-.119,0,14.936,.244,18.49,cal)
- c(0,alto+.056,-.313,14.61,.118,17.723,borde)
- for(const s of [-1,1]){
-  c(s*7.312,alto+.377,-.31,.195,.652,17.92,cal)
-  c(0,alto+.388,s*8.873-.309,14.74,.672,.179,cal)
+ for(let i=0;i<11;i++){
+  const y=base+i*paso,ultimo=i===10
+  const h=ultimo?5.072:2.449
+  vano(-1.421,y+.319+h*.5,7.219,4.944,h,i,4)
+  if(ultimo)c(-1.428,y+3.23,7.393,5.097,.1,.107,metal)
+  // En el segundo nivel el ventanal queda adelantado y la baranda es maciza.
+  const l=logia.l,b=logia.pieza
+  b(l*.5,y+.209,-.708,l+.065,.538,1.682,cal)
+  b(l*.5,y+.367,.064,l+.09,.386,.217,cal)
+  if(i){
+   d.cristalClaro(-1.429,y+.878,9.313,l-.059,.708,.068,0x6896a0,-.19)
+   b(l*.5,y+1.241,.116,l,.052,.081,metal)
+   if(d.detalle)for(let j=0;j<=5;j++)b(.038+j*(l-.076)/5,y+.878,.138,.028,.718,.042,metal)
+  }else{
+   b(l*.5,y+1.728,.076,l-.09,2.281,.107,vidrios[3])
+   for(let j=1;j<4;j++)b(l*j*.25,y+1.729,.148,.045,2.298,.044,metal)
+  }
+  if(d.detalle)for(const u of [1.37,3.782])b(u,y+.005,-.646,.202,.041,.198,yeso)
+  hueco(izquierda,y+(ultimo?3.236:1.593),ultimo?4.758:1.162,i+1,3)
+  // Los balcones pequeños vuelven por la esquina de la 94.
+  const filas=ultimo?2:1
+  for(let j=0;j<filas;j++){
+   const v=y+j*paso
+   hueco(derecha,v+1.594,1.254,i+j+4,2)
+   vano(5.328,v+1.461,6.793,1.846,2.064,i+j+1)
+   baranda.pieza(1.192,v+.233,-.482,2.44,.499,1.416,cal)
+   for(let n=0;n<(d.detalle?6:2);n++){
+    const Y=v+.576+n*(d.detalle?.144:.657)
+    baranda.pieza(1.159,Y,.201,2.298,.055,.074,yeso)
+    c(6.595,Y,7.265,.066,.055,1.109,yeso)
+   }
+   if(d.detalle)for(const u of [.105,1.162,2.29])baranda.pieza(u,v+.896,.217,.046,.718,.057,metal)
+  }
+  const trasero=tramo(4.033,-10.176,-10.124,-4.841)
+  for(const u of [2.636,6.424,11.938]){
+   trasero.pieza(u,y+1.63,.043,2.463,1.55,.106,antracita)
+   trasero.pieza(u,y+1.63,.116,2.346,1.427,.065,vidrios[(i+Math.round(u))%6])
+   if(d.detalle)trasero.pieza(u,y+1.63,.165,.055,1.46,.046,metal)
+  }
+  const lateral=tramo(8.936,5.416,4.033,-10.176)
+  lateral.pieza(14.32,y+1.636,.067,1.236,1.247,.171,vidrios[(i+4)%6])
+  const izquierda55=tramo(-10.124,-4.841,-7.684,1.713)
+  izquierda55.pieza(2.278,y+1.636,.069,2.071,1.417,.146,vidrios[(i+2)%6])
  }
+ // La baranda de la terraza y los paños de la cubierta siguen los quiebres.
+ for(let k=0;k<p.length;k++){
+  const {pieza:b,l}=tramo(...p[k],...p[(k+1)%p.length])
+  b(l*.5,alto+.141,0,l+.105,.412,.165,cal)
+  if(d.detalle)b(l*.5,alto+.362,0,l+.149,.058,.197,piedra)
+ }
+ logia.pieza(logia.l*.5,alto-.206,-.721,logia.l+.163,.618,1.772,cal)
+ baranda.pieza(1.192,alto-.15,-.464,2.457,.377,1.452,cal)
  c(.597,alto+1.406,.464,6.985,2.781,6.136,piedra)
  c(.917,alto+3.664,.894,6.077,1.877,5.446,0xd3cbb8)
  c(.911,alto+4.648,.882,6.298,.144,5.624,cal)
  for(const x of [-5.042,-.177])c(x,alto+1.382,5.58,.224,2.591,.216,cal)
  c(-2.663,alto+2.751,3.701,5.097,.216,4.175,cal)
  vano(4.099,alto+1.416,.87,1.684,.872,1,3,PI*.5)
+ // Lobby elevado. Las franjas al pie del vidrio siguen la galería de Durom.
+ const pie=[[-10.057,-4.799],[-8.176,3.104],[-5.741,6.58],[2.041,7.94],
+            [5.317,7.94],[8.881,5.287],[3.994,-10.056]]
+ prism(pie,-1.119,2.652,zocalo,'basamento')
+ prism(pie,1.533,2.916,0x244241,'vestíbulo')
+ for(const i of [0,1,2,3,4]){
+  const {l,pieza:b}=tramo(...pie[i],...pie[i+1])
+  if(i<2){
+   b(l*.5,2.127,.033,l+.024,4.616,.161,terra)
+   for(let j=0;j<8;j++)b(l*.5,.176+j*.575,.124,l,.022,.035,gris)
+   if(!i){
+    b(l*.562,1.33,.158,3.834,2.861,.138,antracita)
+    for(let j=0;j<13;j++)b(l*.562,.04+j*.212,.234,3.726,.192,.075,gris)
+   }
+  }else{
+   b(l*.5,2.996,.024,l,2.888,.091,0x274b4c)
+   for(let j=0;j<Math.ceil(l/1.6);j++)b(j*l/Math.ceil(l/1.6),2.932,.093,.041,2.914,.052,gris)
+   if(d.detalle)for(let j=0;j<7;j++)b(l*.5,1.627+j*.117,.105,l,.042,.027,0x8aa6a1)
+  }
+ }
+ c(2.041,2.61,8.064,.742,3.694,.566,terra)
+ c(4.966,2.963,8.037,1.884,2.954,.33,gris)
+ d.aviso(4.973,8.203,0,'PIETRA',3.666,1.412)
+ d.aviso(4.973,8.203,0,'BLANCA',3.238,1.412)
+ prism([[-5.543,6.42],[-4.693,9.259],[4.73,12.493],[5.59,8.709],[3.902,7.282]],4.157,.167,terra,'marquesina en abanico')
+ for(let k=0;k<5;k++)d.cieloRaso(-3.393+k*1.723,4.129,8.703+k*.454,.189,.047,.201,yeso)
+ c(2.211,.064,9.707,3.195,2.922,3.518,gris)
+ for(let k=0;k<10;k++){
+  const h=1.521-.169*k
+  c(2.211,h-.936,11.639+k*.344,3.195,1.847,.355,k===5?cal:piedra)
+  if(d.detalle)c(2.211,h-.026,11.811+k*.344,3.213,.042,.074,yeso)
+ }
+ for(const s of [-1,1]){
+  const u=2.211+s*1.61
+  for(const k of [0,4,9]){
+   const v=11.627+k*.344,H=1.521-k*.169
+   c(u,H+.433,v,.062,.942,.069,yeso)
+  }
+  d.viga(u,2.413,11.575,u,.853,14.777,.051,yeso)
+  for(let j=0;j<5;j++)d.viga(u,1.646+j*.147,11.575,u,.086+j*.147,14.777,.023,yeso)
+ }
+ // Tres cajones en el costado de la carrera 55, junto a la rampa.
+ c(-3.501,-.55,11.866,7.989,1.103,8.172,0xb9ac96)
+ for(let i=0;i<4;i++)c(-7.367+i*2.563,.022,12.6,.079,.038,6.547,0xe8b544)
+ for(let i=0;i<3;i++){
+  const u=-6.085+i*2.563
+  c(u,.103,9.73,1.406,.19,.23,0xe8b544)
+  for(const s of [-1,1])c(u+.435*s,.115,9.725,.239,.201,.24,antracita)
+ }
+ c(-3.487,.011,8.584,8.23,.103,.719,borde)
+ for(let i=0;i<5;i++)c(-5.076+i*.228,.047,13.858,.109,.072,1.635,antracita)
+ function cerca(x,z,X,Z,h){
+  const {l,pieza:b}=tramo(x,z,X,Z)
+  b(l*.5,h-1.06,0,l,2.148,.174,zocalo)
+  for(let j=0;j<(d.detalle?8:3);j++)b(l*.5,h+.125+j*(d.detalle?.133:.468),0,l,.057,.075,yeso)
+  const n=Math.ceil(l/1.496)
+  for(let j=0;j<=n;j++)b(l*j/n,h+.527,0,.061,1.072,.071,yeso)
+ }
+ cerca(-7.656,5.055,-7.656,15.523,.334)
+ cerca(4.176,14.764,7.694,14.764,.856)
+ cerca(7.694,14.764,11.617,12.348,.856)
+ cerca(11.617,12.348,11.617,4.477,.856)
+ prism([[4.073,8.132],[4.073,14.748],[7.706,14.748],[11.612,12.344],
+  [11.612,4.511],[8.958,5.367],[5.333,8.18]],-.744,1.369,0x7a9149,'jardín de esquina')
+ for(const [u,v,w] of [[.167,13.836,.869],[4.455,13.952,1.196],[7.074,14.826,1.281]]){
+  c(u,-.238,v,w,1.759,1.705,gris)
+  c(u,.653,v,w-.096,.033,1.528,0x56432f)
+  for(let j=0;j<3;j++)d.mata(u,.68,v+(j-1)*.424,.419+.081*j,j,0x587639)
+ }
+ d.arbol(-2.541,17.776,10.62)
+ d.arbol(8.964,15.782,6.017)
  d.orientar()
 }
-
 // Fotograma de la obra. El hueco de las plantas queda abierto de lado a lado.
 function estructura(d){
  d.orientar(...obra)
@@ -134,6 +229,16 @@ function estructura(d){
   for(const s of [-1,1])for(let j=0;j<8;j++)
    c(s*1.654-.11,forjado+2.685,1.006+j*.627,.078,2.643,.072,0x624a37)
  }
+ // Restos de fábrica y tapia verde que aparecen junto a la torre acabada.
+ for(let i=0;i<4;i++){
+  const y=.748+i*2.988
+  c(3.159,y+1.296,7.321,.183,2.649,3.381,0xb57756)
+  c(2.089,y+1.293,8.635,2.173,2.716,.191,0xb07658)
+ }
+ c(.038,.926,17.87,13.751,4.115,.216,0x96b65f)
+ c(-6.791,.93,13.126,.192,4.131,9.512,0x91ad58)
+ c(.039,3.027,17.87,13.906,.097,.301,0xaac276)
+ for(let j=0;j<6;j++)c(-6.736+j*2.701,1.263,17.988,.102,3.465,.091,0x88a957)
  d.orientar()
 }
 
@@ -150,17 +255,19 @@ function sitio(o,id,n,dir,h,pisosJuego,alto,ancho,cam,tomas,dibujar,fuente,alcan
 }
 
 export const rioFrenteBosques=[
- sitio(frente,'riomar-pietra-bianca','Pietra Bianca','Calle 94 con carrera 55',
-  alto,13,alto+4.72,14.936,[-4.311,26.934,-.89,8.786,-.35],[
-   ['juegos','Silueta desde el parque',13.68,10.77,78.87,0,5.75,-.167,39],
-   ['logias','Logias y paño de ventanas',-12.87,26.76,24.71,-.498,8.366,.056,47],
-   ['tapas','Remate sobre la medianera',21.68,48.552,15.912,-.674,1.628,.262,48]
-  ],pietra,'https://visit.barranquilla.gov.co/planes/parque-bosques-del-norte',
-  'Alzado blanco, balcón rehundido, huecos y coronación vistos desde el parque. El expediente acredita doce viviendas y estacionamiento. Se estiman los trece niveles, la entrada y las caras ocultas.'),
+ sitio(frente,'riomar-pietra-bianca','Pietra Blanca','Carrera 55 #91-147 · Esquina de la calle 94',
+  alto,12,alto+4.72,17.051,[1.169,29.144,2.021,8.424,-.286],[
+   ['juegos','Silueta desde el parque',40.538,10.77,68.959,1.116,5.381,-.167,39],
+   ['logias','Logias y paño de ventanas',-10.111,26.76,27.891,-.498,8.366,.056,47],
+   ['escalera','Acceso en la esquina',2.377,2.218,19.695,2.212,8.931,-.058,44],
+   ['plazoleta','Tres cajones sobre la carrera 55',-5.713,1.852,20.631,-2.185,9.19,-.027,57],
+   ['tapas','Remate sobre la medianera',25.975,48.552,7.259,-.674,1.628,.262,48]
+  ],pietra,'https://www.grupodurom.com.co/property/apartamento-barranquilla/',
+  'Pietra Blanca en la resolución distrital y Pietra Bianca en el expediente de obra. Se distinguen once niveles de ventanas sobre el acceso y una logia superior de doble altura. Sin confirmar su sección interior.'),
  sitio(obra,'riomar-obra-bosques','Estructura frente al parque','Calle 94 entre las carreras 54 y 55',
   forjado,9,forjado+4.877,7.401,[.18,27.22,-.162,3.128,-.397],[
    ['doble','Superposición desde las canchas',99.88,14.642,26.346,0,2.888,-.087,31],
-   ['losa','Placas vistas y núcleo de la obra',13.922,19.821,20.712,.473,3.114,.113,52]
+   ['losa','Placas vistas y núcleo de la obra',13.922,19.821,23.712,.473,3.114,.113,52]
   ],estructura,'https://www.elheraldo.co/barranquilla/2018/06/27/piden-cubierta-para-poder-entrenar-en-el-dia-511864/',
-  'Hipótesis de nueve losas y núcleo superior según dos fotos, una de 2018. El punto de Viverdi 94 está cerca. Falta confirmar el nombre y el estado actual de esta estructura.')
+  'Placas vistas, núcleo, mampostería y tapia verde según fotos de la esquina y del parque. Altura aproximada de nueve niveles. Faltan nombre y estado actual.')
 ]
