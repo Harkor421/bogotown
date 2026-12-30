@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-51-cubierta':1,'villa-96a-retiro':1,'villa-96a-75':1,'villa-96a-91':1,'villa-96a-51b':1,'villa-51-interior':1,'villa-51b-baja':1,'villa-51b-par':1,'villa-51-retorno':1,'riomar-pietra-bianca':1,'riomar-obra-bosques':1,
  'riomar-57-85-77':1,'riomar-57-85-85':1,'riomar-57-85-115':1,'riomar-57-85-135':1,'riomar-57-85-163':1,'riomar-57-86-27':1,'riomar-57-86-41':1,'riomar-57-86-61':3,'riomar-57-86-81':1,
  'riomar-56-44':1,'riomar-56-romana':1,'riomar-94-tanaya':1,'riomar-56-opuesto':1,
  'villa-96a-terraza':1,
@@ -1645,4 +1646,55 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   n++
  }
  console.log('Pista, piscina, Park 100 y Petrópolis · cámaras de detalle',n)
+}
+
+// Vista de la 96A y línea de visión entre las dos torres de Bosques del Norte.
+{
+ let muestras=0
+ for(const [i0,i1,j,ids] of [
+  [-13,-12,-5,['villa-51-cubierta','villa-96a-retiro','villa-96a-75','villa-96a-91','villa-96a-51b','villa-51-interior','villa-51b-baja','villa-51b-par','villa-51-retorno','villa-the-point','villa-96a-terraza']],
+  [-10,-10,-6,['riomar-pietra-bianca','riomar-obra-bosques']]
+ ]){
+  const grupo=new T.Group()
+  for(const id of ids)for(let i=i0;i<=i1;i++){
+   const d=tallerUrbano(i,j,true)
+   red.norte.get(id).dibujar(d)
+   const g=d.terminar()
+   g.name=id
+   grupo.add(g)
+  }
+  grupo.updateMatrixWorld(true)
+  if(i0===-13){
+   const cubierta=grupo.getObjectByName('Retorno de la 51 · cubierta gris')
+   assert.equal(cubierta.material.vertexColors,true)
+   const {normal,color,position}=cubierta.geometry.attributes
+   assert.equal(position.count,color.count)
+   assert.ok(normal.array.every(Number.isFinite))
+   assert.ok(color.count>2000)
+  }
+  for(const id of ids){
+   const q=red.norte.get(id)
+   const llegada={vista:'inicio',ojo:[q.x,1.63,q.z],origen:[q.x,q.z],rumbo:q.a,inclinacion:q.elevacion,campo:57}
+   for(const t of [llegada,...q.perspectivas]){
+    const cam=new T.PerspectiveCamera(t.campo,t.vista==='vuelo'?563/1000:4/3,.03,280)
+    const [x,h,z]=t.ojo
+    cam.position.set(x,h+cota(...t.origen),z)
+    cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+    cam.updateMatrixWorld(true)
+    const lineas=[[0,0,id]]
+    if(t.vista==='vuelo')lineas.push([-.94,-.30,'villa-51-cubierta'])
+    if(t.vista==='doble')lineas.push([-.24,0,'riomar-pietra-bianca'],[.16,0,id])
+    for(const [u,v,objetivo] of lineas){
+     const r=new T.Raycaster()
+     r.setFromCamera(new T.Vector2(u,v),cam)
+     const golpe=r.intersectObject(grupo,true)[0]
+     assert.equal(golpe.object.parent.name,objetivo,t.vista)
+     if(t.vista==='laminas'||t.vista==='vuelo'&&u<0)assert.equal(golpe.object.name,'Retorno de la 51 · cubierta gris')
+     assert.ok(golpe.distance>3&&golpe.distance<150)
+     muestras++
+    }
+   }
+  }
+ }
+ console.log('Retorno de la 51 y torres desde las canchas de Bosques del Norte',muestras)
 }

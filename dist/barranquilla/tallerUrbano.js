@@ -578,10 +578,10 @@ export function tallerUrbano(i,j,detalle){
  function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
-  const {geometria,map,vanosEsquina}=crear(T)
+  const {geometria,map,vanosEsquina,coloresPropios}=crear(T)
   // Los contornos extruidos conservan el color de fachada del horizonte.
   // Se asigna por vértice para compartir el material entre torres.
-  let base=material
+  let base=coloresPropios?macizo:material
   if(!map&&tono!=null){
    const color=new T.Color(tono),n=geometria.attributes.position.count
    const rgb=new Float32Array(3*n)
