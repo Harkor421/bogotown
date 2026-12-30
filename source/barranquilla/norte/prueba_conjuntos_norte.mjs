@@ -37,6 +37,8 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-bio-banus':1,
+ 'villa-castellana-99':1,
  'riomar-american-golf':2,
  'riomar-sant-gervasi':1,
  'villa-equus':1,
@@ -1248,3 +1250,25 @@ console.log('Cinco anexos de Buenavista · 20 vértices de cubierta y referencia
  assert.ok(Math.abs(g.boundingBox.max.y-q.alturaJuego)<.001)
  assert.equal(q.pisosJuego,12)
 }
+
+{
+ const q=red.norte.get('villa-bio-banus'),[X,Z]=q.ocultar[0]
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['entrada','atrio','esquina'])
+ for(const fino of [false,true]){
+  const d=tallerUrbano(Math.floor(X/256),Math.floor(Z/256),fino)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  for(const {ojo:[x,h,z],rumbo,inclinacion,vista} of q.perspectivas){
+   const origen=new T.Vector3(x,cota(X,Z)+h,z)
+   const r=new T.Vector3(Math.sin(rumbo),-Math.tan(inclinacion),-Math.cos(rumbo)).normalize()
+   const impactos=new T.Raycaster(origen,r,.03,38).intersectObjects(g.children,false)
+   assert.ok(impactos.length&&impactos[0].distance>1.92,'Bio Banús · '+vista)
+   if(vista==='atrio'){
+    const vertical=new T.Raycaster(origen,new T.Vector3(0,1,0),.03,60)
+    assert.equal(vertical.intersectObjects(g.children,false).length,0,'Patio de luz abierto')
+   }
+  }
+ }
+}
+console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detalle')

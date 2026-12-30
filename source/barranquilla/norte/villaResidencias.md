@@ -12,7 +12,15 @@ Las alturas en metros son estimaciones para el modelo. Para los tres edificios s
 
 ## Bio Banús
 
-La [ficha por dirección](https://valortotal.com.co/edificio/barranquilla/carrera-47-102-80) registra 16 niveles y 95 apartamentos. Corregimos el nombre al contrastar la dirección de la galería con la del [perímetro residencial](https://www.openstreetmap.org/way/1001167148). El modelo distingue la base roja con dos niveles, vitrinas protegidas por columnas claras, escalinata central, pérgola oscura suspendida con tirantes y jardineras a ambos lados. Sobre la base se alzan 14 pisos con balcones angostos a ambos lados de los ventanales centrales. Se usaron marcos de dos niveles de alto en el eje medio, una cara de ladrillo a la derecha y una pérgola en la parte alta. El letrero y la posición de los árboles son aproximados.
+La [ficha por dirección](https://valortotal.com.co/edificio/barranquilla/carrera-47-102-80) registra 16 niveles y 95 apartamentos. Corregimos el nombre al contrastar la dirección de la galería con la del [perímetro residencial](https://www.openstreetmap.org/way/1001167148). El modelo distingue la base roja con dos niveles, vitrinas protegidas por columnas claras, escalinata central, pérgola oscura suspendida con tirantes y jardineras a ambos lados. Sobre la base se alzan 14 pisos con balcones angostos a ambos lados de los ventanales centrales. Se usaron marcos de dos niveles de alto en el eje medio, una cara de ladrillo a la derecha y una pérgola en la parte alta. Se retiraron los dos avisos sin texto legible en la foto. La posición de los árboles es aproximada.
+
+### Tres vistas del acceso y las zonas comunes
+
+- La [vista lateral](https://lh5.googleusercontent.com/p/AF1QipNoegb28a8SHJ1aJslurwpS0qTLkTlxwNY9HbMD=w144-h144-k-no-p) y la [frontal](https://lh5.googleusercontent.com/p/AF1QipMXjNn0hRsJipQ9m_aVgOb_apgdMG49Q1il4wAm=w144-h144-k-no-p) muestran una puerta al fondo de un paso de doble altura, un saliente oscuro con listones anchos, gradas y jardineras. En `vista=entrada` el volumen se abre entre dos alas, con puertas de vidrio transparente, tiradores, marco superior y vigas de la marquesina.
+- En el [patio de luz](https://lh5.googleusercontent.com/p/AF1QipPXekRVvpjP4UFgFQ_XSR8W9yRIWaQCFyEVEXYc=w144-h144-k-no-p) se repiten las galerías y apliques sobre paredes cálidas. Se dejó un vacío hasta la cubierta para `vista=atrio`. Su posición tras el portal y las separaciones entre pasarelas son estimadas.
+- En la [esquina de la terraza](https://lh5.googleusercontent.com/p/AF1QipOn9kU-mOMVjrJk8p7cQudAsVTSPRWcPd07MJYR=w144-h144-k-no-p) se distinguen el vidrio, el poste oscuro, las plantas y las baldosas de varios colores. En `vista=esquina` la cerámica se construye con dos moldes de geometría que se repiten alrededor del ángulo. El motivo, el tamaño y la orientación son aproximados.
+
+Las fotografías solo se consultan como referencias. El recorrido no descarga imágenes de la galería.
 
 ## Stilo K47
 
@@ -24,6 +32,6 @@ Las [cuatro fotos del acceso en Waze](https://www.waze.com/es/live-map/direction
 
 ## Verificación y pendientes
 
-Con el terreno y las plantas del juego cargados, cada punto de anclaje interior coincidió con una sola huella. Desde las tres posiciones de cámara se comprobó el acceso a pie y la visibilidad de al menos un rótulo mediante rayos. Los dos niveles de detalle generaron 283 y 918 instancias en Bio Banús, 99 y 264 en Stilo K47, 118 y 372 en Bijao. Estas pruebas solo evalúan la geometría.
+Con el terreno y las plantas del juego cargados, cada punto de anclaje interior coincidió con una sola huella. Se comprueban el acceso a pie y la geometría visible desde el frente de Bio Banús en ambos niveles de detalle. Estas pruebas solo evalúan la geometría.
 
-En Mykonos la [Resolución 0073 de 2011 del Distrito](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0073-2011.pdf#page=2) confirma la carrera 49C #99-106 frente a la numeración distinta que aparece en el mapa. La [ficha del edificio](https://valortotal.com.co/edificio/barranquilla/edificio-mykonos) registra once pisos. La planta 751540777 mantiene el modelo base a la espera de una foto inequívoca del frente. El aviso con dirección 99-30 corresponde al vecino Skorpio.
+En Mykonos la [Resolución 0073 de 2011 del Distrito](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0073-2011.pdf#page=2) confirma la carrera 49C #99-106 frente a la numeración distinta que aparece en el mapa. La [ficha del edificio](https://valortotal.com.co/edificio/barranquilla/edificio-mykonos) registra once pisos. La [planta 751540777](villaPareja.md) se actualizó con una vista trasera hacia la carrera 49D. Falta una foto inequívoca del frente. El aviso con dirección 99-30 corresponde al vecino Skorpio.

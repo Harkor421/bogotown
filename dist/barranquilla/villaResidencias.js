@@ -49,14 +49,132 @@ function construir(d,x,z,a){
  return {b,cristal,jardin,escalera,panel,baranda,piso}
 }
 
+// Las imágenes 6 y 8 muestran el paso de doble altura. La 9, el vacío
+// vertical iluminado. La posición del vacío tras la puerta es estimada.
+function patioBanus(d,b){
+ const crema=0xe9dfc8,bisel=0xb99975,bronce=0x49372c,ceniza=0x645147
+ // Vano continuo entre las dos alas, abierto al cielo.
+ for(const s of [-1,1]){
+  b(9.27*s,23.625,-.85,13.34,51.25,16.39,piedra)
+  b(9.27*s,49.54,-.58,13.6,.58,16.99,0xe3d9c6)
+ }
+ b(0,23.625,-5.151,5.21,51.25,7.788,piedra)
+ b(0,27.905,6.469,5.21,42.69,1.752,piedra)
+ b(0,49.54,-5.176,5.2,.58,7.79,crema)
+ b(0,49.54,6.727,5.2,.58,2.303,crema)
+ b(0,50.38,-4.97,8.46,2.19,5.67,piedra)
+ b(0,-.441,3.144,5.19,2.745,8.883,0xc6af90)
+ for(const s of [-1,1]){
+  b(2.523*s,25.22,2.137,.154,48.49,6.801,crema)
+  b(2.478*s,3.72,6.484,.216,5.74,1.892,bronce)
+  b(2.32*s,2.126,5.713,.182,2.34,.165,bronce)
+ }
+ // Pasarelas sucesivas al fondo de la foto 9. Mantener abierto el
+ // centro permite ver las plantas superiores desde el interior.
+ for(let i=0;i<15;i++){
+  const h=3.5+i*3.05
+  b(0,h+.125,-.165,4.91,.25,2.12,crema)
+  b(0,h+.683,.862,4.907,.932,.115,0xd4c3a2)
+  b(0,h+1.185,.862,4.907,.068,.154,bisel)
+  if(!d.detalle)continue
+  d.cieloRaso(0,h-.042,-.12,4.881,.076,1.994,crema)
+  for(const s of [-1,1]){
+   d.planta('banus-aplique',s*2.424,h+1.492,3.116,s<0?Math.PI/2:-Math.PI/2,1,c=>{
+    c(0,0,0,.286,.192,.112,bronce)
+    c(0,.097,.042,.254,.059,.18,0xfff0bd)
+    c(0,-.097,.042,.254,.059,.18,0xffe1a2)
+    c(-1.531,0,-.047,1.071,2.269,.156,ceniza)
+    c(-1.531,0,.011,.936,2.142,.071,bronce)
+   })
+   b(2.412*s,h+1.47,4.95,.098,3.069,.377,bisel)
+   b(2.381*s,h+1.47,5.037,.074,3.069,.06,0x473532)
+  }
+ }
+ // Pórtico retranqueado. El vidrio permite ver las puertas del fondo.
+ for(const s of [-1,1]){
+  d.cristalClaro(s*1.094,2.26,6.69,2.124,2.619,.041,0x99b5af)
+  for(const t of [.035,2.213])b(t*s,2.26,6.717,.067,2.673,.083,bronce)
+  if(d.detalle){
+   b(.187*s,2.117,6.794,.031,.739,.048,0xe6d5ae)
+   for(const y of [1.79,2.438])b(.187*s,y,6.769,.042,.05,.101,bronce)
+   d.bajoMarquesina(2.342*s,3.74,7.429,.302,5.65,1.82,0xa38363)
+  }
+ }
+ b(0,3.648,6.719,4.512,.181,.284,bronce)
+ d.cristalClaro(0,5.167,6.677,4.443,2.912,.053,0x809796)
+ d.cieloRaso(0,6.45,7.264,4.937,.143,3.372,0xe1d3bc)
+ b(0,3.491,-1.169,4.909,5.12,.129,0x6a5140)
+ b(.235,2.194,-.99,1.481,2.511,.155,0xb28a62)
+ b(0,6.61,10.33,6.49,.21,5.33,plomo)
+ if(!d.detalle)return
+ for(let i=-9;i<=9;i++)b(i*.323,6.44,10.1,.302,.18,5.02,i%3===0?0x674631:0x815639)
+ for(const u of [-3.22,3.22])d.viga(u,6.65,12.91,u,8.09,9.14,.038,plomo)
+ for(const y of [.979,3.526])b(0,y,6.715,4.487,.063,.063,bronce)
+ for(let i=-3;i<4;i++)b(i*.67,.951,4.285,.011,.029,5.555,bisel)
+ for(let j=0;j<11;j++)b(0,.95,1.116+j*.63,4.781,.029,.011,bisel)
+}
+
+function terrazaBanus(d,b){
+ // Foto 11. Una esquina de vidrio con poste oscuro y dos jardineras
+ // de baldosa decorada. Se interpreta una esquina libre hacia el barrio.
+ const borde=0x333734,arena=0xe4d6bc
+ const ceramica=(c,i)=>{
+  c(0,0,0,1,.57,.124,arena)
+  if(!d.detalle)return
+  for(let j=0;j<3;j++)for(let k=0;k<5;k++){
+   const t=j*5+k+i,x=-.398+.199*k,y=.185-j*.185
+   c(x,y,.067,.19,.177,.018,[0xe6e1cf,0xa9babb,0xd6a87c,0xbbc5bd,0xf4e7d4][(t*7)%5])
+   const tono=t%2?0x7b9794:0x9c7250
+   c(x,y,.085,t%3?.034:.113,.109,.019,tono)
+   c(x,y,.086,.121,.036,.021,tono)
+  }
+ }
+ for(const lado of [0,1]){
+  const a=lado?Math.PI/2:0,ex=-15.39,ez=-8.394
+  function local(u,v){return lado?[ex+v,ez+u]:[ex+u,ez+v]}
+  for(let j=0;j<6;j++){
+   const [x,z]=local(.49+j*.971,0)
+   d.cristalClaro(x,50.68,z,.963,1.694,.035,0x9ab2b4,a)
+   const [p,q]=local(j*.971,0)
+   if(j||!lado)b(p,50.7,q,j?.031:.115,1.737,j?.031:.115,borde)
+   const [u,v]=local((lado?1.178:.491)+j*.975,.722)
+   d.planta('banus-baldosa-'+(j%2),u,50.128,v,a,.975,c=>ceramica(c,j%2))
+   if(!d.detalle)continue
+   const [i,k]=local((lado?1.178:.491)+j*.975,.41)
+   d.caja(i,50.101,k,.978,.491,.562,a,0x614b37)
+   for(let n=0;n<3;n++){
+    const [m,r]=local((lado?.884:.214)+j*.974+n*.289,.407+sin(j*3.31+n)*.114)
+    d.mata(m,50.343,r,.409+.153*cos(n*8.38+j),n+j,n===1?0x9a9735:0x6d8733)
+   }
+  }
+  const [u,v]=local(2.9,0)
+  d.caja(u,51.556,v,5.873,.046,.056,a,borde)
+  const [i,k]=local(lado?3.62:2.931,.716)
+  d.caja(i,50.434,k,5.875,.063,.165,a,arena)
+ }
+}
+
+function vistasBanus(){
+ const X=-3999,Z=-1110.5,A=-.499
+ const punto=(u,v)=>[X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A)]
+ function toma(vista,nombre,u,y,v,m,n,inclinacion,campo){
+  const [x,z]=punto(u,v),[dx,dz]=punto(m,n)
+  return {vista,nombre,origen:[X,Z],ojo:[x,y,z],rumbo:atan2(dx-x,z-dz),inclinacion,campo}
+ }
+ return [
+  toma('entrada','Acceso desde la carrera 47',-2.68,1.924,17.63,.124,6.719,-.254,57),
+  toma('atrio','Patio de luz · distribución estimada',.89,2.579,5.267,-.296,.692,-1.114,74),
+  toma('esquina','Terraza · orientación estimada',-12.192,51.314,-5.287,-15.5,-8.45,.2,67)
+ ]
+}
+
 // La foto frontal registra las dos torres. El zócalo de dos alturas y los
 // paños verticales dejan el paso central de Bio Banús bajo una pérgola.
 function banus(d){
- const {b,cristal,panel,escalera,jardin}=construir(d,-3999,-1110.5,-.499)
- const alto=49.25,claro=0xe3d9c6,bronce=0x73523e
- b(0,alto*.5-1,-.85,31.88,alto+2,16.39,piedra)
- b(0,alto+.29,-.58,32.14,.58,16.99,claro)
- b(.64,alto+1.13,-4.23,8.46,2.19,5.67,piedra)
+ const {b,cristal,escalera,jardin}=construir(d,-3999,-1110.5,-.499)
+ const claro=0xe3d9c6,bronce=0x73523e
+ patioBanus(d,b)
+ terrazaBanus(d,b)
  b(0,27.91,7.63,14.55,42.66,.73,0xb8a995)
  for(const s of [-1,1]){
   // Los dos extremos de la torre no tienen el mismo material.
@@ -103,16 +221,8 @@ function banus(d){
   b(s*2.86,3.25,8.22,.75,6.71,1.81,0xa4937f)
   jardin(s*9.09,11.31,11.91,.66,0xe54732)
  }
- b(0,3.32,7.44,5,6.45,.21,0x332c29)
- cristal(0,2.04,7.62,3.98,2.87,4,oscuro)
- b(0,3.69,7.77,4.16,.33,.42,bronce)
- b(0,6.61,10.33,6.49,.21,5.33,plomo)
- if(d.detalle)for(let i=-9;i<=9;i++)b(i*.323,6.44,10.1,.14,.18,5.02,bronce)
- for(const u of [-3.22,3.22])d.viga(u,6.65,12.91,u,8.09,9.14,.038,plomo)
  escalera(0,8.18,5.16,.93,6,.61)
- b(0,.68,7.85,5.19,.52,.72,0xdfd6c1)
- panel(0,4.53,7.585,3.92,'B I O   B A N Ú S')
- panel(4.55,4.07,9.035,2.32,'102 - 80')
+ b(0,.667,7.837,5.19,.531,.73,0xdfd6c1)
  b(11.06,50.72,5.49,8.41,.19,6.72,plomo)
  for(let i=0;i<=6;i++)b(6.98+1.36*i,50.11,8.74,.116,1.46,.118,plomo)
  d.arbol(-14.65,12.9,5.12,'arbol')
@@ -207,8 +317,8 @@ function torre(id,n,dir,fuente,residenciaPropia,[u,v,angulo],[lado,distancia,ele
   radio:115,ocultar:[[u,v]],alcance,dibujar(d){modelo(d);d.orientar()}}
 }
 export const villaResidencias=[
- torre('bio-banus','Bio Banús','Carrera 47 #102-80',foto47,1001167148,
-  [-3999,-1110.5,-.499],[2,31,-.375],banus),
+ {...torre('bio-banus','Bio Banús','Carrera 47 #102-80',foto47,1001167148,
+  [-3999,-1110.5,-.499],[2,31,-.375],banus,'Portería y terraza según la galería. Patio de luz y orientación de la terraza aproximados.'),perspectivas:vistasBanus()},
  torre('stilo-k47','Stilo K47','Carrera 47 #102-58',foto47,1001167147,
   [-3967.1,-1094.7,-.509],[-4,29,-.269],stilo,'Vista desde la carrera 47'),
  torre('bijao','Bijao','Calle 101B #50-50',
