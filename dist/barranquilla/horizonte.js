@@ -2,6 +2,7 @@
 // Dos bytes por bloque permiten conservar sus plantas y variar la modulación.
 // Los atributos del cubo y el material siguen siendo comunes a toda la ciudad.
 export function plantasVisibles(b){
+ if(b.filas!==undefined)return b.filas
  if(!(b.h>=12)||b.porteria||b.tipo==='bodega')return 0
  const n=b.pisosVisuales||b.pisos
  // Un bloque con retranqueos puede ocupar solo una parte de la altura total.

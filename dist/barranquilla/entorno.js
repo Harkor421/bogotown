@@ -1,4 +1,4 @@
-import {acabadoLejano,volumenesLejanos} from './horizonte.js'
+import {crearHorizonte} from './edificiosLejanos.js'
 import {bordeMarisol} from './villaMarisol.js'
 import {bordeIpanema} from './ipanema.js'
 import {campoReflejos,luzReflejos} from './reflejoLocal.js'
@@ -7,7 +7,7 @@ import {relieve,fondoLejano,cortesPintura} from './pavimento.js'
 import {galerias} from './galerias.js'
 import {pintarSuelos} from './suelos.js'
 import {obstaculos30} from './calle30.js'
-import {ocupaEdificio,silueta} from './retranqueos.js'
+import {ocupaEdificio} from './retranqueos.js'
 import {obstaculoFirenze} from './patioFirenze.js'
 import {ocupaPortico} from './laderas.js'
 import {tramosAdoquin} from './viasAdoquin.js'
@@ -345,36 +345,7 @@ export function entorno(escena,red,calidad=1){
  escena.add(terminal,estaciones)
  hitos.push({h:terminal,id:'pista',x:2220,z:12060,r:0})
  const fachadas=crearFachadas(T),moviles=mobiliario(red),activos=new Map,cola=[]
- const cubo=new T.BoxGeometry(),pintura=acabadoLejano(new T.MeshLambertMaterial())
- const matriz=new T.Matrix4(),color=new T.Color()
- const siluetas=new Map,porCelda=new Map
- for(const [k,m] of red.manzanas){
-  const edificios=lotes(m,true,true).filter(b=>b.h>12||b.w>27).flatMap(silueta)
-  if(!edificios.length)continue
-  const grupo=Math.floor(m.i/4)*1000+Math.floor(m.j/4)
-  if(!siluetas.has(grupo))siluetas.set(grupo,[])
-  const lote=siluetas.get(grupo)
-  porCelda.set(k,{grupo,inicio:lote.length,n:edificios.length})
-  lote.push(...edificios)
- }
- for(const [id,edificios] of siluetas){
-  const inst=volumenesLejanos(T,cubo,pintura,edificios)
-  edificios.forEach((b,i)=>{
-   matriz.makeRotationY(b.a).scale(new T.Vector3(b.w*.88,b.h,b.d*.88)).setPosition(b.x,cota(b.baseX??b.x,b.baseZ??b.z)+(b.baseY||0)+(b.y||0)+b.h*.5,b.z)
-   inst.setMatrixAt(i,matriz);inst.setColorAt(i,color.set(b.tonoNorte??[0xb4a697,0xc9bcb1,0xa4acb2,0xcead8e][b.semilla%4]))
-  })
-  escena.add(inst)
-  siluetas.set(id,{inst,original:inst.instanceMatrix.array.slice()})
- }
- // Oculta la caja lejana solo cuando la celda de detalle está lista.
- function sustituir(k,visible){
-  const tramo=porCelda.get(k)
-  if(!tramo)return
-  const {inst,original}=siluetas.get(tramo.grupo)
-  const ini=tramo.inicio*16,fin=ini+tramo.n*16
-  for(let j=ini+13;j<fin;j+=16)inst.instanceMatrix.array[j]=visible?original[j]:-500
-  inst.instanceMatrix.needsUpdate=true
- }
+ const {perfiles,pintura,sustituir}=crearHorizonte(T,red,escena)
  function liberar(obj){
   sustituir(obj.userData.clave,true)
   escena.remove(obj)
@@ -399,9 +370,9 @@ export function entorno(escena,red,calidad=1){
    if(sector)g.add(sector)
    if(nivel===2)g.add(moviles.crear(i,j,lista,sector?.userData.vegetacion),demarcacion(red.calles.get(k)||[],i,j))
   }
-  const visibles=nivel&&red.reemplazosNorte?.has(k)?red.filtrarNorte(k,lista):lista
+  const visibles=!nivel?lista.filter(perfiles.generico):red.reemplazosNorte?.has(k)?red.filtrarNorte(k,lista):lista
   if(visibles.length)g.add(fachadas.crear(visibles,nivel===2))
-  sustituir(k,false);g.userData.clave=k;g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
+  sustituir(k,false,nivel===0);g.userData.clave=k;g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
  }
  const reflejos=campoReflejos(red)
  let previa='',noche=0

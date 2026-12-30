@@ -1,3 +1,4 @@
+import {crearHorizonte} from '../../../dist/barranquilla/edificiosLejanos.js'
 import {puntoSantillana,nivelPatio} from '../../../dist/barranquilla/santillanaSuelo.js'
 import {evidencia} from '../../../dist/barranquilla/evidenciaNorte.js'
 // Prueba de la capa de conjuntos y parques con las mallas reales y el terreno activado.
@@ -476,4 +477,40 @@ for(const [id,destino] of red.norte){
  assert.ok(!red.sectores.bloqueo(patio.x,patio.z,.32,0,'pie'))
  const colegio=red.norte.get('riomar-marymount')
  assert.deepEqual(colegio.perspectivas.map(q=>q.vista),['fachada','portal','parque'])
+}
+
+// Comprobar la misma agrupación y las mismas matrices que usa el juego.
+{
+ const escena=new T.Scene()
+ const {perfiles,siluetas,porCelda,sustituir}=crearHorizonte(T,red,escena)
+ const cimas=new Map()
+ let piezas=0
+ for(const [k,m] of perfiles.celdas){
+  assert.equal(porCelda.get(k).propios,m.bloques.length)
+  for(const b of m.bloques){
+   assert(red.frentesNorte.get(k)?.some(q=>q.id===b.id),'sin relevo de calle '+b.id)
+   assert(Number.isFinite(b.x+b.y+b.z+b.baseX+b.baseZ+b.tonoNorte+b.w+b.h+b.d+b.a),b.id)
+   if(b.id==='plaza-del-parque')assert.equal(b.filas,0)
+   cimas.set(b.id,Math.max(cimas.get(b.id)||0,b.y+b.h))
+   piezas++
+  }
+ }
+ assert.equal(cimas.size,perfiles.incluidos.size)
+ assert(cimas.size>=11&&piezas<300)
+ assert(cimas.get('plaza-del-parque')>15&&cimas.get('buena-alkosto')>12)
+ assert(cimas.get('ghl-collection')>45&&cimas.get('ghl-barranquilla')>45)
+ assert.equal(escena.children.length,siluetas.size)
+ for(const [k,t] of porCelda){
+  const {inst,original}=siluetas.get(t.grupo)
+  for(const [lejos,basico] of [[false,true],[false,false],[true,false]]){
+   sustituir(k,lejos,basico)
+   for(let i=0;i<t.n;i++){
+    const j=(t.inicio+i)*16+13
+    assert(Number.isFinite(original[j]))
+    assert.equal(inst.instanceMatrix.array[j],lejos||basico&&i<t.propios?original[j]:-500)
+   }
+  }
+ }
+ for(const {inst,original} of siluetas.values())assert(inst.instanceMatrix.array.every((v,j)=>v===original[j]))
+ console.log('Horizonte',cimas.size,'sitios,',piezas,'piezas,',siluetas.size,'grupos')
 }
