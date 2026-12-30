@@ -1,3 +1,4 @@
+import {vistasAlojamiento,bordePiscina} from './villaMosaico.js'
 // Villa Santos. Huellas © colaboradores de OpenStreetMap (ODbL).
 // Fuentes, placas y márgenes de error en source/barranquilla/norte/villaPlacas.md.
 import {cota} from './terreno.js'
@@ -152,11 +153,8 @@ function piscina(d,b){
  b(5.569,7.072,.623,.146,.928,5.832,blanco)
  b(2.151,9.31,-4.296,7.044,.1,3.732,teja)
  b(3.911,8.126,-2.41,1.036,2.35,.113,caoba)
+ bordePiscina(d,b)
  if(!d.detalle)return
- for(let j=0;j<3;j++)for(let i=0;i<27;i++){
-  const x=-5.309+i*.386,y=6.816+j*.415
-  b(x,y,-2.124,.266,.237,.039,[0x648999,0x89aabd,0x567692,0xd4b86a,0x558571][(i+3*j)%5])
- }
  for(let j=0;j<5;j++)for(let i=0;i<5;i++)b(-.568+i*.845,7.991+j*.286,-2.432,.449,.142,.074,0xeccbb3)
  for(const x of [3.473,4.401]){
   b(x,6.861,.506,.632,.114,1.713,0x354647)
@@ -165,11 +163,6 @@ function piscina(d,b){
    d.viga(x+s*.257,6.887,-.091,x+s*.257,7.47,-.864,.034,umbria)
   }
   for(let i=0;i<6;i++)b(x,6.923+.095*i,-.122-.134*i,.59,.08,.129,0x28383a)
- }
- for(const x of [.051,.597]){
-  d.viga(x,6.766,2.211,x,7.293,2.193,.026,cal)
-  d.viga(x,7.293,2.193,x,7.332,1.754,.027,cal)
-  d.viga(x,7.332,1.754,x,6.688,1.469,.026,cal)
  }
 }
 
@@ -273,6 +266,7 @@ export const villaPlacas=[
    'https://villasantosapartaestudios.com/',
    'Frente, accesos y piscina · posición de la terraza y fondo estimados',
    [-3082.4,-1078.2,atan2(10.8,4.8)],9.36,14.73,1.423,26.28,-.574,6.2,-.073,apartaestudios),
+   perspectivas:vistasAlojamiento,
    pisosJuego:3},
  vista('fundanat','Albergue Fundanat','Carrera 49C #98-86',
   'https://www.atrapalo.com.ar/hoteles/3348864-0_albergue-fundanat',

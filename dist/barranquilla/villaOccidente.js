@@ -1,3 +1,4 @@
+import {vueloPoint} from './villaTerraza96.js'
 // Villa Santos. Huellas © colaboradores de OpenStreetMap (ODbL).
 // Fuentes, placas y márgenes de error en source/barranquilla/norte/villaOccidente.md.
 import {cota} from './terreno.js'
@@ -261,5 +262,6 @@ export const villaOccidente=[
    'https://martinezangulo.com/proyectos/edificio-the-point/',
    'Frente y costado · placa confirmada por el Distrito, altura y acceso estimados',
    [-3071,-1103.2,1.0491],30.6,23.06,-20.327,24.75,.353,7.327,-.328,thePoint),
+   perspectivas:[vueloPoint],
    pisosJuego:9}
 ]

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-96a-terraza':1,
  'riomar-economia-66':1,'riomar-galeria-57':1,'riomar-casa-82-41':1,'riomar-bajo-82':1,'riomar-ele-82':1,'villa-claudia-marcela':1,'villa-50-100-36':1,'villa-101-50-16':1,'villa-101-49c':1,
  'villa-munich':1,'villa-51-junto-munich':1,'villa-50-100-23':3,'riomar-56-retorno':1,'riomar-56-pareja':1,'riomar-56-ventana':1,'riomar-56-galeria':1,
  'riomar-maya':1,'riomar-vecino-paris':1,'riomar-64c-89':3,'riomar-64c-131':4,'riomar-64c-167':5,'villa-casas-frente-fenix':4,'villa-casas-curva-51':2,
@@ -1567,4 +1568,46 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Palm Avenue · testero y volumen de ambas torres en horizontal y vertical',impactos)
+}
+
+// Foto de la obra terminada de The Point y vistas del alojamiento vecino.
+{
+ const modelos=['villa-apartaestudios','villa-the-point','villa-96a-terraza'].map(id=>red.norte.get(id))
+ const calle=new T.Group()
+ for(let i=-13;i<=-12;i++)for(const q of modelos){
+  const d=tallerUrbano(i,-5,true)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.name=q.id
+  calle.add(g)
+ }
+ calle.updateMatrixWorld(true)
+ const pared=calle.getObjectByName('Apartaestudios · mosaico')
+ assert.equal(pared.geometry.attributes.position.count,16)
+ assert.ok(pared.geometry.attributes.normal.array.every(Number.isFinite))
+ let n=0
+ for(const [i,id,muestras] of [
+  [0,'jardin',[[0,0,0],[.4,-.52,0]]],
+  [0,'garaje',[[0,0,0],[.78,.17,1]]],
+  [0,'mosaico',[[-.4,.17,0,'Apartaestudios · mosaico'],[0,-.52,0,'Piso de galería'],[.4,.47,1]]],
+  [1,'vuelo',[[0,0,1],[0,-.7,2],[-.78,-.7,0]]],
+  [2,'terraza',[[0,0,2],[-.4,0,0,'Pisos de vivienda'],[-.78,0,0,'Piso de galería'],[.4,0,1]]]
+ ]){
+  const t=modelos[i].perspectivas.find(v=>v.vista===id)
+  const cam=new T.PerspectiveCamera(t.campo,id==='vuelo'?563/1000:4/3,.04,140)
+  const [x,h,z]=t.ojo
+  cam.position.set(x,cota(...t.origen)+h,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld(true)
+  for(const [u,v,k,nombre] of muestras){
+   const r=new T.Raycaster()
+   r.setFromCamera(new T.Vector2(u,v),cam)
+   const golpe=r.intersectObject(calle,true)[0]
+   assert.equal(golpe.object.parent.name,modelos[k].id,id)
+   if(nombre)assert.equal(golpe.object.name,nombre)
+   if(nombre==='Piso de galería')assert.equal(golpe.object.material.customProgramCacheKey(),'piscina-norte-1')
+   n++
+  }
+ }
+ console.log('Calle 96A · jardín, piscina, losa y The Point en cinco vistas',n)
 }
