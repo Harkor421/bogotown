@@ -20,11 +20,17 @@ const bandas=[
  [0x4c849d,0x5c93b0,0x619aba,0x5794b5,0x548da7,0x5c98b9]
 ]
 function rotulo(g,id){
- const hotel=id==='nombre-hotel-crowne'
+ const hotel=id==='nombre-hotel-crowne',esquina=id==='nombre-hotel-esquina'
  g.textAlign='center'
  g.textBaseline='middle'
  g.fillStyle='#fff9e9'
- if(hotel){
+ if(esquina){
+  g.fillStyle='#71233c'
+  g.font='bold 87px Georgia,serif'
+  g.fillText('CROWNE PLAZA',512,49,991)
+  g.font='600 28px system-ui'
+  g.fillText('B A R R A N Q U I L L A',512,106,773)
+ }else if(hotel){
   g.font='bold 93px Georgia,serif'
   g.fillText('CROWNE PLAZA',512,65,974)
  }else{
@@ -75,33 +81,42 @@ function complejo(d){
   if(!d.detalle)return
   for(let j=0;j<5;j++)caja((j-2)*w*.176,3.635,z+.47,.38,.067,.21,0xffdda1)
  }
- function cortina(w,z,semilla,corto,exterior){
+ function cortina(w,z,semilla,corto,exterior,corte=0){
   const n=corto?10:20,pasos=15,bajo=8.87,alto=60.62,dy=(alto-bajo)/pasos,dx=w/n
   // Los montantes son continuos. Una fila de paneles queda por delante
   // del vidrio de cada planta, con una faja opaca de antepecho.
-  caja(0,34.73,z,w,alto-bajo,.32,noche)
-  for(let j=0;j<pasos;j++){
+  // Cinco bandas menos sobre la piscina. En cada lateral se retiran
+  // seis paños de la parte alta. La torre sur conserva sus veinte.
+  const ultima=corte===2?10:pasos,desfase=corte&&corte!==2?3*dx*corte:0
+  const ancho=w-2*Math.abs(desfase)
+  caja(0,bajo+5*dy,z,w,10*dy,.32,noche)
+  if(ultima===pasos)caja(-desfase,bajo+12.5*dy,z,ancho,5*dy,.32,noche)
+  for(let j=0;j<ultima;j++){
+   const centro=j<10?0:-desfase,largo=j<10?w:ancho
    const y=bajo+j*dy
    const colores=bandas[j<5?0:j<11?1:2]
    if(!d.detalle){
-    caja(0,y+dy*.51,z+.166,w-.09,dy-.112,.077,colores[(j+semilla)%6])
+    caja(centro,y+dy*.51,z+.166,largo-.09,dy-.112,.077,colores[(j+semilla)%6])
     continue
    }
    for(let i=0;i<n;i++){
+    if(j>=10&&(desfase>0&&i>=n-6||desfase<0&&i<6))continue
     const q=(i*19+j*7+semilla*17)%91
     const x=(i+.5)*dx-w*.5
     const tono=q===12&&j<7?0x6995a9:colores[(i*7+(j>>1)+semilla*3)%6]
     caja(x,y+dy*.56,z+.173,dx-.048,dy*.855,.087,tono)
    }
-   caja(0,y+.228,z+.169,w-.046,.411,.061,colores[0])
+   caja(centro,y+.228,z+.169,largo-.046,.411,.061,colores[0])
   }
   if(d.detalle)for(let i=0;i<=n;i++){
    const x=i*dx-w*.5
-   caja(x,34.72,z+.21,.042,51.8,.061,pizarra)
+   const h=dy*(ultima===10||desfase>0&&i>n-6||desfase<0&&i<6?10:15)
+   caja(x,bajo+h/2,z+.21,.042,h,.061,pizarra)
   }
   // Remate de vidrio por encima de la terraza y pantalla de lamas alta.
-  caja(0,61.19,z+.038,w,1.2,.23,azul)
-  if(d.detalle)for(let j=0;j<n;j++)caja((j+.5)*dx-w*.5,61.14,z+.163,dx-.079,1.12,.06,reflejo)
+  if(ultima===10)return
+  caja(-desfase,61.19,z+.038,ancho,1.2,.23,azul)
+  if(d.detalle)for(let j=0;j<(desfase?n-6:n);j++)caja((j+.5)*dx-ancho*.5-desfase,61.14,z+.163,dx-.079,1.12,.06,reflejo)
   if(corto){
    caja(0,51.59,z+.27,7.91,8.81,.26,acero)
    caja(0,51.59,z+.41,7.5,8.38,.24,grafito)
@@ -127,12 +142,15 @@ function complejo(d){
   const w=f.w,p=hotel?51.08:51.41
   orientar(f)
   caja(0,-2.06,-p/2,w,21.62,p,grafito)
-  caja(0,34.55,-p/2,w-.26,51.74,p-.3,azul)
+  const cima=hotel?0.7*p:p
+  caja(0,26,-p/2,w-.26,34.74,p-.3,azul)
+  caja(0,51.9,-cima/2,w-.26,17.06,cima-.3,azul)
   // Frentes cortos al paseo central y a la transversal.
   escaparate(w,.04)
+  if(hotel)d.panel(7.41,y+6.29,.347,0,5.19,1.26,'nombre-hotel-esquina',rotulo)
   cortina(w,0,hotel?1:0,true,false)
   orientar(f,0,-p,PI)
-  cortina(w,0,4,false,false)
+  cortina(w,0,4,false,false,hotel?2:0)
   vidrio(0,.09,.06,w-.49,7.96,8)
   caja(0,8.37,.14,w,.69,.58,blanco)
   // La planta de garaje asoma a la vía trasera por el desnivel.
@@ -145,7 +163,7 @@ function complejo(d){
   for(const s of [-1,1]){
    orientar(f,s*w/2,-p/2,s*PI/2)
    const exterior=hotel?s===1:s===-1
-   cortina(p,.018,hotel?2:3,false,exterior)
+   cortina(p,.018,hotel?2:3,false,exterior,hotel?s:0)
    for(let j=0;j<2;j++){
     const x=(j-.5)*p/2
     vidrio(x,.069,.017,p/2-.26,3.52,8)
@@ -161,25 +179,155 @@ function complejo(d){
    }
   }
   orientar(f)
-  caja(0,60.47,-p/2,w-.27,.42,p-.34,acero)
-  caja(-1.29,61.76,-p/2,11.76,2.51,p*.53,pizarra)
+  caja(0,60.47,-cima/2,w-.27,.42,cima-.34,acero)
+  caja(-1.29,61.76,-cima/2,11.76,2.51,cima*.53,pizarra)
+  if(hotel)terraza(w,p,cima)
+  const inicio=cima/2-6.72
   if(!d.detalle)return
   for(let j=0;j<4;j++){
-   caja(-1.3,63.23,-16.92-j*4.48,7.26,.54,3.37,gris)
-   for(const s of [-1,1])tubo(-1.3+1.96*s,63.52,-16.92-j*4.48,.17,1.27,grafito)
+   caja(-1.3,63.23,-inicio-j*4.48,7.26,.54,3.37,gris)
+   for(const s of [-1,1])tubo(-1.3+1.96*s,63.52,-inicio-j*4.48,.17,1.27,grafito)
   }
-  // Jardín de cubierta de la torre norte, visible desde el aire.
-  if(hotel){
-   caja(7.61,60.78,-25,5.58,.36,27.08,marfil)
-   caja(7.61,61.01,-25,4.93,.16,26.72,agua)
-   for(let j=0;j<6;j++)caja(7.61,61.106,-15-j*4.06,4.79,.021,.032,0x9be6dc)
+ }
+ // La foto aérea de la 57 mira en la dirección de -X local.
+ // El testero de Palm Avenue queda tras el extremo opuesto, +X.
+ function terraza(w,p,cima){
+  const piso=43.61,centro=-(p+cima)/2
+  caja(0,piso-.154,centro,w,.308,p-cima,piedraClara)
+  caja(0,46.21,-cima,w,5.79,.36,marfil)
+  caja(0,48.98,-cima-.07,w,.68,1.27,blanco)
+  caja(.66,46.48,-cima-.214,16.09,4.22,.121,azul)
+  caja(0,55.36,-cima,w,12.87,.26,cristal)
+  caja(-.48,49.1,-cima-1.08,13.97,.483,2.19,marfil)
+  caja(-.48,55.62,-cima-1.059,13.61,12.54,2.115,0x786e61)
+  // Celosía metálica y bandas de vidrio a lado y lado.
+  for(let j=0;j<(d.detalle?65:18);j++){
+   const paso=12.47/(d.detalle?65:18)
+   const h=49.34+paso*(j+.5)
+   caja(-.48,h,-cima-2.168,13.63,paso*.527,.204,0xd2c0a4)
+   for(const s of [-1,1])caja(-.48+s*6.851,h,-cima-1.196,.179,paso*.527,2.141,0xb6a993)
+  }
+  // El rebosadero mira a la carrera 57. En el costado interior el
+  // muro intercala piedra calada y paños transparentes.
+  const x=.89,z=-47.21,an=15.64,f=4.54,Y=piso+.756
+  caja(x,piso+.31,z,an+.37,.631,f+.35,marfil)
+  caja(x,Y-.068,z,an,.136,f,agua)
+  for(const s of [-1,1]){
+   caja(x+s*(an/2+.081),Y-.081,z,.156,.159,f+.331,piedraClara)
+   caja(s*(w/2-.19),piso+.106,centro,.14,.19,p-cima,acero)
+  }
+  caja(x,Y-.081,z-f/2-.082,an,.159,.157,piedraClara)
+  caja(x,piso+.298,-44.878,an,.64,.244,0x177d87)
+  for(const u of [-5.57,-1.28,3.01,7.3])caja(u,piso+.383,-44.79,2.39,.792,.471,0xb1835b)
+  caja(0,piso+.12,-50.942,w,.283,.218,acero)
+  for(const u of [-2.85,4.03]){
+   // Dos pérgolas independientes, con plantas trepadoras en los pilares.
+   caja(u,piso+3.57,-41.39,5.61,.47,5.18,madera)
+   caja(u,piso+3.864,-41.39,5.77,.15,5.32,marfil)
+   for(const s of [-1,1])for(const r of [-1,1]){
+    const X=u+s*2.398,Z=-41.39+r*2.11
+    caja(X,piso+1.72,Z,.147,3.44,.147,madera)
+    if(d.detalle)for(let j=0;j<6;j++){
+     const t=j*2.04
+     d.esfera(X+.084*sin(t),y+piso+.38+j*.535,Z+.084*cos(t),.164,.371,.164,j%2?0x487331:0x789f42)
+    }
+   }
+   if(!d.detalle)continue
+   // Tiras cálidas en cada lado del borde inferior.
+   for(const s of [-1,1]){
+    caja(u,piso+3.322,-41.39+s*2.491,5.45,.037,.146,0xffdb9a)
+    caja(u+s*2.657,piso+3.329,-41.39,.147,.039,4.895,0xffdb9a)
+    for(const r of [-1,1])tubo(u+s*2.143,piso+3.29,-41.39+r*2.109,.059,.109,0xffedb9)
+   }
+   for(let j=0;j<10;j++)caja(u-2.55+j*.566,piso+3.98,-41.39,.129,.093,5.25,bronce)
    for(let j=0;j<3;j++){
-    const x=1.3,z=-16.63-j*7.47
-    caja(x,64.2,z,6.51,.31,6.49,madera)
-    for(let k=0;k<9;k++)caja(x,64.39,z-2.91+k*.72,6.62,.13,.18,bronce)
-    for(const s of [-1,1])tubo(4.2,60.72,z+s*2.97,3.49,.091,madera)
+    caja(u,piso+3.386+j*.128,-43.99,5.6,.058,.124,bronce)
+    for(const s of [-1,1])caja(u+s*2.83,piso+3.386+j*.128,-41.39,.113,.058,5.17,bronce)
    }
   }
+  if(!d.detalle)return
+  // Un único plano recibe el material animado de agua. Las juntas
+  // se pintan aquí para no dibujar cada tesela como una pieza.
+  d.losa(x,y+Y+.009,z,an,f,(g,W,H)=>{
+   g.fillStyle='#12859e'
+   g.fillRect(0,0,W,H)
+   g.fillStyle='#20a2b9'
+   for(let i=0;i<W;i+=18)g.fillRect(i,0,1,H)
+   for(let i=0;i<H;i+=18)g.fillRect(0,i,W,1)
+   g.fillStyle='#38adbd'
+   for(const v of [3,H-7])g.fillRect(0,v,W,4)
+  },true)
+  for(let j=0;j<6;j++)caja(-7.35+3.204*j,46.49,-cima-.34,.089,4.21,.171,marfil)
+  for(const s of [-1,1]){
+   for(let j=0;j<8;j++)caja(s*9.3,49.476+j*1.62,-cima-.157,4.06,.071,.05,reflejo)
+   caja(s*9.3,55.393,-cima-.159,.077,12.37,.046,pizarra)
+   d.cristalClaro(s*(w/2-.195),y+piso+.83,centro,.039,1.42,p-cima,0x94bcc9)
+   caja(s*(w/2-.195),piso+1.564,centro,.07,.054,p-cima,acero)
+   for(let j=0;j<9;j++)caja(s*(w/2-.195),piso+.736,-50.919+j*1.842,.039,1.421,.052,acero)
+  }
+  d.cristalClaro(0,y+piso+.86,-50.934,w-.348,1.409,.047,0x94bcc9)
+  caja(0,piso+1.565,-50.934,w-.316,.057,.068,acero)
+  for(let j=0;j<14;j++){
+   const X=(j-6.5)*1.56
+   caja(X+.78,piso+.728,-50.934,.05,1.427,.059,acero)
+   caja(X,piso+.239,-50.46,1.359,.476,.514,pizarra)
+   for(let k=0;k<3;k++)d.mata(X+(k-1)*.417,y+piso+.422,-50.46,.589,k*.519,0x829449)
+  }
+  for(let j=0;j<7;j++){
+   const Z=-50.126+j*1.503
+   caja(10.746,piso+.302,Z,.492,.606,1.303,gris)
+   for(const s of [-1,1])d.mata(10.746,y+piso+.577,Z+s*.332,.595,j*1.044,0xa2b64f)
+  }
+  for(const u of [-5.57,-1.28,3.01,7.3]){
+   caja(u,piso+.824,-44.79,2.479,.072,.535,piedraClara)
+   for(let j=0;j<4;j++)caja(u+(j-1.5)*.541,piso+.394,-44.546,.115,.497,.031,0xffdfa1)
+  }
+  // Escalera en acero y cinco asoleadoras en el extremo de la torre.
+  for(const s of [-1,1]){
+   const Z=z+s*.31
+   viga(-7.23,piso+.06,Z,-7.23,Y+.418,Z,.034,acero)
+   viga(-7.23,Y+.418,Z,-7.12,Y+.502,Z,.034,acero)
+   viga(-7.12,Y+.502,Z,-6.765,Y+.502,Z,.034,acero)
+   viga(-6.765,Y+.502,Z,-6.606,Y+.386,Z,.034,acero)
+   viga(-6.606,Y+.386,Z,-6.606,Y-.073,Z,.034,acero)
+  }
+  for(let j=0;j<5;j++){
+   const Z=-49.06+1.069*j
+   caja(-8.993,piso+.351,Z,1.476,.121,.716,blanco)
+   for(const s of [-1,1]){
+    tubo(-8.429,piso+.014,Z+s*.295,.304,.023,acero)
+    viga(-8.282,piso+.298,Z+s*.324,-9.66,piso+.298,Z+s*.324,.025,acero)
+    viga(-9.684,piso+.301,Z+s*.324,-10.09,piso+.042,Z+s*.324,.027,acero)
+   }
+   for(let k=0;k<4;k++)viga(-9.685,piso+.398,Z+(k-1.5)*.167,-10.174,piso+.943,Z+(k-1.5)*.167,.108,blanco)
+  }
+  for(let j=0;j<38;j++){
+   const u=(j-18.5)*.554
+   caja(u,piso+.004,-41.98,.547,.019,5.873,j%3===0?0x896444:0x997353)
+  }
+  for(const u of [-6.21,-3.91,-1.63,.66,2.96,5.26,7.56]){
+   caja(u,46.663,-cima-.302,2.102,3.974,.084,0x274b61)
+   caja(u,47.978,-cima-.381,2.201,.092,.079,acero)
+   caja(u,45.068,-cima-.39,2.201,.11,.08,piedraClara)
+  }
+  // Barra, sillas y mesas al abrigo de las pérgolas.
+  caja(4.017,piso+.569,-41.26,3.9,1.138,1.21,bronce)
+  caja(4.017,piso+1.172,-41.26,4.083,.082,1.366,piedraClara)
+  for(let j=0;j<5;j++){
+   const u=2.414+j*.797
+   tubo(u,piso,-42.429,.731,.053,acero)
+   tubo(u,piso+.684,-42.429,.133,.265,grafito)
+  }
+  for(const u of [-4.15,-1.45]){
+   tubo(u,piso,-41.22,.76,.068,bronce)
+   tubo(u,piso+.722,-41.22,.064,.569,marfil)
+   for(const s of [-1,1]){
+    caja(u,piso+.239,-41.22+s*.893,.66,.48,.609,madera)
+    caja(u,piso+.474,-41.22+s*.893,.668,.076,.609,marfil)
+    caja(u,piso+.682,-41.22+s*1.179,.661,.516,.068,madera)
+   }
+  }
+  for(const u of [-6.61,.65,8.19])maceta(u,piso,-42.714,.365)
  }
  torre(sur,false)
  torre(norte,true)
@@ -277,6 +425,20 @@ function complejo(d){
   }
  }
  if(d.detalle){
+  // Reloj exento junto al jardín del costado oriental.
+  const [rx,rz]=punto(norte,13.91,1.78)
+  d.orientar(rx,rz,norte.a)
+  y=0
+  tubo(0,-.48,0,4.74,.082,acero)
+  tubo(0,-.17,0,.32,.212,pizarra)
+  viga(0,4.86,-.148,0,4.86,.068,.686,pizarra)
+  viga(0,4.86,.069,0,4.86,.117,.64,marfil)
+  for(let j=0;j<12;j++){
+   const a=j*PI/6
+   viga(.501*sin(a),4.86+.501*cos(a),.131,.59*sin(a),4.86+.59*cos(a),.131,.022,noche)
+  }
+  viga(0,4.86,.164,-.11,5.18,.164,.034,noche)
+  viga(0,4.86,.165,.236,4.451,.165,.027,noche)
   // Mástiles junto al ingreso peatonal. La cota de cada árbol sigue la
   // pendiente del paseo, con el centro del acceso libre.
   orientar(puerta)
@@ -305,6 +467,12 @@ const contorno=new Float32Array([
 ])
 export const torresPlaza=[{
  id:'torres-atlantico',n:'Torres del Atlántico · Crowne Plaza',dir:'Carrera 57 #99A-65',
- x,z,a:atan2(-3019-x,z+1805),elevacion:-.436,
+ x,z,radio:148,a:atan2(-3019-x,z+1805),elevacion:-.436,
+ perspectivas:[
+  {vista:'terraza',nombre:'Terraza de la 57',origen:[puerta.x,puerta.z],
+   ojo:[-2981.64,56.25,-1861.59],rumbo:-1.826,inclinacion:.31,campo:42,encuadre:.426},
+  {vista:'piscina',nombre:'Piscina hacia Palm Avenue',origen:[puerta.x,puerta.z],
+   ojo:[-3023.10,46.31,-1854.59],rumbo:1.734,inclinacion:.049,campo:54,encuadre:.533}
+ ],
  dibujar:complejo,ocultar:[[-3054.9,-1797.8],[-3011.3,-1833.4]],huella:contorno,alto:13
 }]

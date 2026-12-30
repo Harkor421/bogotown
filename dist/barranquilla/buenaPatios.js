@@ -57,7 +57,7 @@ function refraccion(g,b,f){
  g.strokeStyle='rgba(236,255,244,.24)';g.lineWidth=.018;g.stroke()
  g.restore()
 }
-function textura(g,W,H,s,formas){
+function textura(g,W,H,s,formas,clara){
  const [,,,ancho,fondo,z0,dx=0]=s,b=ancho/2+Math.abs(dx),f=fondo/2+Math.abs(z0)
  g.save()
  g.scale(W/ancho,H/fondo);g.translate(ancho*.5-dx,fondo*.5-z0)
@@ -65,7 +65,7 @@ function textura(g,W,H,s,formas){
  function azar(){semilla=Math.imul(semilla,1664525)+1013904223|0;return (semilla>>>0)/4294967296}
  // Baldosas de piedra y grano fino a lo largo de las juntas.
  g.fillStyle='#ad9b84';g.fillRect(-b,-f,b*2,f*2)
- const paleta=['#d6c29e','#d1bb99','#d3bea4','#decaab','#d2bca0','#dac39f']
+ const paleta=clara?['#ede7d9','#eae3d4','#eee7dc','#f1ede0','#e7e2d5','#efe9da']:['#d6c29e','#d1bb99','#d3bea4','#decaab','#d2bca0','#dac39f']
  for(let i=-b;i<b;i+=.504)for(let j=-f;j<f;j+=.504){
   g.fillStyle=paleta[Math.floor(azar()*6)]
   g.fillRect(i,j,.493,.493)
@@ -138,7 +138,7 @@ function borde(d,p,h){
   for(let k=0;k<n;k++)caja((k+.5)*l/n,.062,.103,l/n-.012,.055,.274,k%3?marfil:0xe2d5bc)
  }
 }
-function escalera(d,p,i,h){
+export function escalera(d,p,i,h){
  const [x,z]=p[i],[X,Z]=p[(i+1)%p.length],a=atan2(z-Z,X-x),s=sin(a),c=cos(a)
  const pos=(u,v,y)=>[(x+X)/2+u*c+v*s,h+y,(z+Z)/2-u*s+v*c]
  for(const u of [-.324,.324]){
@@ -185,12 +185,16 @@ function banca(d,x,z,h){
  if(d.detalle)for(let j=-2;j<=2;j++)b(0,.535,.119*j,1.726,.045,.106,0xab7547)
 }
 function conjunto(d,s,ids,h,extra){
- const [x,z,a,w,l,v,u=0]=s,formas=ids.map(id=>planta(s,id))
+ const formas=ids.map(id=>planta(s,id))
  if(s===ejeAlameda)formas.push(infantil)
+ terrazaPiscina(d,s,h,formas,extra)
+}
+export function terrazaPiscina(d,s,h,formas,extra,clara=false){
+ const [x,z,a,w,l,v,u=0]=s
  d.orientar(x,z,a)
- d.caja(u,h-.438,v,w,.863,l,0,piedra)
+ d.caja(u,h-(clara?1.16:.438),v,w,clara?2.307:.863,l,0,piedra)
  d.caja(u,h-.063,v,w+.051,.106,l+.047,0,marfil)
- if(d.detalle)d.losa(u,h,v,w,l,(g,W,H)=>textura(g,W,H,s,formas),true)
+ if(d.detalle)d.losa(u,h,v,w,l,(g,W,H)=>textura(g,W,H,s,formas,clara),true)
  for(const [j,p] of formas.entries()){
   if(!d.detalle)superficie(d,p,j?0x55b6b9:0x2f8a9c,h)
   borde(d,p,h)
@@ -254,7 +258,7 @@ export const patioAlameda={
  eje:ejeAlameda.slice(0,3),infantil:Float32Array.from(infantil.flatMap(p=>punto(ejeAlameda,...p))),
  foto:'https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzL2dyMTE1NTk2MTUyMDI2MDgwNjAzMTU1NC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sInRvRm9ybWF0Ijoid2VicCJ9fQ%3D%3D'
 }
-function cercaBlanca(d,x,z,X,Z,h){
+export function cercaBlanca(d,x,z,X,Z,h){
  const l=hypot(X-x,Z-z),a=atan2(z-Z,X-x),n=ceil(l/2.812)
  for(const y of [.113,1.174])d.caja((x+X)/2,h+y,(z+Z)/2,l,.071,.073,a,0xefeeea)
  for(let j=0;j<=n;j++){

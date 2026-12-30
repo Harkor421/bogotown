@@ -81,8 +81,24 @@ function torre(d,p,j){
    ini=fin
   }
  }
- // El testero conserva una ranura vertical junto al paño central.
+ // La foto desde el Crowne Plaza muestra una sola banda clara de
+ // ventanas dobles en el testero occidental de la torre de la 57.
+ // Se mantiene la estimación anterior donde no llega esa visual.
  for(const s of pares){
+  if(j===1&&s===-1){
+   const u=-extremo,z=.34
+   b(u-.017,techo*.5,z,.076,techo,2.02,0xe6b598)
+   b(u-.086,techo+.213,0,.246,.426,f-.184,coral)
+   for(let k=0;k<20;k++){
+    const y=inicio+k*alto
+    b(u-.068,y+1.61,z,.097,1.211,1.538,vidrio[(k+2)%7])
+    if(alta){
+     b(u-.103,y+.968,z,.246,.091,1.758,arena)
+     b(u-.138,y+1.61,z,.062,1.216,.057,perfil)
+    }
+   }
+   continue
+  }
   b(s*(extremo+.012),techo*.5,-.54,.071,techo,f*.217,tierra)
   for(let k=0;k<20;k++){
    const y=inicio+k*alto

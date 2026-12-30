@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 42 | 137 | 97 | 2 | 14 | 87 | 1 | 19 |
-| Riomar | 17 | 14 | 41 | 0 | 0 | 0 | 5 | 0 |
+| Riomar | 18 | 13 | 41 | 0 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 32 | 43 | 6 | 0 | 34 | 1 | 0 |
-| Buenavista | 5 | 184 | 8 | 0 | 0 | 0 | 1 | 0 |
-| Total | 82 | 367 | 189 | 8 | 14 | 121 | 8 | 19 |
+| Buenavista | 6 | 183 | 8 | 0 | 0 | 0 | 1 | 0 |
+| Total | 84 | 365 | 189 | 8 | 14 | 121 | 8 | 19 |
 
-646 huellas tienen alguna referencia visual del sitio o del conjunto, con 451 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
+646 huellas tienen alguna referencia visual del sitio o del conjunto, con 462 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
 
-[Revisar 1921 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1919 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-758 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+761 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -115,7 +115,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-dazareth | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-dinamarca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-dos-arcos-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| riomar-duville | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-duville | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-e57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-edificio-85 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | riomar-encanto | 0 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -196,7 +196,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-vitra-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-vivace | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-wynwood | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
-| torres-atlantico | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| torres-atlantico | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-antepecho | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-arco | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-granate | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

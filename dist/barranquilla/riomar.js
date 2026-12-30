@@ -1,3 +1,4 @@
+import {frenteDuville,patioDuville,vistasDuville} from './duvillePatio.js'
 // Barrio Riomar. Fondos, cuerpos y accesos en metros, a partir de las
 // plantas locales y las referencias de source/barranquilla/norte/RIOMAR.md.
 const {PI,cos,sin,atan2,hypot}=Math
@@ -64,35 +65,27 @@ function nombre(d,t,u,y,v,alto,palabra){
 }
 
 function acceso(d,t,z,vivace){
+  if(!vivace)return frenteDuville(d,t,z,nombre)
   const {c,linea,paneles,maceta,fino}=t
   c(-5.54,2.1,z,9.44,5.3,.46,caliza)
-  c(-5.47,1.99,z+.355,8.57,1.99,.262,vivace?arcilla:madera)
+  c(-5.47,1.99,z+.355,8.57,1.99,.262,arcilla)
   paneles(2.7,1.78,z,7.5,4.15,6,agua)
-  c(3.12,3.82,z+(vivace?1.95:.72),22.4,.38,vivace?5.2:2.7,plata)
-  c(3.12,3.621,z+(vivace?1.96:.73),22.1,.047,vivace?5.09:2.59,0xb29d8e)
+  c(3.12,3.82,z+(1.95),22.4,.38,5.2,plata)
+  c(3.12,3.621,z+(1.96),22.1,.047,5.09,0xb29d8e)
   for(const s of [-1,1])c(2.7+s*.19,1.62,z+.16,.044,1,.055,tiza)
   maceta(-5.74,z+.93,9)
   maceta(7.44,z+1.63,2.07)
   if(!fino)return
   for(let i=0;i<9;i++)c(-5.54,-.11+.57*i,z+.237,9.28,.014,.018,duna)
-  for(let i=0;i<10;i++)c(-6.7+i*2.17,3.572,z+(vivace?2.12:1.24),1.65,.059,.106,sol)
+  for(let i=0;i<10;i++)c(-6.7+i*2.17,3.572,z+(2.12),1.65,.059,.106,sol)
   // Tiras de microperforado en los extremos de la placa de acero patinable.
   for(const s of [-1,1]){
     for(let i=0;i<7;i++){
       c(-5.47+s*(3.64+(i%3)*.1),1.27+i*.219,z+.497,.67,.035,.026,0x623728)
     }
   }
-  nombre(d,t,-5.47,1.72,z+.534,vivace?1.026:.909,vivace?'vivace':'Duville')
-  if(!vivace)d.aviso(-5.47,z+.527,0,'Carrera 59B · 84-100',1.35,3.6)
-  for(let i=0;i<5;i++)c(2.6,.135,z+.43+i*(vivace?.694:.37),4.7,.069,.231,0xe8e1d3)
-  if(!vivace){
-    c(3.52,5.3,z+.21,8.45,2.57,1.04,plata)
-    for(let i=0;i<22;i++)for(let j=0;j<4;j++){
-      const u=(i*11+j*17)%7
-      if(u===3)continue
-      c(-.39+i*.366,4.44+j*.555+u*.09,z+.74,.132,.056,.02,gris)
-    }
-  }
+  nombre(d,t,-5.47,1.72,z+.534,1.026,'vivace')
+  for(let i=0;i<5;i++)c(2.6,.135,z+.43+i*(.694),4.7,.069,.231,0xe8e1d3)
 }
 
 // Los tres edificios de Duville tienen entrantes de distinta profundidad.
@@ -161,11 +154,12 @@ function apartamentos(d,planta,j,vivace){
 }
 
 function duville(d){
+  patioDuville(d)
   plantasDuville.forEach((p,i)=>apartamentos(d,p,i,false))
   const {maceta}=frente(d,-1381.34,-1320.27,-.453)
   maceta(-14.69,7.64,6.67)
   d.arbol(-16.5,8.77,6.6,'palma')
-  d.arbol(17.69,9.1,7.83,'palma')
+  d.arbol(16.56,8.84,7.83,'palma')
   d.orientar()
 }
 function vivace(d){
@@ -371,8 +365,8 @@ function vista(id,n,dir,dibujar,ocultar,x,z,X,Z){
   return {id:'riomar-'+id,n,dir,x,z,a:atan2(X-x,z-Z),dibujar,ocultar}
 }
 export const riomar=[
-  vista('duville','Duville','Carrera 59B #84-100 · Riomar',duville,
-    plantasDuville.map(p=>p.slice(0,2)),-1383.8,-1303.11,-1384.77,-1312.91),
+  {...vistasDuville,...vista('duville','Duville','Carrera 59B #84-100 · Riomar',duville,
+    plantasDuville.map(p=>p.slice(0,2)),-1383.8,-1303.11,-1384.77,-1312.91)},
   vista('vivace','Vivace','Carrera 59B con calle 84 · Riomar',vivace,
     plantasVivace.map(p=>p.slice(0,2)),-1285.85,-1261.71,-1285.59,-1276.63),
   vista('lunique','L’Unique','Carrera 59B #84-184 · Riomar',lUnique,

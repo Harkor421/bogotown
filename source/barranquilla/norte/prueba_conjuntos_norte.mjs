@@ -1120,3 +1120,44 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
  }
  console.log('Cancha de Riomar y Alameda Campestre · 8 vistas y 6 carros')
 }
+
+// Duville. Dos cuerpos de agua independientes y seis cámaras con
+// origen en el terreno de cada zona, incluso al cambiar de celda.
+{
+ const q=red.norte.get('riomar-duville'),g=new T.Group()
+ assert.equal(grupos.get(q.id).length,3)
+ assert.equal(q.solidos.length,2)
+ assert.equal(q.perspectivas.length,6)
+ for(const p of q.solidos){
+  let x=0,z=0
+  for(let i=0;i<p.length;i+=2){x+=p[i];z+=p[i+1]}
+  assert.ok(red.solidosNorte(2*x/p.length,2*z/p.length,.05,0))
+ }
+ for(let i=-6;i<=-5;i++)for(let j=-6;j<=-5;j++){
+  const d=tallerUrbano(i,j,true)
+  q.dibujar(d)
+  g.add(d.terminar())
+ }
+ g.updateMatrixWorld(true)
+ const pantallas=[]
+ g.traverse(o=>{if(o.name==='Duville · celosía')pantallas.push(o)})
+ assert.equal(pantallas.length,2)
+ for(const o of pantallas)assert.equal(o.material.map.image.data.length,192*1024*4)
+ const placa=g.getObjectByName('Duville · acero perforado')
+ assert.equal(placa.material.map.image.data.length,512*128*4)
+ for(const t of q.perspectivas){
+  const [x,h,z]=t.ojo
+  const dir=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
+  const ojo=new T.Vector3(x,cota(...t.origen)+h,z)
+  const r=new T.Raycaster(ojo,dir,.04,100)
+  const hit=r.intersectObject(g,true)[0]
+  assert.ok(hit&&hit.distance>1,q.id+' '+t.vista)
+  if(t.vista==='placa'){
+   const punto=placa.position.clone()
+   punto.y+=.8
+   const a=new T.Raycaster(ojo,punto.sub(ojo).normalize(),.04,32)
+   assert.equal(a.intersectObject(g,true)[0].object,placa)
+  }
+ }
+ console.log('Duville · tres torres, dos piscinas, seis puntos de vista y placa visible')
+}

@@ -46,7 +46,10 @@ for(const lugar of riomar){
 assert.deepEqual(suprimir,ids)
 // El lienzo simulado permite verificar geometría y matrices sin un navegador.
 // No comprueba las fuentes, la iluminación o los materiales en pantalla.
-globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})}
+globalThis.document={createElement(){
+ const grad={addColorStop(){}}
+ return {getContext:()=>new Proxy({createLinearGradient:()=>grad,createRadialGradient:()=>grad},{get:(o,n)=>o[n]??(()=>{})})}
+}}
 for(const detalle of [false,true]){
   let total=0
   for(let i=-6;i<=-5;i++)for(let j=-6;j<=-5;j++){
