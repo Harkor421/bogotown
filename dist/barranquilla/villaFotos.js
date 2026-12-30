@@ -716,28 +716,74 @@ function skorpio(d){
  const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3523.22,-1044.82,-.444)
  cuerpo(0,-2.16,37.62,19.48,35.45,blanco)
  for(const s of [-1,1]){
-  const u=s*12.28
+  const u=s*12.54
   cuerpo(s*21.64,-1.34,5.68,6.39,35.45,blanco)
   cuerpo(s*21.64,-14.91,5.68,6.728,35.45,blanco)
-  laterales(s*21.64,-1.34,5.68,6.39,10,3,5.45)
-  c(u,20,-1.71,20.8,30.9,.74,blanco)
+  laterales(s*21.64,-1.34,5.68,6.39,9,3.32,5.57)
+  // Fotografía del 99-30. La hendidura entre los dos bloques revela las
+  // ventanas del núcleo. Se recortan las alas y quedan dos retornos ciegos.
+  c(u,20.201,-1.761,22.684,30.594,.765,blanco)
+  c(s*2.27,20.38,-.96,2.192,30.477,.928,blanco)
+  c(s*23.383,20.382,-1.196,2.121,30.481,.433,blanco)
   for(const t of [-1,1]){
-   const m=u+t*6.64
-   c(m,20.68,-.59,1.86,34.54,2.41,0xb3bcc4)
-   for(let i=0;i<10;i++){
-    const y=5.45+3*i
-    vidrio(u+t*9.18,y+1.54,-1.27,2.73,2.03,cristal,2)
-    c(u+t*9.18,y,-.89,3.15,.35,1.14,blanco)
-    if(d.detalle)d.perfiles(u+t*9.18,y+.825,-.31,3.13,.67,.06,3,true,acero)
-    vidrio(u+t*2.91,y+1.32,-1.28,5.4,2.4,i%4?cristal:agua,3)
-    balcon(u+t*2.91,y,-1.34,5.68,blanco,0x38747b,1.41)
+   const m=u+t*6.632
+   c(m,20.961,-.601,1.942,33.634,2.429,0xb2bcc4)
+   for(let i=0;i<9;i++){
+    const y=5.57+3.32*i,q=u+t*9.069,x=u+t*2.922
+    // Nueve repeticiones de cuatro módulos. El molde conserva las
+    // medidas de cada perfil y la sombra de las losas en el material.
+    d.planta('skorpio-lateral',q,y,0,0,1,b=>{
+     b(0,1.511,-1.28,2.689,2.166,.11,cristal)
+     b(0,-.031,-.86,3.139,.497,1.245,blanco)
+     if(!d.detalle)return
+     for(const m of [-.448,.448])b(m,1.511,-1.216,.046,2.166,.045,acero)
+     for(let k=0;k<4;k++)b(0,.318+.19*k,-.286,3.114,.042,.068,acero)
+     for(const m of [-1.497,-.487,.487,1.497])b(m,.569,-.298,.043,.773,.068,acero)
+     b(0,2.703,-1.138,2.794,.106,.327,marfil)
+    })
+    const tono=(i+2*t+s+4)%4
+    d.planta('skorpio-balcon-'+tono,x,y,0,0,1,b=>{
+     b(0,1.449,-1.28,5.398,2.603,.11,[agua,cristal,sombra,cristal][tono])
+     b(0,0,-.642,5.692,.601,1.677,blanco)
+     b(0,.758,.098,5.526,.882,.058,[0x51777b,0x335d62,0x405f64,0x39656a][tono])
+     b(0,1.239,.123,5.641,.061,.086,0xb6bebb)
+     if(!d.detalle)return
+     for(const m of [-1.349,0,1.349])b(m,1.449,-1.216,.046,2.603,.045,acero)
+     for(const m of [-2.658,-1.346,0,1.346,2.658])b(m,.753,.135,.052,.946,.051,acero)
+    })
+    if(d.detalle){
+     if(s===-1&&t===1&&i===8){
+      for(const a of [1.111,2.182])c(x+a,y+1.87,.063,1.059,2.026,.083,0xd7d6cb)
+     }
+     if(s===1&&((t===1&&i===8)||(t===-1&&i===6))){
+      d.viga(x,y+2.603,-.521,x,y+2.936,-.521,.054,grafito)
+      for(let k=0;k<3;k++){
+       const a=2.094*k
+       d.caja(x+.461*cos(a),y+2.577,-.521-.461*Math.sin(a),.937,.042,.143,a,grafito)
+      }
+     }
+    }
    }
   }
-  c(u,37.73,.02,15.11,.69,1.04,0xb3bcc4)
-  c(u,20,-.42,.42,31.3,1.99,blanco)
-  c(u,35.48,-.16,12.18,.48,2.51,blanco)
+  c(u,37.721,.018,15.244,.755,1.113,0xb2bcc4)
+  c(u,20.476,-.47,.449,30.115,1.996,blanco)
+  c(u,35.48,-.16,12.18,.507,2.51,blanco)
   c(u,36.51,-7.3,5.04,2.36,5.73,marfil)
-  if(d.detalle)for(let i=0;i<31;i++)c(u-5.81+i*.389,37.64,-1.97,.136,.2,3.88,blanco)
+  c(u,36.542,-4.39,2.769,1.375,.145,0x728391)
+  // A cada lado de la caja de cubierta hay un emparrillado abierto.
+  for(const t of [-1,1]){
+   c(u+t*1.728,36.506,-1.858,.468,1.927,3.239,blanco)
+   if(d.detalle)d.planta('skorpio-pergola',u+t*3.796,37.46,-1.965,0,1,b=>{
+    for(let i=-5;i<=5;i++)b(i*.353,0,0,.138,.201,3.792,blanco)
+   })
+  }
+ }
+ for(let k=0;k<9;k++){
+  const y=5.57+k*3.32
+  c(0,y+1.372,-2.054,2.341,3.285,.143,0x67757c)
+  c(0,y+1.334,-1.981,1.682,2.328,.109,0x34464b)
+  c(0,y+.373,-1.501,2.382,.541,1.273,0x8d979b)
+  if(d.detalle)for(let j=0;j<4;j++)c(0,y+.722+j*.138,-.914,2.334,.035,.046,acero)
  }
  // Alzado visible desde el patinódromo. Los dos marcos del lado de la
  // 49D se distinguen en la foto de villaPareja.md. Se conserva el paso
@@ -788,24 +834,56 @@ function skorpio(d){
   c(x,h+.368,-24.476,3.485,2.497,.321,marfil)
   c(x,h+1.632,-24.476,3.489,.071,.39,blanco)
  }
- // La rasante de la 49C gana unos cinco metros de izquierda a derecha.
- // La placa de acceso queda al lado derecho y el portón corre por el izquierdo.
- c(0,.64,-.99,48.73,9.28,1.98,marfil)
- vidrio(5.3,3.44,.084,9.14,3.41,oscuro,5)
- c(5.3,5.21,2.18,11.32,.68,4.81,blanco)
- for(const s of [-1,1])c(5.3+s*4.87,2.41,3.41,.53,5.58,.53,marfil)
- escalinata(5.3,.16,7.1,1.83,6,.43)
- for(const [u,v,h] of [[-21,6,6.1],[-16,5,8.1],[-13,6,5.7],[-1.1,6,6.2],[1.45,4.51,11.4],[9.6,4.7,6.2],[17,5.16,11.2]])arbol(u,v,h,'palma')
- for(let i=-23;i<24;i+=2.5)if(i< -11||i>9||i> -3&&i<1)jardin(i,6.4,2.53,.55)
- const h=nivel(10.72,5.09)
- c(10.72,1.2+h,5.09,3.81,3.79,.83,grafito)
- nombre(10.72,2.56+h,5.54,2.37,'99-30')
- nombre(10.72,1.52+h,5.54,3.67,'SKORPIO')
- for(let j=0;j<24;j++){
-  const u=-10.6+j*.34,b=nivel(u,4.29)
-  c(u,b+1.09,4.29,.11,2.64,.12,acero)
+ // El acceso acristalado está a la derecha de la ranura central. A la
+ // izquierda, la foto descubre la puerta de garaje y la base del primer piso.
+ c(0,.61,-1.052,48.73,9.298,2.021,marfil)
+ c(-12.472,3.004,-.027,20.692,3.916,.172,blanco)
+ vidrio(-13.876,2.988,.12,5.734,3.951,oscuro,4)
+ vidrio(-20.438,2.401,.129,3.317,1.519,cristal,3)
+ c(-13.878,2.617,.211,5.732,.094,.098,acero)
+ vidrio(6.649,2.711,.115,8.134,4.451,oscuro,6)
+ c(6.62,4.215,.179,8.12,.091,.079,acero)
+ c(6.852,5.059,2.331,9.829,.883,4.968,blanco)
+ c(6.852,4.587,2.395,9.592,.109,4.692,0xbdbdb5)
+ for(const s of [-1,1]){
+  c(6.84+s*4.42,2.166,3.81,.557,5.099,.701,marfil)
+  c(6.205+s*.128,1.944,.282,.066,1.142,.069,acero)
  }
- for(const b of [.06,.65,1.42,2.18])d.viga(-10.69,nivel(-10.69,4.29)+b,4.29,-2.61,nivel(-2.61,4.29)+b,4.29,.079,acero)
+ escalinata(5.62,.24,4.436,1.44,5,.765)
+ c(9.774,1.653,2.172,3.674,2.29,3.713,marfil)
+ vidrio(9.749,2.737,4.125,2.44,1.872,sombra,2)
+ for(let j=0;j<2;j++)c(9.743,1.809+j*1.856,4.191,2.448,.055,.091,acero)
+ // La letra blanca y la numeración están en una placa oscura dentro
+ // de un marco claro. Se dejan libres de las palmas de la terraza.
+ const h=nivel(14.14,4.48)
+ c(14.14,h+1.469,4.47,4.31,3.951,.763,0xb6bcc1)
+ c(14.14,h+1.55,4.897,3.325,3.201,.149,0x29313a)
+ nombre(14.14,2.596+h,4.995,1.622,'99-30')
+ nombre(14.14,1.302+h,4.995,2.887,'Skorpio')
+ if(d.detalle){
+  for(const s of [-1,1])d.viga(14.14+s*.51,1.738+h,5,14.14,2.283+h,5,.048,0x7caaaf)
+  c(14.14,1.776+h,5.021,.987,.066,.046,0x7caaaf)
+ }
+ for(const [u,v,h] of [[-17,5,11.14],[-12.1,5.88,6.42],[-10.72,6.128,7.975],[2.647,4.83,7.34],[9.51,4.61,6.86],[10.67,5.464,13.46],[14.473,3.87,8.469],[16.624,3.874,7.236],[21.154,5.07,13.178]])arbol(u,v,h,'palma')
+ for(const [x,w] of [[-21,6.094],[-15.016,5.909],[-9.848,3.791],[1.226,2.331],[8.951,2.49],[12.69,4.91],[17.571,4.763],[22.036,4.231]])jardin(x,6.697,w,.615)
+ for(let k=0;k<6;k++){
+  const u=16.832+k*1.285,r=nivel(u,3.864)
+  c(u,r+1.754,3.934,1.303,3.54,1.067,0x3c542e)
+  if(d.detalle)for(let y=0;y<5;y++)d.esfera(u+.144*cos(k+y),r+.584+y*.653,4.249,.866,.64,.53,y%2?0x536e40:0x466138)
+ }
+ for(let j=0;j<26;j++){
+  const u=-5.614+j*.235
+  c(u,.833,5.016,.125,3.527,.137,0x8e969b)
+ }
+ for(const y of [-.735,.716,2.458])c(-2.679,y,5.03,6.116,.166,.18,acero)
+ c(-2.736,3.049,3.416,7.053,.874,3.505,blanco)
+ for(const u of [-6.113,.584])c(u,.942,4.884,.263,4.747,.479,blanco)
+ for(let j=0;j<46;j++){
+  const u=-23.74+j*.371,b=nivel(u,4.429)
+  c(u,b+.944,4.429,.062,1.904,.071,grafito)
+ }
+ for(const y of [.066,1.901])d.viga(-23.749,nivel(-23.749,4.429)+y,4.429,-7.017,nivel(-7.017,4.429)+y,4.429,.072,grafito)
+
 }
 function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia,objetivo){
  const u=ocultar.reduce((s,p)=>s+p[0],0)/ocultar.length
@@ -816,7 +894,9 @@ function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia,o
 export const villaFotos=[
  {...sitio('skorpio','Skorpio','Carrera 49C #99-30',
   'https://cdn2.infocasas.com.uy/repo/img/682de8e278eb4_infocdn__ysp6dwcbdxvwdnvupykh6xekmixgqth20jdamihnjpg.jpg',
-  [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838),pisosJuego:11,alcance:'Marcos y terrazas de la 49D · acceso por la 49C estimado'},
+  [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838,[-3513,-1053]),pisosJuego:11,alcance:'Balcones de las dos carreras, doble pérgola, portón y palmas de la entrada. Dimensiones de accesos y costados estimadas.',
+  perspectivas:[{vista:'portada',nombre:'Desde la carrera 49C',origen:[-3523.22,-1044.82],
+   ojo:[-3536.8303,3.19,-1004.4745],rumbo:.39511,inclinacion:-.30908,campo:52.945}]},
  {...sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
   [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),

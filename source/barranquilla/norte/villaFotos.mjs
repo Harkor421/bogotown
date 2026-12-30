@@ -1,6 +1,6 @@
 // Prueba de anclaje al POT, sustitución visual y construcción de las
 // instancias de Villa Santos. Se ejecuta con Node 20 o posterior.
-import {Raycaster,Vector3} from '../../../dist/three.module.min.js'
+import {Raycaster,Vector3,PerspectiveCamera} from '../../../dist/three.module.min.js'
 import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -140,4 +140,28 @@ console.log('Instancias cercanas',total)
   if(h<5)assert.deepEqual(enPunto(x,z,.22),[],vista)
  }
  console.log('Alameda · 400 puntos junto al agua y cuatro cámaras')
+}
+
+// Proyección de la foto indexada de Skorpio, de 1024 × 758.
+{
+ const q=red.norte.get('villa-skorpio')
+ const v=q.perspectivas.find(p=>p.vista==='portada')
+ const [x,h,z]=v.ojo,[X,Z]=v.origen,Y=cota(X,Z)
+ assert.ok(!red.solidosNorte(x,z,.31,0)&&!enPunto(x,z,.31).length)
+ const cam=new PerspectiveCamera(v.campo,1024/758,.1,160)
+ cam.position.set(x,Y+h,z)
+ cam.rotation.set(-v.inclinacion,-v.rumbo,0,'YXZ')
+ cam.updateMatrixWorld()
+ const C=Math.cos(-.444),S=Math.sin(-.444),puntos=[]
+ function punto(u,y,w){
+  const p=new Vector3(X+C*u+S*w,Y+y,Z-S*u+C*w).project(cam)
+  assert.ok(Math.abs(p.x)<1&&Math.abs(p.y)<1&&p.z<1)
+  puntos.push([512+512*p.x,379-379*p.y])
+ }
+ for(const s of [-1,1])for(const t of [-1,1])punto(s*12.54+t*7.622,38.098,.5745)
+ for(let i=0;i<10;i++)for(const s of [-1,1])punto(s*12.54,i===9?35.48:5.57+i*3.32,.196)
+ const foto=[[195,75],[401,79],[565,62],[780,64],[198,561],[673,563],[210,509],[673,502],[223,455],[673,447],[234,404],[673,397],[245,354],[673,346],[257,308],[673,293],[265,257],[674,244],[273,211],[674,197],[282,167],[674,154],[291,126],[674,111]]
+ const rms=Math.sqrt(puntos.reduce((r,[u,v],i)=>r+(u-foto[i][0])**2+(v-foto[i][1])**2,0)/foto.length)
+ assert.ok(rms<17,'Skorpio · desajuste de '+rms+' px')
+ console.log('Skorpio · frente en la 49C',rms,'px')
 }

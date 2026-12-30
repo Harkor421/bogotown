@@ -57,7 +57,9 @@ for(const [id,modelo] of [['osm_-6004_696644101','riomar-lalique'],['osm_-6004_6
  assert.ok(ref.fotos.length>=2)
 }
 assert.equal(evidencia({id:'osm_-14004_751630079',modelo:'villa-marsellesa'}).nivel,'frente')
-assert.equal(evidencia({id:'osm_-14004_751570671',modelo:''}).nivel,'planta')
+assert.equal(evidencia({id:'osm_-14004_751570671',modelo:'villa-plaza-99'}).nivel,'planta')
+assert.equal(evidencia({id:'osm_-14004_674278662',modelo:'villa-atenas-48'}).nivel,'planta')
+assert.equal(evidencia({id:'osm_-14005_751540776',modelo:'villa-skorpio'}).nivel,'frente')
 const anexo=evidencia({id:'osm_-1004_483867075',modelo:'villa-cosecha'})
 assert.equal(anexo.fotos.length,0)
 const cancha=evidencia({id:'cat_-11007_32378',modelo:'buena-santillana-piscina'})
