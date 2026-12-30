@@ -5,12 +5,12 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 434 | 395 | 342 |
-| Riomar | 358 | 111 | 247 | 110 |
-| Altos De Riomar | 612 | 147 | 465 | 224 |
+| Riomar | 358 | 113 | 245 | 109 |
+| Altos De Riomar | 612 | 150 | 462 | 221 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 896 | 1107 | 676 |
+| Total | 2003 | 901 | 1102 | 672 |
 
-298 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+296 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 50 | 140 | 124 | 2 | 14 | 72 | 0 | 32 |
-| Riomar | 18 | 13 | 66 | 1 | 0 | 0 | 5 | 8 |
-| Altos De Riomar | 20 | 32 | 49 | 6 | 0 | 34 | 0 | 6 |
+| Riomar | 19 | 13 | 67 | 1 | 0 | 0 | 5 | 8 |
+| Altos De Riomar | 20 | 32 | 50 | 6 | 0 | 34 | 0 | 8 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 94 | 368 | 249 | 9 | 14 | 106 | 5 | 51 |
+| Total | 95 | 368 | 251 | 9 | 14 | 106 | 5 | 53 |
 
-720 huellas tienen alguna referencia visual del sitio o del conjunto, con 553 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
+723 huellas tienen alguna referencia visual del sitio o del conjunto, con 557 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 178 huellas con modelo.
 
-[Revisar 1909 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1908 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-854 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+859 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -71,6 +71,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | ipanema | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | olimpica-villa-santos | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plaza-del-parque | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-59b-156 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-157 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-185 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-201 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -141,6 +142,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-epoca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-espiritu-santo | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-esquina-59b-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-esquina-64c-94 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-esquina-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-fondo-59b | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-forest-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -148,7 +150,9 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-franja-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-franja-69 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gaia-58 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-garajes-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gardenias | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-golan | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-gris-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-hastial-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ibiza-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

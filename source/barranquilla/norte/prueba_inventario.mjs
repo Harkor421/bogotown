@@ -56,6 +56,11 @@ for(const aspecto of [360/800,390/844,844/390,16/9]){
 const plantas=inventarioNorte(red,true)
 const indicios=indiciosNorte(red,plantas)
 const casas=plantas.map(({huella,...q})=>q)
+// No heredar las plantas del edificio en el antejardín de la 59B.
+const patio59=casas.find(q=>q.id==='osm_-7006_675003474')
+assert.deepEqual([patio59.modelo,patio59.tipo,patio59.pisos,patio59.alto],['riomar-59b-156','antejardín',0,0])
+const frente59=casas.find(q=>q.id==='osm_-7006_674747724')
+assert.deepEqual([frente59.pisos,frente59.alto],[2,8.93])
 const piscinaSantillana=casas.find(q=>q.id==='cat_-11007_32378')
 assert.equal(piscinaSantillana.modelo,'buena-santillana-piscina')
 assert.equal(piscinaSantillana.pisos,0)

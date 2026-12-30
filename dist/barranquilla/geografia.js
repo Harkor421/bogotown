@@ -112,7 +112,7 @@ function despejar(b,calles){
 }
 // Sustituciones por plantas municipales. Incluye las seis piezas de la Aduana.
 // Niveles documentados en norte/villaResidencias.md y rioResidencias.md.
-const pisosCorregidos=new Map([[674742664,4],[674742674,4],[674644016,5],[751884084,2],[751884085,2],[516502249,4],[697240950,14],[751630092,2],[696644103,14],[751899923,3],[697242600,4],[751892504,7],[751936438,12],[696669999,4],[696668460,4],[751918074,2],[742357234,2],[696668469,4],[696668455,5],[751570671,7],[674278662,6],[751630079,2],[697240432,21],[696644101,22],[697240949,12],[1001167143,3],[751585036,6],[751585168,3],[751585167,1],[1001167149,1],[751884083,1],[516502251,4],[682514536,3],[624212971,2],[703270632,7],[703270634,7],[751625243,2],[674643101,17],[1342572763,4],[1002707833,5],[676318915,16],[677170753,7]])
+const pisosCorregidos=new Map([[674747724,2],[674742664,4],[674742674,4],[674644016,5],[751884084,2],[751884085,2],[516502249,4],[697240950,14],[751630092,2],[696644103,14],[751899923,3],[697242600,4],[751892504,7],[751936438,12],[696669999,4],[696668460,4],[751918074,2],[742357234,2],[696668469,4],[696668455,5],[751570671,7],[674278662,6],[751630079,2],[697240432,21],[696644101,22],[697240949,12],[1001167143,3],[751585036,6],[751585168,3],[751585167,1],[1001167149,1],[751884083,1],[516502251,4],[682514536,3],[624212971,2],[703270632,7],[703270634,7],[751625243,2],[674643101,17],[1342572763,4],[1002707833,5],[676318915,16],[677170753,7]])
 const sustituidos=new Set([706814153,1002762012,676847544,
  111665901,111665904,681681888,681681889,709853580,782270178,782270179,782270180])
 // Al caminar desde una entrada, elegir la cara que mira a esa calle.
@@ -146,7 +146,7 @@ export function lotes(m,lejos=false,silueta=false){
   const volumen=lejos&&m.volumenesNorte?.get(osm)
   const perfil=volumen?undefined:m.perfiles?.[osm]||m.cuerpos?.[osm]
   const ficha=m.fichas?.[osm],pisos=pisosCorregidos.get(osm)||ficha?.pisos||m.pisos?.[osm]||m.bajos?.[osm]||m.unidades?.[osm]||m.nucleo?.[osm]||perfil?.[0]||m.pisosMiramar?.[osm]||pisosDelConjunto(osm)||m.pisosMargen?.[osm]||m.pisosAltos?.[osm],local=esLocal(osm)
-  const h=volumen?volumen[0]:osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
+  const h=osm===675003474?0:osm===674747724?8.934:volumen?volumen[0]:osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
   if(lejos&&h<12&&d.getUint16(k+4,true)<210)continue
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
@@ -171,6 +171,9 @@ export function lotes(m,lejos=false,silueta=false){
     if(volumen[2])b.pisosVisuales=volumen[2]
    }
    b.osm=osm;b.ficha=volumen?{...ficha,color:volumen[1]}:osm===olimpica93?{...ficha,nombre:'Superalmacén Olímpica 93'}:ficha;b.pisos=volumen?Math.round(volumen[0]/3.12):osm===790712093?6:pisos
+   // El antejardín de la 59B conserva su planta para consultar la foto.
+   // Los únicos obstáculos son la verja y la casa contigua de rioPortadas.
+   if(osm===675003474){b.antejardin=true;b.pisos=0}
    if(perfil)b.retranqueos=plantasAltas(perfil,pisos,h)
    oficina(b)
    if(!silueta){

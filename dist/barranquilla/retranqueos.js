@@ -15,6 +15,7 @@ export function plantasAltas(perfil,pisos,h){
  return secciones
 }
 export function ocupaEdificio(b,x,z,r,y){
+ if(b.antejardin)return false
  if(alturaRosario(b.osm))return ocupaRosario(b,x,z,r,y)
  if(b.osm===790712093)return ocupaMuseoCaribe(b,x,z,r,y)
  if(y>b.h)return false

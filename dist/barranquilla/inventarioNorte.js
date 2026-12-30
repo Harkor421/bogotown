@@ -26,7 +26,7 @@ export function inventarioNorte(red,conPlano=false){
   const conjunto=conjuntos.find(q=>ocupa(q.contorno,b.x,b.z,0))
   const casas=modelo?.porBloque?.[b.osm]
   const hilera=casas&&modelo.edificio.nombre+' · Casas '+casas[0][0]+' a '+casas.at(-1)[0]
-  const nombre=hilera||modelo?.n||b.ficha?.nombre||b.sucursal?.n||conjunto?.n||b.censo?.[1]||''
+  const nombre=b.antejardin?'Antejardín de la 59B':hilera||modelo?.n||b.ficha?.nombre||b.sucursal?.n||conjunto?.n||b.censo?.[1]||''
   const direccion=modelo?.dir||b.numeracion?.[2]||conjunto?.dir||b.censo?.[4]||''
   const p=b.huella&&b.frente!=null?frenteDe(b):null
   const c=red.norte.get(modelo?.vistasPorHuella?.[b.osm])||modelo||red.accesos?.get(claveVolumenNorte(b))||b.portalNorte||red.cerca(p?.x??b.x,p?.z??b.z,1,120)||p
@@ -35,11 +35,11 @@ export function inventarioNorte(red,conPlano=false){
   // La silueta se registra por pieza. La altura original del solar puede
   // ser la de una casa anterior o una estimación genérica de seis metros.
   const volumen=red.manzanas.get(k)?.volumenesNorte?.get(b.osm)
-  const altura=volumen?.[0]??modelo?.alturaJuego??b.h
-  const niveles=volumen?.[2]??modelo?.pisosJuego??(b.pisos||0)
+  const altura=b.antejardin?0:volumen?.[0]??modelo?.alturaJuego??b.h
+  const niveles=b.antejardin?0:volumen?.[2]??modelo?.pisosJuego??(b.pisos||0)
   const [lat,lon]=coordenadas(b.x,b.z)
   filas.push({id,barrio,nombre,direccion,huella:conPlano?b.huella:undefined,modelo:modelo?.id||'',x:b.x,z:b.z,lat,lon,
-   pisos:niveles,alto:+altura.toFixed(2),tipo:modelo?.tipoJuego??b.tipo,material:b.materiales?.slice(1)||[],enlace})
+   pisos:niveles,alto:+altura.toFixed(2),tipo:b.antejardin?'antejardín':modelo?.tipoJuego??b.tipo,material:b.materiales?.slice(1)||[],enlace})
  }
  return filas.sort((a,b)=>zonas.indexOf(a.barrio)-zonas.indexOf(b.barrio)||b.alto-a.alto||a.id.localeCompare(b.id))
 }
