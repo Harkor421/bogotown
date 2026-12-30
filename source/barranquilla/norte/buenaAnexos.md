@@ -43,7 +43,7 @@ La [planta de promoción](https://image.slidesharecdn.com/alameda-campestre-1234
 
 | Vista | Sustitución | Observado en la foto | Estimado |
 | --- | --- | --- | --- |
-| `buena-alameda-anexo` | 679345398 | Tres pisos, tres arcos con reja, paño blanco central, extremos crema, ventanas verdosas, hueco en la esquina superior izquierda, cubierta delgada y palma | Altura de 10,27 m desde la cota de referencia, fondo del corredor, lateral y parte posterior |
+| `buena-alameda-anexo` | 679345398 | Tres pisos, tres arcos con reja, paño blanco central, extremos crema, ventanas verdosas, hueco en la esquina superior izquierda, cornisa delgada, cubierta rojiza, dos vanos laterales y palma | Altura de 11,86 m desde la cota de referencia, fondo del corredor, dimensiones de los vanos y parte posterior |
 | [`buena-alameda-piscina`](buenaPatios.md) | Se conserva el vaso 1275818921 | Franja azul, segunda piscina, reja, dos parasoles plegados y mesa | Tamaño y posición del vaso infantil, pavimento y linderos de terraza |
 
 La [relación de zonas comunes de la promoción](https://es.slideshare.net/slideshow/alameda-campestre/1026283) y el [anuncio 4408688](https://inverqiam.com/casa-venta-buenavista-barranquilla/4408688) mencionan el salón social. La foto permite identificar el pabellón, pero falta confirmar qué actividad se realiza en cada nivel. El recorrido no reproduce estancias interiores del edificio.
@@ -52,9 +52,15 @@ La [relación de zonas comunes de la promoción](https://es.slideshare.net/slide
 
 La segunda toma muestra la esquina del bloque de apartamentos. A la derecha del volumen más cercano hay un cuerpo retranqueado con ventanas laterales y el acceso al pie. El único cambio de fondo de este tipo en la cara interior de [682481205](https://www.openstreetmap.org/way/682481205) es de 5,94 m a lo largo del tramo de 15,42 m que llega hasta la piscina. Desde la vía interna la rampa sube junto a una jardinera y dos tapas circulares. A su derecha se ven una escalera bajo cubierta ligera, un murete de piedra, el columpio y los dos techos rojo y azul de los juegos. Se aproxima la posición en ese tramo. No se dispone de un plano de detalle del parque ni del acceso bajo la escalera. La rampa y los juegos son parte de la escena del pabellón y no reemplazan la torre.
 
+### Costado de Alameda junto a la última hilera
+
+La [vista de la carrera 65 publicada por Coninsa](https://blog.coninsa.co/sites/default/files/inline-images/Coninsa-Barranquilla-Altos-de-Riomar.jpg) y la [vista de la glorieta desde el lado de Sky 96](https://blog.coninsa.co/sites/default/files/inline-images/CRH_Mapa%2520Sky96__Mesa%2520de%2520trabajo%25201-1.jpg) aclaran la forma del extremo del edificio 679345398. En el borde izquierdo de la primera foto se ven la vía interior, el estacionamiento en batería y la última hilera de [casas](conjuntos99.md). El pabellón remata el eje visual de la vía y deja el vaso de agua a la izquierda. El orden y la orientación de esas piezas concuerdan con el plano del conjunto.
+
+En este costado se distinguen dos ventanas anchas superpuestas sobre un muro claro color salmón, un hueco menor y un tejado rojizo con pendiente hacia el costado. La cornisa fina que se veía desde la piscina queda al pie de la nueva cubierta. En el modelo se ha elegido una cubierta a cuatro aguas con una prolongación más baja para el ala de la planta en L. La altura de la cumbrera, la unión de esos dos techos, el vano pequeño y la modulación de las ventanas son estimados. El uso de los espacios sigue pendiente.
+
 ### Pruebas del anexo
 
-El punto de sustitución (−2486,1, −2221,4) cae en una sola huella. La cámara queda fuera de los dos vasos y su rayo central alcanza el edificio a 28,02 m. Los extremos del frente caben en el encuadre vertical de 9 a 19,5. Las cajas de las piezas quedan fuera de las plantas vecinas y a más de 1,24 m de la calzada. La versión de referencia produjo 211 instancias a distancia y 384 de cerca. Con la pieza de dintel agrupada se midieron 178 y 291 en una prueba con cajas equivalentes. Quedan por revisar el color y las sombras en navegador.
+El punto de sustitución (−2486,1, −2221,4) cae en una sola huella. La cámara queda fuera de los dos vasos y su rayo central alcanza el edificio a 28,02 m. Los extremos del frente caben en el encuadre vertical de 9 a 19,5. Las cajas de las piezas quedan fuera de las plantas vecinas y a más de 1,24 m de la calzada. La versión de referencia produjo 211 instancias a distancia y 384 de cerca. Con la pieza de dintel agrupada se midieron 178 y 291 en una prueba con cajas equivalentes. Con el costado y el techo actualizados, la prueba aislada dio 184 instancias a distancia y 319 de cerca. En las vistas `piscina` y `costado` de `buena-alameda-anexo`, los rayos de cámara alcanzan el edificio a 28,02 m y 16,00 m. Se probó la geometría con el terreno del juego. Quedan por revisar el color y las sombras en navegador.
 
 ## Anexos de Palm Avenue, Brizo, Vizcaya y La Castellana
 

@@ -728,12 +728,39 @@ function patioPiedra(b){
  for(const z of [.29,1.163,2.038])b(1.411,1.166,z,.068,2.327,.083,marfil)
 }
 
+// Los siete testeros miran hacia la calle 98. Las fotos de Coninsa
+// muestran la sucesión de aleros cortos y la cumbrera a lo largo de la fila.
+const extremos98=new Set([675166426,675166435,675166444,675166453,
+ 679345619,675166472,675045988])
+function cubiertaHilera(d,b,id,a,w,fondo,u){
+ const t=[0xc16f4c,0xc36545,0xbb6244,0xcb7049][id%4],z=fondo+3.053
+ // El faldón trasero no tapa el patio de luz y el delantero se prolonga
+ // sólo encima de los dos cuerpos que sobresalen del plano de los cuartos.
+ d.tejado(0,8.954,z,w+.071,1.163,6.737,t,true)
+ d.tejado(u(3.939),8.947,fondo+6.266,w*.691,.658,3.678,t,true)
+ if(d.detalle){
+  b(0,10.102,z,w-.039,.128,.159,0xb55f40)
+  b(u(3.925),8.861,fondo+8.044,.698*w,.159,.135,0xf2ede6)
+ }
+ if(!extremos98.has(id))return
+ const s=Math.sign(cos(a)),lado=s*(w*.5+.022)
+ // El hastial ciego forma un paño continuo hasta la cornisa del garaje.
+ d.tejado(lado,8.923,z,.089,1.097,6.407,0xf3eee4,true)
+ b(lado,5.822,z,.099,6.151,6.165,0xf4f2ea)
+ b(lado,2.821,fondo+5.412,.136,.159,10.601,0xdbd9d3)
+ if(!d.detalle)return
+ b(lado,8.855,z,.192,.197,6.612,marfil)
+ for(const h of [-1,1])d.viga(lado,10.095,z,lado,8.944,z+h*3.34,.063,t)
+ b(lado+s*.081,4.439,fondo+.11,.088,8.789,.09,0xbabbb6)
+ b(lado+s*.098,.398,fondo+.11,.109,.645,.11,0xa29c90)
+}
+
 // El frente alto tiene tres paños con dos cambios de profundidad.
 // Medidas y límites de la extrapolación en norte/conjuntos99.md.
 function hilera(d,[x,z,a,w,f,id]){
  d.orientar(x,z,a)
  const b=caja(d),v=f*.5,vidrio=cristal[id%5],metal=0x464344,teca=0x794c33
- const muro=[0xf0e5d4,0xeee4cf,0xe5d7c6,0xe9dec9][id%4]
+ const muro=[0xf3efe8,0xf4f1ea,0xe9e4d6,0xeee7da][id%4]
  // La galería no identifica la hilera. Se alternan los dos patios como
  // variación visual, sin fijar la casa de la foto en un lote determinado.
  const piedra=id%5===1
@@ -754,7 +781,7 @@ function hilera(d,[x,z,a,w,f,id]){
   const ancho=(fin-ini)*escala,centro=u((ini+fin)/2),cara=fondo+l
   const medio=fondo+l/2,central=ini===1.83,der=fin===6
   b(centro,5.799,medio,ancho+.002,5.966,l,central?marfil:muro)
-  b(centro,8.865,medio,ancho+.023,.197,l+.332,0xa05840)
+  b(centro,8.865,medio,ancho+.023,.197,l+.332,0xeee4d2)
   for(let j=0;j<2;j++){
    const alto=der&&j?2.243:1.725,y=4.271+2.878*j-(alto-1.725)*.47
    const W=ancho*(central?.65:der?.804:.706)
@@ -766,7 +793,6 @@ function hilera(d,[x,z,a,w,f,id]){
   }
   if(d.detalle){
    b(centro,8.722,cara+.077,ancho+.009,.102,.241,marfil)
-   d.tejado(centro,8.934,cara-.227,ancho-.016,.167,.914,teja)
    b(centro,5.778,cara+.027,ancho,.067,.068,0xd3bfa3)
   }
  }
@@ -791,10 +817,12 @@ function hilera(d,[x,z,a,w,f,id]){
   b(s*w*.231,4.271,fondo-.037,w*.286,1.728,.078,vidrio)
   if(d.detalle)d.planta('alameda-reja',s*w*.231,4.271,fondo-.122,PI,w*.286,celosiaAlameda)
  }
- b(0,7.19,fondo-.018,w*.657,1.596,.073,vidrio)
+ b(0,7.19,fondo-.054,w*.488,1.488,.095,vidrio)
+ cubiertaHilera(d,b,id,a,w,fondo,u)
  if(!d.detalle)return
  b(0,8.714,fondo-.056,w-.069,.128,.257,marfil)
- d.tejado(0,8.929,fondo+.183,w-.072,.169,.872,teja)
+ d.perfiles(0,7.19,fondo-.119,w*.492,1.512,.042,3,false,marfil)
+ b(0,5.808,fondo-.078,w-.019,.148,.191,marfil)
  d.perfiles(bx,6.745,bz+.879,bw-.068,.424,.045,5,false,metal)
  b(u(5.014),1.26,puerta+.842,.038,.478,.046,0xc8c0ad)
  b(u(4.54),2.661,puerta+1.757,.46,.045,.24,0xffedcc)
@@ -833,6 +861,45 @@ function hilera(d,[x,z,a,w,f,id]){
   for(let j=-1;j<=1;j++)d.mata(bx+j*.427,6.791,bz+.905,.574,.92*j,0x60772b)
  }
  b(u(.127),4.392,fondo+6.144,.091,8.837,.123,0xbeb4a4)
+}
+
+// Fila exterior paralela a la carrera 65. La orientación de la vía interna
+// procede de los dos vértices consecutivos que atraviesan el aparcamiento.
+const ejeVisitas=[-2417,-2183,-.34361]
+function visitas(u,v){
+ const [x,z,a]=ejeVisitas
+ return [x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a)]
+}
+const calleVisitas=u=>-14-(u+54.2)*1.3/61.3
+const puestos=Array.from({length:16},(_,i)=>{
+ const u=-48.6+i*2.733
+ return [u,calleVisitas(u)-5.904]
+})
+const estacionados=[[1,0x4e565c],[2,0xf5f3ed],[6,0x764b40],
+ [9,0xf2f1ee],[10,0x415263],[14,0xbabfc3]]
+const plazasOcupadas=estacionados.map(([i])=>{
+ const [u,v]=puestos[i]
+ return [visitas(u-.971,v-2.235),visitas(u+.971,v-2.235),
+  visitas(u+.971,v+2.235),visitas(u-.971,v+2.235)].flat()
+})
+function parqueoVisitas(d){
+ if(!d.detalle)return
+ const a=ejeVisitas[2]
+ // Cada módulo sigue la cota de su plaza para salvar la pendiente
+ // de la calle. La franja de adoquines alcanza el borde de la vía.
+ for(const [u,v] of puestos){
+  d.orientar(...visitas(u,v),a)
+  d.adoquin(0,.359,2.662,6.616,0xba7459)
+  d.adoquin(1.362,.329,.087,6.684,0xf2dfc3)
+  d.caja(0,.158,-2.333,1.761,.177,.175,0,0xd1b26b)
+  d.caja(0,.157,-3.026,2.747,.234,.176,0,0xd6d3c4)
+  d.mata(.073,.063,-3.872,.991,u,0x54703e)
+ }
+ d.orientar()
+ for(const [i,tono] of estacionados){
+  const [u,v]=puestos[i]
+  d.estacionado(...visitas(u,v),a+(i%2?0:PI),tono,null,true)
+ }
 }
 const puntos=gr=>gr.map(([x,z])=>[x,z])
 export const conjuntos99=[
@@ -878,9 +945,20 @@ export const conjuntos99=[
  {
   id:'buena-alameda-casas',n:'Casas de Alameda Campestre',dir:'Carrera 64 #98-90 · Vía interna',
   fuente:'https://colombia.slideprop.com/venta/casa/atlantico/barranquilla/id-3717552.php',
-  alcance:'Fotos de ventanas en dos casas y dos ejemplos de patio. Volumen según proyecto y deslinde. Posición y reformas por vivienda estimadas',
-  x:-2547.1,z:-2129.2,a:2.294,elevacion:-.181,radio:205,
+  alcance:'Cubiertas y testeros según tres vistas. Fachadas y patios de referencia. Reformas por vivienda y distribución de plazas estimadas',
+  x:-2547.1,z:-2129.2,a:2.294,elevacion:-.181,radio:205,pisosJuego:3,alturaJuego:10.166,
+  perspectivas:[
+   {vista:'interior',nombre:'Vía interna',origen:[-2547.1,-2129.2],
+    ojo:[-2547.1,1.65,-2129.2],rumbo:2.294,inclinacion:-.181,campo:47,encuadre:.67},
+   {vista:'cubiertas',nombre:'Cubiertas desde la calle 98',origen:[-2457.037,-2160.153],
+    ojo:[-2396.824,20.27,-2115.572],rumbo:-.839,inclinacion:.209,campo:41,encuadre:.695},
+   {vista:'visitantes',nombre:'Casas de la carrera 65',origen:[-2434.983,-2206.948],
+    ojo:[-2434.983,1.73,-2206.948],rumbo:-2.218,inclinacion:-.198,campo:51,encuadre:.799},
+   {vista:'estacionamiento',nombre:'Parqueo de visitas',origen:[-2416.388,-2193.614],
+    ojo:[-2416.388,6.296,-2193.614],rumbo:-.89205,inclinacion:.169,campo:46,encuadre:.691}
+  ],
+  solidos:plazasOcupadas,alto:1.48,
   ocultar:puntos(alameda),
-  dibujar(d){for(const p of alameda)hilera(d,p);d.orientar()}
+  dibujar(d){for(const p of alameda)hilera(d,p);d.orientar();parqueoVisitas(d)}
  }
 ]

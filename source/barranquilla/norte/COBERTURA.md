@@ -5,12 +5,12 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 399 | 430 | 374 |
-| Riomar | 358 | 68 | 290 | 149 |
+| Riomar | 358 | 77 | 281 | 140 |
 | Altos De Riomar | 612 | 134 | 478 | 234 |
 | Buenavista | 204 | 198 | 6 | 0 |
-| Total | 2003 | 799 | 1204 | 757 |
+| Total | 2003 | 808 | 1195 | 748 |
 
-312 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+308 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 42 | 137 | 97 | 2 | 14 | 87 | 1 | 19 |
-| Riomar | 15 | 14 | 34 | 0 | 0 | 0 | 5 | 0 |
+| Riomar | 17 | 14 | 41 | 0 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 32 | 43 | 6 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 184 | 8 | 0 | 0 | 0 | 1 | 0 |
-| Total | 80 | 367 | 182 | 8 | 14 | 121 | 8 | 19 |
+| Total | 82 | 367 | 189 | 8 | 14 | 121 | 8 | 19 |
 
-637 huellas tienen alguna referencia visual del sitio o del conjunto, con 447 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
+646 huellas tienen alguna referencia visual del sitio o del conjunto, con 451 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
 
-[Revisar 1923 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1921 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-749 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+758 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -70,6 +70,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-59b-201 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-64c-91a | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | riomar-aberdeen | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-ala-61 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-aletas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-alhambra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-altos-59 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
@@ -110,6 +111,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-cayenas-96 | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 0 |
 | riomar-chaflan-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-cochera-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-cubierta-39 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-dazareth | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-dinamarca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-dos-arcos-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -125,6 +127,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-franja-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gaia-58 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gardenias | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-gris-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ibiza-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-inurbanas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-jardin-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -150,8 +153,12 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-orsomarso | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-pabellones-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-palma-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-palmas-133 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-par-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-patio-42 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-64b | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| riomar-patios-178 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-playa-blanca | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-plaza-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-portarossa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-puerta-sol | 0 | 3 | 8 | 0 | 0 | 0 | 0 | 0 |
@@ -165,6 +172,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-tejas-164 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejas-180 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejas-26 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-terraza-115 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-terraza-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tivoli-hilera | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tivoli-salmon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -174,6 +182,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-torre-parque-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trinitaria-64 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trivento | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-turin | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-turkana | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-turquesa-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valenti | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -336,7 +345,6 @@ Las siguientes piezas admiten una revisión más precisa. Los nombres provisiona
 | [osm_-6004_697240956](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_697240956) | Riomar | Edificio Diplomat | [Consultar](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-diplomat) | Edificio y dirección identificados por dos directorios. Falta una toma exterior que permita ubicar el acceso. |
 | [osm_-6004_696644103](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_696644103) | Riomar | Tesseract · por confirmar | [Consultar](https://valortotal.com.co/edificio/barranquilla/carrera-56-82-174) | Coincide la secuencia de placas. La ficha del #82-174 indica 14 pisos frente a los 10 del mapa. El vínculo está pendiente de confirmación visual. |
 | [osm_-8005_516502249](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-8005_516502249) | Riomar | Edificio Mallorca | [Consultar](https://mapcarta.com/W516502249) | Nombre por identificador de OpenStreetMap. Falta confirmar la dirección del acceso y las dos caras de la esquina. |
-| [osm_-6005_697242589](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6005_697242589) | Riomar | Edificio Turín | [Consultar](https://www.aptologia.com/edificio/barranquilla/turin) | Posición probable por placa y directorio. Falta contrastar el frente y el número de niveles. |
 | [cat_-11008_288809](../../../dist/barranquilla/fachadas.html?filtro=revision#cat_-11008_288809) | Buenavista | Brizo y Altos de Bonavista | [Consultar](https://www.openstreetmap.org/way/677562758) | Predio compartido. Falta identificar el edificio y conseguir su foto. |
 | [osm_-12008_1366735820](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-12008_1366735820) | Buenavista | Palm Avenue · Anexo | [Consultar](https://www.openstreetmap.org/way/1366735822) | Las fotografías de las torres dejan pendiente esta pieza baja. |
 | [osm_-12008_682947246](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-12008_682947246) | Buenavista | Palm Avenue · Anexo | [Consultar](https://www.openstreetmap.org/way/1366735822) | Las fotografías de las torres dejan pendiente esta pieza baja. |

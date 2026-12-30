@@ -147,6 +147,95 @@ function casa58(d){
 
 // La entrada del 84-78 es independiente de la casa. Entre ambas hay una
 // explanada de adoquines, una escalera ancha y un jardín de palmas de abanico.
+
+// Cancha en la cubierta. La vista desde Duville permite separar el paño
+// naranja de la franja de servicios que sobresale por el lado del jardín.
+function polvoDeLadrillo(T){
+ const W=640,H=288,px=new Uint8Array(W*H*4)
+ let semilla=8478
+ const ruido=()=>{semilla=(Math.imul(1664525,semilla)+1013904223)>>>0;return semilla/4294967296}
+ for(let j=0;j<H;j++){
+  const z=(j+.5)*14.31/H-7.155
+  const barrido=ruido()*4.8+sin(z*21)*1.86
+  for(let i=0;i<W;i++){
+   const x=(i+.5)*32.93/W-16.465,k=4*(j*W+i)
+   const sombra=Math.min(1,(7.155-Math.abs(z))*.85,(16.465-Math.abs(x))*.75)
+   const surco=sin(2.16*x+z*.16)*sin(2.48*z+x*.18)
+   const roce=Math.max(0,1-Math.abs(Math.abs(x)-11.3)/2.6)*Math.max(0,1-Math.abs(z)/6.6)
+   const v=(ruido()-.5)*26+surco*5+barrido+roce*(7+11*ruido())-19*(1-sombra)
+   px[k]=196+v;px[k+1]=96+v*.88;px[k+2]=49+v*.66;px[k+3]=255
+  }
+ }
+ const map=new T.DataTexture(px,W,H)
+ map.colorSpace=T.SRGBColorSpace
+ map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter
+ map.magFilter=T.LinearFilter;map.anisotropy=4;map.needsUpdate=true
+ return {geometria:new T.PlaneGeometry(32.93,14.31).rotateX(-PI/2),map}
+}
+function cancha59(d){
+ const {caja}=taller(d)
+ const ocre=0xbf6036,petreo=0x776a59,remate=0xab9c85,perfil=0x413d37,
+  bajo=0x393844,clara=0xe7c392,sillar=0xb6a99a,vidrio=0x37424a
+ const h=5.934
+ // Se igualan las dos placas al borde de la terraza. Queda visible el
+ // salto de la huella por la parte de atrás, junto al paño de vidrio.
+ caja(-10.493,5.742,1.047,12.263,.304,14.502,petreo)
+ caja(.083,5.88,1.073,32.972,.108,14.348,ocre)
+ caja(6.159,5.901,9.623,21.321,.096,2.791,0xb85c35)
+ if(d.detalle)d.superficie(.083,h+.008,1.073,'Cancha de la 59 · polvo de ladrillo',polvoDeLadrillo)
+ // Bandas desvaídas a escala de tenis, sin afirmar homologación ni uso.
+ const linea=(x,z,w,f)=>caja(x+.083,h+.023,z+1.073,w,.024,f,clara)
+ for(const s of [-1,1]){
+  linea(11.882*s,0,.096,11.054)
+  linea(0,5.49*s,23.82,.068)
+  linea(0,4.115*s,23.82,.067)
+  linea(6.403*s,0,.071,8.249)
+  if(d.detalle)linea(11.736*s,0,.241,.061)
+ }
+ linea(0,0,12.847,.06)
+ // Paños de cierre, postes y remates con el quiebre hacia la calle.
+ for(const [x,z,w,f,y] of [[-10.377,8.282,12.604,.177,2.125],
+  [-4.159,9.588,.162,2.657,1.946],[6.228,10.914,20.913,.188,1.511],
+  [16.708,2.348,.174,17.303,1.772],[-16.517,1.023,.182,14.695,1.635]]){
+  caja(x,h+y/2,z,w,y,f,petreo)
+  caja(x,h+y+.018,z,w+.088,.086,f+.072,remate)
+  if(d.detalle)for(let j=-1;j<=1;j++)caja(x+(w>.2?(w-.11)*j/2:0),h+y*.5,z+(f>.2?(f-.11)*j/2:0),.17,y+.271,.17,sillar)
+ }
+ // Las columnas finas en el borde posterior quedan por delante del
+ // cuerpo retranqueado y de la parte cercana a la piscina del vecino.
+ for(const [x,w] of [[-10.45,12.217],[6.16,20.956]]){
+  caja(x,h+.132,-6.134,w,.315,.164,remate)
+  caja(x,h+1.894,-6.131,w,.064,.078,perfil)
+  const n=x<0?7:11
+  for(let i=0;i<=n;i++)caja(x+w*(i/n-.5),h+.977,-6.13,.087,1.94,.087,perfil)
+  if(d.detalle){
+   for(let j=0;j<4;j++)d.verja(x+w*(j-1.5)/4,h+1.084,-6.123,w/4,1.578,.015,0,0x685949)
+   for(let i=1;i<8;i++)caja(x,h+.271+i*.203,-6.134,w,.012,.02,perfil)
+  }
+ }
+ // Paño posterior en sombra, con un ritmo de paneles visibles desde arriba.
+ for(let i=0;i<6;i++){
+  const x=-15.445+i*2.012
+  caja(x,3.625,-6.319,1.977,3.596,.121,vidrio)
+  caja(x,3.625,-6.405,.09,3.625,.097,perfil)
+  if(d.detalle){
+   caja(x,4.884,-6.426,1.976,.076,.073,remate)
+   caja(x-.973,3.6,-6.422,.156,3.682,.157,sillar)
+  }
+ }
+ // Frente de la cubierta saliente, parcialmente velado por vegetación.
+ caja(6.178,5.579,-11.21,21.172,.642,.159,petreo)
+ caja(6.178,2.835,-11.265,21.131,.253,.137,bajo)
+ for(let j=0;j<=10;j++){
+  const x=-4.334+j*2.106
+  caja(x,4.109,-11.308,.195,2.349,.225,sillar)
+  if(j<10){
+   caja(x+1.051,4.098,-11.201,1.947,2.265,.151,j<4?vidrio:0xb3aa99)
+   if(d.detalle)caja(x+1.053,4.095,-11.311,.108,2.294,.108,perfil)
+  }
+ }
+}
+
 function casa59(d){
  d.orientar(-1370.6,-1223.7,-.392)
  const {caja,vidrio,seto}=taller(d)
@@ -159,7 +248,7 @@ function casa59(d){
   const x=s>0?16.826:-16.657
   for(const z of [-3.809,1.306,5.148])caja(x,3.239,z,.105,2.396,2.203,cristal)
  }
- for(let k=0;k<5;k++)caja(-2.058+k*4.094,2.941,-11.195,3.272,2.275,.169,humo)
+ cancha59(d)
  vidrio(-9.058,2.349,8.426,5.323,2.574,4,humo,chapa)
  vidrio(.983,2.144,11.024,4.103,2.839,4,cristal,chapa)
  // Acceso con vestíbulo empotrado, hojas de piedra y dos tiradores de madera.
@@ -348,7 +437,11 @@ export const rioVillas=[
   fuente:'https://colombia.mercad.net/aviso/casa-en-gestion-barranquilla-atlantico-7'},
  {id:'riomar-casa-59-84',n:'Casa de la carrera 59',dir:'Carrera 59 #84-78 · Riomar',
   x:-1378.31,z:-1199.07,a:.634,elevacion:-.056,radio:113,
-  ocultar:[[-1370.6,-1223.7]],dibujar:casa59,alcance:'Pórtico exterior y jardín',
+  ocultar:[[-1370.6,-1223.7]],dibujar:casa59,alturaJuego:8.195,alcance:'Pórtico, jardín y cancha en la cubierta · medidas y paños traseros estimados',
+  perspectivas:[
+   {vista:'cancha',nombre:'Cancha desde Duville',origen:[-1370.6,-1223.7],ojo:[-1377.589,52.491,-1299.17],rumbo:3.04925,inclinacion:.551,campo:30,encuadre:.236},
+   {vista:'cubierta',nombre:'Terraza y cerramiento',origen:[-1370.6,-1223.7],ojo:[-1381.06,19,-1250.748],rumbo:2.7726,inclinacion:.424,campo:46,encuadre:.596}
+  ],
   edificio:{x:-1370.6,z:-1223.7,h:5.75,ancho:33.6,encuadre:.613,nombre:'Casa de la carrera 59'},
   fuente:'https://saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/casa-040-42714'},
  {id:'riomar-forest-59',n:'Edificio Forest 59',dir:'Calle 90 #58-51 · Altos de Riomar',

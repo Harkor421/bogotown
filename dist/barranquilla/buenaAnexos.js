@@ -203,12 +203,12 @@ function anexoAlameda(d){
  d.orientar(...ejeAnexo)
  const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
  const crema=0xf1e6c6,cal=0xf4f4ec,marco=0xefece5,verde=0x558681,
-  zinc=0xb9b5a5,penumbra=0x464744,base=1.121
+  teja=0xc77152,penumbra=0x464744,base=1.121
  // El juego toma la cota en el centro de la huella. El andén del anexo
  // queda al nivel del borde de la piscina, unos 90 cm más alto.
  b(-.089,.356,2.728,14.038,1.519,9.633,0xc8bea7)
  b(5.093,4.628,-4.727,3.909,10.331,5.631,crema)
- b(5.093,9.914,-4.773,4.207,.266,5.877,zinc)
+ b(5.093,9.914,-4.773,4.207,.266,5.877,marco)
  b(-.109,5.422,.675,13.982,8.701,5.445,crema)
  for(const y of [base,4.029,6.95,9.838]){
   b(-.143,y,2.709,14.088,.181,9.665,cal)
@@ -265,10 +265,26 @@ function anexoAlameda(d){
   const largo=x===-6.893?.624:4.325
   b(x,8.438,7.451-largo/2,.47,2.851,largo,x===-6.893?crema:cal)
  }
- // Cornisa delgada y plano de cubierta de baja pendiente.
+ // En la vista aérea de la carrera 65 se ven el faldón naranja
+ // y dos huecos apaisados alineados sobre el muro del costado.
  b(-.109,9.978,2.768,14.639,.224,10.066,0x9c9a8c)
  b(-.118,10.129,2.832,14.807,.106,10.23,marco)
- b(-.149,10.22,2.801,14.622,.107,9.956,zinc)
+ d.tejado(-.149,10.176,2.801,14.928,1.684,10.316,teja)
+ d.tejado(5.093,10.039,-4.773,4.432,.893,6.159,teja)
+ b(7.056,5.464,-.021,.137,8.929,15.136,0xebd0bc)
+ for(const h of [5.547,8.537]){
+  b(7.139,h,2.895,.084,1.472,3.424,marco)
+  b(7.193,h,2.895,.046,1.344,3.245,h>7?0x3d4b4d:0x617475)
+  if(!d.detalle)continue
+  b(7.226,h,2.895,.035,1.366,.064,marco)
+  b(7.272,h-.725,2.895,.301,.082,3.601,cal)
+ }
+ if(d.detalle){
+  b(7.139,8.159,-4.587,.073,.718,.539,0x615d59)
+  b(7.152,5.37,-5.79,.072,8.66,.092,0xbdada1)
+  b(7.134,5.373,-2.082,.096,8.721,.105,0xc6b5a7)
+  b(-.149,11.811,2.801,5.048,.098,.159,0xb75b44)
+ }
  for(const x of [-7.243,6.951])b(x,5.912,-.89,.139,8.126,.172,cal)
  for(const x of [-4.937,.062])for(const y of [2.521,5.556,8.519]){
   b(x,y,-2.064,2.676,1.366,.136,cal)
@@ -367,8 +383,14 @@ export const buenaAnexos=[{
 },{
  id:'buena-alameda-anexo',n:'Alameda Campestre · Pabellón de la piscina',dir:'Carrera 64 #98-90 · Patio',
  x:xa,z:za,a:atan2(xb-xa,za-zb),elevacion:-.106,aPie:true,radio:103,
- fuente:patioAlameda.foto,alcance:'Frente del anexo de tres pisos según fotografía · laterales y posición de los juegos estimados',
- alturaJuego:10.274,pisosJuego:3,edificio:{x:ejeAnexo[0],z:ejeAnexo[1],h:10.274,ancho:14.192,encuadre:.52,nombre:'Alameda Campestre · Pabellón de la piscina'},
+ fuente:patioAlameda.foto,alcance:'Frente, cubierta y costado hacia la carrera 65 según fotografías. Cara posterior y posición de los juegos estimadas',
+ alturaJuego:11.86,pisosJuego:3,edificio:{x:ejeAnexo[0],z:ejeAnexo[1],h:11.86,ancho:14.192,encuadre:.52,nombre:'Alameda Campestre · Pabellón de la piscina'},
+ perspectivas:[
+  {vista:'piscina',nombre:'Arcos de la piscina',origen:[xa,za],ojo:[xa,1.65,za],
+   rumbo:atan2(xb-xa,za-zb),inclinacion:-.106,campo:42,encuadre:.52},
+  {vista:'costado',nombre:'Testero y tejas',origen:ejeAnexo.slice(0,2),
+   ojo:[-2466.065,10.354,-2211.382],rumbo:-1.20099,inclinacion:.254,campo:48,encuadre:.667}
+ ],
  ocultar:[ejeAnexo.slice(0,2)],solidos:[patioAlameda.infantil],alto:.881,
  dibujar(d){anexoAlameda(d);parqueAlameda(d)}
 },{

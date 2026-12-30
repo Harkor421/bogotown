@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-playa-blanca':1,'riomar-turin':1,'riomar-gris-84':1,'riomar-cubierta-39':1,'riomar-ala-61':1,'riomar-patio-42':1,'riomar-terraza-115':1,'riomar-palmas-133':1,'riomar-patios-178':1,
  'villa-park-curva':1,'villa-mauray-ladrillo':1,'villa-mauray-cubierta':1,'villa-altos-galeria':1,
  'villa-axis':2,'riomar-milan-87':1,'riomar-esquina-87':1,
  'riomar-andrea':1,'riomar-tejas-156':1,'riomar-tejas-164':1,'riomar-tejas-180':1,'riomar-tejas-26':1,'villa-salon-108':1,'villa-cubiertas-108':3,
@@ -1072,4 +1073,50 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
  }
  assert.equal(evidencia({id:'osm_-16005_1001167143',modelo:q.id}).nivel,'detalle')
  console.log('Altos de Villa Santos · proyección de los dos paños y oclusión con la fila vecina')
+}
+
+// La cancha, la losa del anexo y las hileras tienen que conservar sus
+// vistas incluso si las piezas del conjunto cruzan un límite de celda.
+{
+ const casa=red.norte.get('riomar-casa-59-84')
+ const alameda=red.norte.get('buena-alameda-casas')
+ assert.equal(grupos.get(alameda.id).length,60)
+ assert.equal(alameda.solidos.length,6)
+ assert.equal(alameda.pisosJuego,3)
+ for(const p of alameda.solidos){
+  let x=0,z=0
+  for(let i=0;i<p.length;i+=2){x+=p[i];z+=p[i+1]}
+  assert.ok(red.solidosNorte(x*2/p.length,z*2/p.length,.12,0))
+ }
+ for(const q of [casa,alameda,red.norte.get('buena-alameda-anexo')]){
+  const g=new T.Group()
+  for(let i=Math.floor((q.x-q.radio)/256);i<=Math.floor((q.x+q.radio)/256);i++)
+   for(let j=Math.floor((q.z-q.radio)/256);j<=Math.floor((q.z+q.radio)/256);j++){
+    const d=tallerUrbano(i,j,true)
+    q.dibujar(d);g.add(d.terminar())
+   }
+  g.updateMatrixWorld(true)
+  if(q===casa){
+   const arcilla=g.getObjectByName('Cancha de la 59 · polvo de ladrillo')
+   assert.equal(arcilla.material.map.image.data.length,640*288*4)
+   assert.ok(arcilla.receiveShadow)
+   const [x,z]=q.ocultar[0]
+   for(const [u,v,a,b] of [[16.55,8.23,529,458],[-16.37,8.23,654,494],[-16.37,-6.08,631,539],[16.55,-6.08,493,486]]){
+    const X=x+u*Math.cos(.392)-v*Math.sin(.392)+1377.589
+    const Z=z+u*Math.sin(.392)+v*Math.cos(.392)+1299.17
+    const U=500+348.879*(Math.atan2(Z,X)-1.2991156)
+    const V=280.138+348.879*(117.7-arcilla.position.y)/Math.hypot(X,Z)
+    assert.ok(Math.hypot(U-a,V-b)<13,'plano de la terraza')
+   }
+  }
+  for(const t of q.perspectivas){
+   const [x,h,z]=t.ojo
+   const dir=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
+   const r=new T.Raycaster(new T.Vector3(x,cota(...t.origen)+h,z),dir,.1,120)
+   const hit=r.intersectObject(g,true)[0]
+   assert.ok(hit&&hit.distance>1,q.id+' '+t.vista)
+   if(q===casa)assert.ok(hit.point.y>cota(...q.ocultar[0])+5.9)
+  }
+ }
+ console.log('Cancha de Riomar y Alameda Campestre · 8 vistas y 6 carros')
 }

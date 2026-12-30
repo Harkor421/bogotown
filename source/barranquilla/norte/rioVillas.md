@@ -44,3 +44,13 @@ Se probaron las tres entradas de manera aislada con el terreno, las huellas orig
 | `riomar-casa-58-86` | 282 | 1080 |
 | `riomar-casa-59-84` | 152 | 1161 |
 | `riomar-forest-59` | 756 | 2769 |
+
+### La cubierta desde Duville
+
+La [panorámica de Urbatic Homes](https://urbatichomes.com/wp-content/uploads/2022/02/Duville-T1-Pano1-A.jpg) en la [galería de Duville](https://urbatichomes.com/property/duville-barranquilla/) muestra la cancha en primer plano. Se distinguen el pavimento rojizo con líneas claras, la malla del borde próximo, los dos tramos de muro del extremo opuesto, el escalón entre ellos y los paños oscuros debajo de la cancha. La [comparación de la manzana](rioDuville84.md) explica la orientación y la calibración de la imagen.
+
+En la toma de 1000 × 563 el muro exterior del lado de la calle empieza cerca de (521, 454) y se quiebra cerca de (596, 478). Los puntos de la planta a 5,9 m se proyectan en (526, 453) y (600, 474). El extremo del ala corta hacia el fondo del lote se ve cerca de (631, 539) y en el modelo cae en (628, 536). La placa de juego de 32,93 × 14,31 m queda sobre las dos alas. Sus cuatro esquinas se comprueban por separado en la prueba de conjuntos.
+
+El acabado se genera con grano, zonas barridas y dos franjas de desgaste. La foto no establece la composición del pavimento, las dimensiones reglamentarias, el estado actual de las líneas ni que la cancha siga en uso. La cara que mira a la cámara está parcialmente tapada por las copas de los árboles. Los huecos de esa cara, el reparto de la reja y la altura de 8,20 m hasta los postes son estimados. Se conserva la clasificación de detalle parcial.
+
+Abrir la [vista desde Duville](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-casa-59-84&vista=cancha) o el [detalle de la cubierta](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-casa-59-84&vista=cubierta). Las dos se dibujan con la cámara de perspectiva del juego. El ajuste cilíndrico corresponde al contraste de la foto.

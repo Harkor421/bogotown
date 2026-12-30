@@ -99,3 +99,10 @@ for(const id of ['villa-salon-108','riomar-sol-64b']){
 }
 assert.ok(admite({},'sinFrente'))
 assert.ok(!admite({modelo:'villa-latitud',ref:modelos['villa-latitud']},'sinFrente'))
+
+// Cada filtro de evidencia solo acepta el nivel seleccionado.
+const niveles=['frente','conjunto','detalle','interior','indirecta','sector','proyecto','planta']
+for(const nivel of niveles)for(const filtro of niveles){
+ assert.equal(admite({modelo:'prueba',ref:{nivel}},filtro),nivel===filtro)
+ assert.equal(admite({},filtro),false)
+}
