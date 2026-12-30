@@ -32,3 +32,18 @@ La prueba aislada con `tallerUrbano` produjo 371 instancias a media distancia y 
 ## Pendientes de verificación
 
 [Villa Marisol](../miramar/VILLA_MARISOL.md) ya cuenta con imágenes de la entrada y las galerías. Para [Park 100](https://aptologia.com/inmueble/800019006334) hay galerías asociadas a inmuebles en venta. Queda por verificar que incluyan vistas exteriores que permitan modelar las porterías y las viviendas. Otras búsquedas de Villa Santos arrojaron direcciones o apartamentos, sin una imagen exterior que se pudiera relacionar con seguridad con la planta correspondiente. Se conservaron sus modelos de base.
+
+## La piscina y la fachada del patio
+
+La [vista nocturna](https://q-xx.bstatic.com/xdata/images/hotel/max500/518914185.jpg?a=2195102&k=202962a393f4e8e7e2a61a77ee13d60e5785cd80f475abe726e89b26e5807168&o=) en la [galería de la carrera 49E #98A-52](https://hu.planetofhotels.com/kolumbia/barranquilla/acogedor-apartamento-en-exclusivo-barrio-de-barranquilla-buenavista-sv) identifica dos zonas de agua con un paso entre ellas, piso claro, dos barandas, una banda rojiza exterior y dos tumbonas. Se distinguen la pared curva, los ventanales corridos, antepechos claros y ocres y el remate alto de ladrillo. La foto no muestra la calle ni la terraza completa. La ubicación en el lado largo opuesto al acceso, su cota de 3,92 m y la continuidad de los vanos en los niveles superiores son estimaciones. Se interpreta el paso como una pasarela. No se confirma la profundidad ni la conexión de las dos zonas bajo el paso.
+
+La [vista alta](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=piscina) se ajustó sobre la toma 518914185, de 225 × 500 píxeles. A esa relación de aspecto, los 83,72 grados de campo vertical base suben a 90,32 con la corrección para móviles. La siguiente comparación usa los extremos idealizados del borde de mosaico en la malla de cerca.
+
+| Posición | Foto (x, y) | Modelo (x, y) |
+| --- | --- | --- |
+| Vaso corto, arranque izquierdo | 79, 467 | 79, 459 |
+| Vaso corto, borde junto al jardín | 139, 472 | 139, 479 |
+| Vaso largo, primer borde izquierdo | 102, 373 | 103, 371 |
+| Vaso largo, borde del fondo | 176, 284 | 174, 281 |
+
+Desde [el paso](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=puente) se ven los dos pasamanos de la escalera de piscina y las tumbonas. La [vista hacia la torre](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=ventanas) sigue la curva de la planta. Estas perspectivas sirven para examinar la reconstrucción. La posición de la cámara y los remates de la jardinera son aproximaciones. El relieve exterior no se ha cambiado. Se añadió el perímetro de colisión del podio y se conservaron las once plantas originales.

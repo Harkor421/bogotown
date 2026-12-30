@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-49e-32':1,'villa-49e-42':1,'villa-amplio-102':1,'villa-50-101c-35':1,'villa-101c-49e':1,'villa-49e-101c-20':1,'villa-102-logia':1,'villa-102-baja':1,'villa-102-junto-soho':1,'villa-103-tres':1,'villa-103-logia':1,
  'villa-linda-vista-2':1,'villa-escalonado-49c':1,'villa-comercio-96a-65':1,'villa-saliente-98':1,'villa-tajamares-99':1,
  'riomar-edificio-58':1,'riomar-ejecutivos-91':1,'riomar-lago-91':1,'riomar-esquina-90b-57':1,
  'villa-96a-teja-clara':1,
@@ -1862,4 +1863,40 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
  const t=red.norte.get(ids[3]).perspectivas.find(v=>v.vista==='posterior')
  toca(camara(t,9/16),0,0,ids[3])
  console.log('Carrera 50 · cinco predios en la vista de archivo y 19 vistas individuales')
+}
+
+{
+ const q=red.norte.get('villa-sunset-view')
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['patio','piscina','puente','ventanas'])
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-14,-5,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  for(const t of q.perspectivas){
+   const foto=t.vista==='piscina',a=foto?225/500:4/3
+   const cam=new T.PerspectiveCamera(t.campo+12*Math.max(0,1-a),a,.04,125)
+   const [x,y,z]=t.ojo
+   cam.position.set(x,cota(...t.origen)+y,z)
+   cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+   cam.updateMatrixWorld()
+   const puntos=foto?[[112.5,250],[95,446],[101,397],[131,320],[134,331],[186,435]]:[[112.5,250]]
+   for(const [u,v] of puntos){
+    const r=new T.Raycaster()
+    r.setFromCamera({x:u/112.5-1,y:1-v/250},cam)
+    const hit=r.intersectObject(g,true)[0]
+    assert.ok(hit?.distance>1.2,q.id+' · '+t.vista)
+    if(foto&&v===397&&detalle)assert.ok(hit.object.name.startsWith('Cristal'))
+    if(foto&&v>300&&v!==397||t.vista==='puente'){
+     assert.ok(red.solidosNorte(hit.point.x,hit.point.z,.02,0))
+     if(detalle){
+      assert.equal(hit.object.name,'Piso de galería')
+      assert.equal(hit.object.material.customProgramCacheKey(),'piscina-norte-1')
+      assert.ok(Math.abs(hit.point.y-(cota(...t.origen)+3.92))<.01)
+     }
+    }
+   }
+  }
+ }
+ console.log('Sunset View · dos vasos, cristal de la pasarela y bandas del patio')
 }

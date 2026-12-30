@@ -7,39 +7,76 @@ const punto=(u,v)=>[-2864.1+C*u+S*v,-1746-S*u+C*v]
 const base=()=>cota(...punto(85,0))
 const crema=0xead29a,cal=0xeeeae0,marfil=0xd9d3c4,hierro=0x393938,oscuro=0x24201f,sol=0xffe8a3
 const columnas=[0,10.7,21.45,32.2,41.9,51.6,61.3,71,80.7,90.4,100.1,109.8,119.5,128.5,137.5,146.5,155.5]
-const locales=['Alcaldía Local Riomar','','','','','','DAVIVIENDA','','','Claudia Chacón','Palatsi','Wairua','KASANA','Cosechas','','']
+const locales=['Alcaldía Local Riomar','','','','','','DAVIVIENDA','Yepes Porto','','Claudia Chacón','','KASANA','Cosechas','','','']
 const frente=i=>i<3?0:i<12?-3.12:1.23
-const tinta={'DAVIVIENDA':'#ca0915','Palatsi':'#523460','Wairua':'#16503d','Cosechas':'#669f29','Alcaldía Local Riomar':'#075235','Zamba':'#ff4522'}
+const tinta={'DAVIVIENDA':'#ca0915','Alcaldía Local Riomar':'#075235'}
 function pintar(g,id){
  g.textBaseline='middle';g.textAlign='center'
+ const panelOscuro=(texto,fondo,color,tipo='bold 85px Arial')=>{
+  g.fillStyle=fondo;g.fillRect(0,0,1024,128)
+  g.font=tipo;g.fillStyle=color;g.fillText(texto,512,68,940)
+ }
  if(id==='plaza'){
-  g.fillStyle='#34271f';g.shadowColor='#32200ca0';g.shadowBlur=4;g.shadowOffsetY=3
-  // Composición escalonada con inicial capitular y rombo calado.
-  g.save();g.translate(106,64);g.scale(1.62,1);g.rotate(Math.PI/4)
-  g.strokeStyle='#382a20';g.lineWidth=6;g.strokeRect(-28,-28,56,56)
+  // La P ocupa las dos líneas y el motivo repite el de los paneles.
+  g.save();g.translate(101,64);g.scale(1.78,1);g.rotate(.6545)
+  g.strokeStyle='#362a22';g.lineWidth=7;g.strokeRect(-29,-29,58,58)
+  g.lineWidth=4
   for(const x of [-11,11])for(const y of [-11,11]){
-   g.beginPath();g.arc(x,y,7.3,0,PI*2);g.stroke()
+   g.beginPath();g.arc(x,y,7.4,0,PI*2);g.stroke()
   }
   g.restore()
-  g.scale(2.14,1);g.font='bold 140px Georgia,serif';g.fillText('P',121,74)
-  g.font='800 40px Arial,sans-serif';g.fillText('L A Z A   D E L',297,30,243)
-  g.font='bold 86px Georgia,serif';g.fillText('ARQUE',297,89,301)
+  g.scale(2.14,1);g.shadowColor='#38230e85';g.shadowBlur=3;g.shadowOffsetY=2
+  g.fillStyle='#392e25';g.font='bold 137px Georgia,serif';g.fillText('P',123,71)
+  g.font='bold 42px Arial,sans-serif';g.fillText('L A Z A   D E L',295,29,250)
+  g.font='bold 87px Georgia,serif';g.fillText('ARQUE',301,87,310)
  }else if(id==='celosia'||id==='faroles'){
-  // El mismo motivo perforado se repite a escala más pequeña en los pilares.
-  const p=id==='faroles'
-  g.fillStyle=p?'#eac456':'#52514d';g.fillRect(0,0,1024,128)
-  const w=1024/(p?4:26),h=128/12
-  for(let y=0;y<12;y++)for(let i=0;i<1024/w;i++){
-   const u=w*(i+.5),v=(y+.5)*h
-   g.fillStyle=p?'#322b21':'#222221';g.fillRect(u-w*.47,v-h*.47,w*.94,h*.94)
-   g.fillStyle=p?'#ffeb80':(sin(i*15+y*7)>.23?'#88847d':'#65625d')
-   for(let a of [-1,1])for(let b of [-1,1]){
-    g.beginPath();g.ellipse(u+a*w*.206,v+b*h*.203,w*.152,h*.153,0,0,PI*2);g.fill()
+  const p=id==='faroles',nx=p?4:23,ny=p?12:10,w=1024/nx,h=128/ny
+  g.fillStyle=p?'#392c21':'#242322';g.fillRect(0,0,1024,128)
+  for(let y=0;y<ny;y++)for(let i=0;i<nx;i++){
+   const u=w*(i+.5),v=h*(y+.5)
+   g.fillStyle=p?'#ffdf85':sin(11.3*i+6.8*y)>.22?'#aaa69c':'#77736d'
+   g.fillRect(u-.456*w,v-.45*h,w*.912,h*.9)
+   g.fillStyle=p?'#46311d':'#37332f'
+   for(const a of [-1,1])for(const b of [-1,1]){
+    g.fillRect(u+a*w*.23-.144*w,v+b*h*.23-.134*h,.288*w,.268*h)
+    g.beginPath();g.ellipse(u+a*w*.166,v+b*h*.166,w*.137,h*.137,0,0,PI*2);g.fill()
    }
   }
- }else if(id==='GYM'){
-  g.fillStyle='#fffbed';g.font='bold 50px Arial';g.fillText('SPINNING',328,39);g.fillText('C E N T E R',328,92)
-  g.fillStyle='#ffc228';g.font='900 112px Arial';g.fillText('GYM',710,70)
+ }else if(id==='Zamba'){
+  g.save();g.translate(512,1);g.scale(3.03,1)
+  g.font='900 89px Arial,sans-serif'
+  g.strokeStyle='#d32338';g.lineWidth=4;g.shadowColor='#b62929';g.shadowBlur=9
+  g.strokeText('Zamba',0,53,298)
+  g.fillStyle='#fff2aa';g.fillText('Zamba',0,53,298)
+  g.restore()
+  g.font='900 21px Arial,sans-serif';g.fillStyle='#181627'
+  g.scale(3.32,1);g.fillText('CASINO APUESTAS ONLINE',154,106,298)
+ }else if(id==='Yepes Porto'){
+  g.fillStyle='#efeee9';g.fillRect(0,0,1024,128)
+  for(let j=0;j<5;j++){
+   const a=j*PI*.4
+   g.fillStyle=['#02517c','#64bdd3','#9cbd3f','#e8ac40','#93659b'][j]
+   g.beginPath();g.ellipse(119+44*cos(a),64+27*sin(a),27,14,a*.32,0,PI*2);g.fill()
+  }
+  g.scale(1.62,1);g.font='italic 900 92px Georgia,serif'
+  g.fillStyle='#1c405f';g.fillText(id,357,70,455)
+  g.fillStyle='#135893';g.fillText(id,355,66,455)
+ }else if(id==='Claudia Chacón'){
+  panelOscuro(id,'#171e26','#f7f2e9','66px Arial,sans-serif')
+  g.strokeStyle='#f7f2e9';g.lineWidth=6;g.beginPath();g.arc(178,64,38,.2,PI*1.8);g.stroke()
+ }else if(id==='Palatsi')panelOscuro(id,'#47314e','#eee1ed','italic 81px Georgia,serif')
+ else if(id==='Wairua')panelOscuro(id,'#164331','#faf4ed','75px Georgia,serif')
+ else if(id==='Cosechas')panelOscuro(id,'#7cac49','#f5f2eb','italic bold 83px Arial')
+ else if(id==='GYM'){
+  g.fillStyle='#fffbed';g.font='bold 50px Arial';g.fillText('SPINNING',358,39);g.fillText('C E N T E R',358,92)
+  g.fillStyle='#ffc228';g.font='900 112px Arial';g.fillText('GYM',742,70)
+  for(const s of [-1,1]){
+   g.save();g.translate(120,64+s*28);g.rotate(-.48)
+   g.fillStyle=s===1?'#fbc32f':'#f6f4ed'
+   g.fillRect(-62,-7,124,14)
+   for(const a of [-1,1])g.fillRect(44*a-10,-19,20,38)
+   g.restore()
+  }
  }else if(id==='Playground'){
   g.font='bold 100px Arial'
   for(const [i,c] of [...id].entries()){
@@ -87,9 +124,17 @@ function camara(u,v,U,V){
  const [x,z]=punto(u,v),[X,Z]=punto(U,V)
  return {x,z,a:atan2(X-x,z-Z)}
 }
+function toma(vista,nombre,u,v,h,rumbo,inclinacion,campo){
+ const [x,z]=punto(u,v)
+ return {vista,nombre,origen:punto(85,0),ojo:[x,h,z],rumbo:rumbo-A,inclinacion,campo}
+}
 export const plazaParque=[
  {id:'plaza-del-parque',n:'Plaza del Parque',dir:'Calle 99 #53-40 · Frente a Mallplaza',alias:'Centro comercial Plaza del Parque Buenavista',...camara(96.1,32.8,84,-3),elevacion:-.114,
-  radio:185,ocultar:[[-2895.5,-1683.9]],solidos:zonas.map(p=>new Float32Array(p.flatMap(q=>punto(...q)))),alto:13.4,dibujar:plaza},
+  radio:185,ocultar:[[-2895.5,-1683.9]],solidos:zonas.map(p=>new Float32Array(p.flatMap(q=>punto(...q)))),alto:13.4,dibujar:plaza,
+  perspectivas:[
+   toma('entrada','Rótulos sobre la escalinata',90.242,20.984,1.85,-.190767,-.341973,36.363),
+   toma('pasillo','Óptica y casetones',87.29,-2.475,2.567,-.84379,-.239,66)
+  ]},
  {id:'plaza-galeria',n:'Plaza del Parque · Galería',dir:'Plazoleta interior · Calle 99 #53-40',...camara(86,-26.1,52,-24.6),elevacion:-.063}
 ]
 // Luz difusa, juntas, sombras de apoyo y reflejos de columnas horneados
@@ -183,7 +228,10 @@ function plaza(d){
    if(detalle)for(const y of [1.05,3,4.9,6.6,8.55])B(u,y,z+.535,.37,.019,.013,0x9e9d90)
   }
   if(!detalle)continue
-  P(x,8.229,z+.246,w-.65,4.27,'celosia')
+  if(i===8){
+   B(x,10.17,z+.217,w-.46,.445,.051,marfil)
+   P(x,8.065,z+.246,w-.65,3.75,'celosia')
+  }else P(x,8.229,z+.246,w-.65,4.27,'celosia')
   B(x,13.28,z+2.172,w,.022,.04,0xbea572)
   B(x,10.65,z+2.172,w,.022,.04,0xceb582)
   for(let j=-1;j<=1;j++){
@@ -202,7 +250,23 @@ function plaza(d){
   }
   for(const y of [1,2.131,4.72])B(x,y,z+.088,w-.68,.071,.087,hierro)
   for(let k=0;k<3;k++)B(x,2.29+.061*k,z+.171,w-.72,.028,.02,0xd8d4ca)
-  if(locales[i])P(x,5.317,z+.244,w*.915,1.005,locales[i])
+  // La óptica va sobre la mitad derecha. Palatsi y Wairua comparten otro vano.
+  if(i===10){
+   P(x-w*.228,5.317,z+.244,w*.451,1.005,'Palatsi')
+   P(x+w*.228,5.317,z+.244,w*.451,1.005,'Wairua')
+  }else if(locales[i]){
+   const medio=i===7||i===11||i===12
+   P(x+(medio?w*.211*(i===12?-1:1):0),5.317,z+.244,w*(medio?.473:.915),1.005,locales[i])
+  }
+  for(let k=0;k<6;k++){
+   const u=x+(k-2.5)*(w-.79)/6
+   d.cristalClaro(u,y0+3.416,z+.072,(w-.79)/6-.098,2.48,.026,0x74838b)
+  }
+  if(i>=6&&i<=9)for(const signo of [-1,1]){
+   const m=x+signo*(w/2-.212)
+   B(m,3.727,z+.592,.164,.399,.132,hierro)
+   B(m,3.521,z+.59,.129,.035,.097,sol)
+  }
   if(i===6){
    for(let j=0;j<22;j++){
     const m=(j+.5)/22
@@ -222,10 +286,10 @@ function plaza(d){
   B(x,5.62,(z-3.12)/2,.446,10.01,z+3.47,cal)
   B(x,11.94,(z-3.12)/2,1.036,3.11,z+4,crema)
  }
- P(85.55,11.98,-.895,12.56,2.91,'plaza')
+ P(85.55,12.166,-.895,11.443,2.61,'plaza')
  P(75.86,8.18,-2.761,8.85,1.76,'GYM')
  P(95.28,8.17,-2.761,8.97,2.22,'Playground')
- P(66.1,8.18,-2.76,8.7,2.39,'Zamba')
+ P(85.55,7.831,-2.759,7.658,3.158,'Zamba')
  for(let i=0;i<7;i++){
   const y=.91-i*.13,z=.232+i*.464
   B(85.55,y-.244,z,11.3,.488,.464,0xc7bda9)
@@ -253,7 +317,31 @@ function plaza(d){
   B(u,3.15,-9.49,.26,4.59,12.98,0x455359)
   for(let j=0;j<9;j++)B(u-s*.15,3.11,-3.69-j*1.48,.127,4.42,.062,0x1d1e20)
   B(u-s*.094,4.79,-9.49,.19,.87,13,0xf4ebde)
-  for(let i=0;i<6;i++)B(85.55+s*2.62,5.213,-3.8-2.09*i,.259,.081,.259,0xffebbf)
+  // Vidrio interior en ocho paños y canto del rótulo sobre las vitrinas.
+  for(let j=0;j<8;j++)d.cristalClaro(u-s*.142,y0+2.693,-4.43-j*1.48,1.367,3.211,.02,0x758991,PI/2)
+  B(u-s*.117,4.388,-9.49,.064,.045,12.802,hierro)
+  for(const z of [-3.86,-10.955]){
+   B(u-s*.181,4.791,z,.045,.806,.093,hierro)
+   for(const dy of [2.784,2.976])B(u-s*.18,dy,z,.071,.099,.118,0xd1c6b5)
+  }
+  // Casetones. Las vigas quedan sobre los dinteles de las tiendas.
+  for(let j=0;j<5;j++){
+   const z=-4.472-j*2.448
+   d.cieloRaso(85.55+s*1.535,y0+5.224,z,2.683,.057,1.97,0xb79779)
+   for(const m of [-1,1])B(85.55+s*1.535,5.094,z+.967*m,2.725,.19,.064,0x694c38)
+   for(const m of [-1,1])B(85.55+s*1.535+1.328*m,5.094,z,.063,.19,1.939,0x77543a)
+   d.cieloRaso(85.55+s*3.608,y0+5.086,z,1.429,.317,2.45,0xf2ebdb)
+   B(85.55+s*3.539,4.91,z,.161,.039,.162,sol)
+  }
+ }
+ d.cieloRaso(85.55,y0+5.086,-9.38,.344,.317,12.235,cal)
+ for(let j=0;j<6;j++)d.cieloRaso(85.55,y0+5.086,-3.248-2.448*j,5.81,.317,.454,0xf5efdf)
+ // La óptica ocupa también el primer tramo del pasillo a la izquierda.
+ P(81.188,4.788,-7.35,6.688,.764,'Yepes Porto',PI/2)
+ for(const z of [-4.31,-5.86,-7.41,-8.96,-10.51]){
+  B(81.158,2.432,z,.058,2.9,.053,oscuro)
+  for(const y of [1.36,1.828,2.296,2.764])
+   B(81.174,y,z-.005,.087,.041,1.364,0xd2c4aa)
  }
  for(let i=0;i<13;i++)B(85.55,.917,-.52-i*1.226,9.65,.014,.164,0x978f7b)
  // Puentes, mesas y pilares luminosos de la plazoleta.
