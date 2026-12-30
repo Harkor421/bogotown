@@ -1,6 +1,6 @@
 # Santoral y Villa Castelo en la carrera 50
 
-La portería de Santoral se documenta con fotos de calle. Una vista aérea de GHL Collection muestra parcialmente dos hileras interiores, el jardín de Castelo y la piscina de Santoral. Las piezas sin foto propia mantienen la referencia de zona.
+La portería de Santoral se documenta con fotos de calle. Una vista aérea de GHL Collection muestra parcialmente dos hileras interiores, el jardín de Castelo y la piscina de Santoral. Las fotografías de obra de Castellana 51 permiten ver las cubiertas desde el otro lado y distinguir las dos zonas de baño. Las piezas sin foto propia mantienen la referencia de zona.
 
 ## Ubicación y plantas
 
@@ -25,10 +25,33 @@ Se contrastó la perspectiva con los testeros de las casas que dan a la 50, los 
 | --- | --- | --- |
 | Santoral, 675053652, 675053653, 675053654, 675053655, 675053656 y 675053657 | La trasera de seis casas se distingue entre x ≈ 67 y 390. Hay ventanas rectangulares en una banda de estuco claro bajo cubiertas de teja, separadas por juntas claras. | Las ventanas de planta alta y las cubiertas se ajustan a la vista. La planta baja queda oculta. El lado de ingreso conserva la interpretación de la vivienda anunciada. |
 | Villa Castelo, 624138783, 676311641, 676311640, 676311639, 676311638, 676311637 y parte de 676311636 | En la hilera contigua se distinguen miradores altos de arco con acentos turquesa hacia x ≈ 238, 294 y 431. Se intercalan ventanas rectangulares, salientes blancos, faldones y aleros cortos sobre el jardín central. | Los miradores se sitúan en las posiciones tercera, cuarta y séptima de la fila. La correspondencia por casa se estima por orden y ancho. La torre tapa una parte de la séptima. Portones, divisiones finas, ventanas inferiores y puertas son interpretaciones. |
-| Santoral, 624138769 | Hacia (267, 367) se ve el agua azul con borde claro junto a árboles y una construcción baja. | Se conservan los seis vértices del juego y se añaden bordillo, pavimento y reflejo sobre ese mismo vaso. La pequeña mancha azul adyacente no se identifica con suficiente precisión para añadir otra piscina. |
+| Santoral, 624138769 | Hacia (267, 367) se ve el agua azul con borde claro junto a árboles y una construcción baja. | Se conservan los seis vértices del juego y se añaden bordillo, pavimento y reflejo sobre ese mismo vaso. Esta foto por sí sola deja sin resolver la mancha azul adyacente. Se contrasta más abajo con las vistas de obra. |
 | Villa Castelo, jardín central | Hay vegetación entre las dos filas de casas. | La mediana se interrumpe en el primer paso entre las vías interiores. Las especies y alturas de los árboles se estiman. |
 
 En Castelo la pared se retranquea entre 0,59 y 1,95 m bajo la proyección de cubierta para dejar libres los carriles interiores. Se mantienen los puntos de sustitución y las colisiones originales. El volumen del resto de las hileras se conserva hasta disponer de vistas que permitan distinguir las casas. Las fotos sirven de referencia externa y no se incorporan a las texturas. Datos de planta © colaboradores de OpenStreetMap, ODbL.
+
+## Vista opuesta desde Castellana 51
+
+En la [galería de obra de Constructora Bolívar](https://www.constructorabolivar.com/avance-de-obra/barranquilla/castellana-51), las fotografías de [mayo](https://cbolivarstoragedev.blob.core.windows.net/fileslive-2023-20-11/imagenes/proyectos/avance-obra/avance-de-obra-mayo-castellan-51-3.webp), [agosto](https://cbolivarstorageprod.blob.core.windows.net/files-v2/2026-09/CASTELLANA%204.webp) y [octubre](https://cbolivarstorageprod.blob.core.windows.net/files-v2/2026-11/CASTELLANA%204.webp) muestran casas ya construidas. En primer plano está la obra nueva, en la [51B con la Circunvalar](https://inmobiliariotu360.bancolombia.com/proyecto-de-vivienda-castellana-51/p). Del otro lado de la calzada se reconocen la torre del hotel de la 107, las hileras de teja, las dos zonas de agua y el remate en ángulo de la cuadra. El nombre de la obra no identifica los conjuntos. Los predios de la carrera 52 en Buenavista, incluido Vizcaya, quedan fuera de esta vista.
+
+Se ajustó una cámara aproximada en la toma de mayo a 1.000 × 667, comparando los extremos de las hileras, las esquinas de las cubiertas y el centro de los dos vasos que ya figuran en el mapa. El punto de vista estimado es −4158,62 / −1852,20 a cota 148,08 m. El rumbo es 2,771 rad, con inclinación descendente de 0,679 rad y focal de 739 píxeles. Hay desviaciones de varios píxeles entre viviendas contiguas. Las coordenadas de imagen se cuentan desde la esquina superior izquierda.
+
+| Sector | En la foto de mayo | Proyección del modelo y alcance |
+| --- | --- | --- |
+| Santoral, vaso 624138769 | Centro hacia (816, 145). Se ve una franja clara entre este vaso y otro más pequeño. | Centro en (810, 149). Se conserva el contorno original de seis lados. |
+| Santoral, vaso redondo | Mancha azul con contorno claro cerca de (798, 133), separada del agua mayor. | Centro en (794, 138). Se estima un radio de 2,09 m y centro local −4165,21 / −1611,20. La forma exacta y el uso del vaso pequeño siguen sin confirmar. Ambos comparten andén y material de agua. |
+| Villa Castelo, [624138788](https://www.openstreetmap.org/way/624138788) | Agua turquesa detrás de tres palmas hacia (474, 128), entre las casas y la 51B. | Centro en (476, 138). Se respeta la planta de cinco vértices registrada en `suelos.bin`. El pavimento, los peldaños de acero y las alturas de la vegetación se estiman. La piscina privada del anuncio de una casa sigue sin localizar. |
+| Villa Castelo, primera hilera junto al hotel | Entre x ≈ 461 y 679 se distinguen cubiertas unidas, paños blancos altos y marcos de las ventanas. | Se ajustan la cumbrera, el revestimiento claro, los huecos y el alero de 676311798, 676311799 y 676311624 a 676311634. Los primeros pisos y patios se ven parcialmente ocultos. |
+
+Las placas oscuras sobre la teja tienen bordes rectos y divisiones regulares. Se interpretan como paneles solares en once faldones. En el modelo se asignan a las siguientes huellas según el orden de las casas, el tramo en planta y los cambios de dirección.
+
+| Grupo | Huellas usadas para sostener los paneles |
+| --- | --- |
+| Castelo, primera hilera | 676311633, 676311632, 676311631, 676311630, 676311627, 676311625 y 676311624 |
+| Castelo, hilera contigua | 676311636 y 676311641 |
+| Santoral, lado de la 51B | 676312376 y 676312373 |
+
+La atribución de una placa a un número de casa, el número de celdas y las dimensiones de cada módulo son aproximaciones. Los paneles se agrupan por celda del mapa y se inclinan con el faldón bajo ellos. Se mantiene el conteo de casas documentadas. Ver una cubierta no confirma la fachada individual.
 
 ## Fotografías identificadas dentro de los conjuntos
 
@@ -58,10 +81,13 @@ La ficha 675053156 agrupa la evidencia de la entrada. Los dos ejes de acceso est
 
 En la prueba JavaScript cada uno de los 70 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
 
-La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral, 491 y 1312 para Castelo. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
+La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral, 543 y 1391 para Castelo. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
+
+La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las tres superficies de agua en dos planos de textura, la posición de las cámaras y el ajuste de los 384 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
 
 ## Recorrido para comparar
 
-- Desde Santoral, «Piscina y jardines» muestra el vaso sobre el contorno del mapa y «Las dos hileras» permite comparar la sucesión de cubiertas con la toma de GHL.
+- Desde Santoral, «Piscina y jardines» muestra el vaso cartografiado y el pequeño, al otro lado del andén y «Las dos hileras» permite comparar la sucesión de cubiertas con la toma de GHL.
+- En Villa Castelo, `?idioma=es&lugar=villa-castelo&vista=patio` muestra la piscina común. Con `vista=tejados` se ven los paneles al otro lado del jardín.
 - Desde Villa Castelo, «Miradores de arco» acerca la cámara a los marcos turquesa. Se estimaron los accesos de las casas, ocultos en la panorámica.
 - La revisión mostró que las dos torres hoteleras usaban los ocho metros de la base del mapa en la lejanía. Se registran 43,59 m del cuerpo de GHL Collection y 42,48 m del de GHL Hotel. El remate de cada hotel tiene más altura. Son medidas de los modelos cercanos, con el número de franjas del horizonte ajustado a la proporción del edificio.

@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-alto-prado':1,'riomar-alto-prado-interior':1,'riomar-malbec':1,'riomar-lalique':1,'riomar-diplomat':1,'riomar-portal-santillana':1,'riomar-ladrillo-84-58':1,'villa-cassandra':1,'villa-palma-caoba':1,'villa-marsellesa':1,
  'riomar-playa-blanca':1,'riomar-turin':1,'riomar-gris-84':1,'riomar-cubierta-39':1,'riomar-ala-61':1,'riomar-patio-42':1,'riomar-terraza-115':1,'riomar-palmas-133':1,'riomar-patios-178':1,
  'villa-park-curva':1,'villa-mauray-ladrillo':1,'villa-mauray-cubierta':1,'villa-altos-galeria':1,
  'villa-axis':2,'riomar-milan-87':1,'riomar-esquina-87':1,

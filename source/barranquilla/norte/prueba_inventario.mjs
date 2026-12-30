@@ -103,6 +103,13 @@ else writeFileSync(process.argv[2],JSON.stringify(casas))
 
 // Comparar la modulación de calle con el recuento exportado.
 for(const [id,pisos] of Object.entries({
+ "riomar-malbec": 21,
+ "riomar-lalique": 22,
+ "riomar-diplomat": 11,
+ "riomar-portal-santillana": 8,
+ "riomar-ladrillo-84-58": 12,
+ "villa-cassandra": 5,
+ "villa-marsellesa": 2,
  "riomar-valle-real": 5,
  "riomar-bariloche": 5,
  "riomar-gaia-58": 12,

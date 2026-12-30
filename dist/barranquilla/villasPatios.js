@@ -1,3 +1,4 @@
+import {cota} from './terreno.js'
 // Villa Santos. El trazado y las alturas varían de una fila a otra.
 // Referencias fotográficas de la zona y límites en villasPatios.md.
 // [x,z,rumbo del frente,ancho,fondo,pisos,identificador de la pieza].
@@ -411,19 +412,126 @@ function jardinCastelo(d){
  }
 }
 
+// El vaso común de Castelo es la planta 624138788 en suelos.bin.
+// La piscina privada que aparece en una ficha de vivienda no se sitúa.
+function piscinaCastelo(d){
+ if(!d.detalle)return
+ const b=base(d,-4070.7,-1647.35,-.454)
+ b(0,-.036,0,12,.374,9.4,0xcbbb9f)
+ d.losa(0,.157,0,11.98,9.38,(g,W,H)=>{
+  g.scale(W/11.98,H/9.38);g.translate(5.99,4.69)
+  g.fillStyle='#ebdfcc';g.fillRect(-6,-4.7,12,9.4)
+  g.beginPath()
+  for(let i=-9;i<=9;i++){
+   g.moveTo(.637*i,-4.7);g.lineTo(.637*i,4.7)
+   g.moveTo(-6,.637*i);g.lineTo(6,.637*i)
+  }
+  g.lineWidth=.019;g.strokeStyle='#cdbca8';g.stroke()
+  g.beginPath()
+  g.moveTo(-4.127,3.628);g.lineTo(-4.069,-2.410);g.lineTo(4.607,-2.415)
+  g.lineTo(4.176,.577);g.lineTo(2.541,3.155);g.closePath()
+  g.lineJoin='round';g.lineWidth=.744;g.strokeStyle='#fff6e5';g.stroke()
+  g.lineWidth=.126;g.strokeStyle='#56b9cd';g.stroke()
+  const grad=g.createLinearGradient(1,-2,-2,3)
+  grad.addColorStop(0,'#1396b5');grad.addColorStop(.57,'#48bdd1');grad.addColorStop(1,'#188dab')
+  g.fillStyle=grad;g.fill()
+ },true)
+ for(const [u,v,h] of [[-4.38,-5.116,6.48],[-1.117,-5.147,7.05],[2.856,-5.07,6.19]]){
+  d.arbol(u,v,h,'palma')
+  for(const s of [-1,1])d.mata(u+s*.456,.013,v,.996,h+s,0x516f39)
+ }
+ for(const u of [-3.535,-2.933]){
+  d.viga(u,.032,-2.827,u,.857,-2.827,.031,metal)
+  d.viga(u,.857,-2.827,u,.913,-2.349,.031,metal)
+  d.viga(u,.913,-2.349,u,.128,-2.198,.031,metal)
+ }
+ b(0,.247,-5.717,12.418,.791,.323,crema)
+}
+
+// En la foto tomada durante la construcción de Castellana 51 se
+// distinguen trece cubiertas de teja sobre muros blancos frente al patio.
+const filaHotel=new Set([676311798,676311799,676311624,676311625,676311626,676311627,
+ 676311628,676311629,676311630,676311631,676311632,676311633,676311634])
+// Centro local sobre el faldón, ancho, profundidad, columnas y filas.
+// La posición se aproxima por tramos de la hilera, no por dirección postal.
+const paneles=new Map([
+ [676311633,[.11,2.716,3.77,4.08,4,2]],
+ [676311632,[.42,2.612,4.44,3.92,4,2]],
+ [676311631,[.02,2.673,4.54,4.06,4,2]],
+ [676311630,[-.35,2.717,4.21,4.06,4,2]],
+ [676311627,[-.14,2.874,4.18,3.71,4,2]],
+ [676311625,[-.33,2.703,4.51,3.59,4,2]],
+ [676311624,[.26,2.632,4.24,3.54,4,2]],
+ [676311636,[-.88,3.162,6.91,4.857,6,3]],
+ [676311641,[-.47,2.836,4.57,4.08,4,2]],
+ [676312373,[-.067,-2.256,6.693,2.414,6,1]],
+ [676312376,[.295,2.464,4.765,3.481,4,2]]
+])
+
+function mallaPaneles(T,grupos){
+ // Una textura de módulo solar y una malla por conjunto y celda.
+ const W=64,H=96,pixeles=new Uint8Array(W*H*4)
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const marco=x<2||x>=W-2||y<2||y>=H-2
+  const luz=(y%12===0||x%11===0?19:0)+Math.floor(13*y/H)
+  pixeles.set(marco?[142,151,157,255]:[26+luz,39+luz,63+luz,255],(y*W+x)*4)
+ }
+ const map=new T.DataTexture(pixeles,W,H,T.RGBAFormat)
+ map.colorSpace=T.SRGBColorSpace;map.generateMipmaps=true;map.anisotropy=4
+ map.magFilter=T.LinearFilter;map.minFilter=T.LinearMipmapLinearFilter;map.needsUpdate=true
+ const xyz=[],uv=[],idx=[]
+ for(const {x,y,z,a,l,h,id} of grupos){
+  const [u,v,b,f,n,m]=paneles.get(id)
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+   const inicio=xyz.length/3
+   for(const [s,t] of [[0,0],[0,1],[1,1],[1,0]]){
+    const X=u+b*((i+s)/n-.5),Z=v+f*((j+t)/m-.5)
+    xyz.push(x+cos(a)*X+Math.sin(a)*Z,y+h*(1-2*Math.abs(Z)/l)+.076,z-Math.sin(a)*X+cos(a)*Z)
+    uv.push(s,t)
+   }
+   idx.push(inicio,inicio+1,inicio+2,inicio,inicio+2,inicio+3)
+  }
+ }
+ const geometria=new T.BufferGeometry()
+ geometria.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ geometria.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ geometria.setIndex(idx);geometria.computeVertexNormals()
+ return {geometria,map}
+}
+
+function dibujarPaneles(d,techos){
+ d.orientar()
+ const grupos=new Map()
+ for(const t of techos){
+  const clave=Math.floor(t.x/256)*1000+Math.floor(t.z/256)
+  if(!grupos.has(clave))grupos.set(clave,[])
+  grupos.get(clave).push(t)
+ }
+ for(const g of grupos.values()){
+  // Anclaje al centro de la primera casa. El relieve de las demás
+  // se fija al de su tejado, independientemente de la cámara.
+  const {x,z}=g[0]
+  d.orientar(x,z)
+  d.superficie(0,0,0,'Villa Santos · paneles solares',T=>mallaPaneles(T,g.map(p=>({
+   ...p,x:p.x-x,z:p.z-z,y:cota(p.x,p.z)-cota(x,z)+p.y
+  }))))
+ }
+ d.orientar()
+}
+
 function piscinaSantoral(d){
  if(!d.detalle)return
  // Los seis vértices coinciden con la silueta de suelos.bin 624138769.
  // La losa se dibuja sobre el mismo vaso y solo a corta distancia.
  const b=base(d,-4170.65,-1617.65,-.459)
- b(0,-.048,.243,14.839,.388,9.827,0xd8c9b3)
- d.losa(0,.152,.243,14.82,9.81,(g,W,H)=>{
-  g.scale(W/14.82,H/9.81);g.translate(7.41,4.662)
-  g.fillStyle='#e3d7c6';g.fillRect(-7.41,-4.662,14.82,9.81)
+ b(1.545,-.048,.694,17.928,.388,10.732,0xd8c9b3)
+ d.losa(1.545,.152,.694,17.91,10.712,(g,W,H)=>{
+  g.scale(W/17.91,H/10.712);g.translate(7.41,4.662)
+  g.fillStyle='#e3d7c6';g.fillRect(-7.41,-4.662,17.91,10.712)
   g.strokeStyle='#cdbaa7';g.lineWidth=.013
-  for(let i=-12;i<=12;i++){
-   g.beginPath();g.moveTo(.625*i,-4.67);g.lineTo(.625*i,5.17);g.stroke()
-   g.beginPath();g.moveTo(-7.42,.625*i);g.lineTo(7.42,.625*i);g.stroke()
+  for(let i=-12;i<=17;i++){
+   g.beginPath();g.moveTo(.625*i,-4.67);g.lineTo(.625*i,6.06);g.stroke()
+   g.beginPath();g.moveTo(-7.42,.625*i);g.lineTo(10.51,.625*i);g.stroke()
   }
   g.beginPath()
   const p=[[6.24,.32],[4.64,-3.13],[-.15,-1.99],[-3.99,-2.55],[-5.57,1.25],[.94,4.05]]
@@ -434,10 +542,16 @@ function piscinaSantoral(d){
   g.closePath();g.lineJoin='round'
   g.strokeStyle='#faf6e9';g.lineWidth=.847;g.stroke()
   g.strokeStyle='#82ccde';g.lineWidth=.184;g.stroke()
-  g.clip()
+  g.save();g.clip()
   const agua=g.createLinearGradient(-4.4,-2,3.24,3.57)
   agua.addColorStop(0,'#187dbe');agua.addColorStop(.49,'#28adc9');agua.addColorStop(1,'#216fa7')
   g.fillStyle=agua;g.fillRect(-7,-4.21,14,9)
+  g.restore()
+  // El vaso redondo se distingue al otro lado de la pasarela clara.
+  g.beginPath();g.arc(7.733,3.372,2.094,0,2*PI);g.closePath()
+  g.lineWidth=.747;g.strokeStyle='#faf6e9';g.stroke()
+  g.fillStyle='#3496bc';g.fill()
+  g.lineWidth=.128;g.strokeStyle='#6ac5d6';g.stroke()
  },true)
  for(const [x,z,h] of [[-8.341,-2.646,6.72],[-7.89,2.869,5.39],[3.068,-5.701,6.12]]){
   d.arbol(x,z,h,'palma')
@@ -445,9 +559,9 @@ function piscinaSantoral(d){
  }
 }
 
-function casa(d,[x,z,a,w,f,p,id],s){
+function casa(d,[x,z,a,w,f,p,id],s,techos){
  const i=s?vistaPatio.indexOf(id):vistaFrente.indexOf(id)
- const arco=!s&&i>=0
+ const arco=!s&&i>=0,hotel=filaHotel.has(id)
  if(arco){
   // Retraer la pared respecto a la huella de cubierta para que los
   // salientes no invadan la calzada interior ni el paso transversal.
@@ -465,9 +579,12 @@ function casa(d,[x,z,a,w,f,p,id],s){
  b(0,alto*.5-1,0,w,alto+2,f,t)
  if(i>=0)dosAguas(d,b,w,f,i,s)
  else{
-  d.tejado(0,alto+.158,0,w+.683,p===1?1.438:1.011,f+.79,faldon)
+  const dos=hotel||paneles.has(id)
+  d.tejado(0,alto+.158,0,w+(dos?0.126:0.683),p===1?1.438:1.011,f+.79,hotel?0xc26848:faldon,dos)
   b(0,alto+.051,0,w+.58,.241,f+.674)
  }
+ if(d.detalle&&paneles.has(id))techos.push({x,z,a,id,
+  y:arco?6.121:alto+.158,l:f+(arco?0.733:0.79),h:arco?1.877:1.011})
  if(p===1){
   // Volumen bajo junto al ramal trasero.
   for(const j of [-1,0,1]){
@@ -503,6 +620,13 @@ function casa(d,[x,z,a,w,f,p,id],s){
   }
   // Dintel, zócalo de balcón y pórtico. Los elementos finos solo se
   // generan para las celdas próximas al jugador.
+  if(hotel){
+   b(0,alto-.113,v+.094,w-.053,.229,.345,cal)
+   b(0,6.109,v+.087,w-.047,.286,.242,cal)
+   b(aparca,7.377,v+.149,w*.465,2.048,.148,marfil)
+   b(aparca,7.342,v+.248,w*.331,1.527,.082,0x576569)
+   if(d.detalle)b(aparca,7.342,v+.304,.065,1.542,.078,cal)
+  }
   b(aparca,alero,v+.486,w*.565,.281,1.156)
  }
  if(calle){
@@ -579,24 +703,29 @@ function destino(s){
   dir:s?'Carrera 50 #107-110':'Carrera 50 #107-40',
   residenciaPropia:s?666393505:1159069170,
   x:s?-4172.06:-4126.71,z:s?-1545.75:-1524.27,a:s?.841:.768,
-  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50 · seis traseras y piscina en vista aérea':'Arcos y cubiertas en vista aérea · portería estimada',
+  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50 · seis traseras, paneles y piscinas en vista aérea':'Arcos, paneles y piscina común en vista aérea · portería estimada',
   fuente:s?'https://www.waze.com/es-419/live-map/directions/villas-de-santoral-carrera-50-107-110-barranquilla?to=place.w.186908782.1868825677.12318533':
    'https://co.linkedin.com/company/ghl-collection-hotel-barranquilla',
   perspectivas:s?[
    {vista:'piscina',nombre:'Piscina y jardines',origen:[-4170.65,-1617.65],
-    ojo:[-4159.9,12.43,-1609.8],rumbo:-.925,inclinacion:.653,campo:57},
+    ojo:[-4159.9,12.43,-1609.8],rumbo:-.925,inclinacion:.864,campo:61,encuadre:.455},
    {vista:'cubiertas',nombre:'Las dos hileras',origen:[-4140,-1576.9],
     ojo:[-4061.5,31.38,-1545.7],rumbo:-1.07,inclinacion:.393,campo:49}
   ]:[
    {vista:'arcos',nombre:'Miradores de arco',origen:[-4118.1,-1580.1],
-    ojo:[-4101.4,4.693,-1571.3],rumbo:-1.036,inclinacion:.054,campo:65}
+    ojo:[-4101.4,4.693,-1571.3],rumbo:-1.036,inclinacion:.054,campo:65},
+   {vista:'patio',nombre:'Piscina y palmas',origen:[-4070.7,-1647.35],
+    ojo:[-4084,14.91,-1635],rumbo:.822,inclinacion:.681,campo:53,encuadre:.451},
+   {vista:'tejados',nombre:'Tejados de la 51B',origen:[-4087.9,-1575.5],
+    ojo:[-4123.5,32.91,-1612.65],rumbo:2.373,inclinacion:.463,campo:48,encuadre:.603}
   ],
   ocultar:piezas.map(([x,z])=>[x,z]),
   dibujar(d){
    if(s){portadaSantoral(d);piscinaSantoral(d)}
-   else{entradaCastelo(d);jardinCastelo(d)}
-   for(const p of piezas)casa(d,p,s)
-   d.orientar()
+   else{entradaCastelo(d);jardinCastelo(d);piscinaCastelo(d)}
+   const techos=[]
+   for(const p of piezas)casa(d,p,s,techos)
+   dibujarPaneles(d,techos)
   }
  }
 }

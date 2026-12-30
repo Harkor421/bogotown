@@ -16,7 +16,7 @@ const vaso=[[11.07,7.02],[16.71,10.48],[24.14,-2.19],[18.5,-5.65],
 const solido=Float32Array.from(vaso.flatMap(p=>sitio(...p)))
 function edificio(d,b){
  // El plano muestra el salón principal hacia la terraza y un cuerpo
- // pequeño detrás. Los huecos, acabados y alturas son interpretaciones.
+ // pequeño detrás. La foto desde Brizo muestra la escalera exterior.
  b(0,-.4,0,12.42,2.07,12.21,arena)
  b(0,.58,0,12.39,.171,12.17,0xbc9977)
  b(1.97,2.32,.62,7.98,3.52,9.54,marfil)
@@ -30,20 +30,16 @@ function edificio(d,b){
  b(1.949,7.169,.615,8.742,.358,10.298,marfil)
  b(1.95,7.392,.61,8.29,.176,9.837,0x9d9e98)
  b(5.895,5.655,.611,.112,2.056,8.566,0x57787b)
- b(-2.009,5.736,.612,.104,1.357,6.882,0x718685)
- for(const s of pares){
-  const z=.616+s*4.739
-  b(1.972,5.66,z,6.892,2.011,.103,0x617d80)
-  b(1.964,4.581,z,7.096,.162,.354,marfil)
-  if(!d.detalle)continue
-  for(let j=-2;j<=2;j++)b(1.982+1.14*j,5.653,z+s*.069,.072,2.112,.089,aluminio)
-  b(1.974,6.135,z+s*.062,6.926,.069,.086,aluminio)
- }
+ zonaEscalera(d,b)
+ const lateral=-4.123
+ b(1.972,5.66,lateral,6.892,2.011,.103,0x617d80)
+ b(1.964,4.581,lateral,7.096,.162,.354,marfil)
  if(d.detalle){
+  for(let j=-2;j<=2;j++)b(1.982+1.14*j,5.653,lateral-.069,.072,2.112,.089,aluminio)
+  b(1.974,6.135,lateral-.062,6.926,.069,.086,aluminio)
   for(let j=-3;j<=3;j++)b(5.992,5.657,.611+1.206*j,.114,2.093,.072,aluminio)
   b(5.999,6.124,.611,.11,.073,8.562,aluminio)
   b(5.938,4.558,.612,.334,.147,8.68,marfil)
-  for(let j=-2;j<=2;j++)b(-2.081,5.731,.614+j*1.369,.096,1.413,.067,aluminio)
  }
  b(6.057,2.15,.62,.28,3.01,8.73,sombra)
  for(let j=0;j<6;j++){
@@ -53,21 +49,64 @@ function edificio(d,b){
   if(d.detalle)b(6.265,2.23,v-.707,.069,2.84,.057,aluminio)
  }
  for(const s of pares){
-  const z=.62+s*4.79
   b(6.05,2.31,.62+s*4.46,.366,3.31,.568,marfil)
-  b(1.99,2.43,z,6.82,2.33,.125,0x4a6974)
-  b(1.99,1.17,z,7.13,.146,.33,marfil)
-  if(!d.detalle)continue
-  for(let j=-2;j<=2;j++)b(1.99+1.11*j,2.43,z+s*.063,.071,2.34,.092,aluminio)
-  b(1.99,3.037,z+s*.074,6.87,.061,.08,aluminio)
-  b(6.35,1.87,.62+s*.166,.059,.854,.049,marfil)
-  b(-3.71,2.32,-2.53+1.61*s,2.02,.79,.084,0x60828a)
+  if(d.detalle){
+   b(6.35,1.87,.62+s*.166,.059,.854,.049,marfil)
+   b(-3.71,2.32,-2.53+1.61*s,2.02,.79,.084,0x60828a)
+  }
  }
+ b(1.99,2.43,-4.17,6.82,2.33,.125,0x4a6974)
+ b(1.99,1.17,-4.17,7.13,.146,.33,marfil)
  if(d.detalle){
+  for(let j=-2;j<=2;j++)b(1.99+1.11*j,2.43,-4.233,.071,2.34,.092,aluminio)
+  b(1.99,3.037,-4.244,6.87,.061,.08,aluminio)
   b(6.269,3.028,.62,.074,.068,8.52,aluminio)
   b(6.28,.763,.62,.299,.143,8.49,0xc6b8a5)
   for(let i=0;i<4;i++)b(-3.66,.372-i*.113,6.27+i*.365,2.31,.348,.373,0xd2bd9e)
  }
+}
+// En el reverso se ve una escalera oscura bajo una cubierta plana,
+// una celosía vertical y vanos apaisados en la cara lateral. El alzado
+// hacia la piscina sigue estimado. Ver brizoPatio.md.
+function zonaEscalera(d,b){
+ const piedra=0xdcdad0,gris=0x9c9d9a,acero=0x353936
+ b(-3.835,4.924,-2.564,3.534,3.571,3.128,piedra)
+ b(-5.632,2.314,-2.586,.125,.376,1.873,acero)
+ b(-2.056,3.743,2.054,.119,5.97,5.589,0x626767)
+ b(-4.021,6.807,.353,4.114,.796,10.124,piedra)
+ b(-3.99,7.206,.353,4.128,.119,10.167,gris)
+ // Parapeto y pantalla de ranuras horizontales en la esquina.
+ b(-3.786,6.631,5.379,3.252,1.07,.247,piedra)
+ b(-5.519,3.577,4.142,.277,5.861,.251,marfil)
+ b(-3.47,3.577,4.142,.276,5.861,.251,marfil)
+ b(-3.496,3.702,4.831,3.377,5.943,.974,piedra)
+ b(-1.963,3.744,5.418,1.41,6.145,.159,0x777873)
+ b(1.858,3.607,5.491,7.853,6.024,.122,piedra)
+ b(1.809,5.381,5.572,6.666,.422,.081,acero)
+ b(1.809,1.631,5.572,6.666,.322,.081,acero)
+ b(-3.578,4.051,-.42,2.946,.148,.517,acero)
+ if(!d.detalle){
+  b(-3.881,2.258,1.11,1.81,3.092,3.281,acero)
+  return
+ }
+ for(let j=0;j<15;j++)b(-1.96,.947+j*.39,5.534,1.494,.109,.084,gris)
+ for(let j=0;j<3;j++){
+  b(.171+j*1.675,5.36,5.613,.13,.459,.149,piedra)
+  b(.171+j*1.675,1.647,5.613,.13,.381,.149,piedra)
+ }
+ // Tramos opuestos, con descanso. La foto no resuelve las contrahuellas.
+ for(let tramo=0;tramo<2;tramo++){
+  const x=tramo?-4.427:-2.91
+  for(let j=0;j<10;j++){
+   const z=tramo?2.76-j*.31:-.44+j*.31
+   const h=.738+(j+10*tramo)*.17
+   b(x,h,z,1.472,.152,.336,acero)
+   if(j%3===0)b(x-.662,h+.456,z,.043,.954,.054,acero)
+  }
+  const a=.738+1.7*tramo
+  for(const y of [.02,.923])d.viga(x-.661,a+y,tramo?2.83:-.523,x-.661,a+y+1.621,tramo?-.183:2.46,.046,acero)
+ }
+ b(-3.676,2.398,3.265,3.018,.174,1.243,acero)
 }
 function contorno(g){
  g.beginPath()
@@ -378,7 +417,7 @@ export const buenaAnexos=[{
  id:'buena-bonavista-salon',n:'Altos de Bonavista · Salón y piscina',dir:'Calle 99 #58-112',
  x,z,a:atan2(X-x,z-Z),elevacion:.049,aPie:true,radio:99,
  fuente:'https://image3.slideserve.com/6495905/slide6-l.jpg',
- alcance:'Planta y manual de Amarilo · alzado estimado',alturaJuego:7.48,pisosJuego:2,
+ alcance:'Escalera y costado hacia Brizo según fotografía · frente de piscina estimado',alturaJuego:7.48,pisosJuego:2,
  ocultar:[salon.slice(0,2)],solidos:[solido],alto:.85,dibujar
 },{
  id:'buena-alameda-anexo',n:'Alameda Campestre · Pabellón de la piscina',dir:'Carrera 64 #98-90 · Patio',

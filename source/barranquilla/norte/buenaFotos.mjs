@@ -24,6 +24,7 @@ globalThis.BAQ_DATOS=Object.fromEntries(readdirSync(dir).filter(f=>f.endsWith('.
  [f.slice(0,-4),readFileSync(new URL(f,dir)).toString('base64')]))
 const red=await cargar(()=>{})
 delete globalThis.BAQ_DATOS
+import {patioBrizo} from '../../../dist/barranquilla/brizoPlazoleta.js'
 import {buenaFotos} from '../../../dist/barranquilla/buenaFotos.js'
 import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
 const {sin,cos,hypot,floor}=Math
@@ -196,11 +197,11 @@ assert.ok(total<23500&&medio<13200)
  grupo.updateMatrixWorld()
  const patio=grupo.getObjectByName('Brizo · plaza y jardineras')
  const {position:p,normal:n,uv}=patio.geometry.attributes
- assert.equal(p.count,4*(100+39+16))
+ assert.equal(p.count,4*(445+65+24))
  assert.ok(uv.array.every(a=>a>=0&&a<=1))
  assert.ok(n.array.every(Number.isFinite))
  const predio=red.residencias.get('residencia-'+q.residenciaPropia).contorno
- for(let i=0;i<400;i++){
+ for(let i=0;i<445*4;i++){
   const a=patio.localToWorld(new T.Vector3().fromBufferAttribute(p,i))
   assert.ok(n.getY(i)>.99)
   assert.ok(ocupa(predio,a.x,a.z,0),'Fuera del conjunto')
@@ -223,4 +224,92 @@ assert.ok(total<23500&&medio<13200)
   assert.ok(Math.abs(p.y)<1&&Math.abs(p.x)<1,'Jardinera recortada · '+[p.x,p.y])
  }
  console.log('Brizo · patio',p.count,'vértices · frente a',hit.distance.toFixed(2),'m')
+}
+
+// El balcón ve el agua por encima de la pérgola. La planta de Brizo
+// y el salón al fondo de Bonavista no comparten ni vaso ni colisión.
+{
+ const q=red.norte.get('buena-brizzo'),t=q.perspectivas.find(v=>v.vista==='piscina')
+ const [x,y,z]=t.ojo,[u,v]=t.origen
+ const ojo=new T.Vector3(x,y+cota(u,v),z)
+ const d=tallerUrbano(-11,-8,true)
+ q.dibujar(d)
+ const conjunto=d.terminar()
+ conjunto.updateMatrixWorld()
+ const agua=conjunto.getObjectByName('Piso de galería')
+ assert.ok(agua&&agua.receiveShadow&&agua.material.map.isCanvasTexture)
+ const [a,b]=q.ocultar[0]
+ const pos=(s,r,h=0)=>new T.Vector3(a+cos(2.7)*s+sin(2.7)*r,cota(a,b)+h,b-sin(2.7)*s+cos(2.7)*r)
+ const tiro=p=>new T.Raycaster(ojo,p.clone().sub(ojo).normalize(),.04,181)
+  .intersectObject(conjunto,true).find(m=>!m.object.material.transparent)
+ assert.equal(tiro(agua.position)?.object,agua,'Agua oculta')
+ const per=pos(14.71,36.45,2.117)
+ assert.ok(tiro(per)?.point.distanceTo(per)<.26,'Pérgola fuera de la vista')
+ const p=red.residencias.get('residencia-'+q.residenciaPropia).contorno
+ let margen=Infinity
+ for(let i=0;i<=38;i++)for(let j=0;j<=16;j++){
+  const r=pos(1.04+34.22*i/38,45.305+11.23*j/16)
+  assert.ok(ocupa(p,r.x,r.z,0)&&red.solidosNorte(r.x,r.z,.03,0))
+  assert.ok(!red.agua(r.x,r.z),'Posible vaso superpuesto')
+  assert.ok(!zona.some(h=>h.huella&&ocupa(h.huella,r.x,r.z,.62)))
+  margen=Math.min(margen,agua.position.y-cota(r.x,r.z))
+ }
+ assert.ok(margen>.12&&margen<.32)
+ for(let i=-2;i<35;i+=.18){
+  for(const u of [36.42,42.074]){
+   const r=pos(i,u)
+   assert.ok(!red.solidosNorte(r.x,r.z,.77,0),'Paso de la galería')
+  }
+ }
+ for(const rel of [390/844,16/9]){
+  const campo=Math.max(t.campo+12*Math.max(0,1-rel),Math.min(105,360/Math.PI*Math.atan(t.encuadre/rel)))
+  const cam=new T.PerspectiveCamera(campo,rel,.04,211)
+  cam.position.copy(ojo)
+  cam.lookAt(x+sin(t.rumbo),ojo.y-Math.tan(t.inclinacion),z-cos(t.rumbo))
+  cam.updateMatrixWorld()
+  for(const w of [agua.position,per,pos(-22.32,26.61,.06)]){
+   const p=w.clone().project(cam)
+   assert.ok(p.z<1&&Math.max(Math.abs(p.x),Math.abs(p.y))<.96,'Recorte de la cámara de Brizo')
+  }
+ }
+ console.log('Brizo · margen del agua',margen.toFixed(3),'m · distancia al vaso',tiro(agua.position).distance.toFixed(2),'m')
+ const pieza=zona.find(h=>h.catastro===288809)
+ const patio=red.norte.get('buena-brizo-patio')||patioBrizo[0]
+ assert.ok(pieza&&patio)
+ if(red.norte.has(patio.id))assert.equal(red.modeloNorte(pieza)?.id,patio.id)
+ assert.ok(ocupa(pieza.huella,...patio.ocultar[0],0))
+ assert.ok(!red.solidosNorte(patio.x,patio.z,.81,0))
+ const aux=tallerUrbano(-11,-8,true)
+ patio.dibujar(aux)
+ const g=aux.terminar()
+ conjunto.add(g)
+ conjunto.updateMatrixWorld()
+ const suelo=g.getObjectByName('Brizo · terraza oriental'),puntos=suelo.geometry.attributes.position
+ assert.equal(puntos.count,4*(110+39+12))
+ let dentro=0
+ for(let j=0;j<440;j++){
+  const r=suelo.localToWorld(new T.Vector3().fromBufferAttribute(puntos,j))
+  assert.ok(ocupa(p,r.x,r.z,0))
+  if(ocupa(pieza.huella,r.x,r.z,0))dentro++
+  assert.ok(!zona.some(b=>b.catastro!==288809&&b.huella&&ocupa(b.huella,r.x,r.z,.05)))
+  assert.ok(Math.abs(r.y-cota(r.x,r.z)-.064)<.003)
+ }
+ assert.ok(dentro>150)
+ const claro=pos(-27,24.6)
+ claro.y=cota(claro.x,claro.z)+.064
+ assert.ok(ocupa(pieza.huella,claro.x,claro.z,0))
+ assert.equal(tiro(claro)?.object,suelo)
+ assert.ok(tiro(claro).point.distanceTo(claro)<.04)
+ const salon=red.norte.get('buena-bonavista-salon')
+ const r=tallerUrbano(-11,-8,true)
+ salon.dibujar(r)
+ const m=r.terminar()
+ conjunto.add(m)
+ conjunto.updateMatrixWorld()
+ const [ex,ez]=salon.ocultar[0]
+ const escalon=new T.Vector3(ex-5.162*cos(-.288)+1.21*sin(-.288),cota(ex,ez)+3.288,
+   ez+5.162*sin(-.288)+1.21*cos(-.288))
+ const hit=tiro(escalon)
+ assert.ok(hit&&hit.object.parent===m&&hit.point.distanceTo(escalon)<.04,'Escalera de Bonavista')
+ console.log('Brizo · vértices sobre la pieza 288809',dentro,'· vista a la terraza',tiro(claro).distance.toFixed(2),'m')
 }

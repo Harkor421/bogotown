@@ -43,8 +43,21 @@ assert.ok(hilera.fotos.some(([,url])=>url.endsWith('gr25932520250512095915.jpg')
 assert.ok(hilera.fotos.some(([,url])=>url.includes('3717552.php')))
 for(const ficha of [entrada,modelos['buena-alameda-casas']])
  assert.ok(!ficha.fotos.some(([,url])=>url.endsWith('/9285013')))
-assert.equal(evidencia({id:'osm_-1004_682830839',modelo:'buena-bonavista-salon'}).nivel,'proyecto')
-assert.equal(evidencia({id:'cat_-1004_288809_1',modelo:''}).nivel,'planta')
+// La fotografía desde Brizo permite separar el pavimento de la terraza
+// del salón al otro lado de la piscina. No muestra el frente completo.
+for(const [id,modelo] of [['osm_-11008_682830839','buena-bonavista-salon'],['cat_-11008_288809','buena-brizo-patio']]){
+ const ref=evidencia({id,modelo})
+ assert.equal(ref.nivel,'detalle')
+ assert.ok(admite({ref},'fotos')&&!admite({ref},'frente'))
+ assert.ok(ref.fotos.some(([,url])=>url.endsWith('30647-0-79652862jpeg.jpeg')))
+}
+for(const [id,modelo] of [['osm_-6004_696644101','riomar-lalique'],['osm_-6004_697240956','riomar-diplomat'],['osm_-17007_676311798','villa-castelo'],['osm_-15005_751884090','villa-cassandra']]){
+ const ref=evidencia({id,modelo})
+ assert.equal(ref.nivel,'detalle')
+ assert.ok(ref.fotos.length>=2)
+}
+assert.equal(evidencia({id:'osm_-14004_751630079',modelo:'villa-marsellesa'}).nivel,'frente')
+assert.equal(evidencia({id:'osm_-14004_751570671',modelo:''}).nivel,'planta')
 const anexo=evidencia({id:'osm_-1004_483867075',modelo:'villa-cosecha'})
 assert.equal(anexo.fotos.length,0)
 const cancha=evidencia({id:'cat_-11007_32378',modelo:'buena-santillana-piscina'})
@@ -73,13 +86,15 @@ assert.equal(evidencia({id:'osm_-17007_675053652',modelo:'villa-santoral'}).nive
 assert.equal(evidencia({id:'osm_-17007_676312371',modelo:'villa-santoral'}).nivel,'sector')
 assert.ok(evidencia({id:'osm_-7006_675205030',modelo:'riomar-edificio-85'}).nota.includes('confirmar'))
 
-for(const osm of [1144259967,751625231,751625242,516502249,696644101,696644102,696644103]){
+assert.ok(modelos['riomar-lalique'].ficha.endsWith('carrera-56-82-104'))
+assert.ok(modelos['riomar-lalique'].nota.includes('estimados'))
+for(const osm of [1144259967,751625231,751625242,516502249,696644102,696644103]){
  const q={id:'osm_-1004_'+osm,modelo:''}
  q.ref=evidencia(q)
  assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))
  assert.ok(admite(q,'revision')&&admite(q,'planta')&&admite(q,'sinFoto'))
  assert.ok(!admite(q,'fotos'))
- if(osm>=696644101&&osm<=696644103)assert.ok(q.ref.nombre.includes('por confirmar'))
+ if(osm>=696644102&&osm<=696644103)assert.ok(q.ref.nombre.includes('por confirmar'))
 }
 
 for(const [modelo,ids] of [['villa-santoral',[675053652,675053653,675053654,675053655,675053656,675053657]],
