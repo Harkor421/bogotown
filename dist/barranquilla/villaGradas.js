@@ -80,6 +80,20 @@ function trasLaTribuna(d){
  b(1.919,19.958,-3.357,8.633,.158,6.352,hueso)
  b(.036,19.944,-1.491,3.086,.312,2.031,piedra)
  for(const x of [-9.988,-5.417,9.974])b(x,18.054,-4.932,.616,1.198,.584,crema)
+ // La foto de abril de 2018 muestra los retornos orientados hacia la
+ // otra curva. Huecos cortos, un vano alto y bajantes sobre el paño ciego.
+ for(const [x,z] of [[-10.647,-5.009],[-5.742,-1.789],[-3.287,.354]]){
+  for(let j=0;j<6;j++){
+   const y=1.732+j*2.844
+   if(x< -9)vano(x,y,z,1.663,1.13,oscuro,-PI/2)
+   else if(j!==3)vano(x,y,z,.764,j===2?1.106:.556,antracita,-PI/2)
+  }
+  b(x-.082,8.93,z+.791,.091,17.782,.103,0xccbf94)
+ }
+ for(const [x,z] of [[-10.397,-2.83],[-3.077,2.066],[2.977,4.089],[10.474,7.494]]){
+  b(x,8.868,z,.176,18.067,.152,0xefdfb1)
+  if(d.detalle)for(let i=0;i<6;i++)b(x,1.449+i*2.853,z+.063,.214,.088,.116,0xb7a67c)
+ }
  // Jardín del lateral de la carrera 51.
  for(const z of [-5.563,1.184,6.671])d.arbol(12.319,z,5.399+.143*z,'palma')
  d.orientar()
@@ -88,34 +102,68 @@ function trasLaTribuna(d){
 function casaDeLaRecta(d){
  const {b,vano,pasamanos}=piezas(d,cumbrera)
  b(0,2.73,0,15.198,10.23,11.843,hueso)
- // Cubierta gris a dos aguas. El hastial se ve de perfil desde la 49D.
- const n=d.detalle?32:12,w=6.31/n
+ // Dos planos continuos, hastiales blancos y canalón claro. El borde
+ // longitudinal se ve en las tomas de abril y noviembre de 2018.
+ b(0,7.858,0,15.196,.176,11.922,hueso)
+ d.tejado(0,7.913,0,15.859,2.09,12.579,0x797a7b,true)
+ b(0,10.081,0,15.959,.143,.186,perla)
  for(const s of [-1,1]){
-  for(let j=0;j<n;j++){
-   const z=s*(j+.5)*w,h=10.025-.337*Math.abs(z)
-   b(0,h-.092,z,15.841,.216,w+.014,0xa9aaac)
-   b(0,(7.617+h)/2-.07,z,15.231,h-7.617,w+.008,hueso)
-   if(d.detalle)b(7.648,h-.054,z,.121,.245,w+.009,hueso)
-  }
-  for(const x of [-7.689,7.689])d.viga(x,10.07,0,x,7.948,s*6.268,.098,hueso)
+  d.tejado(7.94*s,7.877,0,.108,2.092,12.568,hueso,true)
+  for(const x of [-7.999,7.999])d.viga(x,10.07,0,x,7.948,s*6.268,.098,hueso)
   b(0,7.904,s*6.221,15.893,.202,.175,aluminio)
   for(let j=0;j<2;j++){
-   for(const x of [-5.177,-.112,5.031])vano(x,1.802+3.164*j,s*5.947,3.575,1.852,vidrio,s>0?0:PI,3)
-   for(const z of [-3.55,-.584,3.41])vano(s*7.628,2.019+3.053*j,z,1.872,1.544,oscuro,s*PI/2)
+   const y=1.927+j*3.31
+   for(const z of [-3.55,-.584,3.41])vano(s*7.628,y,z,1.872,1.544,oscuro,s*PI/2)
+   for(const x of [-5.177,-.112,5.031])vano(x,y,-5.947,3.575,1.852,vidrio,PI,3)
   }
  }
- b(0,10.081,0,15.959,.143,.186,perla)
- b(-2.75,3.628,7.217,9.586,.291,2.883,blanco)
- b(-2.715,6.672,7.139,9.812,.295,2.895,hueso)
- for(const x of [-7.124,-2.684,1.694])b(x,3.335,8.272,.247,6.767,.253,blanco)
- pasamanos(-2.733,3.782,8.32,9.291)
- for(const x of [-6.491,-.341,5.537])d.arbol(x,11.708,.25*x+4.126)
- // Muro y jardín entre la terraza y la pista, justo al lado del patio con agua.
- b(-1.782,-2.352,12.214,19.969,4.491,12.742,0x758956)
- b(-1.978,-2.252,18.744,20.876,4.508,.284,piedra)
- b(-1.978,.044,18.744,20.956,.162,.382,blanco)
- b(-10.343,-2.131,11.964,2.487,4.196,12.587,blanco)
- for(let j=0;j<9;j++)d.esfera(-10.149+j*2.156,.314,17.684,1.611,.777,1.121,j%2?0x536c39:0x486238)
+ // Las cajas de los equipos se proyectan sobre la pared, por debajo de
+ // las ventanas de servicio. El último paño mira a la torre de luz.
+ for(let j=0;j<2;j++){
+  const y=1.947+j*3.614
+  for(const [x,w] of [[-6.339,1.448],[-4.321,1.126],[-1.716,1.811],[.548,1.257],[3.586,1.856],[5.811,1.22]])
+   if(x<2||!j)vano(x,y+.387,5.961,w,1.442,oscuro,0,w>1.5?2:1)
+  for(const x of (j?[-5.947,-1.464]:[-5.947,3.479])){
+   b(x,y-.822,6.246,1.304,.824,.559,0xc3b6aa)
+   b(x,y-.756,6.533,1.064,.573,.039,0x827b73)
+   if(d.detalle){
+    d.perfiles(x,y-.748,6.58,1.07,.592,.05,8,true,aluminio)
+    for(const s of [-1,1])b(x+s*.513,y-1.282,6.269,.071,.104,.747,sombra)
+    b(x+.695,y-.691,6.098,.06,1.375,.068,piedra)
+   }
+  }
+ }
+ b(0,3.811,6.047,15.508,.142,.332,perla)
+ // El anuncio más reciente muestra además una terraza al extremo derecho.
+ b(5.147,3.728,7.017,4.983,.219,2.272,hueso)
+ vano(5.086,5.419,6.092,4.647,2.729,vidrio,0,4)
+ pasamanos(5.146,3.849,8.065,4.917)
+ for(const x of [2.717,7.544])b(x,1.826,7.987,.158,3.726,.156,hueso)
+ // El toldo azul aparece también en la ortofoto, contra el muro de la casa.
+ b(4.797,2.983,7.839,5.708,.107,3.888,0x2b5791)
+ b(4.797,2.872,9.734,5.755,.214,.105,0x24416b)
+ for(const x of [2.055,7.564])b(x,1.464,9.541,.098,3.015,.102,perla)
+ if(d.detalle)for(let j=0;j<15;j++)b(2.187+.373*j,3.049,7.834,.051,.039,3.861,0x4068a2)
+ // Hasta el muro gris de la recta, tres bancales se ajustan al lindero
+ // oblicuo del patio contiguo, con árboles agrupados en el jardín.
+ for(let j=0;j<3;j++){
+  const iz=-10.227-j*.503
+  b((8.227+iz)*.5,-2.352,8.001+4.206*j,8.227-iz,4.491,4.216,0x758956)
+ }
+ b(-1.802,-2.252,18.744,20.377,4.508,.284,0x79828d)
+ // Entrante donde termina el muro de la piscina vecina.
+ b(-11.369,-2.223,16.437,.712,4.39,4.437,0x858c91,-.124)
+ b(-11.921,-1.863,19.388,.229,5.253,1.724,0x858c91,-.124)
+ b(-11.787,-.111,18.444,.437,.172,3.043,perla,-.124)
+ b(-1.477,-.708,18.956,19.862,1.551,.315,0x697583)
+ b(-1.477,.091,18.906,19.886,.099,.459,0x9299a2)
+ b(8.274,-1.488,12.373,.238,5.742,12.986,0x948883)
+ b(8.274,1.366,12.373,.293,.128,13.048,perla)
+ for(const [x,z,r] of [[-6.491,11.727,4.264],[-1.177,13.46,5.229],[5.154,11.959,5.734]]){
+  d.arbol(x,z,r)
+  d.mata(x+.764,-.071,z+1.432,r*.364,x,0x355535)
+ }
+ for(let j=0;j<9;j++)d.esfera(-9.945+j*2.077,.314,17.684,1.221,.649,1.071,j%2?0x536c39:0x486238)
  d.orientar()
 }
 
@@ -244,9 +292,13 @@ export const villaGradas=[
  {id:'villa-park-tribuna',n:'Park 100 · Costado de la tribuna',dir:'Calle 100 con carrera 51',
   fuente:'https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg',
   alcance:'Bloque escalonado junto a la tribuna · la foto no identifica la portería',
+  perspectivas:[{vista:'retornos',nombre:'Retornos de Park 100',origen:[-3471.986,-1174.126],ojo:[-3507.828,20.6,-1179.453],
+   rumbo:0.44690,inclinacion:0.23933,campo:31,encuadre:0.45}],
   ...vista(parque,-3460.08,-1222.85,-.337,20.1,6),dibujar:trasLaTribuna},
  {id:'villa-recta-gris',n:'Casa de la recta',dir:'Calle 99 · Villa Santos',
-  fuente:balcon,alcance:'Cubierta gris y ventanales hacia la pista · frente de calle estimado',
+  fuente:balcon,alcance:'Ventanas, equipos y toldo hacia la pista · frente de calle estimado',
+  perspectivas:[{vista:'jardin',nombre:'Toldo y jardín de la recta',origen:[-3471.986,-1174.126],ojo:[-3480.456,13,-1146.229],
+   rumbo:1.68718,inclinacion:0.15552,campo:39,encuadre:0.617}],
   ...vista(cumbrera,-3467.359,-1167.524,-.239,10.16,3),dibujar:casaDeLaRecta},
  {id:'villa-recta-ventana',n:'Casa de la ventana horizontal',dir:'Calle 99 · Villa Santos',
   fuente:balcon,alcance:'Banda horizontal y ventana alta · fachada posterior',

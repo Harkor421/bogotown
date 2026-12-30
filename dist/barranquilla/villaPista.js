@@ -214,12 +214,28 @@ function casaAgua(d){
  for(const x of [-24.808,-5.349])b(x,p+1.43,-29.02,.325,3.13,13.932,blanco)
  for(let i=0;i<=8;i++)b(-18.55+i*1.459,p+.811,-22.356,.062,1.607,.072,acero)
  b(-12.711,p+1.589,-22.356,11.801,.058,.071,acero)
- jardin(d,-21.459,p,-24.717,4.752,1.204)
- for(const u of [-17.672,-11.139]){
-  d.tronco(u,p+1.18,-24.855,.143,.1,2.476,0x8c765e)
-  for(let j=0;j<9;j++){
-   const a=j*2.4
-   d.viga(u,p+2.353,-24.855,u+1.463*sin(a),p+2.067+.62*cos(j),-24.855+1.463*cos(a),.115,j%2?verde:0x487436)
+ // Bajo la pareja de palmas se ve una cubierta clara junto al cierre.
+ // La cenital de noviembre la sitúa entre la piscina y la recta.
+ b(-15.807,p+2.459,-24.122,6.204,.126,2.926,blanco)
+ b(-15.807,p+2.551,-24.122,6.163,.072,2.859,0xd7d4c7)
+ for(const x of [-18.791,-12.889]){
+  b(x,p+1.138,-22.778,.109,2.481,.121,aluminio)
+  b(x,p+1.138,-25.469,.109,2.481,.121,aluminio)
+ }
+ if(d.detalle){
+  for(let j=0;j<=5;j++)b(-18.804+j*1.199,p+2.609,-24.122,.059,.051,2.851,blanco)
+  for(let j=0;j<3;j++)b(-20.483,p+.633+j*.219,-24.423,1.894,.117,.079,acero)
+  b(-20.483,p+1.292,-24.423,1.894,.075,1.293,0x788997)
+  for(const x of [-21.339,-19.627])b(x,p+.655,-24.423,.064,1.316,.068,acero)
+ }
+ jardin(d,-22.378,p,-25.761,3.417,1.044)
+ for(const [u,z,h] of [[-11.336,-24.375,4.128],[-10.069,-24.812,3.723],[-21.981,-26.519,2.989]]){
+  d.tronco(u,p+h*.5,z,.142,.092,h+.186,0x8c765e)
+  const n=d.detalle?14:6
+  for(let j=0;j<n;j++){
+   const a=j*2.4,f=1.631+.293*cos(j),k=p+h-.442+.482*sin(j)
+   d.viga(u,p+h,z,u+.608*f*sin(a),k+.556,z+.608*f*cos(a),.139,j%2?verde:0x487436)
+   d.viga(u+.608*f*sin(a),k+.556,z+.608*f*cos(a),u+f*sin(a),k-.134,z+f*cos(a),.099,j%2?0x607d39:0x396034)
   }
  }
  b(-15.144,p+2.224,-45.096,18.266,8.424,18.722,blanco)
@@ -231,14 +247,13 @@ function casaAgua(d){
  ventana(b,-21.214,p+4.649,-35.701,4.15,1.737,metal,0,3)
  for(let j=0;j<12;j++)b(-21.214,p+3.836+j*.145,-35.476,4.273,.062,.119,aluminio)
  b(-13.509,p+3.837,-34.233,6.656,.068,.148,aluminio)
- for(const s of [-1,1]){
-  for(let j=0;j<19;j++){
-   const v=(j+.5)*.244,y=p+7.956-v*.444
-   b(-13.516+s*v,y,-36.71,.258,.209,5.330,0xd8d8d4)
-   b(-13.516+s*v,y-.258,-34.555,.247,.397,.159,blanco)
-  }
-  d.viga(-13.516,p+7.955,-34.004,-13.516+s*4.664,p+5.865,-34.004,.117,blanco)
- }
+ // La cumbrera va perpendicular a la recta. Las dos aguas se dibujan
+ // como faldones continuos sobre el hastial, sin escalones horizontales.
+ d.orientar(X,Z,A+PI/2)
+ d.tejado(36.71,p+5.856,-13.516,5.315,2.101,9.328,0xd8d8d4,true)
+ d.tejado(34.329,p+5.751,-13.516,.571,2.078,9.146,blanco,true)
+ d.orientar(X,Z,A)
+ for(const s of [-1,1])d.viga(-13.516,p+7.955,-34.004,-13.516+s*4.664,p+5.865,-34.004,.117,blanco)
  for(const x of [-17.566,-9.468])b(x,p+1.715,-34.069,.295,3.636,.291,blanco)
  ventana(b,-13.52,p+1.22,-34.441,7.321,2.224,0x597174,0,5)
  for(let j=0;j<4;j++)ventana(b,-21.826+4.402*j,p+5.532,-54.481,3.097,1.76,cristal,PI)
@@ -255,7 +270,26 @@ function casaBlanca(d){
  b(-1.527,2.493,-7.441,10.119,11.692,13.134,blanco)
  b(.474,2.371,5.341,14.521,11.688,13.051,blanco)
  b(-8.013,2.461,2.54,2.512,11.579,7.47,humo)
- b(6.524,2.382,6.598,9.436,11.594,14.294,blanco)
+ // El borde que mira a la piscina se retira al encontrar el quiebre
+ // de la parcela vecina. El volumen ancho da a la baranda de la recta.
+ b(5.886,2.382,3.277,8.16,11.594,7.652,blanco)
+ b(6.524,2.382,10.424,9.436,11.594,6.642,blanco)
+ // El costado hacia la casa de la piscina se ve en la toma de obra.
+ // Par de ranuras altas, goterón corrido y volumen más bajo en el fondo.
+ for(const z of [3.385,5.087])ventana(b,10.017,6.459,z,1.268,.459,0x30353b,PI/2,1)
+ for(const [x,z,f] of [[10.016,3.289,7.716],[11.287,10.412,6.722]]){
+  b(x,5.054,z,.217,.145,f,0xdadbd9)
+  b(x,8.322,z,.212,.352,f,blanco)
+ }
+ b(11.385,4.163,11.989,.087,8.197,.127,humo)
+ b(11.397,4.185,12.143,.096,7.562,.089,0xbebdb6)
+ ventana(b,10.016,3.881,.619,1.435,1.419,0x474951,PI/2)
+ ventana(b,3.574,6.631,-3.276,1.703,1.562,metal,PI/2)
+ b(2.494,8.359,-3.249,2.189,.173,2.123,blanco)
+ if(d.detalle){
+  for(let j=0;j<4;j++)b(11.359,6.112+j*.134,13.083,.119,.066,.976,0x6e7475)
+  for(let j=0;j<3;j++)b(11.354,5.484+j*1.063,12.073,.19,.046,.335,acero)
+ }
  // Ventanas alargadas bajo la caja superior y retorno de la terraza.
  ventana(b,-3.163,4.105,11.912,5.444,1.506,0x444344,0,3)
  ventana(b,5.522,3.882,13.802,5.351,1.487,0x535455,0,3)
@@ -267,8 +301,13 @@ function casaBlanca(d){
  ventana(b,.232,7.117,14.393,1.153,.474,metal)
  b(-4.219,6.853,11.853,5.057,3.02,.621,blanco)
  ventana(b,-4.158,6.809,12.184,4.522,1.88,0x424748,0,3)
- b(2.713,8.391,2.39,15.898,.399,17.552,humo)
- for(let j=0;j<41;j++)b(2.72,8.62,-5.955+j*.415,16.064,.081,.106,0x868483)
+ b(-.886,8.391,-3.506,8.764,.399,5.76,humo)
+ b(2.179,8.391,5.27,14.894,.399,11.792,humo)
+ const n=d.detalle?41:12
+ for(let j=0;j<n;j++){
+  const z=-5.955+17.014*j/n,k=z<-.625
+  b(k?-.886:2.179,8.62,z,k?8.825:14.956,.081,.106,0x868483)
+ }
  d.tronco(-4.228,9.111,4.992,.712,.7,1.174,metal)
  for(const s of [-1,1]){
   for(const k of [-1,0,1])ventana(b,-1.588+3.338*k,4.694+s*1.629,-14.056,2.316,1.653,cristal,PI)
@@ -354,14 +393,20 @@ export const villaPista=[
  {id:'villa-cujavante',n:'Patinódromo Alex Cujavante',dir:'Calle 98B #50-39',
   ...vista(-32.72,-8.26,3.457,12.769,-.077),radio:167,fuente:cenital,
   alcance:'Óvalo y tribuna · distribución de los asientos y altura estimadas',
+  perspectivas:[{vista:'eje',nombre:'La recta desde la 49D',origen:[X,Z],ojo:[-3517.894,21.839,-1133.906],
+   rumbo:.85475,inclinacion:.46349,campo:48.476,encuadre:.741}],
   solidos:cerramientos(),alto:1.28,dibujar:cujavante},
  {id:'villa-pista-patio',n:'Casa de dos aguas',dir:'Calle 99 · detrás del patinódromo',
   ...vista(-19.19,-4.691,-13.716,-34.48,-.219),radio:114,fuente:foto,
   alcance:'Patio, piscina y hastial · acceso y costados estimados',
+  perspectivas:[{vista:'terraza',nombre:'Palmas junto a la piscina',origen:[-3471.986,-1174.126],ojo:[-3466.088,16.05,-1164.628],
+   rumbo:1.73125,inclinacion:0.32499,campo:41,encuadre:0.53}],
   ocultar:[puntoPista(-14.48,-45.42)],alturaJuego:8.08,pisosJuego:2,dibujar:casaAgua},
  {id:'villa-pista-blanca',n:'Casa blanca del patinódromo',dir:'Calle 99 · Villa Santos',
   ...vista(-24.811,-5.46,-35.091,-24.452,-.293),radio:118,fuente:foto,
   alcance:'Ventanas y muro hacia la pista · frente a la calle estimado',
+  perspectivas:[{vista:'costado',nombre:'Ventanas junto a la piscina',origen:[-3471.986,-1174.126],ojo:[-3455.318,12.41,-1167.631],
+   rumbo:1.38084,inclinacion:0.10373,campo:40,encuadre:0.61}],
   ocultar:[[-3419.4,-1168.9]],alturaJuego:9.78,pisosJuego:2,dibujar:casaBlanca},
  {id:'villa-pista-ocre',n:'Bloque ocre del patinódromo',dir:'Entorno de la calle 99 y carrera 50',
   ...vista(-40.923,-7.21,-63.47,-42.664,-.281),radio:121,fuente:foto,

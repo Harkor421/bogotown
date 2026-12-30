@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-57-85-77':1,'riomar-57-85-85':1,'riomar-57-85-115':1,'riomar-57-85-135':1,'riomar-57-85-163':1,'riomar-57-86-27':1,'riomar-57-86-41':1,'riomar-57-86-61':3,'riomar-57-86-81':1,
  'riomar-56-44':1,'riomar-56-romana':1,'riomar-94-tanaya':1,'riomar-56-opuesto':1,
  'villa-96a-terraza':1,
  'riomar-economia-66':1,'riomar-galeria-57':1,'riomar-casa-82-41':1,'riomar-bajo-82':1,'riomar-ele-82':1,'villa-claudia-marcela':1,'villa-50-100-36':1,'villa-101-50-16':1,'villa-101-49c':1,
@@ -1611,4 +1612,37 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Calle 96A · jardín, piscina, losa y The Point en cinco vistas',n)
+}
+
+// Desde ambas rectas y desde el interior de la curva de Cujavante.
+{
+ const vistas=[['villa-cujavante','eje'],['villa-pista-patio','terraza'],['villa-pista-blanca','costado'],['villa-recta-gris','jardin'],['villa-park-tribuna','retornos'],['villa-petropolis','alero']]
+ const entorno=new T.Group()
+ for(const [id] of vistas){
+  const q=red.norte.get(id)
+  for(let i=-14;i<=-13;i++)for(let j=-6;j<=-5;j++){
+   const d=tallerUrbano(i,j,true)
+   q.dibujar(d)
+   const g=d.terminar()
+   g.name=id
+   entorno.add(g)
+  }
+ }
+ entorno.updateMatrixWorld(true)
+ let n=0
+ for(const [id,vista] of vistas){
+  const t=red.norte.get(id).perspectivas.find(o=>o.vista===vista)
+  const [x,h,z]=t.ojo
+  const cam=new T.PerspectiveCamera(t.campo,16/9,.03,250)
+  cam.position.set(x,cota(...t.origen)+h,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld(true)
+  const r=new T.Raycaster()
+  r.setFromCamera(new T.Vector2(0,0),cam)
+  const g=r.intersectObject(entorno,true)[0]
+  assert.equal(g.object.parent.name,id,vista)
+  assert.ok(g.distance>2&&g.distance<128)
+  n++
+ }
+ console.log('Pista, piscina, Park 100 y Petrópolis · cámaras de detalle',n)
 }

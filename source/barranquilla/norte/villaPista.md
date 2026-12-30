@@ -24,3 +24,22 @@ La tribuna tiene cuatro bloques con diez filas de veintiséis puestos. A distanc
 La prueba `node source/barranquilla/norte/prueba_pistaVilla.mjs` verifica los dos niveles de detalle, la cara superior de la pista, las aberturas y la separación de casa y piscina. Muestrea 10.240 posiciones en la rasante, incluidas las curvas y el borde exterior. Recorre los ejes cercanos cada medio metro y compara la elevación con la de un metro más adelante. En los datos del juego, el máximo resultó de 8,88 % en senderos y 9,74 % en calzadas. Al comparar la malla original y la ajustada, los cambios de cota sobre los ejes se limitaron a senderos y fueron inferiores a 5 cm.
 
 En el bloque de cinco niveles, la silueta lejana conserva el volumen crema hasta la cornisa de 15,10 m. La caseta ocre de la azotea, más pequeña, sube hasta los 17,20 m en el modelo cercano.
+
+## Eje de la recta desde el extremo de la 49D
+
+La [fotografía de El Heraldo del 22 de abril de 2018](https://www.elheraldo.co/deportes/2018/04/22/el-ovalo-del-nuevo-patinodromo-comienza-a-vestirse-de-gala-485316/) ([dr5.jpeg](https://www.elheraldo.co/resizer/v2/B3UJMT4HCNAQRP7BL4OID5CSMA.jpg?auth=a1fd1c247b5b99991e6d2b631feee26b9dbab57853080430fef044e3f8c6f1b8&height=675&quality=70&smart=true&width=1200)) mira hacia la carrera 50. A la izquierda se construía la tribuna y a la derecha ya existían las casas. La [vista del eje](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-cujavante&vista=eje) conserva la pista terminada, los reflectores y la cubierta posterior a esa foto.
+
+Para reproducir la perspectiva se tomaron como controles el arco de cada extremo de la obra, los costados de la recta, la cumbrera gris y el extremo de Park 100. El ajuste en el sistema de `pistaVillaTerreno` da aproximadamente `u=61,03`, `v=0,99` y altura de 21,84 m sobre la pista. Para una imagen de 1000 por 563 píxeles se estima una focal de 625 píxeles y una inclinación de 26,56°. Las referencias son visuales, con diferencias de altura aparente de hasta varias decenas de píxeles por el terreno, las dimensiones inferidas y el estado de las obras.
+
+| Referencia en la fotografía | Columna aproximada | Columna proyectada |
+| --- | ---: | ---: |
+| Borde derecho de Park 100 | 175 | 175 |
+| Quiebre del muro del patio junto a la casa gris | 703 | 704 |
+| Comienzo del alero de la casa gris | 869 | 868 |
+| Par de ventanas oscuras en la casa blanca | 728–751 | 727–751 |
+
+* En la [casa blanca](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pista-blanca&vista=costado), la pareja de vanos horizontales del costado se reconoce también en la imagen de la Alcaldía de 2022. Se ajustó el entrante junto al lindero del patio y se añadieron el vierteaguas y el hueco bajo. Las conducciones y el espesor de las molduras son interpretaciones.
+* En la [terraza de la piscina](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pista-patio&vista=terraza) se distinguen las palmas juntas junto a la recta. La vista de junio y la cenital de noviembre de 2018 precisan la posición del techo claro entre el agua y la baranda. La foto de 2022 confirma las palmas y el tono del muro. El hastial se resuelve con dos planos continuos. Las medidas de los soportes y la vegetación son aproximadas.
+* Las pilastras del [bloque ocre](https://www.openstreetmap.org/way/751602076) asoman en segundo término. No se dedujo otro número de pisos de esta vista. Para los otros lados véanse [la casa de cubierta gris y Park 100](villaGradas.md) y [Petrópolis](patiosRio.md).
+
+Se conservaron las alturas del juego y las colisiones. En una comprobación aislada con la malla del terreno y los dos niveles de detalle se revisaron las instancias de los tres módulos y los rayos centrales de las seis cámaras nuevas. Estos rayos llegan a la pista, las cuatro viviendas o bloques correspondientes y la cubierta de Petrópolis. La pista y sus tres vecinos sumaron 3881 instancias de cerca y 1470 de lejos en esa prueba. El entorno de prueba simuló el lienzo y los materiales de acabado. Falta el contraste en el navegador con la vegetación y los elementos urbanos de otras capas.

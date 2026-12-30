@@ -83,9 +83,23 @@ function techosPista(d,c,j,w,l,h){
   canal(0,0,ancho,h+subida+.137)
   for(const t of lados)canal(0,t*(fondo*.5-.044),ancho,h+.13)
   if(j===0){
-   const z=-fondo*.5+.79
-   d.tejado(-1.44,3.034,z,3.97,.561,1.91,0x844332)
-   c(-1.44,2.938,z,4.01,.234,1.94,cal)
+   // La cubierta baja sobresale hacia la 51. Su extremo quedaba
+   // empotrado en el segundo piso, sin vuelo visible desde la curva.
+   const z=-fondo*.5-.831
+   d.tejado(-1.706,3.034,z,5.968,.461,2.061,0xa05949)
+   c(-1.706,2.938,z,5.986,.234,2.099,cal)
+   c(-1.706,3.061,z-1.036,6.023,.198,.118,0x884636)
+   for(const x of [-4.533,1.073]){
+    c(x,1.346,z-.873,.178,3.063,.186,blanco)
+    c(x,.291,z-.873,.289,.784,.296,0xc98d6c)
+   }
+   // Bajo el alero superior se recorta un remate claro y escalonado.
+   c(-.168,5.866,-fondo*.5-.118,ancho-.31,.206,.277,cal)
+   c(-3.432,6.252,-fondo*.5+.697,2.472,.461,1.819,0x9e5644)
+   if(d.detalle){
+    for(let k=0;k<15;k++)c(-4.404+k*.386,3.187,z-.824,.059,.047,.371,0xbb7154)
+    for(let j=0;j<=12;j++)c(-4.746+.786*j,5.701,-fondo*.5-.121,.124,.146,.336,blanco)
+   }
   }
  }else{
   // Faldón antiguo y paño de lámina en el costado del parque. Una
@@ -140,6 +154,17 @@ function casas(d,filas,teja){
     c(0,alto-.028,eje,ancho+.15,.246,fondoCasa+.104,blanco)
     if(teja){
       if(j<=3)techosPista(d,c,j,ancho,fondoCasa,alto)
+      else if(j===4){
+        // Hilera opuesta. La foto de abril sugiere piezas claras entre
+        // faldones rojizos. El arbolado tapa su encuentro con la portería.
+        const a=ancho+.157,l=fondoCasa+.113
+        d.tejado(0,alto+.095,eje,a,.743,l,0xa55a55,true)
+        for(const [x,w] of [[-.241,.167],[.189,.087]]){
+          d.tejado(x*a,alto+.121,eje,a*w,.749,l+.021,0xb9b5af,true)
+          c(x*a,alto+.127,eje+l*.5,a*w,.134,.093,0xded3b9)
+        }
+        c(0,alto+.834,0,a,.11,.119,0x914737)
+      }
       else d.tejado(0,alto+.095,eje,ancho+.157,p===2 ? .93 : .73,fondoCasa+.113,j%2?barro:0xa85842)
       c(0,alto-.21,frente-.059,ancho+.097,.133,.163,0x994737)
     }else{
@@ -278,8 +303,10 @@ export const patiosRio=[
     residenciaPropia:732229806,ocultar:[...puntos(petro),[-3467.7,-1284.6],[-3451.1,-1249.5],[-3441.3,-1249.5],[-3446.8,-1249.5]],
     x:-3451.54,z:-1234.9,a:Math.atan2(5.85,8.74),elevacion:-.091,radio:163,dibujar:petropolis,
     perspectivas:[{vista:'cubiertas',nombre:'Cubiertas desde el patinódromo',origen:[-3471.986,-1174.126],
-     ojo:[-3453,26.8,-1213.16],rumbo:-.532,inclinacion:.435,campo:48}],
-    alcance:'Cuatro cubiertas junto a la pista según foto aérea · portería y demás casas estimadas',fuente:'https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg'},
+     ojo:[-3453,26.8,-1213.16],rumbo:-.532,inclinacion:.435,campo:48},
+     {vista:'alero',nombre:'Alero junto a la curva',origen:[-3471.986,-1174.126],ojo:[-3462.718,14.94,-1215.895],
+   rumbo:0.12794,inclinacion:0.30181,campo:36,encuadre:0.457}],
+    alcance:'Cuatro cubiertas y alero hacia la pista según fotos aéreas · portería y resto estimados',fuente:'https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg'},
   {id:'villa-rincon-parque',n:'Rincón del Parque',dir:'Carrera 51B #98-241 · Villa Santos',
     residenciaPropia:732229805,ocultar:puntos(rincon),
     x:-3447.58,z:-1236.46,a:Math.atan2(7.98,2.24),elevacion:-.111,radio:167,dibujar:parque,
