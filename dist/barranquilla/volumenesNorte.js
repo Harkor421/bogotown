@@ -16,7 +16,7 @@ export const volumenesNorte={
  'riomar-azure':[[28.08,0xc9906f,9]],
  'villa-elisa':[[12.69,0xeeeae3,4],[12.69,0xeeeae3,4]],
  'villa-48-balaustres':[[13.5585,0xe7decb,4]],
- 'villa-boreal':[[18.72,0xe0dcd1,6]],
+ 'villa-boreal':[[14.586,0xf0ede5,5]],
  'riomar-azalea':[[31.294,0xb17050,10]],
  'villa-98b-bloques':[[12.48,0xdfd9cb,4],[12.48,0xdfd9cb,4]],
  'riomar-turkana':[[55.752,0xb57254,17]],

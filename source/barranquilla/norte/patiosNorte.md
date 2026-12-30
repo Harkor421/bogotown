@@ -25,9 +25,38 @@ El [contorno 1244655637](https://www.openstreetmap.org/way/1244655637) figura ba
 | [Calle 107 #49E-60](https://valortotal.com.co/edificio/barranquilla/calle-107-49e-60) | 3 | 36 | 2005 |
 | [Conjunto Palma Real, calle 106 #49-21](https://valortotal.com.co/edificio/barranquilla/conjunto-palma-real) | 15 | 29 | 2014 |
 
-El destino `villa-107-49e` usa la dirección de la primera fila y el alcance **Referencia del sector**. Hay nueve plantas de tres pisos en el inventario, de 5,3 a 16,7 m de frente. Se conservan su orientación y tamaño. Las tres más anchas reciben dos crujías cada una y las otras seis una por planta. La suma da doce frentes por nivel. Esa distribución es una hipótesis de modelado, sin verificación de la división de las unidades.
+[Ver las cubiertas en el juego](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-107-49e&vista=cubiertas). La cámara se acerca a los testeros de la carrera 49E. La vista principal conserva el acceso próximo a la 50.
 
-Para el diseño se consultaron [esta ficha de Villa Santos](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191775626) y su [fotografía de fachada](https://cdn2.infocasas.com.uy/repo/img/68dc5457882ed_infocdn__100673-26-30100166jpg.jpg). La imagen muestra un edificio del barrio de distinta altura. Se empleó como referencia para los paños rojos con ventanas rectangulares, los balcones blancos de esquina redondeada, la baranda oscura y el cerramiento sobre zócalo. No se pudo comprobar que las fachadas de la 107 tengan esos acabados. El acceso es estimado por la cartografía. Su placa con la dirección es orientativa.
+### Las tejas de la calle 107
+
+La [panorámica de La Ría](https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg) del [anuncio 191707653](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191707653) permite seguir la hilera de teja entre las masas blancas de [Elisa](villa49Edificios.md) a la izquierda y la torre arena de [Alpha](villaAlpha.md) a la derecha. El [balcón del anuncio 8005748](https://images.wasi.co/inmuebles/b355202020240820091747.jpeg) de [Nicasia](https://inmobiliarianicasia.com/apartamento-venta-villa-santos-barranquilla/8005748) muestra el mismo orden de las tres piezas desde La Ría.
+
+En la toma de 1000 × 750 se distingue un faldón continuo hacia Alpha, con pequeñas cubiertas salientes hacia la 107. En el extremo de la 49E se ve parte de un muro ocre con huecos en sombra. La [foto 6 de la terraza de Elisa](https://colombia.mercad.net/aviso/edificio-elisa-apartamento-en-venta-en-villa-santos-barranquilla) aporta un ángulo independiente. Detrás del pretil asoman tejas rojizas justo debajo del costado de Alpha y a la derecha del nicho de la terraza.
+
+| Plantas de OpenStreetMap | Lectura en las fotos | Certeza |
+| --- | --- | --- |
+| [751942765](https://www.openstreetmap.org/way/751942765) | Testero, primer faldón y salientes. Desde Elisa la teja asoma a la derecha del nicho. | Correspondencia probable, con el pie de la fachada tapado por árboles. |
+| [703270353](https://www.openstreetmap.org/way/703270353) | Segundo tramo. Desde Elisa el remate asoma por debajo de Alpha. | Correspondencia probable del tejado. |
+| [703270354](https://www.openstreetmap.org/way/703270354) | Continuación de la pendiente y salientes en la vista desde La Ría. | Tramo probable. Los límites de las cubiertas contiguas no se leen con precisión. |
+| 703270355 a 703270360 | La torre alta oculta buena parte de la hilera que sigue hacia la 50. | Patrón extendido a partir de las tres primeras piezas. Falta verificar cada cubierta. |
+
+El resultado reemplaza la composición de ladrillo y terrazas planas tomada de [una foto de otro edificio](https://cdn2.infocasas.com.uy/repo/img/68dc5457882ed_infocdn__100673-26-30100166jpg.jpg). Se conserva la orientación de las nueve plantas y los tres pisos del inventario. El modelo estima 2,59 m entre pisos y 8,84 m hasta el vértice de los faldones. Los tres bloques más anchos se dividen en dos crujías y los otros seis en una. Esta hipótesis produce doce frentes por nivel, compatible con 36 apartamentos. La forma de la cumbrera en los extremos, el número de pequeños tejados, las barandas, el tono de los muros, la distribución, los bajos, la portería y su placa permanecen aproximados. No se han identificado frentes de viviendas individuales.
+
+### Comprobación de perspectiva
+
+Para La Ría se usó la cámara de [Lemans](villaLemans.md). Para Elisa se tomó el punto y el giro descritos en su ficha. Los valores observados se estiman en la imagen completa, desde la esquina superior izquierda.
+
+| Referencia | Lectura aproximada | Proyección |
+| --- | --- | --- |
+| Remate de 751942765 desde La Ría | (593, 477) | (596, 474) |
+| Remate de 703270353 desde La Ría | (603, 471) | (606, 468) |
+| Remate de 703270354 desde La Ría | (610, 466) | (614, 465) |
+| Tejas bajo Alpha, en la columna 175 de la foto de Elisa | fila 404 | fila 401 |
+| Tejas a la derecha del nicho, en la columna 487 de la foto de Elisa | fila 391 | fila 391 |
+
+La separación de unos pocos píxeles impide medir el paso de cada techo con exactitud. Desde la terraza del juego queda expuesta una porción de tejas mayor que en la foto. La vegetación y las dimensiones estimadas del nicho afectan a esta vista.
+
+Con `node source/barranquilla/norte/prueba_palmeraReal.mjs` se comprueban proyecciones, anclajes, rótulo y rayos a las nueve cumbreras. El taller produjo 641 instancias a distancia media y 1212 de cerca, repartidas entre dos celdas. En una prueba adicional las muestras del modelo no tocaron plantas ajenas. La distancia mínima al borde de la calzada fue de 0,69 m.
 
 ## Pruebas del módulo
 

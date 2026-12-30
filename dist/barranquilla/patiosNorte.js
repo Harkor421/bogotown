@@ -173,72 +173,88 @@ function entrada(d){
   d.arbol(u,v,h,'palma')
 }
 
-// Calle 107. Los tres volúmenes anchos se dividen en dos crujías y los
-// demás en una, para distinguir doce frentes por cada una de las plantas.
-function balcon(d,b,u,y,v,w){
- b(u,y+.035,v+.473,w,.175,1.224,marfil)
- b(u,y+.323,v+1.019,w-.343,.623,.162)
- b(u,y+1.094,v+1.019,w-.341,.052,.055,metal)
- for(const k of lados){
-  b(u+k*(w*.5-.071),y+.315,v+.411,.14,.608,.903,blanco)
-  d.caja(u+k*(w*.5-.126),y+.326,v+.935,.248,.63,.147,k*.786,blanco)
+// Calle 107. En las panorámicas desde La Ría se distingue la larga
+// pendiente hacia Alpha y, sobre la 107, varios salientes de teja.
+// La galería de Elisa permite limitar la altura de las dos primeras.
+function tejados107(d,b,w,f,h,m,id){
+ const v=f/2,centro=-1.438,fondo=f-2.138
+ const teja=id%2?0xb56043:0xb96348,canto=0x814331
+ // Los extremos se cierran con dos aguas. La cara de hastial queda
+ // entre los dos faldones. Las crujías dan al lado positivo de v.
+ b(0,h-.028,centro,w+.257,.19,fondo+.014,canto)
+ d.tejado(0,h+.034,centro,w+.294,1.04,fondo,teja,true)
+ d.viga(-w*.5-.143,h+1.074,centro,w*.5+.143,h+1.074,centro,.107,0x9a4e35)
+ for(let i=0;i<m;i++){
+  const ancho=w/m,x=(i-(m-1)*.5)*ancho
+  b(x,h-.21,v-1.243,ancho-.265,.198,5.123,canto)
+  d.tejado(x,h-.124,v-1.243,ancho-.23,.923,5.159,i?teja:0xc56c4a)
   if(!d.detalle)continue
-  b(u+k*(w*.5-.071),y+1.089,v+.424,.058,.053,1.111,metal)
-  b(u+k*(w*.5-.091),y+.846,v+.986,.056,.528,.057,metal)
+  b(x,h-.336,v+1.272,ancho-.316,.114,.129,0x713c2b)
+  for(const k of [-1,1])b(x+k*ancho*.342,h-.447,v+1.071,.118,.189,.454,canto)
  }
- if(!d.detalle)return
- for(let j=-2;j<=2;j++)b(u+j*(w-.31)*.156,y+.836,v+1.021,.031,.48,.031,metal)
- for(const k of lados)d.viga(u,y+.618,v+1.04,u+k*.223,y+.866,v+1.04,.014,metal)
 }
-
 function apartamentos(d,[x,z,a,w,f,n,id]){
- const b=situar(d,x,z,a)
- const v=f*.5,h=3.12*n,m=w>10?2:1,an=w/m
- const tono=id%3===1?0xb86149:id%3===2?0xc77658:0xba5840
- b(0,h*.5-1,0,w-.064,h+2,f-.422,blanco)
- b(0,h+.106,0,w+.053,.256,f+.195,marfil)
- b(0,h+.468,0,w-.192,.514,f-.065,blanco)
+ const b=situar(d,x,z,a),v=f/2,paso=2.59,h=n*paso,m=w>10?2:1,an=w/m
+ const pared=id%3===1?0xe5bc86:id%3===2?0xe7c392:0xe7c08c
+ const borde=0xf4dbb5,pardo=0x583e32
+ b(0,h*.5-.86,0,w-.124,h+1.72,f-.387,pared)
+ b(0,.014,0,w-.027,.912,f-.263,0xb38e69)
+ tejados107(d,b,w,f,h,m,id)
+ // No hay fotografía del acceso a cada apartamento. Se mantiene
+ // la distribución de doce vanos por nivel y se estiman los bajos.
  for(let j=0;j<m;j++){
   const u=(j-(m-1)*.5)*an,signo=m===2?(j?-1:1):id%2?1:-1
   const vano=u+signo*.197*an,puerta=u-signo*.218*an
-  b(vano,(h+2.65)*.5,v-.097,an*.53,h-2.65,.968,tono)
-  b(vano,1.219,v-.076,an*.42,3.273,.391,0xd7c5ac)
-  b(puerta,1.128,v-.149,an*.252,2.316,.226,humo)
-  b(puerta,.099,v+.262,an*.419,.216,1.114,marfil)
-  b(puerta,2.678,v+.457,an*.523,.203,1.485,blanco)
+  b(vano,h*.5-.098,v-.102,an*.51,h-.234,.823,pared)
+  b(puerta,1.117,v-.182,an*.252,2.243,.214,pardo)
+  b(puerta,.076,v+.239,an*.419,.183,1.087,marfil)
   for(let i=0;i<n;i++){
-   const y=i*3.12,cristal=(i+j+id)%3?azul:humo
-   const ventana=i?v+.385:v+.131
-   b(vano,y+1.607,ventana,an*.344,1.362,.138,cristal)
-   b(u,y+1.578,-v+.184,an*.466,1.278,.163,cristal)
+   const y=i*paso,cristal=(i+j+id)%3?0x495352:0x373d41
+   b(vano,y+1.411,v+.315,an*.33,1.248,.12,cristal)
+   b(u,y+1.423,-v+.184,an*.445,1.219,.163,cristal)
+   b(vano,y+.777,v+.37,an*.37,.086,.198,borde)
    if(i){
-    b(puerta,y+1.256,v-.157,an*.287,2.347,.169,cristal)
-    balcon(d,b,puerta,y,v-.164,an*.444)
+    b(puerta,y+1.076,v-.159,an*.288,2.153,.157,cristal)
+    b(puerta,y-.038,v+.433,an*.422,.189,1.288,borde)
+    b(puerta,y+.29,v+.977,an*.397,.543,.154,pared)
+    b(puerta,y+.983,v+.974,an*.399,.052,.067,pardo)
+    for(const k of lados){
+     b(puerta+k*an*.19,y+.296,v+.404,.134,.58,1.118,pared)
+     b(puerta+k*an*.19,y+.768,v+.975,.046,.461,.057,pardo)
+    }
    }
    if(!d.detalle)continue
-   b(vano,y+.91,ventana+.106,an*.369,.083,.218,marfil)
-   b(vano,y+1.603,ventana+.083,.063,1.358,.062,metal)
-   b(vano,y+1.954,ventana+.092,an*.345,.053,.051,metal)
-   b(puerta,y+1.218,v-.031,.069,2.296,.086,blanco)
+   b(vano,y+1.405,v+.392,.059,1.238,.06,borde)
+   b(vano,y+1.746,v+.389,an*.33,.048,.05,borde)
+   b(puerta,y+1.143,v-.063,.066,2.121,.086,borde)
+   b(u,y+1.406,-v+.089,.075,1.22,.066,marfil)
    if(i){
-    b(vano,y+.249,v+.391,an*.527,.041,.052,0x863f31)
+    for(let k=-3;k<=3;k++)b(puerta+k*an*.047,y+.768,v+.972,.026,.431,.04,pardo)
     if((id+i+j)%3===1){
-     const t=puerta+an*.116
-     d.tronco(t,y+.461,v+.397,.214,.167,.626,barro)
-     d.esfera(t,y+.93,v+.394,.417,.331,.341,verde)
+     d.tronco(puerta,y+.377,v+.486,.205,.16,.602,barro)
+     d.esfera(puerta,y+.848,v+.484,.403,.316,.331,verde)
     }
    }else{
-    b(puerta+an*.088,1.141,v+.004,.044,.441,.076,0xd3b774)
-    b(vano,-.118,v+.679,an*.389,.858,.893,tono)
+    b(puerta+an*.088,1.062,v-.033,.045,.382,.063,0xd3b774)
+    b(vano,-.118,v+.679,an*.389,.858,.893,barro)
     for(let k=-2;k<=2;k++)
      d.esfera(vano+k*.072*an,.427,v+.687,.355,.218+.087*Math.cos(id+k),.399,k%2?verde:0x688738)
    }
   }
  }
+ // En el testero junto a la 49E asoman huecos en sombra y pilastras
+ // claras bajo el alero. Las demás caras de los testeros se estiman.
  for(const k of lados)for(let j=0;j<n;j++){
-  b(k*w*.5,1.613+j*3.12,-f*.191,.126,1.203,1.598,azul)
-  b(k*w*.5,1.549+j*3.12,f*.267,.118,1.294,1.985,humo)
+  const y=1.421+j*paso
+  for(const l of lados){
+   const z=l*f*.212
+   b(k*(w*.5-.049),y,z,.12,1.298,2.14,0x4b433d)
+   b(k*(w*.5+.037),y-.632,z,.213,.096,2.314,borde)
+   if(d.detalle)b(k*(w*.5+.019),y,z,.057,1.284,.071,pardo)
+  }
  }
+ if(id===751942765)for(const t of [-.452,-.095,.095,.452])
+  b(w*.5-.018,h*.5,t*f,.196,h-.054,.48,borde)
  if(id===703270354||id===703270358||id===751942765)
   d.arbol(-w*.4,v+1.72,5.643,'palma')
 }
@@ -266,8 +282,11 @@ function reja107(d){
 export const patiosNorte=[{
  id:'villa-107-49e',n:'Conjunto Residencial Palmera Real',dir:'Calle 107 #49E-60',
  x:-4060.15,z:-1471.9,a:2.707,elevacion:-.209,radio:144,
- residenciaPropia:1244655637,alcance:'Referencia del sector',
- fuente:'https://portalhistorico.ramajudicial.gov.co/documents/39413595/70924130/08001310300320080004601.pdf/8e927cea-0010-4b39-be24-5462d279af89#page=4',
+ residenciaPropia:1244655637,pisosJuego:3,alturaJuego:8.844,
+ alcance:'Tejas y testero vistos desde La Ría y Elisa · acceso y fachadas estimados',
+ perspectivas:[{vista:'cubiertas',nombre:'Tejados de Palmera Real',origen:[-4083.6,-1384.2],
+  ojo:[-4128,27,-1348],rumbo:.718,inclinacion:.279,campo:39,encuadre:.41}],
+ fuente:'https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191707653',
  ocultar:calle107.map(([x,z])=>[x,z]),
  dibujar(d){
   for(const p of calle107)apartamentos(d,p)

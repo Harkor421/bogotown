@@ -22,3 +22,7 @@ Estas búsquedas quedan fuera del cómputo de frentes verificados.
 - [Equus](https://www.fincaraiz.com.co/apartamento-en-arriendo-en-villa-santos-barranquilla/193465314). La dirección 49E-29 difiere de [la 49E-49](https://co.near-place.com/lodging-nearby-edificio-equus-calle-103-49e-49-apto-6a-barranquilla). Hace falta una vista de la entrada con número o nombre.
 - [Mykonos](https://valortotal.com.co/edificio/barranquilla/edificio-mykonos). La foto de carrera 49C #99-30 que aparece en la búsqueda corresponde a Skorpio. No se reutilizó en el 99-106.
 - [Ciudad de Huesca](https://valortotal.com.co/edificio/barranquilla/edificio-ciudad-de-huesca) y [Latitud](https://valortotal.com.co/edificio/barranquilla/edificio-latitud-edificio). Se localizaron las fichas inmobiliarias. Faltan fotos exteriores atribuibles a esos edificios.
+
+## Vista con las cubiertas vecinas
+
+La toma de calle incorpora el cristal de la pieza lateral, un remate de borde claro, la jardinera y el portón de lamas a la derecha de la escalera. La foto es oblicua y no deja ver el fondo de ese acceso. Su profundidad y sus límites se estiman a partir del espacio entre las dos plantas vecinas. Se mantiene el acceso de la izquierda y se separa la reja del volumen de [las cubiertas de la 103](villaTejas103.md).

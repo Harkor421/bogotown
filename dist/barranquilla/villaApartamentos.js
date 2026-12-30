@@ -129,6 +129,51 @@ function danges(d){
   rotulo('50-56',.385,2.067,.319)
  }
 
+
+ // Costado a la derecha de la escalera. El paño vidriado queda detrás
+ // de la jardinera. Se conserva el paso inclinado hasta el portón.
+ const jardinera=rasante(11.477,12.314)
+ b(11.588,1.361,8.074,3.069,4.346,3.748,cal)
+ b(11.598,2.458,9.974,2.998,2.108,.142,0x30444e)
+ b(13.152,2.472,8.619,.111,2.115,2.69,0x35484f)
+ b(11.661,3.704,8.398,3.587,.313,4.267,marfil)
+ b(11.657,3.481,10.09,3.463,.143,.622,metal)
+ b(11.658,1.387,10.097,3.339,.113,.399,aluminio)
+ b(11.573,.834,10.638,3.041,.875,1.142,cal)
+ for(const u of [10.283,11.736,13.098])b(u,2.478,10.066,.087,2.094,.096,aluminio)
+ for(const v of [8.582,9.877])b(13.211,2.458,v,.086,2.193,.101,aluminio)
+ for(const u of [13.439,16.508,19.577]){
+  const y=rasante(u,12.037)
+  b(u,y+1.192,12.037,.217,3.2,.336,marfil)
+  b(u,y+2.816,12.037,.285,.103,.422,cal)
+ }
+ const zP=12.038
+ for(const u of [14.976,18.042]){
+  const y=rasante(u,zP)
+  for(const h of [.128,2.728])b(u,y+h,zP,2.939,.103,.138,acero)
+  for(let k=0;k<15;k++)b(u,y+.294+k*.161,zP,2.963,.082,.144,0x969994)
+  if(detalle){
+   b(u,y+1.392,zP-.093,.087,2.677,.089,metal)
+   b(u-1.313,y+1.387,zP-.096,.089,2.662,.09,acero)
+   b(u+1.313,y+1.387,zP-.096,.089,2.662,.09,acero)
+  }
+ }
+ d.adoquin(16.473,14.567,6.172,4.893,0xc5bbb1)
+ b(11.953,jardinera+.263,12.049,2.673,1.291,.305,cal)
+ b(11.956,jardinera+.914,12.048,2.761,.098,.402,marfil)
+ b(11.926,jardinera+.364,12.692,2.761,.987,1.157,0x898479)
+ b(11.937,jardinera+.886,12.703,2.847,.115,1.25,cal)
+ for(let i=0;i<7;i++){
+  const u=10.721+.397*i
+  d.esfera(u,jardinera+1.037+.104*sin(i),12.697,.475,.411,.38,i%2?0x51652f:0x5b733a)
+  if(detalle)for(let k=0;k<3;k++)d.mata(u,jardinera+1.057,12.633+.131*k,.741+.12*cos(k*i),i+k*2.38,k?0x4a6a33:0x788346)
+ }
+ if(detalle)for(let k=0;k<11;k++){
+  const u=12.914+.235*cos(k*2.41),v=10.69+.222*sin(k*2.41)
+  d.viga(12.914,1.25,10.64,u,1.683+.188*sin(k),v,.035,0x344d25)
+  d.mata(u,1.71,v,.75+.263*cos(k*3.147),k*2.414,0x526c2c)
+ }
+
  // Escalera de piedra con descansillo y pasamanos paralelos al tramo.
  const piso=1.224,llegada=14.08,escalones=11,paso=.314,
   arranque=llegada-escalones*paso,calle=rasante(3.22,llegada)+.074
@@ -184,6 +229,9 @@ function danges(d){
  d.orientar()
 }
 
+// Límites de la pieza lateral y del portón. La calzada y la escalera
+// no están dentro de estos polígonos.
+const limite=(a,b,c,d)=>[...situar(a,b),...situar(c,b),...situar(c,d),...situar(a,d)]
 const [x,z]=situar(-7.46,26.15),[u,v]=situar(-.16,9.72)
 export const villaApartamentos=[{
  id:'villa-danges',n:'Edificio Danges',dir:'Calle 103 #50-56',
@@ -192,5 +240,10 @@ export const villaApartamentos=[{
  fuente:'https://cdn2.infocasas.com.uy/repo/img/6a0e07f99eea1_infocdn__97350-25-18795340jpeg.jpeg',
  ocultar:[[X,Z]],pisosJuego:11,alturaJuego:35,
  edificio:{x:X,z:Z,h:35,ancho:20.4,encuadre:.556,nombre:'Edificio Danges'},
+
+ perspectivas:[{vista:'calle',nombre:'Danges y la 103',origen:[X,Z],
+  ojo:[-3796.647,1.0594,-1444.5472],rumbo:2.705,inclinacion:-.27822,campo:66.606,encuadre:.68}],
+ solidos:[limite(10.109,6.174,13.238,10.01),limite(13.303,11.86,19.697,12.21),limite(10.539,12.013,13.317,13.27)],
+ alto:3.866,altosSolidos:[3.866,2.87,1.08],
  dibujar:danges
 }]

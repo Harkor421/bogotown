@@ -7,7 +7,7 @@ Cuatro vistas reúnen cinco huellas. Los ángulos se calculan desde el borde hac
 | Visita | Huella en el juego | Dirección en la carrera 48 | Placa 105 | Predio 315 | Obra 310 | Evidencia del exterior |
 |---|---|---|---|---|---|---|
 | villa-zaky | osm_-16005_751884087 | 100-202 | 432622 | 16129 | 24826 | Fotos parciales del frente y de la terraza |
-| villa-lanzerotti | osm_-15005_751892510 | 100-78 | 432626 | 16651 | 201333 | Planta y niveles. Falta foto de esta torre |
+| villa-lanzerotti | osm_-15005_751892510 | 100-78 | 432626 | 16651 | 201333 | Planta, niveles y foto del extremo derecho junto a la rampa |
 | villa-maxxis | osm_-15004_751570670 | 99-121 | 430618 | 124285 | 199844 | Planta y ladrillo rojo descrito. Falta foto de calle |
 | villa-99-107 | cat_-15004_23847_1 | 99-107, vivienda 1 | 451535 | 16610 | 23847 | Planta y dos pisos. Falta foto de la vivienda |
 | villa-99-107 | cat_-15004_23847_2 | 99-107, vivienda 2 | 451535 | 16610 | 23847 | Planta y dos pisos. Falta foto de la vivienda |
@@ -18,7 +18,11 @@ La [galería del edificio](https://cl.theinformationspot.com/c/barranquilla/edif
 
 ### Lanzerotti
 
-El nombre viene de [OSM 751892510](https://www.openstreetmap.org/way/751892510). La [ficha de ALB](https://www.metrocuadrado.com/m2-content/microsites/proyectos/temp/lanzeroty2/ubicacion.html) cita el 100-78 como sala de ventas de Lanzerotti 2. Esa segunda torre tiene placa 100-102 y [modelo independiente](villaDos.md). Se descartan las fotos de piscina de [otra ficha con el número 100-102](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-lanzerotti). En la torre del 100-78, las dimensiones de planta y el número mínimo de pisos están documentados. Los balcones, el tono arena, las puertas y el rótulo se estiman.
+El nombre viene de [OSM 751892510](https://www.openstreetmap.org/way/751892510). La [ficha de ALB](https://www.metrocuadrado.com/m2-content/microsites/proyectos/temp/lanzeroty2/ubicacion.html) cita el 100-78 como sala de ventas de Lanzerotti 2. Esa segunda torre tiene placa 100-102 y [modelo independiente](villaDos.md). Se descartan las fotos de piscina de [otra ficha con el número 100-102](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-lanzerotti). En la torre del 100-78, las dimensiones de planta y el número mínimo de pisos están documentados.
+
+En el extremo izquierdo de la [foto del Boreal](https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg) se reconocen la escalera clara, un descanso alto, el revestimiento de ladrillo, las placas pequeñas, el ventanal con travesaño y el paño opaco del nivel superior. La [identificación del Boreal](villa48Altos.md) y la planta distrital de Lanzerotti sitúan este extremo al oeste inmediato de la rampa. La placa visible es demasiado pequeña para leer sus cifras. Las escaleras y la palmera se colocaron sobre la pendiente del juego. La altura del descanso, el número de escalones y las divisiones del cristal son aproximaciones. El centro del acceso, las plantas altas, los balcones y el rótulo siguen estimados.
+
+La [vista de la rampa y las dos fachadas](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-boreal&vista=costado) permite comprobar la relación entre los dos inmuebles. En las pruebas aisladas se contaron 228 y 565 instancias para Lanzerotti. Ninguno de los 5085 puntos de muestreo en planta del nivel cercano ocupó la calzada ni otro edificio. La vista inicial de Lanzerotti intersecó el edificio a 12,85 m.
 
 ### Maxxis
 

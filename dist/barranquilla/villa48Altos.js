@@ -1,3 +1,5 @@
+import {cota} from './terreno.js'
+import {accesoBoreal} from './accesoBoreal.js'
 // Carrera 48 entre las calles 100 y 102. Ver norte/villa48Altos.md.
 // Dos ángulos junto a Ónix. Sin matrícula, nombre ni portería atribuidos.
 const crema=0xe7decb,marfil=0xf6f0df,arena=0xd9ceb8,cal=0xece9e1,
@@ -142,24 +144,165 @@ function balaustrada(d){
  d.orientar()
 }
 
-// 751892511. Lado C de la manzana 8. Seis niveles documentados.
-// Se usan paños neutros y solo vanos orientativos. Quedan pendientes
-// el frente real, la portería y los acabados de este Boreal residencial.
+// 751892511. En el frente de la 48 se ven cuatro pisos de balcones
+// sobre el jardín. Los apartamentos se numeran del primero al quinto.
 function boreal(d){
  const {b,ventanas}=volumen(d,-3714.1,-1026.6,-.442)
- const paso=3.12,H=paso*6
- b(0,H/2-.65,0,16.18,H+1.3,24.56,0xe0dcd1)
- b(0,-.299,0,16.24,1.79,24.63,gris)
- b(0,H-.076,0,16.27,.19,24.65,cal)
- b(0,H+.041,0,16,.061,24.42,0xa2a5a1)
- for(const s of [-1,1]){
-  b(0,H+.16,s*12.233,16.21,.34,.126,cal)
-  b(s*8.025,H+.16,0,.126,.34,24.43,cal)
-  b(0,H+.363,s*12.234,16.28,.066,.183,gris)
-  b(s*8.026,H+.363,0,.183,.066,24.36,gris)
-  ventanas(-s*8.075,s*12.28,s*16.15,0,4,6,paso,1.835,2.39,1.64)
-  ventanas(s*8.09,s*12.26,0,-s*24.52,6,6,paso,1.835,1.76,1.47)
+ const blanco=0xf0ede5,ladrillo=0xc77552,acero=0x9a9588,negro=0x363330,
+  oscuro=0x3f302b,cristal=0x5b4c47,verde=0x5f8833,losa=3.534,paso=2.763,
+  techo=losa+4*paso,ancho=16.438
+ b(0,(techo+losa)*.5,-.674,ancho,techo-losa,23.38,blanco)
+ b(0,1.003,-.697,ancho,5.052,23.344,blanco)
+ // Franjas verticales de ladrillo, torre central blanca y balcones
+ // cortos abiertos a dos lados. El piso alto da a la azotea cercada.
+ const paños=[[-4.013,3.108],[6.105,2.359]]
+ for(const [x,w] of paños){
+  b(x,(techo+losa)*.5-.041,11.664,w,techo-losa+.082,1.496,ladrillo)
+  if(d.detalle)for(let i=0;i<4;i++)d.planta('boreal-hiladas',x,losa+i*paso,12.417,0,w,c=>{
+   for(let k=1;k<18;k++)c(0,paso*k/18,0,1,.009,.009,0xb36a50)
+  })
+  baranda(x,techo+.418,12.323,w)
+  b(x,techo+.18,12.31,w,.486,.227,ladrillo)
  }
+ b(.808,(techo+losa)*.5-.041,11.662,2.064,techo-losa+.082,1.536,blanco)
+ b(.808,techo+.176,12.338,2.064,.482,.187,blanco)
+ baranda(.808,techo+.418,12.323,2.064)
+ function hueco(x,y,z,w,h,osc=cristal){
+  b(x,y,z,w+.102,h+.117,.091,oscuro)
+  b(x,y,z+.056,w,h,.065,osc)
+  d.cristalClaro(x,y,z+.098,w,h,.036,0x937968)
+  if(!d.detalle)return
+  b(x,y,z+.124,.041,h,.051,acero)
+  b(x,y-h*.5-.051,z+.047,w+.192,.063,.278,gris)
+ }
+ function baranda(x,y,z,w,a=0){
+  d.planta('boreal-baranda',x,y,z,a,w,c=>{
+   for(const t of [.014,.554])c(0,t,0,1,.044,.054,acero)
+   for(const j of [-.477,0,.477])c(j,.284,0,.018,.563,.048,acero)
+   if(d.detalle)for(let j=0;j<10;j++)c((j+.5)/10-.5,.284,0,.008,.523,.021,acero)
+  })
+ }
+ const miradores=[[-6.904,2.626],[-1.366,2.148],[3.388,3.034],[7.748,.962]]
+ for(let i=0;i<4;i++){
+  const y=losa+paso*i
+  for(const [x,w] of paños)hueco(x,y+1.509,12.436,w*.756,1.27)
+  hueco(.773,y+1.515,12.446,1.083,1.301)
+  for(const [u,w] of miradores){
+   hueco(u,y+1.213,11.045,w*.817,2.267,i%2?cristal:0x55413d)
+   b(u,y-.091,11.687,w,.237,1.601,blanco)
+   b(u,y+.273,12.359,w,.576,.219,blanco)
+   baranda(u,y+.56,12.381,w-.084)
+   if(d.detalle&&w>1.2){
+    // Roseta geométrica en el centro de la baranda y foco bajo la losa.
+    for(const k of [-1,1])for(const j of [-1,1])
+     d.viga(u+k*.162,y+.846,12.421,u,y+.846+j*.223,12.421,.019,negro)
+    b(u,y-.233,11.629,.204,.062,.203,0xe2d5b8)
+   }
+   if(i===3){
+    b(u,techo-.112,11.69,w,.208,1.604,blanco)
+    b(u,techo+.204,12.355,w,.519,.221,blanco)
+    baranda(u,techo+.46,12.356,w-.079)
+   }
+   const s=u<-5?-1:u>7?1:0
+   if(s){
+    b(u+s*(w*.5-.088),y+.256,11.653,.174,.609,1.421,blanco)
+    baranda(u+s*(w*.5-.084),y+.56,11.666,1.425,Math.PI/2)
+   }
+  }
+  // Costado de la rampa. Alterna vanos de estancia, puertas de
+  // servicio y ranuras cortas a la altura del dintel.
+  for(const [z,w,h] of [[7.724,.82,.537],[5.718,2.271,1.198],[1.521,1.377,1.226],[-.966,2.624,1.227],[-4.204,.722,.549],[-6.644,1.214,1.216],[-9.747,1.669,1.181]]){
+   const v=y+2.138-h*.5
+   b(-8.237,v,z,.082,h+.145,w+.126,arena)
+   b(-8.297,v,z,.047,h,w,cristal)
+   if(d.detalle){
+    b(-8.301,v-h*.5-.021,z,.101,.067,w+.177,gris)
+    b(-8.324,v,z,.025,h,.047,acero)
+   }
+  }
+ }
+ // Entrada retranqueada y ventanilla hacia el antejardín.
+ b(.019,losa-.151,11.715,16.397,.148,1.301,cal)
+ for(const [u,w] of [[-6.996,1.18],[-2.418,.628],[1.35,.702],[6.971,.638]])
+  b(u,1.651,11.556,w,3.623,1.282,blanco)
+ b(-3.441,1.634,11.163,6.252,3.606,.362,0x9b513d)
+ hueco(-.996,2.339,11.391,1.061,.945,oscuro)
+ hueco(1.896,2.045,11.078,1.601,2.112,0x342c2a)
+ b(1.879,3.18,11.876,2.277,.127,1.789,cal)
+ b(.018,.404,11.521,16.281,1.179,1.221,0x9d5c4a)
+ for(let i=0;i<3;i++)b(2.066,.598-.084*i,12.428+i*.393,2.221,.763-.177*i,.401,cal)
+ // Cerramiento y pasos peatonales a distintas cotas del terreno.
+ for(const [u,w,t] of [[-6.736,2.957,.382],[-3.637,3.152,.563],[-.541,2.988,.788],[4.704,2.723,.965],[7.21,2.216,1.083]]){
+  b(u,t-.626,15.41,w,1.247,.218,0xab5841)
+  b(u,t-.014,15.411,w+.013,.089,.273,0xc06b57)
+  for(const h of [.133,1.432])b(u,t+h,15.425,w,.058,.079,negro)
+  b(u-w*.5,t+.789,15.43,.101,1.686,.101,negro)
+  if(d.detalle)d.planta('boreal-puntas',u,t,15.427,0,w,c=>{
+   for(let i=0;i<14;i++){
+    const x=(i+.5)/14-.5
+    c(x,.812,0,.011,1.622,.035,negro)
+    c(x,1.541,0,.023,.044,.071,acero)
+    c(x,1.575,0,.016,.089,.052,acero)
+   }
+  })
+  if(!d.detalle)for(let k=-4;k<=4;k++)b(u+k*w/9,t+.784,15.417,.044,1.554,.038,negro)
+ }
+ for(const s of [-1,1]){
+  const u=2.15+.585*s
+  for(const h of [.622,2.252,2.423])b(u,h,15.431,1.166,.067,.083,negro)
+  for(const k of [-.533,.533])b(u+k,1.493,15.426,.073,1.853,.084,negro)
+  for(let i=-3;i<=3;i++)b(u+i*.142,1.457,15.421,.024,1.604,.033,negro)
+  if(d.detalle)for(const e of [-1,1]){
+   const x=u+.196*e
+   d.viga(x,2.333,15.438,u,2.532,15.438,.021,negro)
+   d.viga(x,2.333,15.438,u,2.13,15.438,.021,negro)
+  }
+  const lado=s<0?-.528:0
+  b(s*8.162,.299+lado,13.726,.192,1.258,3.38,0xac5942)
+  for(const h of [1.049,2.412])b(s*8.173,h+lado,13.703,.061,.064,3.376,negro)
+  d.verja(s*8.174,1.772+lado,13.711,3.427,1.642,.032,Math.PI/2,negro)
+ }
+ for(const [u,w,t] of [[-6.63,2.974,.325],[-3.622,3.021,.512],[-.556,3.093,.716],[5.665,4.768,.851]]){
+  b(u,t-.533,13.671,w,1.066,3.226,0xa7553b)
+  b(u,t,13.676,w,.039,3.208,verde)
+  if(d.detalle)for(let i=0;i<Math.floor(w);i++)d.mata(u-w*.5+i+.417,t,12.557,.308+.26*Math.sin(i*1.84)**2,.84*i,0x618139)
+ }
+ d.adoquin(2.164,14.516,2.206,3.427,0xbc7163,.555)
+ d.adoquin(-3.586,16.285,9.174,1.197,0xb66351)
+ d.adoquin(4.745,16.291,7.296,1.239,0xb66351)
+ // Pavimento estriado. Se apoya en el terreno a ambos lados y
+ // conserva el encuentro con la acera a lo ancho de la rampa.
+ const c=Math.cos(-.442),s=Math.sin(-.442),base=cota(-3714.1,-1026.6)
+ const nivel=(x,z)=>cota(-3714.1+x*c+z*s,-1026.6-x*s+z*c)-base
+ if(d.detalle){
+  d.superficie(0,0,0,'Boreal · rampa estriada',T=>accesoBoreal(T,nivel))
+  for(const x of [-13.158,-8.438]){
+   const y=(z)=>nivel(x,z)+.077+.314*Math.max(0,1-(z-9.872)/7.018)**1.25
+   for(let j=0;j<8;j++){
+    const a=9.872+7.018*j/8,t=9.872+7.018*(j+1)/8
+    d.viga(x,y(a),a,x,y(t),t,.132,arena)
+   }
+  }
+ }
+ b(-10.815,.822,9.734,4.885,3.624,.235,0xd4c4ac)
+ if(d.detalle)for(let j=0;j<11;j++)b(-10.803,-.498+j*.281,9.877,4.429,.036,.057,arena)
+ for(const u of [-13.13,-8.464])b(u,.842,9.792,.277,3.673,.331,ladrillo)
+ b(-10.787,2.695,9.754,4.964,.263,.449,ladrillo)
+ b(-13.395,.887,11.076,.319,3.678,2.991,ladrillo)
+ // Sólo se conocen las ventanas de la izquierda. Los demás lados
+ // y la cubierta, salvo los filetes de la azotea, son estimaciones.
+ ventanas(8.197,10.966,0,-23.19,6,5,paso,2.506)
+ ventanas(8.186,-12.326,-16.378,0,4,5,paso,2.536)
+ b(0,techo-.025,-.688,ancho,.172,23.456,cal)
+ b(0,techo+.08,-.653,16.17,.058,23.169,0xb9b5ac)
+ for(const s of [-1,1]){
+  b(8.106*s,techo+.241,-.57,.159,.346,23.502,cal)
+  b(8.11*s,techo+.605,-.554,.069,.049,23.515,acero)
+  b(8.11*s,techo+.428,-.554,.046,.051,23.515,acero)
+ }
+ b(0,techo+.228,-12.32,16.32,.333,.116,cal)
+ b(0,techo+.236,11.02,16.34,.32,.153,cal)
+ d.arbol(7.322,16.397,5.65,'copa')
  d.orientar()
 }
 
@@ -172,8 +315,12 @@ export const villa48Altos=[
   perspectivas:[{vista:'esquina',nombre:'Balcones de la 48',origen:[-3806.2,-1047.9],
    ojo:[-3810.53,2.1,-1032.857],rumbo:-.998,inclinacion:-.602,campo:81.25,encuadre:.647}]},
  {id:'villa-boreal',n:'Edificio Boreal',dir:'Carrera 48 #100-56',
-  fuente:'https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2021/04/resolucion-n-17215-de-estrato-galindo-polo-asociados.pdf',
-  alcance:'Dirección y seis pisos documentados · planta probable, sin fotografía de fachada',
-  x:-3739.07,z:-1009.15,a:Math.atan2(18.93,7.03),elevacion:-.418,radio:96,
-  alturaJuego:18.72,pisosJuego:6,ocultar:[[-3714.1,-1026.6]],dibujar:boreal}
+  fuente:'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
+  alcance:'Dos fotografías del frente y del costado izquierdo · cubierta y fondo estimados',
+  x:-3739.07,z:-1009.15,a:Math.atan2(18.93,7.03),elevacion:-.317,radio:96,
+  alturaJuego:15.622,pisosJuego:5,ocultar:[[-3714.1,-1026.6]],dibujar:boreal,
+  perspectivas:[{vista:'costado',nombre:'Rampa y costado del Boreal',origen:[-3714.1,-1026.6],
+   ojo:[-3739.41,0.674,-1010.154],rumbo:1.079,inclinacion:-0.134,campo:46.21,encuadre:.762},
+   {vista:'verja',nombre:'Entrada del Boreal',origen:[-3714.1,-1026.6],
+   ojo:[-3730.141,1.503,-1006.595],rumbo:.8116,inclinacion:-.2753,campo:61.54,encuadre:.744}]}
 ]

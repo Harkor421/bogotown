@@ -227,30 +227,44 @@ function maxxis(d){
  d.adoquin(0,15.03,10.93,6.23,0xb98469)
 }
 
+// En el extremo derecho de la fachada se reconocen la escalera clara,
+// el retorno de vidrio del segundo nivel y el frente de ladrillo que
+// aparece en la foto del Boreal. El resto del alzado sigue estimado.
 function lanzerotti(d){
  const {b,vano,placa,piso,jardin,escalera}=herramientas(d,lan)
- const beige=0xb49b7c
+ const beige=0xb49b7c,arcilla=0xbc7344,piedraClara=0xe9ddc3
  b(0,H/2-1,-.64,16.42,H+2,23.03,arena)
  b(0,H/2-1,11.42,3.88,H+2,1.54,beige)
  b(0,H+.112,-.06,16.62,.24,24.38,marfil)
  b(-2.47,H+1.13,-3.29,6.11,2.1,6.43,beige)
  b(-2.47,H+2.27,-3.29,6.51,.19,6.89,arena)
  for(const s of [-1,1]){
-  b(s*6.91,15.94,11.41,2.62,24.26,1.56,arena)
+  b(s*6.91,15.94,11.41,2.62,24.26,1.56,s>0?arcilla:arena)
   b(s*3.78,H+.43,12.09,3.79,.89,.21,marfil)
   for(let i=0;i<8;i++){
    const y=4.08+i*3
-   vano(s*6.89,y+1.56,12.211,1.83,1.64,2,i%3===1?oscuro:vidrio)
+   if(s>0&&i<2){
+    // Paño sobre el rellano, con el vidrio de la derecha doblando
+    // la esquina y carpintería de aluminio en tres luces.
+    b(6.426,y+1.478,12.22,3.633,2.985,.158,arcilla)
+    b(6.346,y+1.345,12.362,3.714,1.964,.08,0x615248)
+    d.cristalClaro(6.346,y+1.345,12.421,3.723,1.954,.068,0x867865)
+    b(8.266,y+1.345,11.626,.087,1.956,1.511,0x605546)
+    for(const t of [.335,1.018,2.369])b(6.362,y+t,12.461,3.845,.064,.062,piedraClara)
+    for(const u of [4.47,6.357,8.227])b(u,y+1.345,12.459,.057,2.069,.062,piedraClara)
+    if(i===1)b(6.337,y+1.024,12.486,3.778,1.197,.04,0xc5c5b8)
+   }else vano(s*6.89,y+1.56,12.211,1.83,1.64,2,i%3===1?oscuro:vidrio)
    vano(s*3.791,y+1.22,10.904,3.39,2.31,3,oscuro)
-   b(s*3.77,y+.034,11.58,3.66,.219,1.62,marfil)
-   b(s*3.77,y+.619,12.257,3.65,.923,.092,0x547480)
-   b(s*3.77,y+1.105,12.265,3.71,.058,.097,marco)
+   const w=s>0&&i<2?2.449:3.66,u=s>0&&i<2?3.164:s*3.77
+   b(u,y+.034,11.58,w,.219,1.62,marfil)
+   b(u,y+.619,12.257,w,.923,.092,0x547480)
+   b(u,y+1.105,12.265,w+.05,.058,.097,marco)
    b(s*4.16,y+1.59,-12.196,3.21,1.74,.08,oscuro)
    for(let k=0;k<4;k++){
     b(s*8.241,y+1.58,8.09-k*5.89,.09,1.53,2.17,vidrio)
     if(!d.detalle)continue
     b(s*8.307,y+1.58,8.09-k*5.89,.055,1.56,.047,marco)
-    b(s*(2.06+k*1.14),y+.619,12.32,.053,.946,.069,marco)
+    b(u+w*(k/3-.5)*.934,y+.619,12.32,.053,.946,.069,marco)
    }
   }
  }
@@ -262,6 +276,26 @@ function lanzerotti(d){
  b(0,y-.78,13.08,5.11,1.56,1.81,piedra)
  escalera(0,14,3.86,y,3)
  for(const s of [-1,1]){
+  if(s===1){
+   const pisoAlto=1.806
+   b(5.352,1.564,11.467,5.726,4.974,1.193,arcilla)
+   if(d.detalle)d.planta('lanzerotti-ladrillo',5.36,pisoAlto,12.073,0,5.709,c=>{
+    for(let i=1;i<20;i++)c(0,.099*i,0,1,.01,.013,0xa1643d)
+   })
+   b(5.384,3.904,12.173,5.757,.222,.773,piedraClara)
+   b(7.699,1.849,12.26,.867,4.014,.426,arcilla)
+   vano(3.513,pisoAlto+1.013,12.112,1.594,2.103,2,oscuro)
+   b(5.439,pisoAlto-.69,12.691,5.576,1.38,1.259,piedraClara)
+   escalera(4.811,13.289,4.214,pisoAlto,9)
+   b(4.903,3.049,12.109,.456,.138,.041,0x876454)
+   b(4.758,2.727,12.106,.253,.155,.04,0x5a7e95)
+   if(d.detalle){
+    for(let j=0;j<8;j++)d.adoquin(7.636,13.543+j*.334,1.082,.32,0xe0d4bf)
+    d.mata(7.591,piso(7.591,14.666),14.666,1.266,1.164,0x537b35)
+   }
+   d.arbol(7.547,15.183,4.387,'palma')
+   continue
+  }
   b(s*2.578,1.46,13.43,.32,3.75,.411,beige)
   vano(s*3.91,y+1.31,10.902,3.25,2.41,3,vidrio)
   b(s*6.81,1.56,10.97,2.559,3.02,.221,metal)
@@ -322,8 +356,8 @@ export const villa47=[
   'https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-zaky',
   'Acceso y balcones',[zak],-2.07,25.34,-.214,zaky),
  vista('lanzerotti','Lanzerotti','100-78',
-  'https://www.openstreetmap.org/way/751892510',
-  'Planta y dirección',[lan],1.88,24.54,-.29,lanzerotti),
+  'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
+  'Fotografía parcial de la esquina baja y escaleras · plantas altas estimadas',[lan],1.88,24.54,-.29,lanzerotti),
  vista('maxxis','Edificio Maxxis','99-121',
   'https://cdn2.infocasas.com.uy/repo/img/6a7f6dfb670b0_infocdn__d67e37fc-a319-48dc-aa97-ce9e97e06bbe.jpeg',
   'Balcón lateral y corredera · repetición por planta, acceso y remate estimados',[maxx],9.51,26.22,-.28,maxxis),

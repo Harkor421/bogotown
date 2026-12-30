@@ -36,6 +36,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-tejas-103':1,
  'villa-santos-110':1,'riomar-tivoli-hilera':1,'riomar-tivoli-salmon':1,'villa-solar-109':2,
  'riomar-biffi-37':1,'riomar-biffi-36':1,'riomar-biffi-32':1,'riomar-biffi-33':1,'riomar-biffi-34':1,'villa-esquina-109':1,
  'riomar-nati':1,'riomar-dos-arcos-58':1,'riomar-franja-57':1,'riomar-azotea-celeste-58':1,'villa-49e-balaustres':1,'villa-isabella':1,
@@ -810,5 +811,84 @@ for(const [id,destino] of red.norte){
    if(geo)assert.equal(obj.geometry,geo)
    geo=obj.geometry
   }
+ }
+}
+
+// Las tres cubiertas de c26988 y el módulo lateral de Danges se comparan
+// en el mismo encuadre. El giro lateral corresponde solo a la fotografía.
+{
+ const q=red.norte.get('villa-tejas-103')
+ const torre=red.norte.get('villa-danges')
+ const [vista]=torre.perspectivas
+ const [x,y,z]=vista.ojo
+ const ojo=new T.Vector3(x,y+cota(...vista.origen),z)
+ const cam=new T.PerspectiveCamera(vista.campo,4/3,.03,160)
+ cam.position.copy(ojo)
+ cam.lookAt(x+Math.sin(vista.rumbo),ojo.y-Math.tan(vista.inclinacion),z-Math.cos(vista.rumbo))
+ cam.rotateZ(-.07861453)
+ cam.updateMatrixWorld()
+ const d=tallerUrbano(-15,-6,true)
+ q.dibujar(d)
+ const g=d.terminar(),m=new T.Matrix4()
+ const t=g.getObjectByName('Tejados')
+ assert.equal(t.count,4)
+ const centros=[]
+ for(let i=0;i<t.count;i++){
+  t.getMatrixAt(i,m)
+  if(m.elements[0]**2+m.elements[2]**2>32)continue
+  const v=new T.Vector3(0,1,0).applyMatrix4(m).project(cam)
+  centros.push([Math.round((1+v.x)*500),Math.round((1-v.y)*375)])
+ }
+ centros.sort((a,b)=>a[0]-b[0])
+ assert.equal(centros.length,3)
+ const foto=[[784,444],[837,446],[887,447]]
+ for(let i=0;i<3;i++)assert.ok(Math.hypot(centros[i][0]-foto[i][0],centros[i][1]-foto[i][1])<13)
+ const prueba=(u,v,h,r=.04)=>red.solidosNorte(-3779+u*Math.cos(-2.036)+v*Math.sin(-2.036),
+  -1422.1-u*Math.sin(-2.036)+v*Math.cos(-2.036),r,h)
+ assert.ok(prueba(11.584,8.248,2.98))
+ assert.ok(prueba(15.721,12.036,.02))
+ assert.ok(!prueba(15.721,12.036,2.95))
+ assert.ok(!prueba(3.219,12.536,.01))
+ for(let u=10;u<44;u+=.17)assert.ok(!prueba(u,15.703,.01,.51))
+ console.log('Calle 103 · remates de teja',centros)
+}
+
+// Verificar el encuentro entre la rampa de hormigón y la carrera 48.
+// La losa debe descargar su textura igual que los rótulos de la celda.
+{
+ const q=red.norte.get('villa-boreal')
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-15,-5,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld()
+  const losa=g.getObjectByName('Boreal · rampa estriada')
+  if(!detalle){assert.equal(losa,undefined);continue}
+  assert.ok(losa.userData.rotulos&&losa.material.map.isDataTexture&&losa.material.map.generateMipmaps)
+  const {position:pos,normal}=losa.geometry.attributes
+  assert.equal(pos.count,425)
+  assert.ok(normal.array.every(Number.isFinite))
+  const v=new T.Vector3()
+  for(let i=0;i<pos.count;i++){
+   v.fromBufferAttribute(pos,i).applyMatrix4(losa.matrixWorld)
+   const h=v.y-cota(v.x,v.z)
+   assert.ok(h>.049&&h<.397)
+   if(i>=pos.count-17)assert.ok(h<.08)
+   assert.ok(normal.getY(i)>.974)
+  }
+  const otra=tallerUrbano(-15,-4,true)
+  q.dibujar(otra)
+  const lado=otra.terminar()
+  lado.updateMatrixWorld()
+  const r=[]
+  for(const t of q.perspectivas){
+   const [x,y,z]=t.ojo
+   const ojo=new T.Vector3(x,y+cota(...t.origen),z)
+   const dir=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
+   const hit=new T.Raycaster(ojo,dir,.05,60).intersectObjects([...g.children,...lado.children],false)[0]
+   assert.ok(hit&&hit.distance>14&&hit.distance<19,t.vista)
+   r.push(hit.distance.toFixed(2))
+  }
+  console.log('Boreal · rampa',pos.count,'muestras, distancias desde el andén',r)
  }
 }
