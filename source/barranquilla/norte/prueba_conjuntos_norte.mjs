@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-santa-lucia':1,'riomar-luz-90':1,
  'riomar-elite-58':1,'riomar-tarragona':1,'riomar-laurens':1,
  'riomar-palmetto':2,'riomar-barra-90':1,'riomar-montecarlo':1,
  'villa-valentina':2,'villa-99-arcos-piedra':1,
