@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 535 | 294 | 255 |
-| Riomar | 358 | 148 | 210 | 87 |
-| Altos De Riomar | 612 | 197 | 415 | 192 |
+| Villa Santos | 829 | 536 | 293 | 254 |
+| Riomar | 358 | 149 | 209 | 86 |
+| Altos De Riomar | 612 | 199 | 413 | 190 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1084 | 919 | 534 |
+| Total | 2003 | 1088 | 915 | 530 |
 
 238 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 53 | 149 | 138 | 3 | 14 | 72 | 0 | 106 |
-| Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 30 |
-| Altos De Riomar | 24 | 31 | 56 | 7 | 0 | 39 | 0 | 40 |
+| Villa Santos | 54 | 149 | 138 | 3 | 14 | 72 | 0 | 106 |
+| Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
+| Altos De Riomar | 24 | 31 | 56 | 7 | 0 | 39 | 0 | 42 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 105 | 375 | 282 | 11 | 14 | 111 | 5 | 181 |
+| Total | 106 | 375 | 282 | 11 | 14 | 111 | 5 | 184 |
 
-773 huellas tienen alguna referencia visual del sitio o del conjunto, con 638 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 311 huellas con modelo.
+774 huellas tienen alguna referencia visual del sitio o del conjunto, con 650 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 314 huellas con modelo.
 
-[Revisar 1898 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1897 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1043 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1047 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -199,6 +199,8 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-galeria-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-garajes-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gardenias | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-geraldine-1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-geraldine-2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-golan | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-gris-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-grove-ii | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -255,6 +257,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-par-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-42 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-64b | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| riomar-patio-90 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-bajo-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patios-178 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-pentium | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -363,6 +366,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-106-vitrina | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-107-49e | 0 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
 | villa-48-balaustres | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-48-gemelas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-100-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-101-64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-101-giro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

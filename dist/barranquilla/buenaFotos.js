@@ -1,3 +1,4 @@
+import {instalarPiscinaPalmetto} from './palmettoPatio.js'
 import {instalarPlazoleta} from './brizoPlazoleta.js'
 // Buenavista y el borde de Palmas del Río. Fuentes, alturas y límites de
 // interpretación en source/barranquilla/norte/buenaFotos.md.
@@ -163,14 +164,14 @@ const balcones=visita('balcones','Balcones del Parque','Calle 99A #52-160',68333
  [-3164.8,-1572.9,-1.539],[0,13.4,6.24,-5,-.373],
  [[-3142.7,-1544.8,-1.818,5.94],[-3133.8,-1607.4,-2.447,6.42]],balTorres,balAcceso)
 
-// Palmetto tiene dos planos en T. Los flancos de estuco blanco sobresalen
-// del núcleo ocre y los balcones envuelven los dos bordes de la cara corta.
+// Palmetto. El retranqueo frente al retorno de la carrera 57 identifica
+// la portería. Las dos torres están giradas unos 2,3 grados respecto a ella.
 function palTorres(d,t){
  const {b,remate,ventana,terraza,alta}=obra(d,t)
- const H=57.6
+ const H=57.6,tierra=0xaa8b70,marco=0xf0eee9,sombra=0x5b524b
  b(0,H*.5-1,-7.56,33.34,H+2,11.08,estuco)
  b(-1,H*.5-1,5.39,16.39,H+2,14.95,cal)
- b(-1,H*.5-.54,12.91,9.24,H+1.95,.79,0xa18d78)
+ b(-1,H*.5-.54,12.91,9.24,H+1.95,.79,tierra)
  for(const s of lados){
   b(-1+4.51*s,H*.5,13.27,.41,H+1.42,1.12,arena)
   b(15.16*s,H*.5,-2.13,2.68,H+1.4,.87,arena)
@@ -178,9 +179,13 @@ function palTorres(d,t){
  }
  for(let i=0;i<18;i++){
   const y=3.54+i*3
-  ventana(-1,y+1.35,13.32,7.97,1.44,tono(i,1),i<8)
+  // Dos ventanas dobles retranqueadas. El montante claro del centro
+  // tiene más ancho que las uniones entre las hojas de cada pareja.
+  b(-1,y+1.337,13.34,8.27,1.643,.112,sombra)
   for(const s of lados){
-   const x=-1+s*6.54
+   const x=-1+s*6.54,u=-1+s*2.136
+   b(u,y+1.33,13.412,3.407,1.33,.066,tono(i+2,s))
+   b(u,y+1.323,13.469,.077,1.371,.097,aluminio)
    ventana(x,y+1.17,12.9,3.62,2.34,tono(i,s+3))
    if(s===t[3])terraza(x,y,12.9,3.73,1.62,cal,0x536e76)
    ventana(s*11.27,y+1.4,-2.01,3.39,1.64,tono(i+3,s))
@@ -188,11 +193,35 @@ function palTorres(d,t){
    b(-1+s*8.195,y+1.38,8.2,.11,1.84,5.8,tono(i,s))
    if(alta){
     b(s*16.67,y+1.38,-8.3,.12,1.64,6.92,tono(i,s+7))
-    b(-1+s*1.99,y+1.36,13.41,.11,1.48,.11,arena)
     if(s===t[3])b(x,y,13.4,3.86,.44,2.24,cal)
-    else b(x,y+1.18,13.005,.14,2.34,.121,cal)
+    else {
+     b(x,y+1.18,13.005,.14,2.34,.121,cal)
+     b(x,y+1.157,13.021,3.627,.064,.083,aluminio)
+    }
    }
   }
+  b(-1,y+1.341,13.465,.77,1.64,.121,marco)
+  if(alta){
+   b(-1,y+.55,13.42,8.38,.081,.294,0xc29d7f)
+   b(-1,y+2.176,13.441,8.38,.106,.234,0x82674f)
+   for(const s of lados)b(-1+4.512*s,y+.015,13.854,.48,.094,.083,basalto)
+  }
+  // Logia secundaria entre cada testero y el ala posterior.
+  const j=-t[3],u=-1+j*10.277
+  terraza(u,y,.001,3.65,1.15,cal,0x779197)
+  b(u,y+1.2,-1.93,3.73,2.41,.193,tono(i+2,j))
+  b(u,y,-.943,3.729,.231,2.11,cal)
+  if(alta)b(u,y+.142,1.121,3.774,.441,.143,cal)
+ }
+ b(-1+t[3]*6.54,H-.046,13.527,3.953,.319,1.778,marco)
+ b(-1-t[3]*12.174,H*.5,-.378,.73,H+1.024,3.341,cal)
+ // Paño junto a la terraza, dintel blanco y zócalo oscuro.
+ b(-1,1.49,13.4,8.255,3.4,.176,0x293d46)
+ b(-1,3.372,13.53,8.61,.457,.37,marco)
+ if(alta){
+  d.perfiles(-1,1.76,13.54,8.141,3.034,.118,5,false,0x202c32)
+  b(-1,1.697,13.53,8.32,.107,.167,0x202c32)
+  b(-1,3.492,13.762,8.306,.157,.12,marco)
  }
  remate(H,33.34,11.08,estuco,0,-7.55)
  remate(H,16.41,15,cal,-1,5.43)
@@ -200,30 +229,49 @@ function palTorres(d,t){
 }
 function palAcceso(d,p){
  const {b,jardin,lobby,placa,alta}=obra(d,p)
- b(0,1.87,-5.17,22.14,5.13,6.94,0x726357)
- lobby(7.3,0,-1.64,3.5)
- b(0,4.51,-4,22.59,.36,6.77,0xa59180)
- b(0,5.27,-6.64,15.72,1.42,3.36,arena)
- b(0,3.86,-.88,17.2,.39,.67,0x6d6965)
+ const roca=0x5d554e,marron=0xbb9976
+ b(0,1.48,-3.84,20.34,5.05,3.72,0x423c35)
+ lobby(7.16,0,-1.824,3.49,-.65)
+ b(-7.08,1.52,-1.496,6.094,4.507,2.249,roca)
+ b(7.436,1.42,-1.658,5.44,4.312,2.029,roca)
+ b(0,3.778,-3.587,20.45,.463,3.49,cal)
+ b(0,3.833,-.213,20.454,.227,.428,cal)
+ for(const s of lados)b(s*8.557,3.763,-1.087,3.31,.441,1.699,cal)
+ b(0,3.518,-.229,20.486,.399,.526,roca)
+ // Ventanas del segundo cuerpo en sombra bajo el borde de ladrillo.
+ b(2.038,4.769,-3.874,11.796,1.682,3.48,cal)
+ b(2.038,5.366,-3.852,12.194,.676,3.818,marron)
+ for(const s of [-1,0,1])b(2.041+3.674*s,4.478,-2.094,2.741,.911,.171,0x4e4d4a)
+ for(const x of [-.023,4.53])d.tronco(x,1.619,-.59,.303,.303,4.086,cal)
  for(const s of lados){
-  d.tronco(s*3.26,1.66,-.88,.254,.254,4.19,cal)
-  jardin(s*12.17,-2.34,5,6.77)
-  if(alta)for(let j=0;j<22;j++)b(s*(14.64+j*.17),1.02,-.68,.068,2.27,.084,noche)
+  jardin(s*10.862,-1.67,3.68,5.73)
+  if(alta)d.perfiles(s*11.216,1.092,-.176,4.052,2.35,.081,22,false,basalto)
  }
- placa('PALMETTO',-6.85,2.22,-1.546,4.04,true,true)
- placa('T O W E R S',-6.85,1.82,-1.546,2.81,true)
- b(0,4.68,-4.996,13.56,.53,.16,0x443d38)
- b(0,5.58,-4.88,15.68,.65,.11,arena)
+ placa('PALMETTO',-5.66,1.884,-.204,2.55,true,true)
+ placa('T O W E R S',-5.66,1.617,-.204,1.732,true)
  if(!alta)return
- for(let j=-9;j<=9;j++)b(j*.84,3.78,-2.11,.193,.28,2.22,cal)
- for(let i=0;i<=14;i++)for(const s of lados)b(s*7.41,.2+i*.21,-1.672,7.22,.127,.134,i%2?0x605b56:0x6c655d)
- for(let i=0;i<10;i++)b(5.03,.21+i*.18,-1.38,3.15,.065,.084,arena)
+ for(let i=0;i<22;i++){
+  b(-6.475+i*.627,3.369,-1.073,.137,.219,1.552,cal)
+  b(-7.083,.116+i*.146,-.338,6.063,.047,.151,i%2?0x70665d:0x514840)
+  b(7.467,.119+i*.144,-.612,5.32,.057,.132,i%3?0x635c53:0x4e4740)
+ }
+ for(const s of lados){
+  b(2.047+s*5.942,4.62,-2.064,.317,1.256,.364,marron)
+  d.viga(-5.66,2.595,-.19,-5.66+s*.316,2.369,-.19,.029,estuco)
+  d.viga(-5.66,2.927,-.19,-5.66+s*.102,2.863,-.19,.045,estuco)
+ }
+ // Celosía corta junto a la columna derecha.
+ for(let i=0;i<9;i++)b(5.985,.208+i*.156,-.172,2.194,.093,.135,arena)
+ for(const s of lados)b(5.985+s*.978,.746,-.268,.09,1.49,.082,arena)
+ b(-.61,1.943,-1.698,7.184,.08,.081,0x242521)
 }
+const pPal=[-2886,-1902.9,-.42902941]
 const palmetto=visita('palmetto','Palmetto Towers','Carrera 57 #99-60',521570725,
- [-2915,-1908,-.36],[0,16.5,4,-13,-.327],
+ pPal,[-4.46,14.52,-2.45,-2.03,-.181],
  [[-2892.4,-1955.8,-.47,-1],[-2839.5,-1928,-.47,1]],palTorres,palAcceso,
- [rect([-2915,-1908,-.36],0,-5.07,22,7)])
-
+ [rect(pPal,0,-3.78,20.4,3.88),rect(pPal,-7.08,-1.12,6.16,1.58),rect(pPal,7.42,-1.21,5.49,1.27)])
+portales[521570725]={x:pPal[0],z:pPal[1],ancho:20.68}
+instalarPiscinaPalmetto(palmetto)
 
 // Portobelo. La cara larga de las alas queda paralela a la carrera,
 // con un puente de circulación retranqueado en el centro de cada H.

@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-patio-90':1,'riomar-geraldine-1':1,'riomar-geraldine-2':1,'villa-48-gemelas':1,
  'villa-49c-101-64':1,'villa-49d-101-87':1,'villa-102-49c-25':1,'villa-49c-cruce-101':1,'villa-49c-lote-24535':1,'villa-49c-frente-14':1,'villa-49c-angosto':1,'villa-49c-curva':1,'villa-49c-frente-86':1,'villa-49c-rasante':1,'villa-49c-altafulla':1,'villa-102-intermedia':1,'villa-49d-102-15':1,'villa-102-esquina-49d':1,'villa-49d-entrantes':1,'villa-49d-escalon':1,'villa-49d-contigua':1,'villa-49d-retranqueo':1,'villa-49d-patio-u':1,'villa-49c-101-giro':1,'villa-49c-101-larga':1,'villa-101-giro-49d':1,'villa-101-pareada':1,'villa-101-patio':1,'villa-101-retiro':1,'villa-49d-teresita':1,'villa-49d-teresita-fondo':1,'villa-49d-teresita-lado':1,
  'riomar-arcos-56':1,'riomar-lateral-56':1,'riomar-tejas-56':1,
  'villa-102-buhardillas':1,'villa-102-palmas':1,'villa-nenane-49c':1,'villa-49c-104':1,'villa-49c-36':1,'villa-49c-60':1,
@@ -2054,4 +2055,31 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   if(vano)assert.ok(hits[0].distance>16)
  }
  console.log('Fundanat · puerta atravesada y ventanal, dieciséis puntos de referencia')
+}
+
+// En la llegada a Palmetto se dibujan juntos el cerco de la manzana
+// y el portal especial. Probar el portal aislado no detecta una reja doble.
+{
+ const q=red.norte.get('buena-palmetto'),r=red.residencias.get('residencia-521570725')
+ assert.ok(r.accesoPropio&&Math.hypot(r.x-q.x,r.z-q.z)<.01)
+ const x=-2886,z=-1902.9
+ const i=Math.floor(x/256),j=Math.floor(z/256)
+ const conjunto=red.sectores.crear(i,j,true)
+ conjunto.updateMatrixWorld(true)
+ const cuerpos=conjunto.children.filter(m=>m.isInstancedMesh)
+ const desde=new T.Vector3(q.x,cota(q.x,q.z)+1.65,q.z)
+ let n=0
+ for(const m of conjunto.children){
+  if(!['Paños de fachada','Nombres de los parques y conjuntos'].includes(m.name))continue
+  const p=m.geometry.attributes.position
+  for(let a=0;a<p.count;a+=4){
+   const centro=new T.Vector3().fromBufferAttribute(p,a).lerp(new T.Vector3().fromBufferAttribute(p,a+2),.5)
+   if(Math.hypot(centro.x-x,centro.z-z)>12)continue
+   const d=centro.clone().sub(desde),l=d.length()
+   const choque=new T.Raycaster(desde,d.normalize(),.05,l-.005).intersectObjects(cuerpos,false)[0]
+   assert.ok(!choque,'Palmetto · portería tapada a '+choque?.distance)
+   n++
+  }
+ }
+ assert.equal(n,2)
 }
