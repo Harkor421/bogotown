@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 430 | 399 | 344 |
+| Villa Santos | 829 | 433 | 396 | 342 |
 | Riomar | 358 | 110 | 248 | 111 |
 | Altos De Riomar | 612 | 140 | 472 | 229 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 884 | 1119 | 684 |
+| Total | 2003 | 887 | 1116 | 682 |
 
 299 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 49 | 140 | 123 | 2 | 14 | 72 | 1 | 29 |
+| Villa Santos | 49 | 140 | 123 | 2 | 14 | 72 | 1 | 32 |
 | Riomar | 17 | 13 | 66 | 1 | 0 | 0 | 5 | 8 |
 | Altos De Riomar | 18 | 32 | 45 | 6 | 0 | 34 | 0 | 5 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 90 | 368 | 244 | 9 | 14 | 106 | 6 | 47 |
+| Total | 90 | 368 | 244 | 9 | 14 | 106 | 6 | 50 |
 
-711 huellas tienen alguna referencia visual del sitio o del conjunto, con 529 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
+711 huellas tienen alguna referencia visual del sitio o del conjunto, con 529 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 176 huellas con modelo.
 
 [Revisar 1913 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-842 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+845 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -261,6 +261,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-48-balaustres | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-100-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-cercha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49c-cinco | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-crema | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-losa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-reja | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -337,6 +338,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-latitud | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-lemans | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-loft-109 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-loorissa | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-luisiana | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-luxor | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-maria-isabel | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
@@ -382,6 +384,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-stilo-k47 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-sunset-100 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-sunset-view | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-suukala | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-teja-107 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-tejas-103 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-tejas-106 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -404,7 +407,6 @@ Las siguientes piezas admiten una revisión más precisa. Los nombres provisiona
 
 | Pieza | Barrio | Identificación | Referencia | Pendiente |
 | --- | --- | --- | --- | --- |
-| [osm_-14004_751630058](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630058) | Villa Santos | Loorissa · probable | [Consultar](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/11/res-0204-2009.pdf#page=2) | Los cinco pisos son compatibles con la dirección. El punto de lugar está junto a la construcción vecina. Pendiente verificar la portería. |
 | [osm_-14004_751630094](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630094) | Villa Santos | Tajamares | [Consultar](https://www.mineducacion.gov.co/1759/articles-397373_pdf.pdf#page=4) | Cuatro niveles en la planta y dirección registrada. Falta fotografía exterior. |
 | [osm_-14004_751625236](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751625236) | Villa Santos | Nenane Kindergarten | [Consultar](https://www.waze.com/es/live-map/directions/co/atlantico/barranquilla/nenane-kindergarten-or-villa-santos?to=place.ChIJt4NGA1At9I4RAQjfAMN8snI) | Dirección y punto de lugar compatibles. Falta verificar el exterior y las alturas. |
 | [osm_-14004_751630091](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630091) | Villa Santos | El Velero · probable | [Consultar](https://www.google.com/maps/search/?api=1&query=Edificio+El+Velero+Barranquilla&query_place_id=ChIJa2HRbQAt9I4RoCM0TI3hYZ0) | Placa probable. El aviso no basta para asignarle con certeza la planta ni la fachada. |

@@ -2,6 +2,8 @@
 // de sus anclajes. Se miden en el modelo de calle, no son datos de catastro.
 // El cambio de celda conserva la misma altura y la silueta de cada plaza.
 export const volumenesNorte={
+ 'villa-49c-cinco':[[15.6,0xece9e2,5]],
+ 'villa-loorissa':[[15.6,0xd5cbbc,5]],
  'villa-neptuno':[[18.72,0xe2e0d7,6]],
  'villa-49c-100-55':[[18.72,0xdfd7c9,6]],
  'villa-genesis':[[12.48,0xe7e4dc,4]],

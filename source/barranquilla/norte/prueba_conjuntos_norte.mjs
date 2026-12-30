@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-49c-cinco':1,'villa-loorissa':1,'villa-suukala':1,
  'villa-neptuno':1,'villa-49c-100-55':1,'villa-genesis':1,
  'villa-atenas-48':1,'villa-plaza-99':1,
  'villa-santa-lucia':1,'riomar-luz-90':1,
