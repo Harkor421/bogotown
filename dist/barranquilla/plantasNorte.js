@@ -6,12 +6,30 @@ const pravia={x:-3855.6,z:-1133.6,p:[[2.7,12.4],[6.6,-9],[1.7,-11.5],[-0.6,-1.5]
 const samp={x:-2259.2,z:-1894.4,p:[[7.5,9.2],[11.9,-0.9],[-7.6,-9.2],[-11.9,0.9]],h:6,filas:2,t:0xded9ca}
 const fondo={x:-2269.4,z:-1874.5,p:[[-5.3,7],[-2.5,0.5],[0.7,1.9],[-2.1,8.3],[8.4,12.8],[14.7,-1.8],[7,-5.1],[7.4,-6.1],[-0.9,-9.6],[-1.3,-8.6],[-8.9,-11.9],[-15.2,2.8]],h:15.6,filas:5,t:0xdfd2c2}
 const piedra=0xb9ada1,marco=0xd4d3cb,agua=0x597078,humo=0x4a565b,cal=0xf1eee3
-function extruir(T,p,h){
+function extruir(T,p,h,corte){
  const figura=new T.Shape()
  for(const [i,[x,z]] of p.entries())figura[i?'lineTo':'moveTo'](x,-z)
  figura.closePath()
  const geometria=new T.ExtrudeGeometry(figura,{depth:h+1.65,bevelEnabled:false})
  geometria.rotateX(-PI*.5).translate(0,-1.65,0)
+ // Se sustituye un tramo completo por un paño con un vano practicable.
+ // Se localiza el segmento en la planta, sin suponer un orden de triángulos
+ // de la extrusión. Las caras horizontales conservan la planta completa.
+ if(corte!=null){
+  const a=p[corte],b=p[(corte+1)%p.length]
+  const pos=geometria.attributes.position,indices=[]
+  function extremo(j){
+   return [a,b].some(([x,z])=>hypot(pos.getX(j)-x,pos.getZ(j)-z)<.0001)
+  }
+  let quitados=0
+  for(let j=0;j<pos.count;j+=3){
+   if(extremo(j)&&extremo(j+1)&&extremo(j+2))quitados++
+   else indices.push(j,j+1,j+2)
+  }
+  if(quitados!==2)throw Error('Vano de terraza fuera de la planta')
+  geometria.clearGroups()
+  geometria.setIndex(indices)
+ }
  return {geometria}
 }
 function pared(d,q,i){
@@ -101,7 +119,7 @@ export function destinoPlanta(q,id,n,dir,fuente,alcance,calle,mira,alturas){
    rumbo:atan2(q.x-u,v-q.z),inclinacion:atan2(y-q.h*.657,hypot(u-q.x,v-q.z)),campo:53}],
   dibujar(d){
    d.orientar(q.x,q.z,0)
-   d.superficie(0,0,0,id+' · planta',T=>extruir(T,q.p,q.h),q.t)
+   d.superficie(0,0,0,id+' · planta',T=>extruir(T,q.p,q.h,q.corte),q.t)
    for(let i=0;i<q.p.length;i++)if(i!==q.frentePropio&&!q.medianeras?.includes(i))pared(d,q,i)
    d.orientar()
   }}

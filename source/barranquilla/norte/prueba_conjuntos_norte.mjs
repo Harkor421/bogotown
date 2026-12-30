@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-gaviotas-49c':1,'villa-49c-148':1,'villa-49c-99-interior':1,'villa-interior-96a':1,
  'riomar-terraza-90':1,'riomar-baru':1,
  'villa-49e-32':1,'villa-49e-42':1,'villa-amplio-102':1,'villa-50-101c-35':1,'villa-101c-49e':1,'villa-49e-101c-20':1,'villa-102-logia':1,'villa-102-baja':1,'villa-102-junto-soho':1,'villa-103-tres':1,'villa-103-logia':1,
  'villa-linda-vista-2':1,'villa-escalonado-49c':1,'villa-comercio-96a-65':1,'villa-saliente-98':1,'villa-tajamares-99':1,
@@ -1926,4 +1927,40 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   const hit=r.intersectObject(g,true)[0]
   assert.equal(hit?.object.parent.name,id,'Carrera 53 · '+[u,v])
  }
+}
+
+// Las Gaviotas · los diez puntos se miden en el encuadre original de la cocina.
+{
+ const q=red.norte.get('villa-gaviotas-49c')
+ const marcas=[[7.035,1.079,-13.719,338,247],[8.945,1.166,-13.451,633,252],[8.947,1.822,-13.478,625,137],[8.94,2.232,-13.452,636,64],[7.043,2.017,-13.809,343,115],[6.013,2.121,-13.651,235,102],[6.013,2.121,-12.596,93,93],[5.972,1.071,-12.67,107,265],[6.304,1.06,-13.507,246,246],[8.451,1.065,-13.487,545,269]]
+ const giro=Math.atan2(-2.5,5.1),C=Math.cos(giro),S=Math.sin(giro)
+ const base=cota(-3423.8,-980.4)
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-14,-4,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  for(const t of q.perspectivas){
+   const cocina=t.vista==='cocina'
+   const cam=new T.PerspectiveCamera(t.campo,cocina?790/400:4/3,.04,150)
+   const [x,y,z]=t.ojo
+   cam.position.set(x,base+y,z)
+   cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+   cam.updateMatrixWorld()
+   const r=new T.Raycaster()
+   r.setFromCamera({x:0,y:0},cam)
+   const hit=r.intersectObject(g,true).find(t=>!t.object.material.transparent)
+   assert.ok(hit?.distance>1.1,t.vista+' · cámara')
+   if(t.vista==='terraza')assert.ok(hit.distance>3.8,'Muro delante de la corredera')
+   if(!cocina)continue
+   let suma=0
+   for(const [u,h,v,a,b] of marcas){
+    const p=new T.Vector3(-3431.9+C*u+S*v,base+h,-974.3-S*u+C*v).project(cam)
+    suma+=((p.x+1)*395-a)**2+((1-p.y)*200-b)**2
+   }
+   const error=Math.sqrt(suma/marcas.length)
+   assert.ok(error<8.1,'Error de proyección · '+error)
+  }
+ }
+ console.log('Villa Santos · vano de la terraza y cocina, diez puntos en dos calidades')
 }

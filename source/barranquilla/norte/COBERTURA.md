@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 497 | 332 | 286 |
+| Villa Santos | 829 | 501 | 328 | 282 |
 | Riomar | 358 | 145 | 213 | 87 |
 | Altos De Riomar | 612 | 197 | 415 | 192 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1043 | 960 | 565 |
+| Total | 2003 | 1047 | 956 | 561 |
 
-256 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+255 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 52 | 149 | 135 | 2 | 14 | 72 | 0 | 73 |
+| Villa Santos | 52 | 149 | 136 | 2 | 14 | 72 | 0 | 76 |
 | Riomar | 21 | 13 | 75 | 1 | 0 | 0 | 5 | 30 |
 | Altos De Riomar | 24 | 31 | 56 | 7 | 0 | 39 | 0 | 40 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 103 | 375 | 277 | 10 | 14 | 111 | 5 | 148 |
+| Total | 103 | 375 | 278 | 10 | 14 | 111 | 5 | 151 |
 
-765 huellas tienen alguna referencia visual del sitio o del conjunto, con 603 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 278 huellas con modelo.
+766 huellas tienen alguna referencia visual del sitio o del conjunto, con 610 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 281 huellas con modelo.
 
 [Revisar 1900 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1002 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1006 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -352,6 +352,8 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-107-49e | 0 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
 | villa-48-balaustres | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-100-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-148 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-99-interior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-cercha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-cinco | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-crema | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -453,11 +455,13 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-fundanat | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-gala | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-galicia | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| villa-gaviotas-49c | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-genesis | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-gran-logia | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-hilera-49c | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | villa-home-designers | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-huesca | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-interior-96a | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-isabella | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-la-rebeca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-la-ria | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
