@@ -455,6 +455,8 @@ export function entorno(escena,red,calidad=1){
     if(Math.abs(b.x-x)>max(b.w,b.d)+r||Math.abs(b.z-z)>max(b.w,b.d)+r)continue
     const altura=y+cota(x,z)-cota(b.x,b.z)-(b.y||0)
     if(b.h<altura)continue
+    // El corredor a nivel del patio forma parte de la planta del edificio.
+    if(tipo==='pie'&&y<1.28&&red.modeloNorte?.(b)?.pasoCubierto?.(x,z,r))continue
     const u=x-b.x,v=z-b.z,c=cos(b.a),s=sin(b.a)
     if(b.huella?ocupaEdificio(b,x,z,r,max(0,altura)):Math.abs(u*c-v*s)<b.w*.5+r&&Math.abs(u*s+v*c)<b.d*.5+r){choca=true;return}
    }

@@ -36,6 +36,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-biffi-37':1,'riomar-biffi-36':1,'riomar-biffi-32':1,'riomar-biffi-33':1,'riomar-biffi-34':1,'villa-esquina-109':1,
  'riomar-nati':1,'riomar-dos-arcos-58':1,'riomar-franja-57':1,'riomar-azotea-celeste-58':1,'villa-49e-balaustres':1,'villa-isabella':1,
  'villa-lemans':1,
  'villa-49d-celosia':1,'riomar-turquesa-58':1,'riomar-visera-58':1,'riomar-oculo-58':1,'riomar-terraza-58':1,
@@ -709,4 +710,55 @@ for(const [id,destino] of red.norte){
   assert.ok(!red.solidosNorte(X,Z,.5,0),'Paso entre vehículos')
  }
  console.log('Estacionamiento de la 106',rangos.map(pair=>pair.map(Math.round)))
+}
+
+// Biffi. Las plantas incluyen el vuelo de las galerías de dos pisos.
+// En el nivel del patio se puede pasar entre las columnas y las aulas.
+{
+ const lista=[]
+ for(const i of [-8,-7])for(const j of [-5,-4])lista.push(...lotes(red.manzanas.get(i*1000+j)))
+ let pasos=0
+ for(const numero of [37,36,32,33,34]){
+  const q=red.norte.get('riomar-biffi-'+numero)
+  const lote=lista.find(b=>b.osm===696667000+numero)
+  assert.equal(red.modeloNorte(lote),q)
+  const e=lote.huella
+  const ang=Math.atan2(e[5]-e[3],e[2]-e[4]),C=Math.cos(ang),S=Math.sin(ang)
+  const w=Math.hypot(e[5]-e[3],e[2]-e[4]),f=Math.hypot(e[0]-e[2],e[1]-e[3])
+  const p=(u,v)=>[lote.x+C*u+S*v,lote.z-S*u+C*v]
+  for(let u=-w/2+.32;u<w/2;u+=.121){
+   const [x,z]=p(u,-f/2+1.613)
+   assert.ok(q.pasoCubierto(x,z,.51),'Pared en el corredor '+numero)
+   assert.ok(!red.sectores.bloqueo(x,z,.51,0,'pie'),'Obstáculo del sector '+numero)
+   assert.ok(!q.pasoCubierto(...p(u,-f/2+3.32),.51),'Acceso falso a un aula')
+   pasos++
+  }
+  for(let i=-5;i<=5;i++){
+   const punto=p(i*(w-.644)/10,-f/2+.392)
+   assert.ok(!q.pasoCubierto(...punto,.23),'Cruce con columna '+i)
+  }
+  for(const detalle of [false,true]){
+   const edificio=new T.Group()
+   for(const i of [-8,-7])for(const j of [-5,-4]){
+    const d=tallerUrbano(i,j,detalle)
+    q.dibujar(d)
+    edificio.add(d.terminar())
+   }
+   edificio.updateMatrixWorld()
+   for(const toma of q.perspectivas){
+    const [X,h,Z]=toma.ojo,[u,v]=toma.origen
+    const ojo=new T.Vector3(X,h+cota(u,v),Z)
+    const dir=new T.Vector3(Math.sin(toma.rumbo),-Math.tan(toma.inclinacion),-Math.cos(toma.rumbo)).normalize()
+    const r=new T.Raycaster(ojo,dir,.04,100)
+    const hit=r.intersectObject(edificio,true)[0]
+    assert.ok(hit&&hit.distance>6&&hit.distance<68,q.id+' / '+toma.vista+' '+hit?.distance)
+    if(toma.vista==='corredor'){
+     assert.ok(q.pasoCubierto(X,Z,.51))
+     const libre=new T.Raycaster(ojo,new T.Vector3(C,0,-S),.04,w-2)
+     assert.equal(libre.intersectObject(edificio,true).length,0)
+    }
+   }
+  }
+ }
+ console.log('Biffi · 5 galerías, 55 columnas, 30 rayos de cámara y',pasos,'puntos del corredor')
 }

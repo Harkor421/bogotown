@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 374 | 455 | 394 |
-| Riomar | 358 | 61 | 297 | 151 |
+| Villa Santos | 829 | 375 | 454 | 393 |
+| Riomar | 358 | 66 | 292 | 151 |
 | Altos De Riomar | 612 | 124 | 488 | 238 |
 | Buenavista | 204 | 198 | 6 | 0 |
-| Total | 2003 | 757 | 1246 | 783 |
+| Total | 2003 | 763 | 1240 | 782 |
 
-318 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+317 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 36 | 128 | 78 | 14 | 96 | 1 | 21 |
-| Riomar | 15 | 9 | 32 | 0 | 0 | 5 | 0 |
+| Villa Santos | 37 | 128 | 78 | 14 | 96 | 1 | 21 |
+| Riomar | 15 | 14 | 32 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 29 | 42 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 184 | 8 | 0 | 0 | 1 | 0 |
-| Total | 74 | 350 | 160 | 14 | 130 | 8 | 21 |
+| Total | 75 | 355 | 160 | 14 | 130 | 8 | 21 |
 
-584 huellas tienen alguna referencia visual del sitio o del conjunto, con 399 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
+590 huellas tienen alguna referencia visual del sitio o del conjunto, con 402 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
 
-707 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+713 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -82,6 +82,11 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-bambu-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bariloche | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-biffi | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-32 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-33 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-34 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-36 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-37 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-body-soul | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bombonier | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-boutique-m | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -228,6 +233,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-danges | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-elisa | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
 | villa-elixir | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-esquina-109 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-essencell | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-fenix | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-forest-hills | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
