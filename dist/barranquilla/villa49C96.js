@@ -1,6 +1,6 @@
 // Villa Santos. Plantas © colaboradores de OpenStreetMap, ODbL.
-// Sin fotos atribuibles de las fachadas. Las cinco composiciones se
-// ajustan al contorno y a los niveles, con vanos y materiales estimados.
+// Frente de Laura Patricia basado en foto, parcela probable.
+// En las otras cuatro plantas se estiman los vanos y materiales.
 // Fuentes y discrepancias de dirección en norte/villa49C96.md.
 const {sin,cos,PI,atan2}=Math,h=12.48
 const solares=[
@@ -14,6 +14,103 @@ const solares=[
 const punto=([x,z,A],u,v)=>[x+u*cos(A)+v*sin(A),z-u*sin(A)+v*cos(A)]
 const cal=0xeee7da,metal=0x353e41,aluminio=0xabb0ad,piso=0xbba993
 const reflejos=[0x52636c,0x575b5d,0x384756,0x786d61,0x3d505b]
+// Laura Patricia. Origen del alzado en el centro de la puerta.
+// El panel está en la cara del antepecho, fuera de la piedra de fondo.
+function acceso98(d,serie,hueco){
+ const u=-3.096,v=5.978,piedra=0xab9f93,bronce=0xae946d,barro=0xb56b46
+ const b=(x,y,z,w,l,f,c)=>d.caja(u+x,y,v+z,w,l,f,0,c)
+ // Paño de juntas claras y arco metálico con abanico sobre el paso.
+ b(-.0765,1.973,-.16,3.685,3.166,.32,0x976e58)
+ b(0,1.868,.032,1.324,2.429,.065,0x2a2423)
+ for(const x of [-.62,.62])b(x,1.869,.087,.046,2.428,.061,bronce)
+ for(const x of [-.48,.48])b(x,1.654,.084,.069,2.026,.068,bronce)
+ for(const y of [1.68,2.642])b(0,y,.089,1.242,.053,.065,bronce)
+ b(0,3.505,.412,3.983,.148,.879,cal)
+ b(4.082,1.976,-.207,4.632,3.155,.189,0x986e54)
+ hueco(u+4.952,v-.112,2.14,1.769,1.658,0x3e352e,3)
+ b(0,3.247,.029,.446,.129,.056,bronce)
+ if(d.detalle){
+  for(const y of [1.592,2.648])for(const [x,w] of [[-1.296,1.245],[1.22,1.09]])b(x,y,.01,w,.023,.022,0xc1a28b)
+  for(const x of [-.676,.676,1.619])b(x,2.05,.01,.021,2.74,.023,0xc1a28b)
+  b(-.837,2.088,.047,.103,.174,.081,cal)
+  b(-.837,2.121,.1,.072,.048,.027,metal)
+  const arco=a=>[u+.533*cos(a),2.647+.405*sin(a),v+.12]
+  for(let k=0;k<16;k++)d.viga(...arco(PI*k/16),...arco(PI*(k+1)/16),.016,bronce)
+  for(const k of [1,2,3])d.viga(u,2.647,v+.12,...arco(k*PI/4),.014,bronce)
+ }
+ // A la izquierda del arco, terraza amarilla con jardinera y antepecho.
+ b(-3.914,1.977,-.184,3.99,3.166,.246,0xe0ab58)
+ hueco(u-3.053,v-.06,2.186,1.351,1.673,0x302928,3)
+ b(-3.899,.677,.534,3.449,.531,1.363,piedra)
+ b(-3.899,1.191,1.099,3.449,.521,.231,piedra)
+ function baranda(x,y,z,w,n){
+  b(x,y-.039,z,w+.061,.079,.186,cal)
+  b(x,y+.65,z,w+.108,.088,.203,cal)
+  if(d.detalle)for(let k=0;k<n;k++)d.balaustre(u+x+w*((k+.5)/n-.5),y,v+z,.149,.606,cal)
+  else for(let j=0;j<6;j++)b(x+w*(j/5-.5),y+.303,z,.086,.607,.094,cal)
+ }
+ baranda(-3.899,1.451,1.099,3.449,14)
+ // Tres pisos de terrazas. El antepecho con el nombre es más alto.
+ for(let k=0;k<3;k++){
+  const y=4.423+2.866*k,m=k?.426:.826
+  for(const [x,w] of [[-.4345,2.577],[4.959,2.731]]){
+   hueco(u+x,v-.306,y+.638,w-.179,2.116,k===0?0x55453b:0x514947,3)
+   baranda(x,y,1.156,w,12)
+  }
+  for(const [x,w] of k?[[-.566,3.156],[4.924,3.04]]:[[2.15,8.588]]){
+   b(x,y-m*.5,.454,w,m,1.592,piedra)
+   b(x,y-m-.042,.451,w-.02,.084,1.566,cal)
+  }
+  b(-2.954,y+.223,.671,1.62,.196,2.058,piedra)
+  b(-2.954,y-.127-m*.5,.671,1.62,m-.254,2.058,piedra)
+  // Las dos ranuras descansan sobre un respaldo en sombra.
+  b(-2.954,y-.064,.572,1.62,.408,1.862,0x514339)
+  for(const x of [-3.577,-2.331])b(x,y-.066,1.598,.374,.409,.204,piedra)
+  b(-2.954,y-.064,1.598,.909,.081,.204,piedra)
+ }
+ b(-4.191,7.913,.417,.854,8.953,1.49,0xad664d)
+ b(.913,12.337,.506,11.062,.191,1.652,cal)
+ // Ventanal de escalera con montantes oscuros y hojas de ventilación.
+ for(const x of [.99,3.414])b(x,8.323,.486,.213,7.951,1.503,0x968b7d)
+ for(let k=0;k<4;k++){
+  const y=5.417+1.987*k
+  d.cristalClaro(u+2.214,y,v+1.204,2.06,1.977,.092,k%2?0x536a95:0x465984)
+  for(const x of [1.177,1.575,2.855,3.252])b(x,y,1.274,.038,1.986,.051,metal)
+  b(2.214,y-.98,1.271,2.11,.041,.052,metal)
+  b(2.214,y,1.271,2.11,.034,.052,metal)
+  if(d.detalle&&k>0){
+   const x=k===2?3.052:1.376
+   b(x,y-.047,1.312,.355,.919,.036,0x383e46)
+   for(const s of [-1,1])d.viga(u+x+s*.173,y-.507,v+1.344,u+x+s*.173,y+.433,v+1.612,.021,aluminio)
+   b(x,y+.433,1.612,.395,.045,.045,aluminio)
+   for(let j=0;j<6;j++)b(x,y-.43+j*.157,1.367+j*.044,.335,.159,.036,0x6b7894)
+  }
+ }
+ d.panel(u-.435,4.007,v+1.264,0,2.149,.342,'villa-laura-patricia',g=>{
+  g.font='italic 109px Georgia, serif'
+  g.textBaseline='middle'
+  g.textAlign='center'
+  g.fillStyle='#594536'
+  g.fillText('Laura Patricia',516,69,994)
+  g.fillStyle='#e7d7bc'
+  g.fillText('Laura Patricia',510,63,994)
+ })
+ // Acceso embaldosado y dos jardineras. El paso central queda libre.
+ b(-.032,.379,.921,3.758,.55,1.907,0xd1bda9)
+ b(-.032,.328,3.157,3.758,.49,2.563,0xb96b48)
+ d.adoquin(u-.032,v+3.157,3.757,2.56,0xbd714d,.587,true)
+ for(const [x,w] of [[-4.178,4.425],[2.51,1.223]]){
+  b(x,.509,1.779,w,.853,1.058,barro)
+  b(x,.969,1.779,w+.099,.089,1.156,piedra)
+  b(x,1.019,1.779,w-.174,.058,.854,0x5d4534)
+  for(let k=0;k<Math.round(w/.49);k++)d.mata(u+x-w*.5+.188+k*.489,1.043,v+1.779,.552+(k%3)*.112,k,0x546c31)
+ }
+ d.arbol(u-5.694,v+3.817,6.914)
+ d.arbol(u+4.925,v+3.81,5.114,'palma')
+ serie(u-7.248,v-.306,2.337)
+ serie(u+7.328,v-.306,1.364,1.278,0,2)
+}
+
 function dibujar(d,i){
  const [x,z,A,,,,,,color,borde]=solares[i]
  const girar=(k=0)=>d.orientar(x,z,A+k*PI/2)
@@ -138,10 +235,7 @@ function dibujar(d,i){
   bloque(-12.87,5.189,-7.201,5.672)
   bloque(5.189,12.858,-7.201,7.302,0xd0b29a)
   serie(9.019,7.302,3.592,1.669,0,5)
-  for(const u of [-10.521,-6.413,.288,3.452])serie(u,5.672,1.918)
-  serie(-3.096,5.672,1.33,1.791,1,2)
-  puerta(-3.096,5.672,.616,1.677)
-  for(const u of [-4.294,-1.898])b(u,6.569,5.828,.204,11.417,.327,borde)
+  acceso98(d,serie,hueco)
   for(const s of [-1,1]){
    girar(s)
    for(const u of [-3.023,2.747])serie(u,s===1?12.858:12.87,2.399)
@@ -191,7 +285,7 @@ function destino(i,id,n,dir,fuente,alcance,otra){
   alturaJuego:h,pisosJuego:4,ocultar:[punto(lot,U,V)],
   edificio:{x:X,z:Z,h,ancho,nombre:n,encuadre:.52},
   perspectivas:[toma(i,'planta','Contorno y retiros',0,v,32.261,U,V,h-.87,64),otra],
-  fuente,alcance:alcance+' Fachada sin foto. Alturas, accesos, acabados y vanos estimados.',
+  fuente,alcance:i===3?alcance:alcance+' Fachada sin foto. Alturas, accesos, acabados y vanos estimados.',
   dibujar(d){dibujar(d,i)}}
 }
 export const villa49C96=[
@@ -207,12 +301,16 @@ export const villa49C96=[
   'https://valortotal.com.co/propiedad/barranquilla/carrera-48-96a-65',
   'Uso comercial según la ficha. El área publicada no confirma cuatro plantas completas.',
   toma(2,'lateral','Entrante lateral',10.717,10.016,13.638,3.89,4.132,6.287,64)),
- destino(3,'saliente-98','Edificio del saliente de la 98','Calle 98 entre carreras 48 y 49C',
-  'https://www.openstreetmap.org/way/751630086',
-  'Placa sin identificar. Saliente registrado en el extremo hacia la 49C.',
+ destino(3,'saliente-98','Laura Patricia · ubicación probable','Calle 98 entre carreras 48 y 49C',
+  'https://cdn2.infocasas.com.uy/repo/img/66e31bb17919c_infocdn__kx4j20qbqsmtr0bdxgrvruwbnrcm5iam9em6dzpxjpg.jpg',
+  'Acceso, balaustres, jardín, nombre y franja acristalada según foto. Asociación de parcela probable, placa incierta. Costados, fondo y medidas estimados.',
   toma(3,'saliente','Quiebre del frente',-10.626,10.234,8.39,6.593,7.249,6.388,53)),
  destino(4,'tajamares-99','Tajamares de Villa Santos','Calle 99 #48-16',
   'https://www.mineducacion.gov.co/1780/articles-397373_pdf.pdf#page=4',
   'Nombre y dirección documentados. Asociación probable con la única planta compatible de cuatro pisos.',
   toma(4,'costado','Costado de la carrera 48',16.372,13.172,7.179,10.53,2.695,4.572,58))
 ]
+
+const lote98=solares[3],[x98,z98]=punto(lote98,-3.096+2.003,5.978+5.685)
+villa49C96[3].perspectivas.push({vista:'balcones',nombre:'Arco y balaustres',origen:lote98.slice(0,2),
+ ojo:[x98,1.768,z98],rumbo:-lote98[2]-.60963,inclinacion:-.43598,campo:84.68})

@@ -52,6 +52,75 @@ for(const [i,[x,z]] of centros.entries()){
  assert.equal(villa49C96[i].pisosJuego,4)
  assert.equal(villa49C96[i].alturaJuego,12.48)
 }
+
+// Coordenadas del alzado relativas a la puerta y píxeles en la
+// fotografía de 1000 × 750. La prueba no descarga la fotografía.
+const foto=[
+ [-0.662,0.654,0,572,665],
+ [0.662,0.654,0,681,689],
+ [-0.662,3.083,0,572,474],
+ [0.662,3.083,0,660,466],
+ [0,3.247,0,612,459],
+ [-1.919,0.654,0,494,647],
+ [-1.919,3.556,0,502,460],
+ [1.766,3.556,0,746,417],
+ [1.766,0.654,0,818,709],
+ [-2.144,3.597,1.25,438,434],
+ [-1.723,4.39,1.246,468,376],
+ [0.854,4.39,1.246,631,321],
+ [-1.723,5.117,1.25,465,336],
+ [0.854,5.117,1.25,621,278],
+ [-1.723,7.256,1.246,489,236],
+ [0.854,7.256,1.246,616,160],
+ [-1.723,7.983,1.25,488,205],
+ [0.854,7.983,1.25,623,127],
+ [-1.723,10.122,1.246,498,141],
+ [0.854,10.122,1.246,596,58],
+ [1.184,4.39,1.246,660,309],
+ [3.244,4.39,1.246,878,231],
+ [-3.75,3.612,1.7,349,437],
+ [-2.16,4.73,1.7,438,358],
+ [-0.435,4.007,1.264,544,374]
+]
+function revisarAlzado(calle,q,d){
+ const v=q.perspectivas.find(k=>k.vista==='balcones')
+ const [x,h,z]=v.ojo,o=new T.Vector3(x,cota(...v.origen)+h,z)
+ const cam=new T.PerspectiveCamera(v.campo,4/3,.03,250)
+ cam.position.copy(o)
+ cam.rotation.order='YXZ'
+ cam.rotation.y=-v.rumbo
+ cam.rotation.x=-v.inclinacion
+ cam.updateMatrixWorld()
+ const [X,Z]=v.origen,A=-q.a,C=Math.cos(A),S=Math.sin(A)
+ const punto=(u,y,b)=>new T.Vector3(X+(u-3.096)*C+(b+5.978)*S,cota(X,Z)+y,Z-(u-3.096)*S+(b+5.978)*C)
+ const ver=(ojo,p)=>{
+  const r=p.clone().sub(ojo),l=r.length()
+  const t=new T.Raycaster(ojo,r.normalize(),.03,l+1).intersectObject(calle,true)[0]
+  assert.ok(t,'Rayo sin impacto')
+  return [t.distance-l,t.object.name]
+ }
+ let e=0
+ for(const [u,y,b,U,V] of foto){
+  const p=punto(u,y,b),r=p.clone().project(cam)
+  const dist=Math.hypot(500*(1+r.x)-U,375*(1-r.y)-V)
+  const [dif,n]=ver(o,p)
+  assert.ok(Math.abs(dif)<.52,[U,V,dif,n])
+  e+=dist*dist
+  assert.ok(dist<25)
+ }
+ const rms=Math.sqrt(e/foto.length)
+ console.log('Laura Patricia, error RMS en píxeles',rms.toFixed(2))
+ assert.ok(rms<13)
+ if(d){
+  const p=punto(-.435,4.007,1.264)
+  for(const ojo of [o,new T.Vector3(q.x,cota(q.x,q.z)+1.65,q.z)]){
+   const [delta,n]=ver(ojo,p)
+   assert.ok(Math.abs(delta)<.005)
+   assert.equal(n,'Paños de fachada')
+  }
+ }
+}
+
 const previos=villa49C96.map(()=>0)
 const vec=new T.Vector3(),mat=new T.Matrix4()
 for(const detalle of [false,true]){
@@ -112,6 +181,7 @@ for(const detalle of [false,true]){
   assert.ok(comun/union>.985,q.id+' '+comun/union)
  }
  calle.updateMatrixWorld()
+ revisarAlzado(calle,villa49C96[3],detalle)
  let visitas=0
  for(const [i,q] of villa49C96.entries()){
   const inicio={vista:'inicio',origen:[q.x,q.z],ojo:[q.x,1.65,q.z],rumbo:q.a,inclinacion:q.elevacion}
@@ -131,6 +201,7 @@ for(const detalle of [false,true]){
    else if(i===0)assert.ok(b<.3&&y>.96&&y<1.1)
    else if(i===1)assert.ok(Math.abs(b-8.788)<.01)
    else if(i===2)assert.ok(Math.abs(u-3.969)<.01)
+   else if(v.vista==='balcones')assert.ok(Math.abs(b-7.228)<.01&&y>4&&y<4.42)
    else if(i===3)assert.ok(Math.abs(b-7.302)<.01)
    else assert.ok(u>10.66&&u<10.85)
    visitas++

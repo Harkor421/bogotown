@@ -1,6 +1,6 @@
 # Villa Santos · Entre las carreras 49C y 49D
 
-Estas 28 huellas corresponden al nivel **planta**. Queda por identificar una fotografía de la fachada de cada una de ellas. Se han ajustado las dimensiones y giros de los frentes, los retiros y los patios. Las entradas, ventanas, balcones, colores y jardineras se estiman a partir del espacio disponible.
+Se han ajustado los giros de los frentes, los retiros y los patios de 28 huellas. En 22 de ellas se conserva el nivel **planta**, con puertas, ventanas y colores estimados. La [vista desde Sunset 100](villaTejas101.md) permite distinguir otras cinco casas como **conjunto** y el **detalle** de una torre blanca.
 
 ## Recorrido
 
@@ -15,14 +15,14 @@ Cada enlace de la tabla abre la vista de calle. La vista `planta` permite compar
 
 ## Registro de plantas
 
-Contornos y vías de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). Los 17 conteos disponibles corresponden a cuatro edificios de tres pisos y trece de dos. Cada nivel equivale a 3,12 m en el juego. Las alturas de los once sin conteo se conservan como aproximaciones del mapa, con `pisosJuego` en cero. El frente se mide en la cara que recibe el acceso, no en el lote completo. La última columna muestra las instancias de los dos grados de detalle, de media a corta distancia.
+Contornos y vías de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). Los 17 conteos disponibles corresponden a cuatro edificios de tres pisos y trece de dos. La altura base del juego es de 3,12 m por piso. En las cinco casas que dan a la 101 se incluye la cumbrera. Los niveles de 751924482 y 751924485 son estimaciones fotográficas. Quedan nueve huellas con `pisosJuego` en cero, incluida 751924491 donde se estima la altura de la pared a partir de una fotografía. El frente se mide en la cara que recibe el acceso, no en el lote completo. La última columna muestra las instancias de los dos grados de detalle, de media a corta distancia.
 
 | OSM | Destino | Sector o indicio de placa | Pisos | Altura del juego (m) | Frente (m) | Instancias |
 |---|---|---|---:|---:|---:|---:|
 | [751924494](https://www.openstreetmap.org/way/751924494) | [villa-49c-101-64](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-64) | Carrera 49C #101-64 · probable | 3 | 9,36 | 14,41 | 108 / 226 |
 | [751924497](https://www.openstreetmap.org/way/751924497) | [villa-49d-101-87](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-101-87) | Carrera 49D #101-87 · probable | 3 | 9,36 | 13,90 | 108 / 217 |
 | [751918064](https://www.openstreetmap.org/way/751918064) | [villa-102-49c-25](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-102-49c-25) | Calle 102 #49C-25 · probable | 3 | 9,36 | 15,61 | 126 / 253 |
-| [751924486](https://www.openstreetmap.org/way/751924486) | [villa-49c-cruce-101](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-cruce-101) | Carrera 49C con calle 101 | 3 | 9,36 | 12,52 | 130 / 260 |
+| [751924486](https://www.openstreetmap.org/way/751924486) | [villa-49c-cruce-101](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-cruce-101) | Carrera 49C con calle 101 | 3 | 9,36 | 12,52 | 89 / 138 |
 | [751924493](https://www.openstreetmap.org/way/751924493) | [villa-49c-lote-24535](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-lote-24535) | Carrera 49C entre 101 y 102 | — | 6,00 | 15,51 | 70 / 135 |
 | [751924495](https://www.openstreetmap.org/way/751924495) | [villa-49c-frente-14](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-frente-14) | Carrera 49C entre 101 y 102 | — | 6,00 | 13,81 | 74 / 147 |
 | [751924496](https://www.openstreetmap.org/way/751924496) | [villa-49c-angosto](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-angosto) | Carrera 49C hacia la calle 102 | — | 6,00 | 9,21 | 70 / 148 |
@@ -39,11 +39,11 @@ Contornos y vías de [© colaboradores de OpenStreetMap, ODbL](https://www.opens
 | [751924499](https://www.openstreetmap.org/way/751924499) | [villa-49d-retranqueo](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-retranqueo) | Carrera 49D junto a la casa de la celosía | — | 6,00 | 10,00 | 90 / 184 |
 | [751924489](https://www.openstreetmap.org/way/751924489) | [villa-49d-patio-u](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-patio-u) | Carrera 49D hacia la calle 101 | 2 | 6,24 | 11,04 | 164 / 335 |
 | [751924492](https://www.openstreetmap.org/way/751924492) | [villa-49c-101-giro](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-giro) | Carrera 49C entre 101 y 102 | — | 6,00 | 12,15 | 74 / 156 |
-| [751924491](https://www.openstreetmap.org/way/751924491) | [villa-49c-101-larga](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-larga) | Carrera 49C junto a la 101 | — | 6,00 | 8,14 | 83 / 153 |
-| [751924484](https://www.openstreetmap.org/way/751924484) | [villa-101-giro-49d](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-giro-49d) | Calle 101 con carrera 49D | 2 | 6,24 | 5,99 | 39 / 69 |
-| [751924483](https://www.openstreetmap.org/way/751924483) | [villa-101-pareada](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-pareada) | Calle 101 entre 49C y 49D | 2 | 6,24 | 9,12 | 46 / 100 |
-| [751924485](https://www.openstreetmap.org/way/751924485) | [villa-101-patio](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-patio) | Calle 101 entre 49C y 49D | — | 3,33 | 7,56 | 25 / 40 |
-| [751924482](https://www.openstreetmap.org/way/751924482) | [villa-101-retiro](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-retiro) | Calle 101 antes de la 49C | — | 3,33 | 4,43 | 13 / 20 |
+| [751924491](https://www.openstreetmap.org/way/751924491) | [villa-49c-101-larga](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-larga) | Carrera 49C junto a la 101 | — | 24,96 | 8,14 | 256 / 534 |
+| [751924484](https://www.openstreetmap.org/way/751924484) | [villa-101-giro-49d](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-giro-49d) | Calle 101 con carrera 49D | 2 | 7,621 | 5,99 | 46 / 65 |
+| [751924483](https://www.openstreetmap.org/way/751924483) | [villa-101-pareada](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-pareada) | Calle 101 entre 49C y 49D | 2 | 7,585 | 9,12 | 42 / 61 |
+| [751924485](https://www.openstreetmap.org/way/751924485) | [villa-101-patio](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-patio) | Calle 101 entre 49C y 49D | 2 probables | 7,362 | 7,56 | 45 / 69 |
+| [751924482](https://www.openstreetmap.org/way/751924482) | [villa-101-retiro](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-retiro) | Calle 101 antes de la 49C | 2 probables | 7,354 | 4,43 | 39 / 57 |
 | [751924488](https://www.openstreetmap.org/way/751924488) | [villa-49d-teresita](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-teresita) | Carrera 49D #101-53 | 2 | 6,24 | 9,05 | 66 / 136 |
 | [751924487](https://www.openstreetmap.org/way/751924487) | [villa-49d-teresita-fondo](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-teresita-fondo) | Carrera 49D cerca del #101-53 | 2 | 6,24 | 9,59 | 45 / 86 |
 | [751924490](https://www.openstreetmap.org/way/751924490) | [villa-49d-teresita-lado](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-teresita-lado) | Carrera 49D cerca del #101-53 | 2 | 6,24 | 20,62 | 81 / 150 |
@@ -72,4 +72,4 @@ La toma exterior de [Del Vecchio](https://evendo.com/locations/colombia/barranqu
 
 ## Prueba aislada
 
-Con las mallas de Three, los elementos de taller urbano y el relieve del juego se comprobó que cada punto de reemplazo cae dentro de una sola huella y que el eje de la cámara de calle entra primero en esa planta. En ambos grados de detalle los 62 rayos de cámara llegaron a la pieza prevista entre las 28 nuevas, con matrices y vértices finitos. La prueba de los vértices contra los polígonos próximos no detectó entradas en otras plantas. La separación mínima respecto del borde de la calzada fue 1,28 m. Las 2.127 y 4.183 instancias corresponden a la suma de las 28 piezas. Esta comprobación no incluye los árboles, el tráfico ni las fachadas externas al módulo.
+Con las mallas de Three, los elementos de taller urbano y el relieve del juego se comprobó que cada punto de reemplazo cae dentro de una sola huella y que el eje de la cámara de calle entra primero en esa planta. En ambos grados de detalle los 65 rayos de cámara llegaron a la pieza prevista entre las 28 de la manzana, con matrices y vértices finitos. La prueba de los vértices contra los polígonos próximos no detectó entradas en otras plantas. La separación mínima respecto del borde de la calzada fue 1,28 m. Las 2.308 y 4.465 instancias corresponden a la suma de las 28 piezas. Esta comprobación no incluye los árboles, el tráfico ni las fachadas externas al módulo.

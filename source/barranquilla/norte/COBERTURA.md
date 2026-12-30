@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 54 | 149 | 138 | 3 | 14 | 72 | 0 | 127 |
+| Villa Santos | 55 | 154 | 139 | 3 | 14 | 72 | 0 | 120 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
 | Altos De Riomar | 24 | 31 | 56 | 7 | 0 | 39 | 0 | 42 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 106 | 375 | 282 | 11 | 14 | 111 | 5 | 205 |
+| Total | 107 | 380 | 283 | 11 | 14 | 111 | 5 | 198 |
 
-774 huellas tienen alguna referencia visual del sitio o del conjunto, con 655 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 335 huellas con modelo.
+781 huellas tienen alguna referencia visual del sitio o del conjunto, con 657 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 328 huellas con modelo.
 
-[Revisar 1897 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1896 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 1068 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -331,10 +331,10 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-100-vecina | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-101-49c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-101-50-16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-101-giro-49d | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-101-pareada | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-101-patio | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-101-retiro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-101-giro-49d | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-101-pareada | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-101-patio | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-101-retiro | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-101b-balcon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-101c-49e | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-101c-arena | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -377,7 +377,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49c-100-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-101-64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-101-giro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-49c-101-larga | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-101-larga | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-148 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -388,7 +388,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49c-cercha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-cinco | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-crema | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-49c-cruce-101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-cruce-101 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-curva | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-frente-14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-frente-86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -562,7 +562,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-recta-ventana | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-rincon-parque | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | villa-rosa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| villa-saliente-98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-saliente-98 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-salon-108 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-santa-lucia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

@@ -1,13 +1,13 @@
 # Villa Santos entre las calles 96A y 99
 
-Las cinco piezas están a nivel **planta**. No hay foto de frente atribuida con seguridad a ninguna de estas huellas. Las puertas, los vanos, la altura de entrepiso de 3,12 m y los colores son aproximaciones para recorrer el lugar. No se dibujan rótulos. En los enlaces se puede cambiar `vista=planta` por la vista de detalle de cada fila.
+Cuatro piezas continúan a nivel **planta**, con vanos y acabados estimados. En la calle 98 hay una fotografía del frente de Laura Patricia y una asociación probable a la parcela de cuatro niveles. El nombre es visible en la foto, pero la lectura de la placa sigue abierta. Las alturas de entrepiso son aproximadas. En los enlaces se puede cambiar `vista=planta` por la vista de detalle de cada fila.
 
 | Planta de OpenStreetMap | Vista de comprobación | Dato de cuatro niveles | Cuerpos | Coincidencia en planta |
 | --- | --- | --- | ---: | ---: |
 | [683780542](https://www.openstreetmap.org/way/683780542) | [Linda Vista 2, patio](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-linda-vista-2&vista=patio) | pisos | 3 | 99,73 % |
 | [751615020](https://www.openstreetmap.org/way/751615020) | [Frente escalonado](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-escalonado-49c&vista=escalones) | pisos_bajos | 9 | 99,71 % |
 | [751642932](https://www.openstreetmap.org/way/751642932) | [Retorno de la 48](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-comercio-96a-65&vista=lateral) | pisos_bajos | 2 | 99,88 % |
-| [751630086](https://www.openstreetmap.org/way/751630086) | [Saliente de la 98](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-saliente-98&vista=saliente) | retranqueos | 2 | 99,73 % |
+| [751630086](https://www.openstreetmap.org/way/751630086) | [Laura Patricia, frente probable](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-saliente-98&vista=balcones) | retranqueos | 2 | 99,73 % |
 | [751630094](https://www.openstreetmap.org/way/751630094) | [Tajamares, costado de la 48](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-tajamares-99&vista=costado) | pisos | 8 | 99,34 % |
 
 Las plantas proceden de © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL. Los archivos de alturas y la numeración distrital están en [datos](../../../dist/barranquilla/datos). El ángulo de cada casa se obtiene de las orientaciones de sus segmentos reducidas a un cuadrante, con pesos proporcionales a la longitud al cuadrado. Se promedian los extremos de cada pared para compensar el redondeo de las coordenadas. Los patios quedan abiertos.
@@ -27,7 +27,7 @@ Se minimizó la suma de cuadrados de los residuos de distancia a los centros de 
 
 - El registro de Luisa María indica 96A-110. En `numeracion.bin`, la placa de la carrera 49C está en −3253,4 / −960,2, dentro de la vecina [751615022](https://www.openstreetmap.org/way/751615022), de dos pisos. Dista unos 46 m del marcador y 53 m del centro de 751615020.
 - [Aptología](https://www.aptologia.com/conjunto/barranquilla/luisa-maria) reúne dos avisos de 154 y 120 m² y expresa una imprecisión de unos 100 m en su posición. Ambas plantas caen dentro de ese orden de incertidumbre.
-- La [foto de Nuroa](https://pics.nuroa.com/apartamento_en_ciudad_jardin_6160000753353787501.jpg) con balcones curvos dice Luisa María III. La [dirección del edificio III](https://edirectorio.net/empresa/edificio-luisa-maria-iii) es carrera 42E #80-195. Se descartó esa fachada, igual que la de [Laura Patricia](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191374457), sin placa que la vincule a estas plantas.
+- La [foto de Nuroa](https://pics.nuroa.com/apartamento_en_ciudad_jardin_6160000753353787501.jpg) con balcones curvos dice Luisa María III. La [dirección del edificio III](https://edirectorio.net/empresa/edificio-luisa-maria-iii) es carrera 42E #80-195. Se descartó esa fachada. La fotografía de Laura Patricia se estudia por separado en la calle 98.
 
 ## Carrera 48
 
@@ -35,9 +35,15 @@ El punto distrital #96A-65 se proyecta 5,84 m delante de 751642932, alineado con
 
 [Expedia](https://www.expedia.es/Barranquilla-Hoteles-Casa-Elixir-Boutique.h125346597.Informacion-Hotel) publica ese número para Casa Elixir. El [contraste del alojamiento](villaOccidente.md) lo sitúa en la acera contraria, sobre el #96A-68. No se ha duplicado el hotel ni usado sus fotos para el 65.
 
-## Calle 98
+## Calle 98 · Laura Patricia
 
-En 751630086, la única descripción del perfil es `[4,1]`. La [lectura de perfiles](../../../dist/barranquilla/retranqueos.js) requiere más elementos para definir polígonos superiores. El quiebre de 1,63 m se conserva desde el suelo en toda la altura. La placa #47-46 está en la acera opuesta. Tampoco es posible trasladar aquí la identidad de [Parque 98](https://edirectorio.net/empresa/edificio-parque-98), cuya ficha da #47-114. Falta una foto de la acera de los impares en el tramo hacia la 49C.
+La [fotografía de la entrada en InfoCasas](https://cdn2.infocasas.com.uy/repo/img/66e31bb17919c_infocdn__kx4j20qbqsmtr0bdxgrvruwbnrcm5iam9em6dzpxjpg.jpg) muestra el nombre Laura Patricia sobre el antepecho. Corresponde al alzado del [anuncio 191374457 de Fincaraíz](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191374457). Se usó para construir la geometría, sin incorporar la foto al juego. La [oferta 194318281](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/194318281) describe el balcón hacia la calle 98 y el [listado de Mercado Libre](https://listado.mercadolibre.com.co/apartamentos-venta/apartamentos-en-barranquilla-atlantico/_PROPERTY%2AAGE_9a%C3%B1os-11a%C3%B1os_PROPERTY%2AAGE_15a%C3%B1os-50a%C3%B1os) da calle 98 #48-0. Ese cero se toma como indicio de cuadra. El punto de [Aptología](https://www.aptologia.com/conjunto/barranquilla/laura-patricia) es una mediana de avisos, no una entrada localizada.
+
+La lectura tentativa sobre el arco es 48-15. La placa se conserva lisa, sin cifras. En el juego el frente de cuatro pisos se extiende unos 13 a 39 m desde el eje de la carrera 48, sobre la acera de impares. El centro de la puerta se situó a unos 23 m de ese eje para dejar libres los dos balcones y conservar el quiebre del ala derecha. Su posición transversal exacta es desconocida. La planta contigua [751642920](https://www.openstreetmap.org/way/751642920) está más cerca de la 49C y no tiene dato de pisos. Una lectura distinta de la placa o una foto de toda la cuadra podrían cambiar la asignación.
+
+En la [vista desde el jardín](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-saliente-98&vista=balcones) se reproducen la reja metálica en abanico, el portal con juntas, el paño amarillo del lado izquierdo, el balcón de piedra con el nombre, los balaustres blancos, las dos ranuras del volumen saliente y el ventanal azul con hojas salientes. Se aproximan las medidas, la vegetación y los materiales. La parte tapada por árboles, el costado derecho fuera de cuadro, los laterales y la parte posterior son interpretación. Se conserva la [vista lateral anterior](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-saliente-98&vista=saliente).
+
+En 751630086, la única descripción del perfil es `[4,1]`. La [lectura de perfiles](../../../dist/barranquilla/retranqueos.js) requiere más elementos para definir polígonos superiores. El quiebre de 1,63 m se conserva desde el suelo en toda la altura. La placa #47-46 está en la acera opuesta. Tampoco es posible trasladar aquí la identidad de [Parque 98](https://edirectorio.net/empresa/edificio-parque-98), cuya ficha da #47-114. Falta una foto de la cuadra completa que permita confirmar la parcela.
 
 ## Calle 99
 
@@ -45,6 +51,8 @@ El [documento del Ministerio de Educación, página 4](https://www.mineducacion.
 
 ## Prueba y límites
 
-Ejecutar `node source/barranquilla/norte/prueba_villa49C96.mjs`. La prueba recupera las plantas, alturas y placas a partir de los binarios. Calcula la intersección sobre la unión de las bases de los muros y los polígonos en una cuadrícula de 0,25 m. La cifra cuantifica el ajuste de la geometría en planta, no la semejanza fotográfica. Se comprueban además la separación de las plantas vecinas y los 15 rayos centrales de las vistas, también con Casa Elixir cargada. En el nivel de detalle cercano, el margen de las mallas respecto de la calzada más próxima fue de al menos 2,73 m en la comprobación independiente sobre los ejes viales.
+Ejecutar `node source/barranquilla/norte/prueba_villa49C96.mjs`. La prueba recupera las plantas, alturas y placas a partir de los binarios. Calcula la intersección sobre la unión de las bases de los muros y los polígonos en una cuadrícula de 0,25 m. La cifra cuantifica el ajuste de la geometría en planta, no la semejanza fotográfica. Se comprueban además la separación de las plantas vecinas y los 16 rayos centrales de las vistas, también con Casa Elixir cargada. En la calle 98 la entrada pavimentada llega hasta 10,42 m del origen del edificio. El borde de la calzada se encuentra aproximadamente a 11,85 m.
+
+En la vista del jardín se cotejan 25 controles del portal, balcones, rótulo y ventanal con la foto de 1000 × 750 píxeles. El error de reproyección RMS fue de 12,63 píxeles y el máximo inferior a 25. La cámara y las proporciones se ajustaron con esos mismos controles. Este valor mide el encuadre y la forma proyectada, sin validar la dirección postal ni las dimensiones absolutas. A corta distancia se comprueba además por intersección que el rótulo quede visible desde la cámara y la llegada a pie.
 
 La silueta lejana toma la altura hasta el borde superior del muro (12,192 m). El remate y la placa de cubierta completan los 12,48 m de los cinco modelos cercanos.
