@@ -1,7 +1,8 @@
+import {rioMadrid} from './rioMadrid.js'
 // Frente al parque de la Electrificadora. El eje local +z apunta a la calle.
 // Atribución de plantas, fotos y alcance en norte/rioParque64.md.
 const {sin,cos,atan2,PI}=Math
-const loft=[-1474.8,-1432.6,2.691],torre=[-1467.4,-1419.8,2.574],gym=[-1506.9,-1433.1,2.667]
+const loft=[-1474.8,-1432.6,2.691],gym=[-1506.9,-1433.1,2.667]
 const negro=0x272a29,acero=0x909a9a,metal=0xd3d8d1,arena=0xd1b593,
  hueso=0xe9e3d6,roble=0x67483d,teca=0x452e22,gris=0x9e9c94,verde=0x416d32,
  agua=0x478f94,hoja=0x294820,azul=0x395866
@@ -102,40 +103,6 @@ function laureles(d){
     b(3.763*s,y,z,.051,1.158,1.52,0x475a67)
    }
   }
- }
- d.orientar()
-}
-
-// A la izquierda de Laureles se ve la cara larga de una torre blanca.
-// El testero que da al parque queda detrás de los árboles en la foto.
-const porcelana=0xe6e5da
-function torreClara(d){
- const b=alzado(d,torre)
- b(0,13.408,0,15.072,29.344,27.441,porcelana)
- b(0,28.198,0,15.213,.241,27.606,0xf1efe7)
- b(-1.919,28.863,-1.809,5.227,1.212,6.671,0xd3d3c7)
- for(let i=0;i<9;i++){
-  const h=1.756+i*3.12
-  for(const s of [-1,1]){
-   // Paños pequeños rezagados, sin balcones hacia el alojamiento.
-   for(const [u,l] of [[-10.931,2.051],[-6.223,1.359],[-.982,1.749],[4.913,.812],[9.291,1.628]]){
-    const y=h+(l<1?.427:0),alto=l<1?.501:1.23
-    b(s*7.541,y,u,.084,alto+.103,l+.105,0xa5a59f)
-    b(s*7.599,y,u,.063,alto,l,i%3===0?0x545c68:0x414b5a)
-    if(d.detalle){
-     b(s*7.664,y,u,.039,alto,.052,metal)
-     b(s*7.611,y-alto/2,u,.252,.066,l+.168,porcelana)
-    }
-   }
-   const z=s*13.747
-   for(const x of [-5.131,-1.766,1.606,5.073]){
-    b(x,h,z,2.039,1.388,.137,metal)
-    b(x,h,z+.088*s,1.918,1.274,.076,0x495762)
-    if(d.detalle)b(x,h,z+.132*s,.068,1.281,.031,metal)
-   }
-  }
-  b(7.732,h-.169,-4.554,.521,3.14,.868,0xd7d8ce)
-  b(7.964,h-.162,-7.359,.928,3.14,.576,porcelana)
  }
  d.orientar()
 }
@@ -284,10 +251,7 @@ export const rioParque64=[
   ...desde(loft,-.103,15.109,.098,3.774,6.327,2,7.54,-.128,.474),
   alcance:'Antejardín, rótulo, escalones, ventanal y balcón según fotografías · correspondencia de parcela y fondos estimados',
   fuente:fotosLoft,dibujar:laureles},
- {id:'riomar-torre-parque-64',n:'Torre junto a Laureles del Parque',dir:'Carrera 64 junto a la calle 85 · Riomar',
-  ...desde(torre,12.122,29.899,5.26,7.448,28.08,9,15.207,-.428,.612),
-  alcance:'Nueve niveles del mapa · muro blanco y ventanas del costado según foto. Nombre y fachada principal pendientes',
-  fuente:fotosLoft,dibujar:torreClara},
+ ...rioMadrid,
  {id:'riomar-body-soul',n:'Body & Soul Gym',dir:'Carrera 64 #85-53 · Riomar',
   ...desde(gym,1.591,34.719,-.112,13.963,7.461,2,16.971,-.088,.552),
   alcance:'Frente turquesa, vidrio curvo y acceso según dos fotos · paredes traseras y fondo inferidos',
