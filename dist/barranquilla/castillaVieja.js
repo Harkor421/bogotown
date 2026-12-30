@@ -13,7 +13,9 @@ const casas=[
  [586,-3244.5,-1169.1,-0.46633,5.7,10.9,3.39],
  [587,-3251.6,-1172.3,-0.46633,6.5,11,3.34],
  [588,-3232.8,-1176.9,2.68753,6.4,10.2,2.61],
- [589,-3239.8,-1179.6,2.67526,6.4,9.4,2.93]
+ [589,-3239.8,-1179.6,2.67526,6.4,9.4,2.93],
+ // Contorno del extremo hacia la 98B. Altura y vanos estimados por vecindad.
+ [590,-3247.2,-1182.8,2.67659,6.72,9.87,2.86]
 ]
 const pares=[-1,1],cal=0xfff8e8,marfil=0xeee5cd,arena=0xe0cfae
 const ocre=0xd1a353,hierro=0x393734,metal=0x6f6352
@@ -144,6 +146,8 @@ export const castillaVieja=[{
  fuente:'https://www.elheraldo.co/local/2012/10/15/continuan-apagones-en-villa-santos-85522/',
  alcance:'Referencia del sector',residenciaPropia:686352095,
  x:-3224.374847895087,z:-1190.741337733037,a:-2.768168018928385,elevacion:-.112,radio:149,
+ perspectivas:[{vista:'extremo',nombre:'Extremo de la hilera',origen:[-3248.185,-1199.303],
+   ojo:[-3248.185,9.067,-1199.303],rumbo:2.9351,inclinacion:0.3297,campo:52,encuadre:0.59}],
  ocultar:casas.map(([,x,z])=>[x,z]),
  dibujar(d){
   for(const p of casas)vivienda(d,p)

@@ -98,7 +98,7 @@ const destinos={
  'villa-49d-hastial':1,'villa-49d-patio':1,'riomar-azure':1,'riomar-casa-57-35':1,
  'villa-elisa':2,'villa-48-balaustres':1,'villa-boreal':1,
  'riomar-azalea':1,
- 'villa-98b-bloques':2,'villa-castilla-cubiertas':9,
+ 'villa-98b-bloques':2,'villa-castilla-cubiertas':10,
  'riomar-canoa':1,'riomar-turkana':1,
  'villa-galicia':3,
  'riomar-aberdeen':1,'villa-teresita-marfil':1,'villa-teresita-ocre':1,'villa-teresita-teja':1,'villa-essencell':1,'villa-home-designers':1,
@@ -138,7 +138,7 @@ const destinos={
  'buena-vizcaya':36, 'buena-alameda-casas':60, 'buena-la-castellana':20,
  'villa-santoral':44, 'villa-castelo':27,
  'villa-petropolis':14,'villa-rincon-parque':9,
- 'villa-castilla-vieja':12,'buena-santillana':2,'villa-107-49e':9
+ 'villa-castilla-vieja':13,'buena-santillana':2,'villa-107-49e':9
 }
 // En la carrera 48 cada cubierta protege dos o tres hogares. La vista
 // de la hilera y las cámaras de cada puerta deben seguir siendo distintas.

@@ -1,6 +1,6 @@
 // Borde de Castilla Vieja. Documentación y límites en norte/villaCastilla.md.
-// Plantas del mapa y pisos del registro. Pendientes las fotos del frente,
-// de las cubiertas y de la portería. No se define un segundo acceso al recinto.
+// Dos fotos del patio interior desde un alojamiento de la carrera 50.
+// Siguen sin confirmarse los frentes de la 98B y el acceso al recinto.
 import {cota} from './terreno.js'
 const {cos,sin,atan2,hypot}=Math
 const X=-3248,Z=-1163.7,A=-.465,C=cos(A),S=sin(A)
@@ -30,6 +30,7 @@ const bloques=[
 // Se respetan también los entrantes pequeños que dan al patio entre las L.
 function bloque(d,[centro,p]){
  d.orientar(X,Z,A)
+ const corto=p===bloques[0][1]
  const dy=cota(...centro)-cota(X,Z),paso=3.12,H=4*paso
  const b=(x,y,z,w,h,l,c,a=0)=>d.caja(x,y+dy,z,w,h,l,a,c)
  const niveles=[...new Set(p.map(q=>q[1]))].sort((a,b)=>a-b)
@@ -43,7 +44,13 @@ function bloque(d,[centro,p]){
   cortes.sort((a,b)=>a-b)
   for(let j=0;j<cortes.length;j+=2){
    const w=cortes[j+1]-cortes[j],x=cortes[j]+w/2
-   b(x,H/2-.5,z,w,H+1,f,piedra)
+   if(corto&&v<11.89&&cortes[j+1]===p[0][0]){
+    // Sobre el jardín se abre un tramo del primer nivel. El borde de
+    // la losa sigue el contorno de la planta de arriba.
+    const retiro=4.37
+    b(x-retiro*.5,H/2-.5,z,w-retiro,H+1,f,cal)
+    b(x+(w-retiro)*.5,H/2+1.418,z,retiro,H-2.836,f,cal)
+   }else b(x,H/2-.5,z,w,H+1,f,corto?cal:piedra)
    b(x,H+.035,z,w,.07,f,gris)
   }
  }
@@ -51,7 +58,10 @@ function bloque(d,[centro,p]){
   const [u,v]=p[(k+1)%p.length],l=hypot(u-x,v-z)
   const c=(u-x)/l,s=(z-v)/l,a=atan2(s,c)
   const cara=(t,y,r,w,h,f,color)=>b(x+c*t+s*r,y,z-s*t+c*r,w,h,f,color,a)
-  cara(l/2,-.227,.026,l+.034,1.376,.061,sombra)
+  if(corto&&(k===0||k===11)){
+   const limite=k===0?4.37:6.39
+   cara((l+(k?-limite:limite))*.5,-.227,.026,l-limite,1.376,.061,sombra)
+  }else cara(l/2,-.227,.026,l+.034,1.376,.061,sombra)
   cara(l/2,H+.135,.012,l+.045,.403,.141,cal)
   cara(l/2,H+.35,.018,l+.083,.061,.193,marco)
   const n=Math.floor(l/2.65)
@@ -62,6 +72,7 @@ function bloque(d,[centro,p]){
    const y=j*paso+1.674
    for(let i=0;i<n;i++){
     const m=ancho*(i+.5),vidrio=vidrios[(k+i*3+j*2)%vidrios.length]
+    if(corto&&((k===0&&!j&&m<5)||(k===11&&(j<2))))continue
     cara(m,y,.024,w+.186,1.584,.073,cal)
     cara(m,y,.077,w,1.395,.043,vidrio)
     if(!d.detalle)continue
@@ -72,12 +83,32 @@ function bloque(d,[centro,p]){
    }
   }
  }
+ if(corto)costado(d,b)
  d.orientar()
 }
 
+// Un paño blanco sobre el jardín. La ventana enrejada y el bajo libre
+// se ven detrás de las palmas. La asignación al ala corta es aproximada.
+function costado(d,b){
+ b(-20.877,.882,5.859,.394,3.734,.426,cal)
+ b(-22.982,2.844,8.687,4.814,.275,6.352,cal)
+ b(-24.881,1.148,8.69,.205,3.395,6.38,0xcec9bd)
+ b(-24.746,1.396,8.751,.063,2.58,3.096,0x677676)
+ b(-20.557,7.603,8.682,.066,9.193,6.36,cal)
+ b(-20.511,4.674,10.944,.119,1.632,1.163,0x697179)
+ b(-20.511,4.652,7.674,.127,1.754,2.085,0x61676d)
+ if(!d.detalle)return
+ for(const v of [6.648,8.699,10.383,11.501])b(-20.416,4.697,v,.085,1.817,.061,gris)
+ for(const v of [7.281,8.07])b(-20.436,4.647,v,.07,1.751,.072,humo)
+ b(-20.461,3.769,7.674,.283,.081,2.194,marco)
+ for(let i=0;i<5;i++)b(-20.383,3.927+.161*i,7.67,.051,.042,2.128,0x313438)
+ b(-20.521,3.81,15.986,.057,.232,1.033,0x52504e)
+ b(-20.512,4.241,21.759,.058,.214,.826,0x585953)
+ for(const v of [7.328,8.772,10.221])b(-24.693,1.372,v,.058,2.531,.062,gris)
+}
+
 // Sufijo OSM 751607xxx, centro, ancho y fondo visibles de cada cubierta.
-// El registro inmobiliario no permite asignar plazas individuales ni probar
-// que todas sean de aparcamiento. No se pintan cajones o señales de acceso.
+// Los tramos no equivalen a plazas. El lote conserva la colisión de planta.
 const piezas=[
  [569,-3272.6,-1152.5,4.06,3.36],
  [567,-3267.8,-1150.2,4.92,3.08],
@@ -89,38 +120,154 @@ const piezas=[
  [575,-3236.9,-1135.5,4.19,3.32],
  [576,-3230.3,-1132.3,9.19,3.56]
 ]
+// Desde el patio junto a la carrera 50 se ven los apoyos claros y la cubierta rojiza.
+// El dibujo de los calados y el ritmo de las cerchas se aproximan.
+const nieve=0xf5f5ef,rojo=0xad4e43,acero=0xb2b7b9
 function cubiertas(d){
- for(const [,x,z,w,f] of piezas){
+ for(const [id,x,z,w,f] of piezas){
   d.orientar(x,z,A)
   const b=(u,y,v,l,h,r,c)=>d.caja(u,y,v,l,h,r,0,c)
   const n=w>7?2:1
-  b(0,3.024,0,w,.138,f,techo)
-  b(0,-.153,0,w-.11,.833,f-.11,sombra)
-  // Dos apoyos por costado y un pórtico intermedio en los dos tramos largos.
+  if(id===567||id===571)d.arbol(0,3.954,id===567?6.736:5.41,'almendro')
+  d.tejado(0,2.487,0,w,.63,f,rojo,true)
+  b(0,2.445,0,w-.043,.093,f-.029,0xe8e9e7)
+  b(0,-.257,0,w-.11,.778,f-.11,0x9c9992)
+  const v=f/2-.174
   for(const s of [-1,1]){
-   const v=s*(f/2-.159)
-   b(0,2.841,v,w-.041,.228,.12,gris)
+   b(0,2.221,s*v,w-.058,.083,.069,nieve)
+   b(0,2.438,s*(f/2-.053),w-.035,.118,.064,rojo)
    for(let j=0;j<=n;j++){
-    const u=(j/n-.5)*(w-.352)
-    b(u,1.396,v,.134,3.046,.141,humo)
-    if(d.detalle){
-     b(u,.417,v,.204,.337,.219,marco)
-     b(u,2.773,v,.261,.079,.185,marco)
-    }
+    const u=(j/n-.5)*(w-.379)
+    b(u,1.174,s*v,.127,2.634,.127,nieve)
+    if(!d.detalle)continue
+    b(u,.238,s*v,.192,.312,.197,marco)
+    b(u,2.391,s*v,.22,.195,.151,acero)
+    if(s===1)b(u,2.227,0,.089,.103,f-.31,nieve)
    }
-   b(s*(w/2-.098),2.923,0,.082,.193,f-.048,marco)
   }
-  // Sombra de las lamas hacia la calle, sin prolongar el cerramiento
-  // entre piezas ni invadir el pasillo interior o el andén de la 50.
-  const r=f/2-.257
-  b(0,.563,r,w-.273,.731,.108,piedra)
-  b(0,.945,r,w-.22,.083,.141,cal)
+  // Paños calados visibles a través de los soportes.
+  const r=f/2-.266,l=Math.min(w-.62,2.476)
+  b(0,.572,r,l,1.193,.14,nieve)
+  b(0,1.684,r,l,.188,.141,nieve)
   if(d.detalle){
-   for(let j=0;j<9;j++)b(0,1.091+.196*j,r,w-.285,.083,.067,gris)
-   const m=Math.ceil(w/.349)
-   for(let j=1;j<m;j++)b((j/m-.5)*w,3.101,0,.033,.032,f-.033,marco)
-   b(0,3.015,f/2-.042,w,.141,.075,cal)
-  }else for(let j=0;j<4;j++)b(0,1.232+.411*j,r,w-.285,.168,.072,gris)
+   const c=Math.floor(l/.194)
+   for(let j=0;j<=c;j++)b(l*(j/c-.5),1.389,r,.073,.481,.136,nieve)
+   b(0,1.392,r,l,.054,.141,nieve)
+   const m=Math.ceil(w/.408)
+   for(let j=0;j<m;j++){
+    const u=w*(j/m-.5)
+    d.viga(u,2.221,-v,u+w*.5/m,2.431,-v,.031,nieve)
+    d.viga(u+w*.5/m,2.431,-v,u+w/m,2.221,-v,.031,nieve)
+   }
+   if(id===567||id===569)d.estacionado(0,-.103,Math.PI*.5,
+    id===569?0xc4c7c7:0x383e46,.137,true,id===569?.841:.928)
+  }else b(0,1.391,r,l,.463,.072,marco)
+ }
+ // La planta 751607553 entre las L no se identifica con el
+ // acceso. Se conserva como cuerpo bajo independiente sin rotular.
+ d.orientar(-3279.8,-1180.2,A)
+ d.caja(0,1.059,0,3.939,3.66,7.919,0,piedra)
+ d.caja(0,2.918,0,4.271,.132,8.152,0,cal)
+ d.caja(0,3.008,0,4.202,.078,8.108,0,techo)
+ d.caja(0,.127,0,4.034,.549,7.99,0,sombra)
+ for(const k of [-1,1])d.caja(2.038*k,3.054,0,.119,.126,8.107,0,cal)
+ d.orientar()
+}
+
+// Dos fotos en el jardín de la dirección de la 50. Se conserva un
+// pasillo entre la zona de juego y la hilera de cubiertas.
+function patio(d){
+ const [x,z]=punto(-15.48,10.41)
+ d.orientar(x,z,A)
+ const b=(u,y,v,l,h,r,c)=>d.caja(u,y,v,l,h,r,0,c)
+ b(.172,-.222,2.19,9.485,.821,4.501,0xc5bbaa)
+ b(.172,.177,2.19,9.293,.073,4.347,0x688441)
+ // Paso de baldosa roja en primer plano, con un dibujo en el borde.
+ b(.395,-.152,-1.919,4.249,.637,3.891,0xb96851)
+ if(d.detalle){
+  d.adoquin(.395,-1.919,4.218,3.869,0xb6624b,.173,true)
+  for(const k of [-1,1]){
+   b(.395+k*1.814,.173,-1.919,.063,.013,3.394,0x3b3946)
+   b(.395,.173,-1.919+k*1.661,3.624,.014,.067,0x3b3946)
+  }
+  for(let i=-5;i<=5;i++)for(let j=-4;j<=4;j++)
+   d.caja(.395+i*.302,.174,-1.919+(j+.5)*.302,.092,.014,.092,.785,0x933d29)
+ }
+ // Un columpio de una plaza, pintado de rojo, y dos bancas enfrentadas.
+ const tubo=0x943a32
+ for(const k of [-1,1]){
+  const u=k*1.356
+  for(const j of [-1,1])d.viga(u,.177,3.286+j*.847,u,2.541,3.286,.061,tubo)
+  if(d.detalle){
+   d.viga(u,1.092,2.786,u,1.092,3.786,.037,tubo)
+   d.viga(k*.446,2.499,3.286,k*.416,.677,3.217,.013,0x544d49)
+   b(k*.408,.776,3.217,.051,.203,.376,tubo)
+  }
+ }
+ d.viga(-1.451,2.518,3.286,1.451,2.518,3.286,.076,tubo)
+ if(d.detalle){
+  b(0,.642,3.202,.887,.076,.336,0x914835)
+  b(0,.848,3.367,.869,.118,.07,tubo)
+  for(let i=1;i<5;i++)b((i-2.5)*.155,.745,3.367,.039,.121,.049,tubo)
+  for(const k of [-1,1]){
+   // Los bancos se apoyan directamente sobre el césped.
+   const u=k>0?.951:-2.953,v=k>0?1.231:2.677
+   for(const j of [-1,1]){
+    const s=v+j*.815
+    for(const m of [-1,1])d.tronco(u+m*.215,.409,s,.024,.036,.437,0x393632)
+    b(u,.653,s,.632,.064,.058,0x393632)
+    d.viga(u+.157*k,.562,s,u+.314*k,1.198,s,.03,0x393632)
+    d.viga(u-.198*k,.661,s,u-.244*k,.868,s,.021,0x393632)
+    d.viga(u-.244*k,.868,s,u+.231*k,.868,s,.024,0x393632)
+   }
+   for(let j=0;j<4;j++){
+    b(u+(j-1.5)*.131,.697,v,.111,.046,1.835,0xa7674c)
+    b(u+(.216+j*.032)*k,.793+.123*j,v,.05,.102,1.831,0x935138)
+   }
+  }
+ }
+ b(.17,.191,-.029,9.541,.281,.166,nieve)
+ b(.17,.172,4.419,9.577,.167,.176,nieve)
+ b(4.845,.173,2.192,.141,.212,4.418,nieve)
+ d.orientar()
+}
+
+function jardinera(d){
+ const [x,z]=punto(-18.826,7.993)
+ d.orientar(x,z,A)
+ const b=(u,y,v,l,h,r,c)=>d.caja(u,y,v,l,h,r,0,c)
+ b(0,.074,0,2.806,.957,4.509,0xb7a894)
+ b(0,.552,0,2.769,.069,4.468,0x6a813d)
+ b(1.536,.217,-1.718,.489,.688,.702,0xb9b09d)
+ b(1.522,.596,-1.723,.523,.056,.714,0x347a9e)
+ b(1.118,-.157,-2.998,2.208,.534,1.473,0xc3b7a8)
+ // Macizo junto al extremo del bloque sobre pilares.
+ for(const [x,z,h] of [[-.335,-.965,3.343],[.249,-.334,3.605],[.389,.822,3.305],[-.387,1.113,3.015]]){
+  if(!d.detalle)d.arbol(x,z,h,'palma')
+  else{
+   const t=.346+h*.797,r=x*.427,s=z*.33
+   d.viga(x-r,.58,z-s,x,t-.056,z,.056,0x746d4d)
+   for(let i=0;i<7;i++){
+    const a=i*.898+x,u=cos(a),v=sin(a)
+    d.viga(x,t-.346,z,x+.627*u,t+.064,z+.627*v,.018,0x6d813d)
+    d.mata(x+.633*u,t-.142,z+.633*v,.949+.208*cos(a),a,0x44652e)
+   }
+   d.esfera(x,.863,z,.666,.411,.642,0x3b662a)
+  }
+ }
+ if(d.detalle){
+  for(let i=0;i<19;i++){
+   const a=i*Math.PI*2/19
+   d.esfera(1.122*cos(a),.602,1.735*sin(a),.211,.092,.208,i%2?0xccc3b2:0xf9f5ee)
+  }
+  b(6.598,.253,1.057,1.486,.849,1.291,0xb2a392)
+  b(6.598,.688,1.057,1.397,.077,1.214,0x65843e)
+  for(let j=0;j<3;j++)for(let i=0;i<6;i++){
+   const k=i+j*4
+   d.esfera(7.313+j*.019,.104+j*.216,0.516+i*.217,.102,.108+.03*cos(k),.106,
+    [0xd6d0c8,0xb6afa7,0x858179][k%3])
+  }
+  d.mata(6.653,.74,1.037,.824,.853,0x416c3d)
  }
  d.orientar()
 }
@@ -133,12 +280,25 @@ function vista(u,v,x,z,elevacion){
 export const villaCastilla=[
  {id:'villa-98b-bloques',n:'Bloques de la calle 98B',dir:'Calle 98B #50-48 · ubicación probable',
   fuente:'https://valortotal.com.co/edificio/barranquilla/calle-98b-50-48',
-  alcance:'Plantas y cuatro pisos documentados · correspondencia probable, fachadas pendientes de foto',
+  alcance:'Dos plantas en L con cuatro pisos · jardín y bajos reconstruidos por fotografía',
+  perspectivas:[{vista:'jardinera',nombre:'Palmas y pilares',origen:[-3262.285,-1161.894],
+   ojo:[-3262.285,1.812,-1161.894],rumbo:-1.0675,inclinacion:0.0843,campo:52,encuadre:0.426}],
   ...vista(-45.55,-26.3,-36,-1.8,-.227),alturaJuego:12.86,pisosJuego:4,
-  ocultar:bloques.map(([centro])=>centro),dibujar(d){for(const p of bloques)bloque(d,p)}},
+  ocultar:bloques.map(([centro])=>centro),
+  dibujar(d){
+   for(const p of bloques)bloque(d,p)
+   jardinera(d)
+  }},
  {id:'villa-castilla-cubiertas',n:'Cubiertas de la carrera 50',dir:'Manzana de Castilla Vieja · Villa Santos',
-  fuente:'https://valortotal.com.co/edificio/barranquilla/conjunto-castilla-vieja',
-  alcance:'Nueve huellas · uso, alturas y materiales pendientes de foto',
+  fuente:'https://www.lodging-world.com/co/hotels/habitacion-en-el-norte-cerca-al-malecon-in-barranquilla-913496971',
+  alcance:'Cubiertas y jardín desde el patio · posición de las bancas aproximada',
+  perspectivas:[{vista:'patio',nombre:'Columpio y bancas',origen:[-3264.444,-1164.61],
+   ojo:[-3264.444,1.563,-1164.61],rumbo:-2.5048,inclinacion:0.3057,campo:56,encuadre:0.451},
+   {vista:'cubiertas',nombre:'La hilera de cubiertas',origen:[-3260.721,-1166.273],
+   ojo:[-3260.721,10.436,-1166.273],rumbo:2.8418,inclinacion:0.3883,campo:44,encuadre:0.65},
+   {vista:'alas',nombre:'Entre las dos alas',origen:[-3297.374,-1185.707],
+   ojo:[-3297.374,13.85,-1185.707],rumbo:1.8785,inclinacion:0.5207,campo:51,encuadre:0.56}],
   ...vista(38.11,28.62,22.57,21.73,-.014),alturaJuego:3.117,pisosJuego:1,
-  ocultar:piezas.map(([,x,z])=>[x,z]),dibujar:cubiertas}
+  ocultar:[...piezas.map(([,x,z])=>[x,z]),[-3279.8,-1180.2]],
+  dibujar(d){cubiertas(d);patio(d)}}
 ]

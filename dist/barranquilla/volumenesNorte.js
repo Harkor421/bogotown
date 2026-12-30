@@ -82,7 +82,7 @@ export const volumenesNorte={
  'villa-48-balaustres':[[13.5585,0xe7decb,4]],
  'villa-boreal':[[14.586,0xf0ede5,5]],
  'riomar-azalea':[[31.294,0xb17050,10]],
- 'villa-98b-bloques':[[12.48,0xdfd9cb,4],[12.48,0xdfd9cb,4]],
+ 'villa-98b-bloques':[[12.48,0xf1eee6,4],[12.48,0xdfd9cb,4]],
  'riomar-turkana':[[55.752,0xb57254,17]],
  'villa-galicia':[[25.86,0xf0eadc,8],[25.86,0xf0eadc,8],[25.86,0xf0eadc,8]],
  'riomar-aberdeen':[[13.262,0xede2c8,4]],
