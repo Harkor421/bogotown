@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-latitud':1,'villa-esquina-101c':1,'villa-yerli':2,'villa-101b-balcon':1,
  'villa-delfoz':1,'villa-balcones-108':1,'villa-baja-109':1,
  'villa-teja-107':1,
  'villa-rosa':1,'riomar-altos-parque':1,'riomar-valenti':1,'riomar-torre-64b':1,
@@ -940,4 +941,45 @@ for(const [id,destino] of red.norte){
 for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
  const q=conjuntos99.find(t=>t.id===id)
  assert.ok(q&&Number.isFinite(q.a)&&q.x< -3387&&q.x> -3390&&q.z< -1363&&q.z> -1366,id)
+}
+
+// Fachadas de las calles 101B a 102. Ver norte/villaLatitud.md.
+{
+ const q=red.norte.get('villa-esquina-101c'),lat=red.norte.get('villa-latitud')
+ const A=Math.atan2(31.2,69.9),C=Math.cos(A),S=Math.sin(A)
+ const sitio=(u,v)=>[-3708.6+C*u+S*v,-1325.8+S*u-C*v]
+ const local=(x,z)=>[C*(x+3708.6)+S*(z+1325.8),S*(x+3708.6)-C*(z+1325.8)]
+ const [b]=grupos.get('villa-latitud')
+ assert.equal(b.osm,1002707833)
+ assert.equal(grupos.get('villa-esquina-101c')[0].osm,678022382)
+ for(const [u,v] of [[-15.35,82.59],[-4.622,76.82],[-8.2,60.1],[-20.57,68.4]])
+  assert.ok(red.solidosNorte(...sitio(u,v),.16,0),'Malla o parqueo sin colisión')
+ for(const [u,v] of [[-4.62,71.31],[-2.5,70],[-2.5,57],[-10,94],[-21,93],[-35,97],[-50,99]]){
+  assert.ok(!red.solidosNorte(...sitio(u,v),1.16,0),'Acceso o vía ocupada')
+ }
+ const camaras=[[6.559,89.96,66.166,-.485877,-.035655,206.465,-.00358,200,267,308],
+  [68.123,88.22,68.677,-.657843,-.004582,337.101,-.00964,384,600,652]]
+ for(const [u,v,y,a,t,f,k,cx,iz,de] of camaras){
+  const xs=[]
+  for(let i=0;i<b.huella.length;i+=2){
+   const [x,z]=local(b.huella[i],b.huella[i+1])
+   const dx=x-u,dz=z-v,dy=cota(...lat.ocultar[0])+17.15-y
+   const r=dx*Math.sin(a)+dz*Math.cos(a),d=-dx*Math.cos(a)+dz*Math.sin(a)
+   const h=dy*Math.cos(t)+d*Math.sin(t),w=d*Math.cos(t)-dy*Math.sin(t)
+   xs.push(cx+f*(r*Math.cos(k)+h*Math.sin(k))/w)
+  }
+  assert.ok(Math.abs(Math.min(...xs)-iz)<8.5&&Math.abs(Math.max(...xs)-de)<8.5)
+ }
+ for(const p of [lat,q,red.norte.get('villa-yerli'),red.norte.get('villa-101b-balcon')]){
+  for(const {ojo:[x,h,z],origen} of p.perspectivas){
+   assert.ok(!red.solidosNorte(x,z,.46,0),p.id)
+   assert.ok(!red.sectores.bloqueo(x,z,.46,0,'pie'),p.id+' · vista libre')
+  }
+ }
+ const d=tallerUrbano(-15,-6,true)
+ q.dibujar(d)
+ const g=d.terminar(),corte=g.getObjectByName('Casa de la 51B · chaflán')
+ assert.ok(corte.geometry.attributes.position.array.every(Number.isFinite))
+ assert.ok(g.children.some(p=>p.name.startsWith('Parqueo · ')&&p.isInstancedMesh))
+ console.log('Latitud · dos proyecciones, calle y portón libres, cuatro destinos y nueve cámaras')
 }
