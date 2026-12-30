@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 381 | 448 | 389 |
+| Villa Santos | 829 | 384 | 445 | 386 |
 | Riomar | 358 | 66 | 292 | 151 |
 | Altos De Riomar | 612 | 129 | 483 | 236 |
 | Buenavista | 204 | 198 | 6 | 0 |
-| Total | 2003 | 774 | 1229 | 776 |
+| Total | 2003 | 777 | 1226 | 773 |
 
 317 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 38 | 134 | 89 | 14 | 87 | 1 | 18 |
+| Villa Santos | 40 | 134 | 89 | 14 | 87 | 1 | 19 |
 | Riomar | 15 | 14 | 32 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 32 | 44 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 184 | 8 | 0 | 0 | 1 | 0 |
-| Total | 76 | 364 | 173 | 14 | 121 | 8 | 18 |
+| Total | 78 | 364 | 173 | 14 | 121 | 8 | 19 |
 
-613 huellas tienen alguna referencia visual del sitio o del conjunto, con 426 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 161 huellas con modelo.
+615 huellas tienen alguna referencia visual del sitio o del conjunto, con 427 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
 
-724 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+727 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -220,6 +220,8 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-antilia | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-apartaestudios | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-bahamas | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-baja-109 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-balcones-108 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-baskonia | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-bijao | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-bio-banus | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -236,6 +238,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-costado-98-128 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-curva-49d | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-danges | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-delfoz | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-elisa | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | villa-elixir | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-esquina-109 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |

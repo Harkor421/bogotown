@@ -1,3 +1,4 @@
+import {conjuntos99} from '../../../dist/barranquilla/conjuntos99.js'
 import {lotesConEdificios} from '../../../dist/barranquilla/rioBosques.js'
 import {calzada100} from '../../../dist/barranquilla/villaArco100.js'
 import {crearHorizonte} from '../../../dist/barranquilla/edificiosLejanos.js'
@@ -36,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-delfoz':1,'villa-balcones-108':1,'villa-baja-109':1,
  'villa-teja-107':1,
  'villa-rosa':1,'riomar-altos-parque':1,'riomar-valenti':1,'riomar-torre-64b':1,
  'villa-tejas-103':1,
@@ -932,4 +934,10 @@ for(const [id,destino] of red.norte){
  assert.equal(s.ocultar.length,11)
  assert.equal(s.perspectivas[0].vista,'cubiertas')
  console.log('Villa Rosa · dos arcos y cuatro vistas. Altos del Parque y Puerta del Sol anclados.')
+}
+
+// Vistas interiores junto a la curva de Vizcaya.
+for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
+ const q=conjuntos99.find(t=>t.id===id)
+ assert.ok(q&&Number.isFinite(q.a)&&q.x< -3387&&q.x> -3390&&q.z< -1363&&q.z> -1366,id)
 }
