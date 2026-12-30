@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-gala':1,'villa-pravia-102':1,'riomar-sampdoria':1,'riomar-fondo-59b':1,'villa-105-cubierta-gris':1,'villa-105-cubierta-vino':1,
  'riomar-mallorca':1,
  'riomar-blanca-58':1,'villa-esquina-49c-99':1,
  'riomar-messina':1,'riomar-tesseract':1,'villa-torre-gaia':4,

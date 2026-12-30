@@ -96,7 +96,11 @@ for(const modelo of ['riomar-mallorca','riomar-ibiza-87']){
 }
 assert.ok(modelos['villa-sunset-100'].fotos.some(([,v])=>v.includes('gal4_20210217200221')))
 assert.ok(modelos['villa-100-tejadillo'].nota.includes('reflejo'))
-for(const osm of [1144259967,751625242,697240430]){
+for(const modelo of ['villa-pravia-102','villa-gala','riomar-sampdoria','riomar-fondo-59b']){
+ const r=modelos[modelo]
+ assert.ok(r.nivel==='planta'&&r.fotos.length===0&&r.ficha.startsWith('https://'))
+}
+for(const osm of [697240430]){
  const q={id:'osm_-1004_'+osm,modelo:''}
  q.ref=evidencia(q)
  assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))
