@@ -1,3 +1,4 @@
+import {cota} from './terreno.js'
 // Calle 106. Plantas de © colaboradores de OpenStreetMap. El eje U va
 // hacia 49E. La referencia visual y sus límites están en villaHastiales106.md.
 const {PI,sin,cos,atan2}=Math
@@ -40,6 +41,71 @@ function piezas(d,o){
  return {b,vano,arco,piso}
 }
 
+
+// Proyección desde la cámara de la foto. En la imagen se alcanzan a
+// distinguir dos carros de espaldas, dos copas y el poste junto a la reja.
+const sitio=(u,v)=>[casa[0]+u*cos(A)+v*sin(A),casa[1]-u*sin(A)+v*cos(A)]
+const autos=[[-2.917,8.739,-.018,0xdbddde,1],[2.223,9.316,.012,0xb41f2c,.915]]
+const zonaCarro=([x,z,a,,s])=>{
+ const p=[]
+ for(const [u,v] of [[-.858,-1.945],[.858,-1.945],[.858,1.945],[-.858,1.945]])
+  p.push(...sitio(x+s*(u*cos(a)+v*sin(a)),z+s*(v*cos(a)-u*sin(a))))
+ return p
+}
+function acera(d,b){
+ const cable=0x302f2c
+ // Las ruedas descansan sobre la misma losa del antejardín. Se prolonga
+ // la baldosa antes del andén y se deja libre el paso junto a los escalones.
+ b(-.228,-.464,10.857,9.645,.538,.528,0xb97560)
+ for(const [x,z,a,tono,s] of autos)d.estacionado(x,z,a,tono,-.181,true,s)
+ if(d.detalle){
+  for(let j=0;j<16;j++)b(-4.834+j*.602,-.188,10.906,.025,.017,.397,0xbb937a)
+  b(4.163,-.174,10.885,.418,.021,.284,aluminio)
+  for(let i=0;i<6;i++)b(4.016+.059*i,-.158,10.885,.024,.017,.226,carbon)
+  // No se reproduce ningún número de placa en la vivienda o los vehículos.
+  b(-3.385,2.878,6.834,.291,.183,.362,carbon)
+  d.esfera(-3.391,2.714,6.937,.113,.172,.113,0xffdfaf)
+  for(let j=0;j<6;j++)b(-3.387,2.288-j*.201,6.421,2.031,.022,.032,0x556367)
+ }
+ const apoyo=-9.847,zp=x=>10.783-(x-apoyo)*.03189
+ const terreno=u=>cota(...sitio(u,zp(u)))-cota(...casa)
+ const postes=[-23.883,apoyo,15.16]
+ for(const x of postes){
+  const z=zp(x),base=terreno(x)
+  d.tronco(x,base+4.106,z,.136,.099,8.632,0x928e82)
+  if(!d.detalle)continue
+  b(x,base+7.933,z,.159,.154,1.271,0x76726d)
+  for(const h of [5.839,6.174,6.71,7.997])b(x,base+h,z,.283,.09,.251,0x59564f)
+  for(const t of [-1,1])d.tronco(x,base+8.109,z+t*.537,.052,.052,.181,marfil)
+  if(x===apoyo){
+   b(x,base+3.802,z+.152,.209,.445,.136,0x9d998b)
+   b(x,base+1.757,z+.126,.173,.076,.035,carbon)
+   d.viga(x+.209,base+4.082,z+.047,x+.143,base+6.182,z+.02,.024,cable)
+   for(let j=0;j<10;j++){
+    const a=j*PI/5,f=a+PI/5
+    d.viga(x+.233+.162*cos(a),base+6.123+.162*sin(a),z+.177,
+           x+.233+.162*cos(f),base+6.123+.162*sin(f),z+.177,.023,cable)
+   }
+  }
+ }
+ if(d.detalle){
+  for(const [u,h] of [[5.851,.076],[6.193,-.051],[6.682,.062],[8.187,-.537],[8.187,.537]]){
+   for(let i=0;i<2;i++){
+    const a=postes[i],t=postes[i+1],y=terreno(a)+u,Y=terreno(t)+u
+    const punto=k=>[a+(t-a)*k,y+(Y-y)*k-4*(t-a)*.024*k*(1-k),zp(a+(t-a)*k)+h]
+    for(let j=0;j<7;j++)d.viga(...punto(j/7),...punto((j+1)/7),u>7?.014:.026,cable)
+   }
+  }
+  d.viga(apoyo,terreno(apoyo)+5.895,zp(apoyo),-4.269,5.65,6.443,.021,cable)
+  d.viga(15.16,terreno(15.16)+6.19,zp(15.16),8.606,5.712,8.586,.019,cable)
+ }
+ // Las raíces siguen el terreno, no la cota fija de la casa.
+ d.orientar()
+ d.arbol(...sitio(-12.994,10.249),7.562)
+ d.arbol(...sitio(11.627,9.536),7.158)
+ d.orientar(...casa,A)
+}
+
 function casaDoble(d){
  const {b,vano,arco,piso}=piezas(d,casa)
  b(-.024,2.436,-1.098,8.019,7.131,13.301)
@@ -76,18 +142,19 @@ function casaDoble(d){
  b(2.611,1.773,6.724,1.804,.051,.063,aluminio)
  b(-.722,.24,6.836,1.859,.441,.724,barro)
  for(let i=0;i<3;i++)b(-.72,.051-.164*i,7.324+.264*i,1.854,.45,.288,i%2?miel:barro)
- b(2.334,.028,7.134,3.878,.612,.752,marfil)
+ b(2.334,.028,7.018,3.878,.612,.672,marfil)
  for(let j=0;j<9;j++){
   const u=.648+j*.424
   d.esfera(u,.491,7.122,.287,.284+.049*cos(j),.281,j%3?0x43602c:0x617337)
-  d.mata(u,.326,7.279,.543+.075*sin(j),j*1.53,0x73884c)
+  d.mata(u,.326,7.159,.543+.075*sin(j),j*1.53,0x73884c)
  }
  piso(-.217,8.611,9.655,3.98)
  // Rampa de estacionamiento vista de frente. Las dos líneas claras
  // enmarcan el tramo central y terminan delante del primer escalón.
- for(const u of [-1.831,1.572])b(u,-.166,9.23,.082,.066,2.6,cal)
+ for(const u of [-1.831,1.261])b(u,-.166,9.23,.082,.066,2.6,cal)
  b(-.207,-.188,10.648,9.663,.086,.126,aluminio)
  b(-5.016,.394,8.359,.237,2.174,4.27,blanco)
+ acera(d,b)
  if(d.detalle){
   d.orientar(...casa,A+PI)
   for(const u of [-1.971,2.021])for(const h of [1.947,4.654])vano(u,h,7.767,1.611,1.276,2)
@@ -150,6 +217,7 @@ function vista(id,n,o,u,v,h,pisosJuego,alturaJuego,dibujar){
 }
 export const villaHastiales106=[
  {...vista('villa-106-hastiales','Casa de doble hastial',casa,-.12,19.984,-.197,2,7.082,casaDoble),
+  solidos:autos.map(zonaCarro),alto:1.37,
   perspectivas:[{vista:'fachada',nombre:'Los tres frentes de la 106',origen:casa,
    ojo:[-4027.954,2.278,-1381.833],rumbo:-A,inclinacion:.001,campo:67.06,encuadre:.548}]},
  vista('villa-106-local','Dos apartamentos sobre el local',local,-1.014,19.582,-.257,3,8.814,edificio)

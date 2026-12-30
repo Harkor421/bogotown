@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 370 | 459 | 398 |
-| Riomar | 358 | 53 | 305 | 158 |
+| Villa Santos | 829 | 371 | 458 | 397 |
+| Riomar | 358 | 57 | 301 | 155 |
 | Altos De Riomar | 612 | 124 | 488 | 238 |
 | Buenavista | 204 | 198 | 6 | 0 |
-| Total | 2003 | 745 | 1258 | 794 |
+| Total | 2003 | 750 | 1253 | 790 |
 
-322 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+318 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 35 | 128 | 75 | 14 | 96 | 1 | 21 |
-| Riomar | 15 | 9 | 24 | 0 | 0 | 5 | 0 |
+| Villa Santos | 35 | 128 | 76 | 14 | 96 | 1 | 21 |
+| Riomar | 15 | 9 | 28 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 29 | 42 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 184 | 8 | 0 | 0 | 1 | 0 |
-| Total | 73 | 350 | 149 | 14 | 130 | 8 | 21 |
+| Total | 73 | 350 | 154 | 14 | 130 | 8 | 21 |
 
-572 huellas tienen alguna referencia visual del sitio o del conjunto, con 389 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
+577 huellas tienen alguna referencia visual del sitio o del conjunto, con 391 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
 
-693 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+698 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -131,6 +131,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-montpellier | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-monza | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-oculo-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-oculo-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-orsomarso | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-pabellones-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-palma-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -145,18 +146,21 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-soho-53 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| riomar-terraza-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-toldo-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-toldos | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-torre-parque-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-trinitaria-64 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trivento | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-turkana | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-turquesa-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-valladolid | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-vecina-laureles | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-ventanal-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-verde-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-villa-margarita | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| riomar-visera-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-vitra-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-vivace | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | riomar-wynwood | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
@@ -183,6 +187,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49c-reja | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49c-retranqueo | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-49d-celosia | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-hastial | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-patio | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-tejas | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

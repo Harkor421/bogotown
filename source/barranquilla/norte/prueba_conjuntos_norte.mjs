@@ -36,6 +36,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-49d-celosia':1,'riomar-turquesa-58':1,'riomar-visera-58':1,'riomar-oculo-58':1,'riomar-terraza-58':1,
  'buena-castellana-anexo':1,'riomar-sister-johanna':1,'riomar-juegos-bosques':1,'villa-100-granate':1,
  'villa-103-damero':1,'villa-103-alero':1,'riomar-59b-201':1,'riomar-59b-185':1,'riomar-59b-157':1,'villa-96a-palmas':1,'villa-96a-alero':1,'villa-96a-arco':1,
  'villa-106-hastiales':1,'villa-106-local':1,
@@ -659,4 +660,51 @@ for(const [id,destino] of red.norte){
  const planta=inventarioNorte(red).find(q=>q.modelo==='riomar-juegos-bosques')
  assert.equal(planta.tipo,'juegos')
  assert.equal(planta.pisos,0)
+}
+
+// Calle 106. Comparar las dos carrocerías con la foto tomada desde la
+// otra acera, incluyendo el espacio entre ellas y el borde de vía.
+{
+ const q=red.norte.get('villa-106-hastiales')
+ const t=q.perspectivas.find(p=>p.vista==='fachada')
+ const [x,y,z]=t.ojo,[u,v]=t.origen
+ const cam=new T.PerspectiveCamera(t.campo,1000/556,.04,150)
+ cam.position.set(x,cota(u,v)+y,z)
+ cam.lookAt(x+Math.sin(t.rumbo),cam.position.y-Math.tan(t.inclinacion),z-Math.cos(t.rumbo))
+ cam.updateMatrixWorld()
+ const tramo=red.segmentos.find(s=>s.id===82563)
+ assert.equal(tramo.nombre,'Calle 106')
+ const d=tallerUrbano(-16,-6,true)
+ q.dibujar(d)
+ const grupo=d.terminar(),mat=new T.Matrix4(),pt=new T.Vector3(),rangos=[]
+ for(const m of grupo.children)if(m.name==='Parqueo · pintura'){
+  const p=m.geometry.attributes.position
+  for(let j=0;j<m.count;j++){
+   m.getMatrixAt(j,mat)
+   const centro=new T.Vector3().setFromMatrixPosition(mat)
+   assert.ok(red.solidosNorte(centro.x,centro.z,.1,0),'Colisión del vehículo')
+   let min=Infinity,max=-Infinity,margen=Infinity
+   for(let i=0;i<p.count;i++){
+    pt.fromBufferAttribute(p,i).applyMatrix4(mat)
+    margen=Math.min(margen,Math.abs((pt.x-tramo.a.x)*tramo.dz-(pt.z-tramo.a.z)*tramo.dx)-tramo.an*.5)
+    pt.project(cam)
+    min=Math.min(min,500*(1+pt.x))
+    max=Math.max(max,500*(1+pt.x))
+   }
+   assert.ok(margen>.1,'Vehículo sobre calzada de la calle 106')
+   rangos.push([min,max])
+  }
+ }
+ rangos.sort((l,r)=>l[0]-r[0])
+ assert.equal(rangos.length,2)
+ assert.equal(grupo.userData.vegetacion.length,2)
+ for(const [j,a,b] of [[0,334,449],[1,557,649]]){
+  const [izq,der]=rangos[j]
+  assert.ok(Math.abs(izq-a)<19&&Math.abs(der-b)<19,'Carrocería '+j+' fuera de la foto')
+ }
+ for(let v0=8.07;v0<11.42;v0+=.082){
+  const X=u-v0*Math.sin(t.rumbo),Z=v+v0*Math.cos(t.rumbo)
+  assert.ok(!red.solidosNorte(X,Z,.5,0),'Paso entre vehículos')
+ }
+ console.log('Estacionamiento de la 106',rangos.map(pair=>pair.map(Math.round)))
 }

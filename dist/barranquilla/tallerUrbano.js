@@ -482,10 +482,11 @@ export function tallerUrbano(i,j,detalle){
   q.setFromEuler(new T.Euler(rx,A,rz,'YXZ'))
   listas[7].push(mat.compose(u.set(m,y-.087,n),q,v.set(w,.174,l)).clone(),c)
  }
- function estacionado(x,z,a,tono,altura){
+ function estacionado(x,z,a,tono,altura,compacto=false,escala=1){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!detalle||!pertenece(m,n))return
-  const o=crearVehiculo(T,'auto',tono)
+  const o=crearVehiculo(T,compacto?'compacto':'auto',tono)
+  if(escala!==1)o.scale.setScalar(escala)
   if(altura==null){
    o.position.set(m,cota(m,n)+.015,n)
    o.rotation.set(cabeceoVial(m,n,-A-a),A+a,peralte(m,n,-A-a),'YXZ')
