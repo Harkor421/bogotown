@@ -38,5 +38,18 @@ export function informe(casas,zonas,red,indicios){
   'El código de la primera columna permite localizar las construcciones en el buscador del visor. Las cifras cuentan huellas, no fotografías.')
  inicio('Código')
  for(const id of [...new Set(modelos.map(q=>q.modelo))].sort())fila(id,...serie(modelos.filter(q=>q.modelo===id)))
+ const pendientes=fichas.filter(q=>admite(q,'revision'))
+ if(pendientes.length){
+  resumen.push('','## Pistas sin modelo','',
+   'Las siguientes piezas admiten una revisión más precisa. Los nombres provisionales y las direcciones sugeridas quedan fuera del recuento de fachadas. El enlace de cada pieza abre su ubicación en el visor.','',
+   '| Pieza | Barrio | Identificación | Referencia | Pendiente |',
+   '| --- | --- | --- | --- | --- |')
+  for(const q of pendientes){
+   const r=q.ref
+   const url=r.ficha||r.fotos[0]?.[1]
+   fila('['+q.id+'](../../../dist/barranquilla/fachadas.html?filtro=revision#'+q.id+')',
+    q.barrio,r.nombre||q.nombre||'Sin nombre',url?'[Consultar]('+url+')':'Por localizar',r.nota)
+  }
+ }
  return resumen.join('\n')+'\n'
 }

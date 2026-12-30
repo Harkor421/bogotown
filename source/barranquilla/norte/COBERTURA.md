@@ -6,9 +6,9 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 353 | 476 | 412 |
 | Riomar | 358 | 40 | 318 | 168 |
-| Altos De Riomar | 612 | 121 | 491 | 241 |
+| Altos De Riomar | 612 | 123 | 489 | 239 |
 | Buenavista | 204 | 196 | 8 | 1 |
-| Total | 2003 | 710 | 1293 | 822 |
+| Total | 2003 | 712 | 1291 | 820 |
 
 335 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -20,13 +20,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 30 | 128 | 50 | 14 | 109 | 1 | 21 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 18 | 29 | 39 | 0 | 34 | 1 | 0 |
+| Altos De Riomar | 18 | 29 | 41 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 164 | 6 | 0 | 20 | 1 | 0 |
-| Total | 66 | 330 | 108 | 14 | 163 | 8 | 21 |
+| Total | 66 | 330 | 110 | 14 | 163 | 8 | 21 |
 
-504 huellas tienen alguna referencia visual del sitio o del conjunto, con 342 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 206 huellas con modelo.
+506 huellas tienen alguna referencia visual del sitio o del conjunto, con 343 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 206 huellas con modelo.
 
-658 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+660 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -80,6 +80,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-boutique-m | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-canoa | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-caribe-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-carmen-adriana | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-carolina-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-casa-55-40 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-57-35 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -118,6 +119,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-monticello | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-montpellier | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-monza | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-orsomarso | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-palma-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-par-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-64b | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
@@ -234,3 +236,25 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-vecina-74 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-vecina-fenix | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-zaky | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## Pistas sin modelo
+
+Las siguientes piezas admiten una revisión más precisa. Los nombres provisionales y las direcciones sugeridas quedan fuera del recuento de fachadas. El enlace de cada pieza abre su ubicación en el visor.
+
+| Pieza | Barrio | Identificación | Referencia | Pendiente |
+| --- | --- | --- | --- | --- |
+| [osm_-16005_1144259967](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-16005_1144259967) | Villa Santos | Pravia 102 | [Consultar](https://mapcarta.com/es/W1144259967) | La planta de OpenStreetMap confirma el nombre. El censo de 2021 la ubica en la carrera 49C #101-166. Falta ubicar el ingreso en foto. |
+| [osm_-14005_751625231](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14005_751625231) | Villa Santos | Monte Cassino | [Consultar](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2020/12/notiaviso_res_17137_edificio_montecasino.pdf#page=2) | El identificador del mapa coincide con Monte Cassino. La resolución de Planeación usa Montecasino y esta placa. Queda por comprobar el frente. |
+| [osm_-14004_751625242](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751625242) | Villa Santos | Torre de Gala | [Consultar](https://mapcarta.com/W751625242) | Nombre y planta según el identificador de OpenStreetMap. Falta la placa y una vista del acceso. |
+| [osm_-6004_696644101](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_696644101) | Riomar | Lalique · por confirmar | [Consultar](https://valortotal.com.co/edificio/barranquilla/carrera-56-82-104) | Hay más de un edificio con nombre similar en esta cuadra. El predial del #82-104 sugiere 22 pisos. Confirmar la huella antes de ajustar los 30 del mapa. |
+| [osm_-6004_696644102](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_696644102) | Riomar | Messina · por confirmar | [Consultar](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0669-2011.pdf#page=2) | La proyección sobre la carrera 56 coincide con la placa de la resolución. Falta distinguir su contorno de las torres vecinas en una foto. |
+| [osm_-6004_696644103](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-6004_696644103) | Riomar | Tesseract · por confirmar | [Consultar](https://valortotal.com.co/edificio/barranquilla/carrera-56-82-174) | Coincide la secuencia de placas. La ficha del #82-174 indica 14 pisos frente a los 10 del mapa. El vínculo está pendiente de confirmación visual. |
+| [osm_-8005_516502249](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-8005_516502249) | Riomar | Edificio Mallorca | [Consultar](https://mapcarta.com/W516502249) | Nombre por identificador de OpenStreetMap. Falta confirmar la dirección del acceso y las dos caras de la esquina. |
+| [cat_-11007_32378](../../../dist/barranquilla/fachadas.html?filtro=revision#cat_-11007_32378) | Buenavista | Santillana · Por identificar | [Consultar](https://image1.slideserve.com/1937231/slide6-l.jpg) | El plano indica una cancha donde el catastro dibuja un cuerpo de dos pisos. |
+| [cat_-11008_288809](../../../dist/barranquilla/fachadas.html?filtro=revision#cat_-11008_288809) | Buenavista | Brizo y Altos de Bonavista | [Consultar](https://www.openstreetmap.org/way/677562758) | Predio compartido. Falta identificar el edificio y conseguir su foto. |
+| [osm_-13006_683448794](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_683448794) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | El anuncio de la vivienda no permite confirmar las instalaciones comunes. |
+| [osm_-12008_1366735820](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-12008_1366735820) | Buenavista | Palm Avenue · Anexo | [Consultar](https://www.openstreetmap.org/way/1366735822) | Las fotografías de las torres dejan pendiente esta pieza baja. |
+| [osm_-12008_682947246](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-12008_682947246) | Buenavista | Palm Avenue · Anexo | [Consultar](https://www.openstreetmap.org/way/1366735822) | Las fotografías de las torres dejan pendiente esta pieza baja. |
+| [osm_-13006_677161647](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_677161647) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | El anuncio de la vivienda no permite confirmar las instalaciones comunes. |
+| [osm_-13006_677161648](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-13006_677161648) | Buenavista | La Castellana · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655635) | El anuncio de la vivienda no permite confirmar las instalaciones comunes. |
+| [osm_-14006_677169765](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14006_677169765) | Buenavista | Vizcaya · Anexo | [Consultar](https://www.openstreetmap.org/way/1244655626) | Junto a las piscinas. La fotografía de la entrada no cubre esta zona. |

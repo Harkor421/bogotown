@@ -68,3 +68,12 @@ assert.equal(garita.nivel,'detalle')
 assert.ok(admite({ref:garita},'fotos'))
 assert.equal(evidencia({id:'osm_-17007_675053652',modelo:'villa-santoral'}).nivel,'sector')
 assert.ok(evidencia({id:'osm_-7006_675205030',modelo:'riomar-edificio-85'}).nota.includes('confirmar'))
+
+for(const osm of [1144259967,751625231,751625242,516502249,696644101,696644102,696644103]){
+ const q={id:'osm_-1004_'+osm,modelo:''}
+ q.ref=evidencia(q)
+ assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))
+ assert.ok(admite(q,'revision')&&admite(q,'planta')&&admite(q,'sinFoto'))
+ assert.ok(!admite(q,'fotos'))
+ if(osm>=696644101&&osm<=696644103)assert.ok(q.ref.nombre.includes('por confirmar'))
+}
