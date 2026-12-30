@@ -33,43 +33,180 @@ function base(d,x,z,a){
  return {b,nivel,rotulo,gradas,seto,ventana}
 }
 
+// Las tres fotos del frente sitúan los puestos en batería a la derecha
+// de la isla de palmas. +Z apunta a la calle 102.
+const ejeSoho=[-3789.29,-1323.56,1.129]
+const autosSoho=[0x434650,0xe4e1d9,0x8f9696,0x4d5159,0xf5f5ed]
+const plazaSoho=i=>11.536+2.345*i
+function sitioSoho(u,v){
+ const [x,z,a]=ejeSoho
+ return [x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a)]
+}
+function tomaSoho(vista,nombre,x,v,h,u,z,inclinacion,campo,encuadre){
+ const [X,Z]=sitioSoho(x,v),[m,n]=sitioSoho(u,z)
+ return {vista,nombre,origen:ejeSoho.slice(0,2),ojo:[X,h,Z],
+  rumbo:atan2(m-X,Z-n),inclinacion,campo,encuadre}
+}
+function plazaOcupada(_,i){
+ const x=plazaSoho(i),w=i===4?1.046:1.14,l=i===4?2.018:2.352
+ return [sitioSoho(x-w,2.731-l),sitioSoho(x+w,2.731-l),
+  sitioSoho(x+w,2.731+l),sitioSoho(x-w,2.731+l)].flat()
+}
+// Los montantes, las dos correderas y la junta superior se comparten
+// entre balcones con el mismo vuelo. La altura de la torre no cambia.
+function balconSoho(b){
+ for(const s of [-1,1]){
+  for(const m of [.126,.283])b(s*m,.85,.05,.0036,1.08,.041,metal)
+  b(s*.225,1.433,-1.417,.323,2.358,.082,s<0?cristal:marino)
+  for(const m of [.071,.184,.291,.379])b(s*m,1.432,-1.348,.005,2.362,.059,metal)
+  b(s*.225,2.392,-1.334,.314,.057,.061,metal)
+ }
+ b(0,1.4,.035,.895,.05,.05,metal)
+ b(0,.84,.04,.0037,1.12,.05,metal)
+}
+function recibidorSoho(d,b){
+ // Seis metros de vestíbulo según Hábitat PCI. La foto mira desde la
+ // sala de espera al tramo de escalera, con el frente acristalado a mano derecha.
+ const crema=0xefe8dd,grafito=0x24282b,acero=0xa9b3b7
+ const p=(x,y,z,w,h,f,c=crema)=>d.bajoMarquesina(x,y,z,w,h,f,c)
+ b(-.645,.017,-5.071,24.5,1.961,10.327,crema)
+ p(-.656,6.976,-5.269,24.5,.177,10.02)
+ p(-.655,3.923,-10.079,24.5,6.212,.237)
+ p(-7.211,3.837,-5.055,.278,6.205,9.874)
+ p(8.003,3.842,-5.274,.321,6.215,9.757)
+ p(1.988,2.571,-9.914,.236,3.293,.213)
+ p(1.988,2.571,-6.712,.236,3.293,.287)
+ p(4.762,4.115,-8.285,5.638,.273,3.516)
+ p(5.386,2.467,-8.335,.2,3.172,3.459,0x8e8984)
+ p(1.93,2.577,-3.73,.274,3.287,1.975)
+ p(1.965,4.294,-5.035,.32,.459,9.568)
+ p(4.587,4.006,-3.346,5.268,.271,6.556)
+ p(4.724,2.356,-4.541,5.471,2.919,.092)
+ for(let i=0;i<14;i++)p(2.227+.362*i,1.01+.096*i,-5.641,.367,.272+.192*i,1.805)
+ for(const z of [-6.497,-4.779]){
+  d.viga(2.115,2.064,z,7.163,4.741,z,.024,acero)
+  for(const i of [0,4,8,12])d.tronco(2.233+i*.362,1.618+.192*i,z,.021,.021,.986,acero)
+ }
+ // Correderas, paño de vidrio al lado del jardín de piedra y acceso.
+ for(const [x,w] of [[-5.498,2.953],[-1.618,4.667],[2.714,3.873]]){
+  d.cristalClaro(x,2.455,-.171,w,2.907,.054,0x679ba7)
+  p(x,3.879,-.157,w,.071,.107,metal)
+  p(x,1.018,-.157,w,.059,.124,metal)
+  p(x,2.406,-.164,.041,2.845,.072,metal)
+ }
+ for(const x of [-7.068,-4.008,.763,4.693])b(x,2.445,-.158,.093,3.137,.174,acero)
+ for(const x of [1.854,4.614])p(x,2.256,-1.128,.3,3.394,.448)
+ p(-1.156,4.312,-1.537,11.544,.385,2.693)
+ for(const i of [-4.076,-.742,2.69])d.tronco(i,4.108,-1.031,.092,.092,.029,0xfff4d8)
+ // Sofá y sillón oscuros, mesa de cristal y dos piezas de color.
+ p(-1.094,4.216,-8.321,6.091,.414,3.561)
+ p(-.093,2.54,-9.055,.256,3.162,1.713)
+ p(.946,2.524,-9.315,1.712,1.045,.122,0xa89b8a)
+ p(.946,1.941,-9.245,1.741,.069,.255,0x654942)
+ for(const [x,z,w] of [[-.913,-8.376,2.984],[.935,-6.913,.923]]){
+  p(x,1.386,z,w,.294,.86,grafito)
+  p(x,1.681,z-.392,w,.732,.19,0x202124)
+  for(const s of [-1,1]){
+   p(x+s*(w*.5-.068),1.51,z,.138,.438,.837,grafito)
+   for(const k of [-1,1])b(x+s*(w*.5-.125),1.112,z+k*.331,.031,.259,.029,acero)
+  }
+  if(w>1.5)for(const j of [-1,0,1])p(x+.889*j,1.776,z-.267,.871,.503,.195,0x343638)
+ }
+ d.cristalClaro(-1.448,1.421,-6.974,1.794,.037,.798,0x82a29b)
+ for(const j of [-1,1])for(const k of [-1,1])b(-1.448+j*.785,1.22,-6.974+.324*k,.038,.424,.042,metal)
+ for(const [x,z,c,h] of [[-1.746,-6.772,0xe3ac36,.237],[-1.224,-7.185,0x8da845,.345]]){
+  d.tronco(x,1.44+h*.5,z,.064,.076,h,c)
+  d.tronco(x,1.47+h,z,.034,.041,.082,c)
+ }
+ b(3.216,1.146,.381,4.747,.249,.953,0xe9e1cf)
+ for(let j=0;j<14;j++)d.esfera(1.111+.304*j,1.282,.381+.169*sin(j*2.32),.179,.081,.155,j%2?0xd5d1c5:0xf0eadd)
+}
+function terrazaSoho(d,b){
+ // Suelo bicolor de la sala exterior, sobre el retranqueo superior derecho.
+ const y=32.031
+ d.planta('soho-terraza',16.801,y,-13.137,0,1,t=>{
+  for(let i=-10;i<=10;i++)for(let j=-6;j<=6;j++){
+   const oscuro=(i+10)%2===1&&(j+6)%2===1
+   t(i*.477,.019,j*.458,.473,.036,.454,oscuro?0x656670:(j+i)%2?0xdac7a5:0xede4cf)
+  }
+ })
+ d.cristalClaro(21.849,y+.594,-13.471,.063,1.136,6.742,0x4e7895)
+ d.cristalClaro(16.835,y+.592,-10.094,10.113,1.134,.049,0x51809d)
+ b(21.852,y+1.169,-13.468,.109,.081,6.813,metal)
+ b(16.83,y+1.169,-10.088,10.14,.081,.106,metal)
+ b(21.837,y+.131,-13.443,.14,.212,6.783,marfil)
+ b(16.836,y+.132,-10.069,10.165,.214,.157,marfil)
+ for(let i=0;i<7;i++)b(11.8+i*1.672,y+.631,-10.096,.037,1.078,.039,metal)
+ for(let i=0;i<4;i++)b(21.843,y+.631,-11.744-i*1.661,.043,1.081,.037,metal)
+}
+function frenteSoho(d,b){
+ for(let i=0;i<autosSoho.length;i++){
+  const u=plazaSoho(i)
+  d.adoquin(u,2.803,2.334,5.728,0xd8d4c5,.165)
+  b(u-1.156,.166,2.813,.081,.023,5.612,0xe7b845)
+  b(u,.239,.234,1.498,.151,.184,0x34342e)
+  d.estacionado(u,2.731,i===0?Math.PI:0,autosSoho[i],.188,i===4)
+ }
+ b(17.072,1.657,-3.329,10.746,5.281,1.532)
+ const libre=plazaSoho(5)
+ d.adoquin(libre,2.803,2.334,5.728,0xd8d4c5,.165)
+ for(const s of [-1,1])b(libre+1.157*s,.169,2.795,.082,.029,5.629,0xf1bd46)
+ b(libre,.239,.234,1.498,.151,.184,0x34342e)
+ b(libre+1.252,.136,2.687,.171,.295,5.741,antracita)
+ b(7.644,-.139,4.036,5.11,.589,3.718,0x6d8a42)
+ for(const u of [5.075,10.208])b(u,.136,4.026,.144,.412,3.812,antracita)
+ b(7.649,.14,5.921,5.271,.416,.154,antracita)
+ for(const i of [-1,1])for(let j=0;j<8;j++)d.mata(7.476+.297*j,.249,3.991+i*.347,.518,j*.612,0x6d3543)
+ d.tronco(4.917,4.187,5.845,.132,.155,8.26,0x928f83)
+ d.adoquin(-.612,4.125,10.797,3.621,0x544f4d,.183)
+ b(-.522,.151,2.241,10.929,.138,.236,antracita)
+ for(let i=0;i<5;i++)d.mata(5.61+.41*i,.984,1.955,.822,.87*i,i%2?0x7c9049:0xc5af40)
+}
 // Calle 102. El volumen alto tiene dos vanos de balcones y dos alas
 // retranqueadas. La derecha termina en dos terrazas a alturas diferentes.
 function soho(d){
- const {b,rotulo,gradas,seto,ventana}=base(d,-3789.29,-1323.56,1.129)
+ const {b,rotulo,gradas,seto,ventana}=base(d,...ejeSoho)
  function ala(u,v,w,f,p){
   const h=4.7+p*3
-  b(u,h*.5-1,v-f*.5-1.45,w,h+2,f)
+  const centro=p===11
+  if(centro&&d.detalle){
+   b(u,(h+7.033)*.5,v-f*.5-1.45,w,h-7.033,f)
+   b(u,2.417,v-f*.5-5.869,w,9.232,f-8.842)
+  }else b(u,h*.5-1,v-f*.5-1.45,w,h+2,f)
   b(u,h+.16,v-f*.5-.8,w+.05,.32,f+1.5,marfil)
   for(const s of [-1,1]){
    b(u+s*(w*.5-.42),h*.5+2.3,v-.74,.84,h-4.6,1.62)
    if(d.detalle)for(let i=0;i<p;i++){
-    b(u+s*w*.5,6.16+i*3,v-6.8,.13,1.7,2.64,cristal)
+    if(!centro||i)b(u+s*w*.5,6.16+i*3,v-6.8,.13,1.7,2.64,cristal)
     b(u+s*w*.27,6.16+i*3,v-f-1.45,w*.24,1.8,.1,marino)
    }
   }
   for(let i=0;i<p;i++){
-   const y=4.7+i*3
+   const y=centro?6.233+2.861*i:4.7+i*3
    b(u,y+.03,v-.7,w,.55,1.53)
-   b(u,y+.84,v,w-1.41,1.09,.064,i%3===1?0x6595be:azul)
+   d.cristalClaro(u,y+.84,v,w-1.41,1.09,.064,i%3===1?0x6595be:azul)
    if(!d.detalle)continue
-   for(const s of [-1,1]){
-    ventana(u+s*w*.225,y+1.35,v-1.42,w*.315,2.24,(s+i)%3?cristal:marino,3)
-    for(const m of [.126,.283])b(u+s*w*m,y+.85,v+.05,.038,1.08,.041,metal)
-   }
-   b(u,y+1.4,v+.035,w-1.25,.05,.05,metal)
-   b(u,y+.84,v+.04,.042,1.12,.05,metal)
+   d.planta('soho-balcon',u,y,v,0,w,balconSoho)
   }
-  if(p<11)b(u,h+.84,v-.2,w-1,1,.064,azul)
+  if(p<11&&(p!==9||!d.detalle))b(u,h+.84,v-.2,w-1,1,.064,azul)
  }
  ala(-17.45,-3.11,9.38,8.05,7)
  ala(-6.71,-.09,12.55,12.7,11)
  ala(5.61,0,12.08,12.79,11)
  ala(17.09,-2.62,10.77,12.47,5)
  ala(16.8,-9.94,10.2,5.13,9)
- // Planta baja de piedra oscura y vestíbulo en sombra bajo la marquesina.
- b(-.65,2,-.94,24.54,6,1.34,antracita)
- ventana(-1.79,2.32,-.25,7.97,3,marino,5)
+ // El acceso y la jardinera quedan bajo la marquesina oscura.
+ if(d.detalle){
+  recibidorSoho(d,b)
+  terrazaSoho(d,b)
+  frenteSoho(d,b)
+  b(-10.041,2.139,-.941,5.75,6.274,1.345,antracita)
+  b(8.469,2.139,-.941,7.457,6.274,1.345,antracita)
+  b(-1.239,5.117,-.921,11.898,2.405,1.315,antracita)
+ }else{
+  b(-.65,2,-.94,24.54,6,1.34,antracita)
+  ventana(-1.79,2.32,-.25,7.97,3,marino,5)
+ }
  b(-1.66,4,.71,13,.37,2.36,gris)
  for(const x of [-8,3.75])b(x,2.07,1.53,.39,4,.42)
  gradas(-1.58,.1,5.29,.996,6,gris)
@@ -79,15 +216,14 @@ function soho(d){
  }
  rotulo(7.88,2.77,-.225,5.2,'SOHO 102','#e0ded2',400)
  rotulo(9.27,2.14,-.225,2.07,'49E-89','#e0ded2',400)
- seto(-9.54,1.78,7.25,.85);seto(8.19,1.79,9.12,.76)
- seto(14.49,.06,3.39,.53)
- for(const x of [-16,12.99]){
-  d.arbol(x,3.92,8.38,'palma')
-  d.arbol(x+1.58,3.76,5.84,'palma')
- }
+ seto(-9.54,1.78,7.25,.85);seto(5.651,1.79,8.187,.76)
+ d.arbol(-16,3.92,8.38,'palma')
+ d.arbol(-14.42,3.76,5.84,'palma')
+ d.arbol(8.386,4.076,8.842,'palma')
+ d.arbol(5.982,2.428,5.795,'palma')
  if(d.detalle)for(const x of [-9.03,-5.31]){
-  b(x,5.79,.13,3.61,1.96,.11,antracita)
-  for(let k=0;k<7;k++)b(x,4.94+k*.264,.21,3.59,.039,.065,0x747e80)
+  b(x,5.201,.13,3.61,1.69,.11,antracita)
+  for(let k=0;k<7;k++)b(x,4.514+k*.219,.21,3.59,.039,.065,0x747e80)
  }
 }
 
@@ -813,9 +949,18 @@ export const villaDos=[
    {vista:'lateral',nombre:'Balcón sobre el garaje',origen:[-3756.64046,-1031.85038],
     ojo:[-3749.877,5.926,-1038.775],rumbo:2.481,inclinacion:.182,campo:84.33,encuadre:.788}
   ]},
- ficha('soho-102','Soho 102','Calle 102 #49E-89',
+ {...ficha('soho-102','Soho 102','Calle 102 #49E-89',
   'https://cdn2.infocasas.com.uy/repo/img/698b61d41f14b_infocdn__142b4e42-da18-41fc-b7cd-fb6c3a87b947.jpeg',
   [-3769,-1335,-.27],[-3790,-1325],[[-3796.7,-1327.1]],soho,1244655616),
+  solidos:autosSoho.map(plazaOcupada),alto:1.837,
+  alcance:'Frente, palmas y parqueo hacia la 102. Vestíbulo y terraza según fotos. Nivel de la terraza y fondos estimados.',
+  perspectivas:[
+   tomaSoho('calle','Desde la calle 102',21.86,15.42,1.966,11.152,0,-.37,79,.91),
+   tomaSoho('escalones','Acceso y palmas',3.335,9.461,1.854,1.947,.123,-.157,54,.813),
+   tomaSoho('vestibulo','Vestíbulo y escalera',-4.863,-5.831,2.415,1.41,-4.317,.031,54,.829),
+   tomaSoho('espera','Sala de espera',-5.846,-3.394,2.405,-.197,-6.712,.035,52,.709),
+   tomaSoho('terraza','Terraza hacia Buenavista',14.185,-14.517,33.531,21.849,-10.094,.136,51,.796)
+  ]},
  ficha('santa-teresita','Parroquia Santa Teresita del Niño Jesús','Calle 106 #49C-28',
   'https://i0.wp.com/agendacolombia.com/wp-content/uploads/2022/08/santa-teresita-barranquilla.jpg?resize=768%2C480&ssl=1',
   [-4089,-1264,-.207],[-4058,-1262],[[-4048.7,-1265.1]],teresita)

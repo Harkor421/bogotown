@@ -26,6 +26,24 @@ Cartografía de [© colaboradores de OpenStreetMap](https://www.openstreetmap.or
 
 La [Resolución 0019 de 2011 del Distrito](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0019-2011.pdf#page=2) identifica el edificio de la calle 102 49E-89 como Soho 102. La [fotografía de la fachada](https://cdn2.infocasas.com.uy/repo/img/698b61d41f14b_infocdn__142b4e42-da18-41fc-b7cd-fb6c3a87b947.jpeg) también muestra «SOHO 102» sobre la piedra oscura. Así se resuelve el nombre incorrecto «Soho 52» en el polígono residencial 1244655616. Se modelan las dos bandas centrales de balcones de vidrio azul, el frente escalonado de la derecha, el acceso con escalera bajo la marquesina y la jardinera entre palmas. La copa del árbol oculta parte del ala izquierda, cuya distribución es estimada. Huella OSM 848500329 y construcción 41468 con doce pisos.
 
+### El acceso a Soho 102 y los espacios comunes
+
+[Hábitat PCI](https://www.habitatpci.com/inmueble/soho-102/) indica una altura de 6 m para el vestíbulo. Su [vista de la placa](https://www.habitatpci.com/wp-content/uploads/2019/01/proyectos-soho-102-miniatura-001.jpg) y la [entrada vista desde la 102](https://areaproco.com/wp-content/uploads/2026/09/soho7.jpeg) de [Área Pro](https://areaproco.com/propiedad/apartamento-en-venta-villa-santos-barranquilla/) ayudan a situar la escalera entre jardineras, la palmera delante del letrero y los paños de ventilación. El [ángulo de Inmocreativa](https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-en-soho-102-70-m2-6jcor.jpg) en el [anuncio del apartamento](https://inmocreativa.com/propiedades/apartamento-en-arriendo-en-villa-santos-en-soho-102) muestra la batería de la derecha con cinco vehículos y un puesto libre. Las posiciones representan esa toma. El color y las dimensiones de cada auto, el número de peldaños y la distribución del parqueo de la izquierda son aproximados.
+
+El [alojamiento HA-1217842816](https://www.alojamiento.io/property/edificio-soho-102-baq/HA-1217842816) incluye dos perspectivas complementarias del vestíbulo. En la [primera](https://imgservice.alojamiento.io/500x325/edificio-soho-102-co-barranquilla-ha-1217842816-3.jpg?property_id=HA-1217842816) se ven el sofá oscuro, la mesa de cristal con dos recipientes de color y la circulación tras el sillón. La [segunda](https://imgservice.alojamiento.io/500x325/edificio-soho-102-co-barranquilla-ha-1217842816-4.jpg?property_id=HA-1217842816) coloca la escalera al fondo y el paño hacia la jardinera de piedra a la derecha. De la [terraza](https://imgservice.alojamiento.io/500x325/edificio-soho-102-co-barranquilla-ha-1217842816-1.jpg?property_id=HA-1217842816) se retoman el patrón de baldosas, el zócalo claro y la baranda de vidrio. El volumen escalonado permite situarla en el ala derecha con vista hacia Buenavista. La altura de la terraza, la distribución de fondo y el ajuste de la escalera al edificio son hipótesis. Las vistas permiten mirar esos espacios desde dentro. Se conserva la colisión de la planta del edificio. Las referencias se usaron para modelar, sin copiar sus imágenes al juego.
+
+Perspectivas del destino `villa-soho-102`. Altura relativa al terreno en (−3789,29, −1323,56). El rumbo y la inclinación se expresan en radianes, el campo vertical en grados.
+
+| Vista | Rumbo | Inclinación | Campo | X / altura / Z |
+|---|---:|---:|---:|---|
+| calle | -1.7360 | -0.37 | 79 | -3766.004 / 1.966 / -1336.728 |
+| escalones | -1.2766 | -0.157 | 54 | -3779.311 / 1.854 / -1322.530 |
+| vestibulo | 0.6786 | 0.031 | 54 | -3796.640 / 2.415 / -1321.657 |
+| espera | -0.0893 | 0.035 | 52 | -3794.858 / 2.405 / -1319.726 |
+| terraza | 0.9652 | 0.136 | 51 | -3796.348 / 33.531 / -1342.590 |
+
+Prueba de geometría aislada con el relieve del juego, Three.js y lienzo simulado. Se obtuvieron 144 instancias intermedias y 608 próximas. Desde el punto original los dos rótulos tienen el centro visible. Desde los escalones y la terraza, los rayos llegan al vidrio a 9,83 y 8,88 m respectivamente. Las dos tomas del vestíbulo tienen al menos 6,85 m libres en su eje. Los cinco rectángulos de colisión cubren las carrocerías y quedan a más de 1,9 m del borde de la calzada de la 102.
+
 ## Santa Teresita del Niño Jesús
 
 La [Arquidiócesis de Barranquilla](https://arquidiocesisbaq.org/directorio-parroquial/) ubica la parroquia en la calle 106 49C-28. La [vista desde la calle](https://i0.wp.com/agendacolombia.com/wp-content/uploads/2022/08/santa-teresita-barranquilla.jpg?resize=768%2C480&ssl=1) muestra la doble puerta, el relieve blanco del arco, la retícula del ventanal, la curva superior con cruz, los escalones, la placa a la derecha y una rejilla lateral. El modelo usa tramos para la curva y motivos esquemáticos sobre la retícula. Se corrigió la pieza de muro que tapaba la parte superior del vidrio y se añadió la malla diagonal sobre las rejillas.

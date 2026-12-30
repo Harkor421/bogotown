@@ -36,7 +36,17 @@ import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
 import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
+{
+ const q=red.norte.get('villa-soho-102')
+ assert.deepEqual(q.perspectivas.map(v=>v.vista),['calle','escalones','vestibulo','espera','terraza'])
+ assert.equal(q.solidos.length,5)
+ for(const p of q.solidos){
+  const x=(p[0]+p[4])/2,z=(p[1]+p[5])/2
+  assert.ok(red.solidosNorte(x,z,.16,0),'Soho 102 · vehículo sin colisión')
+ }
+}
 const destinos={
+ 'villa-linda-vista-2':1,'villa-escalonado-49c':1,'villa-comercio-96a-65':1,'villa-saliente-98':1,'villa-tajamares-99':1,
  'riomar-edificio-58':1,'riomar-ejecutivos-91':1,'riomar-lago-91':1,'riomar-esquina-90b-57':1,
  'villa-96a-teja-clara':1,
  'villa-carmen':1,
