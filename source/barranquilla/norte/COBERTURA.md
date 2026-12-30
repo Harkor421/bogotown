@@ -19,12 +19,12 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 30 | 128 | 68 | 14 | 96 | 1 | 21 |
-| Riomar | 14 | 9 | 13 | 0 | 0 | 5 | 0 |
+| Riomar | 15 | 9 | 12 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 29 | 41 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 165 | 6 | 0 | 20 | 1 | 0 |
-| Total | 67 | 331 | 128 | 14 | 150 | 8 | 21 |
+| Total | 68 | 331 | 127 | 14 | 150 | 8 | 21 |
 
-526 huellas tienen alguna referencia visual del sitio o del conjunto, con 359 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 193 huellas con modelo.
+526 huellas tienen alguna referencia visual del sitio o del conjunto, con 360 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 193 huellas con modelo.
 
 667 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -89,7 +89,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-casa-59-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-casa-64b-44 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-casa-85-25 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| riomar-casa-grande-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-casa-grande-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-nico | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-catalunya | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-cayenas-96 | 0 | 0 | 0 | 0 | 18 | 0 | 0 |

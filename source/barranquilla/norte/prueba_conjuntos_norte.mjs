@@ -515,3 +515,18 @@ for(const [id,destino] of red.norte){
  for(const {inst,original} of siluetas.values())assert(inst.instanceMatrix.array.every((v,j)=>v===original[j]))
  console.log('Horizonte',cimas.size,'sitios,',piezas,'piezas,',siluetas.size,'grupos')
 }
+
+{
+ const torre=red.norte.get('riomar-casa-grande-57')
+ assert.deepEqual(torre.perspectivas.map(q=>q.vista),['fachada','balcones','lateral','terraza'])
+ const balcones=[]
+ torre.dibujar(new Proxy({detalle:true,cristalClaro(x,y,z,w,h){
+  if(h<1&&w>5)balcones.push([x,y,z])
+ }},{get:(o,k)=>o[k]??(()=>{})}))
+ assert.equal(balcones.length,12)
+ for(let i=0;i<12;i+=2){
+  const [x,y,z]=balcones[i],[v,w,u]=balcones[i+1]
+  assert.ok(x<0&&v>0&&y===w&&z===u)
+  if(i)assert.ok(Math.abs(z-balcones[i-2][2])>.95)
+ }
+}
