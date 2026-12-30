@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-terraza-90':1,'riomar-baru':1,
  'villa-49e-32':1,'villa-49e-42':1,'villa-amplio-102':1,'villa-50-101c-35':1,'villa-101c-49e':1,'villa-49e-101c-20':1,'villa-102-logia':1,'villa-102-baja':1,'villa-102-junto-soho':1,'villa-103-tres':1,'villa-103-logia':1,
  'villa-linda-vista-2':1,'villa-escalonado-49c':1,'villa-comercio-96a-65':1,'villa-saliente-98':1,'villa-tajamares-99':1,
  'riomar-edificio-58':1,'riomar-ejecutivos-91':1,'riomar-lago-91':1,'riomar-esquina-90b-57':1,
@@ -1899,4 +1900,30 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Sunset View · dos vasos, cristal de la pasarela y bandas del patio')
+}
+
+// La galería no debe ocultar los paños de la esquina de Barú que se ven desde la 53.
+{
+ const q=red.norte.get('riomar-terraza-90'),b=red.norte.get('riomar-baru')
+ const g=new T.Group()
+ for(const t of [q,b]){
+  const d=tallerUrbano(-9,-5,true)
+  t.dibujar(d)
+  const h=d.terminar()
+  h.name=t.id
+  g.add(h)
+ }
+ g.updateMatrixWorld(true)
+ const t=q.perspectivas.find(v=>v.vista==='con-baru')
+ const cam=new T.PerspectiveCamera(t.campo,640/462,.03,170)
+ const [x,h,z]=t.ojo
+ cam.position.set(x,cota(...t.origen)+h,z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+ cam.updateMatrixWorld()
+ for(const [u,v,id] of [[369,54,b.id],[457,65,b.id],[459,177,b.id],[461,275,b.id],[220,235,q.id]]){
+  const r=new T.Raycaster()
+  r.setFromCamera({x:u/320-1,y:1-v/231},cam)
+  const hit=r.intersectObject(g,true)[0]
+  assert.equal(hit?.object.parent.name,id,'Carrera 53 · '+[u,v])
+ }
 }
