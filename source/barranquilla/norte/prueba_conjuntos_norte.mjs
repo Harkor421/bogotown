@@ -1395,3 +1395,26 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  for(const v of ['sala','farol','salon','billar'])assert.ok(hotel.perspectivas.some(t=>t.vista===v))
  console.log('Maxxis · eje desde Brizza, interior del garaje y ventanas en metros',a,garaje,ventana)
 }
+
+{
+ const q=red.norte.get('riomar-azalea')
+ const t=q.perspectivas.find(t=>t.vista==='balcon')
+ const d=tallerUrbano(-9,-8,true)
+ q.dibujar(d)
+ const g=d.terminar()
+ g.updateMatrixWorld(true)
+ const [x,h,z]=t.ojo,y=cota(...t.origen)+h
+ const cam=new T.PerspectiveCamera(t.campo,4/3,.05,180)
+ cam.position.set(x,y,z)
+ cam.lookAt(x+Math.sin(t.rumbo),y-Math.tan(t.inclinacion),z-Math.cos(t.rumbo))
+ cam.updateMatrixWorld(true)
+ const rayo=new T.Raycaster()
+ for(const [u,v,nombre,min,max] of [[-.6,0,'Cristal claro',5,6],[0,0,'Cristal claro',4,4.5],[.36,-.8,'Sala de Azalea · piso',2,3]]){
+  rayo.setFromCamera(new T.Vector2(u,v),cam)
+  const golpe=rayo.intersectObjects(g.children,false)[0]
+  assert.equal(golpe.object.name,nombre)
+  assert.ok(golpe.distance>min&&golpe.distance<max)
+ }
+ assert.ok(red.norte.get('villa-106-ventanales').perspectivas.some(t=>t.vista==='centro'))
+ console.log('Azalea · vidrio del mirador, corredera y piso de la sala')
+}

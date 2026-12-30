@@ -208,7 +208,7 @@ function casaBalcon(d){
 }
 
 // El extremo junto a la torre muestra paños altos de vidrio, acceso
-// oscuro y jardinera. El resto de los 36 metros de frente es aproximado.
+// oscuro y jardinera. El cuerpo central se distingue desde la calle 106.
 function bloque106(d){
  const {b,ventana,laterales,jardinera}=base(d,sede)
  b(-.029,2.545,-.226,35.672,7.357,17.449,cal)
@@ -231,14 +231,50 @@ function bloque106(d){
   for(let i=0;i<4;i++)b(15.126,.119-i*.063,8.904+i*.321,2.151,.433-i*.12,.343,arena)
   for(const x of [13.529,16.834])d.esfera(x,.729,9.511,.532,.978,.542,verde)
  }
- // Continúa el volumen cartográfico sin atribuir el letrero reflejado
- // en el local de enfrente a ninguno de los ocupantes.
- b(-6.891,3.175,8.741,21.847,.268,.942,tiza)
- for(const x of [-14.51,-8.483,-2.631,2.18]){
+ // Frente de dos niveles en Nexdu. La pantalla superior de tres
+ // paños se adelanta al acceso. Falta una vista del último módulo izquierdo.
+ b(-13.169,3.173,8.739,9.184,.265,.944,tiza)
+ for(const x of [-15.193,-10.977]){
   ventana(x,4.769,8.556,3.005,1.917,3)
   ventana(x,1.643,8.546,3.022,2.754,2,0x5a6968)
   b(x,5.989,8.881,3.377,.16,.737,aluminio)
-  if(x>-13)jardinera(x,-.103,9.486,3.521)
+ }
+ jardinera(-14.11,-.103,9.486,4.321)
+ // Cornisa baja, ranura vertical y hueco horizontal en el cuerpo izquierdo.
+ b(-6.56,3.039,8.599,4.117,6.657,.282,tiza)
+ b(-6.592,6.385,8.611,4.168,.137,.521,acero)
+ ventana(-6.374,4.736,8.779,1.892,1.286,2,0x677677)
+ ventana(-6.466,1.507,8.775,2.544,2.866,3,0x52605e)
+ b(-3.815,3.741,8.539,1.443,4.98,.257,cal)
+ ventana(-3.869,4.126,8.735,.961,1.682,1,0x778380)
+ // El módulo central avanza sobre la franja de entrada.
+ b(.451,4.759,8.792,6.992,3.243,.883,tiza)
+ b(.486,6.43,8.869,7.084,.134,.928,acero)
+ b(.456,3.211,8.991,7.092,.208,1.276,tiza)
+ b(.398,3.033,9.093,5.646,.158,1.189,0xbcc2bd)
+ ventana(.129,4.848,9.267,5.807,1.864,3,0xabc2ba)
+ ventana(.119,1.389,8.575,5.403,3.029,4,0x50747c)
+ for(const x of [-2.954,3.226])b(x,1.457,8.636,.394,3.411,.401,tiza)
+ b(.105,-.261,8.902,5.768,.428,.814,0xc5c7be)
+ // Reja, franjas verdes de aparcamiento y palma en primer término.
+ b(-8.212,-.317,10.328,.144,.346,3.342,aluminio)
+ for(let k=0;k<3;k++)b(-8.207,-.091+k*.84,10.33,.147,.073,3.492,acero)
+ for(let k=0;k<4;k++)b(-8.217,.669,8.654+k*1.121,.137,2.12,.085,acero)
+ b(-.516,-.298,11.501,1.279,.349,1.12,arena)
+ b(-.514,-.112,11.503,1.118,.038,.966,0x695744)
+ d.mata(-.794,-.104,11.324,.551,1.514,0x5b6f3e)
+ d.mata(-.244,-.104,11.658,.416,2.548,0x496134)
+ d.arbol(-.518,11.506,2.971,'palma')
+ if(d.detalle){
+  b(-3.878,4.184,8.935,.951,.058,.094,tiza)
+  b(.112,2.423,8.796,5.412,.067,.059,aluminio)
+  for(const x of [.051,.199])b(x,1.149,8.825,.037,.601,.037,acero)
+  for(let k=0;k<18;k++)b(-8.218,.656,8.679+k*.187,.139,1.883,.034,gris)
+  for(let k=0;k<14;k++){
+   const x=-7.689+k*.847
+   d.adoquin(x,10.442,.843,2.788,k%2?0x9b9c6e:0xe7e2d4)
+   d.adoquin(x,11.933,.846,.178,0xd4d1c7)
+  }
  }
  for(const i of [0,1])for(let j=0;j<7;j++)b((j-3)*5.065,1.741+i*3.013,-8.998,2.04,1.444,.151,vidrio)
  laterales(-17.89,17.85,16.811,2,3.08,.052)
@@ -306,8 +342,8 @@ function vista(id,n,dir,origen,u,v,t,elevacion,pisosJuego,alturaJuego,fuente,alc
 }
 // Las dos tomas usan el mismo eje local del edificio para conservar su
 // posición cuando se actualiza el relieve. La segunda encuadra el rótulo.
-function foto(vista,nombre,u,v,h,inclinacion,campo){
- const [x,z,a]=torre
+function foto(vista,nombre,u,v,h,inclinacion,campo,origen=torre){
+ const [x,z,a]=origen
  return {vista,nombre,origen:[x,z],ojo:[x+u*cos(a)+v*sin(a),h,z-u*sin(a)+v*cos(a)],
   rumbo:-a,inclinacion,campo}
 }
@@ -318,8 +354,9 @@ export const villaTower19=[
    {...foto('portal','Placa y acceso',4.822,16.444,1.688,-.092,51),encuadre:.514}]},
  vista('villa-106-balcon','Casa de balcón acristalado','Calle 106 · junto a Tower 19',vecina,-5.314,22.042,-3.148,-.209,2,7.253,ficha,
   'Dos alas según fotos de calle · fondo aproximado',casaBalcon),
- vista('villa-106-ventanales','Ventanales de la calle 106','Calle 106 · hacia la carrera 50',sede,12.674,22.979,12.319,-.197,2,6.571,esquina,
-  'Extremo junto a Tower 19 según foto · otras secciones estimadas',bloque106),
+ {...vista('villa-106-ventanales','Ventanales de la calle 106','Calle 106 · hacia la carrera 50',sede,12.674,22.979,12.319,-.197,2,6.571,esquina,
+  'Frente central y extremo contiguo a Tower 19. El fondo y el ala de la carrera 50 son aproximaciones.',bloque106),
+  perspectivas:[foto('centro','Ventanales hacia el centro de la fachada',-1.651,23.361,1.729,-.119,39,sede)]},
  vista('villa-106-vitrina','Vitrina de Ericka Correa','Calle 106 #49E-89 · Local 1',tienda,-1.013,16.478,-1.146,-.094,1,3.614,vitrina,
   'Escaparate según foto · posición probable y envolvente estimada',escaparate)
 ]

@@ -1,5 +1,5 @@
-// Azalea · referencia de PROYECTO. Las dos vistas del arquitecto son
-// renders. Falta cotejar el edificio construido. Véase norte/rioAzalea.md.
+// Azalea · vista oblicua y sala con galería. La fachada a la carrera
+// conserva el proyecto del arquitecto. Ver norte/rioAzalea.md.
 const X=-2256.2,Z=-1937.3,A=-.443,base=4.927,paso=2.929,H=base+9*paso+.247
 const {sin,cos,atan2}=Math
 const punto=(x,z)=>[X+x*cos(A)+z*sin(A),Z-x*sin(A)+z*cos(A)]
@@ -61,11 +61,15 @@ function laterales(c,cerca,alto=false){
   }
  }
 }
-function comun(c,cerca){
+function comun(c,cerca,abierta=false){
  laterales(c,cerca)
  for(const s of [-1,1]){
   // La cristalera es saliente y las esquinas de los balcones
   // retroceden hasta el ladrillo del costado.
+  if(abierta&&s<0){
+   c(-4.506,.077,14.531,2.086,.152,1.725,cal)
+   continue
+  }
   const x=s*3.449
   c(x,1.462,14.538,.071,2.383,1.517,vidrio)
   c(x,1.478,14.545,.106,.046,1.512,cal)
@@ -100,11 +104,156 @@ function remate(d,c){
  c(0,H-.167,-9.644,10.903,.331,11.461,barro)
  c(0,(base+H)*.5,14.598,.209,H-base,2.091,cal)
 }
+
+// Sala junto al balcón. Se deja libre la media planta del lado de los
+// ventanales, en el sexto nivel elegido para la visita. Ver rioAzalea.md.
+const nivel=base+4*paso
+function estancia(d){
+ const grisClaro=0xd4d3cc,muro=0xf4f1ea,piel=0xd9d1bf,tela=0xbcb6aa,
+       claro=0xc7dfdc,haya=0xbea98a,laton=0xbc9045,plomo=0x565757
+ const b=(x,y,z,w,h,f,color,a=0)=>d.caja(x,nivel+y,z,w,h,f,a,color)
+ const vidrioL=(x,y,z,w,h,f,t=claro)=>d.cristalClaro(x,nivel+y,z,w,h,f,t)
+ const bola=(x,y,z,w,h,f,t)=>d.esfera(x,nivel+y,z,w,h,f,t)
+ const linea=(x,y,z,u,h,v,r,t)=>d.viga(x,nivel+y,z,u,nivel+h,v,r,t)
+ // De frente al ventanal, la corredera y el balcón quedan a la derecha.
+ d.orientar(X,Z,A+Math.PI)
+ b(2.782,.062,-9.115,5.367,.205,9.314,muro)
+ b(.098,1.511,-9.11,.157,2.785,9.272,muro)
+ b(5.391,1.495,-9.11,.162,2.776,9.306,muro)
+ b(2.711,1.513,-4.656,5.34,2.77,.198,muro)
+ d.cieloRaso(2.727,nivel+2.811,-9.108,5.303,.224,9.413,cal)
+ for(const x of [.199,5.29])b(x,.226,-9.192,.061,.113,9.087,0xc5baa7)
+ b(1.807,.216,-14.481,3.447,.137,1.482,grisClaro)
+ b(1.782,2.62,-14.505,3.345,.117,1.576,muro)
+ b(3.455,1.466,-14.477,.124,2.383,1.586,muro)
+ b(3.484,1.428,-13.767,.39,2.718,.174,cal)
+ b(5.323,1.444,-13.761,.27,2.753,.239,cal)
+ for(const [x,z,w,h,y,n] of [[1.777,-15.324,3.318,2.25,1.435,4],[4.42,-13.781,1.597,2.331,1.365,2]]){
+  vidrioL(x,y,z,w,h,.034)
+  for(let i=0;i<=n;i++)b(x+w*(i/n-.5),y,z+.028,.042,h,.093,0x828781)
+  for(const s of [-1,1])b(x,y+s*h*.5,z+.016,w+.038,.049,.087,aluminio)
+  if(n===4)b(x,1.407,z+.026,w,.061,.074,0x80867e)
+ }
+ vidrioL(4.458,.638,-15.354,1.911,.921,.04,0x8ebcb6)
+ vidrioL(5.426,.638,-14.557,.041,.924,1.607,0x91b9ad)
+ b(4.49,1.117,-15.346,1.996,.046,.069,aluminio)
+ b(5.446,1.12,-14.527,.068,.046,1.695,aluminio)
+ b(5.429,.628,-15.346,.059,1.004,.08,marcoSala)
+ if(!d.detalle){d.orientar(X,Z,A);return}
+ // La baldosa recoge el brillo del vidrio con el ángulo del observador.
+ d.superficie(2.745,nivel+.169,-9.219,'Sala de Azalea · piso',T=>({
+  geometria:new T.PlaneGeometry(5.125,8.997).rotateX(-Math.PI/2),
+  vanosEsquina:[[5.125,8.997],[0,0,-1,-1],[-2.53,.132,2.455,2.331]]
+ }))
+ // Mueble bajo suspendido, pantalla y dos espejos junto al comedor.
+ b(.423,.558,-8.406,.514,.519,3.412,0xb4a897)
+ for(let j=0;j<3;j++)b(.693,.551,-9.537+j*1.126,.067,.487,1.111,j===1?0x949592:0xe0d7c4)
+ b(.236,1.551,-8.513,.104,.973,1.769,0x181b21)
+ b(.296,1.55,-8.515,.026,.943,1.724,0x24242a)
+ for(const z of [-9.104,-7.889])b(.199,2.284,z,.041,.146,.238,0xbcb9b0)
+ for(const z of [-11.358,-12.43]){
+  b(.223,1.421,z,.094,2.148,1.056,0x908576)
+  b(.291,1.466,z,.062,1.815,.847,0x85a3a0)
+  b(.318,1.419,z-.139,.014,1.574,.273,0xa7bcb4)
+  b(.429,.816,z,.431,.305,1.055,piel)
+ }
+ for(const z of [-9.816,-7.13]){
+  b(.434,.929,z,.05,.228,.302,laton)
+  b(.467,.939,z,.022,.173,.253,cal)
+  b(.485,.944,z,.019,.131,.21,0x70574e)
+ }
+ // Sofá en L, silla y cojines con volumen independiente.
+ function sillon(x,z,n,giro=false){
+  const s=giro?0:1,v=1-s
+  for(let i=0;i<n;i++){
+   const a=x-i*v*.882,h=z-i*s*.882
+   b(a,.322,h,.899,.254,.899,tela)
+   b(a,.508,h,.871,.188,.87,piel)
+   b(a+.361*s,.769,h+.361*v,.193*s+.873*v,.641,.193*v+.873*s,tela)
+   bola(a+.232*s,.828,h+.232*v,.265*s+.806*v,.512,.265*v+.806*s,0xe1dace)
+  }
+ }
+ sillon(4.789,-6.601,4)
+ sillon(3.894,-6.04,3,true)
+ sillon(1.609,-8.076,1,true)
+ // Base marfil, canto de vidrio, libros y jarrón de vidrio ámbar.
+ b(3.298,.279,-8.264,1.299,.205,1.62,0xe2d9c6)
+ b(3.293,.441,-8.264,.934,.157,1.244,0x909e95)
+ vidrioL(3.297,.548,-8.26,1.392,.033,1.728,0xb9d1c3)
+ b(3.298,.55,-9.118,1.388,.021,.016,0x39655b)
+ for(const s of [-1,1]){
+  b(3.114,.581,-8.267+s*.393,.378,.039,.328,0xe7e2d6)
+  b(3.116,.607,-8.265+s*.393,.372,.017,.327,s<0?0x534373:0x923438)
+  bola(3.115,.645,-8.271+s*.393,.192,.094,.17,s<0?0xc77c3a:laton)
+ }
+ bola(3.518,.699,-8.405,.172,.296,.17,0xd99016)
+ for(let j=0;j<7;j++)bola(3.518+.07*cos(j*.897),.797+.032*cos(j*2),-8.405+.07*sin(j*.897),.092,.095,.096,0xe2bd30)
+
+ // Seis sillas alrededor del tablero y dos patas inclinadas.
+ vidrioL(2.123,.951,-12.103,1.134,.039,2.383,0xaec3b9)
+ for(const s of [-1,1]){
+  linea(2.122,.198,-12.09+s*.345,2.122,.91,-12.09+s*.896,.164,haya)
+  b(2.122,.227,-12.093+s*.397,.696,.102,.39,haya)
+  for(const v of [-12.811,-12.088,-11.355]){
+   b(2.132+s*.784,.619,v,.477,.123,.487,piel)
+   b(2.134+s*.994,.843,v,.091,.708,.477,0xd1cabd)
+   for(const u of [-1,1])for(const k of [-1,1])
+    b(2.13+s*.789+k*.173,.373,v+u*.17,.046,.418,.046,haya)
+  }
+ }
+ b(2.124,1.036,-12.079,.375,.109,.571,0x926947)
+ for(let j=0;j<7;j++)bola(2.114+cos(j)*.137,1.143,-12.094+sin(j)*.149,.141,.161,.144,0x577446)
+ // Panel de color, aire y persianas.
+ b(3.11,1.56,-4.786,1.818,1.023,.05,0xe7e1d6)
+ for(let j=0;j<13;j++){
+  const x=3.103+cos(j*1.917)*.601,y=1.567+sin(j*2.142)*.293
+  bola(x,y,-4.819-.011*j,.348,.321,.035,[0x478d96,0xb85d57,0x304466,0xb58046][j%4])
+ }
+ b(3.178,2.344,-4.882,1.151,.302,.229,0xedeadf)
+ b(3.179,2.247,-5.003,1.006,.042,.017,0x70706d)
+ for(const z of [-7.22,-8.814,-10.411]){
+  b(5.267,1.742,z,.038,1.641,1.579,0xd0c9bb)
+  b(5.238,.938,z,.046,.049,1.568,0xb3aa98)
+ }
+ for(const x of [1.162,4.072])for(const z of [-12.57,-9.17,-6.118])
+  bola(x,2.695,z,.127,.031,.127,grisClaro)
+ for(let j=0;j<7;j++)b(.249+j*.054,1.436,-14.873,.06,2.269,.156+j%2*.07,j%2?cal:grisClaro)
+ d.orientar(X,Z,A)
+}
+const marcoSala=0x8fa39e
+// El rojo domina el testero en la toma aérea. La cubierta tiene un
+// contorno claro y una franja interior más fría. El peto es estimado.
+function cubierta(c){
+ c(0,H+.021,-.062,10.887,.058,30.565,0xa8aaab)
+ for(const s of [-1,1]){
+  c(5.379*s,H+.209,-.06,.186,.407,30.736,teja)
+  c(s*5.381,H+.438,-.058,.202,.069,30.801,0xddd4c9)
+  c(0,H+.206,15.276*s-.074,10.647,.418,.142,barro)
+  c(0,H+.438,15.276*s-.074,10.673,.077,.173,0xd2cabe)
+ }
+ for(let j=0;j<6;j++)c(0,H+.066,-12.361+4.713*j,10.553,.037,.043,0x8c9499)
+ c(-.413,H+.323,-2.686,4.135,.554,5.627,0x9b9087)
+ c(-.412,H+.628,-2.683,4.396,.108,5.868,0xbfc2c2)
+}
+function mirar(vista,nombre,x,y,z,u,v,inclinacion,campo){
+ const [i,j]=punto(x,z),[a,b]=punto(u,v)
+ return {vista,nombre,origen:[X,Z],ojo:[i,y,j],rumbo:atan2(a-i,j-b),inclinacion,campo}
+}
+
 function torre(d,c){
- c(0,(base+H-.241)*.5,-.783,10.912,H-base-.241,29.146,teja)
- for(let j=0;j<7;j++)d.planta('riomar-azalea',0,base+j*paso,0,0,1,
-  emitir=>comun(emitir,d.detalle))
+ c(0,(base+H-.241)*.5,-5.444,10.912,H-base-.241,19.824,teja)
+ c(2.741,(base+H-.241)*.5,9.121,5.429,H-base-.241,9.339,teja)
+ c(-2.718,(base+nivel)*.5,9.09,5.474,nivel-base,9.397,teja)
+ c(-2.718,(nivel+paso+H-.241)*.5,9.09,5.474,H-.241-nivel-paso,9.397,teja)
+ for(let j=0;j<7;j++){
+  if(j===4){
+   comun((x,y,z,w,h,f,t)=>c(x,nivel+y,z,w,h,f,t),d.detalle,true)
+   estancia(d)
+  }else d.planta('riomar-azalea',0,base+j*paso,0,0,1,
+   emitir=>comun(emitir,d.detalle))
+ }
  remate(d,c)
+ cubierta(c)
  // Macetas que se distinguen en los balcones del primero, cuarto y sexto.
  for(const [s,i] of [[1,0],[-1,3],[1,5]]){
   const x=s*4.751,y=base+i*paso+.172
@@ -212,7 +361,13 @@ export const rioAzalea=[{
  x,z,a:atan2(u-x,z-v),elevacion:-.257,radio:121,
  pisosJuego:10,alturaJuego:H,ocultar:[[X,Z]],
  edificio:{x:X,z:Z,h:H,ancho:11.59,encuadre:.51,nombre:'Edificio Azalea'},
- alcance:'Proyecto del arquitecto con balcones verdes y juegos sobre el acceso. Falta fotografía actual del edificio construido',
+ alcance:'Lateral y azotea probables desde Villa Tívoli. Sala y ventanales según la galería del 94-134. Piso y orientación estimados. El acceso y los juegos conservan el diseño del arquitecto.',
+ perspectivas:[
+  mirar('cubierta','Desde Villa Tívoli',15.13,47.41,-49.33,0,0,.497,43),
+  mirar('sala','Mesa de vidrio y comedor',-4.603,nivel+1.389,8.097,-.24,9.661,.174,69),
+  mirar('balcon','Ventana y puerta del balcón',-2.458,nivel+1.571,9.996,-4.043,13.771,.086,64),
+  mirar('sofa','Vista desde el comedor',-3.307,nivel+1.587,10.919,-3.229,5.11,.119,57)
+ ],
  fuente:'https://www.christianheinsf.com/single-post/2013/01/01/edificio-azalea',
  dibujar(d){
   d.orientar(X,Z,A)

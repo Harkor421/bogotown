@@ -20,11 +20,11 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 45 | 140 | 120 | 2 | 14 | 72 | 1 | 22 |
 | Riomar | 17 | 13 | 65 | 1 | 0 | 0 | 5 | 3 |
-| Altos De Riomar | 18 | 32 | 43 | 6 | 0 | 34 | 1 | 1 |
+| Altos De Riomar | 18 | 32 | 44 | 6 | 0 | 34 | 0 | 1 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 86 | 368 | 238 | 9 | 14 | 106 | 7 | 31 |
+| Total | 86 | 368 | 239 | 9 | 14 | 106 | 6 | 31 |
 
-701 huellas tienen alguna referencia visual del sitio o del conjunto, con 517 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 158 huellas con modelo.
+702 huellas tienen alguna referencia visual del sitio o del conjunto, con 522 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 157 huellas con modelo.
 
 [Revisar 1917 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -90,7 +90,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-arco-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-areia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-aura-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| riomar-azalea | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| riomar-azalea | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-azotea-celeste-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-azure | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bambu-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
