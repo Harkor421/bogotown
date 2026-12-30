@@ -1,4 +1,4 @@
-import {accesoMallplaza} from './mallplaza.js'
+import {accesoMallplaza,pasarela} from './mallplaza.js'
 import {pisoMarisol} from './villaMarisol.js'
 import {pisoIpanema} from './ipanema.js'
 import {revelado} from './fotometria.js'
@@ -99,8 +99,14 @@ async function iniciar(){
  const salaPlaza={interior:galeriaPlaza,dentro:dentroPlaza}
  interiores.set(galeriaPlaza.id,salaPlaza)
  visitas.push({...galeriaPlaza,punto:accesoPlaza,sala:salaPlaza})
+ // La visita comienza en el extremo del centro comercial del que se viene.
+ // No se detecta al pasar con un carro o un peatón por debajo del puente.
+ const inicioPaso=pasarela.acceso('buenavista')
+ const salaPaso={interior:inicioPaso,suelo:pasarela.suelo,dentro:()=>false}
+ interiores.set(pasarela.id,salaPaso)
+ visitas.push({id:pasarela.id,n:pasarela.n,...inicioPaso,punto:inicioPaso,sala:salaPaso})
  let sitio='',cercano='',preferido='',edificio=null
- const dentro=()=>p.tipo==='pie'&&(p.recinto?interiores.get(p.recinto)?.dentro(p.x,p.z)&&p.recinto:visitas.find(q=>q.sala.dentro(p.x,p.z))?.id)||''
+ const dentro=()=>p.pasarela?pasarela.id:p.tipo==='pie'&&(p.recinto?interiores.get(p.recinto)?.dentro(p.x,p.z)&&p.recinto:visitas.find(q=>q.sala.dentro(p.x,p.z))?.id)||''
  function posibilidad(){
   if(mision||eventos.activo||p.y>2||!!sitio)return ''
   if(cercaDe(p,accesoPlaza)<21||pisoPlaza(p.x,p.z)>0)return galeriaPlaza.id
@@ -108,7 +114,7 @@ async function iniciar(){
   if(vista&&!interiores.has(preferido)&&cercaDe(p,vista)<42)return ''
   let id='',d=142
   for(const q of visitas){
-   if(q.id===galeriaPlaza.id)continue
+   if(q.id===galeriaPlaza.id||q.id===pasarela.id)continue
    const cerca=min(cercaDe(p,q.punto),cercaDe(p,q),cercaDe(p,q.sala.interior))
    if(q.id===preferido&&cerca<155)return q.id
    if(cerca<d){id=q.id;d=cerca}
@@ -118,6 +124,7 @@ async function iniciar(){
  }
  function visitar(id,puesto){
   if(mision){cerrar();return avisar(tr('Termina o cancela el trabajo para viajar'))}
+  if(id===pasarela.id&&!puesto)puesto=pasarela.acceso(sitio)
   const q=interiores.get(id)
   if(!q)return
   eventos.cancelar();atlas.fijar(null);colocar(puesto||q.interior,'pie');cerrar()
@@ -126,6 +133,7 @@ async function iniciar(){
   avisar(visitas.find(o=>o.id===id).n+(p.recinto?' · '+galerias.get(p.recinto).niveles[p.planta-1]:''))
  }
  function salir(){
+  if(p.pasarela)return visitar(pasarela.salida(p))
   const id=dentro()
   if(!id)return
   const salida=id===galeriaPlaza.id?accesoPlaza:galerias.has(id)?{...porLugar.get(id),...galerias.get(id).salida}:{...red.inicio(id),id}
@@ -149,7 +157,7 @@ async function iniciar(){
    $('#visita').title=sitio?tr('Interiores'):visitas.find(q=>q.id===cercano).n
   }
  }
- const tablero=q=>(q.tipo==='pie'&&(rio.userData.suelo?.(q.x,q.z)||interiores.get('catedral')?.atrio?.(q.x,q.z)||atrioRosario(q.x,q.z)||escaleraBanco(q.x,q.z)||pisoPlaza(q.x,q.z)||pisoMarisol(q.x,q.z)||pisoIpanema(q.x,q.z)))||sobrePuente(q)
+ const tablero=q=>q.pasarela?0:(q.tipo==='pie'&&(rio.userData.suelo?.(q.x,q.z)||interiores.get('catedral')?.atrio?.(q.x,q.z)||atrioRosario(q.x,q.z)||escaleraBanco(q.x,q.z)||pisoPlaza(q.x,q.z)||pisoMarisol(q.x,q.z)||pisoIpanema(q.x,q.z)))||sobrePuente(q)
  const sobrePuente=q=>q.x>=4270&&q.x<=5270&&abs(q.z-5493+(q.x-4770)*.012)<19?.071:0
  const eventos=actividades({T,escena,red,p,perfil,salvar,atlas,boton,texto,colocar,abrir,cerrar,avisar,mundo,ocupado:()=>!!mision})
  const libreDeTrafico={choque:()=>false}
@@ -254,9 +262,9 @@ async function iniciar(){
   atlas.mostrarDireccion(q)
   callejero.cerrar()
   sitio='';preferido='';p.suelo=null;p.piso=0;ajustarVista()
-  Object.assign(p,{x:q.x,z:q.z,a:q.a||0,recinto:q.recinto||'',planta:q.planta||1})
+  Object.assign(p,{x:q.x,z:q.z,a:q.a||0,pasarela:!!q.pasarela&&tipo==='pie',recinto:q.recinto||'',planta:q.planta||1})
   montar(tipo);p.y=p.piso=q.piso||0;mundo.actualizar(p,cam,0,true)
-  if(mundo.bloqueo(p.x,p.z,.7,p.y)){
+  if(!p.pasarela&&mundo.bloqueo(p.x,p.z,.7,p.y)){
    for(let i=2;i<60;i+=2){
     const c=red.cerca(q.x+i*sin(i),q.z+i*cos(i),1,40)
     if(c&&!mundo.bloqueo(c.x,c.z,.9)){Object.assign(p,{x:c.x,z:c.z,a:c.a});break}
@@ -342,6 +350,11 @@ async function iniciar(){
   avisar(q?tr('Destino marcado'):tr('No hay vía cerca'))
  }
  function sacar(tipo){
+  if(p.pasarela){
+   if(tipo==='pie')return cerrar()
+   if(mision)return avisar(tr('Termina o cancela el trabajo para cambiar de vehículo'))
+   salir()
+  }
   if(dentro()&&tipo!=='pie')salir()
   if(mision)return avisar(tr('Termina o cancela el trabajo para cambiar de vehículo'))
   if(eventos.activo)eventos.cancelar()
@@ -439,7 +452,7 @@ async function iniciar(){
     for(const [j,n] of g.niveles.entries())boton(pisos,g.n+' · '+n,()=>visitar(id,g.inicios[j])).setAttribute('aria-pressed',p.planta===j+1)
    }
    for(const q of visitas)boton(op,q.n,()=>visitar(q.id)).setAttribute('aria-pressed',q.id===sitio)
-   if(sitio)boton(detalle,tr('Salir al exterior'),salir).className='ancho'
+   if(sitio)boton(detalle,p.pasarela?'Entrar a '+(pasarela.salida(p)==='mallplaza'?'Mallplaza':'Buenavista II'):tr('Salir al exterior'),salir).className='ancho'
   }
   if(modo==='foto'){
    // La cámara o el lugar pueden haber cambiado sin que haya pasado otro cuadro.
@@ -527,7 +540,7 @@ async function iniciar(){
   if(modo==='pausa'&&c==='KeyK')cerrar()
   if(modo)return
   if((c==='KeyC'||c==='KeyV')&&edificio?.toma){panorama=false;orbita=0;elevacion=-.08;camara=2;edificio=null;return}
-  if(c==='KeyC'&&!p.recinto){camara=panorama&&edificio?2:(camara+1)%3;orbita=0;panorama=false}
+  if(c==='KeyC'&&!p.recinto&&!p.pasarela){camara=panorama&&edificio?2:(camara+1)%3;orbita=0;panorama=false}
   if(c==='KeyE')puerta()
   if(c==='KeyK')sitio&&!mision?abrir('interiores'):trabajo()
   if(c==='KeyV'&&!sitio){panorama=!panorama;orbita=0}
@@ -605,7 +618,7 @@ async function iniciar(){
    }
   }
   if(pie){const altura=tablero(p);pos.y+=altura;objetivo.y+=altura}
-  const nivel=p.recinto?0:panorama&&edificio?cota(edificio.x,edificio.z)+(edificio.y||0):cota(p.x,p.z)
+  const nivel=p.pasarela?cota(...pasarela.origen)+pasarela.altura:p.recinto?0:panorama&&edificio?cota(edificio.x,edificio.z)+(edificio.y||0):cota(p.x,p.z)
   const aRas=!p.recinto&&!sitio&&!panorama&&!avion
   const inclinada=aRas?rasante(p.x,p.z,a,4):0
   // Ojos y vehículo comparten origen. La vista lejana acompaña la loma
@@ -657,7 +670,7 @@ async function iniciar(){
    let resto=automatico||callejero.activo?0:dt
    while(resto>.00001){
     const paso=min(1/65,resto)
-    mover(p,paso,entradas,mundo,p.recinto||eventos.sinTrafico?libreDeTrafico:trafico,sonido.golpe)
+    mover(p,paso,entradas,p.pasarela?pasarela:mundo,p.pasarela||p.recinto||eventos.sinTrafico?libreDeTrafico:trafico,sonido.golpe)
     resto-=paso
    }
    if(!eventos.sinTrafico)trafico.actualizar(dt,p)
@@ -667,7 +680,7 @@ async function iniciar(){
    if((ciclo+=dt)>.07){
     ciclo=0;actualizarDestino();actualizarVisita()
     if(p.tipo==='pie'){
-     const accion=sitio?'Salir':estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Postales'
+     const accion=p.pasarela?(pasarela.salida(p)==='mallplaza'?'Mallplaza':'Buenavista'):sitio?'Salir':estacionado&&cercaDe(p,estacionado)<=9?'Subir':peatonCercano()?'Hablar':'Postales'
      if($('#puerta').textContent!==tr(accion)){
       $('#puerta').textContent=tr(accion)
       $('#acciones [data-accion=KeyE] use').setAttribute('href',accion==='Postales'?'#s-camara':'#s-puerta')
@@ -716,6 +729,7 @@ async function iniciar(){
    conducirDesde(salidaAuto(red,punto,vuelta))
   }else aparecer({x:punto.x,z:punto.z,a:punto.a+(vuelta?PI:0),aPie:true,recorrer:true,tramo:punto},'pie')
  }
+ else if(id==='mallplaza'&&parametros.get('vista')==='cruce')visitar(pasarela.id)
  else if(parametros.get('interior')==='1'&&id===accesoPlaza.id)visitar(galeriaPlaza.id)
  else if(parametros.get('interior')==='1'&&interiores.has(id))visitar(id,entradaLocal(id,parametros.get('local'))||galerias.get(id)?.inicios[galerias.get(id).niveles.indexOf(parametros.get('planta'))])
  else {

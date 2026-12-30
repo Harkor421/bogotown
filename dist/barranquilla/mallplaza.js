@@ -383,3 +383,33 @@ export function accesoMallplaza(q,vista){
  if(q.id!=='mallplaza'||q.recorrer||!vistasMallplaza.some(t=>t.vista===vista))return q
  return {...q,x:-2969.5755,z:-1680.0265,a:-.978099,aPie:true,perspectivas:vistasMallplaza}
 }
+
+// La huella cerrada del tablero se usa solo durante la visita a pie.
+// Una calzada en las mismas coordenadas no debe activar esta colisión.
+const accesos=[
+ {id:'buenavista',x:-3072.625,z:-1626.197,a:.041},
+ {id:'mallplaza',x:-3060.37,z:-1664.288,a:-2.46}
+]
+function fueraDelPaso(x,z,r=.33){
+ let dentro=false
+ for(let i=0,j=paso.length-1;i<paso.length;j=i++){
+  const [a,b]=paso[j],[c,d]=paso[i],u=c-a,v=d-b
+  const k=Math.max(0,Math.min(1,((x-a)*u+(z-b)*v)/(u*u+v*v)))
+  if((x-a-k*u)**2+(z-b-k*v)**2<(r+.53)**2)return true
+  if((b>z)!==(d>z)&&x<a+(z-b)*u/v)dentro=!dentro
+ }
+ return !dentro
+}
+export const pasarela={
+ id:'pasarela-buenavista',n:'Puente Buenavista II – Mallplaza',
+ origen:planta[7],altura:9.38,bloqueo:fueraDelPaso,
+ acceso(lado){
+  const {x,z,a}=accesos[lado==='mallplaza'?1:0]
+  return {x,z,a,pasarela:true,elevacion:.015}
+ },
+ salida(p){
+  const distancia=t=>Math.hypot(t.x-p.x,t.z-p.z)
+  return distancia(accesos[0])<distancia(accesos[1])?'buenavista':'mallplaza'
+ },
+ suelo:()=>0
+}

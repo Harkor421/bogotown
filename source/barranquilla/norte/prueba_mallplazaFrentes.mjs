@@ -1,7 +1,8 @@
 // Ensayo de la calle 99, la carrera 55 y el enlace con Buenavista II.
 import assert from 'node:assert/strict'
 import * as T from '../../../dist/three.module.min.js'
-import {mallplaza,vistasMallplaza,accesoMallplaza} from '../../../dist/barranquilla/mallplaza.js'
+import {mover} from '../../../dist/barranquilla/dinamica.js'
+import {mallplaza,vistasMallplaza,accesoMallplaza,pasarela} from '../../../dist/barranquilla/mallplaza.js'
 import {ambientar} from '../../../dist/barranquilla/interiores.js'
 import {buenavista} from '../../../dist/barranquilla/buenavista.js'
 // Inicio de la prueba
@@ -131,3 +132,52 @@ const interior=centro.userData.interior
 assert.ok(centro.userData.dentro(interior.x,interior.z))
 assert.ok(!centro.userData.bloqueo(interior.x,interior.z,.6,0))
 console.log('Cuatro vistas, nueve lecturas de rótulos, pasarela y acceso interior')
+
+// El motor de movimiento es el mismo que utiliza el joystick. Se comprueba
+// que al salir de una tienda la visita no herede la rasante del tráfico.
+const curva=[[-3072.625,-1626.197],[-3072.03,-1631],[-3071.3,-1641],
+ [-3068.2,-1651],[-3064.11,-1658],[-3060.37,-1664.288]]
+function jugador(origen){
+ return {...pasarela.acceso(origen),tipo:'pie',v:0,piso:0,y:0,salto:0,suelo:pasarela.suelo}
+}
+const libre={choque:()=>false}
+let recorridoTotal=0
+for(const ida of [true,false]){
+ const salida=ida?'buenavista':'mallplaza',fin=ida?'mallplaza':'buenavista'
+ const p=jugador(salida)
+ const puntos=ida?curva:[...curva].reverse()
+ const dt=1/65
+ assert.equal(pasarela.salida(p),salida)
+ for(const [X,Z] of puntos.slice(1)){
+  const d=Math.hypot(X-p.x,Z-p.z)
+  const rumbo=Math.atan2(X-p.x,p.z-Z)
+  const avance=ida?1:.7
+  for(let j=0;j<Math.round(d/(dt*3.25*avance));j++){
+   p.a=rumbo
+   const antes=[p.x,p.z]
+   mover(p,dt,{KeyW:avance},pasarela,libre,()=>{})
+   recorridoTotal+=Math.hypot(p.x-antes[0],p.z-antes[1])
+   assert.ok(!pasarela.bloqueo(p.x,p.z,.33))
+   assert.equal(p.piso,0)
+   if(j%13===0){
+    const ojo=new T.Vector3(p.x,pasarela.altura+1.6,p.z)
+    const piso=new T.Raycaster(ojo,new T.Vector3(0,-1,0),.02,2.2).intersectObject(grupo,true)[0]
+    assert.ok(piso&&Math.abs(piso.distance-1.6)<.002,'Piso interrumpido')
+    const frente=new T.Raycaster(ojo,new T.Vector3(Math.sin(rumbo),0,-Math.cos(rumbo)),.02,.72)
+    assert.ok(!frente.intersectObject(grupo,true)[0],'Paño dentro de la zona de paso')
+   }
+  }
+  assert.ok(Math.hypot(p.x-X,p.z-Z)<.05,'Cruce interrumpido')
+ }
+ assert.equal(pasarela.salida(p),fin)
+ for(let k=0;k<24;k++){
+  const q=jugador(salida)
+  q.a=k*Math.PI/12
+  for(let j=0;j<225;j++){
+   mover(q,dt,{KeyW:1,ShiftLeft:1,Space:j===8},pasarela,libre,()=>{})
+   assert.ok(!pasarela.bloqueo(q.x,q.z,.33),'Atravesó la baranda')
+  }
+ }
+}
+assert.ok(recorridoTotal>80)
+console.log('Dos cruces completos y 48 aproximaciones a las barandas',recorridoTotal)

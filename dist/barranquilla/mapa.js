@@ -20,7 +20,7 @@ export function mapa(red,p,viajar,marcar){
  viviendas.target='_blank';viviendas.rel='noopener noreferrer';viviendas.hidden=true
  viviendas.style.cssText='color:#97f5e3;font-size:13px;white-space:nowrap;text-decoration:none;padding:8px 2px'
  $('#referenciaEdificio').before(viviendas)
- const vistasCentro=vistasMallplaza.map(({nombre,vista})=>{
+ const vistasCentro=[{nombre:"Cruzar a pie",vista:"cruce"},...vistasMallplaza].map(({nombre,vista})=>{
   const a=document.createElement('a')
   a.style.cssText=viviendas.style.cssText
   a.target='_blank';a.rel='noopener noreferrer';a.hidden=true
