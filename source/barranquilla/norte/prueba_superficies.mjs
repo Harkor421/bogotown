@@ -20,7 +20,7 @@ assert.ok(pared.fragmentShader.includes('luzJ*solNorte'))
 for(const etapa of [pared.vertexShader,pared.fragmentShader]){
  assert.equal(etapa.match(/uniform sampler2D qvTechos;/g)?.length,1)
  assert.equal(etapa.match(/vec4 mapaQV\(vec3 p\)/g)?.length,1)
- assert.ok(etapa.includes('varying vec2 claseYPatio;'))
+ assert.ok(etapa.includes('varying vec4 claseYPatio;'))
 }
 assert.ok(pared.vertexShader.includes('obstruccionQV(frentePos,frenteNormal)'))
 assert.ok(pared.vertexShader.includes('b.a==origen'))
@@ -83,3 +83,34 @@ for(const cerca of [true,false]){
  assert.equal(m.material.customProgramCacheKey()==='marquesina-qv-1',cerca)
 }
 console.log('Luminarias de acceso al anochecer en un solo lote por celda, sin focos móviles')
+
+// Un vano con voladizo y un vano idéntico fuera del voladizo.
+// El vuelo debe ser constante a lo ancho y la separación menor arriba.
+{
+ const taller=tallerUrbano(0,0,true)
+ taller.planta('ensayo-vuelo',4,0,4,0,1,c=>{
+  c(0,1.3,0,2,2.4,.1,0x395969)
+  c(0,2.69,.795,2.72,.2,1.81,0xeae6d7)
+  c(4,1.3,0,2,2.4,.1,0x395969)
+ })
+ taller.bajoMarquesina(4,1.55,4,2.56,3.1,.15,0x403737)
+ const grupo=taller.terminar()
+ const paño=grupo.getObjectByName('Pared bajo marquesina')
+ assert.equal(paño.material.defines.PORTAL_QV,1)
+ const piso=grupo.getObjectByName('Pisos de vivienda')
+ const {normal,vueloQV,posicionQV}=piso.geometry.attributes
+ assert.equal(vueloQV.count,normal.count)
+ let iluminados=0
+ for(let i=0;i<normal.count;i++){
+  if(i<24&&normal.getZ(i)>.9){
+   iluminados++
+   assert.ok(Math.abs(vueloQV.getX(i)-1.65)<.001)
+   assert.ok(Math.abs(vueloQV.getY(i)+posicionQV.getY(i)-1.29)<.001)
+  }else assert.equal(vueloQV.getX(i),0)
+ }
+ assert.equal(iluminados,4)
+ assert.ok(alzado.vertexShader.includes('attribute vec2 vueloQV;'))
+ assert.ok(alzado.fragmentShader.includes('sombraV=vueloF/'))
+ assert.ok(alzado.fragmentShader.includes('nocheP=1.-smoothstep'))
+ console.log('La losa ocluye el vidrio inferior y deja libre el vano contiguo')
+}

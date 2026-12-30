@@ -213,12 +213,54 @@ function dintelCurvo(){
 const plantas=new Map()
 const plantaCerca=acabadoLocal(new T.MeshLambertMaterial({vertexColors:true,flatShading:true}))
 plantaCerca.defines={PLANTA_QV:1}
-plantaCerca.customProgramCacheKey=()=>'planta-qv-1'
+plantaCerca.customProgramCacheKey=()=>'planta-qv-2'
+const iluminado=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
+iluminado.defines={PORTAL_QV:1}
+iluminado.customProgramCacheKey=()=>'portal-qv-1'
 const plantaLejos=new T.MeshLambertMaterial({vertexColors:true,flatShading:true})
+// La cara debajo de un balcón pierde una parte del cielo. En cada
+// molde se buscan solo las losas que cruzan el plano de la pared.
+// Se guardan el vuelo y la distancia al dintel sobre cada vértice.
+function vuelosDePlanta(piezas,p,n){
+ const atributo=new Float32Array(piezas.length*p.count*2)
+ const losas=piezas.filter(b=>b.h>=.073&&b.h<=.51&&b.w>=.38&&b.f>=.38)
+ const salida=(b,eje,signo)=>{
+  const enX=eje==='x',lado=enX?'z':'x',an=enX?'f':'w',largo=enX?'w':'f'
+  if(b.h<.46||b[an]<.38)return
+  const frente=b[eje]*signo+b[largo]/2
+  let mayor=0,vuelo=0,base=0
+  for(const l of losas){
+   if(l===b)continue
+   const y=l.y-l.h/2
+   if(y<b.y+b.h*.18||y>b.y+b.h*.5+1.12)continue
+   const inicio=l[eje]*signo-l[largo]/2
+   const fondo=inicio+l[largo]-frente
+   if(inicio>frente+.245||fondo<.135)continue
+   const cruce=Math.min(b[lado]+b[an]/2,l[lado]+l[an]/2)-Math.max(b[lado]-b[an]/2,l[lado]-l[an]/2)
+   if(cruce<b[an]*.52)continue
+   const alcance=Math.min(3.23,fondo)*cruce/b[an],peso=alcance/(.3+y-b.y)
+   if(peso>mayor){mayor=peso;vuelo=alcance;base=y}
+  }
+  if(vuelo>0)return [vuelo,base]
+ }
+ for(let j=0;j<piezas.length;j++){
+  const b=piezas[j],caras=[salida(b,'x',1),salida(b,'x',-1),salida(b,'z',1),salida(b,'z',-1)]
+  for(let i=0;i<p.count;i++){
+   const x=n.getX(i),z=n.getZ(i),c=caras[x>0?0:x<0?1:z>0?2:z<0?3:4]
+   if(!c)continue
+   const k=2*(p.count*j+i)
+   atributo[k]=c[0]
+   atributo[k+1]=Math.max(0,c[1]-b.y-p.getY(i)*b.h)
+  }
+ }
+ return new T.BufferAttribute(atributo,2)
+}
+
 function molde(emitir){
  const {position:p,normal:n}=formas[0].attributes,xyz=[],indices=[],normales=[],rgb=[],tam=[],local=[]
- const tono=new T.Color()
+ const tono=new T.Color(),piezas=[]
  emitir((x,y,z,w,h,f,c)=>{
+  piezas.push({x,y,z,w,h,f})
   const base=xyz.length/3
   tono.set(c)
   for(let i=0;i<p.count;i++){
@@ -232,13 +274,14 @@ function molde(emitir){
  const geo=new T.BufferGeometry()
  for(const [nombre,datos] of [['position',xyz],['normal',normales],['color',rgb],['medidasQV',tam],['posicionQV',local]])
   geo.setAttribute(nombre,new T.Float32BufferAttribute(datos,3))
+ geo.setAttribute('vueloQV',vuelosDePlanta(piezas,p,n))
  geo.setIndex(indices)
  return geo
 }
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
  reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
- reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0])
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0])
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -331,6 +374,7 @@ export function tallerUrbano(i,j,detalle){
   q.setFromAxisAngle(arriba,A+a)
   alturas.get(geo).push(mat.compose(u.set(m,(fija??cota(m,n))+y,n),q,v.set(escala,1,1)).clone())
  }
+ function bajoMarquesina(x,y,z,w,h,f,c,a=0){anotar(detalle?20:0,x,y,z,w,h,f,a,c)}
  function cieloRaso(x,y,z,w,h,f,c,a=0){anotar(detalle?19:0,x,y,z,w,h,f,a,c)}
  function dintel(x,y,z,w,h,f,a,c){anotar(18,x,y,z,w,h,f,a,c)}
  function verja(x,y,z,w,h,f,a,c){if(detalle)anotar(15,x,y,z,w,h,f,a,c)}
@@ -477,14 +521,14 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===19?marquesina:k===17?follaje:k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {superficie,caja,cieloRaso,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {superficie,caja,bajoMarquesina,cieloRaso,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

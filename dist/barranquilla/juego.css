@@ -298,3 +298,26 @@ progress::-webkit-progress-bar{background:#ffffff2b}progress::-webkit-progress-v
 #filtros button{white-space:nowrap}
 @media(max-height:500px) and (orientation:landscape){#filtros button{font-size:10px;padding:5px 1px}}
 @media(max-width:359px){#filtros button{font-size:11px}}
+
+/* En una visita a pie el arco del velocímetro tapaba la dirección de
+   las porterías. Se conserva el atajo de cámara y la lectura de velocidad. */
+#hud:has(#tactil[data-tipo=pie]) #velocimetro{
+ width:auto;min-width:104px;aspect-ratio:auto;height:44px;display:flex;align-items:center;
+ justify-content:center;gap:9px;padding:0 14px;border-radius:24px;
+ background:#171022ba;border:1px solid #ffeffc36;backdrop-filter:blur(8px)
+}
+#hud:has(#tactil[data-tipo=pie]) #velocimetro svg{display:none}
+#hud:has(#tactil[data-tipo=pie]) #velocimetro div{position:static;display:flex;align-items:baseline;gap:4px}
+#hud:has(#tactil[data-tipo=pie]) #km{font:italic 800 18px/1 system-ui;letter-spacing:-.04em}
+#hud:has(#tactil[data-tipo=pie]) #velocimetro small{font-size:9px;letter-spacing:.02em}
+#hud:has(#tactil[data-tipo=pie]) #cambio{position:static;width:auto;font-size:10px;letter-spacing:.06em}
+@media (orientation:portrait) and (min-height:511px) and (max-width:780px){
+ #hud:has(#tactil[data-tipo=pie]) #velocimetro{bottom:calc(var(--ab) + var(--pedal)*1.27 + 73px);min-width:94px;height:44px;padding:0 9px}
+ #hud:has(#tactil[data-tipo=pie]) #acciones{bottom:calc(var(--ab) + max(var(--mando),var(--pedal)) + 9px)}
+ #hud:has(#tactil[data-tipo=pie]) #radar{bottom:calc(var(--ab) + var(--mando) + 73px)}
+ #hud:has(#tactil[data-tipo=pie]) #mini{width:clamp(72px,20vw,98px)}
+ #hud:has(#tactil[data-tipo=pie]) .marca span{
+  white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  overflow:hidden;line-height:1.15
+ }
+}

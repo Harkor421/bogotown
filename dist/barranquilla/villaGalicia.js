@@ -98,7 +98,7 @@ function torre(d,t,j){
  b(e,27.267,atras+1.703,4.697,.143,2.994,cal)
  // Vestíbulo alineado con el quiebre frontal. Franjas de sombra bajo el voladizo.
  b(e,1.485,f+.012,4.442,3.881,.28,sombra)
- b(e,1.67,z-.472,4.537,3.896,.138,vidrio)
+ d.bajoMarquesina(e,1.67,z-.472,4.537,3.896,.138,vidrio)
  for(let k=-2;k<=2;k++)b(e+k*1.108,1.74,z-.353,.073,3.543,.103,perfil)
  b(e,3.351,z+1.269,8.738,.548,3.944,cal)
  d.cieloRaso(e,3.039,z+1.48,7.672,.091,3.291,piedra)
@@ -144,7 +144,7 @@ const ids=['villa-galicia','villa-galicia-50','villa-galicia-51b']
 function vista(j,n){
  const [o,e]=tramos[j],dist=[28.16,25.144,27.36][j]
  const [x,z]=punto(o,e+[2.53,-1.688,4.07][j],dist),[u,v]=punto(o,e,3.6)
- return {id:ids[j],n,x,z,a:Math.atan2(u-x,z-v),elevacion:j===1?-.423:-.361,
+ return {id:ids[j],n,x,z,a:Math.atan2(u-x,z-v),elevacion:j===1?-.389:-.317,
   dir:'Calle 105 #50-58 · Villa Santos',radio:131,
   fuente:'https://www.waze.com/es-419/live-map/directions/torres-de-galicia-calle-105-50-58-barranquilla?to=place.w.186908782.1868825677.15608603',
   alcance:'Acceso, celosía y balcones según la galería del conjunto. Distribución y acabado por bloque estimados.'}

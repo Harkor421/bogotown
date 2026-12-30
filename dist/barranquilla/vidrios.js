@@ -52,17 +52,18 @@ export function acabadoLocal(material,soloVidrio=false){
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
   s.uniforms.ocasoNorte=tarde
-  const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying vec2 claseYPatio; varying vec3 tamCara; varying vec3 localNormal;\n#define frenteClase claseYPatio.x\n'
+  const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying vec4 claseYPatio; varying vec3 tamCara; varying vec3 localNormal;\n#define frenteClase claseYPatio.x\n'
   s.vertexShader=`
    #ifdef PLANTA_QV
     attribute vec3 medidasQV;
+    attribute vec2 vueloQV;
     attribute vec3 posicionQV;
    #endif
   `+luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
    vec4 pf=vec4(transformed,1.);
    vec3 nf=normal;
-   frenteClase=1.;
+   frenteClase=1.; claseYPatio.zw=vec2(0.);
    frenteLocal=position; tamCara=vec3(0.); localNormal=normal;
    #ifdef USE_INSTANCING
     pf=instanceMatrix*pf;
@@ -70,6 +71,7 @@ export function acabadoLocal(material,soloVidrio=false){
     vec3 tam=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
     #ifdef PLANTA_QV
      frenteLocal=posicionQV*tam;
+     claseYPatio.zw=vueloQV*vec2(mix(tam.x,tam.z,abs(normal.z)),tam.y);
      tam*=medidasQV;
      vec3 tinta=color.rgb*instanceColor;
     #else
@@ -113,6 +115,14 @@ export function acabadoLocal(material,soloVidrio=false){
    float luzDirectaF=max(0.,dot(pared,qvSol));
    float patioF=claseYPatio.y*solNorte*(1.-.63*luzDirectaF);
    outgoingLight*=vec3(1.)-patioF*vec3(.225,.196,.156);
+   // Ángulo de cielo oculto por el balcón de arriba. La interpolación
+   // continua evita la banda rígida de sombra en las ventanas de dos hojas.
+   float sombraV=0.;
+   #ifdef PLANTA_QV
+    float vueloF=claseYPatio.z;
+    sombraV=vueloF/(vueloF+.173+claseYPatio.w*1.24);
+    outgoingLight*=1.-sombraV*vec3(.46,.414,.345)*(.52+.48*solNorte);
+   #endif
    if(pared.y<-.7)outgoingLight*=vec3(.58,.62,.72);
    if(abs(pared.y)<.3){
     if(frenteClase>.5&&frenteClase<1.5){
@@ -152,6 +162,7 @@ export function acabadoLocal(material,soloVidrio=false){
      float cortina=vivienda*smoothstep(.57,.59,habitacion)*smoothstep(.46,.49,atras.y+.37*habitacion);
      fondo+=vec3(.05,.046,.04)*cortina*(.72+.27*sin(atras.y*124.));
      float factor=clamp(.22+.65*pow(1.-frente,3.)+.044*panel,0.,.86);
+     factor*=1.-.49*sombraV;
      float solV=.16+.84*solNorte;
      vec3 vidrio=mix(outgoingLight*.46,fondo*solV+outgoingLight*.17,queda*.74)
        +reflejado*factor*vec3(.68,.89,1.)*solV;
@@ -224,6 +235,22 @@ export function acabadoLocal(material,soloVidrio=false){
      }
     }
    }
+   #ifdef PORTAL_QV
+    if(localNormal.z>.92){
+     // Los focos de la marquesina bañan la pared y los tiradores. El
+     // diámetro del haz crece con la distancia al borde superior.
+     float nocheP=1.-smoothstep(.08,.78,solNorte);
+     float descenso=max(0.,tamF.y*.5-locF.y);
+     float lucesP=max(1.,floor(tamF.x/1.31+.5));
+     float medioP=tamF.x/lucesP;
+     float ladoP=mod(locF.x+tamF.x*.5,medioP)-medioP*.5;
+     float conoP=ladoP/(.135+.255*descenso);
+     float incideP=exp(-1.43*conoP*conoP)/(1.+.82*descenso*descenso);
+     vec3 lamparaP=vec3(1.,.63,.294)*nocheP;
+     outgoingLight+=lamparaP*(.36*incideP+.13/(1.+descenso))*(diffuseColor.rgb+.077);
+     if(frenteClase==1.)outgoingLight+=lamparaP*.094*incideP;
+    }
+   #endif
    #include <opaque_fragment>
   `)
  }

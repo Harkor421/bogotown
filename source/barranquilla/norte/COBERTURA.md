@@ -6,9 +6,9 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 338 | 491 | 422 |
 | Riomar | 358 | 40 | 318 | 168 |
-| Altos De Riomar | 612 | 116 | 496 | 243 |
+| Altos De Riomar | 612 | 117 | 495 | 243 |
 | Buenavista | 204 | 196 | 8 | 1 |
-| Total | 2003 | 690 | 1313 | 834 |
+| Total | 2003 | 691 | 1312 | 834 |
 
 341 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -20,13 +20,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 27 | 128 | 34 | 14 | 113 | 0 | 22 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 17 | 29 | 36 | 0 | 34 | 0 | 0 |
+| Altos De Riomar | 17 | 29 | 36 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 104 | 6 | 0 | 20 | 61 | 0 |
-| Total | 62 | 270 | 89 | 14 | 167 | 66 | 22 |
+| Total | 62 | 270 | 89 | 14 | 167 | 67 | 22 |
 
-421 huellas tienen alguna referencia visual del sitio o del conjunto, con 314 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 269 huellas con modelo.
+421 huellas tienen alguna referencia visual del sitio o del conjunto, con 314 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 270 huellas con modelo.
 
-636 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+637 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -70,6 +70,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-american-golf | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-arco-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-areia | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-azalea | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | riomar-bambu-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bariloche | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-biffi | 0 | 2 | 0 | 0 | 0 | 0 | 0 |

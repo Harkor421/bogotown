@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-azalea':1,
  'villa-98b-bloques':2,'villa-castilla-cubiertas':9,
  'riomar-canoa':1,'riomar-turkana':1,
  'villa-galicia':3,
