@@ -174,9 +174,23 @@ function piscina(d,b){
 // Fundanat. El acceso se ve alineado con el hueco en la verja.
 // A la izquierda sobresale el ventanal de la habitación situada sobre el garaje.
 function fundanat(d,b,suelo){
- b(.997,2.52,-1.026,9.031,6.96,15.631,blanco)
- b(-4.604,2.439,-.981,2.237,6.797,12.736,cal)
- b(-3.861,4.089,6.625,3.6,3.498,4.799,blanco)
+ // El zaguán atraviesa la planta baja. Suelo y cielorraso cierran el
+ // volumen a ambos lados, sin una caja maciza detrás de la puerta.
+ b(.997,.117,-1.026,9.031,2.154,15.631,blanco)
+ b(.997,4.874,-2.392,9.031,2.252,12.899,blanco)
+ b(1.73,4.874,5.429,7.565,2.252,2.754,blanco)
+ b(-2.099,4.251,5.518,.134,2.517,2.691,blanco)
+ b(-2.109,2.471,-1.026,2.813,2.556,15.631,blanco)
+ b(4.217,2.471,-1.026,2.591,2.556,15.631,blanco)
+ // Hueco de la habitación sobre el garaje. Las dos alas se recortan
+ // hasta el antepecho para que el vidrio tenga vista hacia la calle.
+ b(-4.604,2.439,-1.69,2.237,6.797,11.318,cal)
+ b(-4.602,1.057,4.711,2.241,4.043,1.364,cal)
+ b(-3.861,2.676,6.625,3.6,.676,4.799,blanco)
+ b(-3.861,5.666,6.625,3.6,.344,4.799,blanco)
+ b(-5.566,4.252,6.549,.193,2.526,4.957,blanco)
+ b(-3.775,4.258,4.168,3.774,2.515,.297,blanco)
+ b(-2.11,4.151,7.952,.145,2.695,2.257,blanco)
  b(-3.862,2.383,7.082,3.649,.218,4.046,cal)
  b(-3.946,1.466,6.798,3.451,2.106,.104,0x867e6b)
  b(-5.562,1.361,8.002,.213,2.697,2.109,blanco)
@@ -185,7 +199,14 @@ function fundanat(d,b,suelo){
  b(.111,5.356,7.572,4.344,1.133,2.504,cal)
  b(-1.32,3.164,7.467,1.472,3.732,2.289,blanco)
  // Ventanal corrido de cuatro paños, alféizar escalonado y doble cornisa.
- b(-3.592,4.318,9.032,2.769,1.322,.059,0x455c63)
+ // Se retira la fracción del piso superior dentro del cuarto antes de
+ // modelar las cuatro lunas entre las dos pilastras.
+ b(-5.316,4.256,8.952,.684,2.566,.145,blanco)
+ b(-2.142,4.256,8.952,.172,2.567,.145,blanco)
+ b(-3.592,3.324,8.954,2.802,.682,.146,blanco)
+ b(-3.592,5.253,8.954,2.802,.583,.146,blanco)
+ for(const y of [3.674,4.968])b(-3.592,y,8.982,2.786,.055,.129,0x645c51)
+ if(d.detalle)for(let i=0;i<4;i++)d.cristalClaro(-4.63+i*.69,4.319,9.016,.65,1.247,.025,0x7697a5)
  b(-3.609,3.603,9.114,2.938,.169,.249,moldura)
  b(-3.608,3.497,9.081,2.817,.082,.189,cal)
  for(let j=0;j<=4;j++)b(-4.974+j*.69,4.318,9.093,.045,1.397,.052,blanco)
@@ -195,17 +216,62 @@ function fundanat(d,b,suelo){
   b(x,5.911,z,w-.146,.157,.138,blanco)
  }
  // Paso retranqueado, carpintería y marquesina.
- b(.926,2.454,6.822,2.958,2.473,.162,caoba)
- b(.925,2.438,6.918,2.761,2.129,.098,0x393835)
+ // Hojas correderas, banda vidriada y espacio de paso entre ellas.
+ const tope=0xaf6235,marco=0x8b4725
+ b(-.672,2.431,6.759,.191,2.576,.304,blanco)
+ b(2.646,2.431,6.759,.569,2.576,.304,blanco)
+ for(const h of [1.246,3.58,3.688])b(.921,h,6.871,3.076,.109,.233,marco)
+ b(.921,3.728,6.865,3.145,.061,.279,tope)
+ for(const x of [-.547,.468,1.565,2.344])b(x,2.416,6.881,.08,2.337,.157,marco)
+ b(-.035,2.407,6.857,.937,2.237,.089,0x9e562d)
+ for(const y of [1.403,2.363,3.445])b(-.037,y,6.926,.911,.081,.064,tope)
+ for(const x of [-.451,.363])b(x,2.414,6.931,.059,2.098,.076,0x874527)
+ if(d.detalle){
+  // Dos grupos de listones a 45 grados. Cada extremo termina
+  // dentro del marco, incluidos los que llegan hasta una esquina.
+  for(const signo of [-1,1])for(let i=0;i<26;i++){
+   const t=.031+i*.063,a=Math.max(0,t-.909),u=Math.min(.779,t)
+   d.viga(-.424+a,2.367+signo*(.06+t-a),6.948,
+    -.424+u,2.367+signo*(.06+t-u),6.948,.024,i%3?0xc28151:0xbb7443)
+  }
+  d.cristalClaro(1.951,2.41,6.861,.692,2.179,.044,0x687179)
+  d.esfera(.412,2.37,6.995,.042,.053,.026,0xe0b85e)
+  b(.411,2.179,7.021,.027,.308,.04,0xd8a84d)
+  for(const y of [2.011,2.338])b(.41,y,6.982,.054,.057,.122,0xb88e48)
+ }
+ for(const s of [-1,1]){
+  for(const k of [-1,1]){
+   d.viga(1.956,2.356+s*.409,6.923,1.956+k*.357,2.356,6.923,.075,tope)
+   d.viga(1.956+k*.114,2.356+s*.438,6.922,1.956+k*.347,2.356+s*.193,6.922,.046,marco)
+   b(1.956+k*.114,2.356+s*.771,6.924,.052,.697,.062,marco)
+  }
+ }
+ // El piso se prolonga hasta la puerta interior visible detrás.
+ b(1.114,1.212,-.974,3.622,.034,15.681,0xe0d4bc)
+ b(.97,3.531,-8.739,3.947,.479,.201,cal)
+ b(.979,1.825,-8.766,3.514,1.21,.133,cal)
+ for(const x of [-.657,-.286,.128,.535,.978,1.432,1.856,2.258,2.726]){
+  b(x,2.353,-8.631,.071,2.281,.114,caoba)
+ }
+ b(.973,2.553,-8.788,3.512,1.764,.076,0x9ca69c)
+ for(const h of [1.278,2.718,3.179,3.461])b(1.054,h,-8.587,3.592,.073,.13,caoba)
+ for(const x of [-.331,2.627])b(x,2.467,-5.876,.31,2.563,.262,0x655149)
+ for(const z of [4.171,-1.033,-5.419])d.esfera(1.06,3.68,z,.119,.059,.124,0xffeed4)
+ if(d.detalle){
+  for(const z of [4.41,1.67,-1.071,-3.874,-6.587]){
+   b(1.11,1.235,z,3.579,.009,.013,0xc9bcad)
+   for(const x of [-.686,2.909]){
+    b(x,2.395,z,.031,2.379,1.161,caoba)
+    b(x===-.686?-.657:2.884,2.398,z,.021,2.211,1.022,0x9c6740)
+   }
+  }
+  for(const x of [.181,1.104,2.037])b(x,1.236,-.973,.012,.009,15.621,0xc9bcad)
+ }
  b(.89,3.795,7.938,3.045,.257,2.431,moldura)
  for(const x of [-.494,2.335])b(x,2.398,8.786,.192,2.608,.363,blanco)
- for(let j=0;j<=6;j++)b(-.466+j*.452,2.417,6.986,.082,2.26,.079,caoba)
+ cuarto(d,b)
  for(let j=0;j<4;j++)b(.917,.977-j*.142,8.125+j*.342,2.804,.654,2.629,0xd4c7b1)
  if(d.detalle){
-  for(const s of [-1,1]){
-   const x=.907+s*.61
-   for(const t of [-1,1])d.viga(x,2.563+t*.667,7.052,x+s*.483,2.567,7.052,.031,caoba)
-  }
   for(let i=0;i<11;i++)b(-3.963,.749+i*.133,6.872,3.104,.049,.058,0xa59c87)
  }
  // Seguir el terreno del antejardín hasta el andén.
@@ -266,6 +332,58 @@ function patio(d,b){
  }
 }
 
+
+// Cuarto de dos camas sobre el garaje. Se puede mirar desde él hacia
+// el antejardín y en sentido inverso a través de las cuatro lunas.
+function cuarto(d,b){
+ const lino=0xf5f3ed,granate=0x971d28,base=0x241e1b
+ b(-3.78,3.029,6.648,3.386,.055,4.637,0xdcd1be)
+ for(const x of [-4.817,-3.855,-2.899])b(x,3.059,6.658,.009,.006,4.566,0xaea392)
+ for(let j=0;j<5;j++)b(-3.767,3.06,4.659+.946*j,3.367,.004,.008,0xaca496)
+ for(const x of [-4.838,-2.799]){
+  b(x,3.245,7.723,1.024,.256,2.078,base)
+  b(x,3.457,7.722,1.063,.209,2.104,lino)
+  b(x,3.49,7.114,1.086,.235,.893,blanco)
+  b(x,3.603,8.46,.895,.09,.479,lino)
+  d.esfera(x,3.673,8.432,.392,.096,.241,granate)
+  if(!d.detalle)continue
+  for(const j of [-1,1]){
+   b(x+j*.529,3.449,7.212,.031,.322,1.072,lino)
+   for(const k of [-1,1])b(x+j*.459,3.108,7.734+k*.927,.069,.12,.073,base)
+  }
+  for(let j=0;j<5;j++){
+   const u=x-.426+j*.216
+   b(u,3.558,7.54,.177,.019,1.368,0xe8e6df)
+   d.viga(u,3.579,7.58,u+.063,3.589,6.945,.011,0xeae9e1)
+  }
+ }
+ b(-2.246,5.171,7.688,.201,.389,1.103,0xe0dfd8)
+ b(-2.352,5.053,7.681,.034,.049,.967,0x525153)
+ b(-3.753,5.455,6.398,.34,.042,.34,0xe3ded0)
+ d.esfera(-3.745,5.418,6.394,.128,.048,.128,0xffefd9)
+ b(-5.411,4.041,5.375,.111,1.979,.949,0x603923)
+ b(-5.349,4.047,5.375,.043,1.901,.879,0x975629)
+ d.esfera(-5.302,4.022,5.006,.036,.043,.038,0xc1964f)
+ b(-2.185,4.637,5.74,.093,.602,.942,0x26282b)
+ b(-2.242,4.646,5.74,.046,.521,.881,0x212227)
+ d.viga(-5.118,5.114,8.804,-2.218,5.114,8.804,.026,0x494343)
+ for(const x of [-4.873,-3.844,-2.424])b(x,5.101,8.836,.039,.096,.224,0x494343)
+}
+
+const ejeF=[-3387.1,-967.9,atan2(-2.8,10.9)]
+const vistasFundanat=[
+ ['reja','Reja y jardín',1.118,2.471,33.61,.717,8.65,-.055,37.4],
+ ['umbral','Puerta tallada',.77251,2.62771,8.83932,.76441,5.83933,-.03749,55.77357],
+ ['rombos','Rombos de la hoja derecha',1.189,2.435,7.989,1.722,6.906,.016,63.2],
+ ['pasillo','Paso desde la entrada',1.074,2.629,6.354,.796,-8.44,.087,53],
+ ['jardin','Desde las columnas del patio',.696,1.518,-9.024,-.549,-13.459,.068,62],
+ ['ventanal','Ventanal sobre el garaje',-4.36113,4.36128,5.33576,-3.37894,8.17042,.1606,53.45152],
+ ['camas','Vista desde la puerta',-3.261,4.439,4.737,-3.902,7.328,.364,58.4]
+].map(([vista,nombre,u,h,v,a,b,inclinacion,campo])=>{
+ const [x,z]=mundo(ejeF,u,v),[X,Z]=mundo(ejeF,a,b)
+ return {vista,nombre,origen:ejeF.slice(0,2),ojo:[x,h,z],rumbo:atan2(X-x,z-Z),inclinacion,campo}
+})
+
 export const villaPlacas=[
  {...vista('apartaestudios','Villa Santos Apartaestudios','Calle 96A #50-27',
    'https://villasantosapartaestudios.com/',
@@ -273,8 +391,8 @@ export const villaPlacas=[
    [-3082.4,-1078.2,atan2(10.8,4.8)],9.36,14.73,1.423,26.28,-.574,6.2,-.073,apartaestudios),
    perspectivas:vistasAlojamiento,
    pisosJuego:3},
- vista('fundanat','Albergue Fundanat','Carrera 49C #98-86',
+ {...vista('fundanat','Albergue Fundanat','Carrera 49C #98-86',
   'https://www.atrapalo.com.ar/hoteles/3348864-0_albergue-fundanat',
   'Acceso y patio · altura, linderos y posición del patio estimados',
-  [-3387.1,-967.9,atan2(-2.8,10.9)],6,13.89,1.118,34.376,.731,8.6,-.019,fundanat)
+  ejeF,6,13.89,1.118,34.376,.731,8.6,-.019,fundanat),perspectivas:vistasFundanat}
 ]

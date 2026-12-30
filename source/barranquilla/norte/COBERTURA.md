@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 507 | 322 | 276 |
+| Villa Santos | 829 | 535 | 294 | 255 |
 | Riomar | 358 | 148 | 210 | 87 |
 | Altos De Riomar | 612 | 197 | 415 | 192 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1056 | 947 | 555 |
+| Total | 2003 | 1084 | 919 | 534 |
 
-250 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+238 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 53 | 149 | 138 | 3 | 14 | 72 | 0 | 78 |
+| Villa Santos | 53 | 149 | 138 | 3 | 14 | 72 | 0 | 106 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 30 |
 | Altos De Riomar | 24 | 31 | 56 | 7 | 0 | 39 | 0 | 40 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 105 | 375 | 282 | 11 | 14 | 111 | 5 | 153 |
+| Total | 105 | 375 | 282 | 11 | 14 | 111 | 5 | 181 |
 
-773 huellas tienen alguna referencia visual del sitio o del conjunto, con 631 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 283 huellas con modelo.
+773 huellas tienen alguna referencia visual del sitio o del conjunto, con 635 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 311 huellas con modelo.
 
 [Revisar 1898 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1015 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1043 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -328,12 +328,19 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-100-vecina | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-101-49c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-101-50-16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-101-giro-49d | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-101-pareada | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-101-patio | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-101-retiro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-101b-balcon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-101c-49e | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-101c-arena | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-101c-tres | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-102-49c-25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-102-baja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-102-buhardillas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-102-esquina-49d | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-102-intermedia | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-102-junto-soho | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-102-logia | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-102-palmas | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -357,24 +364,45 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-107-49e | 0 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
 | villa-48-balaustres | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-100-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-101-64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-101-giro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-101-larga | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-148 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-99-interior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-altafulla | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-angosto | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-cercha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-cinco | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-crema | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-49c-cruce-101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-curva | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-frente-14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-frente-86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-losa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49c-lote-24535 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-rasante | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-reja | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-retranqueo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49d-101-87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-102-15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-85 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-celosia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49d-contigua | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-entrantes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-escalon | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-fondo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-gemela | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-hastial | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-patio | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49d-patio-u | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-retranqueo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-tejas | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49d-teresita | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-teresita-fondo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-teresita-lado | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-vertientes | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49e-101c-20 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49e-32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

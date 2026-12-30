@@ -31,3 +31,12 @@ Se mantienen los 6 m provisionales de la construcción del juego. Las imágenes 
 ## Comprobaciones
 
 Las dos vistas de inicio quedan fuera de las huellas y de los bloqueos peatonales. Cada centro corresponde a una sola huella. Los dos modelos pasan la comprobación de matrices finitas, intersección de la vista con el frente y presupuesto de instancias del taller urbano. La vista aérea permite revisar el patio y la terraza. La geometría de detalle no cambia las colisiones de la ciudad.
+
+### Vista de la calle y huecos abiertos
+
+La [galería de Hotel Salud Fundanat](https://www.planetacolombia.com/hotel-salud-fundanat-F120DC40118D746) aporta la dirección y tres fotos de 2021. La [vista desde la 49C](https://lh5.googleusercontent.com/p/AF1QipNgwqk4QUVBgPcgpEhDHQ-lF8e6Gh_rwK2h2al-=w640-k-no) permite reconocer el frente y el reparto de las ventanas. Se conservan los seis metros de la versión anterior.
+
+- [Entrada de madera](https://i.planetacolombia.com/images/2021/0420/1257362-hotel-salud-fundanat-20210420185209220.jpg). Se abrió un corredor entre los cuerpos de la planta baja. El marco tiene una hoja de listones diagonales, tirador y paños con rombos. Los vanos del fondo se ven desde la [cámara del umbral](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=umbral). Paso, alto y profundidad estimados. La colisión peatonal sigue el perímetro del mapa.
+- [Dormitorio con puerta de madera](https://i.planetacolombia.com/images/2021/0420/1257362-hotel-salud-fundanat-20210420185330622.jpg) y [ventana de cuatro paños](https://i.planetacolombia.com/images/2021/0420/1257362-hotel-salud-fundanat-20210420185350876.jpg). El [cuarto sobre el garaje](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=ventanal) incorpora dos camas, ropa blanca, cojines rojos, losas y aire acondicionado. Las dos imágenes podrían corresponder a cuartos distintos. La posición es una hipótesis por la ventana. La casa baja y la torre del otro lado del vidrio no se han identificado con certeza. No se han cambiado de sitio para que coincidan con la vista.
+
+Se proyectaron siete puntos del marco y la marquetería y nueve de la habitación sobre las fotos de 500 × 375. Las distancias RMS son de 11,99 y 18,36 píxeles, respectivamente. En la habitación los desacuerdos mayores son la esquina superior de la ventana y el cojín de la derecha. El eje de la primera cámara recorre más de 16 m hasta la carpintería del fondo. En la segunda el rayo central atraviesa el cristal. Las medidas se refieren al modelo.

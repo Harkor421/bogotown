@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-49c-101-64':1,'villa-49d-101-87':1,'villa-102-49c-25':1,'villa-49c-cruce-101':1,'villa-49c-lote-24535':1,'villa-49c-frente-14':1,'villa-49c-angosto':1,'villa-49c-curva':1,'villa-49c-frente-86':1,'villa-49c-rasante':1,'villa-49c-altafulla':1,'villa-102-intermedia':1,'villa-49d-102-15':1,'villa-102-esquina-49d':1,'villa-49d-entrantes':1,'villa-49d-escalon':1,'villa-49d-contigua':1,'villa-49d-retranqueo':1,'villa-49d-patio-u':1,'villa-49c-101-giro':1,'villa-49c-101-larga':1,'villa-101-giro-49d':1,'villa-101-pareada':1,'villa-101-patio':1,'villa-101-retiro':1,'villa-49d-teresita':1,'villa-49d-teresita-fondo':1,'villa-49d-teresita-lado':1,
  'riomar-arcos-56':1,'riomar-lateral-56':1,'riomar-tejas-56':1,
  'villa-102-buhardillas':1,'villa-102-palmas':1,'villa-nenane-49c':1,'villa-49c-104':1,'villa-49c-36':1,'villa-49c-60':1,
  'villa-gaviotas-49c':1,'villa-49c-148':1,'villa-49c-99-interior':1,'villa-interior-96a':1,
@@ -2015,4 +2016,42 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Calle 102 y carrera 49C · fotos opuestas, espejo y aula')
+}
+
+// La hoja se abre hacia un corredor. El vano alto permite ver la calle.
+{
+ const q=red.norte.get('villa-fundanat')
+ const d=tallerUrbano(-14,-4,true)
+ q.dibujar(d)
+ const g=d.terminar()
+ g.updateMatrixWorld(true)
+ const puerta=[[-0.547,3.58,6.948,0,28],[0.468,3.58,6.948,192,34],[1.565,3.58,6.948,397,35],[0.468,2.35,6.948,191,235],[1.955,2.356,6.924,476,255],[1.56,2.356,6.924,399,236],[1.951,2.771,6.924,477,183]]
+ const ventana=[[-2.214,3.674,9.031,190,184],[-2.214,4.966,9.031,185,37],[-2.899,3.674,9.031,239,189],[-3.591,3.674,9.031,293,197],[-4.291,3.674,9.031,368,204],[-4.973,3.674,9.031,451,218],[-2.799,3.673,8.43,191,206],[-4.838,3.673,8.43,427,249],[-3.325,3.457,6.67,133,315]]
+ const a=Math.atan2(-2.8,10.9),C=Math.cos(a),S=Math.sin(a)
+ for(const t of q.perspectivas){
+  const cam=new T.PerspectiveCamera(t.campo,4/3,.031,100)
+  const [x,y,z]=t.ojo,h=cota(...t.origen)
+  cam.position.set(x,h+y,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld()
+  const r=new T.Raycaster()
+  r.setFromCamera({x:0,y:0},cam)
+  const hits=r.intersectObject(g,true)
+  if(t.vista==='ventanal'){
+   assert.ok(hits[0]?.object.material.transparent)
+   assert.ok(!hits.some(o=>!o.object.material.transparent&&o.distance<4.5))
+  }else assert.ok(hits[0]?.distance>1,'Fundanat · '+t.vista)
+  const vano=t.vista==='umbral'
+  if(!vano&&t.vista!=='ventanal')continue
+  const puntos=vano?puerta:ventana
+  let error=0
+  for(const [u,m,v,i,j] of puntos){
+   const p=new T.Vector3(-3387.1+C*u+S*v,h+m,-967.9-S*u+C*v).project(cam)
+   error+=((p.x+1)*250-i)**2+((1-p.y)*187.5-j)**2
+  }
+  const rms=Math.sqrt(error/puntos.length)
+  assert.ok(rms<(vano?12.15:18.6),t.vista+' · '+rms)
+  if(vano)assert.ok(hits[0].distance>16)
+ }
+ console.log('Fundanat · puerta atravesada y ventanal, dieciséis puntos de referencia')
 }
