@@ -1,5 +1,5 @@
 import {indiciosNorte} from './indiciosNorte.js'
-import {evidencia,etiquetaFoto,admite,accesoInventario,csvInventario} from './evidenciaNorte.js'
+import {evidencia,etiquetaFoto,admite,accesoInventario,otrasVistas,csvInventario} from './evidenciaNorte.js'
 import {vanosInventario} from './vanosInventario.js'
 import {vistasPatio} from './vistasPatio.js'
 // Solo se carga en el visor. El juego mantiene su propio presupuesto de memoria.
@@ -128,11 +128,13 @@ async function iniciar(){
    $('jugar').href=url+encodeURIComponent(accesoInventario(q))
    $('jugar').textContent=q.destino?.plantasFijas?'Ver hilera':q.patio?'Ver vivienda':'Jugar aquí'
    const casas=q.destino?.porBloque?.[q.id.split('_')[2]]||[]
-   $('casas').hidden=!casas.length
-   $('casas').replaceChildren(...casas.map(([n,id])=>{
+   const otras=otrasVistas(q)
+   $('casas').hidden=!casas.length&&!otras.length
+   const enlaces=casas.map(([n,id])=>[id,'Casa '+n]).concat(otras)
+   $('casas').replaceChildren(...enlaces.map(([id,titulo])=>{
     const enlace=document.createElement('a')
     enlace.href=url+encodeURIComponent(id)
-    enlace.textContent='Casa '+n
+    enlace.textContent=titulo
     return enlace
    }))
    $('conjunto').hidden=!q.patio

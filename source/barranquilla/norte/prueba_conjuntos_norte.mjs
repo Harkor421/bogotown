@@ -341,3 +341,30 @@ for(const [i,r,a,b] of [[96958,-642094108,14534,14535],[96953,-642094092,14533,1
   assert.ok(!red.solidosNorte(via.x,via.z,via.s.an/2,0))
  }
 }
+
+import {accesoInventario,otrasVistas} from '../../../dist/barranquilla/evidenciaNorte.js'
+for(const [id,destino] of red.norte){
+ const entrada={modelo:id,destino,id:'osm_-15004_751540779'}
+ const enlaces=otrasVistas(entrada)
+ assert.equal(new Set(enlaces.map(([k])=>k)).size,enlaces.length)
+ for(const [otro,etiqueta] of enlaces)assert.ok(otro!==id&&red.norte.has(otro)&&etiqueta,id+' → '+otro)
+}
+{
+ const destino=red.norte.get('villa-sunset-100')
+ const primera={id:'osm_-15004_751540779',modelo:destino.id,destino}
+ const segunda={...primera,id:'osm_-15004_751540778'}
+ assert.equal(accesoInventario(primera),destino.id)
+ assert.equal(accesoInventario(segunda),'villa-sunset-48')
+ assert.equal(otrasVistas(segunda)[0][0],destino.id)
+ const {x,z,a,elevacion}=red.norte.get(accesoInventario(segunda))
+ assert.equal(red.cerca(x,z,1,6)?.s.nombre,'Carrera 48')
+ assert.ok(!red.sectores.bloqueo(x,z,.8,0,'pie'))
+ const r=new T.Raycaster(new T.Vector3(x,cota(x,z)+1.65,z),new T.Vector3(Math.sin(a),Math.tan(-elevacion),-Math.cos(a)).normalize(),.05,80)
+ const v=tallerUrbano(-15,-4,true)
+ destino.dibujar(v)
+ const grupo=v.terminar()
+ grupo.updateMatrixWorld(true)
+ const hit=r.intersectObject(grupo,true)[0]
+ assert.ok(hit&&hit.distance>12&&hit.distance<36,'Segunda torre de Sunset · '+hit?.distance)
+ assert.ok(Math.hypot(hit.point.x+3610.8,hit.point.z+978.8)<16,'El rayo no toca la segunda torre')
+}

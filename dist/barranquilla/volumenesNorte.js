@@ -80,7 +80,7 @@ export const volumenesNorte={
  'buena-allegro':[[58.47,0xb3674f],[58.47,0xb3674f]],
  'buena-murano':[[53.17,0xcfb696],[53.17,0xcfb696]],
  'buena-brizzo':[[50.17,0xa8a6a0],[50.17,0xa8a6a0],[50.17,0xa8a6a0]],
- 'buena-alameda':[[25.14,0xe8d29e]],
+ 'buena-alameda':[[25.14,0xece9e0]],
  'buena-toledo':[[52.62,0xd8c7b3],[52.62,0xd8c7b3]],
  'riomar-duville':[[54.1,0xe6d6bd],[54.1,0xe6d6bd],[54.1,0xe6d6bd]],
  'riomar-vivace':[[54.1,0xe6d6bd],[54.1,0xe6d6bd]],

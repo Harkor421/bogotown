@@ -498,30 +498,97 @@ const brizzo=visita('brizzo','Brizo','Calle 99 #58-46',677562758,pBri,[5,24,0,-5
  [[-2699.7,-1921.2,2.7],[-2650.8,-1950.5,2.84],[-2732.7,-1936.8,2.7]],briTorres,briAcceso,
  [rect(pBri,0,-6.97,23.76,4.14)])
 
-// Alameda conserva la altura OSM del bloque de ocho niveles y sus
-// viviendas adosadas vecinas. El último tramo retrocede 5,9 metros.
+// La rampa del patio termina en la esquina que deja libre la torre.
+// La foto enseña el cerramiento lateral y el pasillo hasta el núcleo
+// ciego. Se conservan las ocho plantas del modelo y el contorno OSM.
 function alaTorres(d,t){
  const {b,ventana,terraza,remate,alta}=obra(d,t)
- for(const [x,w,f,n] of [[-7.65,88.63,8.08,4],[44.37,15.35,2.22,1]]){
-  b(x,11.6,(f-8)/2,w,27.09,f+8,0xe8d29e)
-  for(let j=0;j<n;j++){
-   const m=x+w*((j+.5)/n-.5),k=w/n
-   for(const s of lados){
-    b(m+k*.41*s,12.49,f+.17,k*.18,25.16,.64,0xe5c485)
-    for(let i=0;i<8;i++){
-     const y=.57+3.06*i
-     ventana(m+k*.41*s,y+1.43,f+.52,k*.114,1.58,tono(i,j+s),i<5)
-    }
-   }
+ const blanco=0xf2efe8,marfil=0xe5d3a1,sombra=0x938e80,humo=0x537775
+ const principal=0xece9e0
+ b(-7.65,11.6,.04,88.63,27.08,16.08,principal)
+ remate(25.16,88.63,16.08,estuco,-7.65,.04)
+ // El cuerpo bajo la galería queda 1,44 m por detrás de la baranda.
+ b(44.37,11.6,-3.613,15.35,27.08,8.774,0xd0c4ad)
+ b(38.904,11.6,1.414,4.521,27.08,1.703,marfil)
+ b(50.167,11.6,1.573,3.787,27.08,2.043,principal)
+ remate(25.16,15.35,10.22,estuco,44.37,-2.89)
+ // Paños de las habitaciones que dan al bulevar y al patio.
+ for(let j=0;j<4;j++){
+  const k=22.1575,m=-51.965+k*(j+.5)
+  for(const s of lados){
+   const u=m+k*.41*s
+   b(u,12.476,8.197,k*.18,25.17,.638,blanco)
    for(let i=0;i<8;i++){
     const y=.57+3.06*i
-    ventana(m,y+1.22,f,k*.61,2.38,tono(i,j))
-    terraza(m,y,f,k*.62,1.38,cal,0x849893)
-    ventana(m,y+1.46,-8,k*.78,1.75,tono(i+2,j))
-    if(alta)b(m,y+1.33,f+.14,.21,2.6,.24,cal)
+    ventana(u,y+1.43,8.539,3.182,1.913,i%3?humo:0x689097)
+    if(alta){
+     d.perfiles(u,y+1.43,8.633,3.193,1.921,.057,5,false,blanco)
+     b(u,y+.842,8.637,3.225,.045,.068,blanco)
+     b(u,y+2.437,8.544,3.301,.07,.276,0xcac4bb)
+    }
    }
   }
-  remate(25.16,w,f+8,estuco,x,(f-8)/2)
+  for(let i=0;i<8;i++){
+   const y=.57+3.06*i
+   ventana(m,y+1.22,8.08,k*.61,2.38,tono(i,j))
+   terraza(m,y,8.08,k*.62,1.38,cal,0x789599)
+   // Antepecho blanco y pasamanos sobre el vidrio del balcón.
+   b(m,y+.266,9.357,k*.62,.426,.204,blanco)
+   ventana(m,y+1.46,-8,k*.78,1.75,tono(i+2,j))
+   if(alta){
+    b(m,y+1.33,8.227,.21,2.6,.24,cal)
+    for(const s of lados){
+     b(m+s*3.128,y+1.258,8.217,1.417,2.562,.296,blanco)
+     d.perfiles(m+s*4.883,y+1.284,8.197,3.194,2.358,.044,3,false,blanco)
+    }
+   }
+  }
+ }
+ // Aberturas de esquina, canto de concreto, corredor con tres tubos,
+ // puertas de servicio y máquinas de aire a distintas alturas.
+ for(let j=0;j<8;j++){
+  const y=-.104+j*3.113
+  b(36.857,y+1.541,5.908,.327,3.147,4.442,blanco)
+  b(37.171,y+1.566,4.604,.368,3.119,1.361,blanco)
+  b(37.492,y+1.521,3.017,1.171,3.116,1.429,marfil)
+  b(36.951,y+1.671,7.441,.266,1.922,1.293,j===0?0x5e898a:0x405d5e)
+  b(37.016,y+.672,7.396,.367,.252,1.497,blanco)
+  b(37.008,y+2.672,7.411,.348,.148,1.458,blanco)
+  b(37.093,y+1.645,8.042,.063,1.982,.067,blanco)
+  b(40.567,y+1.55,2.298,1.097,3.117,.244,blanco)
+  if(!j)continue
+  d.planta('alameda-servicio-'+j%2,44.718,y,1.637,0,1,c=>{
+   c(0,.014,0,7.237,.226,1.953,blanco)
+   c(-.258,1.313,-.809,2.329,1.734,.12,j%2?humo:0x759699)
+   c(-2.647,1.138,-.797,1.063,2.193,.149,0x635f58)
+   c(2.418,1.175,-.794,1.144,2.147,.138,0x81776b)
+   for(const h of [.401,.734,1.069])c(0,h,.908,7.178,.056,.062,blanco)
+   for(let k=-2;k<=2;k++)c(k*1.657,.561,.914,.052,1.093,.058,blanco)
+   if(!alta)return
+   for(let k=-1;k<=1;k++)c(-.258+k*1.163,1.298,-.719,.063,1.788,.059,blanco)
+   c(-.258,1.454,-.702,2.363,.057,.074,blanco)
+   for(const s of lados){
+    const u=s<0?-1.994:1.518,v=j%2&&s<0?1.934:.592
+    c(u,v,-.482,.841,.578,.575,0xe0ddd4)
+    c(u-.11,v,-.186,.474,.459,.038,0x52605e)
+    for(let l=-2;l<=2;l++)c(u-.11,v+l*.08,-.159,.493,.025,.029,0xadb4ad)
+    c(u+.337,v,-.152,.089,.257,.033,sombra)
+   }
+  })
+ }
+ // Registros blancos de planta baja, al lado de la zona de juegos.
+ for(let i=0;i<5;i++){
+  const x=41.991+i*1.376
+  b(x,1.094,.93,1.338,2.514,.263,blanco)
+  if(alta)d.perfiles(x,1.178,1.083,1.133,2.112,.079,8,true,0xb5b2a9)
+ }
+ // Testero blanco con juntas horizontales y dos registros laterales.
+ if(alta){
+  for(let j=0;j<36;j++)b(50.158,.382+j*.681,2.603,3.752,.013,.03,0xbebdb5)
+  for(let j=0;j<8;j++){
+   b(38.974,1.821+j*3.113,2.273,1.979,.028,.028,0xd6c392)
+   for(const x of [48.25,48.62])b(x,1.946+j*3.113,1.365,.104,.31,.417,gris)
+  }
  }
 }
 // El monolito y la reja están a la izquierda del pabellón de recepción.
@@ -573,6 +640,8 @@ const alameda=visita('alameda','Alameda Campestre','Carrera 64 #98-90',677562759
  [[-2550.2,-2162.6,.759]],alaTorres,alaAcceso,
  [rect(ejeAlameda,-6.61,-.511,4.166,.595),rect(ejeAlameda,5.994,-.405,6.472,.29)])
 
+
+alameda.alcance='Costado de la rampa según foto · repetición de vanos y cara al bulevar estimadas'
 
 // El número de la fachada de Toledo identifica la carrera 58. Se recorta
 // el muro aquí en vez de usar la llegada automática por la calle 99.

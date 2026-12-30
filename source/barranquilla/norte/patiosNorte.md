@@ -14,7 +14,9 @@ El destino `buena-santillana` reemplaza únicamente las [plantas 682947251](http
 
 Se conservan los dos pabellones del mapa y la pieza catastral 32378 de dos pisos. El plano comercial muestra una cancha cerca de esta última, pero no hay una fotografía actual que permita sustituir el edificio por una cancha. El modelo omite los interiores.
 
-## Villa Santos · Calle 107 #49E-60
+## Villa Santos · Conjunto Residencial Palmera Real, calle 107 #49E-60
+
+La [referencia a Palmera Real en la página 4](https://portalhistorico.ramajudicial.gov.co/documents/39413595/70924130/08001310300320080004601.pdf/8e927cea-0010-4b39-be24-5462d279af89#page=4) identifica el conjunto por su nombre y la placa de la calle 107. Se usa para la ubicación, sin deducir la fachada a partir del documento.
 
 El [contorno 1244655637](https://www.openstreetmap.org/way/1244655637) figura bajo el nombre de Palma Real en [Mapcarta](https://mapcarta.com/es/W1244655637). Dos fichas catastrales permiten separar los predios.
 

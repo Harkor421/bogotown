@@ -247,6 +247,7 @@ function planta(u,v,w,l){
 }
 const [x,z]=punto(9.517,28.214),[u,v]=punto(14.604,12.834)
 export const villa48Norte=[{
+ vistasPorHuella:{751540778:'villa-sunset-48'},
  id:'villa-sunset-100',n:'Sunset 100',dir:'Calle 100 #48-34',
  fuente:'https://www.360agenciainmobiliaria.com/propiedad/venta-apartamento-sunset-100-barranquilla--313',
  alcance:'Dos torres, vestíbulo y terraza con piscinas · alturas visibles y caras traseras estimadas',
@@ -256,4 +257,13 @@ export const villa48Norte=[{
   planta(30.221,-24.755,21.513,23.864),planta(48.49,-11.426,.183,49.84)
  ],
  desnivel:[0,3.16],alturaJuego:azotea,pisosJuego:16,dibujar:sunset100
+}]
+
+// El portón de la 100 no permite apreciar la torre del fondo.
+// La segunda vista se coloca al otro lado de la 48 frente a esa torre.
+const [xr,zr]=punto(57.238,-12.91),[ur,vr]=punto(30.25,-24.89)
+export const vistasSunset=[{
+ id:'villa-sunset-48',n:'Sunset 100 · Torre de la 48',dir:'Carrera 48 con calle 100',
+ x:xr,z:zr,a:atan2(ur-xr,zr-vr),elevacion:-.49,
+ fuente:villa48Norte[0].fuente,alcance:'Costado de la segunda torre, visto desde la carrera 48 · altura y ventanas estimadas'
 }]

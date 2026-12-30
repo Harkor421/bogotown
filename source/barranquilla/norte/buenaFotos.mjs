@@ -162,3 +162,20 @@ console.log({total,medio,rotulos})
 assert.equal(rotulos,17)
 assert.deepEqual(errores,[])
 assert.ok(total<23500&&medio<13200)
+
+// La rampa se ve en el mismo encuadre que el vacío entre las dos alas.
+// Los rayos inferiores no deben encontrar muros ni barandas delante de la puerta.
+{
+ const q=red.norte.get('buena-alameda-rampa')
+ const {x,z,a}=q
+ assert.ok(!red.sectores.bloqueo(x,z,.71,0,'pie'))
+ const ojo=new T.Vector3(x,cota(x,z)+1.65,z)
+ const tiempos=[]
+ for(const t of [0,.091,.41,.853]){
+  const r=new T.Raycaster(ojo,new T.Vector3(sin(a),t,-cos(a)).normalize(),.06,46)
+  const hit=primeraSuperficie(r,42)
+  assert.ok(hit&&hit.distance>8,'Rampa con obstrucción '+t+' · '+hit?.distance+' '+hit?.object.name)
+  tiempos.push(hit.distance.toFixed(2))
+ }
+ console.log('Distancias al costado de Alameda desde la rampa',tiempos)
+}

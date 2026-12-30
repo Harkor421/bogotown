@@ -296,10 +296,10 @@ function reja107(d){
  })
 }
 export const patiosNorte=[{
- id:'villa-107-49e',n:'Calle 107 #49E-60',dir:'Calle 107 #49E-60',
+ id:'villa-107-49e',n:'Conjunto Residencial Palmera Real',dir:'Calle 107 #49E-60',
  x:-4060.15,z:-1471.9,a:2.707,elevacion:-.209,radio:144,
  residenciaPropia:1244655637,alcance:'Referencia del sector',
- fuente:'https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191775626',
+ fuente:'https://portalhistorico.ramajudicial.gov.co/documents/39413595/70924130/08001310300320080004601.pdf/8e927cea-0010-4b39-be24-5462d279af89#page=4',
  ocultar:calle107.map(([x,z])=>[x,z]),
  dibujar(d){
   for(const p of calle107)apartamentos(d,p)

@@ -28,3 +28,5 @@ Las 14 casas de la fila cercana, huellas 751540762 a 751540775, quedan pendiente
 ### Rendimiento y diferencias de cota
 
 Las dos torres comparten los once pisos de cada fachada en tres variantes de vidrio. Cada instancia conserva las medidas locales de los vanos para iluminación y reflejos. El conjunto usa 490 instancias intermedias y 726 cercanas, incluidas las dos torres y las áreas comunes. El desnivel de 3,16 m se mide entre las dos plantas sobre la malla de terreno. La altura de la silueta se descuenta solo en la segunda. El desfase observado en terreno y la diferencia entre las dos cubiertas se comprueban por separado.
+
+La selección de la huella 751540778 abre el destino `villa-sunset-48`. El acceso principal sigue disponible desde ambas fichas. La segunda cámara se ubica en la acera opuesta frente a la torre del fondo. El cerramiento de la plataforma y el cuerpo de la segunda torre tienen colisiones independientes.

@@ -283,9 +283,13 @@ function parqueAlameda(d){
   d.adoquin(-24.65,6.211+i*.607,3.167,.604,0xc7734d,y+.012)
  }
  for(const x of [-25.27,-24.093])d.tronco(x,1.726,12.273,.213,.21,.081,0x645a4e)
- b(-24.888,3.016,5.988,1.688,1.756,.161,0x383e40)
- b(-24.888,3.029,6.117,1.468,1.626,.123,0x242c2f)
- b(-24.837,3.981,6.891,2.618,.102,2.078,cal)
+ b(-24.888,3.287,5.812,1.981,2.32,.71,0x383e40)
+ b(-24.888,3.253,6.178,1.672,2.119,.123,0x242c2f)
+ b(-24.837,4.499,6.649,2.618,.102,2.524,cal)
+ if(d.detalle){
+  for(let i=0;i<12;i++)b(-26.057+i*.224,4.415,6.669,.047,.082,2.389,0xb1ada1)
+  for(const s of pares)d.viga(-24.837+1.106*s,4.09,5.963,-24.837+1.106*s,4.36,7.409,.066,cal)
+ }
  for(let i=0;i<4;i++){
   const x=-26.192,z=8.479+i*1.755
   b(x,2.142-i*.092,z,.472,.416,1.707,cal)
@@ -332,6 +336,8 @@ function parqueAlameda(d){
 }
 const [xa,za]=haciaPiscina(-11.737,8.382)
 const [xb,zb]=haciaPiscina(15.937,4.732)
+const [xr,zr]=haciaPiscina(-24.879,19.457)
+const [ur,vr]=haciaPiscina(-23.807,5.933)
 export const buenaAnexos=[{
  id:'buena-bonavista-salon',n:'Altos de Bonavista · Salón y piscina',dir:'Calle 99 #58-112',
  x,z,a:atan2(X-x,z-Z),elevacion:.076,aPie:true,radio:99,
@@ -345,4 +351,9 @@ export const buenaAnexos=[{
  alturaJuego:10.274,pisosJuego:3,edificio:{x:ejeAnexo[0],z:ejeAnexo[1],h:10.274,ancho:14.192,encuadre:.52,nombre:'Alameda Campestre · Pabellón de la piscina'},
  ocultar:[ejeAnexo.slice(0,2)],solidos:[patioAlameda.infantil],alto:.881,
  dibujar(d){anexoAlameda(d);parqueAlameda(d)}
+},{
+ id:'buena-alameda-rampa',n:'Alameda Campestre · Rampa y juegos',dir:'Carrera 64 #98-90 · Patio',
+ x:xr,z:zr,a:atan2(ur-xr,zr-vr),elevacion:-.298,aPie:true,
+ alcance:'Galería lateral y núcleo de escaleras · posición de la cámara y proporciones estimadas',
+ fuente:'https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzL2dyMTE1NTk2MTQyMDI2MDgwNjAzMTU1My5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sInRvRm9ybWF0Ijoid2VicCJ9fQ%3D%3D'
 }]

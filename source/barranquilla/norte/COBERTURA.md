@@ -26,7 +26,7 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 407 huellas tienen alguna referencia visual del sitio o del conjunto, con 277 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 259 huellas con modelo.
 
-611 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+612 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 

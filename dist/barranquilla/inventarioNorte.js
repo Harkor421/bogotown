@@ -28,7 +28,7 @@ export function inventarioNorte(red,conPlano=false){
   const nombre=hilera||modelo?.n||b.ficha?.nombre||b.sucursal?.n||conjunto?.n||b.censo?.[1]||''
   const direccion=modelo?.dir||b.numeracion?.[2]||conjunto?.dir||b.censo?.[4]||''
   const p=b.huella&&b.frente!=null?frenteDe(b):null
-  const c=modelo||red.accesos?.get(b.osm)||b.portalNorte||red.cerca(p?.x??b.x,p?.z??b.z,1,120)||p
+  const c=red.norte.get(modelo?.vistasPorHuella?.[b.osm])||modelo||red.accesos?.get(b.osm)||b.portalNorte||red.cerca(p?.x??b.x,p?.z??b.z,1,120)||p
   const m=p?.mirar||b
   const enlace=c?enlacePanorama(c.x,c.z,modelo?c.a:Math.atan2(m.x-c.x,c.z-m.z)):''
   // La silueta se registra por pieza. La altura original del solar puede
