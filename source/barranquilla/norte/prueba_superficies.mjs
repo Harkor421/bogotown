@@ -177,3 +177,57 @@ console.log('Torres distantes · paños por planta y variación nocturna')
  assert.ok(atenuacion(.61)<.047)
  console.log('Losas y azoteas · escala local y atenuación de juntas')
 }
+
+// Vanos sueltos en el frente y el costado de una casa girada. Las
+// medidas se guardan en metros relativos a su propia cara exterior.
+{
+ const construir=detalle=>{
+  const d=tallerUrbano(0,0,detalle)
+  d.orientar(119,113,1.047)
+  const ventana=(x,z,w,f)=>d.caja(x,2,z,w,2,f,0,0x385970)
+  ventana(0,0,2,.1)
+  ventana(6,0,.1,2)
+  ventana(12,0,2,.1)
+  ventana(18,0,2,.1)
+  ventana(24,0,2,.1)
+  // Techo en +Z con una separación de 20 cm sobre el marco.
+  d.caja(0,3.3,.65,2.8,.2,1.5,0,0xd1c6b3)
+  // Techo en -X y falso voladizo en +X, demasiado lejos de la pared.
+  d.cieloRaso(5.25,3.2,0,1.5,.2,2.8,0xefe6c6)
+  d.caja(7.37,3.2,0,1.5,.2,2.8,0,0xefe6c6)
+  // La placa del piso siguiente excede el alcance, otra solo pasa por
+  // una esquina. La última ventana queda protegida por los dos lados.
+  d.caja(12,6,.61,2.5,.19,1.6,0,0xd1c6b3)
+  d.caja(19.5,3.2,.61,2.5,.19,1.6,0,0xd1c6b3)
+  d.caja(24,3.2,0,2.5,.2,2.5,0,0xd1c6b3)
+  return d.terminar().getObjectByName('Cerramientos y mobiliario')
+ }
+ const cerca=construir(true),lejos=construir(false)
+ const a=cerca.geometry.getAttribute('alerosQV')
+ assert.ok(a.isInstancedBufferAttribute&&a.normalized)
+ assert.equal(a.array.byteLength,4*cerca.count)
+ assert.equal(lejos.geometry.getAttribute('alerosQV'),undefined)
+ assert.ok(Math.abs(a.getX(0)*3.23-1.35)<.008)
+ assert.ok(Math.abs(a.getY(0)*1.18-.2)<.003)
+ assert.equal(a.getZ(0),0)
+ assert.equal(a.getX(1),0)
+ assert.ok(Math.abs(a.getZ(1)*3.23-1.45)<.008)
+ assert.ok(Math.abs(a.getW(1)*1.18-.1)<.003)
+ assert.ok(a.array.slice(8,16).every(v=>v===0))
+ assert.ok(a.getX(4)>.3&&a.getZ(4)>.3)
+ assert.equal(cerca.material.defines.ALEROS_QV,1)
+ const s={...T.ShaderLib.lambert,uniforms:{}}
+ cerca.material.onBeforeCompile(s)
+ assert.ok(s.vertexShader.includes('attribute vec4 alerosQV;'))
+ assert.ok(s.fragmentShader.includes('defined(PLANTA_QV) || defined(ALEROS_QV)'))
+ let propias=0,comunes=0
+ const comun=()=>comunes++
+ cerca.geometry.addEventListener('dispose',()=>propias++)
+ lejos.geometry.addEventListener('dispose',comun)
+ cerca.dispose()
+ lejos.dispose()
+ lejos.geometry.removeEventListener('dispose',comun)
+ assert.equal(propias,1)
+ assert.equal(comunes,0)
+ console.log('Aleros · orientaciones opuestas, cubiertas altas, paso libre y liberación de la geometría')
+}

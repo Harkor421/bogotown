@@ -1,3 +1,4 @@
+import {medirAleros} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
 import {acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
@@ -227,6 +228,8 @@ function dintelCurvo(){
 // Las once plantas repetidas de cada torre comparten geometría. Se
 // preservan las medidas de cada vano para los reflejos y las sombras.
 const plantas=new Map()
+const bajoAlero=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
+bajoAlero.defines={ALEROS_QV:1}
 const plantaCerca=acabadoLocal(new T.MeshLambertMaterial({vertexColors:true,flatShading:true}))
 plantaCerca.defines={PLANTA_QV:1}
 plantaCerca.customProgramCacheKey=()=>'planta-qv-2'
@@ -542,8 +545,14 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
-   o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle&&k!==21
+   const vuelos=k===0&&detalle&&medirAleros(a,listas[19])
+   const geo=vuelos?formas[k].clone():formas[k]
+   if(vuelos)geo.setAttribute('alerosQV',new T.InstancedBufferAttribute(vuelos,4,true))
+   const o=new T.InstancedMesh(geo,vuelos?bajoAlero:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   // El entorno libera las instancias al salir de la celda. Solo se
+   // desecha la copia privada que lleva este atributo de sombra.
+   if(vuelos)o.addEventListener('dispose',()=>geo.dispose())
+   o.userData.compartida=!vuelos;o.receiveShadow=true;o.castShadow=detalle&&k!==21
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
    o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)

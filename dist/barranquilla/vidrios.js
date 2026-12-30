@@ -47,7 +47,7 @@ export function acabadoMarquesina(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-5':'frente-urbano-5'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-5':'frente-urbano-6'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -58,6 +58,8 @@ export function acabadoLocal(material,soloVidrio=false){
     attribute vec3 medidasQV;
     attribute vec2 vueloQV;
     attribute vec3 posicionQV;
+   #elif defined(ALEROS_QV)
+    attribute vec4 alerosQV;
    #endif
   `+luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
@@ -77,6 +79,14 @@ export function acabadoLocal(material,soloVidrio=false){
     #else
      frenteLocal=position*tam;
      vec3 tinta=instanceColor;
+    #endif
+    #ifdef ALEROS_QV
+     float ladoAlero=tam.x<tam.z?normal.x:normal.z;
+     if(abs(ladoAlero)>.99){
+      vec2 bajo=ladoAlero>0.?alerosQV.xy:alerosQV.zw;
+      claseYPatio.zw=bajo*vec2(3.23,1.18);
+      claseYPatio.w+=max(0.,.5*tam.y-frenteLocal.y);
+     }
     #endif
     tamCara=tam;
     bool pano=tinta.b>tinta.r*1.22 && tinta.b>tinta.g*.93 && tinta.b>.045 && tinta.g>tinta.b*.31 && min(tam.x,tam.z)<.55 && tam.y>.37 && max(tam.x,tam.z)>.41;
@@ -118,7 +128,7 @@ export function acabadoLocal(material,soloVidrio=false){
    // Ángulo de cielo oculto por el balcón de arriba. La interpolación
    // continua evita la banda rígida de sombra en las ventanas de dos hojas.
    float sombraV=0.;
-   #ifdef PLANTA_QV
+   #if defined(PLANTA_QV) || defined(ALEROS_QV)
     float vueloF=claseYPatio.z;
     sombraV=vueloF/(vueloF+.173+claseYPatio.w*1.24);
     outgoingLight*=1.-sombraV*vec3(.46,.414,.345)*(.52+.48*solNorte);
