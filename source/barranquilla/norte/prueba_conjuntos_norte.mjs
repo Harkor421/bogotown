@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-ala-84':1,'riomar-escalones-58':1,'riomar-ocre-59b':1,'riomar-ala-clara-59b':1,'riomar-regines':1,'riomar-karen':1,
  'villa-la-rebeca':1,'villa-fondo-rebeca':1,
  'villa-101c-arena':1,'villa-101c-tres':1,'villa-102-retiro':1,'villa-103-fondo':1,'villa-103-90':1,'villa-103-50':1,'villa-vita-3':1,'riomar-palmarosa-58':1,'riomar-ala-84-58':1,'riomar-58-84-18':1,'riomar-59-junto-angolo':1,'riomar-58-84-62':1,'riomar-58-84-38':1,'riomar-gaitana':1,'riomar-mar-plata':1,
  'villa-51-cubierta':1,'villa-96a-retiro':1,'villa-96a-75':1,'villa-96a-91':1,'villa-96a-51b':1,'villa-51-interior':1,'villa-51b-baja':1,'villa-51b-par':1,'villa-51-retorno':1,'riomar-pietra-bianca':1,'riomar-obra-bosques':1,
@@ -1068,7 +1069,7 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
 {
  const p=red.norte.get('buena-la-castellana')
  assert.equal(grupos.get(p.id).length,20)
- assert.deepEqual(p.perspectivas.map(t=>t.vista),['entrada','porche','terraza','jardin','arcos','pergola'])
+ assert.deepEqual(p.perspectivas.map(t=>t.vista),['entrada','porche','costado','antejardin','terraza','jardin','arcos','pergola'])
  const m=red.norte.get('riomar-milan-87')
  assert.equal(m.pisosJuego,4)
  for(const q of [p,m,red.norte.get('riomar-esquina-87')]){
@@ -1087,7 +1088,7 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
    assert.ok(hit&&hit.distance>.65,q.id+' · '+t.vista)
   }
  }
- console.log('La Castellana, Milán y esquina de la 87 · trece vistas con geometría')
+ console.log('La Castellana, Milán y esquina de la 87 · quince vistas con geometría')
 }
 
 // La terraza se contrasta con la focal original, sin el zoom de la visita.
@@ -1750,4 +1751,27 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('La Rebeca · separador, torre, vecino y sala en siete ángulos',n)
+}
+
+// Vista desde el remate de Vizcaya. Foto de Mercad de 979 × 734.
+{
+ const q=conjuntos99.find(t=>t.id==='buena-vizcaya'),hilera=conjuntos99.find(t=>t.id==='buena-vizcaya-hilera')
+ const d=tallerUrbano(-14,-6,true)
+ q.dibujar(d)
+ const g=d.terminar()
+ g.updateMatrixWorld(true)
+ const t=hilera.perspectivas[0],cam=new T.PerspectiveCamera(t.campo,979/734,.03,170)
+ const [x,h,z]=t.ojo
+ cam.position.set(x,h+cota(...t.origen),z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+ cam.updateMatrixWorld()
+ assert.deepEqual(hilera.perspectivas.map(t=>t.vista),['remate','retorno'])
+ for(const [u,v,l,n] of [[100,428,49.70,'Cerramientos y mobiliario'],[420,466,24.81,'Parqueo · pintura'],
+  [228,364,54.34,'Copas y esculturas'],[574,303,19.07,'Arcos rebajados'],[458,340,26.37,'Arcos rebajados']]){
+  const r=new T.Raycaster()
+  r.setFromCamera({x:u/979*2-1,y:1-v/734*2},cam)
+  const a=r.intersectObject(g,true)[0]
+  assert.equal(a?.object.name,n)
+  assert.ok(Math.abs(a.distance-l)<.21,'Vizcaya · profundidad de '+n)
+ }
 }

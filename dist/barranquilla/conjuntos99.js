@@ -399,6 +399,144 @@ function jardinEsquina(d,v,suelo){
  }
  biciGaraje(d,v,suelo)
 }
+// Copas pequeñas y gemelas. Una sola malla de hojas con dos caras
+// para conservar las curvas sin instanciar cada hoja por separado.
+function copasRetorno(T){
+ const puntos=[]
+ const cara=(a,b,c)=>puntos.push(...a,...b,...c,...c,...b,...a)
+ for(const s of [-1,1])for(let j=0;j<14;j++){
+  const p=j*2.399+s,x=sin(p),z=cos(p),r=1.18+.52*sin(j*2.17)+.28
+  const y=5.681+s*.692,caida=2.31+.51*cos(p*3)
+  const sitio=(t,v=0,h=0)=>[.818*s+x*t*r-z*v,y+2.136*t-caida*t*t-h,.354*s+z*t*r+x*v]
+  for(let i=0;i<10;i++){
+   const t=i*.1,c=.174*sin(.058+PI*t)
+   const a=sitio(t),b=sitio(t+.1)
+   for(const k of [-1,1]){
+    const u=sitio(t+.071,k*c,c*.814)
+    cara(a,b,u)
+    if(i<9)cara(b,u,sitio(t+.168,k*c*.765,c*1.128))
+   }
+  }
+ }
+ const geometria=new T.BufferGeometry()
+ geometria.setAttribute('position',new T.Float32BufferAttribute(puntos,3))
+ geometria.computeVertexNormals()
+ return {geometria}
+}
+
+// El final visible en la tercera toma de Mercad. U decrece desde la
+// casa de esquina hasta la curva y V cruza la vía hacia el ventanal.
+// Las coordenadas se refieren al centro de la 732.
+const enRetorno=(u,v)=>enEsquina(u,v-esquinaInterior[4]*.5)
+const retorno=[[-46.224,11.741,.124,3.842],[-42.76,12.544,.233,.233],
+ [-42.42,9.516,.218,.218],[-33.906,22.868,.222,.222],
+ [-36.212,16.975,.113,1.409],[-41.229,15.573,5.016,.11]]
+const limitesRetorno=retorno.map(([u,v,s,t])=>
+ [...enRetorno(u-s,v-t),...enRetorno(u+s,v-t),...enRetorno(u+s,v+t),...enRetorno(u-s,v+t)])
+const vecina=vizcaya.find(p=>p[5]===677169734)
+const plaza734=(u,v)=>puntoPatio(vecina,3.584+u,vecina[4]-.677+v)
+// El fondo del carro ya queda dentro de la colisión de la casa 734.
+limitesRetorno.push([...plaza734(-.936,.778),...plaza734(.936,.778),
+ ...plaza734(.936,2.121),...plaza734(-.936,2.121)])
+
+function fondoHilera(d){
+ // La celosía deja ver el jardín por los huecos. El ala maciza termina
+ // frente al árbol del lindero, antes del costado de la última vivienda.
+ const a=esquinaInterior[2]
+ const b=caja(d)
+ for(const k of [0,5]){
+  const [u,v,r,t]=retorno[k],l=2*Math.max(r,t)
+  d.orientar(...enRetorno(u,v),a+(k===0?PI/2:0))
+  b(0,.519,0,l,2.49,.217,marfil)
+  b(0,1.797,0,l+.012,.098,.244,marfil)
+ }
+ d.orientar(...enRetorno(...retorno[4]),a+PI/2)
+ b(0,-.086,0,2.818,.943,.193,marfil)
+ b(0,1.499,0,2.819,.094,.211,marfil)
+ for(const x of [-1.369,0,1.369])b(x,.924,0,.085,1.126,.198,marfil)
+ if(d.detalle)for(let i=-7;i<=7;i++){
+  const t=i*.247
+  for(const s of [-1,1]){
+   const l=Math.max(-1.341,t-.532),h=Math.min(1.341,t+.532)
+   d.viga(l,.922+s*(l-t),s*.017,h,.922+s*(h-t),s*.017,.033,marfil)
+  }
+ }
+ d.orientar(...enRetorno(...retorno[1]),a)
+ d.tronco(0,5.233,0,.219,.081,11.177,0x6c5542)
+ for(let j=0;j<8;j++){
+  const r=1.821-j*.198
+  d.esfera(0,2.511+j*1.312,0,r,1.569,r*.862,j%2?0x293e2b:0x223528)
+  if(d.detalle)for(let i=0;i<5;i++){
+   const p=i*PI*.4+.64*j
+   d.esfera(r*.74*sin(p),2.192+j*1.312,r*.61*cos(p),r*.448,.619,r*.391,
+    [0x3b5132,0x34492f,0x253e2e][(i+j)%3])
+  }
+ }
+ // Dos troncos de la palmera junto al ciprés y una copa baja en la curva.
+ d.orientar(...enRetorno(...retorno[2]),a)
+ for(const s of [-1,1]){
+  const u=.818*s,v=.354*s,h=5.681+s*.692
+  d.viga(0,-.188,0,u,h,v,.091,0x645343)
+  if(!d.detalle)d.esfera(u,h+.271,v,1.22,.641,1.212,0x536936)
+ }
+ if(d.detalle)d.superficie(0,0,0,'Vizcaya · Palmeras en el giro',copasRetorno,0x506a2c)
+ d.orientar(...enRetorno(...retorno[3]),a)
+ d.tronco(0,1.416,0,.207,.137,3.222,0x695541)
+ d.esfera(0,4.181,0,2.411,1.718,2.861,0x40552a)
+ if(d.detalle)for(let j=0;j<9;j++){
+  const p=j*2*PI/9,x=1.871*sin(p),z=2.58*cos(p)
+  d.viga(0,1.252,0,x,3.675,z,.071,0x624e3c)
+  d.esfera(x,3.744+j%3*.435,z,1.475,1.037,1.711,j%2?0x4d6431:0x345027)
+ }
+ if(d.detalle)for(let j=0;j<8;j++){
+  const u=.876+.126*cos(j*1.41),v=j*.498-1.852
+  d.mata(u,-.043,v,.694+.282*cos(1.5*j),j*2.287,j%2?0x628138:0x557532)
+ }
+ d.orientar()
+ // El automóvil gris queda en el garaje siguiente al de la bicicleta.
+ d.estacionado(...plaza734(0,0),vecina[2]+PI,0x646b70,null,false,.956)
+}
+
+function marcosMirador(b){
+ for(const k of [-1,1])b(k*.5,1.216,.048,.023,2.032,.078,marfil)
+ b(0,1.206,.051,1,.047,.055,marfil)
+ for(const j of [-1,0,1])b(j*.25,1.216,.051,.02,2.032,.054,marfil)
+}
+function puertaServicio(b){
+ b(0,1.066,-.03,.997,2.138,.155,marfil)
+ b(0,1.066,.064,.799,1.954,.051,0x977f6d)
+ b(0,1.066,.112,.827,.048,.052,marfil)
+}
+
+// En el extremo de la curva aparece el ventanal a la derecha del
+// observador. El árbol tapa la entrada. Se estima el garaje a la izquierda.
+function frenteRetorno(d,w,v,p,suelo,estuco){
+ const b=caja(d),m=2.386,t=v-.404
+ b(2.521,.86,v-2.373,7.107,4.28,3.94,estuco)
+ b(-w*.5+.289,.824,v-.189,.373,4.317,.404,estuco)
+ b(2.524,p-.616,v-.598,7.11,1.232,1.497,0xa25337)
+ b(.459,p+.024,v-.143,1.918,.152,.815,0xede1ce)
+ b(.294,p+1.195,t,1.297,2.226,.135,marfil)
+ // En el paño oscuro se distinguen cuatro luces con perfiles blancos.
+ b(m,p+1.144,t+.026,1.82,1.619,.151,marfil)
+ b(m,p+1.144,t+.111,1.719,1.502,.079,0x394e50)
+ b(m,p+.342,t+.114,1.978,.117,.331,0xece5d4)
+ const h=suelo(-3.895,v-4.316)+.07
+ b(-3.853,h+1.086,v-4.316,1.024,2.149,.153,marfil)
+ d.adoquin(-3.47,v-1.127,4.579,6.21,0xb06343)
+ if(!d.detalle)return
+ for(let i=-1;i<=1;i++)b(m+i*.424,p+1.144,t+.168,.044,1.506,.051,marfil)
+ b(m,p+1.334,t+.164,1.722,.041,.053,marfil)
+ b(-.163,p+1.202,t+.08,.048,.48,.068,0x886647)
+ b(.629,p+1.208,t+.076,.414,1.936,.031,0x5f706d)
+ for(let j=0;j<4;j++)d.adoquin(.459,v+.672+j*.492,1.105,.434,0xb1734f)
+ for(const u of [-5.174,-2.307]){
+  d.ventanaArco(u,h+1.669,v-4.276,1.059,.732,.088,marfil)
+  d.ventanaArco(u,h+1.669,v-4.201,.948,.628,.082,0x35434a)
+  b(u,h+1.665,v-4.141,.043,.59,.047,marfil)
+ }
+}
+
 function casona(d,[x,z,a,w,f,id]){
  d.orientar(x,z,a)
  const b=caja(d),l=w*.5,v=f*.5,vidrio=cristal[id%5]
@@ -406,11 +544,15 @@ function casona(d,[x,z,a,w,f,id]){
  const base=cota(x,z),c=cos(a),s=sin(a)
  const suelo=(u,t)=>cota(x+c*u+s*t,z-s*u+c*t)-base
  // Umbral nivelado en el frente. El piso del garaje sigue la pendiente.
- const p=Math.max(suelo(-.439*w,v),suelo(.04*w,v))+.112
+ const giro=id===677169767
+ const p=giro?Math.max(suelo(.439*w,v),suelo(-.04*w,v))+.112:Math.max(suelo(-.439*w,v),suelo(.04*w,v))+.112
  const fondo=v-4.316,h=suelo(.339*w,fondo)+.084
  b(0,.86,-2.16,w-.16,4.28,f-4.32,estuco)
- b(-.205*w,.86,v-2.373,.577*w,4.28,3.94,estuco)
- b(l-.289,.824,v-.189,.373,4.317,.404,estuco)
+ if(giro)frenteRetorno(d,w,v,p,suelo,estuco)
+ else{
+  b(-.205*w,.86,v-2.373,.577*w,4.28,3.94,estuco)
+  b(l-.289,.824,v-.189,.373,4.317,.404,estuco)
+ }
  b(0,3.007,0,w+.21,.263,f+.334,marfil)
  d.tejado(0,3.131,v-1.189,w+.413,.624,2.976,teja)
  // Los paños exteriores se adelantan respecto a la ventana central.
@@ -433,6 +575,15 @@ function casona(d,[x,z,a,w,f,id]){
   for(const k of [-1,1])d.viga(m,5.405,t+.121,m+k*.275*an,5.61,t+.121,.018,marfil)
   if(lado)for(const k of [-1,1])d.planta('vizcaya-esquina',m+k*.177*w,0,t+.036,k<0?PI:0,1,esquinaVizcaya)
  }
+ const daALaCalle=id===677169762||id===677169763
+ if(id===esquinaInterior[5])jardinEsquina(d,v,suelo)
+ if(enHilera(id))galeriaVizcaya(d,v,suelo,id)
+ if(daALaCalle)calleVizcaya(d,w,f,vidrio)
+ for(const y of [1.67,4.72]){
+  if(y<2?!enHilera(id):!daALaCalle)for(const u of [-.26,.244])b(w*u,y,-v,w*.19,1.65,.08,vidrio)
+  for(const k of [-1,1])if(k<0||id!==esquinaInterior[5])b(k*(l-.053),y,-.21*f,.099,1.69,f*.24,vidrio)
+ }
+ if(giro)return
  // Ventanal del salón formado por un frente plano y dos retornos oblicuos.
  const m=-.337*w,an=.193*w,r=v-.101
  b(m,p+1.216,r,an,2.018,.092,claro)
@@ -440,7 +591,6 @@ function casona(d,[x,z,a,w,f,id]){
  for(const k of [-1,1]){
   d.caja(m+k*(an/2+.135),p+1.216,r-.145,.403,2.018,.087,k*.824,claro)
   if(d.detalle){
-   b(m+k*an/2,p+1.216,r+.048,.055,2.032,.078,marfil)
    d.caja(m+k*(an/2+.15),p+1.206,r-.117,.412,.047,.053,k*.824,marfil)
   }
  }
@@ -450,25 +600,14 @@ function casona(d,[x,z,a,w,f,id]){
  b(-.116*w,p+1.166,v-.366,1.143,2.118,.113,marfil)
  b(-.116*w+.781,p+1.168,v-.364,.396,2.109,.117,0x466060)
  d.adoquin(.292*w,v-1.896,.411*w,4.576,0xad5736)
- const daALaCalle=id===677169762||id===677169763
- if(id===esquinaInterior[5])jardinEsquina(d,v,suelo)
- if(enHilera(id))galeriaVizcaya(d,v,suelo,id)
- if(daALaCalle)calleVizcaya(d,w,f,vidrio)
- for(const y of [1.67,4.72]){
-  if(y<2?!enHilera(id):!daALaCalle)for(const u of [-.26,.244])b(w*u,y,-v,w*.19,1.65,.08,vidrio)
-  for(const k of [-1,1])if(k<0||id!==esquinaInterior[5])b(k*(l-.053),y,-.21*f,.099,1.69,f*.24,vidrio)
- }
  if(!d.detalle)return
- b(m,p+1.206,r+.051,an,.047,.055,marfil)
- for(const j of [-1,0,1])b(m+j*an/4,p+1.216,r+.051,.048,2.032,.054,marfil)
+ d.planta('vizcaya-mirador',m,p,r,0,an,marcosMirador)
  b(-.116*w+.439,p+1.171,v-.274,.053,.335,.069,0x846b4d)
  b(-.116*w+.781,p+.787,v-.292,.399,.094,.063,marfil)
  b(.03*w,2.402,v-.268,.112,.261,.185,0x926b47)
  d.tronco(.03*w,2.314,v-.161,.093,.059,.171,0xffedbe)
  // Huecos y acceso de servicio al fondo del garaje abierto.
- b(.34*w,h+1.066,fondo-.03,.997,2.138,.155,marfil)
- b(.34*w,h+1.066,fondo+.064,.799,1.954,.051,0x977f6d)
- b(.34*w,h+1.066,fondo+.112,.827,.048,.052,marfil)
+ d.planta('vizcaya-servicio',.34*w,h,fondo,0,1,puertaServicio)
  for(const k of [.186,.438]){
   const u=k*w,an=w*(k<.2?.089:.066)
   d.ventanaArco(u,h+1.687,fondo,an+.124,.795,.136,marfil)
@@ -908,10 +1047,11 @@ export const conjuntos99=[
   alias:'Paseo de la Castellana',residenciaPropia:490951148,
   fuente:'https://rossanaulloque.com/propiedad/9285013',alcance:'Acceso y casa de referencia',
   x:-3375.544,z:-1405.668,a:Math.atan2(-4.705,-20.935),elevacion:-.057,radio:190,
-  solidos:[jardinVizcaya,...limitesPatio,...limitesEsquina],alto:1.51,
+  solidos:[jardinVizcaya,...limitesPatio,...limitesEsquina,...limitesRetorno],alto:1.51,
   ocultar:[...puntos(vizcaya),[-3380.9,-1382]],
   dibujar(d){
    for(const p of vizcaya)casona(d,p)
+   fondoHilera(d)
    accesoVizcaya(d)
    d.orientar()
   }
@@ -930,10 +1070,18 @@ export const conjuntos99=[
   edificio:{encuadre:.712,x:-3406.6,z:-1359,h:7.6,ancho:12.1,nombre:'Vizcaya'}
  },
  {
-  id:'buena-vizcaya-hilera',n:'Vizcaya · Hilera de casas',dir:'Carrera 52 #98-187 · Vía interna',
+  id:'buena-vizcaya-hilera',radio:108,n:'Vizcaya · Hilera de casas',dir:'Carrera 52 #98-187 · Vía interna',
   fuente:'https://colombia.mercad.net/aviso/venta-casa-en-paseo-de-la-castellana',
   alcance:'Lectura de la hilera interior hacia el extremo de la calle. Correspondencia de cada casa estimada',
   x:-3388.095,z:-1363.272,a:-2.29607,elevacion:-.058,
+  perspectivas:[
+   {vista:'remate',nombre:'Extremo de la hilera desde la curva',
+    origen:[-3387.173,-1363.738],ojo:[-3387.173,1.289,-1363.738],
+    rumbo:-2.305265,inclinacion:-.06689,campo:52.47,encuadre:.6575},
+   {vista:'retorno',nombre:'Ventanal junto a la celosía',
+    origen:[-3402.715,-1326.174],ojo:[-3402.715,1.65,-1326.174],
+    rumbo:-2.948844,inclinacion:.02236,campo:49,encuadre:.687}
+  ],
   edificio:{encuadre:.704,x:-3406.6,z:-1359,h:7.6,ancho:12.1,nombre:'Vizcaya'}
  },
  {

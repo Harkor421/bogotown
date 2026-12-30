@@ -68,7 +68,7 @@ function entradaEsquina(d,b,cx,f){
  b(cx,.065,f+1.336,3.282,.323,2.692,0xe4cbb0)
  b(cx,.218,f+.838,2.946,.214,1.727,0xefd7bd)
  // Césped elevado levemente sobre el carril y losetas de tres piezas.
- b(3.402,-.363,12.027,9.991,.612,9.421,cesped)
+ b(3.402,-.363,11.209,9.991,.612,7.785,cesped)
  b(8.662,-.302,7.472,2.668,.483,13.941,cesped)
  d.arbol(-1.517,14.126,6.51,'palma')
  d.arbol(5.775,9.894,5.442)
@@ -104,7 +104,66 @@ function entradaEsquina(d,b,cx,f){
  d.tronco(6.901,.443,11.28,.033,.033,1.053,gris)
  d.tronco(6.901,.995,11.28,.069,.069,.179,0xf8e7c7)
 }
+// V10848, fotos 10 y 11. El carril termina frente a la malla y
+// al costado sin ventanas altas de la vivienda perpendicular.
+function giro(d,b){
+ const piedra=0xc9beab,tierra=0x78583f
+ // La parte que gira junto al seto tiene el mismo aparejo que el garaje.
+ b(11.453,-.431,17.509,4.216,.569,4.967,cesped)
+ b(-1.836,-.323,17.284,21.682,.502,4.298,0xd4a488)
+ b(9.288,-.327,17.493,.608,.501,3.639,0xd4a488)
+ b(.282,-.473,20.125,16.421,.591,1.385,tierra)
+ b(3.658,-.078,15.167,10.479,.165,.155,piedra)
+ b(-1.899,-.097,19.423,21.869,.175,.149,piedra)
+ b(9.594,-.088,17.48,.164,.184,3.541,piedra)
+ for(const [z,a] of [[15.432,-.728],[19.167,.728]])
+  b(9.245,-.089,z,.921,.179,.155,piedra,a)
+ for(let i=0;i<13;i++){
+  const x=i*1.094-6.941
+  d.tronco(x,.121,20.14,.061,.082,.653,0x58402d)
+  b(x,.794,20.14,1.096,.889,.874,0x496735)
+ }
+ // Arbusto podado junto al césped y palma en el otro lado del carril.
+ d.arbol(4.645,20.122,6.71,'palma')
+ d.arbol(9.147,12.414,6.203)
+ d.esfera(6.397,.429,14.489,.713,.694,.684,0x604634)
+ d.esfera(6.407,1.069,14.473,.935,.611,.898,0x598041)
+ if(!d.detalle)return
+ d.adoquin(-1.836,17.288,21.681,4.296,0xd19a88,-.065)
+ d.adoquin(9.287,17.489,.605,3.638,0xd19a88,-.068)
+ // Ranura de evacuación, sendero y macetas junto al quiebre del bordillo.
+ b(8.338,-.084,19.346,1.321,.118,.024,0x211f20)
+ b(8.339,.006,19.413,1.342,.047,.22,gris)
+ for(let i=0;i<5;i++)b(10.08+i*.429,-.127,18.461,.382,.073,1.192,0x8d816e)
+ for(const [x,z,r,c] of [[6.481,19.922,.279,0xb94738],[7.128,19.941,.448,0x4c4d55],[8.691,19.947,.304,0x93a737]])
+  matera(d,x,-.155,z,r,c)
+ for(let i=0;i<25;i++){
+  const x=i*.539-6.83
+  d.esfera(x,1.117,19.916,.43,.172,.322,i%3?0x4d6c34:0x668441)
+  d.mata(x,.508,19.796,.644,.29*i,i%4?0x486331:0x74894a)
+ }
+ // Curva de la jardinera y piedras blancas al pie del grupo de palmas.
+ for(let i=0;i<13;i++){
+  const a=i*.242+.055,x=6.521-1.61*Math.sin(a),z=12.812+1.912*Math.cos(a)
+  d.tronco(x,-.046,z,.329,.325,.045,tierra)
+  d.tronco(x+.328,-.051,z,.386,.371,.042,tierra)
+ }
+ for(let i=0;i<17;i++){
+  const a=i*.192,r=.918-.133*(i%3)
+  d.esfera(8.698+r*Math.cos(a),-.031,8.103+r*Math.sin(a),.17,.082,.14,i%2?0xc1b6a1:0xe3ddcc)
+ }
+ for(const [x,z,h,c] of [[8.428,8.13,2.274,0x517140],[8.946,8.416,1.663,0x31533a],
+  [8.298,7.693,2.418,0x537951],[6.442,8.987,1.272,0x788c3b],[6.709,9.065,1.117,0x7d8a40],
+  [12.763,14.701,.917,0x6b804a],[13.452,14.175,.984,0x909436],[13.271,15.084,.827,0x4b602a]])
+  d.mata(x,-.078,z,h,x-z,c)
+ for(let i=0;i<9;i++){
+  const a=i*.741,x=6.409+Math.cos(a)*.65,z=14.478+Math.sin(a)*.636
+  d.viga(6.424,.072,14.466,x,.967,z,.038,tierra)
+  d.esfera(x,1.102,z,.298,.263,.313,i%2?0x4b7036:0x63854a)
+ }
+}
 function costadoEsquina(d,b){
+ giro(d,b)
  // La pantalla de malla verde se prolonga detrás del patio de la
  // casa perpendicular. Queda separada del muro de la nave comercial.
  b(15.914,1.277,6.157,.232,3.832,26.417,0xd7d4bd)
@@ -123,8 +182,8 @@ function costadoEsquina(d,b){
  for(const [x,z,h] of [[12.122,4.363,6.04],[14.79,10.674,5.311],[13.172,14.592,5.914]])
   d.arbol(x,z,h,'palma')
  b(10.012,-.377,7.327,11.66,.57,14.99,cesped)
- b(10.202,-.423,15.899,11.147,.56,3.27,cesped)
- b(10.308,-.407,19.517,11.023,.51,2.267,cesped)
+ b(12.701,-.423,15.899,6.149,.56,3.27,cesped)
+ b(12.739,-.407,19.517,6.161,.51,2.267,cesped)
  for(let j=0;j<9;j++)d.esfera(14.931,.383,.729+j*1.632,.628,.7,1.137,0x456539)
  for(let j=0;j<8;j++)d.esfera(7.251+j*.943,.159,19.889,.702,.481,.583,0x486937)
  if(!d.detalle)return
@@ -194,7 +253,22 @@ function patioListones(d,b){
  b(0,.336,-10.294,14.531,.058,.102,0xd7d3c4)
  b(0,1.823,-18.852,14.783,3.974,.193,0xb8b895)
  b(0,3.811,-18.843,14.815,.121,.304,0xd2caba)
- for(const s of pares)b(s*7.306,1.191,-13.116,.192,2.644,11.471,0x3f6734)
+ b(7.306,1.191,-13.116,.192,2.644,11.471,0x3f6734)
+ // La foto lateral de V10848 muestra una viga amarilla, un paño
+ // oscuro entre montantes y listones al otro lado del seto.
+ b(-7.306,1.191,-17.178,.192,2.644,3.347,0x3f6734)
+ b(-7.306,.654,-11.466,.192,1.644,8.162,0x507142)
+ b(-7.332,2.266,-8.536,.12,1.749,2.239,0x61716d)
+ b(-7.331,3.316,-8.546,.286,.498,2.476,amarillo)
+ b(-7.326,2.967,-8.541,.279,.211,2.269,0x6c6353)
+ for(const z of [-7.491,-9.593])b(-7.343,1.594,z,.208,3.101,.178,crema)
+ if(d.detalle){
+  b(-7.428,2.208,-8.443,.061,1.673,.066,hierro)
+  for(const y of [3.369,3.85])b(-7.341,y,-.67,.022,.021,13.612,0xcdac7d)
+  b(-7.621,6.216,-.691,.127,.113,14.473,gris)
+  b(-7.347,5.92,-.66,.126,.075,13.672,crema)
+  for(let i=0;i<6;i++)b(-7.55,6.132,-7.146+i*2.591,.249,.104,.058,gris)
+ }
  const tecaClara=0xb47e59
  b(-3.026,1.857,-17.373,8.228,3.215,2.526,tecaClara)
  b(-3.025,3.562,-17.387,8.572,.293,2.971,0x61625e)
@@ -267,6 +341,9 @@ const limites=[
  {alto:5.55,poligono:[15.789,19.384,16.012,19.285,17.351,21.077,17.093,21.205]
   .flatMap((x,i,p)=>i%2?[]:punto(esquina,x,p[i+1]))},
  rect(esquina,7.422,-7.063,.232,15.066,3.1),
+ rect(esquina,-7.491,19.699,14.232,.887,1.45),
+ rect(esquina,5.719,13.796,1.367,1.343,1.57),
+ rect(esquina,8.937,12.204,.42,.42,4),
  // Bordes y muebles de la terraza del muro rojo.
  ...[-5.963,-5.019,-4.263].map(x=>rect(esquina,x-.162,-14.33,.324,.321,3.81)),
  rect(esquina,-7.335,-15.459,14.67,.238,2.87),
@@ -342,6 +419,7 @@ function casa(d,p){
   if(l>2.1)for(const s of pares)b(cx+s*l*.264,y-.043,z1,.052,h-.078,.045,crema)
  }
  for(const s of pares){
+  if(p===vecina&&s<0)continue
   const ancho=s<0?i:j
   const cx=s*(lateral-ancho*.5)
   if(ancho>1&&!(diagonal&&s>0)){
@@ -496,6 +574,8 @@ export const laCastellana=[{
    ojo:[entradaX,1.65,entradaZ],
    rumbo:-a-.474,inclinacion:-.089,campo:44,encuadre:.61},
   vista(esquina,'porche','Garaje y porche',2.573,18.911,1.464,-1.346,7.345,-.083,51,.767),
+  vista(esquina,'costado','Final del carril privado',-2.671,16.946,1.438,13.48,16.871,-.079,56,.818),
+  vista(esquina,'antejardin','Porche y antejardín',-.369,17.514,1.47,6.706,7.685,-.109,58,.812),
   vista(esquina,'terraza','Terraza del jardín',-2.547,-10.043,1.831,4.931,-8.938,.039,53,.693),
   vista(esquina,'jardin','Jardín del muro rojo',5.906,-11.799,1.893,-2.879,-13.982,.053,51,.725),
   vista(vecina,'arcos','Galería de dos arcos',-5.851,-10.333,2.081,2.268,-14.838,.109,54,.782),

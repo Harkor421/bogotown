@@ -42,6 +42,27 @@ La vista cercana incorpora el canalón, los extremos de las tejas, la luminaria 
 
 La prueba aislada de Vizcaya con Three.js, el terreno y el taller del juego dio 1.660 instancias intermedias y 5.398 cercanas. Se agruparon los travesaños con los montantes de cada ventana superior. La placa de la portería siguió visible. Los 736 vértices de la superficie del jardín quedaron a más de 42 cm de la calzada y los vértices de los tres sólidos nuevos a más de 1,95 m. Ambas cámaras tienen 80 cm libres frente a las huellas y los sólidos del conjunto. Sus rayos centrales alcanzaron vegetación a 8,49 m y la hilera a 22,76 m. Las pruebas no incluyen el tráfico ni el arbolado externo. El anexo [677169765](https://www.openstreetmap.org/way/677169765) sigue sin vista atribuible de su fachada hacia la piscina.
 
+### Ventanal en el extremo de la vía
+
+Desde la [curva de la hilera](../../../dist/barranquilla/index.html?idioma=es&lugar=buena-vizcaya-hilera&vista=remate) se puede repetir el encuadre de la [tercera foto de Mercad](https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzL2dyMTE0NzMyMjIwMjUwNzAyMDkwMjUyLmpwZWciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sInRvRm9ybWF0Ijoid2VicCJ9fQ%3D%3D). Se accede también a ella desde [la galería](https://colombia.mercad.net/aviso/venta-casa-en-paseo-de-la-castellana). El [acercamiento al ventanal](../../../dist/barranquilla/index.html?idioma=es&lugar=buena-vizcaya-hilera&vista=retorno) es una vista adicional del modelo.
+
+A la derecha de la imagen de 979 × 734 píxeles está el garaje de la bicicleta. El garaje siguiente tiene un carro gris. Al fondo se distinguen una copa alta y estrecha, palmas y un muro claro. En el margen izquierdo, debajo de las ramas, aparece un ventanal oscuro con perfiles claros junto a una celosía de rombos. Se corrigió la posición de la ventana en esa casa y se representaron el muro, las plantas y el automóvil. Las demás casas mantienen la distribución previa.
+
+Para ubicar la ventana se ajustó una cámara de perspectiva sobre las cuatro fachadas de la derecha. Se compararon 16 puntos, principalmente columnas, ventanas y bases de garaje, con la planta y el relieve. La cámara estimada queda en (−3387,173, −1363,738), a cota 80,806 m, con rumbo −2,3053 radianes y focal de unos 745 píxeles. En la vista del juego se usa un campo vertical de 52,47°. El ancho visible varía según la pantalla.
+
+| Elemento en la foto | Referencia en el juego |
+| --- | --- |
+| Ventanal bajo el árbol, columnas 86 a 114, filas 423 a 444 | La planta de [677169767](https://www.openstreetmap.org/way/677169767) proyecta de −81 a 170. En (100, 428) el rayo llega al paño enmarcado. |
+| Árbol alto, alrededor de la columna 225 | El rayo de (228, 364) alcanza la copa. |
+| Ventanas de la derecha, desde la bicicleta hacia el fondo | En (574, 303), (458, 337), (355, 375) y (328, 390) aparecen por orden las viviendas [732](https://www.openstreetmap.org/way/677169732), [734](https://www.openstreetmap.org/way/677169734), [736](https://www.openstreetmap.org/way/677169736) y [738](https://www.openstreetmap.org/way/677169738). |
+| Carro gris de la segunda vivienda | El rayo de (420, 466) encuentra el coche de referencia en la 734. |
+
+La casa [677169769](https://www.openstreetmap.org/way/677169769) queda fuera del recorte. Incluso el borde más próximo al encuadre del [anexo de las piscinas](buenaPlantas.md) se proyecta cerca de la columna −129. Esta toma no se usa para ese anexo. En el extremo de [La Castellana](laCastellana.md), las plantas 677161647 y 677161648 tampoco se distinguen en las vistas de su piscina. Las fotos de los patios particulares carecen de puntos de control que permitan situarlas en aquel lindero.
+
+La asociación de la ventana con la 767 es probable, condicionada a la identificación de la curva. Siguen pendientes el número de la casa, su acceso, la posición del garaje, el segundo nivel, los alzados ocultos por las ramas y los interiores. La continuidad del muro, el trazado de la celosía, la silueta de las copas y la posición del coche se han aproximado. No se usa la imagen como textura ni se asigna a toda la hilera la ventana de la 767.
+
+**Comprobación de la curva.** Con el terreno y las mallas del juego, los rayos centrales de las vistas nuevas alcanzan la segunda casa a 23,55 m y la ventana a 9,20 m. Se comprobaron las vistas del anexo, de la piscina y del acceso. La placa de la portería sigue visible. Los vértices de los siete sólidos nuevos dejan al menos 70 cm al borde de las vías. La colisión del automóvil se prolonga desde el contorno del garaje. Se agruparon los perfiles de los miradores y las puertas de servicio. El conjunto completo utiliza 1.683 instancias a distancia media y 5.268 de cerca. La prueba aislada en Three.js usa lienzos simulados y omite tráfico y arbolado externo.
+
 ## Alameda Campestre
 
 El [folleto de Alameda Campestre](https://es.slideshare.net/slideshow/alameda-campestre/1026283) muestra el trazado de las hileras y el reparto en tres niveles con garaje, dormitorios y balcón. La vista interior conserva la orientación de cada hilera hacia su vía de servicio y los distintos anchos de las casas. No se reconstruyeron habitaciones interiores.
