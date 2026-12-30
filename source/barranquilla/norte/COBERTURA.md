@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 364 | 465 | 402 |
-| Riomar | 358 | 49 | 309 | 161 |
+| Villa Santos | 829 | 369 | 460 | 398 |
+| Riomar | 358 | 52 | 306 | 159 |
 | Altos De Riomar | 612 | 123 | 489 | 239 |
 | Buenavista | 204 | 197 | 7 | 0 |
-| Total | 2003 | 733 | 1270 | 802 |
+| Total | 2003 | 741 | 1262 | 796 |
 
-327 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+323 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 33 | 128 | 71 | 14 | 96 | 1 | 21 |
-| Riomar | 15 | 9 | 20 | 0 | 0 | 5 | 0 |
+| Villa Santos | 35 | 128 | 74 | 14 | 96 | 1 | 21 |
+| Riomar | 15 | 9 | 23 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 29 | 41 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 165 | 6 | 0 | 20 | 1 | 0 |
-| Total | 71 | 331 | 138 | 14 | 150 | 8 | 21 |
+| Total | 73 | 331 | 144 | 14 | 150 | 8 | 21 |
 
-540 huellas tienen alguna referencia visual del sitio o del conjunto, con 371 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 193 huellas con modelo.
+548 huellas tienen alguna referencia visual del sitio o del conjunto, con 374 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 193 huellas con modelo.
 
-681 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+689 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -62,6 +62,9 @@ El código de la primera columna permite localizar las construcciones en el busc
 | ipanema | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | olimpica-villa-santos | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plaza-del-parque | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-59b-157 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-59b-185 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-59b-201 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-64c-91a | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | riomar-aberdeen | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-aletas | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -159,6 +162,8 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-100-arco | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-100-reja | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-100-vecina | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-103-alero | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-103-damero | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-104-piedra | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-104-terraza | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-106-balcon | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -178,6 +183,9 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49d-patio | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-tejas | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-vertientes | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-96a-alero | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-96a-arco | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-96a-palmas | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-98b-bloques | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-99-107 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-alameda-100 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -251,7 +259,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-tejas-50 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-teresita-marfil | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-teresita-ocre | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| villa-teresita-teja | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| villa-teresita-teja | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-the-point | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-tower19 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-vecina-74 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

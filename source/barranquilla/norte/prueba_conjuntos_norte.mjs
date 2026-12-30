@@ -35,6 +35,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-103-damero':1,'villa-103-alero':1,'riomar-59b-201':1,'riomar-59b-185':1,'riomar-59b-157':1,'villa-96a-palmas':1,'villa-96a-alero':1,'villa-96a-arco':1,
  'villa-106-hastiales':1,'villa-106-local':1,
  'riomar-vecina-laureles':1,'riomar-aura-85':1,'riomar-esquina-59b-85':1,
  'riomar-pabellones-58':1,'riomar-toldo-58':1,'villa-100-arco':1,'villa-100-reja':1,'villa-100-antepecho':1,'villa-100-vecina':1,
@@ -602,4 +603,28 @@ for(const [id,destino] of red.norte){
   if(Math.abs(w-3.474)<.001&&Math.abs(f-.326)<.001)gradas++
  }},{get:(o,k)=>o[k]??(()=>{})}))
  assert.equal(gradas,10)
+}
+
+// La vista de la 49D cruza el orden de la panorámica desde La Ría.
+{
+ const rio=red.norte.get('villa-teresita-teja'),vecino=red.norte.get('villa-teresita-ocre')
+ assert.equal(rio.n,'River View')
+ assert.equal(vecino.n,'Ellenton')
+ for(const q of [rio,vecino]){
+  assert.deepEqual(q.perspectivas.map(t=>t.vista),['entrada','torres'])
+  const {ojo:[x,h,z],rumbo,inclinacion,campo,origen:[a,b]}=q.perspectivas[1]
+  const cam=new T.PerspectiveCamera(campo,1000/556,.04,165)
+  const y=cota(a,b)+h
+  cam.position.set(x,y,z)
+  cam.lookAt(x+Math.sin(rumbo),y-Math.tan(inclinacion),z-Math.cos(rumbo))
+  cam.updateMatrixWorld()
+  const proyectar=(ed,h)=>{
+   const [u,v]=ed.ocultar[0]
+   return new T.Vector3(u,cota(u,v)+h,v).project(cam)
+  }
+  const izq=proyectar(rio,12),der=proyectar(vecino,12)
+  assert.ok(izq.x<0&&der.x>0&&der.x-izq.x>.24,'Orden de los portales de la 49D')
+  for(const ed of [rio,vecino])for(const h of [1.5,ed.alturaJuego])
+   assert.ok(Math.abs(proyectar(ed,h).y)<1,'Altura visible desde la 49D')
+ }
 }
