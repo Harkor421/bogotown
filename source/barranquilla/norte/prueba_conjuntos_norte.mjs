@@ -35,6 +35,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-vecina-laureles':1,'riomar-aura-85':1,'riomar-esquina-59b-85':1,
  'riomar-pabellones-58':1,'riomar-toldo-58':1,'villa-100-arco':1,'villa-100-reja':1,'villa-100-antepecho':1,'villa-100-vecina':1,
  'riomar-oculo-57':1,'riomar-chaflan-85':1,'riomar-jardin-57':1,
  'villa-49c-losa':1,'villa-49c-cercha':1,'villa-49c-retranqueo':1,
@@ -500,7 +501,8 @@ for(const [id,destino] of red.norte){
   }
  }
  assert.equal(cimas.size,perfiles.incluidos.size)
- assert(cimas.size>=11&&piezas<300)
+ assert(cimas.size>=13&&piezas<300)
+ assert(cimas.get('buena-palm-avenue')>66&&cimas.get('buena-bonavista')>56)
  assert(cimas.get('plaza-del-parque')>15&&cimas.get('buena-alkosto')>12)
  assert(cimas.get('ghl-collection')>45&&cimas.get('ghl-barranquilla')>45)
  assert.equal(escena.children.length,siluetas.size)
@@ -572,4 +574,31 @@ for(const [id,destino] of red.norte){
  assert.equal(trazo[0][0],'save')
  assert.equal(trazo.at(-1)[0],'restore')
  assert.ok(trazo.every(([, ...nums])=>nums.every(Number.isFinite)))
+}
+
+{
+ const palma=red.norte.get('buena-palm-avenue'),vista=palma.perspectivas.find(q=>q.vista==='torres')
+ const [x,y,z]=vista.ojo
+ for(const aspecto of [390/844,16/9]){
+  const campo=Math.max(vista.campo+12*Math.max(0,1-aspecto),Math.min(105,360/Math.PI*Math.atan(vista.encuadre/aspecto)))
+  const cam=new T.PerspectiveCamera(campo,aspecto,.04,220)
+  const h=cota(...vista.origen)+y
+  cam.position.set(x,h,z)
+  cam.lookAt(x+Math.sin(vista.rumbo),h-Math.tan(vista.inclinacion),z-Math.cos(vista.rumbo))
+  cam.updateMatrixWorld()
+  const filas=inventarioNorte(red,true).filter(q=>q.modelo===palma.id)
+  assert.equal(filas.length,2)
+  for(const q of filas)for(let j=0;j<q.huella.length;j+=2){
+   for(const v of [0,q.alto]){
+    const t=new T.Vector3(q.huella[j],cota(q.x,q.z)+v,q.huella[j+1]).project(cam)
+    assert.ok(Math.max(Math.abs(t.x),Math.abs(t.y))<1,'Palm Avenue '+aspecto+' / '+t.x+' / '+t.y)
+   }
+  }
+ }
+ const hotel=red.norte.get('buena-atlantis')
+ let gradas=0
+ hotel.dibujar(new Proxy({detalle:false,caja(x,y,z,w,h,f){
+  if(Math.abs(w-3.474)<.001&&Math.abs(f-.326)<.001)gradas++
+ }},{get:(o,k)=>o[k]??(()=>{})}))
+ assert.equal(gradas,10)
 }

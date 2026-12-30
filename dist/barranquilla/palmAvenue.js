@@ -6,65 +6,91 @@ const pares=[-1,1],salmon=0xd18a65,tierra=0xa75b43,coral=0xc47754,canto=0xd99b77
 const arena=0xe8c5a2,cal=0xf8edd8,perfil=0xb7b7ac,pizarra=0x383a39,hierro=0x54443c
 const vidrio=[0x516a79,0x77969b,0x5b797e,0x6b868f,0x3b5963,0x476579,0x698695]
 const caja=d=>(x,y,z,w,h,f,c,a=0)=>d.caja(x,y,z,w,h,f,a,c)
+// Cada par [fin de tramo, fondo] se mide desde el centro de su torre.
+// Los dos contornos se leen en X creciente. El primero mira al acceso.
+// Se promedian las diferencias de centímetros en los muros casi paralelos.
+const perfilesPalm=[
+ [
+  [[-11.5,5.94],[-4.41,4.2],[-1.34,5.69],[4.83,4.77],[6.92,5.62],[10.7,4.05],[16.03,5.32]],
+  [[-2.77,5.3],[-.89,3.1],[2.76,5.42],[4.66,3.27],[10.68,5.93],[14.45,5.28],[16.03,4.42]]
+ ],[
+  [[-13.5,6.85],[-5.7,4.7],[-2.3,6.7],[4.4,5.9],[6.8,6.9],[13.3,5.3],[19.1,7]],
+  [[-3.6,7.1],[-1.5,3.4],[2.5,5.9],[4.6,3.4],[11.3,6.3],[15.4,5.4],[19.1,4.7]]
+ ]
+]
 function torre(d,p,j){
  const [X,Z,a,w,f]=p
  d.orientar(X,Z,a)
  const b=caja(d),alta=d.detalle
- const frente=f/2,alto=3.04,inicio=4.15,techo=inicio+20*alto
- // El núcleo se eleva por encima del peto. Los paños son independientes
- // para conservar las sombras en las cuatro ranuras de cada cara larga.
- b(0,techo*.5,0,w-.31,techo,f-2.92,tierra)
- b(0,(techo+1.13)*.5,0,w*.112,techo+1.13,f,salmon)
- b(0,techo+1.18,0,w*.112+.21,.16,f+.17,canto)
- b(0,techo-.12,0,w-.12,.29,f-.18,arena)
- b(0,.72,0,w-.29,5.41,f-.59,coral)
- for(const s of pares){
-  b(w*.185*s,techo*.5,0,w*.192,techo,f-.94,salmon)
-  b(w*.414*s,techo*.5,0,w*.172,techo,f-.34,salmon)
-  b((w*.5-.31)*s,techo*.5,0,.64,techo,f-.55,tierra)
-  b((w*.5-.31)*s,techo*.5,0,.71,techo,f*.277,coral)
-  b((w*.5-.3)*s,techo+.22,0,.21,.62,f-.29,coral)
-  for(const r of pares){
-   b(w*.275*s,techo+.16,r*(frente-.4),w*.433,.54,.22,coral)
-   b(w*.275*s,techo+.47,r*(frente-.4),w*.434,.085,.31,canto)
-   // Zócalo de la torre con ventanal a cada lado del núcleo.
-   b(w*.232*s,1.41,r*(frente-.03),w*.298,4.55,.19,arena)
-   b(w*.232*s,1.93,r*(frente+.073),w*.257,3.26,.13,vidrio[4])
-   b(w*.232*s,3.82,r*frente,w*.311,.247,1.4,cal)
-   if(alta)for(let i=-2;i<=2;i++)
-    b(w*(.232+i*.044)*s,1.93,r*(frente+.16),.064,3.37,.09,perfil)
-  }
- }
- // Ventanas cortas con alféizares, sin una cinta continua de vidrio.
- // La variación se mantiene estable entre detalle medio y próximo.
+ const alto=3.04,inicio=4.15,techo=inicio+20*alto
+ // El borde más bajo de la segunda torre está 1,42 m bajo el centro.
+ const extremo=perfilesPalm[j][0].at(-1)[0],base=j?1.742:1.233
+ // El remate corresponde al eje alto de cada torre.
+ b(.863,techo+.41,0,w*.114,1.44,f-.81,salmon)
+ b(.863,techo+1.18,0,w*.114+.21,.16,f-.66,canto)
  function ventana(x,y,z,an,h,r,t){
   b(x,y,z,an,h,.126,vidrio[t%vidrio.length])
   if(!alta)return
-  b(x,y-h*.5-.034,z+r*.047,an+.14,.084,.223,arena)
-  if(y<26&&an>1.75)for(const m of [-1,1])
+  b(x,y-h*.5-.034,z+r*.047,an+.129,.084,.214,arena)
+  if(y<26&&an>1.75)for(const m of pares)
    b(x+m*an*.165,y,z+r*.074,.051,h,.059,perfil)
  }
- for(let k=0;k<20;k++){
-  const y=inicio+k*alto
-  for(const s of pares){
-   // Ventana de la caja de escalera sobre el lado corto.
-   b(s*(w*.5+.064),y+1.53,0,.12,1.1,f*.164,vidrio[(k+j+1)%7])
-   if(alta)b(s*(w*.5+.094),y+.919,0,.27,.092,f*.183,arena)
-   for(const r of pares){
-    const t=(k*5+(r+1)*2+s+4*j+7)%7
-    ventana(s*w*.023,y+1.58,r*frente,w*.024,.81,r,t)
-    ventana(s*w*.415,y+1.57,r*(frente-.17),w*.11,1.13,r,t+1)
-    for(const m of pares)ventana(s*w*(.185+.047*m),y+1.57,r*(frente-.47),w*.073,1.14,r,t+m+3)
-    b(s*w*.0725,y+1.44,r*(frente-1.418),w*.031,1.53,.12,vidrio[4])
-    b(s*w*.3045,y+1.32,r*(frente-1.417),w*.046,2.31,.114,vidrio[t])
-    // Balcón angosto, retirado del plano exterior entre los machones.
-    b(s*w*.3045,y+.045,r*(frente-.94),w*.049,.16,1.23,arena)
-    b(s*w*.3045,y+.59,r*(frente-.362),w*.047,.88,.071,tierra)
-    if(alta){
-     b(s*w*.3045,y+1.084,r*(frente-.36),w*.047,.094,.12,perfil)
-     b(s*w*.0725,y+.12,r*(frente-.94),w*.033,.169,.93,coral)
-     if(k<6)b(s*w*.0725,y+1.09,r*(frente-.904),w*.033,.07,.51,arena)
-    }
+ for(const r of pares){
+  const tramos=perfilesPalm[j][r>0?0:1]
+  let ini=-extremo
+  for(const [i,[fin,fondo]] of tramos.entries()){
+   const x=(ini+fin)/2,l=fin-ini,z=r*fondo
+   const hueco=r>0?(i===1||i===5):(i===1||i===3)
+   const retranqueo=hueco?Math.min(tramos[i-1][1],tramos[i+1][1])-fondo:0
+   // La unión entre las mitades va por dentro del volumen, a Z=0.
+   b(x,(techo-base)*.5,z*.5,l,techo+base,fondo,hueco?tierra:salmon)
+   b(x,techo+.174,z-r*.109,l,.469,.229,coral)
+   b(x,techo+.441,z-r*.101,l,.091,.298,canto)
+   if(l>3.63&&!hueco){
+    b(x,1.82,z+r*.03,l-.118,4.211,.181,arena)
+    b(x,1.93,z+r*.138,l*.817,3.26,.124,vidrio[4])
+    b(x,3.829,z+r*.18,l-.084,.236,.605,cal)
+    if(alta)for(let m=1;m<=4;m++)b(x+(m-2.5)*l*.165,1.94,z+r*.21,.067,3.34,.071,perfil)
+   }
+   for(let k=0;k<20;k++){
+    const y=inicio+k*alto,t=(5*k+2*i+j+(r+1)*2)%7
+    if(hueco){
+     // La losa avanza dentro del retranqueo sin atravesar el machón.
+     const vuelo=Math.min(1.48,retranqueo-.064),an=Math.min(1.929,l-.069)
+     const lado=i===1?-1:1,u=x+lado*(l-an)*.5
+     b(u,y+1.29,z+r*.028,an*.84,2.294,.104,vidrio[t])
+     b(u,y+.057,z+r*(vuelo*.5),an,.179,vuelo,arena)
+     b(u,y+.586,z+r*(vuelo-.068),an,.916,.128,coral)
+     if(l-an>1.1){
+      const v=x-lado*an*.5
+      if(l-an>3.9)for(const m of pares)
+       ventana(v+m*.231*(l-an),y+1.573,z,.357*(l-an),1.142,r,t+m+3)
+      else ventana(v,y+1.573,z,.697*(l-an),1.142,r,t+3)
+     }
+     if(alta){
+      b(u,y+1.075,z+r*(vuelo-.068),an,.078,.147,perfil)
+      b(u,y+1.344,z+r*.102,.067,2.367,.068,perfil)
+     }
+    }else if(l>10){
+     for(let n=0;n<4;n++)ventana(x+(n-1.5)*l*.237,y+1.579,z,l*.174,1.122,r,t+n)
+    }else if(l>5.48){
+     for(const m of pares)ventana(x+m*l*.238,y+1.587,z,l*.353,1.143,r,t+m+3)
+    }else if(l<=2.49)ventana(x,y+1.609,z,l*.395,.889,r,t)
+    else ventana(x,y+1.57,z,l*.648,1.153,r,t+1)
+   }
+   ini=fin
+  }
+ }
+ // El testero conserva una ranura vertical junto al paño central.
+ for(const s of pares){
+  b(s*(extremo+.012),techo*.5,-.54,.071,techo,f*.217,tierra)
+  for(let k=0;k<20;k++){
+   const y=inicio+k*alto
+   b(s*(extremo+.046),y+1.53,-.52,.116,1.107,f*.155,vidrio[(k+j+1)%7])
+   b(s*(extremo+.038),y+1.573,2.67,.107,.946,f*.118,vidrio[(k+j+3)%7])
+   if(alta){
+    b(s*(extremo+.073),y+.928,-.534,.224,.087,f*.172,arena)
+    b(s*(extremo+.071),y+1.051,2.67,.196,.083,f*.137,arena)
    }
   }
  }
@@ -118,6 +144,8 @@ export const palmAvenue=[{
  id:'buena-palm-avenue',n:'Palm Avenue',dir:'Calle 99 #56-41',
  fuente:'https://noesis.uis.edu.co/server/api/core/bitstreams/51f7c9f1-c240-4e0f-a757-841b69a24a0f/content#page=23',
  x:x+14*sin(a),z:z+14*cos(a),a:-a,elevacion:-.169,radio:215,
+ perspectivas:[{vista:'torres',nombre:'Ambas torres',origen:torres[0].slice(0,2),
+  ojo:[-2916.46,36.29,-1760.38],rumbo:-.012,inclinacion:.034,campo:49,encuadre:.563}],
  residenciaPropia:670850177,ocultar:torres.map(([X,Z])=>[X,Z]),
  dibujar(d){
   for(const [j,p] of torres.entries())torre(d,p,j)

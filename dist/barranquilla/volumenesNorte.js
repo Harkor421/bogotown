@@ -85,7 +85,7 @@ export const volumenesNorte={
  'villa-bijao':[[22.4,0xf3efe6]],
  'buena-bonavista':[[49.92,0xf3f5ef,16],[56.16,0xf3f5ef,18],[56.16,0xf3f5ef,18]],
  'buena-santillana':[[55.8,0xd4cdc0],[55.8,0xd4cdc0]],
- 'buena-palm-avenue':[[66.08,0xd18a65],[66.08,0xd18a65]],
+ 'buena-palm-avenue':[[64.95,0xd18a65,21],[64.95,0xd18a65,21]],
  'villa-skorpio':[[35.45,0xf5f6f5]],
  'villa-alameda-towers':[[49.7,0xae5e41],[49.7,0xae5e41]],
  'villa-alameda-100':[[47.85,0xb26243],[50.9,0xb26243]],

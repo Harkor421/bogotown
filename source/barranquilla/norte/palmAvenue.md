@@ -6,10 +6,25 @@ El destino `buena-palm-avenue` de `dist/barranquilla/palmAvenue.js` se ubica en 
 
 | Planta OSM | Centro local en metros | Frente y fondo | Orientación en radianes |
 | --- | --- | --- | --- |
-| 682888724 | −2888,1 y −1858,8 | 32,3 × 11,6 m | −0,25 |
-| 682888725 | −2944,7 y −1863,8 | 38,2 × 14,1 m | 0 |
+| [682888724](https://www.openstreetmap.org/way/682888724) | −2888,1 y −1858,8 | 32,06 × 11,87 m | −0,25 |
+| [682888725](https://www.openstreetmap.org/way/682888725) | −2944,7 y −1863,8 | 38,20 × 14,10 m | 0 |
 
 Se reemplazan las dos plantas de 21 niveles. Se conservan los dos volúmenes menores registrados en el conjunto 670850177. El eje de la entrada coincide con el portón del mapa y conserva un vano de 7,40 m. La vista inicial queda a 14 m del eje, hacia la calle 99.
+
+## Alturas y dirección
+
+La [resolución distrital 0357 de 2008](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/08/res-0357-2008.pdf#page=2) confirma el nombre y la dirección. Las fichas de [Conjunto Palm Avenue](https://valortotal.com.co/edificio/barranquilla/conjunto-palm-avenue) y [Calle 99 n.º 56-41](https://valortotal.com.co/edificio/barranquilla/calle-99-56-41) registran vivienda en veinte niveles. No hay una asociación segura entre cada ficha y cada identificador de OpenStreetMap. Se conserva la modulación de veinte hileras de ventanas sobre una base de acceso, que suma 21 niveles por planta cartográfica. En el juego el registro de la torre indica los 64,95 m de la fachada principal. El núcleo alcanza 66,08 m y el remate 66,21 m. Las alturas en metros son estimaciones.
+
+## Perfil de las dos torres
+
+Las plantas de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright) tienen escalonamientos distintos. Se proyectaron los vértices a los ejes de cada torre y se promediaron los extremos de los paños casi paralelos. Las dimensiones de la tabla son las de la caja exterior del cuerpo en planta. Para cada lado largo se generan siete paños según los cambios de profundidad. Se conservan los desniveles del terreno. El cimiento de la segunda torre baja 1,742 m respecto al centro para cubrir el vértice que queda 1,42 m por debajo de la rasante central.
+
+| Huella | Profundidad de los dos entrantes del lado opuesto al acceso, medida desde la cara del núcleo |
+| --- | --- |
+| 682888724 | 2,32 y 2,15 m |
+| 682888725 | 2,50 y 2,50 m |
+
+Las medidas corresponden a la diferencia entre las caras en la planta. Los vanos y antepechos se ajustan al largo de cada paño. La [ficha de alojamiento de la dirección](https://www.reservarhotel.com/colombia/hoteles-en-barranquilla/apartamento-buenavista-barranquilla.html) menciona un balcón con vista a la piscina, pero no identifica en cuál torre se encontraba. La [inspección de 2023](https://es.scribd.com/document/672940733/Revision-s-a-i-Edificio-Palm-Avenue-1-2) confirma la presencia de portería, administración, salón social y piscina, sin una planta que localice esos usos. Siguen pendientes los anexos [1366735820](https://www.openstreetmap.org/way/1366735820) y [682947246](https://www.openstreetmap.org/way/682947246).
 
 ## Alcance de la reconstrucción
 
@@ -19,4 +34,4 @@ La imagen de archivo no muestra claramente la entrada ni todo el perímetro de l
 
 ## Comprobación del módulo
 
-La prueba aislada de las dos variantes dio 2.958 instancias en detalle cercano y 1.457 en intermedio, contando las palmas simplificadas en esta última variante. Se comprobó que las dimensiones fueran positivas y las coordenadas finitas. Con el terreno plano, tres rayos encontraron el portón, la marquesina y la segunda torre. El ensayo del rótulo comprobó nueve puntos de la placa desde tres alturas. Estas comprobaciones aisladas no evalúan el tráfico, el arbolado exterior ni los cuadros por segundo del navegador.
+La prueba aislada de las dos variantes dio 3.404 instancias en detalle cercano y 1.584 en intermedio, contando las palmas simplificadas en esta última variante. Se comprobó que las dimensiones fueran positivas y las coordenadas finitas. Con el terreno del juego, tres rayos alcanzaron el conjunto a 14,22, 13,30 y 78,32 m. El ensayo del rótulo comprobó el centro y cuatro puntos de la placa desde tres alturas, con 15 impactos en la superficie del texto. Estas comprobaciones aisladas no evalúan el tráfico, el arbolado exterior ni los cuadros por segundo del navegador.

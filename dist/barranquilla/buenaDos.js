@@ -115,7 +115,7 @@ function parque(d){
 const torre=[-2975.1,-1334.4,-.39],locales=[-2988.6,-1357.4,-.39]
 const foto52='https://cf.bstatic.com/xdata/images/hotel/max1024x768/599271991.jpg?hp=1&k=46abb367f348a82f783350579c09a56c6e6d3d78d396885604557d1489145d96&o='
 function atlantis(d){
- const {b,alta,vidrio,gradas,jardin}=taller(d,torre)
+ const {b,alta,vidrio,jardin}=taller(d,torre)
  const gris=0x898884,cemento=0xa8a49c
  b(0,18.3,-1,11.05,40.92,19.6,cal)
  b(-4.95,20.62,9.8,1.17,33.86,2.2,gris)
@@ -143,19 +143,83 @@ function atlantis(d){
    d.esfera(4.75,y+.9+i*.68,9.675,.19,.19,.042,acero)
   }
  }
- b(-2.12,2,9.78,6.82,3.94,2.04,cal)
- vidrio(-3.04,3.41,10.845,4.41,.62,4)
- vidrio(3.04,2.55,10.58,4.1,2.89,4,1)
- b(0,2.95,10.862,2.23,1.53,.28,cal)
- d.panel(0,2.95,11.03,0,2.14,.42,'at52',g=>{
-  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#343633'
-  g.font='bold 86px Georgia';g.fillText('A t l a n t i s',514,44,996)
-  g.font='bold 38px Arial';g.fillText('S U I T E S',685,107)
+ // Foto desde el pie de la escalera. El rótulo queda en la franja
+ // horizontal del muro izquierdo, con el lector junto a la puerta.
+ const piedra=0x222426,umbral=1.89,frente=10.804
+ b(-2.222,1.886,9.787,6.606,4.088,2.035,cal)
+ b(3.303,.792,9.713,4.46,2.161,2.036,antracita)
+ vidrio(-3.027,3.466,frente,4.444,.45,4)
+ b(3.299,2.916,10.403,4.446,2.146,.561,sombra)
+ for(const [x,w,j] of [[1.362,.476,4],[2.023,.765,0],[3.043,1.181,2],[4.071,.741,1],[4.961,.939,2]]){
+  b(x,2.907,10.734,w,2.063,.086,vidrios[j])
+  b(x-w*.5-.029,2.901,10.789,.058,2.112,.061,acero)
+ }
+ b(2.837,3.669,10.793,1.952,.05,.078,acero)
+ b(0,3.926,10.439,11.019,.135,1.635,crema)
+ b(.009,2.967,10.837,1.89,1.108,.091,cal)
+ d.panel(.009,3.084,10.901,0,1.668,.606,'at52',g=>{
+  g.textAlign='center';g.textBaseline='middle'
+  g.fillStyle='#66635e'
+  g.font='bold 71px Georgia';g.fillText('ATLANTIS',512,67,958)
+  g.font='italic 44px Georgia';g.fillText('Suites',711,106,511)
+  for(let j=0;j<2;j++){
+   g.fillStyle=j?'#417ca7':'#164778'
+   g.beginPath()
+   const y=4+18*j
+   g.moveTo(362,y);g.bezierCurveTo(428,y+10,494,y-1,574,y+18)
+   g.bezierCurveTo(484,y+24,433,y+27,362,y);g.fill()
+  }
  })
- gradas(2.96,10.89,3.5,1.26,7,0x805647)
- b(-2.14,.16,11.49,6.27,1.93,1.39,0x997964)
- jardin(-2.14,11.51,6.16,.97)
- d.arbol(5.05,12.34,4.04,'palma')
+ // Diez contrahuellas oscuras y un único pasamanos hacia la izquierda.
+ const u=2.646,z=11.324
+ b(u,1.041,10.887,3.476,1.697,.567,piedra)
+ for(let i=0;i<10;i++){
+  const y=umbral-i*.155
+  b(u,(y+.084)*.5,z+i*.319,3.474,y-.084,.326,i%2?piedra:0x292b2e)
+  if(alta)b(u,y-.018,z+.149+i*.319,3.478,.035,.045,0x676968)
+ }
+ for(const i of [0,5,9])b(1.027,umbral+.445-i*.155,z+i*.319,.049,.917,.054,acero)
+ for(const dy of alta?[.261,.469,.681,.909]:[.909])
+  d.viga(1.027,umbral+dy,z,1.027,umbral+dy-1.395,z+2.871,dy>.8?.034:.012,acero)
+ b(-2.193,.94,11.393,6.134,1.922,1.108,cal)
+ b(-2.191,1.931,11.396,6.211,.099,1.155,crema)
+ jardin(-2.217,11.417,5.998,1.664)
+ b(4.94,.961,11.208,1.028,1.984,1.117,0xe7d1bb)
+ jardin(4.984,11.258,.989,1.654)
+ if(alta){
+  b(.981,2.861,10.89,.104,.172,.039,antracita)
+  b(.985,2.891,10.915,.063,.048,.02,0x5689bf)
+  for(const r of pares)b(2.426+.07*r,2.817,10.842,.032,.484,.064,acero)
+  for(let i=0;i<4;i++)b(-2.225,2.574+i*.269,10.812,6.531,.012,.014,0xd4d3c9)
+  for(let i=0;i<26;i++){
+   const x=-4.967+.221*i
+   d.esfera(x,2.214+.079*sin(7*i),11.693,.144,.353,.131,i%3?0x667735:0x9ea251)
+  }
+  for(const x of [-4.443,-1.492,4.949])for(let i=0;i<5;i++)
+   d.esfera(x+i*.077,2.217+.062*sin(i),11.781,.089,.071,.125,i%2?0xa773a4:0xbc89b0)
+  for(const x of [-2.828,.186,3.142])b(x,3.831,11.048,.127,.065,.131,0xfff2d6)
+ }
+ // El talud de césped se apoya en el terreno a la derecha de los peldaños.
+ d.superficie(5.274,0,13.255,'Jardín de Atlantis',T=>{
+  const geometria=new T.BoxGeometry(1.767,1,3.04)
+  const p=geometria.attributes.position
+  for(let i=0;i<p.count;i++)
+   p.setY(i,p.getY(i)>0?1.118-.486*p.getZ(i):.042)
+  geometria.computeVertexNormals()
+  const texel=new Uint8Array(32*32*4)
+  for(let i=0;i<1024;i++){
+   const tono=13*sin(i*12.91+sin(i*.43)*32.6)
+   texel.set([106+tono,136+tono,66+tono,255],i*4)
+  }
+  const map=new T.DataTexture(texel,32,32)
+  map.colorSpace=T.SRGBColorSpace
+  map.wrapS=map.wrapT=T.RepeatWrapping
+  map.repeat.set(3,5)
+  map.magFilter=T.LinearFilter
+  map.needsUpdate=true
+  return {geometria,map}
+ })
+ d.arbol(5.353,12.391,5.971,'palma')
  b(-6.98,1.03,8.82,2.89,3.36,.25,0x99999a)
  if(alta)for(let y=.27;y<2.7;y+=.18)b(-6.98,y,8.977,2.87,.05,.048,acero)
  d.orientar()
@@ -456,6 +520,8 @@ export const buenaDos=[
   residenciaPropia:683340793,...camara(altos[0],60.5,22,52.4,3.63,-.213),
   ocultar:altos.map(([x,z])=>[x,z]),dibujar:parque},
  {id:'buena-atlantis',n:'Atlantis Suites',dir:'Carrera 52 #94-318',fuente:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/8b/13/ce/atlantis-suites.jpg?h=-1&s=1&w=700',
+  perspectivas:[{vista:'escalera',nombre:'Escalera de Atlantis Suites',origen:torre.slice(0,2),
+   ojo:[mundo(torre,2.528,16.821)[0],1.977,mundo(torre,2.528,16.821)[1]],rumbo:-torre[2],inclinacion:-.047,campo:67,encuadre:.424}],
   ...camara(torre,-2.1,40,0,10.9,-.348),ocultar:[torre.slice(0,2)],dibujar:atlantis},
  {id:'buena-luxury',n:'Luxury Plaza',dir:'Calle 98 #52-12',fuente:foto52,alcance:'Vista desde la carrera 52',
   ...camara(locales,-44,16,-8,3,-.025),ocultar:[locales.slice(0,2)],dibujar:luxury},

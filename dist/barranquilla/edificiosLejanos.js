@@ -8,6 +8,7 @@ import {acabadoLejano,volumenesLejanos} from './horizonte.js'
 // El signo identifica los edificios sin retícula de ventanas a distancia.
 const perfiles=new Map([
  ['ghl-collection',1],['ghl-barranquilla',1],['villa-alameda-towers',1],
+ ['buena-palm-avenue',1],['buena-bonavista',1],
  ['riomar-lunique',1],['riomar-american-golf',1],
  ['plaza-del-parque',-1],['buena-homecenter',-1],['buena-constructor',-1],
  ['buena-alkosto',-1],['villa-santa-teresita',-1],['riomar-marymount',-1]
@@ -25,7 +26,7 @@ function edificiosLejanos(red){
   function caja(u,y,v,w,h,d,a,tonoNorte){
    // Conservar las alas, losas de cubierta y paños grandes. Se descartan
    // ventanas individuales, tablillas y piezas que nunca superan un píxel.
-   if(!(max(w,d)>4&&min(w,d)>=1.1&&(h>2.1||h>.16&&w*d>158)))return
+   if(!(max(w,d)>4&&min(w,d)>=1.1&&(h>2.1||h>.16&&w*d>158||id==='buena-palm-avenue'&&h>1.4&&y>60)))return
    const x=X+C*u+S*v,z=Z-S*u+C*v,k=clave(x,z)
    if(!celdas.has(k))celdas.set(k,{i:floor(x/256),j:floor(z/256),bloques:[]})
    const alto=y+h/2-max(0,y-h/2)
@@ -37,7 +38,7 @@ function edificiosLejanos(red){
   }
   // Estos elementos no modifican el contorno de los edificios seleccionados.
   q.dibujar({detalle:false,orientar,caja,ventanaArco:omitir,planta:omitir,
-   panel:omitir,aviso:omitir,arbol:omitir,farol:omitir,tronco:omitir,viga:omitir,
+   esfera:omitir,adoquin:omitir,perfiles:omitir,panel:omitir,aviso:omitir,arbol:omitir,farol:omitir,tronco:omitir,viga:omitir,
    mata:omitir,bajoMarquesina:omitir,cieloRaso:omitir,cristalClaro:omitir,verja:omitir,tejado:omitir})
  }
  const generico=b=>!incluidos.has(red.modeloNorte?.(b))
