@@ -47,7 +47,7 @@ function nenane({d,u,v,caja:B,bola:E,barra:L,cristal:G,suelo}){
   for(const [j,c] of colores.entries()){
    const x=.901+j*.441
    B(x,.862,V(2.768),.393,.421,.211,c,s*.43*sin(j*3.4))
-   E(x,.856,V(2.747),.239,.219,.196,c)
+   d.cojin(u+x,.856,v+V(2.747),.239,.219,.196,c,s*.43*sin(j*3.4))
   }
   B(2.766,.535,V(1.815),3.313,.069,.252,cedro)
   for(const x of [1.285,4.254])B(x,.414,V(1.807),.185,.232,.276,lila)

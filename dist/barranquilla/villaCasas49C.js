@@ -22,7 +22,7 @@ function casa(q,id,n,dir,fuente,alcance,calle,arriba,acera,s,detalle,vistas){
   if(!detalle)return
   d.orientar(q.x,q.z,g)
   const caja=(x,y,z,w,h,l,c,a=0)=>d.caja(x+u,y,z+v,w,h,l,a,c)
-  const bola=(x,y,z,w,h,l,c)=>d.esfera(x+u,y,z+v,w,h,l,c)
+  const bola=(x,y,z,w,h,l,c)=>d.redondo(x+u,y,z+v,w,h,l,c)
   const barra=(x,y,z,a,b,r,e,c)=>d.viga(x+u,y,z+v,a+u,b,r+v,e,c)
   const cristal=(x,y,z,w,h,l,c)=>d.detalle&&d.cristalClaro(x+u,y,z+v,w,h,l,c)
   const suelo=(X,Y,Z,w,f,terrazo=false,luz=[0,0,0,0])=>{

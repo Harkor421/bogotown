@@ -1,5 +1,5 @@
 // Santillana Club House, 99 entre 56 y 57. Contraste entre planta,
-// cartografía y galería de abril de 2026 en norte/santillanaPatio.md.
+// cartografía y galerías de Davivienda y Bienco en norte/santillanaPatio.md.
 import {cota} from './terreno.js'
 import {ejeSantillana,puntoSantillana as punto,nivelPatio} from './santillanaSuelo.js'
 
@@ -167,9 +167,19 @@ function juegos(d,h){
  for(const k of lados){
   const x=15.09+k*1.7,col=k===1?cielo:rojo
   b(x,1.314,-48.29,1.186,.145,1.249,madera)
-  d.tejado(x,h+2.504,-48.29,1.493,.547,1.416,0xbc6641)
+  d.tejado(x,h+2.504,-48.29,1.493,.547,1.416,0xbf5260)
   for(const s of lados)for(const t of lados)b(x+s*.523,1.33,-48.29+t*.546,.116,2.459,.117,madera)
-  for(const s of lados)b(x+s*.437,1.726,-48.905,.204,.85,.092,sol)
+  for(const s of lados){
+   b(x+s*.437,1.726,-48.905,.204,.85,.092,sol)
+   b(x,2.453,-48.29+s*.572,1.142,.214,.094,sol)
+   for(let i=-2;i<=2;i++)b(x+i*.253,2.648,-48.29+s*.572,.148,.184,.096,sol)
+   for(const t of lados)b(x+s*.523,.197,-48.29+t*.546,.138,.345,.147,0x2873a1)
+  }
+  b(x,1.743,-47.73,1.001,.871,.082,cielo)
+  b(x,.925,-47.719,1.007,.745,.078,sol)
+  b(x+k*.542,1.719,-48.285,.088,.862,1.026,cielo)
+  if(k>0)b(x+k*.542,.917,-48.283,.087,.741,1.044,sol)
+  else for(let i=0;i<3;i++)b(x+k*.548,.327+i*.307,-48.284,.151,.12,.887,rojo)
   for(let i=0;i<=13;i++){
    const t=i/13,u=-48.94-t*2.07,y=1.356-1.039*t*t*(3-2*t)
    b(x,y,u,.684,.156,.206,col)
@@ -179,7 +189,7 @@ function juegos(d,h){
   for(const s of lados)d.viga(15.16,h+.528,-53.747+k*.662+s*.194,15.16,h+2.567,-53.747+k*.662+s*.194,.014,acero)
   b(15.16,.514,-53.747+k*.662,.33,.076,.493,0x24644e)
  }
- d.viga(13.961,h+1.86,-48.28,16.293,h+1.86,-48.28,.485,0xf3bb63)
+ d.viga(13.961,h+1.86,-48.28,16.293,h+1.86,-48.28,.485,0xef902b)
  d.viga(15.16,h+2.572,-52.21,15.16,h+2.572,-55.31,.083,madera)
  // Balancín de resorte visible en primer plano desde el extremo de la cancha.
  if(d.detalle){
@@ -214,22 +224,64 @@ function juegos(d,h){
   d.tronco(x,h+1.778,z,.051,.051,3.496,blanco)
   for(const s of lados){
    d.viga(x,h+3.494,z,x+.372*s,h+3.394,z,.033,blanco)
-   d.esfera(x+.364*s,h+3.304,z,.138,.109,.139,blanco)
+   d.redondo(x+.364*s,h+3.304,z,.138,.109,.139,blanco)
   }
  }
 }
 // El borde de la cancha coincide con los lados de c32378. Conservar
 // la orientación propia de la pieza, ligeramente oblicua al patio.
 const cancha=[-2792.25,-1769.2,-1.9456]
+// En la vista desde el costado aparecen las marcas superpuestas de dos
+// deportes. La imagen se genera en coordenadas locales de la placa.
+function pintarCancha(g,W,H){
+ g.scale(W/9.235,H/17.491);g.translate(4.6175,8.7455)
+ g.fillStyle='#285495';g.fillRect(-4.62,-8.75,9.24,17.5)
+ const blanco='#e9e9db',amarillo='#f1ab2f'
+ function linea(c,w,x,z,u,v){
+  g.beginPath();g.moveTo(x,z);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()
+ }
+ function circulo(c,w,x,z,r,desde=0,hasta=2*PI){
+  g.beginPath();g.arc(x,z,r,desde,hasta);g.strokeStyle=c;g.lineWidth=w;g.stroke()
+ }
+ g.fillStyle='#3c575e'
+ for(const s of lados){
+  g.save();g.scale(1,s)
+  g.beginPath();g.arc(0,-8.049,4.16,0,PI)
+  g.arc(0,-8.049,2.894,PI,0,true);g.fill()
+  circulo(blanco,.081,0,-8.049,4.146,0,PI)
+  circulo(amarillo,.091,0,-8.049,2.913,0,PI)
+  g.fillRect(-4.62,-8.75,9.24,.706)
+  for(const k of lados){
+   g.fillRect(k<0?-4.62:4.097,-8.11,.523,8.11)
+   linea(amarillo,.092,k*4.062,-8.06,k*4.062,.01)
+   linea(blanco,.064,k*1.362,-8.059,k*1.362,-4.74)
+   linea(blanco,.065,k*4.372,-8.313,k*4.372,.002)
+  }
+  linea(blanco,.066,-4.42,-8.319,4.43,-8.319)
+  linea(amarillo,.111,-4.079,-8.056,4.079,-8.056)
+  linea(blanco,.064,-1.362,-4.741,1.362,-4.741)
+  circulo(blanco,.067,0,-4.731,1.178)
+  g.restore()
+ }
+ linea(blanco,.071,-4.38,0,4.38,0)
+ circulo(amarillo,.088,0,0,1.239)
+ let estado=121
+ const r=()=>((estado=Math.imul(1664525,estado)+1013904223)>>>0)/4294967296
+ for(let i=0;i<12416;i++){
+  g.fillStyle=i%53===0?'#d1d3c579':i%2?'#1a1d2b24':'#cbbfa017'
+  g.fillRect(r()*9.24-4.62,r()*17.5-8.75,r()*.043+.008,r()*.067+.01)
+ }
+}
 function deporte(d,nivel){
  const y=nivel-cota(cancha[0],cancha[1])+.526
  d.orientar(...cancha)
  const b=(x,h,z,w,t,f,c,a=0)=>d.caja(x,h+y,z,w,t,f,a,c)
  b(0,-1.918,0,9.239,3.796,17.515,0xc7b6a3)
- b(0,-.015,0,9.235,.06,17.491,0x24486b)
+ b(0,-.015,0,9.235,.06,17.491,0x285495)
+ if(d.detalle)d.losa(0,y+.078,0,9.235,17.491,pintarCancha)
  for(const s of lados){
-  b(4.102*s,.023,0,.056,.015,16.107,blanco)
-  b(0,.023,8.053*s,8.237,.015,.053,blanco)
+  b(4.102*s,.023,0,.056,.015,16.107,sol)
+  b(0,.023,8.053*s,8.237,.015,.053,sol)
   b(0,.024,6.371*s,2.742,.016,3.288,0x427198)
   for(const k of lados){
    b(k*1.364,.038,6.371*s,.052,.018,3.29,blanco)
@@ -252,23 +304,19 @@ function deporte(d,nivel){
   }
  }
  b(0,.027,0,8.2,.021,.054,blanco)
- if(d.detalle)for(const z of [0,4.73,-4.73])for(let i=0;i<32;i++){
-  const a=i*PI/16
-  b(1.179*sin(a),.053,z+1.179*cos(a),.239,.016,.05,blanco,a)
- }
  for(const s of lados)for(const lado of [false,true]){
   const l=lado?17.426:9.16,m=lado?8:4,v=lado?4.575*s:8.709*s
   const marco=(u,h,w,t,r,c)=>d.caja(lado?v:u,y+h,lado?u:v,lado?r:w,t,lado?w:r,0,c)
-  marco(0,.124,l,.239,.139,base)
-  for(const h of [.242,2.157,4.092])marco(0,h,l,.048,.071,azul)
+  marco(0,.509,l,.985,.132,0x35363a)
+  for(const h of [1.026,2.157,4.092])marco(0,h,l,.048,.071,azul)
   for(let i=0;i<=m;i++){
    const u=l*(i/m-.5)
    marco(u,2.107,.074,4.123,.071,azul)
    if(i===m||!d.detalle)continue
    const a=lado?PI*.5:0,U=u+l/(2*m)
-   d.verja(lado?v:U,y+2.158,lado?U:v,l/m,3.851,.016,a,azul)
+   d.verja(lado?v:U,y+2.559,lado?U:v,l/m,3.069,.016,a,azul)
   }
-  if(d.detalle)for(let j=1;j<23;j++)marco(0,.244+j*.167,l,.014,.017,azul)
+  if(d.detalle)for(let j=1;j<19;j++)marco(0,.986+j*.167,l,.014,.017,azul)
  }
 }
 const [xJ,zJ]=punto(14.963,-64.206)
@@ -285,7 +333,7 @@ export const santillanaPatio={
    ojo:[x,1.938,z],rumbo:atan2(X-x,z-Z),inclinacion:.263,campo:54}
  ],
  fuente:'https://bienesalalcancedetodos.davivienda.com/inmuebles-de-vivienda/apartamentos-000000003652',
- alcance:'Zona social según fotos de abril de 2026 y planta de Marval. Medidas estimadas. Uso del basamento sin verificar',
+ alcance:'Fotos de Davivienda y Bienco, planta de Marval. Medidas estimadas. Uso del basamento sin verificar',
  ocultar:[[-2792.2,-1769.2]],alto:1.24,pisosJuego:0,alturaJuego:4.8,
  solidos:[...vasos.map(p=>p.flatMap(([u,v])=>punto(u,v))),
   [-2798.7,-1776.7,-2802.1,-1768.1,-2785.8,-1761.7,-2782.4,-1770.3],

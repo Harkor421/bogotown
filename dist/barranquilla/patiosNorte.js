@@ -1,3 +1,4 @@
+import {cota} from './terreno.js'
 import {santillanaPatio} from './santillanaPatio.js'
 // Véase patiosNorte.md para plantas, fotografías y elementos estimados.
 // Centro, orientación, ancho, fondo, pisos, identificador de la planta.
@@ -32,9 +33,13 @@ function torre(d,[x,z,a,w,f,n]){
  // suavizar el contraste entre el cuerpo y los cuatro niveles de arcos.
  const zocalo=0xc8c0ae,cuerpo=0xd4cdc0,ala=0xeee7db,moldura=0xf4f1e9
  const b=situar(d,x,z,a)
- const paso=3.1,h=n*paso,r=f*.5-.27
+ const h=n*3.1,r=f*.5-.27
+ // La cota del jardín de la 56 está por encima del centro de cada torre.
+ // Integrar el vestíbulo en la primera franja evita sepultar sus vanos.
+ const piso=x===torres[0][0]?2.651:1.861,paso=(h-piso)/n,cornisa=piso+paso*5
+ const gris=0x87858a
  // Planta de cuatro apartamentos con dos entrantes laterales.
- for(const [base,tope,color] of [[-2,12.4,zocalo],[12.4,h,cuerpo]]){
+ for(const [base,tope,color] of [[-2,cornisa,zocalo],[cornisa,h,cuerpo]]){
   const y=(tope+base)*.5,t=tope-base
   b(0,y,0,17.35,t,15.74,color)
   for(const k of lados){
@@ -42,19 +47,19 @@ function torre(d,[x,z,a,w,f,n]){
    b(k*9.217,y,0,2.82,t,13.95,color)
    for(const j of lados){
     b(k*10.067,y,j*9.238,2.943,t,4.767,color)
-    b(k*5.231,y,j*13.181,6.743,t,4.098,color)
+    b(k*5.231,y,j*13.181,6.743,t,4.098,k>0?gris:color)
    }
   }
  }
  // En la foto desde la 57, las alas de los últimos pisos son claras.
  // Se mantiene el volumen continuo para la silueta a distancia.
- const remate=h-paso*3
+ const remate=h-paso*4
  for(const k of lados)for(const j of lados){
-  b(k*5.231,remate+4.65,j*13.181,6.781,9.293,4.163,0xeee9db)
-  b(k*10.067,remate+4.65,j*9.238,2.99,9.293,4.814,0xeee9db)
+  b(k*5.231,remate+2*paso,j*13.181,6.781,4*paso,4.163,k>0?gris:0xeee9db)
+  b(k*10.067,remate+2*paso,j*9.238,2.99,4*paso,4.814,0xeee9db)
  }
  // Cornisas escalonadas en los cambios de material y bajo los áticos.
- for(const y of [12.4,remate,h]){
+ for(const y of [cornisa,remate,h]){
   const t=y===h?.34:.23
   b(0,y,0,23.64,t,23.63,moldura)
   for(const k of lados)for(const j of lados){
@@ -78,13 +83,15 @@ function torre(d,[x,z,a,w,f,n]){
  }
  // Repetir ventanas solo en las caras que tienen huecos en la planta.
  for(let i=0;i<n;i++){
-  const y=i*paso,ph=i>=n-3
+  const y=piso+i*paso,ph=i>=n-4
   for(const k of lados){
    const cristal=(i+2*k)%4?azul:humo
    b(k*10.713,y+1.426,0,.126,2.407,11.54,cristal)
    b(k*11.483,y+.073,0,1.871,.225,13.48,moldura)
-   b(k*12.366,y+.988,0,.112,.096,13.421,blanco)
-   if(!d.detalle)b(k*12.357,y+.507,0,.083,.852,13.38,0xb4ac9e)
+   if(i)b(k*12.366,y+.988,0,.112,.096,13.421,blanco)
+   if(!i){
+    for(let j=-2;j<=2;j++)b(k*12.243,y+paso/2,j*3.24,.406,paso,.31,moldura)
+   }else if(!d.detalle)b(k*12.357,y+.507,0,.083,.852,13.38,0xb4ac9e)
    else{
     // Las barandas son abiertas. Cuatro secciones por nivel y dos puertas
     // correderas con un parteluz entre los apartamentos.
@@ -95,8 +102,8 @@ function torre(d,[x,z,a,w,f,n]){
      b(k*10.813,y+1.314,z,.088,2.201,.068,0xddd9ca)
     }
     for(const j of [-2,-1,0,1,2])b(k*12.414,y+.561,j*3.309,.072,.959,.077,blanco)
-    b(k*11.538,y+1.456,0,1.822,2.803,.151,i<4?zocalo:ph?moldura:0xd4cdc0)
-    if(i===3){
+    b(k*11.538,y+1.456,0,1.822,2.803,.151,i<5?zocalo:ph?moldura:0xd4cdc0)
+    if(i===4){
      for(const j of [-1.5,-.5,.5,1.5]){
       d.dintel(k*12.241,y+2.766,j*3.258,3.264,.644,.278,Math.PI*.5,zocalo)
       d.dintel(k*12.389,y+2.774,j*3.258,3.278,.473,.074,moldura)
@@ -106,20 +113,29 @@ function torre(d,[x,z,a,w,f,n]){
    for(const j of lados){
     const v=j*9.181
     b(k*11.54,y+1.65,v,.156,1.492,2.925,cristal)
-    b(k*8.647,y+1.617,j*13.318,.136,1.408,1.787,cristal)
+    const ventana=j*(k>0?13.718:13.318)
+    b(k*8.647,y+1.617,ventana,.136,1.408,1.787,cristal)
     b(k*10.026,y+1.611,j*11.636,2.194,1.451,.141,cristal)
-    if(i<4||ph)b(k*12.243,y+1.55,j*6.47,.331,3.072,.302,i<4?zocalo:moldura)
+    if(i<5||ph)b(k*12.243,y+paso/2,j*6.47,.331,paso,.302,i<5?zocalo:moldura)
     if(!d.detalle)continue
     b(k*11.612,y+.877,v,.178,.113,3.128,moldura)
-    b(k*8.725,y+.889,j*13.318,.204,.112,2.014,moldura)
+    b(k*8.725,y+.889,ventana,.204,.112,2.014,moldura)
     b(k*10.037,y+.853,j*11.702,2.365,.098,.146,moldura)
+    if(k>0){
+     // Ventanas emparejadas a ambos lados del balcón y persianas.
+     b(11.676,y+1.634,v,.164,1.583,.408,ph?ala:cuerpo)
+     b(11.666,y+2.427,v,.219,.108,3.112,moldura)
+     b(8.738,y+2.367,ventana,.215,.109,2.037,moldura)
+     if(i%3===1)d.verja(8.739,y+1.597,ventana,1.796,1.331,.028,Math.PI*.5,0xe3ded4)
+     if(i===4)for(const t of lados)d.dintel(11.714,y+2.313,v+t*.837,1.333,.284,.132,Math.PI*.5,moldura)
+    }
     if(i<6||ph){
      b(k*11.641,y+1.645,v,.086,1.451,.081,moldura)
      b(k*10.017,y+1.616,j*11.721,.073,1.453,.054,moldura)
-     b(k*12.319,y+1.555,j*3.2,.136,3.087,.125,i<4?zocalo:moldura)
+     b(k*12.319,y+paso/2,j*3.2,.136,paso,.125,i<5?zocalo:moldura)
     }
-    if(i===3)d.dintel(k*11.636,y+2.389,v,3.02,.381,.105,Math.PI*.5,moldura)
-    if(i<4||ph)b(k*5.236,y+.041,j*(r+.026),6.732,.053,.103,i<4?0xaea497:0xc8c2b7)
+    if(k<0&&i===4)d.dintel(k*11.636,y+2.389,v,3.02,.381,.105,Math.PI*.5,moldura)
+    if(i<5||ph)b(k*5.236,y+.041,j*(r+.026),6.732,.053,.103,i<5?0xaea497:0xc8c2b7)
    }
   }
  }
@@ -131,6 +147,55 @@ function torre(d,[x,z,a,w,f,n]){
   b(k*11.816,h+.035,0,2.613,.392,14.36,moldura)
   b(k*11.667,h-.338,0,2.057,.346,13.877,0xb6afa1)
  }
+}
+
+// Vista de Bienco desde la fila de estacionamientos. La planta de Marval
+// dibuja los cajones a lo largo de este lado de la segunda torre.
+const estacionados=[1,2]
+function plaza(u,v,w,f){
+ const [x,z,a]=torres[1],A=a+Math.PI/2,c=Math.cos(A),s=Math.sin(A)
+ return [[-1,-1],[-1,1],[1,1],[1,-1]].flatMap(([i,j])=>{
+  const U=u+i*w/2,V=v+j*f/2
+  return [x+c*U+s*V,z-s*U+c*V]
+ })
+}
+function parqueaderos(d){
+ const [x,z,a]=torres[1],A=a+Math.PI/2
+ const b=situar(d,x,z,A)
+ // En este eje el ancho recorre la hilera y el fondo apunta a la 56.
+ // El adoquín se apoya en la pendiente natural de cada cajón.
+ for(let j=0;j<9;j++){
+  const u=-15.214+2.645*j
+  d.adoquin(u,18.679,2.639,5.11,j%2?0x9b5e48:0xa0614b)
+  d.adoquin(u-1.301,18.686,.055,5.041,0xe8ac43)
+  const i=estacionados.includes(j)
+  if(i)d.estacionado(u,18.715,Math.PI,j===1?0x98918a:0xf3f1ed,undefined,false,.965)
+ }
+ const piso=(u,v)=>cota(x+Math.cos(A)*u+Math.sin(A)*v,z-Math.sin(A)*u+Math.cos(A)*v)-cota(x,z)
+ for(let j=0;j<9;j++){
+  const u=-15.214+2.645*j
+  const y=piso(u,16.597)
+  b(u,y+.102,16.597,1.912,.171,.224,0x2b2927)
+  if(d.detalle)for(const k of [-3,-1,1,3])b(u+k*.264,y+.122,16.604,.168,.174,.242,0xe1af34)
+  for(const v of [13.543,14.69,15.765]){
+   d.adoquin(u,v,2.642,1.123,0x985644)
+   b(u,piso(u,v)-.328,v,2.645,.691,1.131,0x9e624b)
+  }
+ }
+ // Borde de piedra y franja de plantas amarillas al pie del paño gris.
+ for(let j=0;j<7;j++){
+  const u=-15.31+j*1.291
+  const y=piso(u,12.328)
+  b(u,y-.185,12.272,1.297,.68,1.31,0x967f6d)
+  b(u,y+.178,12.291,1.297,.083,1.34,0xd7d2c7)
+  b(u,y+.22,12.318,1.276,.019,.933,0x4d6330)
+  for(let i=0;i<(d.detalle?4:1);i++)d.mata(u+(d.detalle?(i-1.53)*.36:0),y+.241,12.381,
+   .552+.096*Math.sin(i+j),i+j,i%2?0xa19728:0xc0a22d)
+ }
+ const y=piso(-13.537,12.645)
+ d.tronco(-13.537,y+1.487,12.662,.066,.06,2.747,blanco)
+ d.redondo(-13.537,y+2.862,12.662,.218,.17,.217,blanco)
+ d.tronco(-13.537,y+3.034,12.662,.2,.05,.145,marfil)
 }
 
 function entrada(d){
@@ -295,13 +360,22 @@ export const patiosNorte=[{
  }
 },{
  id:'buena-santillana',n:'Santillana',dir:'Calle 99 #56-48',
- x:-2845.845,z:-1825.325,a:1.958,elevacion:-.244,radio:144,
- residenciaPropia:677562762,alcance:'Balcones, cornisas y rejas según vista desde la esquina. Acceso y caras ocultas aproximados',
+ perspectivas:[
+  {vista:'parqueaderos',nombre:'Santillana desde el parqueadero',origen:[-2762.7,-1805.5],
+   ojo:[-2791.362,4.491,-1784.778],rumbo:.814906,inclinacion:-.536146,campo:82.784,encuadre:.534},
+  {vista:'cancha',nombre:'Cancha junto al patio',origen:[-2816.641997,-1781.327106],
+   ojo:[-2795.638,2.287,-1774.65],rumbo:2.3432,inclinacion:.267,campo:65,encuadre:.522}
+ ],
+ x:-2845.845,z:-1825.325,a:2.036,elevacion:-.082,radio:144,
+ residenciaPropia:677562762,alcance:'Esquina de la 57 y fachada del estacionamiento según fotos. Portería y caras ocultas aproximadas',
  fuente:'https://img1.wsimg.com/blobby/go/17ebe00b-f11c-48cd-b816-fd57c33b7a36/APTO%20SANTILLANA%201505%20T2%20FICHA%2028072020.pdf',
+ solidos:[...estacionados.map(j=>plaza(-15.214+2.645*j,18.715,1.975,4.31)),
+  plaza(-11.437,12.296,9.031,1.32)],alto:1.713,altosSolidos:[1.713,1.713,.748],
  ocultar:torres.map(([x,z])=>[x,z]),
  dibujar(d){
   for(const p of torres)torre(d,p)
   entrada(d)
+  parqueaderos(d)
   d.orientar()
  }
 },{
