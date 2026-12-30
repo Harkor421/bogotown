@@ -234,18 +234,37 @@ function cochera(d){
   const x=-.781+s*(j+.5)*.338
   b(x,3.386-.062*j,15.799,.372,.154,9.837,0x656665)
  }
- // Franja de listón metálico y dos hojas bajo la viga del garaje.
+ // Frente de barras y paso con listones a la derecha. La reja del
+ // costado sube desde el pilar del garaje hacia el antejardín.
  for(const x of [-5.096,2.385,5.159]){
   b(x,.624,20.868,.367,3.884,.424,piedra)
   b(x,2.593,20.868,.478,.109,.479,0xb28563)
  }
  b(.011,2.376,20.866,10.487,.357,.408,piedra)
- for(const [x,w,n] of [[-3.214,3.369,22],[.456,3.538,22],[3.821,2.438,13]]){
+ for(const [x,w,n] of [[-3.214,3.369,22],[.456,3.538,22]]){
   b(x,-.827,20.876,w,.563,.093,negro)
   for(const y of [-.559,1.483,2.141])b(x,y,20.878,w,.075,.073,negro)
   if(d.detalle)for(let j=0;j<=n;j++)b(x+(j/n-.5)*w,.793,20.897,.043,2.76,.054,negro)
   else for(let j=-2;j<=2;j++)b(x+j*w/4,.749,20.87,.071,2.768,.069,negro)
  }
+ // Umbral gris, doble hoja, franja de ventilación y aplique de muro.
+ b(3.771,.514,20.914,2.401,2.947,.115,0x41494b)
+ b(3.771,.381,20.986,2.268,2.351,.059,0xa66942)
+ for(let i=0;i<(d.detalle?16:4);i++){
+  const w=2.199/(d.detalle?16:4)
+  b(2.672+(i+.5)*w,.391,21.034,w-.013,2.299,.059,[0xb57a50,0xb98255,0xa46949,0x9d643d][i%4])
+ }
+ for(const x of [2.597,3.771,4.947])b(x,.461,21.069,.047,2.744,.054,0x3d3b37)
+ for(let i=0;i<13;i++)b(2.661+i*.185,1.843,21.025,.059,.503,.065,0x75787a)
+ for(const y of [-.914,1.612,2.085])b(3.768,y,21.026,2.389,.093,.114,0x424548)
+ b(5.137,1.755,21.136,.189,.173,.141,0xddd8c9)
+ for(let i=0;i<5;i++){
+  const z=19.979-i*1.69
+  b(5.133,-.899+.097*i,z,.238,.718,1.694,piedra)
+  for(const y of [-.475,1.388])b(5.133,y+.096*i,z,.066,.059,1.698,metal)
+  for(let j=0;j<5;j++)b(5.133,.551+.096*i,z-.681+.339*j,.049,2.162,.049,metal)
+ }
+ for(let i=0;i<6;i++)d.mata(4.966,-.377+i*.057,17.417-i*1.044,.861+cos(i)*.25,i,0x536b2d)
  d.adoquin(-1.263,18.574,7.444,14.17,0xa29e95)
  d.adoquin(3.792,19.062,2.503,14.025,0x978878)
  d.arbol(3.618,17.15,8.45,'arbol')
@@ -275,7 +294,7 @@ export const rioParque64=[
   fuente:fotosGym,dibujar:gimnasio},
  {id:'riomar-cochera-64',n:'Casa de la cochera junto al gimnasio',dir:'Carrera 64 al lado del 85-53 · Riomar',
   ...desde(vecino,-2.271,34.597,-.102,20.867,6.393,2,10.776,-.061,.496),
-  alcance:'Techo inclinado, cochera y reja según toma desde el parque · parte posterior, altura y reparto de ventanas estimados',
+  alcance:'Cochera, portón de madera y reja según vistas desde el parque y la casa contigua · parte posterior, altura y reparto de ventanas estimados',
   fuente:fotosGym,dibujar:cochera}
 ]
 for(const q of rioParque64)q.edificio.nombre=q.n

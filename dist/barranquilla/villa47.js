@@ -1,6 +1,7 @@
 // Carrera 48, Villa Santos. Catastro distrital (CC BY-SA 4.0), geometrías
 // adaptadas del levantamiento carrera48. Nombres e identificadores OSM.
-// Ver source/barranquilla/norte/villa47.md para fuentes y alcance por frente.
+// Ver source/barranquilla/norte/villa47.md y, para el balcón de Maxxis,
+// source/barranquilla/norte/villaVecinos.md.
 import {cota} from './terreno.js'
 const {sin,cos,atan2,min,max}=Math
 const H=28.08,arena=0xdbcab3,miel=0xc48055,rojo=0xad593f,marfil=0xf2ebdc,
@@ -161,7 +162,13 @@ function zaky(d){
 // distinta proporción y escalonamiento, además de sentidos de frente opuestos.
 function maxxis(d){
  const {b,vano,placa,piso,escalera,jardin}=herramientas(d,maxx)
- b(0,H/2-1,-.37,10.97,H+2,20.76,rojo)
+ // En el costado que mira a Piamonti el balcón queda dentro del muro.
+ // Se libera el vano completo en lugar de pegar la baranda a una ventana.
+ b(-.614,H/2-1,-.37,9.742,H+2,20.76,rojo)
+ b(4.858,H/2-1,-3.062,1.254,H+2,15.377,rojo)
+ b(4.858,H/2-1,8.901,1.254,H+2,2.218,rojo)
+ b(4.856,1.062,6.219,1.254,6.119,3.196,rojo)
+ b(4.857,H-.107,6.219,1.254,.218,3.196,rojo)
  b(0,H/2-1,0,3.99,H+2,22.1,rojo)
  b(0,H/2-1,0,11.61,H+2,6,rojo)
  b(0,H+.26,0,3.99,.53,22.1,rojo)
@@ -179,6 +186,20 @@ function maxxis(d){
    b(s*3.51,y+.98,10.672,3.11,.098,.114,metal)
    b(s*3.55,y+1.53,-10.783,2.22,1.65,.084,vidrio)
    for(const k of [-1,1]){
+    if(s===1&&k===1){
+     b(4.874,y+.006,6.213,1.242,.154,3.191,0xc6bfb6)
+     b(4.291,y+1.243,6.216,.084,2.311,3.034,i%3?0x536976:0x3b4d57)
+     b(5.378,y+.571,6.212,.063,.888,3.134,0x758c91)
+     b(5.384,y+1.056,6.212,.081,.074,3.176,metal)
+     if(d.detalle){
+      for(let j=0;j<4;j++)b(4.376,y+1.241,4.716+j*.998,.061,2.324,.055,marco)
+      for(const v of [.118,2.379])b(4.37,y+v,6.211,.062,.079,3.074,marco)
+      for(const v of [4.67,7.741])b(5.413,y+.578,v,.049,1.017,.057,metal)
+      b(5.357,y+.142,6.21,.196,.107,3.162,piedra)
+      b(5.84,y+1.68,1.63,.116,.77,.93,oscuro)
+     }
+     continue
+    }
     b(s*5.505,y+1.61,6.218*k,.088,1.47,2.23,vidrio)
     if(d.detalle){
      b(s*5.56,y+1.61,6.218*k,.067,1.51,.047,marco)
@@ -304,8 +325,8 @@ export const villa47=[
   'https://www.openstreetmap.org/way/751892510',
   'Planta y dirección',[lan],1.88,24.54,-.29,lanzerotti),
  vista('maxxis','Edificio Maxxis','99-121',
-  'https://rentola.co.com/listings/apartamento-carrera-48-99-121-apto-203-edificio-maxxis-villa-santos-barranquilla-pf1a062',
-  'Material de fachada',[maxx],-1.17,28.26,-.259,maxxis),
+  'https://cdn2.infocasas.com.uy/repo/img/6a7f6dfb670b0_infocdn__d67e37fc-a319-48dc-aa97-ce9e97e06bbe.jpeg',
+  'Balcón lateral y corredera · repetición por planta, acceso y remate estimados',[maxx],9.51,28.22,-.259,maxxis),
  vista('99-107','Viviendas del 99-107','99-107',
   'https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310',
   'Plantas de las casas',casas,2.129,28.38,-.106,pareadas)

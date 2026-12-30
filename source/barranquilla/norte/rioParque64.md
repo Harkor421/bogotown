@@ -7,7 +7,7 @@ Los cuatro frentes se dibujan en la celda −6006, con el eje local positivo dir
 | riomar-laureles-64 | [674998460](https://www.openstreetmap.org/way/674998460) | Frente, placa 85-35 del inventario | 62 y 164 |
 | riomar-torre-parque-64 | [674749014](https://www.openstreetmap.org/way/674749014) | Costado | 345 y 597 |
 | riomar-body-soul | [674749017](https://www.openstreetmap.org/way/674749017) | Frente, placa 85-53 | 125 y 315 |
-| riomar-cochera-64 | [674998456](https://www.openstreetmap.org/way/674998456) | Acceso contiguo | 76 y 133 |
+| riomar-cochera-64 | [674998456](https://www.openstreetmap.org/way/674998456) | Acceso contiguo | 139 y 199 |
 
 ## Una entrada y una torre
 
@@ -22,3 +22,7 @@ Se estimaron el semisótano, el reparto de los vanos del costado, la cubierta y 
 La [vista frontal](https://tzwzeefmybclqglisjrc.supabase.co/storage/v1/object/public/gym-photos/08a72af0-4954-4013-b3a8-842d3edba586/0.jpg) de [Daily Sweat](https://www.dailysweat.co/es/colombia/barranquilla/body-soul-gym-0c5955) y la [toma desde el parque](https://cdns3.fitfit.fitness/co/media/items/originals/6-Body-Soul-Gym-qV0LQ.jpg) de [FitFit](https://co.fitfit.fitness/es/i/6-body-soul-gym/) muestran el mismo volumen turquesa bajo una cubierta inclinada y un frente de vidrio con diagonales en V, la baranda horizontal, la escalera curva y el aviso del extremo derecho. La [dirección del gimnasio](https://www.waze.com/es/live-map/directions/co/atlantico/barranquilla/body-and-soul-gym?to=place.ChIJd3yKlLot9I4R8mZHkRpwoWE) coincide con la posición del 85-53 en la acera. La entrada mira hacia el parque en el tramo 48904. Se conserva la pendiente de la explanada. Las fotos muestran dos versiones del vidrio superior y se dejó libre de publicidad temporal.
 
 A la derecha del gimnasio se distinguen el techo de la cochera, los pilares de ladrillo, la reja oscura y un árbol. El modelo usa la siguiente planta sobre la carrera y respeta su giro. La posición de la reja, la distribución de la casa, la altura y su cubierta trasera son aproximadas. La placa 85-67 está cerca, sin confirmación en las fotos.
+
+## Costado de la cochera
+
+La [toma desde la cochera de la casa vecina](https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzXC9nNDcwNDQyMjAyNTExMjEwNDQ2NTAuanBlZyIsImVkaXRzIjp7Im5vcm1hbGlzZSI6dHJ1ZSwicm90YXRlIjowLCJyZXNpemUiOnsid2lkdGgiOjkwMCwiaGVpZ2h0Ijo2NzUsImZpdCI6ImNvbnRhaW4iLCJiYWNrZ3JvdW5kIjp7InIiOjI1NSwiZyI6MjU1LCJiIjoyNTUsImFscGhhIjoxfX19fQ%3D%3D) deja ver el paso de madera entre pilares con un marco gris, los barrotes claros sobre el zócalo que asciende hacia la casa y las plantas detrás de la reja. El modelo diferencia ese vano de las dos hojas de la entrada vehicular. El fondo y la altura del muro lateral siguen estimados.

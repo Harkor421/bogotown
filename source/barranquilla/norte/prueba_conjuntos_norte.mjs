@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-trinitaria-64':1,'riomar-ladrillo-64':1,'villa-piamonti':1,'riomar-patio-64b':2,'riomar-casa-64b-44':1,
  'riomar-laureles-64':1,'riomar-torre-parque-64':1,'riomar-body-soul':1,'riomar-cochera-64':1,
  'riomar-arco-57':1,'riomar-palma-57':1,'riomar-casa-grande-57':1,'riomar-marbella-91':1,'riomar-trebol-91':1,'riomar-montpellier':1,'riomar-par-57':1,'villa-caminos-alcazar':1,'villa-104-terraza':1,'villa-104-piedra':1,
  'riomar-rigal':1,'riomar-areia':1,'villa-piacenza':1,'villa-cheveronni':1,'riomar-arte-57':0,
@@ -281,7 +282,8 @@ comprobarRecinto('riomar-cayenas-96',18)
 
 comprobarRecinto('riomar-villa-margarita',2)
 comprobarRecinto('ipanema',2)
-for(const [i,r,a,b] of [[96953,-642094092,14533,14534],[97410,-4816608,75536,75537]]){
+comprobarRecinto('riomar-patio-64b',2)
+for(const [i,r,a,b] of [[96958,-642094108,14534,14535],[96953,-642094092,14533,14534],[97410,-4816608,75536,75537]]){
  assert.equal(red.segmentos[i].recinto,r)
  for(const k of [a,b])assert.ok(paraAuto(red.segmentos[k]),'El acceso bloqueó la calle '+k)
 }

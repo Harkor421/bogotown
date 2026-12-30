@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 303 | 526 | 445 |
-| Riomar | 358 | 36 | 322 | 171 |
-| Altos De Riomar | 612 | 109 | 503 | 247 |
+| Villa Santos | 829 | 304 | 525 | 444 |
+| Riomar | 358 | 38 | 320 | 169 |
+| Altos De Riomar | 612 | 112 | 500 | 246 |
 | Buenavista | 204 | 195 | 9 | 2 |
-| Total | 2003 | 643 | 1360 | 865 |
+| Total | 2003 | 649 | 1354 | 861 |
 
-346 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+343 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 25 | 126 | 26 | 114 | 0 | 12 |
-| Riomar | 12 | 9 | 10 | 0 | 5 | 0 |
-| Altos De Riomar | 16 | 29 | 32 | 32 | 0 | 0 |
+| Villa Santos | 26 | 126 | 27 | 114 | 0 | 11 |
+| Riomar | 13 | 9 | 11 | 0 | 5 | 0 |
+| Altos De Riomar | 16 | 29 | 33 | 34 | 0 | 0 |
 | Buenavista | 3 | 102 | 9 | 20 | 61 | 0 |
-| Total | 56 | 266 | 77 | 166 | 66 | 12 |
+| Total | 58 | 266 | 80 | 168 | 66 | 11 |
 
-399 huellas tienen alguna referencia visual del sitio o del conjunto, con 253 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 244 huellas con modelo.
+404 huellas tienen alguna referencia visual del sitio o del conjunto, con 266 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 245 huellas con modelo.
 
-587 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+593 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -79,6 +79,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-casa-55-40 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-casa-58-86 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-casa-59-84 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-casa-64b-44 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-casa-85-25 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-casa-grande-57 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-casa-nico | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -96,6 +97,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-gardenias | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-ibiza-87 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-inurbanas | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-ladrillo-64 | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-langolo | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-laureles | 0 | 5 | 0 | 0 | 0 | 0 |
 | riomar-laureles-64 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -109,6 +111,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-monza | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-palma-57 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-par-57 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-patio-64b | 0 | 0 | 0 | 2 | 0 | 0 |
 | riomar-plaza-94 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-portarossa | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-puerta-sol | 0 | 0 | 11 | 0 | 0 | 0 |
@@ -118,6 +121,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 |
 | riomar-toldos | 0 | 0 | 1 | 0 | 0 | 0 |
 | riomar-torre-parque-64 | 0 | 0 | 1 | 0 | 0 | 0 |
+| riomar-trinitaria-64 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trivento | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valladolid | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -165,7 +169,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-luisiana | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-luxor | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-marisol | 0 | 4 | 0 | 0 | 0 | 0 |
-| villa-maxxis | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-maxxis | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-melilla | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-mykonos | 0 | 0 | 1 | 0 | 0 | 0 |
@@ -176,6 +180,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-pasaje-47 | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-petropolis | 0 | 0 | 0 | 14 | 0 | 0 |
 | villa-piacenza | 0 | 0 | 1 | 0 | 0 | 0 |
+| villa-piamonti | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-pista-blanca | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-pista-ocre | 0 | 0 | 1 | 0 | 0 | 0 |
 | villa-pista-patio | 0 | 0 | 1 | 0 | 0 | 0 |
