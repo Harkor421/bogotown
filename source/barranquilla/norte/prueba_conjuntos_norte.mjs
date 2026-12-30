@@ -2178,3 +2178,55 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   console.log('Alineación desde Forest 59 · 12 puntos de Turkana y 8 de Marqués',rms)
  }
 }
+
+// Balcón de Sunset. Se usan marcas del extremo de la baranda, la reja,
+// las vigas y los cuatro extremos de la mesa en la imagen de 980 por 735.
+{
+ const q=red.norte.get('villa-sunset-100')
+ const t=q.perspectivas.find(t=>t.vista==='terraza-101')
+ const [x,h,z]=t.ojo,[X,Z]=t.origen
+ const cam=new T.PerspectiveCamera(t.campo,980/735,.05,160)
+ cam.position.set(x,cota(X,Z)+h,z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+ cam.updateMatrixWorld(true)
+ const A=-2.02489,C=Math.cos(A),S=Math.sin(A)
+ const controles=[
+  [0,.06,-10.507,314,425],[0,1.219,-10.507,318,368],[2.548,2.598,-8.7,473,308],
+  [2.548,2.62,-3.7,655,202],[2.548,2.28,-3.7,653,249],[2.548,2.28,-5.193,561,271],
+  [2.548,2.132,-3.014,720,236],[2.548,2.131,-6.741,507,300],
+  [2.455,.803,-3.658,649,438],[1.637,.803,-3.658,548,451],
+  [1.637,.803,-2.147,761,540],[2.455,.803,-2.147,902,525],
+  [0,1.219,-2.185,152,456],[0,1.219,-1.731,6,594],[0,2.575,-4.095,283,194]
+ ]
+ let error=0
+ for(const [u,y,w,a,b] of controles){
+  const v=13.984-u
+  const p=new T.Vector3(X+C*w+S*v,cota(X,Z)+32.964+y,Z-S*w+C*v).project(cam)
+  error+=((p.x+1)*490-a)**2+((1-p.y)*367.5-b)**2
+ }
+ const rms=Math.sqrt(error/controles.length)
+ assert.ok(rms<12)
+ for(const detalle of [false,true]){
+  const g=new T.Group()
+  for(let i=-15;i<=-14;i++)for(let j=-5;j<=-4;j++){
+   const d=tallerUrbano(i,j,detalle)
+   q.dibujar(d)
+   g.add(d.terminar())
+  }
+  g.updateMatrixWorld(true)
+  const mesa=g.getObjectByName('Sunset · mantel')
+  assert.equal(!!mesa,detalle)
+  const encuadre=red.norte.get('villa-49c-101-larga').perspectivas.find(t=>t.vista==='parque')
+  const [u,y,v]=encuadre.ojo
+  const foto=new T.PerspectiveCamera(encuadre.campo,4/3,.06,150)
+  foto.position.set(u,cota(...encuadre.origen)+y,v)
+  foto.rotation.set(-encuadre.inclinacion,-encuadre.rumbo,0,'YXZ')
+  foto.updateMatrixWorld(true)
+  for(const [m,n] of [[35,506],[131,465],[195,442],[279,426],[125,349],[614,319],[552,477]]){
+   const rc=new T.Raycaster()
+   rc.setFromCamera(new T.Vector2(m/384-1,1-n/288),foto)
+   assert.equal(rc.intersectObject(g,true).length,0,'Baranda de Sunset sobre la 101')
+  }
+ }
+ console.log('Sunset · proyección de la terraza y vistas de la cuadra',rms)
+}

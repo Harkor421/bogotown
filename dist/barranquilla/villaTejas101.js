@@ -173,7 +173,7 @@ function cerramiento(d,num){
  }
 }
 
-const ojo=[-3628.735,34.819,-1029.224]
+const ojo=[-3629.49,34.819,-1029.592]
 function mirador(q,x,z,objetivo,h,campo,encuadre){
  const [a,b]=objetivo
  const y=cota(-3619.9,-1016.9)+ojo[1]-cota(q.x,q.z)-h

@@ -1,3 +1,4 @@
+import {penthouse} from './villaTerrazaSunset.js'
 // Sunset 100, esquina de la calle 100 con la carrera 48.
 // Las dos torres ocupan una misma plataforma. +Z mira a la calle 100,
 // +X a la carrera 48. Ver norte/villa48Norte.md para fotos y planta.
@@ -376,6 +377,11 @@ function sunset100(d){
  piscinas(d,b)
  porteria(d,b,suelo)
  torre(d,b,0,0,1)
+ // El origen de la terraza se desplaza hasta el antepecho exterior.
+ const [tx,tz]=punto(0,13.984)
+ d.orientar(tx,tz,A+PI/2)
+ penthouse(d,cota(X,Z)-cota(tx,tz))
+ d.orientar(X,Z,A)
  torre(d,b,30.25,-24.89,.965)
  for(const [u,v,h] of [[-4.391,15.793,3.924],[6.211,16.059,3.838],[26.891,16.196,4.623],[35.842,16.219,4.511],[46.467,-5.102,4.156],[46.493,-19.088,3.845]]){
   d.orientar(...punto(u,v),A)
@@ -453,6 +459,7 @@ function tejadillo(d){
 }
 
 // Cámaras sobre la misma losa del piso modelado, en el segundo bloque.
+const [tx,tz]=punto(-1.15981,13.984-.33142)
 const [bx,bz]=punto(18.764,-18.377),[sx,sz]=punto(23.296,-15.465)
 const [ix,iz]=punto(13.27,3.07),[wx,wz]=punto(8.23,10.541)
 export const villa48Norte=[{
@@ -460,7 +467,9 @@ export const villa48Norte=[{
  id:'villa-sunset-100',n:'Sunset 100',dir:'Calle 100 #48-34',
  fuente:'https://www.360agenciainmobiliaria.com/propiedad/venta-apartamento-sunset-100-barranquilla--313',
  alcance:'Dos torres, vestíbulo, sala con balcón y piscinas · cotas y distribución estimadas',
- perspectivas:[{vista:'salon',nombre:'Sala de espera de la torre 1',origen:[X,Z],ojo:[ix,2.042,iz],
+ perspectivas:[{vista:'terraza-101',nombre:'Terraza hacia el parque',origen:[X,Z],ojo:[tx,34.41966,tz],
+  rumbo:.348884-A-PI/2,inclinacion:.027594,campo:82.932,encuadre:1.178},
+  {vista:'salon',nombre:'Sala de espera de la torre 1',origen:[X,Z],ojo:[ix,2.042,iz],
   rumbo:-2.345-A,inclinacion:.026,campo:49,encuadre:.791},
   {vista:'ventanal',nombre:'Vista de la calle 100 desde la sala',origen:[X,Z],ojo:[wx,2.238,wz],
   rumbo:-3.118-A,inclinacion:.041,campo:30,encuadre:.432},
