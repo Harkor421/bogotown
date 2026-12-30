@@ -6,9 +6,9 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 327 | 502 | 424 |
 | Riomar | 358 | 40 | 318 | 168 |
-| Altos De Riomar | 612 | 114 | 498 | 245 |
+| Altos De Riomar | 612 | 116 | 496 | 243 |
 | Buenavista | 204 | 196 | 8 | 1 |
-| Total | 2003 | 677 | 1326 | 838 |
+| Total | 2003 | 679 | 1324 | 836 |
 
 341 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -20,13 +20,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 27 | 128 | 34 | 14 | 113 | 0 | 11 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 16 | 29 | 35 | 0 | 34 | 0 | 0 |
+| Altos De Riomar | 17 | 29 | 36 | 0 | 34 | 0 | 0 |
 | Buenavista | 5 | 104 | 6 | 0 | 20 | 61 | 0 |
-| Total | 61 | 270 | 88 | 14 | 167 | 66 | 11 |
+| Total | 62 | 270 | 89 | 14 | 167 | 66 | 11 |
 
-419 huellas tienen alguna referencia visual del sitio o del conjunto, con 304 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 258 huellas con modelo.
+421 huellas tienen alguna referencia visual del sitio o del conjunto, con 312 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 258 huellas con modelo.
 
-623 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+625 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -76,6 +76,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-body-soul | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bombonier | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-boutique-m | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-canoa | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-caribe-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-carolina-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-casa-55-40 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -127,6 +128,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-torre-parque-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-trinitaria-64 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trivento | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-turkana | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-valladolid | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-valle-real | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ventanal-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

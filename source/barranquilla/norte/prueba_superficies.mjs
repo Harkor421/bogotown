@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import * as T from '../../../dist/three.module.min.js'
-import {acabadoPiscina,acabadoLocal,relojPiscina,luzVidrios} from '../../../dist/barranquilla/vidrios.js'
+import {acabadoMarquesina,acabadoPiscina,acabadoLocal,relojPiscina,luzVidrios} from '../../../dist/barranquilla/vidrios.js'
 
 function inyectar(acabado){
  const material=acabado(new T.MeshLambertMaterial())
@@ -65,3 +65,21 @@ assert.ok(alzado.vertexShader.includes('tam*=medidasQV;'))
 assert.ok(alzado.vertexShader.includes('frenteLocal=posicionQV*tam;'))
 assert.ok(alzado.vertexShader.includes('color.rgb*instanceColor'))
 console.log('Dos niveles comparten el molde sin perder posición local, medidas ni tono de los vanos')
+
+const luces=inyectar(acabadoMarquesina)
+assert.ok(luces.vertexShader.includes('posicionPortal=position.xz*metrosPortal'))
+assert.ok(luces.fragmentShader.includes('if(inferiorPortal>.9)'))
+assert.ok(!luces.fragmentShader.includes('texture2D('))
+luzVidrios(0,0);assert.equal(luces.uniforms.diaPortal.value,0)
+luzVidrios(1,0);assert.equal(luces.uniforms.diaPortal.value,1)
+for(const cerca of [true,false]){
+ const u=tallerUrbano(0,0,cerca)
+ u.cieloRaso(6,3.09,12,8,.12,3.87,0xeee8dd)
+ u.cieloRaso(30,3.45,17,7,.1,4.36,0xeee8dd,.75)
+ const grupo=u.terminar()
+ const m=grupo.getObjectByName(cerca?'Cielo raso con luminarias':'Cerramientos y mobiliario')
+ assert.equal(m.count,2)
+ assert.ok(m.receiveShadow&&m.instanceMatrix.array.every(Number.isFinite))
+ assert.equal(m.material.customProgramCacheKey()==='marquesina-qv-1',cerca)
+}
+console.log('Luminarias de acceso al anochecer en un solo lote por celda, sin focos móviles')

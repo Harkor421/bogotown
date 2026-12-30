@@ -1,5 +1,5 @@
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoLocal,acabadoPiscina} from './vidrios.js'
+import {acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
@@ -35,6 +35,7 @@ seto.onBeforeCompile=s=>{
   diffuseColor.rgb+=vec3(.12,.104,.022)*step(.88,mota)*grado;
  `)
 }
+const marquesina=acabadoMarquesina(new T.MeshLambertMaterial({flatShading:true}))
 const superficies=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
 // Cubierta con cuatro faldones. La cumbrera sigue el eje largo local X.
 // Un paño de arco rebajado sirve tanto de marco como de vidrio interior.
@@ -237,7 +238,7 @@ function molde(emitir){
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
  reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
- reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo())
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0])
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -330,6 +331,7 @@ export function tallerUrbano(i,j,detalle){
   q.setFromAxisAngle(arriba,A+a)
   alturas.get(geo).push(mat.compose(u.set(m,(fija??cota(m,n))+y,n),q,v.set(escala,1,1)).clone())
  }
+ function cieloRaso(x,y,z,w,h,f,c,a=0){anotar(detalle?19:0,x,y,z,w,h,f,a,c)}
  function dintel(x,y,z,w,h,f,a,c){anotar(18,x,y,z,w,h,f,a,c)}
  function verja(x,y,z,w,h,f,a,c){if(detalle)anotar(15,x,y,z,w,h,f,a,c)}
  function mata(x,y,z,h,a,c){
@@ -475,14 +477,14 @@ export function tallerUrbano(i,j,detalle){
   }
   for(let k=0;k<listas.length;k++){
    const a=listas[k];if(!a.length)continue
-   const o=new T.InstancedMesh(formas[k],k===17?follaje:k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(formas[k],k===19?marquesina:k===17?follaje:k===7?baldosa:k===5&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    o.userData.compartida=true;o.receiveShadow=true;o.castShadow=detalle
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {superficie,caja,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {superficie,caja,cieloRaso,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

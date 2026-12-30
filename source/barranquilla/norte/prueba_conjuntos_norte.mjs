@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-canoa':1,'riomar-turkana':1,
  'villa-galicia':3,
  'riomar-aberdeen':1,'villa-teresita-marfil':1,'villa-teresita-ocre':1,'villa-teresita-teja':1,'villa-essencell':1,'villa-home-designers':1,
  'riomar-edificio-85':2,

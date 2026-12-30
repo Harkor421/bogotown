@@ -179,7 +179,7 @@ function acceso(d,c){
   d.arbol(...punto(x,z),h,p?'palma':'copa')
 }
 
-const [x,z]=punto(4.09,23.338),[u,v]=punto(1.591,5.627)
+const [x,z]=punto(-.306,23.338),[u,v]=punto(.022,5.627)
 export const rioAberdeen=[{
  id:'riomar-aberdeen',n:'Edificio Aberdeen',dir:'Calle 94 #59-56 · Altos de Riomar',
  x,z,a:atan2(u-x,z-v),elevacion:-.242,radio:114,

@@ -3,6 +3,49 @@ import {luzPatio,reflejoLocal,uniformesReflejos} from './reflejoLocal.js'
 // cada pared. El vidrio simula cielo y edificios cercanos según el ángulo.
 const dia={value:1},tarde={value:.5}
 export function luzVidrios(d,t){dia.value=d;tarde.value=t}
+// Ojos de buey empotrados. La distribución usa metros de la losa y la
+// iluminación del juego. No se crean luces dinámicas por cada bombilla.
+export function acabadoMarquesina(material){
+ material.customProgramCacheKey=()=>'marquesina-qv-1'
+ material.onBeforeCompile=s=>{
+  s.uniforms.diaPortal=dia
+  const vary='varying vec2 posicionPortal; varying vec2 metrosPortal; varying float inferiorPortal;\n'
+  s.vertexShader=vary+s.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   metrosPortal=vec2(1.);
+   #ifdef USE_INSTANCING
+    metrosPortal=vec2(length(instanceMatrix[0].xyz),length(instanceMatrix[2].xyz));
+   #endif
+   posicionPortal=position.xz*metrosPortal;
+   inferiorPortal=max(0.,-normal.y);
+  `)
+  s.fragmentShader=vary+'uniform float diaPortal;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+   vec2 uvPortal=posicionPortal;
+   float suavidad=max(.001,length(fwidth(uvPortal))*.56);
+   if(inferiorPortal>.9){
+    float nPortal=max(1.,floor(metrosPortal.x/1.33+.5));
+    float pasoPortal=metrosPortal.x/nPortal;
+    float xPortal=mod(uvPortal.x+.5*metrosPortal.x,pasoPortal)-.5*pasoPortal;
+    float fila=metrosPortal.y>2.45 ? abs(uvPortal.y)-metrosPortal.y*.272 : uvPortal.y;
+    float rPortal=length(vec2(xPortal,fila));
+    float casquillo=1.-smoothstep(.093-suavidad,.106+suavidad,rPortal);
+    float foco=1.-smoothstep(.062-suavidad,.076+suavidad,rPortal);
+    float lejos=1.-smoothstep(.045,.17,suavidad);
+    float intensidad=1.-smoothstep(.08,.78,diaPortal);
+    vec3 calida=vec3(1.,.682,.374);
+    vec2 cantoPortal=.5*metrosPortal-abs(uvPortal);
+    float bordePortal=1.-smoothstep(.0,.165,min(cantoPortal.x,cantoPortal.y));
+    outgoingLight*=1.-.19*bordePortal;
+    outgoingLight=mix(outgoingLight,vec3(.056,.05,.041),casquillo*lejos);
+    outgoingLight+=foco*lejos*mix(vec3(.38,.36,.29),calida*3.21,intensidad);
+    outgoingLight+=calida*intensidad*(.064*exp(-2.8*rPortal*rPortal)+.37*exp(-12.*rPortal));
+   }
+   #include <opaque_fragment>
+  `)
+ }
+ return material
+}
+
 export function acabadoLocal(material,soloVidrio=false){
  material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-4':'frente-urbano-4'
  material.onBeforeCompile=s=>{

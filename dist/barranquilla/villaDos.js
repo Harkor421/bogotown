@@ -93,10 +93,80 @@ function soho(d){
 
 // Frente a la calzada oriental de la 106. Arco, retranqueo, montantes
 // y coronamiento son volúmenes distintos para conservar relieve lateral.
+// El eje largo de la nave se desvía unos 16° del pórtico. El origen
+// común fija la misma cota en el escalón y en los cuatro lados.
+function naveTeresita(d){
+ const {b}=base(d,-4061.4,-1264.3,-1.293)
+ const cal=0xeceae5,piedra=0xaba9a3,alero=0xd8d7ce,humo=0x404343
+ const eje=2.68,semi=10.02,perfil=Math.PI/2
+ // Las caras traseras se cierran en chaflán, como en 751942757.
+ b(2.69,5.15,-13.06,27.56,13.86,13.13,cal)
+ b(2.6,5.15,-21.94,17.36,13.86,6.23,cal)
+ b(13.35,5.14,-19.9,6.24,13.84,2.72,cal)
+ for(const [x,z,w,a] of [[-8.58,-22.31,7.38,.82],[13.87,-23.16,6.45,-.64]]){
+  d.caja(x+2.19*sin(a),5.155,z+2.19*cos(a),w,13.87,4.4,a,cal)
+  for(const y of [7.1,10.22,12.14])d.caja(x,y,z,w+.15,.182,.29,a,alero)
+ }
+ d.caja(-8.24,5.13,-6.39,6.15,13.82,2.02,-.344,cal)
+ b(.86,5.15,-5.95,17.72,13.86,2.76,cal)
+ b(4.17,5.11,-4.32,10.86,13.8,1.95,cal)
+ b(11.65,5.18,-4.91,9.65,13.83,3.87,cal)
+ b(15.1,5.14,-2.22,3.47,13.79,1.97,cal)
+ b(7.1,4.81,-2.54,6.51,12.71,2.9,cal)
+ for(const y of [7.11,10.23,12.09]){
+  b(2.6,y,-25.065,17.45,.171,.282,alero)
+  b(15.1,y,-1.23,3.55,.181,.31,alero)
+  b(11.75,y,-2.96,5,.182,.245,alero)
+ }
+ // Dos arcos con una faja ciega de separación y dos rejillas en alto.
+ for(const [x,largo,v,n] of [[16.47,19.98,-11.27,1],[-11.09,13.1,-13.06,-1]]){
+  for(const y of [7.11,10.23,12.14])
+   b(x,y,v,.31,.19,largo+.12,alero)
+  b(x,11.78,v,.42,.34,largo+.06,blanco)
+  for(const z of n>0?[-5.24,-16.83]:[-9.6,-16.65]){
+   const w=n>0?5.12:4.37
+   d.ventanaArco(x+n*.108,3.57,z,w+.48,6.57,.37,blanco,perfil)
+   d.ventanaArco(x+n*.221,3.38,z,w,6.39,.213,humo,perfil)
+   b(x+n*.234,2.38,z,.24,4.07,w-.23,n>0&&z<-10?0x895138:0x636b69)
+   b(x+n*.37,4.43,z,.12,.137,w-.07,piedra)
+   b(x+n*.132,8.82,z,.112,1.98,w*.57,0x90999b)
+   if(!d.detalle)continue
+   b(x+n*.405,2.39,z,.066,4.03,.075,antracita)
+   for(let k=-3;k<=3;k++)
+    b(x+n*.39,5.31,z+k*w*.121,.088,1.75-.101*k*k,.092,piedra)
+   for(let k=0;k<10;k++)b(x+n*.24,7.91+k*.196,z,.157,.069,w*.59,gris)
+  }
+ }
+ // El remate curvo del costado se levanta sobre el peto.
+ for(let k=-10;k<=10;k++){
+  const h=sqrt(3.31**2-(k*.32)**2)*.63
+  b(16.49,12.15+h*.5,-16.82+k*.32,.34,h,.328,blanco)
+ }
+ // Los dos faldones y la cumbrera comparten una malla por nivel de
+ // detalle. Las juntas se dibujan de cerca sin cargar mapas de imagen.
+ d.planta('santa-teresita-cubierta',eje,12,-12.54,0,1,c=>{
+  const n=d.detalle?45:19,paso=semi/n
+  for(const lado of [-1,1])for(let j=0;j<n;j++){
+   const u=(j+.5)*paso,h=1.44-u*.115
+   c(lado*u,h*.5,0,paso+.006,h,14.96,lado>0?0x726d66:0x414957)
+  }
+  c(0,1.442,0,.255,.115,15.12,antracita)
+  for(const s of [-1,1]){
+   c(s*semi,.32,0,.18,.18,15.11,piedra)
+   c(0,.22,s*7.51,semi*2+.28,.36,.27,alero)
+  }
+ })
+ if(d.detalle)for(let i=0;i<14;i++){
+  const z=-5.2-i*1.129
+  d.viga(eje,13.487,z,eje+semi,12.33,z,.053,0x4a4742)
+  d.viga(eje,13.487,z,eje-semi,12.33,z,.037,0x717982)
+ }
+}
 function teresita(d){
+ naveTeresita(d)
  const {b,rotulo,gradas,seto}=base(d,-4061.4,-1264.3,-Math.PI/2)
- b(0,5.22,-12.45,20.3,14.38,21.41)
- b(0,10.26,-1.03,15.3,5.63,1.52)
+ b(0,5.22,-3.24,17.55,14.38,2.99)
+ b(0,11.73,-1.03,15.3,2.69,1.52)
  b(0,12.76,-.9,15.64,.26,1.68,gris)
  b(0,10.54,-.97,15.6,.14,1.53,gris)
  // Dos hojas y el travesaño de la vidriera.
@@ -105,14 +175,14 @@ function teresita(d){
   b(s*6.26,4.05,-.84,2.84,9.15,1.68)
   b(s*6.42,6.86,.028,2.58,.126,.136,gris)
   b(s*8.64,5.55,-2.32,4.4,12.28,2.93)
-  b(s*8.93,7.38,-.782,1.35,4.71,.105,0x949ea5)
-  if(d.detalle)for(let k=0;k<15;k++)
-   b(s*8.93,5.22+k*.31,-.72,1.4,.069,.079,gris)
-  for(let i=0;i<3;i++)b(s*9.14,6.58+i*2.14,-.86,3.45,.119,.2,gris)
-  if(d.detalle)for(let i=0;i<6;i++){
-   b(s*10.17,6.41,-5.34-i*2.68,.18,4.6,1.56,cristal)
-   b(s*10.27,6.41,-5.34-i*2.68,.12,4.8,.09,gris)
+  b(s*8.93,7.38,-.782,1.61,4.71,.105,0x707e87)
+  b(s*8.93,4.93,-.74,1.85,.172,.27,blanco)
+  b(s*8.93,4.11,-.76,1.42,.133,.171,antracita)
+  if(d.detalle)for(const cara of [-1,1])for(let k=0;k<18;k++){
+   const v=3.58+k*.34,y=Math.max(5.045,v),t=Math.min(9.71,v+1.57)
+   d.viga(s*8.93+cara*(y-v-.785),y,-.704,s*8.93+cara*(t-v-.785),t,-.704,.031,metal)
   }
+  for(let i=0;i<3;i++)b(s*9.14,6.58+i*2.14,-.86,3.45,.119,.2,gris)
  }
  // Los tramos horizontales de la vidriera siguen un semicírculo.
  for(let i=-18;i<=18;i++){
@@ -122,6 +192,22 @@ function teresita(d){
   if(Math.abs(i)<=15)b(x,(4.9+h-.29)*.5,-1.66,.267,h-5.19,.16,marino)
  }
  if(d.detalle){
+  // En el paño central la retícula y los pequeños motivos se
+  // apoyan sobre el vidrio. La moldura acompaña al intradós.
+  for(let i=0;i<24;i++){
+   const a=i*Math.PI/24,t=(i+1)*Math.PI/24
+   d.viga(4.82*cos(a),4.82+4.82*sin(a),-.036,
+    4.82*cos(t),4.82+4.82*sin(t),-.036,.081,blanco)
+  }
+  for(const s of [-1,1]){
+   d.viga(0,7.46,-1.47,s*.65,6.71,-1.47,.103,0xd6d4bd)
+   for(let i=0;i<10;i++){
+    const a=i*Math.PI/5,t=(i+1)*Math.PI/5
+    d.viga(s*1.72+.55*cos(a),6.61+.81*sin(a),-1.46,
+     s*1.72+.55*cos(t),6.61+.81*sin(t),-1.46,.068,0x888fa1)
+   }
+   b(s*4.11,2.51,-1.608,.47,.51,.25,gris)
+  }
   for(let i=-5;i<=5;i++){
    const h=4.81+sqrt(4.83**2-(i*.72)**2)-.29
    b(i*.72,(4.85+h)*.5,-1.55,.056,h-4.85,.08,metal)

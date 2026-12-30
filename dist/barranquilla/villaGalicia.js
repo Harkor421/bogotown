@@ -101,16 +101,28 @@ function torre(d,t,j){
  b(e,1.67,z-.472,4.537,3.896,.138,vidrio)
  for(let k=-2;k<=2;k++)b(e+k*1.108,1.74,z-.353,.073,3.543,.103,perfil)
  b(e,3.351,z+1.269,8.738,.548,3.944,cal)
- b(e,3.042,z+1.48,7.672,.084,3.291,piedra)
+ d.cieloRaso(e,3.039,z+1.48,7.672,.091,3.291,piedra)
  if(j===0)d.panel(e,3.339,z+3.255,0,4.284,.523,'torres-de-galicia',placa)
  if(d.detalle){
   for(const s of [-1,1]){
    b(e+s*.159,1.446,z-.241,.052,.626,.066,0xdcd9cc)
-   for(const n of [0,1,2])b(e+s*(.825+n*1.209),2.985,z+2.094,.189,.048,.202,0xfff2be)
   }
  }
  // La cota de la 105 está por debajo del vestíbulo.
  const recorrido=j===1?4.73:7.22
+ // Adoquín inclinado siguiendo el terreno desde la losa hasta el andén.
+ const fin=[17.914,13.121,17.914][j],inicio=z+recorrido-.84
+ d.adoquin(e,(inicio+fin)/2,5.887,fin-inicio,0xcbbea9)
+ for(const s of [-1,1]){
+  d.adoquin(e+s*3.006,(inicio+fin)/2,.141,fin-inicio,0xa78e79)
+  const l=fin-z-3.19
+  for(let h=0;h<4;h++){
+   const v=z+3.096+(h+.5)*l*.25,y=-.045*v
+   b(e+s*3.527,y-.097,v,.882,.457,l*.251,0xaa9e87)
+   d.esfera(e+s*3.527,y+.267,v,.45,.386,l*.155,0x547936)
+   if(d.detalle)d.mata(e+s*3.574,y+.139,v,.747+.199*Math.cos(v),v,hoja)
+  }
+ }
  for(let i=0;i<4;i++){
   const largo=recorrido*(1-i*.25)
   b(e,-.814+i*.124,z-.529+largo/2,5.694-i*.124,1.105,largo,cal)
@@ -130,9 +142,9 @@ function torre(d,t,j){
 
 const ids=['villa-galicia','villa-galicia-50','villa-galicia-51b']
 function vista(j,n){
- const [o,e]=tramos[j],dist=[28.16,23.7,27.36][j]
+ const [o,e]=tramos[j],dist=[28.16,25.144,27.36][j]
  const [x,z]=punto(o,e+[2.53,-1.688,4.07][j],dist),[u,v]=punto(o,e,3.6)
- return {id:ids[j],n,x,z,a:Math.atan2(u-x,z-v),elevacion:j===1?-.433:-.389,
+ return {id:ids[j],n,x,z,a:Math.atan2(u-x,z-v),elevacion:j===1?-.423:-.361,
   dir:'Calle 105 #50-58 · Villa Santos',radio:131,
   fuente:'https://www.waze.com/es-419/live-map/directions/torres-de-galicia-calle-105-50-58-barranquilla?to=place.w.186908782.1868825677.15608603',
   alcance:'Acceso, celosía y balcones según la galería del conjunto. Distribución y acabado por bloque estimados.'}
