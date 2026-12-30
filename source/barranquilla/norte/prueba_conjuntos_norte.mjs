@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-park-curva':1,'villa-mauray-ladrillo':1,'villa-mauray-cubierta':1,'villa-altos-galeria':1,
  'villa-axis':2,'riomar-milan-87':1,'riomar-esquina-87':1,
  'riomar-andrea':1,'riomar-tejas-156':1,'riomar-tejas-164':1,'riomar-tejas-180':1,'riomar-tejas-26':1,'villa-salon-108':1,'villa-cubiertas-108':3,
  'villa-latitud':1,'villa-esquina-101c':1,'villa-yerli':2,'villa-101b-balcon':1,
@@ -1045,4 +1046,30 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
   }
  }
  console.log('La Castellana, Milán y esquina de la 87 · trece vistas con geometría')
+}
+
+// La terraza se contrasta con la focal original, sin el zoom de la visita.
+// Las tejas de la hilera contigua no deben ocultar los dos lados del vidrio.
+{
+ const q=red.norte.get('villa-altos-galeria')
+ assert.equal(grupos.get(q.id)[0].osm,1001167143)
+ const d=tallerUrbano(-16,-5,true),otro=tallerUrbano(-16,-5,true)
+ q.dibujar(d)
+ red.norte.get('villa-altos').dibujar(otro)
+ const g=d.terminar(),casas=otro.terminar(),t=q.perspectivas[0]
+ const [x,y,z]=t.ojo,inc=.128,a=-.201
+ const cam=new T.PerspectiveCamera(2*Math.atan(337.5/474.72)*180/Math.PI,4/3,.03,180)
+ cam.position.set(x,cota(...t.origen)+y,z)
+ cam.lookAt(x+Math.sin(a),cam.position.y-Math.tan(inc),z-Math.cos(a))
+ cam.updateMatrixWorld()
+ g.updateMatrixWorld(true);casas.updateMatrixWorld(true)
+ for(const [u,v,h] of [[355,385,9.52],[374,375,10.58],[374,401,8.69],[391,389,9.23]]){
+  const r=new T.Raycaster()
+  r.setFromCamera(new T.Vector2(u/450-1,1-v/337.5),cam)
+  const m=r.intersectObject(g,true)[0],vecino=r.intersectObject(casas,true)[0]
+  assert.ok(m&&(!vecino||m.distance<vecino.distance))
+  assert.ok(Math.abs(m.point.y-cota(...t.origen)-h)<.19)
+ }
+ assert.equal(evidencia({id:'osm_-16005_1001167143',modelo:q.id}).nivel,'detalle')
+ console.log('Altos de Villa Santos · proyección de los dos paños y oclusión con la fila vecina')
 }
