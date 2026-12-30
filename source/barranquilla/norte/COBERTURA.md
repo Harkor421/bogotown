@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 324 | 505 | 425 |
+| Villa Santos | 829 | 327 | 502 | 424 |
 | Riomar | 358 | 40 | 318 | 168 |
 | Altos De Riomar | 612 | 114 | 498 | 245 |
 | Buenavista | 204 | 196 | 8 | 1 |
-| Total | 2003 | 674 | 1329 | 839 |
+| Total | 2003 | 677 | 1326 | 838 |
 
 341 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 27 | 128 | 31 | 14 | 113 | 0 | 11 |
+| Villa Santos | 27 | 128 | 34 | 14 | 113 | 0 | 11 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 16 | 29 | 35 | 0 | 34 | 0 | 0 |
 | Buenavista | 5 | 104 | 6 | 0 | 20 | 61 | 0 |
-| Total | 61 | 270 | 85 | 14 | 167 | 66 | 11 |
+| Total | 61 | 270 | 88 | 14 | 167 | 66 | 11 |
 
-416 huellas tienen alguna referencia visual del sitio o del conjunto, con 295 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 258 huellas con modelo.
+419 huellas tienen alguna referencia visual del sitio o del conjunto, con 304 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 258 huellas con modelo.
 
-620 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+623 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -167,6 +167,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-fenix | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-forest-hills | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-fundanat | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-galicia | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | villa-gran-logia | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-hilera-49c | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
 | villa-home-designers | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

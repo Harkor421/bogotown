@@ -1,3 +1,4 @@
+import {villaGalicia} from './villaGalicia.js'
 import {rioAberdeen} from './rioAberdeen.js'
 import {villaTeresita} from './villaTeresita.js'
 import {villaEsquinas98} from './villaEsquinas98.js'
@@ -182,7 +183,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255

@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-galicia':3,
  'riomar-aberdeen':1,'villa-teresita-marfil':1,'villa-teresita-ocre':1,'villa-teresita-teja':1,'villa-essencell':1,'villa-home-designers':1,
  'riomar-edificio-85':2,
  'villa-hilera-49c':14,'buena-alameda-anexo':1,
@@ -387,4 +388,28 @@ for(const [id,destino] of red.norte){
  const h=r.intersectObject(g,true)[0]
  assert.equal(h?.object.name,'Piso de galería','Quintas · encuadre de la piscina')
  assert.ok(red.solidosNorte(h.point.x,h.point.z,.02,0),'Quintas · la cámara apunta al borde')
+}
+
+{
+ const destino=red.norte.get('villa-galicia')
+ const g=new T.Group()
+ for(const i of [-16,-15])for(const j of [-7,-6]){
+  const taller=tallerUrbano(i,j,true)
+  destino.dibujar(taller)
+  g.add(taller.terminar())
+ }
+ g.updateMatrixWorld(true)
+ const ids=['osm_-16006_678023888','osm_-16006_678023889','osm_-16006_751951944']
+ for(const [indice,id] of ids.entries()){
+  const fila={id,modelo:destino.id,destino}
+  const nombre=accesoInventario(fila)
+  assert.equal(nombre,['villa-galicia','villa-galicia-50','villa-galicia-51b'][indice])
+  assert.equal(otrasVistas(fila).length,2)
+  const {x,z,a,elevacion}=red.norte.get(nombre)
+  assert.equal(red.cerca(x,z,1,8)?.s.nombre,'Calle 105',nombre)
+  assert.ok(!red.sectores.bloqueo(x,z,.72,0,'pie'),nombre)
+  const r=new T.Raycaster(new T.Vector3(x,cota(x,z)+1.65,z),new T.Vector3(Math.sin(a),Math.tan(-elevacion),-Math.cos(a)).normalize(),.05,60)
+  const hit=r.intersectObject(g,true)[0],[u,v]=destino.ocultar[indice]
+  assert.ok(hit&&hit.distance>12&&hit.distance<37&&Math.hypot(hit.point.x-u,hit.point.z-v)<12,nombre+' · bloque de la 105, distancia '+hit?.distance)
+ }
 }

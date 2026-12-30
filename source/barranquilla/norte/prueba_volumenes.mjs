@@ -1,3 +1,4 @@
+import {villaGalicia} from '../../../dist/barranquilla/villaGalicia.js'
 import {rioAberdeen} from '../../../dist/barranquilla/rioAberdeen.js'
 import {villaTeresita} from '../../../dist/barranquilla/villaTeresita.js'
 import {rio85Acceso} from '../../../dist/barranquilla/rio85Acceso.js'
@@ -54,7 +55,7 @@ import {patiosNorte} from '../../../dist/barranquilla/patiosNorte.js'
 import {villaResidencias} from '../../../dist/barranquilla/villaResidencias.js'
 import {villaMas} from '../../../dist/barranquilla/villaMas.js'
 import {rioMas} from '../../../dist/barranquilla/rioMas.js'
-const catalogo=new Map([...rioAberdeen,...villaTeresita,...rio85Acceso,...rioComercio64,...villaVecinos,...villaCasasSur,...rioParque64,...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
+const catalogo=new Map([...villaGalicia,...rioAberdeen,...villaTeresita,...rio85Acceso,...rioComercio64,...villaVecinos,...villaCasasSur,...rioParque64,...rioCasas57,...rioVecinas58,...rioMontpellier,...rioLaurens,...villaVecinas100,...rioAlturas,...villaNuevas,...rioSoho,...villaGradas,...rioMarques,...rioConjuntos,...villaPista,...rioPortales,...rioAltos,...villaAlpha,...rioTorres,...villaPareja,...villaPatios47,...villaOccidente,...villaApartamentos,...riomarFotos,...rioNegocios,...villaFenix,...rioBalcones,...villaGalerias,...villaCincuenta,...rioFachadas,...rioVillas,...villaFrentes,...rioFrentes,...villa47,...rioSur,...villaMas,...rioMas,...villaResidencias,...patiosNorte,...palmAvenue,...villaFotos,...buenaFotos,...riomar,...villaDos,...buenaDos,...rioDos].map(q=>[q.id,q]))
 const d=new DataView(new ArrayBuffer(11)),contornos=new DataView(new ArrayBuffer(24))
 const original={i:-13,j:-6,n:1,k:0,d,contornos,inicios:[0]}
 d.setUint16(4,148,true);d.setUint16(6,155,true);d.setUint8(9,9)
