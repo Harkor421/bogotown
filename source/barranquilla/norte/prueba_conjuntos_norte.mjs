@@ -36,6 +36,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-santos-110':1,'riomar-tivoli-hilera':1,'riomar-tivoli-salmon':1,'villa-solar-109':2,
  'riomar-biffi-37':1,'riomar-biffi-36':1,'riomar-biffi-32':1,'riomar-biffi-33':1,'riomar-biffi-34':1,'villa-esquina-109':1,
  'riomar-nati':1,'riomar-dos-arcos-58':1,'riomar-franja-57':1,'riomar-azotea-celeste-58':1,'villa-49e-balaustres':1,'villa-isabella':1,
  'villa-lemans':1,
@@ -761,4 +762,53 @@ for(const [id,destino] of red.norte){
   }
  }
  console.log('Biffi · 5 galerías, 55 columnas, 30 rayos de cámara y',pasos,'puntos del corredor')
+}
+
+// Rampa de la 49E. No deben aparecer los ocho escalones del pavimento
+// anterior. Comprobar con la pendiente real y con los dos niveles.
+{
+ const q=red.norte.get('villa-49e-balaustres')
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-16,-6,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  const p=g.getObjectByName('49E · losa de entrada')
+  if(!detalle){assert.equal(p,undefined);continue}
+  g.updateMatrixWorld()
+  const {position:xyz,normal,uv}=p.geometry.attributes
+  assert.equal(xyz.count,221)
+  assert.equal(p.geometry.index.count,16*12*6)
+  assert.ok(p.material.map.isCanvasTexture&&p.receiveShadow)
+  assert.equal(p.material.map.image.width,512)
+  assert.equal(p.material.map.image.height,320)
+  const pt=new T.Vector3()
+  let min=Infinity,max=-Infinity
+  for(let i=0;i<xyz.count;i++){
+   pt.fromBufferAttribute(xyz,i).applyMatrix4(p.matrixWorld)
+   const dy=pt.y-cota(pt.x,pt.z)
+   assert.ok(dy>.037&&dy<.096,'Rampa flotante o hundida')
+   assert.ok(normal.getY(i)>.98)
+   assert.ok(uv.getX(i)>=0&&uv.getX(i)<=1&&uv.getY(i)>=0&&uv.getY(i)<=1)
+   min=Math.min(min,pt.y);max=Math.max(max,pt.y)
+  }
+  assert.ok(max-min>.23&&max-min<.37)
+  console.log('49E · entrada',xyz.count,'muestras, desnivel',(max-min).toFixed(3),'m')
+ }
+}
+
+// Las dos fachadas usan la misma malla de piedra de cerca.
+{
+ let geo
+ for(const [id,i,j,n] of [['villa-48-balaustres',-15,-5,120],['villa-49e-balaustres',-16,-6,44]]){
+  for(const detalle of [false,true]){
+   const d=tallerUrbano(i,j,detalle)
+   red.norte.get(id).dibujar(d)
+   const obj=d.terminar().getObjectByName('Balaustres de piedra')
+   if(!detalle){assert.equal(obj,undefined);continue}
+   assert.equal(obj.count,n)
+   assert.ok(obj.geometry.attributes.normal.array.every(Number.isFinite))
+   if(geo)assert.equal(obj.geometry,geo)
+   geo=obj.geometry
+  }
+ }
 }

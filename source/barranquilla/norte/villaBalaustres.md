@@ -20,3 +20,11 @@ La correspondencia con 751942758 queda **pendiente de confirmar** por una segund
 Con `?lugar=villa-49e-balaustres&vista=cochera` se obtiene la perspectiva de referencia. En un cuadro de 1000 × 556 se proyectaron las esquinas de cubierta en (148,181) y (505,158), los extremos del dintel en (214,282) y (432,285), y los dos troncos en (474,466) y (868,488). La vista `?lugar=villa-49e-balaustres&vista=porton` encuadra el frente desde la acera opuesta y conserva la cubierta y el portón completos en vertical 390 × 844.
 
 Las pruebas aisladas de Three.js con el terreno del juego dieron 224 instancias a distancia intermedia y 302 próximas. El primer impacto cartográfico fue 751942758 y pasó la prueba de visibilidad de `prueba_conjuntos_norte.mjs`. En 14 556 vértices transformados de las mallas instanciadas se obtuvo una separación mínima de 4,65 m del borde de calzada y ningún cruce con las plantas vecinas. Se comprobaron las dos franjas de colisión y las cámaras. El ensayo de proyección no reproduce la vegetación generada por el navegador ni el tráfico.
+
+### Pendiente y textura de la entrada
+
+La [imagen desde el otro lado de la 49E](https://media.evendo.com/locations-resized/ShoppingImages/1440x800/404eb9a0-a408-486b-bf3b-33ccf6082940.535742&pitch=0&thumbfov=100) muestra concreto continuo en el acceso vehicular y baldosas rojas a la derecha. En detalle se reemplazó el escalonamiento de las ocho franjas por una superficie continua de 5,616 × 3,647 m en [entrada49E.js](../../../dist/barranquilla/entrada49E.js). Se sigue la cota en 221 puntos y se utiliza un acabado de grano, manchas desiguales y junta transversal. La posición de las manchas, las marcas del paso de los carros y la fisura son aproximaciones gráficas. La textura de 512 × 320 se genera en el navegador sin descargar la fotografía.
+
+En [prueba_conjuntos_norte.mjs](prueba_conjuntos_norte.mjs) se comprueba la distancia al terreno de cada vértice, la normal, los límites de textura y el nivel de detalle. En el modelo próximo se suprimen ocho instancias pequeñas y se añade una malla de 384 triángulos.
+
+En el detalle de la reja las 44 piezas torneadas comparten la geometría de los retornos de la carrera 48. Se mantiene la separación de cada tramo. El modelo de distancia media conserva las secciones sencillas.

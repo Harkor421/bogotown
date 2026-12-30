@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 375 | 454 | 393 |
+| Villa Santos | 829 | 378 | 451 | 390 |
 | Riomar | 358 | 66 | 292 | 151 |
-| Altos De Riomar | 612 | 124 | 488 | 238 |
+| Altos De Riomar | 612 | 126 | 486 | 238 |
 | Buenavista | 204 | 198 | 6 | 0 |
-| Total | 2003 | 763 | 1240 | 782 |
+| Total | 2003 | 768 | 1235 | 779 |
 
 317 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,15 +18,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 37 | 128 | 78 | 14 | 96 | 1 | 21 |
+| Villa Santos | 37 | 128 | 81 | 14 | 96 | 1 | 21 |
 | Riomar | 15 | 14 | 32 | 0 | 0 | 5 | 0 |
-| Altos De Riomar | 18 | 29 | 42 | 0 | 34 | 1 | 0 |
+| Altos De Riomar | 18 | 29 | 44 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 184 | 8 | 0 | 0 | 1 | 0 |
-| Total | 75 | 355 | 160 | 14 | 130 | 8 | 21 |
+| Total | 75 | 355 | 165 | 14 | 130 | 8 | 21 |
 
-590 huellas tienen alguna referencia visual del sitio o del conjunto, con 402 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
+595 huellas tienen alguna referencia visual del sitio o del conjunto, con 406 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 173 huellas con modelo.
 
-713 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+718 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -156,6 +156,8 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-sol-64b | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
 | riomar-terraza-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-tivoli-hilera | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| riomar-tivoli-salmon | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-toldo-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-toldos | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-torre-parque-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
@@ -271,9 +273,11 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-rincon-parque | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-santoral | 0 | 0 | 7 | 0 | 37 | 0 | 0 |
+| villa-santos-110 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-skorpio | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-sofia-98b | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-soho-102 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-solar-109 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | villa-stilo-k47 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-sunset-100 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-sunset-view | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

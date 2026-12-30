@@ -297,10 +297,19 @@ function molde(emitir){
  geo.setIndex(indices)
  return geo
 }
+// Perfil de revolución de los balaustres de la 48 y la 49E.
+// Una malla compartida por las filas y los retornos del balcón.
+const piedraTorneada=new T.MeshLambertMaterial()
+function balaustreTorneado(){
+ const perfil=[[0,0],[.5,0],[.5,.051],[.43,.067],[.375,.089],[.421,.154],
+  [.459,.231],[.456,.289],[.426,.364],[.322,.478],[.264,.589],[.24,.674],
+  [.272,.752],[.357,.82],[.416,.851],[.427,.881],[.365,.906],[.5,.936],[.5,1],[0,1]]
+ return new T.LatheGeometry(perfil.map(([r,h])=>new T.Vector2(r,h)),10)
+}
 const formas=[new T.BoxGeometry(),new T.SphereGeometry(1,8,5),new T.CylinderGeometry(1,1,1,7),new T.CylinderGeometry(.22,1,1,8),new T.CylinderGeometry(.66,1,1,8),cubierta(),arco()]
 formas.push(formas[0],balconClasico(true),balconClasico(false),reticula(),
  reticula(3,false,.037),reticula(5,false,.031),reticula(3,true,.14),
- reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0],formas[0],dosAguas())
+ reticula(8,true,.264),reticula(22,false,.203),reticula(2,false,.011),roseta(),dintelCurvo(),formas[0],formas[0],formas[0],dosAguas(),balaustreTorneado())
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
 function frentes(filas,grupo){
@@ -381,6 +390,7 @@ export function tallerUrbano(i,j,detalle){
   if(!k)throw Error('Cantidad de perfiles sin geometría '+n)
   anotar(k,x,y,z,w,h,f,0,c)
  }
+ function balaustre(x,y,z,w,h,c){if(detalle)anotar(23,x,y,z,w,h,w,0,c)}
  function balcon(x,y,z,w,f,c){anotar(detalle?8:9,x,y,z,w/3.376,1,f,0,c)}
  function ventanaArco(x,y,z,w,h,l,c,a=0){anotar(6,x,y,z,w,h,l,a,c)}
  const alturas=new Map()
@@ -548,17 +558,17 @@ export function tallerUrbano(i,j,detalle){
    const vuelos=k===0&&detalle&&medirAleros(a,listas[19])
    const geo=vuelos?formas[k].clone():formas[k]
    if(vuelos)geo.setAttribute('alerosQV',new T.InstancedBufferAttribute(vuelos,4,true))
-   const o=new T.InstancedMesh(geo,vuelos?bajoAlero:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(geo,vuelos?bajoAlero:k===23?piedraTorneada:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:k===17?follaje:k===7?baldosa:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    // El entorno libera las instancias al salir de la celda. Solo se
    // desecha la copia privada que lleva este atributo de sombra.
    if(vuelos)o.addEventListener('dispose',()=>geo.dispose())
    o.userData.compartida=!vuelos;o.receiveShadow=true;o.castShadow=detalle&&k!==21
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===23?'Balaustres de piedra':k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)
   return grupo
  }
- return {superficie,caja,cristalClaro,bajoMarquesina,cieloRaso,adoquin,tejado,balcon,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
+ return {superficie,caja,cristalClaro,bajoMarquesina,cieloRaso,adoquin,tejado,balcon,balaustre,perfiles,cuadricula,ventanaArco,esfera,mata,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}
 }

@@ -2,16 +2,18 @@
 
 | Visita | Huella del juego | Centro en el juego | Evidencia |
 |---|---|---|---|
-| `villa-48-balaustres` | `osm_-15005_751884086` | −3806,2 · −1047,9 | Detalle de una esquina en la foto del edificio vecino. Nombre y placa por confirmar. |
+| `villa-48-balaustres` | `osm_-15005_751884086` | −3806,2 · −1047,9 | Dos vistas desde la calle. La segunda atribución es probable. Nombre y placa por confirmar. |
 | `villa-boreal` | `osm_-15005_751892511` | −3714,1 · −1026,6 | Dirección y pisos documentados. Asignación por orden y distancias. Falta una foto exterior. |
 
 ## La esquina junto a Ónix 48
 
 En el extremo derecho de la [foto de Ónix 48](https://staticw.s3.amazonaws.com/inmuebles/gr129054420190321105724.jpg) se reconocen el paño crema, el pretil con filete oscuro y dos balcones superpuestos de balaustres claros. La primera imagen de la [galería de Zaky](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-zaky) permite comprobar el orden de los volúmenes sobre la misma acera. El 100-202 es Zaky y el [100-174](https://valortotal.com.co/edificio/barranquilla/carrera-48-100-174) es Ónix. La [planta 751884086](https://www.openstreetmap.org/way/751884086) arranca 1,4 m después de la esquina de Ónix. El ala adelantada mide unos 16 m de frente. El siguiente cuerpo retrocede unos 7,3 m. Se mantienen ambos volúmenes y el espacio libre del entrante.
 
-Se estimó la perspectiva desde las aristas de Ónix y sus bandas de ladrillo. Con la esquina delantera izquierda de Ónix en (−3839, −1036,1), el ajuste da una cámara aproximada en (−3847,9, −1027,1). En la foto de 980 × 734 píxeles, la cornisa propuesta para el primer vano se proyecta cerca de (747, 475), con los balaustres inmediatamente debajo. La coincidencia es orientativa. Las alturas se estiman a partir de las del modelo vecino, sin calibración de la cámara original.
+Una [segunda foto, publicada con un anuncio de arriendo en Villa Santos](https://cdn2.infocasas.com.uy/repo/img/68f933157719c_infocdn__gr-arriendo-apartamento-villa-san-1761161513-2382-5795jpeg.jpeg), mira desde el otro extremo hacia la torre de ladrillo. Se distinguen la esquina saliente con doble moldura, el filete sobre el pretil, el balcón angosto del lado izquierdo y la sucesión de miradores. La torre contigua muestra el mismo lateral de ladrillo, ventanas pequeñas y remates blancos que el extremo de Ónix en la primera foto. El segundo encuadre incluye una fila de balcones que se perdía detrás de la torre y una planta baja con antepechos. En consecuencia se representan cuatro niveles en vez de los tres estimados inicialmente.
 
-La foto se corta antes de mostrar el frente completo. Se estiman tres plantas y una altura total de 10,65 m. El segundo vano, las ventanas laterales, el zócalo y el resto de la fachada prolongan provisionalmente los motivos de la esquina. Falta comprobar la planta baja, el acceso y si el ala retirada comparte la altura y los acabados de la delantera. El modelo queda sin rótulo y sin placa. El edificio más alto del fondo queda fuera de esta atribución.
+La vista `?lugar=villa-48-balaustres&vista=esquina` mira desde el punto (−3810,53, −1032,857) a unos 1,97 m sobre la acera. Para cotejarla con la foto de 980 × 734 se proyectaron las aristas con focal aproximada de 427 píxeles y se giró la imagen de prueba unos 9° en el sentido horario. En el juego la cámara conserva el horizonte. Las esquinas inferiores de los tres balcones centrales caen aproximadamente en (588, 424), (588, 220) y (588, 112). En la imagen se leen hacia (586, 429), (586, 217) y (589, 91). La arista de Ónix queda varias decenas de píxeles desplazada y el remate de la torre se ve más alto en la reconstrucción. La concordancia de formas y posición respalda la atribución, aunque no la confirma por placa.
+
+Se diferenciaron los vuelos angostos de la izquierda, los balaustres con retorno del centro y las losas de perfil curvo de la derecha. Bajo la primera losa se dibujaron luces colgantes, huecos de carpintería oscura, tres antepechos, la reja y hojas del antejardín. La altura hasta el remate, 14,11 m, y los 3,04 m entre plantas superiores son estimaciones de perspectiva. Los tonos, la profundidad de los balcones, la vegetación y el recuento de barrotes son aproximados. Se conserva el entrante al nivel de la acera. La forma de las ventanas laterales y del fondo, la altura y los acabados del cuerpo retirado siguen siendo provisionales. No se asignaron nombre, placa ni acceso. La revisión de esta fachada no modifica la torre de Ónix.
 
 ## Edificio Boreal
 
@@ -26,4 +28,10 @@ En el juego, desde el centro de la [huella 751892511](https://www.openstreetmap.
 
 ## Pruebas aisladas
 
-Se cargaron el relieve y el taller de geometría del juego en Three.js con lienzo simulado. Las dos cámaras apuntan a sus huellas desde el andén contrario, frente a los tramos 42420 y 42416. Los rayos centrales alcanzan los modelos a 14,68 y 21,67 m. Se comprobaron 201 y 849 instancias en los dos niveles de detalle del primer modelo, y 252 y 732 en el segundo. Las 8136 esquinas en planta de las instancias comprobadas quedaron dentro de sus respectivas huellas y fuera de la calzada. En vistas de prueba se incluyeron Ónix y la primera torre de Lanzerotti para comprobar la visibilidad lateral. No se incorporan fotos al juego.
+Se cargaron el relieve y el taller de geometría del juego en Three.js con lienzo simulado. Las dos vistas iniciales alcanzaron sus respectivas huellas desde el otro andén de la carrera 48. Se comprobaron 303 y 675 instancias para los balcones y 252 y 732 para Boreal en los dos niveles de detalle. Se muestrearon nueve puntos en planta por instancia del nivel cercano. Ninguno de los 12 663 puntos ocupó la calzada ni un edificio vecino. En el primero sólo doce puntos de las cajas de follaje rebasaron el contorno y quedó un margen de 5,03 m a la calzada. Se proyectaron también los dos ángulos de la fachada junto al modelo de Ónix para comparar las siluetas. Las fotos se usaron como referencias y se conservan en sus sitios de origen.
+
+Cartografía © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright).
+
+### Comprobación del perfil de los balcones
+
+Se toma la altura de la planta baja y de los tres cuerpos con balcones. La vista de lejos mide 13,5585 m al borde del cuerpo de fachada. La cornisa alcanza 14,112 m. En detalle próximo se usó un perfil de revolución con cuello y moldura en los antepechos rectos y sus retornos. En los balcones curvos se conserva la baranda integrada. El perfil es una interpretación de los volúmenes de la foto, sin una sección medida. En la composición de esquina el edificio de ladrillo contiguo es Ónix.

@@ -1,3 +1,4 @@
+import {entrada49E} from './entrada49E.js'
 // Villa Santos · costado de la 49E al llegar a la calle 105.
 // Planta © colaboradores de OpenStreetMap. La ubicación de la fotografía
 // se dedujo del entorno, con el grado de confianza de villaBalaustres.md.
@@ -61,15 +62,7 @@ function balaustres(d){
   for(let i=0;i<n;i++){
    const t=l+(i+.5)*w/n
    if(!d.detalle)b(t,1.706,v,.129,.849,.146)
-   else d.planta('villa-105-balaustre',t,1.296,v,0,1,c=>{
-    c(0,.062,0,.176,.124,.186,cal)
-    c(0,.184,0,.135,.126,.128,muro)
-    c(0,.318,0,.093,.164,.098,cal)
-    c(0,.474,0,.128,.177,.129,cal)
-    c(0,.599,0,.168,.112,.168,muro)
-    c(0,.693,0,.117,.084,.116,cal)
-    c(0,.748,0,.177,.068,.181,cal)
-   })
+   else d.balaustre(t,1.289,v,.164,.801,cal)
   }
  }
  paño(-7.596,-2.816,18)
@@ -85,10 +78,10 @@ function balaustres(d){
  b(4.071,.302,v,5.451,.207,.314,gris)
  b(4.115,1.355,v+.163,.041,1.874,.036,metal)
  if(d.detalle)for(const u of [1.561,6.539])b(u,.471,v+.131,.193,.058,.113,0x6d655a)
+ if(d.detalle)d.superficie(0,0,0,'49E · losa de entrada',T=>entrada49E(T,document,nivel))
  for(let j=0;j<8;j++){
   const x=1.629+j*.702,y=nivel(x,13.319)
-  b(x,y-.143,13.569,.702,.409,3.647,j%3?0xb9b3a7:0xafa797)
-  if(d.detalle)b(x,y+.07,13.936,.702,.017,.042,0x7f7a70)
+  b(x,y-(d.detalle?.217:.143),13.569,.702,.409,3.647,j%3?0xb9b3a7:0xafa797)
  }
  // Jardín a la derecha de la entrada, hasta el cambio de material del andén.
  const banda=(x,z,w,f,t)=>b(x,nivel(x,z)-.136,z,w,.376,f,t)
