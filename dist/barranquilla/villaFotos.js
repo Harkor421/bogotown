@@ -133,7 +133,76 @@ function onix(d){
 }
 // Dos proyectos vecinos del mismo promotor. El primero remata con grandes
 // marcos alrededor de los dúplex y la segunda pareja tiene pérgolas abiertas.
+// Trasera de Alameda Towers, al otro lado de la manzana del acceso de la 47.
+// Tres lados de la parcela 1244655648. Se sigue la rasante del terreno.
+// En cada paño la tapia conserva el mismo nivel hasta el siguiente salto.
+const fondoAlameda=[[-3746.5,-1002.2],[-3777.6,-1011.4],[-3811.5,-1015.2],[-3829.6,-1017]]
+const tramosAlameda=fondoAlameda.slice(1).map(([u,v],i)=>{
+ const [x,z]=fondoAlameda[i],a=u-x,b=v-z,l=Math.hypot(a,b)
+ const punto=(t,d)=>[x+t*a+d*b/l,z+t*b-d*a/l]
+ return {punto,l,giro:atan2(-b,a),poligono:[...punto(0,.033),...punto(1,.033),...punto(1,.304),...punto(0,.304)]}
+})
+function cercaAlameda(d){
+ const metal=0xf7f5ed,ladrillo=0xd0886b,cemento=0xa89c87
+ d.orientar()
+ for(const {punto,l,giro} of tramosAlameda){
+  const n=Math.round(l/3.17),w=l/n
+  for(let k=0;k<n;k++){
+   const [x,z]=punto((k+.5)/n,.168)
+   d.orientar(x,z,giro)
+   d.planta('alameda-muro-48',0,0,0,0,w,c=>{
+    c(0,.212,0,1.005,1.501,.267,ladrillo)
+    c(0,.994,0,1.004,.089,.312,cemento)
+    c(0,2.192,0,1.003,.047,.068,metal)
+    if(!d.detalle){
+     for(let j=0;j<9;j++)c((j-4)/9,1.62,0,.018,1.234,.067,metal)
+     return
+    }
+    for(let j=0;j<8;j++)c(0,.158+j*.102,.135,.996,.009,.012,0xd2997f)
+    for(let j=0;j<22;j++)c((j-10.5)/22,1.642,0,.016,1.252,.057,metal)
+    c(0,1.159,-.013,1.005,.045,.067,metal)
+    c(-.496,1.839,-.067,.016,1.73,.043,acero)
+    for(let j=0;j<3;j++)c(0,2.391+.142*j,-.062,1.001,.013,.018,0x7c7062)
+   })
+  }
+ }
+ // El paño bajo de bloques calados y las plantas se distinguen en la
+ // abertura entre torres. No se interpreta el interior detrás de la tapia.
+ const {c,nivel,arbol}=obra(d,-3781.8375,-1011.875,3.029964)
+ // El cambio de revestimiento se observa sobre las rejillas. La pantalla
+ // queda entre los dos cuerpos, por debajo de sus primeras ventanas.
+ c(-2.265,1.361,-4.793,5.316,5.841,.274,0xc7876c)
+ c(7.804,1.763,-4.795,14.852,6.73,.273,marfil)
+ c(2.232,2.195,-4.651,13.454,.191,.062,ladrillo)
+ c(-2.314,3.598,-4.646,1.512,.797,.066,sombra)
+ if(d.detalle)d.perfiles(-2.314,3.598,-4.602,1.506,.795,.076,3,false,acero)
+ for(let i=0;i<7;i++){
+  const u=-3.238+3.027*i,y=nivel(u,-2.725)
+  d.planta('alameda-celosia-48',u,y,-2.725,0,1,b=>{
+   b(0,.542,0,3.033,2.401,.188,marfil)
+   b(-1.43,1.692,0,.167,1.66,.226,marfil)
+   for(let j=0;j<4;j++)b(0,1.741+j*.232,0,3.032,.081,.198,marfil)
+   if(d.detalle)for(let j=0;j<12;j++)b(-1.287+j*.235,2.086,0,.083,.669,.206,blanco)
+  })
+ }
+ for(let j=0;j<13;j++)d.esfera(6.867+.547*j,nivel(6.867+.547*j,-1.017)+.909,-1.017,.657,.635+.169*cos(j),.478,j%2?0x526b36:0x415e2c)
+ arbol(11.759,-1.712,4.926,'palma')
+ // Adoquines y alcorques solo en el tramo del primer plano de la foto.
+ for(let k=-5;k<11;k++){
+  const u=k*1.613,v=1.013,y=nivel(u,v)
+  c(u,y-.111,v,1.614,.344,1.501,k%3?0xa39b8b:0xab9f8a)
+  d.planta('alameda-tierra-48',u,nivel(u,2.763),2.763,0,1,b=>{
+   b(0,-.116,0,1.614,.286,1.997,0xb8aa98)
+   if(d.detalle)for(let i=0;i<14;i++)b(.708*cos(2.41*i),.031,.907*cos(1.7*i),.073,.012,.048,i%2?0xcebaa4:0x977d69)
+  })
+  c(u,nivel(u,3.841)-.098,3.841,1.616,.344,.19,cemento)
+ }
+ for(const [u,v,h] of [[-2.397,2.619,6.226],[3.073,2.592,6.231]])arbol(u,v,h,'copa')
+ d.tronco(8.655,nivel(8.655,1.363)+3.681,1.363,.129,.102,7.617,0x8e8674)
+ d.orientar()
+}
 function towers(d){
+ cercaAlameda(d)
  for(const oeste of [true,false]){
   const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=oeste?
    obra(d,-3812.8,-988.16,-.551):obra(d,-3775.33,-982.98,-.551)
@@ -533,9 +602,13 @@ export const villaFotos=[
  {...sitio('skorpio','Skorpio','Carrera 49C #99-30',
   'https://cdn2.infocasas.com.uy/repo/img/682de8e278eb4_infocdn__ysp6dwcbdxvwdnvupykh6xekmixgqth20jdamihnjpg.jpg',
   [-3540,-1004,-.283],[[-3518.2,-1055.3]],skorpio,1002707838),pisosJuego:11,alcance:'Marcos y terrazas de la 49D · acceso por la 49C estimado'},
- sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
+ {...sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
   [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),
+  solidos:tramosAlameda.map(t=>t.poligono),alto:2.38,
+  alcance:'Torres, reja y tapia escalonada de la 48 · accesos y extremos estimados',
+  perspectivas:[{vista:'tapias',nombre:'Cerramiento de la 48',origen:[-3781.8375,-1011.875],
+   ojo:[-3785.939,2.202,-1019.556],rumbo:3.12196,inclinacion:.02457,campo:70.652,encuadre:.56}]},
  sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),

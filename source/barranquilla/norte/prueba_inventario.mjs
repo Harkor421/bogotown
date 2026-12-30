@@ -100,3 +100,23 @@ const contenido=informe(casas,zonas,red,indicios)
 if(process.argv[2]==='--cobertura')writeFileSync(ruta,contenido)
 else if(!process.argv[2])assert.equal(readFileSync(ruta,'utf8'),contenido,'Revisar cobertura antes de publicar')
 else writeFileSync(process.argv[2],JSON.stringify(casas))
+
+// Comparar la modulación de calle con el recuento exportado.
+for(const [id,pisos] of Object.entries({
+ "riomar-valle-real": 5,
+ "riomar-bariloche": 5,
+ "riomar-gaia-58": 12,
+ "villa-stilo-k47": 6,
+ "buena-santillana": 18,
+ "buena-balcones": 21,
+ "buena-brizzo": 16,
+ "buena-toledo": 17,
+ "riomar-duville": 17,
+ "riomar-vivace": 17,
+ "riomar-wynwood": 8,
+ "villa-soho-102": 12,
+ "villa-luxor": 9
+})){
+ const piezas=plantas.filter(q=>q.modelo===id)
+ assert.ok(piezas.length>0&&piezas.every(q=>q.pisos===pisos),id+' · niveles de fachada')
+}

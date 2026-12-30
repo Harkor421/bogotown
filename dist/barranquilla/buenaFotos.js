@@ -1,3 +1,4 @@
+import {instalarPlazoleta} from './brizoPlazoleta.js'
 // Buenavista y el borde de Palmas del Río. Fuentes, alturas y límites de
 // interpretación en source/barranquilla/norte/buenaFotos.md.
 import {portales} from './porterias.js'
@@ -554,6 +555,8 @@ brizzo.perspectivas=[
  {vista:'balcon',nombre:'Balcón hacia Bonavista',origen:[-2732.7,-1936.8],
   ojo:[bx,21.051,bz],rumbo:64.83*PI/180,inclinacion:-.008,campo:86}
 ]
+
+instalarPlazoleta(brizzo)
 
 // La rampa del patio termina en la esquina que deja libre la torre.
 // La foto enseña el cerramiento lateral y el pasillo hasta el núcleo

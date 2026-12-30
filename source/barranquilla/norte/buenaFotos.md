@@ -64,3 +64,33 @@ Las cámaras del vestíbulo, la rampa, la piscina y el pabellón comparten las m
 La vista `buena-brizzo&vista=balcon` usa la [fotografía de la logia](https://cdn2.infocasas.com.uy/repo/img/6a5fa5c5b9c3a_infocdn__gr-arriendo-apartamento-buenavist-1784644440-9337-9504jpeg.jpeg) como referencia para el murete opaco, la división vertical, el vidrio, los muebles y la parrilla. Para encuadrarla se compararon las aristas de las torres de [Altos de Bonavista](buenaDos.md) con la foto de la sala exterior. El campo vertical del juego es de 86° en horizontal. La posición del ojo se ajusta a la altura de la baranda de la planta representada y se retrasa unos 38 cm hacia el ventanal. Los muebles aparecen únicamente en ese balcón del conjunto. La planta, su ocupación y el tamaño del mobiliario son interpretaciones visuales. No se identifica un apartamento particular.
 
 La referencia permite comprobar el orden de las torres al mirar desde Brizo. El encuadre exacto varía al girar el teléfono. Al salir de la vista se regresa al acceso habitual de la calle 99.
+
+### Brizo · Plazoleta interior
+
+La visita `buena-brizzo&vista=plazoleta` parte de una posición elevada frente a los balcones. La [foto de la plazoleta](https://images.trvl-media.com/lodging/35000000/34760000/34758300/34758245/39978a53.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575) en la [galería del alojamiento](https://www.vrbo.com/es-mx/propiedad/p7601204) permite distinguir tres jardineras con talud de concreto gris, una franja de piedras blancas, plantas bajas, una banca anclada al lado corto y bordes de adoquín de dos tonos. Junto al bloque hay vegetación en un zócalo de ladrillo, pasamanos y una visera sobre el primer piso. Se usó la foto solo como referencia. El juego crea la textura a partir de los colores del pavimento y de las áreas plantadas.
+
+**Ubicación estimada**. La foto carece de un rótulo de la torre. Se compararon las proyecciones de las tres plantas en H desde los dos lados largos. La franja al interior de [682830843](https://www.openstreetmap.org/way/682830843) admite la plaza sin invadir las torres, la caseta ni la planta catastral 288809. Tiene a la izquierda una cara corta de ladrillo y a la derecha el segundo bloque del mismo frente. Se eligió esa ala como hipótesis. Las torres del fondo no bastan para identificar sin ambigüedad un punto de cámara real. La forma y la ubicación de la cubierta del primer plano continúan pendientes. El modelo no la atribuye a 288809.
+
+En [brizoPlazoleta.js](../../../dist/barranquilla/brizoPlazoleta.js) se coloca el origen en el centro de la torre. La terraza de 31,70 por 17,70 m sigue la pendiente en cien celdas con una separación de 6,4 cm sobre el terreno en los vértices. La banca y las jardineras tienen límites de colisión independientes. Se deja un paso al centro de la fachada. Las medidas, los colores precisos, las especies de plantas y el reparto de los accesos son aproximaciones.
+
+La [prueba](buenaFotos.mjs) verifica los 400 vértices de suelo contra la cota, el contorno de la urbanización y las demás plantas. Se comprueban también la orientación de las caras, los límites de la textura, el paso central con radio de 70 cm, la altura de los obstáculos y la posición de dos jardineras en pantalla vertical.
+
+### Pisos representados en las fachadas
+
+La columna de pisos del inventario y la modulación de las siluetas usan el cuerpo construido en el juego, incluida la base. Se contrastó el número de bandas de ventanas o balcones de las siguientes torres en los módulos de modelado. Los registros son medidas del modelo, sin valor catastral.
+
+| Edificio | Cuerpos | Niveles por cuerpo |
+| --- | ---: | ---: |
+| Soho 102 | 1 | 12 |
+| Stilo K47 | 1 | 6 |
+| Luxor | 1 | 9 |
+| Gaia | 1 | 12 |
+| Valle Real y Bariloche | 2 | 5 |
+| Vivace y Duville | 5 | 17 |
+| Wynwood | 1 | 8 |
+| Santillana | 2 | 18 |
+| Balcones del Parque | 2 | 21 |
+| Brizo | 3 | 16 |
+| Toledo | 2 | 17 |
+
+En Gaia se ven once módulos sobre el acceso y en Luxor ocho. Antes el inventario conservaba las estimaciones iniciales de 20 y 16, respectivamente. Se coteja el resultado de las 13 fichas en [prueba_inventario.mjs](prueba_inventario.mjs) y la altura de cada cuerpo en [prueba_volumenes.mjs](prueba_volumenes.mjs).

@@ -36,6 +36,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-lemans':1,
  'villa-49d-celosia':1,'riomar-turquesa-58':1,'riomar-visera-58':1,'riomar-oculo-58':1,'riomar-terraza-58':1,
  'buena-castellana-anexo':1,'riomar-sister-johanna':1,'riomar-juegos-bosques':1,'villa-100-granate':1,
  'villa-103-damero':1,'villa-103-alero':1,'riomar-59b-201':1,'riomar-59b-185':1,'riomar-59b-157':1,'villa-96a-palmas':1,'villa-96a-alero':1,'villa-96a-arco':1,

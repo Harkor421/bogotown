@@ -1,3 +1,4 @@
+import {villaLemans} from './villaLemans.js'
 import {villaCelosia49D} from './villaCelosia49D.js'
 import {rioFila58} from './rioFila58.js'
 import {buenaPabellon} from './buenaPabellon.js'
@@ -212,7 +213,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia,rioCanoa,rioTurkana,villaCastilla,rioAzalea,villa49Edificios,villa48Altos,villaCasas49D,rioVentanas57,villaPatios49D,villa49C98,rioTiendas,villaTower19,rioCostados,villaTejas106,rioMarymount,villaBulevar,rioPatios57,rioAzoteas58,villaArco100,rioAzoteas85,villaHastiales106,villaPatio103,rioPatios59B,villaPalmas96A,buenaPabellon,rioJohanna,rioBosques,villaCelosia49D,rioFila58]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C,vistasSunset,rio85Acceso,patioQuintas,rioAberdeen,villaTeresita,villaEsquinas98,villaGalicia,rioCanoa,rioTurkana,villaCastilla,rioAzalea,villa49Edificios,villa48Altos,villaCasas49D,rioVentanas57,villaPatios49D,villa49C98,rioTiendas,villaTower19,rioCostados,villaTejas106,rioMarymount,villaBulevar,rioPatios57,rioAzoteas58,villaArco100,rioAzoteas85,villaHastiales106,villaPatio103,rioPatios59B,villaPalmas96A,buenaPabellon,rioJohanna,rioBosques,villaCelosia49D,rioFila58,villaLemans]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255
@@ -270,7 +271,7 @@ export function prepararNorte(red,lotes){
  for(const q of red.residencias.values())if(q.residencia>=1159178233&&q.residencia<=1159178235)q.accesoPropio=true
  red.solidosNorte=(x,z,r,y)=>{
   const a=solidos.get(floor(x/256)*1000+floor(z/256))
-  return !!a&&a.some(q=>y<(q.alto||26)&&(q.solidos?q.solidos.some(p=>ocupa(p,x,z,r)):ocupa(q.huella,x,z,r)))
+  return !!a&&a.some(q=>y<(q.alto||26)&&(q.solidos?q.solidos.some((p,i)=>y<(q.altosSolidos?.[i]??Infinity)&&ocupa(p,x,z,r)):ocupa(q.huella,x,z,r)))
  }
  red.norte=norte;red.frentesNorte=frentes;red.reemplazosNorte=reemplazos
  red.filtrarNorte=(k,lista)=>lista.filter(b=>!reemplazos.get(k).has(token(b)))

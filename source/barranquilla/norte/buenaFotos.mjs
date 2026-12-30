@@ -179,3 +179,48 @@ assert.ok(total<23500&&medio<13200)
  }
  console.log('Distancias al costado de Alameda desde la rampa',tiempos)
 }
+
+// El patio de Brizo sigue la pendiente del terreno. Se conserva una vía
+// peatonal entre los tres macizos y desde el centro hacia el vestíbulo.
+{
+ const q=red.norte.get('buena-brizzo'),t=q.perspectivas.find(t=>t.vista==='plazoleta')
+ const [x,y,z]=t.ojo,[u,v]=t.origen
+ const cam=new T.PerspectiveCamera(t.campo,9/19.5,.04,150)
+ const h=y+cota(u,v)
+ cam.position.set(x,h,z)
+ cam.lookAt(x+sin(t.rumbo),h-Math.tan(t.inclinacion),z-cos(t.rumbo))
+ cam.updateMatrixWorld()
+ const d=tallerUrbano(-11,-8,true)
+ q.dibujar(d)
+ const grupo=d.terminar()
+ grupo.updateMatrixWorld()
+ const patio=grupo.getObjectByName('Brizo · plaza y jardineras')
+ const {position:p,normal:n,uv}=patio.geometry.attributes
+ assert.equal(p.count,4*(100+39+16))
+ assert.ok(uv.array.every(a=>a>=0&&a<=1))
+ assert.ok(n.array.every(Number.isFinite))
+ const predio=red.residencias.get('residencia-'+q.residenciaPropia).contorno
+ for(let i=0;i<400;i++){
+  const a=patio.localToWorld(new T.Vector3().fromBufferAttribute(p,i))
+  assert.ok(n.getY(i)>.99)
+  assert.ok(ocupa(predio,a.x,a.z,0),'Fuera del conjunto')
+  assert.ok(!zona.some(b=>b.huella&&ocupa(b.huella,a.x,a.z,.031)),'Adoquines dentro de una planta')
+  assert.ok(Math.abs(a.y-cota(a.x,a.z)-.064)<.003)
+ }
+ const pos=(a,b)=>[u+cos(2.7)*a+sin(2.7)*b,v-sin(2.7)*a+cos(2.7)*b]
+ assert.equal(q.altosSolidos.length,q.solidos.length)
+ for(const [a,b] of [[-10.95,21.23],[-4.13,17.57],[5.53,22.05],[-4.13,20.18],[9,12.57]]){
+  assert.ok(red.solidosNorte(...pos(a,b),.1,0))
+  assert.ok(!red.solidosNorte(...pos(a,b),.1,1.6))
+ }
+ assert.ok(!red.solidosNorte(x,z,.39,0))
+ for(let i=11.1;i<28;i+=.075)assert.ok(!red.solidosNorte(...pos(0,i),.7,0),'Paso a recepción')
+ const r=new T.Raycaster(cam.position,cam.getWorldDirection(new T.Vector3()),.06,91)
+ const hit=r.intersectObject(grupo,true)[0]
+ assert.ok(hit&&hit.distance>12&&hit.distance<25,'Objetivo del patio · '+hit?.distance)
+ for(const [a,b] of [[-4.13,17.57],[-10.95,21.23]]){
+  const [X,Z]=pos(a,b),p=new T.Vector3(X,cota(X,Z)+.65,Z).project(cam)
+  assert.ok(Math.abs(p.y)<1&&Math.abs(p.x)<1,'Jardinera recortada · '+[p.x,p.y])
+ }
+ console.log('Brizo · patio',p.count,'vértices · frente a',hit.distance.toFixed(2),'m')
+}
