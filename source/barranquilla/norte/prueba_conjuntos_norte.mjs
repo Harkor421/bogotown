@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-blanca-58':1,'villa-esquina-49c-99':1,
  'riomar-messina':1,'riomar-tesseract':1,'villa-torre-gaia':4,
  'riomar-k58':1,'villa-loft-109':1,
  'villa-huesca':1,'villa-maria-isabel':2,

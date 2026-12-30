@@ -6,7 +6,13 @@ El [anuncio de Inurbanas](https://co.inmuebles.eu.org/propiedad/10123-apartament
 
 La [planta 674278653](https://www.openstreetmap.org/way/674278653) abre hacia la carrera 48. Mide unos 25,5 m entre los extremos de las alas, con un entrante de entre 9,4 y 10 m. Al mirar al patio desde la acera se ve ladrillo rojo del lado de Maxxis, a la izquierda. Brizza se alza detrás del conjunto. Las fichas de [Piamonti](https://valortotal.com.co/edificio/barranquilla/carrera-48-99-155) y de [Maxxis](https://valortotal.com.co/edificio/barranquilla/carrera-48-99-121) indican una distancia aproximada de 20 m y registran 5 y 9 pisos respectivamente.
 
-La vista `villa-piamonti` reconstruye el frente. Las dimensiones de la caseta y los balcones se estiman a partir de la foto. El borde superior está a 15,8 m sobre la cota central. Las ventanas de atrás y los detalles de cubierta son aproximaciones. El ángulo desde Maxxis permite apreciar una lámina acanalada y un volumen arena con tapa oscura. No se conoce su función. La ficha menciona una piscina pero no se ha determinado su ubicación.
+La vista `villa-piamonti` reconstruye el frente. Las dimensiones de la caseta y los balcones se estiman a partir de la foto. El borde superior está a 15,8 m sobre la cota central. Los detalles de la cubierta son aproximaciones. El ángulo desde Maxxis permite apreciar una lámina acanalada y un volumen arena con tapa oscura. No se conoce su función. La ficha menciona una piscina pero no se ha determinado su ubicación.
+
+### Ventanas hacia Brizza
+
+El [anuncio 9425833 de JBM](https://jbmgrupoempresarial.com/inmueble/apartamento-en-venta-villa-santos-barranquilla_9425833/) muestra el edificio blanco desde dos alturas. La [vista superior](https://images.wasi.co/inmuebles/78896720250829085031.jpeg) se tomó desde el balcón de un apartamento de Brizza en el cuarto piso. Se reconocen cinco filas de ventanas, dos sectores adelantados con celosías en rombo y una ancha faja sin vanos. A la izquierda aparece Alameda 100-46 al otro lado de la calle. Desde [el patio inferior](https://images.wasi.co/inmuebles/788961120250829085032.jpeg) se vuelven a ver los rombos, el equipo bajo la ventana de la izquierda, una antena y las ranuras de ventilación. El ladrillo visto arriba a la derecha es compatible con Maxxis.
+
+En la planta de Piamonti el centro de Brizza queda a 34,5 m hacia atrás y a 1,6 m del eje central. Los paramentos que se miran están separados por unos 14 m. En el sentido de la primera fotografía la calle 100 queda a la izquierda. La correspondencia entre las ventanas, las alturas y el escalonamiento de la planta permite ubicar la cara fotografiada. Se repusieron huecos, celosías, paños cerrados y el volumen que sobresale arriba. La vista `patio` se sitúa junto al antepecho de [Brizza](villaGalerias.md) y mira hacia Piamonti. La anchura de las ventanas y los extremos tapados son estimaciones. No se atribuye a Piamonti la piscina anunciada por Brizza.
 
 ## Maxxis en la carrera 48 #99-121
 
@@ -22,4 +28,4 @@ El tramo 97410, entre (−3579,9, −938,2) y (−3590,5, −913,5), sigue la [v
 
 ## Comprobaciones
 
-Las dos vistas se probaron juntas en el terreno del juego. Cada ancla cae dentro de una planta. Los dos frentes quedan visibles desde la carrera y se mantiene la línea visual hacia el letrero de Maxxis. La prueba aislada produjo 411 y 981 instancias en Piamonti y 186 y 535 en Maxxis a detalle intermedio y cercano. Las imágenes sirven de referencia externa y el módulo funciona sin descargarlas.
+Las dos vistas se probaron juntas en el terreno del juego. Cada ancla cae dentro de una planta. Los dos frentes quedan visibles desde la carrera y se mantiene la línea visual hacia el letrero de Maxxis. La prueba aislada produjo 494 y 1641 instancias en Piamonti y la prueba previa dio 186 y 535 en Maxxis a detalle intermedio y cercano. Desde el balcón el primer plano que corta el eje de la cámara pertenece a Piamonti y está a 16,44 m. Las imágenes sirven de referencia externa y el módulo funciona sin descargarlas.

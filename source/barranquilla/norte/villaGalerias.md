@@ -4,7 +4,7 @@ La numeración de las fotografías cuenta las vistas de calle tal como aparecen 
 
 | Modelo y dirección | Huella en el juego | Evidencia cubierta | Aún pendiente |
 | --- | --- | --- | --- |
-| `villa-brizza` · Calle 100 #47-14 | [674278648](https://www.openstreetmap.org/way/674278648), `osm_-15004_674278648` | Dos vistas de esquina, modulación de balcones y coronación. 14 pisos sobre rasante. | Medidas, acceso a los sótanos, vista posterior completa e interiores. |
+| `villa-brizza` · Calle 100 #47-14 | [674278648](https://www.openstreetmap.org/way/674278648), `osm_-15004_674278648` | Esquina, coronación, balcón hacia Piamonti, sala, cocina y juegos. 14 pisos sobre rasante. | Medidas, acceso a los sótanos, vista posterior completa, piscina y resto del interior. |
 | `villa-luisiana` · Calle 102 #49E-12 | [1244655608](https://www.openstreetmap.org/way/1244655608), `osm_-15005_1244655608` | El acceso y el letrero. No se asignó un número de pisos. | Fachada completa desde la calle 102, lateral hacia la carrera 49E y altura. |
 | Torres de Galicia · Calle 105 #50-58 | Sin asignar | Dirección y existencia del conjunto. | Identificar la torre fotografiada y comprobar los límites del conjunto. |
 
@@ -15,6 +15,24 @@ La [Resolución 0063 del Distrito](https://www.barranquilla.gov.co/wp-content/up
 - Las fotos 5 y 6 muestran balcones superpuestos, marcos claros, una banda central de vanos altos y paños de ladrillo. La 7 muestra la otra cara, con ventanas horizontales de esquina y dos líneas de balcones. La 3 aporta una vista parcial de testero. Las fotos 1 y 8 miran hacia la vía.
 - El punto de galería (11.0083146, -74.8336893) está sobre el antejardín, a unos 7 m de la esquina de la planta de 22 × 23 m. El paramento principal se orienta hacia la calle 100 y el otro hacia la avenida carrera 46. Esta orientación se interpreta por la intersección y la forma de la manzana. La huella 751877389, cruzando la calle 100, corresponde al modelo Alameda 100-46.
 - Se sustituyeron los 15 niveles preliminares por 14. El modelo representa vestíbulo, once niveles tipo y dos niveles de remate. La altura de 43,5 m hasta la cornisa es estimada. Los equipos en cubierta sobresalen ligeramente. Las escaleras salvan la pendiente del terreno. La planta baja, las fachadas secundarias y las jardineras son aproximadas. Los sótanos no son visitables.
+
+### Balcón, sala y cocina
+
+El [anuncio 9425833 de JBM Grupo Empresarial](https://jbmgrupoempresarial.com/inmueble/apartamento-en-venta-villa-santos-barranquilla_9425833/) sitúa el apartamento en el cuarto piso de Brizza y le atribuye 81 m². Las [puertas del gimnasio](https://images.wasi.co/inmuebles/788961620250829085033.jpeg) llevan el nombre del edificio. El área anunciada corresponde a toda la vivienda. El juego representa únicamente la zona de la sala, el comedor, la cocina y el balcón.
+
+- En [el balcón](https://images.wasi.co/inmuebles/78896720250829085031.jpeg) se ven el retorno del vidrio y las aberturas de [Piamonti](villaVecinos.md), con la torre de Alameda detrás a la izquierda. En [la vista desde la sala](https://images.wasi.co/inmuebles/788962220250829085035.jpeg) aparecen esas mismas celosías. Esto ubica la estancia en el costado opuesto a la carrera 46. Las puertas correderas y la baranda vuelven a abrir la vista real entre los dos modelos. Se estimaron el ancho y el fondo del balcón y su repetición en los pisos tipo.
+- [El comedor](https://images.wasi.co/inmuebles/78896520250829085030.jpeg) y [el lado del televisor](https://images.wasi.co/inmuebles/788961420250829085033.jpeg) permiten disponer la mesa oscura, las cuatro sillas, el sofá, el aparador y la lámpara. Unas bandas azules sugieren los tonos del cuadro de la sala.
+- La [vista hacia la cocina](https://images.wasi.co/inmuebles/788961820250829085034.jpeg) y la [vista inversa](https://images.wasi.co/inmuebles/788962120250829085035.jpeg) documentan la barra, la ventana alta sobre las lamas, la campana, el fregadero y el refrigerador. Las puertas que salen del campo de la cámara son aproximadas.
+
+### Juegos de la esquina
+
+El [salón](https://images.wasi.co/inmuebles/78896220250829085029.jpeg) tiene una abertura alta y una corredera hacia la zona infantil. En [el parque](https://images.wasi.co/inmuebles/78896620250829085030.jpeg) se ve la torre de juego de cubierta roja con pasamanos amarillo, la canaleta verde que gira al bajar, una rampa con presas rojas, el cerramiento y el semáforo. Las vistas permiten situar el juego junto a la esquina. Se estiman la orientación del salón respecto a la calle 100, el tamaño de la terraza y el encuentro con la entrada.
+
+La [piscina](https://images.wasi.co/inmuebles/788962020250829085035.jpeg) linda con un muro con ranuras y otro de ladrillo. Falta un plano que la vincule con un punto concreto del predio. Se deja pendiente, al igual que el gimnasio y los dormitorios. No se identifican con suficiente detalle las viviendas de la carrera 47 hacia la calle 99 en estas fotografías.
+
+### Comprobaciones
+
+La geometría de Brizza se probó junto a Piamonti, con terreno y dos niveles de detalle. Produce 959 y 2698 instancias de dibujo. Se comprobaron los ejes de las vistas `sala`, `cocina`, `comedor`, `juegos` y `salon`. La vista `sala` atraviesa el vidrio y alcanza el edificio vecino. Las vistas interiores son cámaras fijas. La entrada a pie y los límites de colisión conservan el comportamiento anterior.
 
 ## Edificio Luisiana
 
