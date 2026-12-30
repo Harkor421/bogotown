@@ -2131,3 +2131,50 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   assert.equal(red.solidosNorte(-3376.8+.89085254*u+.45429258*4.16,-736.7+.45429258*u-.89085254*4.16,.25,0),ocupa,'Acceso 46 · '+u)
  }
 }
+
+// Se mira desde el balcón de Forest 59. Las marcas corresponden a la
+// mitad superior de la foto 8 de la galería 1697, a 1000 por 500 píxeles.
+{
+ const forest=red.norte.get('riomar-forest-59')
+ const t=forest.perspectivas.find(q=>q.vista==='balcon')
+ const cam=new T.PerspectiveCamera(t.campo,2,.04,250)
+ const [x,y,z]=t.ojo
+ cam.position.set(x,cota(...t.origen)+y,z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+ cam.updateMatrixWorld(true)
+ const marcas=[]
+ for(const [i,X,Y] of [[13,644,55],[12,642,104],[11,640,151],[10,639,197],[9,637,242],[7,635,333],[6,634,378]])
+  marcas.push([0,3.189,4.47+3.092*i+2.084,12.142,X,Y])
+ for(const [i,X,Y] of [[13,704,65],[12,703,119],[11,701,174],[10,700,228],[8,697,332]])
+  marcas.push([0,7.283,4.47+3.092*i+.041,12.22,X,Y])
+ for(const [i,X,Y] of [[10,951,277],[9,951,309],[8,951,338],[7,950,368],[6,949,399],[5,948,428],[4,947,458],[3,946,489]])
+  marcas.push([1,-8.839,3.71+i*(33.21-3.71)/11+1.672,-12.722,X,Y])
+ for(const detalle of [false,true]){
+  const torres=['riomar-turkana','riomar-marques'].map(id=>{
+   const q=red.norte.get(id),[x,z]=q.ocultar[0],g=new T.Group()
+   for(let i=Math.floor((x-55)/256);i<=Math.floor((x+55)/256);i++)
+   for(let j=Math.floor((z-55)/256);j<=Math.floor((z+55)/256);j++){
+    const d=tallerUrbano(i,j,detalle)
+    q.dibujar(d)
+    g.add(d.terminar())
+   }
+   g.updateMatrixWorld(true)
+   return g
+  })
+  const error=[0,0]
+  for(const [k,u,h,v,U,V] of marcas){
+   const [a,b,g]=k?[-1924.8,-1613.9,2.427]:[-1951,-1597.1,-.72]
+   const p=new T.Vector3(a+u*Math.cos(g)+v*Math.sin(g),h+cota(a,b),b-u*Math.sin(g)+v*Math.cos(g))
+   const pos=p.clone().project(cam)
+   const r=p.clone().sub(cam.position),l=r.length()
+   const ray=new T.Raycaster(cam.position,r.normalize(),.04,l+2)
+   const hit=ray.intersectObject(torres[k],true)[0]
+   assert.ok(hit&&Math.abs(l-hit.distance)<.38,'Vano en '+[k,U,V,hit?.distance,l])
+   if(k)assert.ok(!ray.intersectObject(torres[0],true).length,'La torre de la 59 tapa la 59B')
+   error[k]+=((1+pos.x)*500-U)**2+((1-pos.y)*250-V)**2
+  }
+  const rms=error.map((e,k)=>Math.sqrt(e/(k?8:12)))
+  assert.ok(rms[0]<6.5&&rms[1]<5.5)
+  console.log('Alineación desde Forest 59 · 12 puntos de Turkana y 8 de Marqués',rms)
+ }
+}

@@ -2,9 +2,9 @@
 // Referencias y límites de las vistas en source/barranquilla/norte/rioMarques.md.
 import {cota} from './terreno.js'
 
-const X=-1924.8,Z=-1613.9,A=2.427,H=37.44
+const X=-1924.8,Z=-1613.9,A=2.427,H=33.21
 const {cos,sin,atan2,hypot,PI}=Math
-const eje=14.485,base=3.93,paso=(H-base)/11
+const eje=14.485,base=3.71,paso=(H-base)/11
 const cobre=0xb66c4c,arcilla=0xa96044,ladrillo=0xbf7758,marfil=0xede2c9,
  blanco=0xf2eee5,aluminio=0xd4d2c9,acero=0x949794,oscuro=0x393d3a
 const vidrios=[0x527c7a,0x558683,0x6c928e,0x779592,0x427573,0x4a7978,0x527675]
@@ -54,6 +54,39 @@ function galeria(d,b,x,y,z,w,i){
   d.tronco(x+s*w*.224,y+paso-.118,z+.823,.067,.067,.033,0xf9e7c5)
  }
 }
+// Retornos que se ven a la derecha de Turkana desde Forest 59.
+// La placa superior y las dos bandas de borde se mantienen separadas.
+function espalda(d,b){
+ const y=(H-1.08)*.5
+ b(-8.723,y,-12.593,6.817,H+1.08,.101,blanco)
+ b(-5.816,y,-12.693,1.634,H+1.09,.183,ladrillo)
+ b(-6.683,y,-12.628,.136,H+1.094,.053,arcilla)
+ b(-2.039,y,-3.594,3.963,H+1.08,.102,blanco)
+ b(.357,y,-3.675,1.648,H+1.08,.181,arcilla)
+ b(3.119,y,1.117,3.905,H+1.08,.121,blanco)
+ b(5.172,y,1.049,.672,H+1.08,.208,cobre)
+ for(let j=0;j<11;j++){
+  const h=base+j*paso
+  for(const [u,v,w,a] of [[-8.839,-12.655,1.865,1.19],[-11.465,-12.651,.856,1.19],
+    [-2.566,-3.673,1.412,1.232],[2.799,1.056,2.732,1.48]]){
+   b(u,h+1.667,v,w,a,.106,aluminio)
+   b(u,h+1.672,v-.067,w-.113,a-.118,.069,vidrios[(j+(u<0?2:0))%7])
+   if(!d.detalle)continue
+   b(u,h+1.659,v-.112,.057,a,.051,blanco)
+   if(w>2.1)for(const s of [-1,1])b(u+s*w*.25,h+1.656,v-.11,.057,a,.053,blanco)
+   b(u,h+1.633-a*.5,v-.113,w+.066,.064,.113,marfil)
+  }
+ }
+ // El cuerpo técnico por encima de la terraza, y su antena fina.
+ b(-2.067,H+1.922,-1.673,4.838,3.864,4.721,blanco)
+ b(-2.067,H+3.899,-1.673,5.167,.138,5.043,marfil)
+ b(-2.067,H+3.779,-4.183,5.114,.09,.047,0x605e5b)
+ if(d.detalle){
+  d.tronco(-2.189,H+4.763,-.857,.039,.029,1.768,acero)
+  for(const z of [-2.61,-.84])b(.389,H+1.601,z,.085,1.492,.831,0x51605d)
+ }
+}
+
 function torres(d,b){
  // Contornos locales de las dos huellas. La primera envuelve la
  // esquina de la calle 90 y la segunda tiene dos escalones al costado.
@@ -107,8 +140,8 @@ function torres(d,b){
   for(const z of [-9.067,-6.144])retorno(32.14,z,1,1.626)
   retorno(32.73,5.224,1,2.282)
   retorno(33.967,-1.271,1,1.048,.692)
-  for(const [x,z,w] of [[-10.022,-12.571,2.159],[-6.373,-12.571,1.627],[-1.358,-3.563,2.381],
-   [4.147,1.156,1.951],[8.923,1.153,2.211],[19.876,-11.19,2.118],[22.977,-11.189,1.719],
+  for(const [x,z,w] of [
+   [8.923,1.153,2.211],[19.876,-11.19,2.118],[22.977,-11.189,1.719],
    [26.591,-11.191,1.233],[29.715,-11.177,2.33]]){
    b(x,y+1.615,z,w,1.327,.121,aluminio)
    b(x,y+1.616,z-.079,w-.125,1.196,.064,vidrios[(j*3+6)%7])
@@ -273,7 +306,7 @@ const [x,z]=punto(20.926,26.61),[u,v]=punto(15.757,11.004)
 export const rioMarques=[{
  id:'riomar-marques',n:'Marqués de Riomar',dir:'Carrera 59B #90-45 · Altos de Riomar',
  fuente:'https://grupovpglobal.com/inmobiliaria/',
- alcance:'Acceso, esquina y balcones según fotos · distribución de las torres, pisos superiores y fondo estimados',
+ alcance:'Acceso, esquina y balcones según fotos · costado posterior desde Forest 59, alturas y remates estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.211,radio:156,
  ocultar:[[X,Z],[-1944.6,-1630.1]],alturaJuego:H,pisosJuego:12,
  edificio:{x:X,z:Z,h:H,ancho:46.06,encuadre:.53,nombre:'Marqués de Riomar'},
@@ -281,6 +314,7 @@ export const rioMarques=[{
   d.orientar(X,Z,A)
   const b=(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)
   torres(d,b)
+  espalda(d,b)
   acceso(d,b)
   insignia(d,b)
   jardin(d,b)

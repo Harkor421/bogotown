@@ -28,7 +28,34 @@ El destino `riomar-forest-59` ocupa `osm_-8007_674643101`, centrada en [11.01389
 
 La [foto nocturna del vestíbulo](https://lh5.googleusercontent.com/p/AF1QipPCiiu0aUXVOENRuO4-_gpVeFPeUcnHIh9x2ql3=w640-k-no) muestra el rótulo FOREST 59, sus dos rejillas, la jardinera alta, el pavimento, las barandas horizontales y los primeros vuelos. Las fotos de obra de [Constructora IZA](https://construiza.com/gal_forest/index.html) muestran el [costado en ladrillo](https://construiza.com/gal_forest/img/01.jpg), la [secuencia de franjas del frente](https://construiza.com/gal_forest/img/02.jpg), los [bordes de los balcones](https://construiza.com/gal_forest/img/03.jpg) y su [encuentro con la esquina](https://construiza.com/gal_forest/img/04.jpg). La [perspectiva comercial](https://construiza.com/gal_forest/img/05.jpg) difiere del acceso fotografiado. Se tomó como referencia secundaria para el vidrio y las escaleras.
 
-[ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51) indica 17 pisos y apartamentos repartidos en 15 niveles. El cruce del proyecto con la [capa distrital 310](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310) también recoge 17 niveles para la pieza 40258, que cubre el 81,68 % de la huella del juego. Se representaron el vestíbulo de doble altura y quince bandas residenciales. La cubierta se situó a 53,04 m con la conversión del juego de 3,12 m por nivel. La constructora indica 2,70 m de altura libre y una piscina en la azotea. El perímetro de esta última, las caras traseras y las dimensiones de los remates son aproximaciones.
+[ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-90-58-51) indica 17 pisos y apartamentos repartidos en 15 niveles. El cruce del proyecto con la [capa distrital 310](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310) también recoge 17 niveles para la pieza 40258, que cubre el 81,68 % de la huella del juego. Se representaron el vestíbulo de doble altura y quince bandas residenciales. La cubierta se situó a 53,04 m con la conversión del juego de 3,12 m por nivel. La constructora indica 2,70 m de altura libre y una piscina en la azotea.
+
+### Balcón, piscina y parrilla de Forest 59
+
+La [galería de Protal Inmobiliaria, código 1697](https://apiv3get.domus.la/public/file/cHJvcGVydHk9MzgzMTg2NCZjb250YWN0) identifica Forest 59, la placa 58-51 de la calle 90, dos balcones, piscina y zona de parrilla. Las fotos permiten contrastar cuatro vistas adicionales. Los enlaces son de consulta y el juego no descarga las imágenes.
+
+| Cámara de Forest 59 | Foto usada | Detalles visibles |
+| --- | --- | --- |
+| [Costado desde la 90](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-forest-59&vista=costado) | [1, fachada terminada](https://pictures.domus.la/inmobiliaria_732/1697_1_1791586609.jpg) | El paño de ladrillo baja hasta el jardín. Dos huecos pequeños ocupan cada banda lateral. Hay un vacío bajo el primer vuelo y jardineras blancas escalonadas al lado del muro. |
+| [Balcón principal](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-forest-59&vista=balcon) | [8, parte superior del díptico](https://pictures.domus.la/inmobiliaria_732/1697_8_1791586611.jpg) y [4, salida desde la sala](https://pictures.domus.la/inmobiliaria_732/1697_4_1791586609.jpg) | El paso entre el cerramiento acristalado y la baranda queda abierto. Se distinguen una pared blanca, el quiebre de la baranda en el extremo, perfiles metálicos, zócalo, desagüe y baldosa pulida. |
+| [Terraza y parrilla](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-forest-59&vista=parrilla) | [15, cubierta con vigas y parrilla](https://pictures.domus.la/inmobiliaria_732/1697_15_1791586613.jpg) | Dos pilares y viga frontal, nervios bajo la cubierta, mesón de ladrillo con huecos, campana, conducto y puerta al fondo. |
+| [Piscina de cubierta](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-forest-59&vista=piscina) | [16, piscina y desnivel](https://pictures.domus.la/inmobiliaria_732/1697_16_1791586613.jpg) | Vaso rectangular, dos pasamanos curvos, tumbonas, murete de ladrillo, vierteaguas claro, vidrio superior, baranda de acero y escalinata hacia la terraza baja. |
+
+El mosaico del vaso, las juntas y la veta del piso se generan localmente. El agua utiliza los reflejos y la animación de las piscinas del juego. El balcón tiene un plano de piso pulido y paños transparentes. En la toma se ve la torre de ladrillo al otro lado de la carrera 59. El ajuste con las plantas del juego sitúa las tres aristas principales de [Turkana](rioTurkana.md) en las columnas 260, 378 y 410 frente a aproximadamente 264, 376 y 406 de la fotografía. Se ajustaron los paños de Turkana y de la primera torre de Marqués en una segunda comparación, documentada en sus respectivas fichas. La toma inferior del díptico corresponde a otro balcón y queda pendiente de identificación visual del entorno.
+
+### Comprobación de perspectiva
+
+Se emplearon coordenadas locales con origen (−1971,2 y −1537,1), giro 0,994 rad, X creciente hacia la carrera 59 y Z hacia la calle 90. Para la piscina, la esquina posterior izquierda del vaso queda en (−19,9 y −1,917) a 54,429 m de la cota del edificio. Se estiman unos 7,05 × 2,97 m de lámina y 1,25 m de desnivel entre la terraza y el borde superior. Se ajustaron el punto de vista, los giros y la focal junto con esas medidas mediante mínimos cuadrados sobre los bordes rectos de cada imagen. Los puntos de la tabla son coordenadas de píxel desde la esquina superior izquierda.
+
+| Imagen | Puntos de control en la referencia | Proyección de la cámara de Three |
+| --- | --- | --- |
+| Piscina a 768 × 768, cuatro esquinas del borde y extremo próximo del pasamanos | (192, 452), (292, 433), (553, 472), (466, 530), (451, 465) | (189, 448), (295, 433), (548, 473), (469, 531), (451, 465) |
+| Balcón a 512 × 256, quiebre del piso, baranda, techo y pared izquierda | (130, 175), (133, 131), (138, 56), (84, 180), (86, 43) | (136, 175), (135, 130), (134, 58), (81, 184), (78, 45) |
+| Parrilla a 768 × 768, abertura del pórtico y campana | (95, 200), (692, 198), (94, 565), (695, 574), (374, 381) | (92, 198), (696, 193), (98, 565), (689, 570), (374, 381) |
+
+La mayor distancia entre los puntos empleados y su proyección fue de 5,5 px en la piscina, 8,8 px en el balcón y 7,2 px en la parrilla, redondeando hacia arriba. Son controles del ajuste de composición. No acreditan las dimensiones reales. En una pantalla con otra proporción entrará más entorno en el encuadre. La vista de calle es aproximada.
+
+La altura de la cámara del balcón, 32,59 m, se eligió por la posición relativa de los edificios de enfrente. Sigue pendiente el piso del anuncio y si todos los niveles comparten el mismo recorte. También quedan por medir la posición exacta de la piscina, la disposición relativa de la parrilla y los accesos de la cubierta, las caras traseras y los remates. Los colores y la luz cambian con la hora del juego.
 
 ## Pendientes que se conservaron separados
 
@@ -43,7 +70,7 @@ Se probaron las tres entradas de manera aislada con el terreno, las huellas orig
 | --- | ---: | ---: |
 | `riomar-casa-58-86` | 282 | 1080 |
 | `riomar-casa-59-84` | 152 | 1161 |
-| `riomar-forest-59` | 756 | 2769 |
+| `riomar-forest-59` | 935 | 3479 |
 
 ### La cubierta desde Duville
 

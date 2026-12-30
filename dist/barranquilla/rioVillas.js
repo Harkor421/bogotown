@@ -325,17 +325,263 @@ function casa59(d){
  d.orientar()
 }
 
+// Forest 59. Toda la cubierta utiliza el mismo eje de la torre. Los
+// parámetros de cámara corresponden a las fotos 1, 8, 15 y 16 de Protal.
+const XF=-1971.2,ZF=-1537.1,AF=.994,vestibuloF=6.346,altura=53.04,pasoF=(altura-vestibuloF)/15
+const px=-19.9,pz=-1.917,terraza=altura+.139,playa=terraza+1.25
+const ancho=7.045,fondo=2.972
+function vistaForest(vista,nombre,x,y,z,a,inclinacion,campo,encuadre){
+ return {vista,nombre,origen:[XF,ZF],
+  ojo:[XF+x*cos(AF)+z*sin(AF),y,ZF-x*sin(AF)+z*cos(AF)],
+  rumbo:a-AF,inclinacion,campo,encuadre}
+}
+const fotosForest=[
+ vistaForest('piscina','Piscina hacia el oeste',px+8.732,playa+1.627,pz+6.436,-.6902,.01681,94.516,1.082),
+ vistaForest('balcon','Balcón sobre la carrera 59',22.095,vestibuloF+pasoF*8+1.342,-3.802,.86614,.02529,63.897,1.24),
+ vistaForest('parrilla','Terraza y parrilla',px+4.978,terraza+1.574,pz-4.436,1.55606,.02127,93.653,1.061),
+ vistaForest('costado','Jardineras y esquina de ladrillo',-30.6,2.487,18.79,.99,-.39,82.3,.864)
+]
+
+// La vista desde el balcón permite estimar un entrante entre dos
+// muros de ladrillo. La repetición en cada nivel es aproximada.
+function balconForest(d){
+ const {caja:b}=taller(d)
+ const teja=0xb85f42,canto=0xe7dfd2
+ b(22.762,altura*.5-1,2.916,2.471,altura+2,10.467,teja)
+ b(22.219,altura*.5-1,-10.471,1.385,altura+2,2.792,teja)
+ b(22.761,vestibuloF*.5-1,-5.696,2.467,vestibuloF+2,6.767,cal)
+ b(22.773,altura-.074,-5.691,2.499,.15,6.763,canto)
+ for(let k=0;k<15;k++){
+  const y=vestibuloF+pasoF*k+.122,z=-9.067
+  b(22.712,y-.115,-5.704,2.461,.23,6.775,canto)
+  b(22.217,y+1.393,z,1.404,2.816,.135,cal)
+  b(21.577,y+1.325,-5.717,.087,2.653,6.623,humo)
+  b(23.911,y+.1,-5.704,.145,.204,6.747,blanco)
+  b(23.421,y+.1,z,1.014,.208,.145,blanco)
+  if(d.detalle){
+   d.cristalClaro(23.92,y+.611,-5.69,.024,.842,6.764,0xb8cdd1)
+   d.cristalClaro(23.417,y+.612,z,1.014,.842,.024,0xb8cdd1)
+   d.cristalClaro(21.637,y+1.307,-5.709,.029,2.568,6.587,0x799097)
+   b(22.717,y+2.785,-5.689,2.426,.099,6.76,cal)
+   b(23.923,y+1.049,-5.688,.071,.055,6.79,inox)
+   b(23.417,y+1.049,z,1.029,.055,.062,inox)
+   for(let j=0;j<=6;j++){
+    const v=z+j*1.122
+    b(23.923,y+.605,v,.027,.887,.023,hierro)
+    b(21.658,y+1.325,v,.084,2.668,.077,caoba)
+   }
+   if(k===8){
+    b(22.699,y+.045,z+.087,1.437,.089,.036,arena)
+    b(21.689,y+.036,-5.717,.081,.071,6.58,inox)
+    d.esfera(22.567,y+2.731,-8.366,.071,.014,.071,0xffecc5)
+    d.tronco(23.417,y+.004,-8.516,.057,.057,.013,0x736553)
+    // Baldosa pulida. Las dos aberturas están en los planos +X y -Z.
+    d.orientar(XF,ZF,AF-PI/2)
+    d.superficie(-5.692,y+.009,-22.754,'Sala · piso del balcón de Forest 59',T=>({
+     geometria:new T.PlaneGeometry(6.721,2.215).rotateX(-PI/2),
+     vanosEsquina:[[6.721,2.215],[-1.106,.206,-.251,2.698],[-3.313,.202,3.316,2.698]]
+    }))
+    d.orientar(XF,ZF,AF)
+   }
+  }else b(23.921,y+.604,-5.691,.101,.846,6.77,0x80989f)
+ }
+}
+
+// Textura de piedra porosa con veta, juntas y piezas de tono desigual.
+// Las coordenadas UV se repiten cada cuatro losas hasta la escalinata.
+function piedraForest(rects){
+ return T=>{
+  const N=256,datos=new Uint8Array(N*N*4)
+  let s=590090
+  const azar=()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}
+  const tono=Array.from({length:16},()=>azar()*18-9)
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+   const k=4*(j*N+i),x=i/64,z=j/64,humus=sin(4*z-2*x+.82*cos(7*x+3*z))
+   const veta=6*humus+3*sin(17*z+4*x+humus*5)+2*cos(55*z-3*x)
+   const trama=(i%64===0||j%64===0)?-28:0
+   const t=tono[(i>>6)+4*(j>>6)]+veta+trama+azar()*11-6-(azar()<.04?azar()*26:0)
+   datos[k]=196+t;datos[k+1]=165+t;datos[k+2]=132+t;datos[k+3]=255
+  }
+  const map=new T.DataTexture(datos,N,N)
+  map.wrapS=map.wrapT=T.RepeatWrapping
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
+  map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter
+  map.magFilter=T.LinearFilter;map.needsUpdate=true
+  const puntos=[],uv=[],caras=[]
+  for(const [i,j,k,l,y=0] of rects){
+   const a=puntos.length/3
+   for(const [x,z] of [[i,k],[i,l],[j,l],[j,k]]){
+    puntos.push(x,y,z)
+    uv.push(x/2.401,z/2.401)
+   }
+   caras.push(a,a+1,a+2,a,a+2,a+3)
+  }
+  const geometria=new T.BufferGeometry()
+  geometria.setAttribute('position',new T.Float32BufferAttribute(puntos,3))
+  geometria.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  geometria.setIndex(caras);geometria.computeVertexNormals()
+  return {geometria,map}
+ }
+}
+
+function mosaicoForest(g,w,h){
+ // La animación y el reflejo de las fachadas los aplica acabadoPiscina.
+ const nx=136,ny=57
+ g.fillStyle='#598da0';g.fillRect(0,0,w,h)
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){
+  const orilla=Math.min(i,j,nx-i-1,ny-j-1)
+  const r=Math.round(6*sin(i*33.7+j*14.27)-27*Math.exp(-orilla/4))
+  g.fillStyle='rgb('+Math.max(6,18+r)+','+(129+r)+','+(173+r)+')'
+  g.fillRect(i*w/nx,j*h/ny,w/nx-.68,h/ny-.51)
+ }
+}
+
+function azoteaForest(d){
+ const {caja}=taller(d)
+ const b=(x,y,z,w,h,f,c)=>caja(px+x,playa+y,pz+z,w,h,f,c)
+ const v=(x,y,z,i,j,k,r,c=inox)=>d.viga(px+x,playa+y,pz+z,px+i,playa+j,pz+k,r,c)
+ const beige=0xc9af91,arcilla=0x973c2a,cromo=0xb4ac9f
+ const xl=-.58,xf=7.321,zl=-.458,zf=3.868
+ caja(-.067,altura+.031,-.478,42.597,.212,17.183,blanco)
+ // El escalón de 1,25 m deja el agua por encima de la terraza baja.
+ const paños=[[xl,xf,zl,0],[xl,0,0,fondo],[ancho,xf,0,fondo],[xl,xf,fondo,9.123],[xf,9.15,3.991,9.123]]
+ for(const [x,u,z,t] of paños)b((x+u)/2,-.637,(z+t)/2,u-x,1.274,t-z,beige)
+ b(3.522,-.786,1.486,ancho,1.151,fondo,0x136887)
+ b(3.522,-.17,1.486,ancho,.081,fondo,0x147b9e)
+ d.losa(px+ancho/2,playa-.12,pz+fondo/2,ancho,fondo,mosaicoForest,true)
+ for(const x of [.01,ancho-.01])b(x,-.105,1.485,.025,.201,fondo,0x326e7f)
+ for(const z of [.01,fondo-.01])b(3.522,-.105,z,ancho,.201,.025,0x266a86)
+ // Acero a la derecha y siete tabicas sobre el pasillo inferior.
+ const peldaños=[]
+ for(let i=0;i<7;i++){
+  const z=3.991-.29*i,y=-(i+1)*1.25/8
+  b(8.241,y-.635,z-.145,1.835,1.27,.291,beige)
+  peldaños.push([xf,9.152,z-.29,z,y])
+ }
+ b(7.396,-.676,1.793,.149,1.33,4.75,cal)
+ b(9.149,-.925,2.276,.207,1.621,3.455,cal)
+ b(12.527,1.125,1.82,6.781,4.81,4.372,cal)
+ b(12.528,3.59,1.82,6.868,.192,4.541,blanco)
+ b(13.677,-.226,3.878,2.671,2.037,.327,0x4d5554)
+ if(d.detalle){
+  d.superficie(px,playa+.005,pz,'Forest 59 · piedra de la terraza',piedraForest([
+   ...paños,...peldaños,[-1.291,12.45,-7.1,zl,-1.249],
+   [7.477,9.119,zl,1.959,-1.249]
+  ]))
+  for(const x of [xf,9.052]){
+   const fin=x===xf?-.491:1.913
+   for(const y of [.226,.584,.921])v(x,y,zf+.088,x,y,fin,.032+(y>.8 ? .013 : 0))
+   const tramos=x===xf?5:2
+   for(let j=0;j<=tramos;j++){
+    const t=zf+(fin-zf)*j/tramos
+    v(x,0,t,x,.923,t,.031)
+    d.tronco(px+x,playa+.017,pz+t,.054,.054,.035,cromo)
+   }
+  }
+  // Dos pasamanos curvados de la escalera de piscina.
+  for(const z of [2.42,2.91]){
+   const curva=a=>[.136-.398*cos(a),.217+.369*sin(a),z]
+   v(-.262,.01,z,-.262,.217,z,.037)
+   for(let i=0;i<11;i++)v(...curva(PI*i/11),...curva(PI*(i+1)/11),.037)
+   v(.534,.217,z,.534,-.245,z,.037)
+   d.tronco(px-.262,playa+.018,pz+z,.065,.065,.035,cromo)
+  }
+  for(const x of [1.791,6.616])d.tronco(px+x,playa+.016,pz+3.389,.105,.105,.021,inox)
+ }
+ b(xl,.405,4.361,.173,.83,9.649,arcilla)
+ b(3.357,.409,zl,7.846,.838,.157,blanco)
+ b(3.387,.849,zl,7.874,.068,.254,arena)
+ b(xl,.846,4.373,.258,.069,9.735,arcilla)
+ b(3.387,1.822,zl,7.879,.057,.056,cromo)
+ b(xl,1.823,4.37,.056,.057,9.732,cromo)
+ if(d.detalle){
+  for(let i=0;i<=4;i++){
+   const x=xl+1.961*i
+   b(x,1.331,zl,.036,.994,.061,cromo)
+   b(x,.685,zl+.087,.058,.058,.031,0x696250)
+  }
+  for(let i=1;i<=5;i++)b(xl,1.328,zl+i*1.928,.054,.992,.031,cromo)
+  d.cristalClaro(px+3.361,playa+1.341,pz+zl,7.875,.943,.022,0x87a5aa)
+  d.cristalClaro(px+xl,playa+1.34,pz+4.351,.022,.941,9.602,0x88a1a7)
+  for(let j=1;j<10;j++)b(xl+.091,j*.081,4.38,.015,.008,9.643,0x71291b)
+  for(let j=0;j<5;j++)b(xl+.06,.413,.011+j*2.178,.218,.847,.136,0x8d3424)
+  // Dos tumbonas junto a la escalera, cada una con respaldo elevado.
+  for(const z of [0,.712]){
+   const t=.262
+   const u=(x,f)=>[2.47+x*cos(t)+f*sin(t),5.611-x*sin(t)+f*cos(t)]
+   const tubo=(x,y,f,i,j,k,r)=>{
+    const [x1,z1]=u(x,f),[x2,z2]=u(i,k)
+    v(x1,y,z1,x2,j,z2,r,cal)
+   }
+   const [x1,z1]=u(1.309,z)
+   caja(px+x1,playa+.325,pz+z1,1.334,.087,.598,cal,t)
+   for(const s of [-1,1]){
+    const f=z+s*.312
+    const p=[[0,.736],[.679,.358],[1.793,.374],[2.001,.318],[1.938,.081],
+     [1.741,.044],[1.574,.059],[1.367,.361],[.673,.08],[.436,.074],[.454,.507]]
+    for(let i=1;i<p.length;i++)tubo(...p[i-1],f,...p[i],f,.058)
+    tubo(.662,.591,f,1.138,.579,f,.044)
+    tubo(1.138,.579,f,1.401,.359,f,.046)
+   }
+   for(let j=0;j<10;j++){
+    const x=.035+j*.067,y=.719-j*.038
+    tubo(x,y,z-.292,x,y,z+.292,.065)
+   }
+  }
+ }
+ b(4.263,.486,9.121,9.674,1.023,.174,cal)
+ b(9.099,.494,6.563,.176,1.023,5.262,blanco)
+ // Cerramiento de la zona de cubierta que queda fuera del encuadre.
+ for(const [x,z,w,f] of [[.016,7.929,42.616,.163],[10.997,-8.967,20.652,.167],
+  [21.159,-.523,.186,16.811],[-21.184,-.529,.196,16.871]]){
+  caja(x,terraza+.535,z,w,1.073,f,blanco)
+ }
+ // Parrilla. La techumbre tiene una viga ancha y nervios en dos sentidos.
+ const p=(x,y,z,w,h,f,c)=>b(x+7.91,y-1.25,z-4.43,w,h,f,c)
+ p(3.303,1.918,.02,.183,3.885,5.618,cal)
+ p(1.607,3.629,0,4.067,.144,5.709,beige)
+ for(const z of [-2.582,2.582]){
+  p(.015,1.584,z,.303,3.21,.302,blanco)
+  p(1.609,3.281,z,3.49,.567,.32,cal)
+ }
+ p(0,3.292,0,.356,.525,5.527,cal)
+ p(-.133,3.616,0,.188,.185,5.649,beige)
+ p(1.611,.439,-2.552,3.451,.893,.16,cal)
+ p(1.608,.92,-2.541,3.446,.079,.236,arena)
+ p(2.924,.724,-.233,.621,1.457,1.983,arcilla)
+ p(2.585,.741,-.231,.678,.073,2.041,0xc8a482)
+ p(2.592,1.11,-.449,.092,.652,.609,0x292623)
+ p(2.604,.364,-.242,.076,.641,1.787,0x603126)
+ for(const z of [-1.101,-.092,.634])p(2.506,.381,z,.268,.73,.095,arcilla)
+ p(2.797,1.544,-.456,.728,.121,.724,inox)
+ p(2.927,2.553,-.459,.293,1.901,.288,0x99968b)
+ p(2.217,1.667,2.532,2.364,3.358,.208,cal)
+ p(1.758,1.941,2.4,.891,.393,.081,humo)
+ p(3.173,1.078,2.018,.069,2.172,.67,0x576363)
+ if(d.detalle){
+  for(let j=0;j<9;j++)p(1.61,3.499,(j-4)*.565,3.261,.101,.045,0x634d39)
+  for(let j=1;j<=4;j++)p(j*.68,3.441,0,.071,.107,4.973,0x423228)
+  for(let j=0;j<7;j++)p(2.821+j*.017,1.636+j*.044,-.454,.584-j*.051,.049,.624-j*.054,inox)
+  for(let j=1;j<5;j++)p(2.528,.817+j*.056,-.446,.023,.016,.591,hierro)
+  for(let j=0;j<6;j++)p(2.603,.86+j*.093,.334,.037,.014,.821,0x7a3422)
+  for(const y of [.032,1.021,2.166])p(3.132,y,2.023,.069,.049,.691,inox)
+  for(const z of [1.683,2.356])p(3.13,1.074,z,.071,2.204,.052,inox)
+  p(-.113,1.769,-2.781,.093,3.546,.094,arena)
+ }
+}
+
 // Forest 59. Los dos extremos del edificio avanzan más que el centro.
 // Se mantienen en planta los tres retranqueos de la cara posterior.
 function forest59(d){
- d.orientar(-1971.2,-1537.1,.994)
+ d.orientar(XF,ZF,AF)
  const {caja,vidrio,seto}=taller(d)
  const teja=0xbd6549,barro=0xad553e,gris=0xd0cabe,azul=0x4c6d80
- const h=53.04,lobby=6.346,paso=(h-lobby)/15
+ const h=altura,lobby=vestibuloF,paso=pasoF
  caja(-.082,h/2-1,-.521,17.748,h+2,17.298,blanco)
  caja(-15.183,h/2-1,-1.264,12.501,h+2,18.791,teja)
- caja(-22.751,h/2-.92,3.624,2.676,h+1.84,9.087,blanco)
- caja(16.364,h/2-1,-1.856,15.269,h+2,20.023,teja)
+ caja(-22.751,h/2-.92,3.624,2.676,h+1.84,9.087,teja)
+ caja(15.128,h/2-1,-1.856,12.797,h+2,20.023,teja)
+ balconForest(d)
  // Cintas de ladrillo y paños claros en planos distintos.
  for(const [x,w,c] of [[-21.044,.722,teja],[-15.886,.794,teja],[-8.343,.893,barro],
   [-3.07,1.309,teja],[8.717,.64,blanco],[14.333,2.471,teja],[19.383,1.592,teja]]){
@@ -372,7 +618,7 @@ function forest59(d){
    vidrio(x,y+1.689,z,w,1.342,4,cristal)
    caja(x,y+.317,z+.252,w+.21,.687,.588,gris)
   }
-  for(const [x,z] of [[-24.11,4.026],[-21.482,-7.617],[24.046,-8.267],[24.044,-4.166]]){
+  for(const [x,z] of [[-21.482,-7.617],[22.951,-10.657],[24.044,-1.266]]){
    caja(x,y+1.731,z,.12,1.246,1.371,humo)
    if(d.detalle)caja(x+(x>0?.083:-.083),y+1.724,z,.052,1.26,.05,inox)
   }
@@ -419,13 +665,30 @@ function forest59(d){
  caja(17.706,1.035,8.239,8.617,4.581,.168,hierro)
  if(d.detalle)for(let j=0;j<45;j++)caja(13.502+j*.19,1.044,8.331,.099,4.372,.042,0x4b4b47)
  d.adoquin(17.671,12.112,8.613,7.753,0x9f8976)
- for(const [x,z,y] of [[-22.6,13.413,7.676],[2.517,13.859,6.227],[8.177,13.841,8.297]])d.arbol(x,z,y,'palma')
- // Azotea con el vaso de piscina retranqueado. Distribución aproximada.
- caja(-.067,h+.031,-.478,42.597,.212,17.183,blanco)
- caja(8.496,h+.264,-.632,14.883,.252,6.422,arena)
- caja(8.496,h+.39,-.631,14.303,.053,5.881,0x45a9b9)
- caja(-9.524,h+.959,-2.701,9.036,1.779,7.96,gris)
- for(const s of [-1,1])caja(.031,h+.531,s*8.208-.516,42.493,1.135,.174,blanco)
+ // Esquina suroccidental desde la acera. Las dos jardineras siguen
+ // el desnivel entre la parte alta de la 58 y el acceso principal.
+ caja(-22.509,2.07,9.035,3.013,5.041,1.765,blanco)
+ caja(-22.486,5.263,8.281,2.796,1.579,.109,0x383633)
+ caja(-22.719,5.308,8.754,.281,1.585,1.274,arena)
+ caja(-20.839,3.166,9.643,.716,6.144,1.643,blanco)
+ caja(-23.992,altura/2-.511,4.323,.284,altura+1.022,10.455,teja)
+ for(let j=0;j<15;j++){
+  const y=lobby+j*paso
+  for(let k=0;k<2;k++){
+   const z=3.584+k*.915
+   caja(-24.139,y+1.713,z,.085,1.228,.753,humo)
+   if(d.detalle)caja(-24.194,y+1.269,z,.066,.048,.786,inox)
+  }
+ }
+ for(const [x,y,z,w,f] of [[-24.288,1.425,11.63,6.28,1.92],[-22.059,1.257,13.471,3.236,1.218]]){
+  caja(x,y/2-.23,z,w,y+.46,f,blanco)
+  caja(x,y+.021,z,w+.087,.064,f+.079,arena)
+  seto(x,y+.181,z,w-.066)
+  if(d.detalle)for(let j=0;j<9;j++)d.mata(x+(j-4)*w/9,y+.039,z+.293,.391+.045*sin(j*3),j,0x6c8b38)
+ }
+ d.adoquin(-24.612,12.81,10.816,4.461,0xb6a38c)
+ for(const [x,z,y] of [[2.517,13.859,6.227],[8.177,13.841,8.297]])d.arbol(x,z,y,'palma')
+ azoteaForest(d)
  d.orientar()
 }
 
@@ -446,7 +709,8 @@ export const rioVillas=[
   fuente:'https://saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/casa-040-42714'},
  {id:'riomar-forest-59',n:'Edificio Forest 59',dir:'Calle 90 #58-51 · Altos de Riomar',
   x:-1962.02,z:-1515.64,a:atan2(-5.83,5.45),elevacion:-.269,radio:163,
-  ocultar:[[-1971.2,-1537.1]],dibujar:forest59,alcance:'Acceso y frente de la torre',
+  ocultar:[[-1971.2,-1537.1]],dibujar:forest59,alcance:'Acceso, balcón lateral, piscina y parrilla. Piso de la toma y ubicación sobre la cubierta estimados.',
+  perspectivas:fotosForest,
   edificio:{x:-1971.2,z:-1537.1,h:53.04,ancho:48.3,encuadre:.618,nombre:'Edificio Forest 59'},
   fuente:'https://construiza.com/gal_forest/index.html'}
 ]

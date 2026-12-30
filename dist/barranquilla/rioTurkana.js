@@ -3,42 +3,72 @@ const X=-1951,Z=-1597.1,A=-.72,cos=Math.cos(A),sin=Math.sin(A)
 const mundo=(u,v)=>[X+u*cos+v*sin,Z-u*sin+v*cos]
 const ladrillo=0xb57254,canto=0xf0e8d8,arena=0xc6ac87,hueso=0xe0c8a6
 const aluminio=0xb6b4aa,vidrio=0x263848,bronce=0x3b2a20,piedra=0xcdad82
-const base=5.94,paso=3.092,alto=base+paso*16+.34
-
-function piso(c,cerca){
- // Extensión aproximada sobre el cuerpo central. Sus laterales escalonan
- // el cambio de ancho de la planta, de 13,7 m atrás a 18,5 m en la calle.
- c(0,.102,8.943,17.13,.218,6.499,canto)
- c(0,1.578,8.126,1.745,paso,4.614,ladrillo)
- c(0,1.57,10.257,1.894,3.19,.368,ladrillo)
- for(const s of [-1,1]){
-  c(s*7.898,1.527,4.26,1.258,3.114,9.963,ladrillo)
-  c(s*7.193,1.525,8.032,2.661,3.117,4.392,ladrillo)
-  c(s*4.646,1.575,7.767,6.207,3.106,3.918,ladrillo)
-  c(s*1.183,1.57,8.177,1.866,3.094,3.696,ladrillo)
-  c(s*3.971,1.498,9.772,4.413,2.592,.127,vidrio)
-  c(s*4.023,1.292,11.853,5.511,.073,.116,aluminio)
-  c(s*3.99,.709,11.816,5.548,1.006,.065,0x51636a)
-  c(s*7.66,1.556,10.772,1.788,3.121,2.313,ladrillo)
-  c(s*7.591,1.533,11.947,1.127,1.746,.083,0x3c525f)
-  c(s*7.591,.655,12.021,1.266,.105,.204,canto)
-  c(s*4.119,2.981,10.791,5.419,.218,2.493,canto)
-  for(const i of [0,1,2,3]){
-   c(s*(1.842+i*1.422),1.551,9.859,.064,2.628,.054,aluminio)
-   if(cerca)c(s*(1.261+i*1.811),.737,11.881,.051,1.115,.062,aluminio)
-  }
+// La franja acristalada se retranquea entre dos costillas de ladrillo.
+// Desde Forest 59 se ven barandales solo en los extremos de la fachada.
+const base=4.47,paso=3.092,alto=55.752
+function piso(c,cerca,cerrado){
+ const marco=0xaba8a0,oscuro=0x483730,formato=0x6a858b
+ const mitad=paso*.5
+ // Frentes enrasados y dos laterales escalonados. Los vanos no se repiten
+ // en espejo. El ventanal a mano izquierda es más estrecho.
+ c(.14,mitad,7.96,17.84,paso,5.02,ladrillo)
+ c(-.762,mitad,11.095,9.97,paso,1.35,ladrillo)
+ c(4.834,mitad,11.223,1.352,paso,1.606,ladrillo)
+ c(-2.214,mitad,12.057,.691,paso,.821,0xb76748)
+ c(.674,mitad,12.064,1.12,paso,.844,0xab6143)
+ c(-.884,mitad,11.812,2.034,paso,.268,oscuro)
+ c(-.884,mitad,11.962,1.706,paso,.085,formato)
+ if(cerca){
+  for(const u of [-1.724,-.88,-.046])c(u,mitad,12.033,.046,paso,.054,bronce)
+  for(const h of [.23,1.682])c(-.884,h,12.037,1.722,.047,.047,bronce)
+  c(-.884,.394,12.02,1.642,.265,.026,0x81938d)
+ }
+ function ventanal(x,z,w,partes){
+  c(x,2.084,z,w+.194,1.776,.149,oscuro)
+  c(x,2.077,z+.081,w,1.62,.07,0x536d70)
   if(cerca){
-   c(s*3.197,1.564,9.881,.839,2.541,.046,0xa79989)
-   c(s*3.968,.33,9.925,4.474,.115,.163,aluminio)
-   c(s*7.593,1.533,12.007,.052,1.704,.055,aluminio)
-   c(s*1.351,.713,10.71,.074,1.113,2.228,0x51636a)
-   c(s*1.345,1.28,10.778,.096,.074,2.269,aluminio)
+   for(let i=0;i<=partes;i++)c(x+w*(i/partes-.5),2.083,z+.132,.043,1.625,.047,marco)
+   for(const y of [1.294,1.697,2.869])c(x,y,z+.137,w,.038,.042,marco)
+   c(x,1.187,z+.047,w+.218,.078,.244,hueso)
   }
-  for(const z of [-8.47,-3.56,2.28,6.64]){
-   const l=z<0?7.32:8.55,w=z<0?2.603:1.883
-   c(s*l,1.574,z,.085,1.535,w,0x344955)
-   c(s*(l+.045),.792,z,.205,.082,w+.181,hueso)
-   if(cerca)c(s*(l+.052),1.548,z,.057,1.562,.045,aluminio)
+ }
+ ventanal(3.189,12.042,3.097,4)
+ ventanal(-4.181,11.814,2.291,3)
+ c(2.672,mitad,11.707,2.994,paso,.632,ladrillo)
+ // Logias abiertas y el cierre de las tres últimas plantas en el ala lejana.
+ for(const s of [-1,1]){
+  const iz=s<0,x=iz?-7.178:7.283,w=iz?3.098:3.727
+  const a=x+s*(w*.5-.12)
+  if(iz&&cerrado){
+   c(x,mitad,11.212,w,paso,1.563,ladrillo)
+   ventanal(x-.302,12.019,2.131,2)
+  }else{
+   c(x,.093,11.314,w,.209,1.844,ladrillo)
+   c(x,.477,12.064,w,.734,.335,ladrillo)
+   c(x,.866,12.072,w+.053,.067,.391,0xd59a73)
+   c(x,1.215,12.121,w,.056,.071,aluminio)
+   c(x,.986,12.11,w-.091,.224,.032,0x455867)
+   c(x-s*.226,1.423,10.534,w-.757,2.519,.141,0x344450)
+   c(a,mitad,11.002,.24,paso,1.342,ladrillo)
+   if(cerca){
+    for(const k of [-.492,0,.492])c(x+w*k,1.027,12.149,.042,.371,.039,aluminio)
+    c(x-s*.204,1.391,10.618,.063,2.474,.039,bronce)
+    c(x,.214,11.225,w-.052,.033,1.299,0x96765d)
+    c(x,3.051,11.157,w,.078,1.695,0xc1a489)
+   }
+  }
+  // Costado visible a la derecha, con vanos estrechos junto a la esquina.
+  const ancho=s>0?9.061:8.78
+  c(s*(ancho-1.05),mitad,3.165,2.106,paso,8.16,ladrillo)
+  c(s*7.755,mitad,-5.777,1.077,paso,10.663,ladrillo)
+  for(const [z,w] of [[9.632,1.623],[5.922,1.992],[2.985,1.656],[.948,.968],[-2.62,1.865],[-6.226,2.472],[-9.232,1.44]]){
+   const l=z<0?8.3:ancho
+   c(s*(l+.024),1.569,z,.108,1.546,w,0x4a5860)
+   if(cerca){
+    c(s*(l+.058),.762,z,.178,.085,w+.13,arena)
+    c(s*(l+.102),1.575,z,.044,1.557,.048,aluminio)
+    c(s*(l+.099),1.157,z,.051,.047,w,aluminio)
+   }
   }
   for(const x of [1.657,5.169])c(s*x,1.583,-11.174,2.268,1.474,.081,vidrio)
  }
@@ -103,7 +133,7 @@ export const rioTurkana=[{
  x,z,a:Math.atan2(u-x,z-v),elevacion:-.285,radio:121,ocultar:[[X,Z]],
  pisosJuego:17,alturaJuego:alto,
  fuente:'https://barranquilla.gov.co/espaciopublico/personeria-juridica-propiedad-horizontal',
- alcance:'Acceso de piedra, puerta, marquesina y jardín en cinco fotos. Altura provisional y pisos altos estimados.',
+ alcance:'Acceso de piedra, puerta, marquesina y jardín en cinco fotos. Banda vidriada, logias y paños de ladrillo según la toma desde Forest 59. Altura y reverso estimados.',
  dibujar(d){
   d.orientar(X,Z,A)
   const c=(u,y,v,w,h,l,t)=>d.caja(u,y,v,w,h,l,0,t)
@@ -111,14 +141,16 @@ export const rioTurkana=[{
   c(0,3.104,6.604,17.245,5.65,3.077,ladrillo)
   for(let i=0;i<16;i++){
    const y=base+i*paso
-   d.planta('turkana-59',0,y,0,0,1,emitir=>piso(emitir,d.detalle))
+   d.planta(i>=13?'turkana-cierre':'turkana-galeria',0,y,0,0,1,emitir=>piso(emitir,d.detalle,i>=13))
    if(d.detalle&&i%3===1){
-    const x=(i%2?1:-1)*5.662
+    const x=(i%2||i>=13?1:-1)*7.126
     c(x,y+.38,11.162,.872,.382,.524,0x78624b)
     for(const k of [-1,0,1])d.mata(x+k*.232,y+.553,11.129,1.125+.198*k,i,0x597744)
    }
   }
-  c(0,alto-.163,3.988,17.496,.35,16.497,canto)
+  c(.126,54.797,5.637,17.887,1.78,12.899,ladrillo)
+  c(.126,alto-.044,5.637,17.975,.088,12.978,0xbf7b57)
+  for(let j=0;j<4;j++)c(-8.042+j*1.75,54.732,12.119,.31,.347,.084,bronce)
   c(0,alto+.49,-3.819,6.203,2.393,5.338,hueso)
   c(0,alto+1.736,-3.819,6.428,.14,5.523,canto)
   acceso(d,c)
