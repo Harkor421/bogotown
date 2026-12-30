@@ -22,3 +22,11 @@ El [censo de obras de febrero de 2021](https://es.scribd.com/document/511941270/
 | [696644103](https://www.openstreetmap.org/way/696644103) | [Tesseract, 82-174](https://valortotal.com.co/edificio/barranquilla/carrera-56-82-174) | 170 | La ficha sugiere 14 pisos. El mapa tiene 10. Falta una fotografía con la esquina de la 84. |
 
 Se conservan las alturas anteriores mientras no se pueda comprobar la asociación. Solo se registró la pista de búsqueda. Los planos base proceden de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright).
+
+## Alrededores de la calle 84
+
+| Pieza | Referencia de búsqueda | Aspecto a comprobar |
+| --- | --- | --- |
+| 697240956 | [Diplomat](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-diplomat) y [ficha de la dirección](https://valortotal.com.co/edificio/barranquilla/carrera-57-82-52) | La [referencia de diseño interior](https://maferdiaz.com/proyecto/sala/) no muestra el acceso desde la 57. |
+| 200604 | [K-58](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2023/05/res-0192-2022.pdf#page=2) y [proyecto](https://www.lahaus.com/co/ed/barranquilla/k58) | Verificar el nivel del semisótano desde la calle. |
+| 697242589 | [Turín](https://www.aptologia.com/edificio/barranquilla/turin) y [placa en la página 164](https://www.saesas.gov.co/files/9ecd2969-bf56-4451-ad8b-84d50bd2851b/9ecd2e4e-87da-4135-a96b-25624c053f80/29-Informe-Final-Auditoria-Financiera-SAE-FRISCO-Vig2023.pdf#page=164) | El marcador está a 2,7 m del centro de la planta. Falta el frente. |

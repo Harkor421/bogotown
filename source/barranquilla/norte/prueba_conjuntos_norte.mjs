@@ -33,6 +33,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-marymount':1,
  'villa-tejas-106':1,'villa-tejas-50':1,
  'buena-santillana-piscina':1,
  'riomar-carmen-adriana':1,'riomar-orsomarso':1,
@@ -464,4 +465,15 @@ for(const [id,destino] of red.norte){
  // El borde y el fondo del vaso deben quedar por encima de la ladera.
  for(let u=10.6;u<30;u+=.22)for(let v=-48;v< -21;v+=.22)
   assert.ok(cota(...puntoSantillana(u,v))<nivel+.022,'Terreno dentro del solado de Santillana')
+}
+
+// La cámara del patio ilustra una referencia del conjunto sin asignarle
+// el número de la casa fotografiada ni duplicar una vivienda.
+{
+ const patio=red.norte.get('buena-vizcaya-patio')
+ assert.ok(patio&&!patio.ocultar?.length)
+ assert.ok(!red.solidosNorte(patio.x,patio.z,.62,0))
+ assert.ok(!red.sectores.bloqueo(patio.x,patio.z,.32,0,'pie'))
+ const colegio=red.norte.get('riomar-marymount')
+ assert.deepEqual(colegio.perspectivas.map(q=>q.vista),['fachada','portal','parque'])
 }
