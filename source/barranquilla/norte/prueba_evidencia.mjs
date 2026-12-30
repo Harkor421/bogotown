@@ -90,7 +90,13 @@ assert.ok(modelos['riomar-lalique'].ficha.endsWith('carrera-56-82-104'))
 assert.ok(modelos['riomar-lalique'].nota.includes('estimados'))
 const cassino=evidencia({id:'osm_-14005_751625231',modelo:'villa-monte-cassino'})
 assert.ok(cassino.ficha.includes('17137')&&cassino.nivel==='detalle'&&cassino.fotos.length>0)
-for(const osm of [1144259967,751625242,516502249,697240430]){
+for(const modelo of ['riomar-mallorca','riomar-ibiza-87']){
+ assert.equal(modelos[modelo].nivel,'detalle')
+ assert.ok(modelos[modelo].fotos.some(([,v])=>v.includes('lonjaradar.com/')))
+}
+assert.ok(modelos['villa-sunset-100'].fotos.some(([,v])=>v.includes('gal4_20210217200221')))
+assert.ok(modelos['villa-100-tejadillo'].nota.includes('reflejo'))
+for(const osm of [1144259967,751625242,697240430]){
  const q={id:'osm_-1004_'+osm,modelo:''}
  q.ref=evidencia(q)
  assert.ok(q.ref.nombre&&q.ref.ficha.startsWith('https://'))

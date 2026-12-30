@@ -25,48 +25,104 @@ function ibiza(d){
  d.orientar(X,Z,A)
  const {c,vano,plantas}=piezas(d)
  const crema=0xdcd1bc,vidrio=0x3e4b51,gris=0x6e706e
- // El eje largo de la planta tiene un pequeño giro respecto a la calle.
- // Damos continuidad a la cubierta sin desplazar el portal con respecto a la placa.
- for(const x of [-20.34,-6.78,6.78,20.34]){
+ // La vista alta de Mallorca permite identificar dos módulos y parte del tercero de la 87.
+ // Se conservan los bajos y el acceso de la foto de Waze.
+ const rosa=0xd5c1b3,piedra=0xb4978a,canal=0x604d42,azul=0x4985ad,sombra=0x343739
+ for(const [k,x] of [-18,0,18].entries()){
   const z=x*.024
-  c(x,7.18,z-.356,13.56,16.84,14.32,marfil)
-  c(x,15.511,z-.231,13.56,.176,15.292,blanco)
+  c(x,5.763,z-.133,18,13.44,14.804,marfil)
+  c(x,12.469,z-.048,18,.152,15.362,blanco)
+  const retiro=k===0?2.091:0
+  c(x+retiro,13.834,z-1.457,17.927-2*retiro,3.528,8.528,crema)
+  c(x+retiro,15.511,z-1.457,17.978-2*retiro,.178,8.684,blanco)
+  if(k===0){
+   c(-22.813,13.641,z-.929,.11,1.848,4.257,sombra)
+   c(-19.699,15.641,z-.359,.102,1.195,2.227,hierro)
+   c(-26.634,13.268,z-1.956,.076,.052,6.615,hierro)
+   c(-24.633,13.264,z+1.289,4.069,.048,.047,hierro)
+  }
+  c(x,15.445,z-.601,3.786,3.112,6.33,marfil)
+  c(x,16.711,z-.61,3.943,.187,6.522,blanco)
   for(const s of [-1,1]){
-   const u=x+s*3.39
-   c(u,7.377,z+7.039,6.691,15.921,.627,s<0?crema:marfil)
-   c(u,15.488,z+7.49,6.721,.216,.413,cal)
-   for(let j=0;j<5;j++){
-    const y=1.833+j*3.058
-    if(!j&&Math.abs(u)<4)continue
-    const a=u+s*.994,b=u-s*1.819
-    vano(a,y,z+7.402,3.086,1.413,4,j%2?vidrio:0x35434b,gris)
-    vano(b,y,z+7.399,1.368,1.415,2,0x3c4748,gris)
-    c(a,y-.769,z+7.451,3.27,.113,.241,blanco)
-    c(b,y-.765,z+7.453,1.564,.109,.236,blanco)
+   // Muros de cierre a ambos lados de los vanos en celosía.
+   c(x+s*7.679,6.261,z+7.298,2.584,12.507,.758,crema)
+   c(x+s*4.115,12.85,z+7.442,4.466,.865,.317,crema)
+   c(x+s*6.366,13.11,z+5.061,.177,1.171,4.738,marfil)
+   vano(x+s*4.053,13.609,z+2.848,3.272,2.014,3,sombra,hierro)
+   for(let j=0;j<4;j++){
+    const y=1.773+j*3.068,u=x+s*4.129
+    c(x+s*4.384,y,z-7.57,3.07,1.553,.116,vidrio)
+    c(x+s*1.527,y,z-7.572,1.324,1.186,.112,vidrio)
+    if(j===0&&k===1)continue
+    vano(u,y+.175,z+7.299,3.604,1.642,4,j%3?vidrio:sombra,hierro)
+    c(u,y-1.214,z+7.445,4.392,1.412,.361,rosa)
+    const r=u+s*.729
+    c(r,y-1.049,z+7.631,1.993,.228,.063,canal)
     if(d.detalle){
-     c(a,y+.777,z+7.5,3.287,.128,.381,blanco)
-     c(b,y+.774,z+7.498,1.562,.124,.373,blanco)
-     if(!j){
-      for(const [centro,ancho,n] of [[a,3.081,16],[b,1.356,7]]){
-       for(let i=0;i<n;i++)c(centro+ancho*((i+.5)/n-.5),y,z+7.524,.026,1.428,.037,hierro)
-       for(const r of [-.459,.448])c(centro,y+r,z+7.555,ancho,.035,.034,hierro)
-      }
+     for(let f=0;f<4;f++)c(r-.681+f*.448,y-1.046,z+7.665,.022,.202,.054,piedra)
+     c(u,y-.499,z+7.429,4.421,.07,.468,crema)
+     for(let n=0;n<10;n++){
+      const w=u-1.989+n*.433
+      c(w,y-1.682+.09*sin(n+j),z+7.64,.069,.045,.022,piedra)
+     }
+     if(j===3&&s<0&&k===0){
+      c(u-.646,y-.188,z+7.59,.861,.594,.306,blanco)
+      d.esfera(u-.748,y-.188,z+7.761,.239,.233,.034,gris)
      }
     }
+    if(j>0&&((j*3+s+k)%4===0||j===3&&s<0)){
+     plantas(u+.639,y-.412,z+7.524,1.625)
+     if(d.detalle)d.mata(u+.644,y-.42,z+7.418,.861,x+j,0x537348)
+    }
    }
-   // Los vanos traseros son una estimación a partir de la modulación del frente.
-   for(let j=0;j<5;j++){
-    const y=1.745+3.063*j
-    c(u-.965,y,z-7.545,2.746,1.421,.084,vidrio)
-    c(u+1.976,y,z-7.547,1.211,.877,.078,0x536369)
+   // Toldos azules sobre la última terraza, con caída hacia el pasamanos.
+   const u=x+s*4.109
+   for(let j=0;j<(d.detalle?9:3);j++){
+    const f=(j+.5)/(d.detalle?9:3)
+    c(u,15.126-.674*f,z+3.027+4.331*f,4.146,d.detalle?.117:.29,d.detalle?.51:1.498,j%2?azul:0x508bb4)
+   }
+   if(d.detalle){
+    c(u,14.433,z+7.437,4.149,.121,.086,aluminio)
+    for(const b of [-1,1])d.viga(u+b*1.889,15.103,z+3.029,u+b*1.889,14.383,z+7.425,.033,hierro)
+    if(k===1&&s===-1)for(let i=0;i<6;i++)d.esfera(u+.263*cos(i*4),13.412+.246*sin(i*1.58),z+7.625,.166,.184,.18,0xad4366)
    }
   }
-  c(x,7.623,z+7.369,.196,15.406,.152,blanco)
+  // Cuerpo central estrecho con arco sobre el último descansillo.
+  c(x,k===1?9.347:7.592,z+5.053,3.286,k===1?12.506:16.016,5.539,marfil)
+  c(x,16.074,z+5.053,3.286,.948,5.539,marfil)
+  c(x,16.653,z+2.874,3.435,.218,10.153,blanco)
+  d.ventanaArco(x,12.58,z+7.889,1.987,1.872,.151,vidrio)
+  c(x,12.251,z+7.98,1.981,.083,.082,hierro)
+  for(let j=0;j<4;j++){
+   if(!j&&k===1)continue
+   vano(x,1.495+j*3.028,z+7.86,1.491,1.251,2,sombra,hierro)
+  }
+  if(k!==0){
+   c(x,16.894,z+1.978,1.314,.335,1.484,crema)
+   for(const b of [-1,1])d.tronco(x+b*.38,17.104,z+1.999,.207,.207,.14,gris)
+  }
+ }
+ // Testero hacia la 56. El paño ciego y los huecos profundos se ven a la izquierda.
+ for(const s of [-1,1]){
+  const z=s*27*.024
+  c(s*26.965,6.082,z-1.131,.335,13.412,12.951,crema)
+  c(s*27.071,12.909,z-.245,.206,.72,14.745,marfil)
+  for(let j=0;j<4;j++){
+   const y=1.785+j*3.018
+   c(s*27.168,y,z+2.029,.161,1.774,1.639,sombra)
+   c(s*27.186,y+.343,z+3.475,.171,.461,.491,hierro)
+   c(s*27.347,y-1.361,z+2.601,.586,.223,1.742,crema)
+   if(d.detalle){
+    for(const dy of [-.489,.933])c(s*27.331,y+dy,z+2.121,.459,.033,10.346,0xd1c5ac)
+   }
+  }
+  for(let j=0;j<(d.detalle?8:3);j++){
+   const f=j/(d.detalle?7:2)
+   c(s*(22.592+4.433*f),15.016-.689*f,z-1.921,d.detalle?.663:2.361,d.detalle?.132:.388,6.22,0xc3b69f)
+  }
+  for(const w of [-4.941,-2.181,.61])c(26.814*s,13.867,z+w,.066,1.414,.072,hierro)
  }
  for(const s of [-1,1]){
-  for(let j=0;j<5;j++)for(const z of [-3.495,2.684]){
-   c(s*27.154,1.719+j*3.073,z+s*.491,.084,1.386,1.819,vidrio)
-  }
   // Ventanas de los bajos a la sombra del acceso.
   c(s*4.079,1.271,7.32,4.193,2.749,.521,0x484945)
   vano(s*4.074,1.533,7.639,4.133,1.896,5,0x253335,hierro)
@@ -198,7 +254,12 @@ function monticello(d){
 export const rioTorres=[
  {id:'riomar-ibiza-87',pisosJuego:5,n:'Edificio Ibiza',dir:'Calle 87 #53-122 · Riomar',
   x:-1995.467,z:-1232.18,a:2.261545,elevacion:-.171,radio:126,
-  ocultar:[[-1981.7,-1220.8]],dibujar:ibiza,alcance:'Dintel, reja, cerramiento y arbolado de la entrada. Pisos superiores estimados',
+  ocultar:[[-1981.7,-1220.8]],dibujar:ibiza,
+  perspectivas:[{
+   vista:'mallorca',nombre:'Desde la terraza de Mallorca',origen:[-1961.3,-1263.2],
+   ojo:[-1974.141,11.072,-1269.287],rumbo:2.88724,inclinacion:.11082,campo:58.14
+  }],
+  alcance:'Reja y acceso según Waze. Testero, arcos y toldos hacia Mallorca por la toma de terraza. Repetición y alturas aproximadas.',
   edificio:{x:-1981.7,z:-1220.8,h:15.6,ancho:54.56,encuadre:.521,nombre:'Edificio Ibiza'},
   fuente:'https://www.waze.com/live-map/directions/edificio-ibiza-calle-87-53-122-barranquilla?to=place.w.186908782.1868956749.6123172'},
  {id:'riomar-monticello',pisosJuego:9,n:'Edificio Monticello',dir:'Carrera 58 #94-121 · Altos de Riomar',

@@ -17,7 +17,30 @@ El destino `villa-sunset-100` conserva su enlace. La cámara mira al vestíbulo 
 
 La [Resolución 0128 de 2017 de Barranquilla](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2023/08/res-0128-2017.pdf#page=2) confirma el nombre y la dirección. La [memoria de ingeniería de la UIS, figura 2, página impresa 14](https://noesis.uis.edu.co/server/api/core/bitstreams/169cc166-d526-422a-ad69-f1eb693ba723/content) permite interpretar las dos alas y el núcleo central de la planta tipo. La memoria describe una etapa de diseño que también contemplaba un tercer cuerpo de cinco pisos. La imagen construida respalda dos torres sobre plataforma compartida.
 
-[ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-100-48-34) consigna 16 pisos para la dirección y desglosa 44 apartamentos en 11 niveles residenciales por torre. Las fachadas tienen once filas de apartamentos. El relieve del juego sube 3,16 m entre ambos centros. Las cornisas se alinean a 39,30 m sobre el primer centro y a 36,14 m sobre el segundo. Son alturas estimadas. Las proporciones de las terrazas, los elementos de juego y las caras traseras se infieren de las vistas disponibles. Los interiores quedan sin verificar.
+[ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-100-48-34) consigna 16 pisos para la dirección y desglosa 44 apartamentos en 11 niveles residenciales por torre. Las fachadas tienen once filas de apartamentos. El relieve del juego sube 3,16 m entre ambos centros. Las cornisas se alinean a 39,30 m sobre el primer centro y a 36,14 m sobre el segundo. Son alturas estimadas. Las proporciones de las terrazas, los elementos de juego y las caras traseras se infieren de las vistas disponibles. La galería de la agencia permite distinguir la sala de espera de la torre 1. El resto de los interiores queda pendiente.
+
+## Sala de la torre 1
+
+[360 Luxury Real Estate Agency, aviso 313](https://360luxuryrealestateagency.com/propiedad/venta-apartamento-sunset-100-barranquilla-313) conserva [la toma aérea](https://360luxuryrealestateagency.com/upload/properties/gal1_20210217200230.jpg) y [la sala con el rótulo Torre 1](https://360luxuryrealestateagency.com/upload/properties/gal4_20210217200221.jpg). La vista `salon` reproduce la perspectiva desde las escaleras. Se reconocen el pilar cuadrado con rodapié, los plafones, la baranda metálica, los asientos con cojines de color, la mesa baja, el florero y las dos materas. El tamaño de los muebles y las distancias entre ellos son aproximaciones. El tramo de escalera se corta donde deja de verse.
+
+Las dos cámaras son fijas. El detalle cercano abre dos paños de vidrio en el basamento, conserva su perímetro de colisión y permite ver los muebles desde la calle. La posición adicional `ventanal` mira hacia la acera de enfrente desde el interior. Su encuadre es nuevo. En la imagen original apenas aparece parte del frente opuesto a la izquierda. El alero que se ve a la derecha de la sala podría estar en otra casa.
+
+## Casa del tejadillo · calle 100 #48-43
+
+`villa-100-tejadillo` sustituye solo [la huella 751892517](https://www.openstreetmap.org/way/751892517) en −3663,7 / −1030,6, clave `osm_-15005_751892517`. La [numeración distrital](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105) en `numeracion.bin` sitúa CL 100 48-43 en −3658,4 / −1027,0. La placa queda a unos 0,52 m del borde, alineada con el centro de esa fachada.
+
+La evidencia es parcial e indirecta. En el [vidrio del pórtico de Sunset](https://d1obsu2a65c2ep.cloudfront.net/18efc250f8d0a14ccd0f6b831f8030af.jpeg) se ve una franja clara con una visera inclinada de tono arcilla, zonas oscuras bajo ella y una terminación más corta a la derecha. La región útil en la imagen de 820 × 615 px es aproximadamente x=210…295, y=311…373. Para contrastar la dirección se toma el origen en la torre sobre la calle 100, con U hacia la carrera 48 y V hacia la calle 100. La fachada ocupa U=0,07…13,62 m y V≈39,55 m. La placa cae en U=7,81 y V=39,03.
+
+Se ajustó una cámara de perspectiva a los cantos del pórtico, los cuadrados de color, las esquinas de los ventanales, la placa y los escalones. Suponiendo que el plano de vidrio esté en V=12,157, la imagen virtual del frente se aproxima por V′=2·12,157−39,50. Estas son cuatro soluciones posibles para la franja de x=210 a x=295, a una cota local de prueba de 4,224 m.
+
+| Focal ajustada en píxeles | Intervalo de U en el frente, m |
+| --- | --- |
+| 471 | 0,86…8,98 |
+| 586 | 2,34…9,46 |
+| 690 | 3,11…9,60 |
+| 839 | 3,72…9,58 |
+
+El intervalo cae dentro del predio en las cuatro pruebas. La posición real del cristal, la focal, la pendiente y la superposición de edificios en el reflejo introducen incertidumbre. No se distingue una placa en el vidrio. Se conserva la altura genérica de 6 m del cuerpo del edificio, sin asignar un recuento de pisos. Los extremos, el piso bajo con sus huecos, el antejardín, las proporciones del balcón y los detalles de las tejas son interpretaciones. Los remates altos podrían pertenecer a la huella 751892519, unos 20 m más atrás. Quedan sin atribuir, igual que las fachadas de 751892509, 751892515 y 751892516. Las referencias se usaron para estudiar la forma y la orientación. El vidrio del juego es transparente y no reproduce la fotografía.
 
 ## Comprobación
 
@@ -27,6 +50,8 @@ Las 14 casas de la fila cercana, huellas 751540762 a 751540775, quedan pendiente
 
 ### Rendimiento y diferencias de cota
 
-Las dos torres comparten los once pisos de cada fachada en tres variantes de vidrio. Cada instancia conserva las medidas locales de los vanos para iluminación y reflejos. El conjunto usa 490 instancias intermedias y 726 cercanas, incluidas las dos torres y las áreas comunes. El desnivel de 3,16 m se mide entre las dos plantas sobre la malla de terreno. La altura de la silueta se descuenta solo en la segunda. El desfase observado en terreno y la diferencia entre las dos cubiertas se comprueban por separado.
+Las dos torres comparten los once pisos de cada fachada en tres variantes de vidrio. Cada instancia conserva las medidas locales de los vanos para iluminación y reflejos. El conjunto usa 490 instancias intermedias y 845 cercanas, incluidas las dos torres y las áreas comunes. El desnivel de 3,16 m se mide entre las dos plantas sobre la malla de terreno. La altura de la silueta se descuenta solo en la segunda. El desfase observado en terreno y la diferencia entre las dos cubiertas se comprueban por separado.
 
 La selección de la huella 751540778 abre el destino `villa-sunset-48`. El acceso principal sigue disponible desde ambas fichas. La segunda cámara se ubica en la acera opuesta frente a la torre del fondo. El cerramiento de la plataforma y el cuerpo de la segunda torre tienen colisiones independientes.
+
+En la prueba aislada, la vista de la 48 intercepta la torre a 18,60 m. El eje de `salon` alcanza la matera a 11,08 m. Desde `ventanal`, el rayo cruza el vidrio a 1,55 m e intercepta la casa a 28,59 m. La casa suma 39 instancias intermedias y 119 cercanas.

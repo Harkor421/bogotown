@@ -1,6 +1,6 @@
 # Ibiza y Monticello en Riomar
 
-El juego sitúa las dos porterías en las plantas de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) y mantiene sus polígonos de colisión. Las siete vistas exteriores enlazadas abajo son miniaturas de 100 × 100 píxeles. Permiten comparar los accesos a pie de calle. No tienen resolución suficiente para medir las ventanas ni para confirmar el acabado de las fachadas completas. El juego dibuja los rótulos y las formas sin descargar esas imágenes.
+El juego sitúa las dos porterías en las plantas de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) y mantiene sus polígonos de colisión. Las siete vistas de Waze enlazadas abajo son miniaturas de 100 × 100 píxeles. Permiten comparar los accesos a pie de calle. No tienen resolución suficiente para medir las ventanas ni para confirmar el acabado de las fachadas completas. El juego dibuja los rótulos y las formas sin descargar esas imágenes.
 
 ## Edificio Ibiza
 
@@ -13,7 +13,7 @@ El juego sitúa las dos porterías en las plantas de [© colaboradores de OpenSt
 
 El punto de la placa 53-122 está en las coordenadas locales (-1982,4, -1221,6), a 1,06 m del centro del edificio. La planta mide unos 54,6 × 15,8 m. El frente largo mira a la calle 87. Se conservan las cinco plantas y los 15,60 m del juego. La pendiente del andén cambia la cota del zócalo aproximadamente un metro entre extremos.
 
-La vista cercana muestra letras oscuras sobre el dintel claro, reja vertical y el paño azul al fondo. Las otras vistas señalan la altura relativa del murete, vegetación entre el muro y el edificio y bandas claras entre los vanos. Para el modelo se estimaron el espaciado de los barrotes, los huecos tapados por los árboles, el número de hojas de cada ventana y la posición de los árboles. La modulación de los pisos superiores, los testeros, la cara posterior y la cubierta son aproximaciones.
+La vista cercana muestra letras oscuras sobre el dintel claro, reja vertical y el paño azul al fondo. Las otras vistas señalan la altura relativa del murete, vegetación entre el muro y el edificio y bandas claras entre los vanos. Para el modelo se estimaron el espaciado de los barrotes, los huecos tapados por los árboles, el número de hojas de cada ventana y la posición de los árboles. La [vista desde la terraza de Mallorca](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-ibiza-87&vista=mallorca) aporta detalle del testero de la carrera 56 y de la parte alta hacia la 87. En la [foto de Lonja Radar](https://lonjaradar.com/f/732590a431cd53a5/d23ab3ae9a523ad926128b0d975645d68fb6e08c.webp) se distinguen los huecos del testero, dos arcos, el aire acondicionado, toldos azul claro y antepechos rosados con ranuras. Se interpretan cuatro plantas y un nivel retirado con terrazas. El cuerpo sigue a 15,60 m con remates de escalera hasta 17,174 m. El [ajuste de cámara y la comparación de plantas](rioMallorca.md) explican la identificación probable. La repetición hacia la 53, la cara posterior, los pisos tapados por el antepecho de la foto y las cubiertas siguen aproximados.
 
 ### Edificios que se prestan a confusión
 

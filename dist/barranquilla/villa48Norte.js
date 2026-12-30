@@ -129,7 +129,8 @@ function porteria(d,b,suelo){
  const negro=0x202733
  // Pórtico retranqueado entre dos machones negros. El letrero queda
  // debajo de la baranda de la terraza, encima de la escalera frontal.
- b(14.667,2.144,12.157,6.613,3.762,.187,tinta)
+ if(d.detalle)d.cristalClaro(14.667,2.262,12.157,6.613,3.142,.047,0x7b9aa5)
+ else b(14.667,2.144,12.157,6.613,3.762,.187,tinta)
  for(const x of [11.091,18.121])b(x,1.166,12.93,.983,6.106,1.968,negro)
  for(let j=0;j<5;j++)b(11.936+1.376*j,2.212,12.298,.062,3.557,.084,aluminio)
  b(14.561,3.405,12.293,6.321,.073,.096,aluminio)
@@ -166,7 +167,8 @@ function porteria(d,b,suelo){
  for(const y of [.298,.668,1.057])d.viga(u,piso+y,15.312,u+l,yfinal+y,15.312,.032,aluminio)
  for(let i=0;i<=8;i++)b(u+i*l/8,piso+.538-fin*i/8,15.314,.054,1.053,.059,aluminio)
  for(const [x,w] of [[-7.794,6.826],[.038,6.871],[7.467,5.776],[19.933,2.302],[33.123,8.484]]){
-  b(x,2.478,12.118,w,2.671,.194,cristal)
+  if(d.detalle&&x===7.467)d.cristalClaro(x,2.478,12.118,w,2.671,.048,0xaccad0)
+  else b(x,2.478,12.118,w,2.671,.194,cristal)
   b(x,1.082,12.213,w+.146,.136,.251,sal)
   if(!d.detalle)continue
   const n=Math.ceil(w/1.531)
@@ -195,13 +197,89 @@ function porteria(d,b,suelo){
  }
 }
 
+// Desde la zona de las escaleras se ven la columna, los dos ventanales
+// y la casa del lado opuesto de la calle. Solo se abre la sala documentada.
+function vestibulo(d,b){
+ const muro=0xeee9df,madera=0x665954,piedra=0x9d9183,topo=0x9a847c
+ // Subdividir el zócalo sin alterar su perímetro de colisión.
+ b(-3.562,1.422,-.392,16.051,7.023,24.858,grafito)
+ b(29.435,1.422,-.392,23.562,7.023,24.858,grafito)
+ b(11.061,1.422,-5.864,13.264,7.023,13.914,grafito)
+ b(11.061,-.718,6.565,13.264,2.78,10.942,piedra)
+ b(11.052,4.083,6.562,13.254,.217,10.945,muro)
+ b(11.017,2.327,1.251,13.313,3.345,.334,muro)
+ b(17.602,2.327,6.581,.211,3.345,10.828,muro)
+ b(4.515,2.327,8.494,.212,3.345,7.041,muro)
+ b(4.515,2.327,1.881,.212,3.345,1.172,muro)
+ b(4.502,3.532,3.785,.237,.94,2.647,muro)
+ b(4.489,1.919,3.783,.177,2.364,2.604,0x393735)
+ for(const [u,z,w,f] of [[4.649,8.474,.049,7.043],[11.041,1.442,13.139,.057],[17.479,6.566,.053,10.643]])
+  b(u,.738,z,w,.129,f,madera)
+ b(11.051,.883,12.02,13.473,.443,.242,grafito)
+ b(11.053,3.931,12.009,13.463,.223,.246,grafito)
+ b(10.954,2.417,12.017,1.167,2.876,.239,muro)
+ b(11.651,2.333,7.061,.562,3.346,.614,muro)
+ b(11.652,.738,7.06,.596,.131,.648,madera)
+ for(let j=0;j<9;j++)b(4.99+1.493*j,.673,6.435,.006,.003,10.013,acero)
+ for(let j=0;j<8;j++)b(11.057,.673,1.783+1.414*j,12.932,.004,.007,acero)
+ for(const x of [5.901,9.68,13.458])for(const z of [6.811,10.417]){
+  b(x,3.973,z,1.998,.027,1.873,aluminio)
+  b(x,3.952,z,1.955,.023,1.835,0xfffcf1)
+ }
+ function planta(x,z,s){
+  b(x,.982,z,.388,.596,.388,0x302f2a)
+  b(x,1.266,z,.437,.107,.444,0x393633)
+  for(let i=0;i<5;i++){
+   const a=i*2.4,h=1.417+.204*(1+sin(3.067*i+s))
+   d.viga(x,1.285,z,x+.187*cos(a),h,z+.178*sin(a),.014,0x605038)
+   d.mata(x+.186*cos(a),h,z+.176*sin(a),.569,a,i%2?0x658046:0x465d32)
+  }
+ }
+ planta(5.441,10.694,3)
+ planta(7.509,5.332,1)
+ b(11.598,.934,11.654,.264,.521,.264,acero)
+ b(11.598,1.207,11.654,.261,.035,.263,pizarra)
+ // Respaldo largo junto al muro y asiento de retorno hacia la ventana.
+ b(5.624,.865,8.824,1.029,.296,2.919,madera)
+ b(5.212,1.267,8.821,.239,.796,2.898,topo)
+ for(let j=0;j<3;j++){
+  const z=7.911+j*.914
+  b(5.715,1.039,z,.858,.201,.899,topo)
+  b(5.365,1.421,z,.162,.546,.893,0xb09a90)
+ }
+ b(6.696,.909,9.72,1.411,.336,.869,0x948989)
+ b(6.727,1.044,9.72,1.371,.145,.879,0xb4a4a0)
+ b(5.616,1.213,7.424,.968,.397,.166,topo)
+ for(let i=0;i<2;i++)d.caja(5.63,1.359,8.913+.451*i,.261,.466,.46,PI/7,i?0xa45348:0xbc7360)
+ b(7.753,.886,7.231,1.19,.377,1.009,madera)
+ b(7.768,1.091,7.243,1.184,.154,.839,topo)
+ b(7.751,1.307,6.788,1.192,.649,.184,0x796762)
+ for(const x of [7.224,8.271])b(x,1.139,7.237,.165,.421,.988,topo)
+ b(6.947,.771,8.547,1.117,.182,.767,madera)
+ b(6.947,.914,8.547,1.578,.114,1.073,muro)
+ b(6.821,1.157,8.553,.186,.366,.186,0x993038)
+ d.viga(6.821,1.24,8.556,6.718,1.605,8.581,.019,0x475329)
+ d.esfera(6.714,1.601,8.584,.101,.059,.108,0xc03937)
+ // El tramo visible se pierde por la derecha de la fotografía.
+ for(let j=0;j<15;j++)b(9.82-j*.293,.761+.081*j,2.966,.298,.168+.162*j,1.76,pizarra)
+ b(5.048,2.993,2.964,.925,.219,1.761,pizarra)
+ for(const j of [0,4,9,14])b(9.792-j*.293,1.348+.162*j,3.835,.062,1.044,.062,acero)
+ for(const h of [1.084,1.417,1.87])d.viga(9.859,h,3.837,5.596,h+2.304,3.837,h>1.8 ? .041 : .023,aluminio)
+ d.panel(4.638,2.189,5.467,PI/2,.57,.174,'sunset-100-torre-1',g=>{
+  g.fillStyle='#454641';g.fillRect(0,0,1024,128)
+  g.fillStyle='#efefe7';g.font='bold 91px Arial';g.textAlign='center'
+  g.fillText('TORRE 1',512,99)
+ })
+}
+
 function sunset100(d){
  d.orientar(X,Z,A)
  const base=cota(X,Z),suelo=(u,v)=>cota(...punto(u,v))-base
  const b=(x,y,z,w,h,f,c,a=0)=>d.caja(x,y,z,w,h,f,a,c)
  // Basamento común. La plataforma y la segunda torre comparten nivel
  // aunque el suelo sube unos tres metros hasta el fondo del conjunto.
- b(14.814,1.422,-.392,52.803,7.023,24.858,grafito)
+ if(d.detalle)vestibulo(d,b)
+ else b(14.814,1.422,-.392,52.803,7.023,24.858,grafito)
  b(30.221,2.174,-24.755,21.513,5.901,23.864,gris)
  b(14.833,4.693,-.327,53.212,1.012,25.411,blanco)
  b(14.997,5.153,-.416,52.731,.113,24.781,0xd4c7ad)
@@ -246,17 +324,93 @@ function planta(u,v,w,l){
   .flatMap((t,i,p)=>i%2?[]:punto(t,p[i+1]))
 }
 const [x,z]=punto(9.517,28.214),[u,v]=punto(14.604,12.834)
+// En el vidrio del pórtico se distingue un alero de la acera de enfrente. U se mide hacia
+// la carrera 48 en el marco de Sunset y el tejadillo se alinea a la 100.
+// La atribución es probable y se limita a la franja central, sin identificación comercial.
+const casaU=6.9,casaV=45.37
+const [xc,zc]=punto(casaU,casaV),[xm,zm]=punto(7.143,27.53)
+function tejadillo(d){
+ d.orientar(xc,zc,A)
+ const b=(u,y,v,w,h,f,c)=>d.caja(u-casaU,y,v-casaV,w,h,f,0,c)
+ const yeso=0xf2efe6,cal=0xf9f6ed,tierra=0xb06c4a,zocalo=0xcfc6b8
+ // Volumen posterior y retornos laterales estimados.
+ b(6.892,2.415,46.153,13.454,6.935,9.944,yeso)
+ b(6.887,5.938,46.154,13.546,.124,10.006,zocalo)
+ b(6.895,1.062,40.193,13.451,3.929,2.015,yeso)
+ b(6.892,3.098,40.141,13.519,.253,2.243,cal)
+ b(6.896,.386,39.083,13.584,.495,.163,zocalo)
+ for(const x of [1.283,12.524]){
+  b(x,4.569,40.224,2.211,2.704,2.037,yeso)
+  b(x,4.629,39.139,1.091,1.172,.092,cristal)
+  b(x,4.623,39.078,.059,1.225,.046,aluminio)
+ }
+ // El paño de debajo del alero queda en sombra. El resto de las
+ // aberturas del piso bajo se completa sin asignar número de puerta.
+ for(const [x,w] of [[2.68,3.734],[7.186,1.384],[10.938,2.412]]){
+  b(x,1.78,39.129,w+.267,2.372,.159,zocalo)
+  b(x,1.762,39.031,w,2.216,.066,x<4?acero:vidrio)
+  if(d.detalle&&x<4)for(let j=0;j<13;j++)b(x,.776+j*.157,38.986,w,.027,.052,sal)
+  else if(d.detalle)for(const u of [-1,0,1])b(x+u*w*.326,1.771,38.976,.058,2.225,.048,aluminio)
+ }
+ for(const [x,w] of [[4.537,2.113],[8.929,2.264]]){
+  b(x,4.342,41.093,w+.144,2.265,.117,aluminio)
+  b(x,4.382,41.015,w,2.052,.082,tinta)
+  b(x,4.391,40.953,.069,2.084,.063,hueso)
+  b(x,5.22,40.952,w,.062,.068,hueso)
+ }
+ for(const x of [2.587,7.544,11.259])b(x,4.389,39.242,.258,2.734,.296,cal)
+ b(6.917,3.51,39.221,8.758,.608,.201,yeso)
+ for(const h of [3.957,4.192])b(6.905,h,39.158,8.793,.051,.048,grafito)
+ if(d.detalle)for(let j=0;j<11;j++)b(2.576+.861*j,3.977,39.153,.044,.437,.054,grafito)
+ // Dos tramos con distinta terminación. Solo el de tono arcilla lleva
+ // estrías de teja. El retorno de la derecha es corto y oscuro.
+ b(4.934,5.692,40.018,5.452,.23,2.632,cal)
+ b(9.52,5.891,40.101,3.773,.208,2.466,yeso)
+ b(9.514,5.975,38.891,3.813,.067,.245,pizarra)
+ const n=d.detalle?15:5
+ for(let j=0;j<n;j++){
+  const t=(j+.5)/n
+  b(4.873,5.828+.621*t,38.535+t*2.946,5.591,.164,2.965/n,tierra)
+ }
+ if(d.detalle){
+  for(let i=0;i<29;i++){
+   const x=2.119+.196*i
+   d.viga(x-casaU,5.938,38.541-casaV,x-casaU,6.544,41.461-casaV,.051,i%3?0xc17a53:0xd18a62)
+  }
+  b(6.883,.399,38.334,12.963,.736,1.284,0xd7cabc)
+  for(let i=0;i<2;i++)b(4.992,.305-.081*i,37.529-.308*i,8.656,.613-.161*i,.325,0xcbc1b6)
+  for(const x of [2.114,11.794]){
+   b(x,.952,38.014,1.507,.429,.637,0xe0dac8)
+   for(let j=-1;j<=1;j++)d.esfera(x-casaU+j*.392,1.233,38.018-casaV,.355,.315,.306,0x637749)
+  }
+ }
+ d.orientar()
+}
+
+const [ix,iz]=punto(13.27,3.07),[wx,wz]=punto(8.23,10.541)
 export const villa48Norte=[{
  vistasPorHuella:{751540778:'villa-sunset-48'},
  id:'villa-sunset-100',n:'Sunset 100',dir:'Calle 100 #48-34',
  fuente:'https://www.360agenciainmobiliaria.com/propiedad/venta-apartamento-sunset-100-barranquilla--313',
- alcance:'Dos torres, vestíbulo y terraza con piscinas · alturas visibles y caras traseras estimadas',
+ alcance:'Dos torres, sala de espera y piscinas · dimensiones y caras traseras estimadas',
+ perspectivas:[{vista:'salon',nombre:'Sala de espera de la torre 1',origen:[X,Z],ojo:[ix,2.042,iz],
+  rumbo:-2.345-A,inclinacion:.026,campo:49,encuadre:.791},
+  {vista:'ventanal',nombre:'Vista de la calle 100 desde la sala',origen:[X,Z],ojo:[wx,2.238,wz],
+  rumbo:-3.118-A,inclinacion:.041,campo:30,encuadre:.432}],
  ocultar:[[X,Z],[-3610.8,-978.8]],x,z,a:atan2(u-x,z-v),radio:132,elevacion:-.335,
  alto:5.21,solidos:[
   planta(14.814,-.392,52.803,24.858),planta(14.62,12.913,7.26,1.88),
   planta(30.221,-24.755,21.513,23.864),planta(48.49,-11.426,.183,49.84)
  ],
  desnivel:[0,3.16],alturaJuego:azotea,pisosJuego:16,dibujar:sunset100
+}]
+
+// La vivienda no forma parte de las torres ni lleva un rótulo comercial.
+export const frenteSunset=[{
+ id:'villa-100-tejadillo',n:'Casa del tejadillo',dir:'Calle 100 #48-43',
+ fuente:'https://mail.ukucela.com/edificio-sunset-100-2927',
+ alcance:'Detalle probable en el reflejo de Sunset 100. Extremos, planta baja y altura estimados.',
+ ocultar:[[xc,zc]],x:xm,z:zm,a:atan2(xc-xm,zm-zc),elevacion:-.086,radio:74,dibujar:tejadillo
 }]
 
 // El portón de la 100 no permite apreciar la torre del fondo.

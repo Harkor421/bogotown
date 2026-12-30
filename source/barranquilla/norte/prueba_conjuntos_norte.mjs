@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-mallorca':1,
  'riomar-blanca-58':1,'villa-esquina-49c-99':1,
  'riomar-messina':1,'riomar-tesseract':1,'villa-torre-gaia':4,
  'riomar-k58':1,'villa-loft-109':1,
@@ -89,7 +90,7 @@ const destinos={
  'riomar-aberdeen':1,'villa-teresita-marfil':1,'villa-teresita-ocre':1,'villa-teresita-teja':1,'villa-essencell':1,'villa-home-designers':1,
  'riomar-edificio-85':2,
  'villa-hilera-49c':14,'buena-alameda-anexo':1,
- 'villa-sunset-100':2,
+ 'villa-sunset-100':2,'villa-100-tejadillo':1,
  'riomar-autoservicio-64':0,'riomar-merkakosta':1,
  'riomar-trinitaria-64':1,'riomar-ladrillo-64':1,'villa-piamonti':1,'riomar-patio-64b':2,'riomar-casa-64b-44':1,
  'riomar-laureles-64':1,'riomar-torre-parque-64':1,'riomar-body-soul':1,'riomar-cochera-64':1,
@@ -1417,4 +1418,25 @@ console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detal
  }
  assert.ok(red.norte.get('villa-106-ventanales').perspectivas.some(t=>t.vista==='centro'))
  console.log('Azalea · vidrio del mirador, corredera y piso de la sala')
+}
+
+{
+ const q=red.norte.get('villa-sunset-100'),casa=red.norte.get('villa-100-tejadillo')
+ const t=q.perspectivas.find(v=>v.vista==='ventanal')
+ const [x,h,z]=t.ojo,y=cota(...t.origen)+h
+ const origen=new T.Vector3(x,y,z),rumbo=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
+ const rayo=new T.Raycaster(origen,rumbo,.01,60)
+ function corte(modelo){
+  const [x,z]=modelo.ocultar[0]
+  const d=tallerUrbano(Math.floor(x/256),Math.floor(z/256),true)
+  modelo.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  return rayo.intersectObjects(g.children,false)[0]
+ }
+ const vidrio=corte(q),alero=corte(casa)
+ assert.equal(vidrio.object.name,'Cristal claro')
+ assert.ok(vidrio.distance>1&&vidrio.distance<2)
+ assert.ok(alero.distance>27&&alero.distance<30)
+ console.log('Desde Sunset 100 · cristal y casa de enfrente',vidrio.distance,alero.distance)
 }
