@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-101c-arena':1,'villa-101c-tres':1,'villa-102-retiro':1,'villa-103-fondo':1,'villa-103-90':1,'villa-103-50':1,'villa-vita-3':1,'riomar-palmarosa-58':1,'riomar-ala-84-58':1,'riomar-58-84-18':1,'riomar-59-junto-angolo':1,'riomar-58-84-62':1,'riomar-58-84-38':1,'riomar-gaitana':1,'riomar-mar-plata':1,
  'villa-51-cubierta':1,'villa-96a-retiro':1,'villa-96a-75':1,'villa-96a-91':1,'villa-96a-51b':1,'villa-51-interior':1,'villa-51b-baja':1,'villa-51b-par':1,'villa-51-retorno':1,'riomar-pietra-bianca':1,'riomar-obra-bosques':1,
  'riomar-57-85-77':1,'riomar-57-85-85':1,'riomar-57-85-115':1,'riomar-57-85-135':1,'riomar-57-85-163':1,'riomar-57-86-27':1,'riomar-57-86-41':1,'riomar-57-86-61':3,'riomar-57-86-81':1,
  'riomar-56-44':1,'riomar-56-romana':1,'riomar-94-tanaya':1,'riomar-56-opuesto':1,
