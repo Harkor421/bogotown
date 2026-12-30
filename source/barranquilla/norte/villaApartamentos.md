@@ -12,7 +12,7 @@ La [Alcaldía de Barranquilla, resolución 0102 de 21 de febrero de 2019](https:
 
 El [registro de ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-103-50-56) informa 11 pisos y 28 apartamentos repartidos en 10 plantas. El modelo tiene vestíbulo elevado, diez plantas residenciales y 35 m de altura estimada. El ángulo de la foto permite distinguir las primeras plantas, los ventanales de la izquierda, la columna central de piedra y las dos terrazas derechas cortas antes del tramo ocre más ancho. Se prolongó ese ritmo hasta la cubierta.
 
-En la entrada se distinguen la reja lateral, la ventilación bajo el vestíbulo, las placas de piedra gris, la puerta acristalada, los pasamanos y las jardineras. Se rotularon el nombre y el número. Las cifras junto al nombre se omitieron por falta de nitidez. La coronación, las fachadas laterales y el fondo son aproximaciones. No se documentó el interior.
+En la entrada se distinguen la reja lateral, la ventilación bajo el vestíbulo, las placas de piedra gris, la puerta acristalada, los pasamanos y las jardineras. Se rotularon el nombre y el número. Las cifras junto al nombre se omitieron por falta de nitidez. La coronación, las fachadas laterales y los tramos ocultos del fondo son aproximaciones. No se documentó el interior.
 
 ## Otros anuncios revisados
 
@@ -26,3 +26,11 @@ Estas búsquedas quedan fuera del cómputo de frentes verificados.
 ## Vista con las cubiertas vecinas
 
 La toma de calle incorpora el cristal de la pieza lateral, un remate de borde claro, la jardinera y el portón de lamas a la derecha de la escalera. La foto es oblicua y no deja ver el fondo de ese acceso. Su profundidad y sus límites se estiman a partir del espacio entre las dos plantas vecinas. Se mantiene el acceso de la izquierda y se separa la reja del volumen de [las cubiertas de la 103](villaTejas103.md).
+
+## Contraste de las terrazas posteriores
+
+El [anuncio de la vivienda 2 de la calle 102 #50-39](https://imnobi.com/propiedades/venta/casa/barranquilla/casa-3-habitaciones-villa-santos-barranquilla-cb09705e) abre una segunda línea de visión. La [foto del patio](https://cdn2.infocasas.com.uy/repo/img/6b1da1c6a98b7_infocdn__xs1hc0irgladymotaaykyidvwcceatgu4dicg0nyjpg.jpg) muestra la pareja de balcones de vidrio, la banda color arena a la izquierda, las correderas y las dos rejillas blancas entre ambos balcones. La [vista de la reja desde la calle](https://cdn2.infocasas.com.uy/repo/img/6b1da1c68fac4_infocdn__jpre2p2ehf4fidsfwhviwuegsvrqadqvfab6he3hjpg.jpg) deja ver otro fragmento más alto, con ventanas sobre la franja arena y una terraza sobre fondo blanco a la derecha. Se prescinde de la foto 16 del mismo encuadre con muebles añadidos.
+
+En los [ejes del bifamiliar](villaBuhardillas.md), el borde más cercano de la planta de Danges va desde u ≈ 1,36 hasta u ≈ 14,91 a v ≈ −12,24. La cámara [terrazas](../../../dist/barranquilla/index.html?lugar=villa-danges&vista=terrazas) se coloca en el patio en (5,521, −7,552), 2,149 m por encima de la cota central de la casa. Se ven los dos módulos desde abajo. Los vanos, el retranqueo de 1,59 m a partir de la primera planta residencial y la extrapolación de los motivos visibles son estimaciones. Se conserva la planta de acceso y la altura.
+
+Las lamas del frente y los dos tipos de piso posterior se agrupan con las mallas repetidas del taller. Se recortó la franja de adoquín que alcanzaba la calle 103. Con el terreno y las casas vecinas activos, la muestra de vértices deja 0,348 m hasta la calzada y no entra en las plantas vecinas. Las tres cámaras alcanzan la torre en ambos grados de detalle. La prueba de Three.js con lienzo simulado devolvió 460 y 1.404 instancias.

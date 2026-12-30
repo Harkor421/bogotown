@@ -52,6 +52,48 @@ function parqueInfantil(d,b){
   Math.abs(i)===3?.119:.073,0x2984bb)
 }
 
+// Costado visto desde los portones y el patio de la casa del #50-39.
+// Los dos machones exteriores llevan aplacado oscuro. La crujía
+// central se abre con un balcón entre vanos pequeños de ventilación.
+function costadoAntilia(b,cerca){
+ const aplacado=0x77685a,vidrioGris=0x61717c
+ function vano(x,y,z,w,h,c=vidrioGris){
+  b(x,y,z,.092,h+.125,w+.117,metal)
+  b(x+.064,y,z,.056,h,w,c)
+  if(cerca&&w>.997)b(x+.123,y,z,.058,h+.032,.04,metal)
+ }
+ for(const [x,z] of [[9.44,8.238],[6.408,-10.025]]){
+  b(x,1.564,z,.231,3.145,3.768,aplacado)
+  if(cerca){
+   for(let j=0;j<17;j++){
+    const y=.09+j*.1845
+    b(x+.116,y,z,.013,.017,3.749,0x918475)
+    b(x+.122,y+.092,z+.718*(j%3-1),.014,.166,.024,0x908679)
+   }
+  }
+  vano(x+.154,1.637,z,1.775,1.202)
+ }
+ // El retorno frontal se apoya en la esquina existente.
+ vano(9.381,1.721,5.655,.593,.423,oscuro)
+ vano(9.38,1.668,3.542,1.161,1.464)
+ b(6.353,1.564,-2.994,.239,3.139,1.616,0xddd1b9)
+ vano(6.469,1.693,-3.087,.862,1.351)
+ vano(6.286,1.674,-5.25,.772,1.35)
+ vano(6.286,1.67,-7.261,1.448,1.435)
+ b(6.268,1.513,-.291,.113,2.572,3.509,0x4f6269)
+ b(7.231,.096,-.288,2.144,.236,3.744,blanco)
+ b(8.217,.357,-.288,.151,.382,3.747,blanco)
+ b(8.265,.943,-.288,.076,.832,3.642,0x71818b)
+ b(8.292,1.381,-.288,.081,.069,3.764,metal)
+ b(7.34,1.559,-2.133,2.28,3.115,.123,0xded3c2)
+ b(7.586,1.537,1.781,2.656,3.13,.307,0x867769)
+ vano(8.938,1.934,1.773,.201,.42,oscuro)
+ if(cerca){
+  for(const z of [-1.596,-.435,.857])b(6.356,1.477,z,.059,2.529,.063,metal)
+  for(const z of [-2.085,-1.186,-.288,.613,1.539])b(8.309,.94,z,.051,.927,.031,metal)
+ }
+}
+
 function antilia(d,{caja:b,escalones}){
  const H=37.8,base=6.4
  // Ala corta a la 102 y retorno más profundo a la 50. La esquina trasera
@@ -93,8 +135,8 @@ function antilia(d,{caja:b,escalones}){
   }
   b(-8.31,y+1.548,.173,2.449,3.08,2.999,laja)
   b(-9.559,y+1.539,.174,.099,2.79,2.671,t)
+  d.planta('antilia-102',0,y,0,0,1,m=>costadoAntilia(m,d.detalle))
   for(const sign of [-1,1]){
-   b(6.301,y+1.642,-5.03+sign*3.81,.155,1.684,2.091,t)
    b(-.4+sign*3.17,y+1.487,-11.907,2.479,1.759,.12,t)
   }
   if(!d.detalle)continue
@@ -321,9 +363,14 @@ function frente(id,n,dir,ruta,alcance,p,u,v,objetivo,elevacion,modelo,pisosJuego
   dibujar(d){d.orientar(...p);modelo(d,acceso(d,p));d.orientar()}}
 }
 export const villaFrentes=[
- frente('antilia','Edificio Antilia','Calle 102 #50-15','edificio/edificio-antilia',
-  'Esquina, recepción y zona de juegos · altura estimada',
-  [-3779.553,-1383.566,1.142848],-17.75,30.94,9.24,-.224,antilia,12),
+ {...frente('antilia','Edificio Antilia','Calle 102 #50-15','edificio/edificio-antilia',
+  'Esquina, acceso, juegos y costado de la casa vecina. Altura estimada.',
+  [-3779.553,-1383.566,1.142848],-17.75,30.94,9.24,-.224,antilia,12),perspectivas:[
+   {vista:'lateral',nombre:'El costado de la 102',origen:[-3764.38,-1401.88],
+    ojo:[-3752.545,2.537,-1393.548],rumbo:-1.91715,inclinacion:-.491,campo:65,encuadre:.835},
+   {vista:'patio',nombre:'Balcones vistos desde el patio',origen:[-3764.38,-1401.88],
+    ojo:[-3771.446,2.331,-1412.148],rumbo:-2.9283,inclinacion:-.459,campo:52,encuadre:.668}
+  ]},
  {...frente('montearagon','Edificio Montearagón','Carrera 49C #100-103','edificio/edificio-montearag%C3%B3n',
   'Balcones y ventanas · acceso estimado',
   monte,1.478,32.721,12.436,-.376,montearagon,7),alturaJuego:21.84,perspectivas:vistasMonte()},

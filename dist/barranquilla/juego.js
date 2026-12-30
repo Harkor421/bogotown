@@ -1,3 +1,4 @@
+import {accesoMallplaza} from './mallplaza.js'
 import {pisoMarisol} from './villaMarisol.js'
 import {pisoIpanema} from './ipanema.js'
 import {revelado} from './fotometria.js'
@@ -264,6 +265,7 @@ async function iniciar(){
   trafico.actualizar(.01,p,true);actualizarVisita()
  }
  function aparecer(q,tipo){
+  if(q.id===parametros.get('lugar'))q=accesoMallplaza(q,parametros.get('vista'))
   if(q.vistaAcceso&&!q.recorrer&&!q.aerea&&parametros.get('vista')!=='aerea')q={...q,...q.vistaAcceso,elevacion:-.115}
   if(q.aPie&&!(q.recorrer&&['san-nicolas','catedral','rueda','malecon','mallorquin'].includes(q.id))){
    colocar(q,'pie');camara=2;elevacion=q.elevacion??-.044

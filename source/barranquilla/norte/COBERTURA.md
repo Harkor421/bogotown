@@ -5,12 +5,12 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 507 | 322 | 276 |
-| Riomar | 358 | 145 | 213 | 87 |
+| Riomar | 358 | 148 | 210 | 87 |
 | Altos De Riomar | 612 | 197 | 415 | 192 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1053 | 950 | 555 |
+| Total | 2003 | 1056 | 947 | 555 |
 
-251 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+250 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 53 | 149 | 138 | 3 | 14 | 72 | 0 | 78 |
-| Riomar | 21 | 13 | 75 | 1 | 0 | 0 | 5 | 30 |
+| Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 30 |
 | Altos De Riomar | 24 | 31 | 56 | 7 | 0 | 39 | 0 | 40 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 104 | 375 | 280 | 11 | 14 | 111 | 5 | 153 |
+| Total | 105 | 375 | 282 | 11 | 14 | 111 | 5 | 153 |
 
-770 huellas tienen alguna referencia visual del sitio o del conjunto, con 625 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 283 huellas con modelo.
+773 huellas tienen alguna referencia visual del sitio o del conjunto, con 631 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 283 huellas con modelo.
 
-[Revisar 1899 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1898 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1012 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1015 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -120,6 +120,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-andrea | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-antares-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-arco-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-arcos-56 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-areia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-aura-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-azalea | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -214,6 +215,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-lago-91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-lalique | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-langolo | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-lateral-56 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-laureles | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-laureles-64 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-laurens | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -282,6 +284,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-tejas-180 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejas-26 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejas-48 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-tejas-56 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejas-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejas-76 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-terraza-115 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

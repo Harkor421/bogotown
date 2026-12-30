@@ -1,3 +1,4 @@
+import {vistasMallplaza} from './mallplaza.js'
 import {vistasPatio,vistasPorConjunto} from './vistasPatio.js'
 import {nivelCurvas,pintarCurvas} from './curvas.js'
 import {buscarSucursales} from './sucursalesCalle.js'
@@ -19,6 +20,15 @@ export function mapa(red,p,viajar,marcar){
  viviendas.target='_blank';viviendas.rel='noopener noreferrer';viviendas.hidden=true
  viviendas.style.cssText='color:#97f5e3;font-size:13px;white-space:nowrap;text-decoration:none;padding:8px 2px'
  $('#referenciaEdificio').before(viviendas)
+ const vistasCentro=vistasMallplaza.map(({nombre,vista})=>{
+  const a=document.createElement('a')
+  a.style.cssText=viviendas.style.cssText
+  a.target='_blank';a.rel='noopener noreferrer';a.hidden=true
+  a.textContent=nombre+' ↗'
+  a.href='./index.html?idioma=es&lugar=mallplaza&vista='+vista
+  $('#referenciaEdificio').before(a)
+  return a
+ })
  let relieve=false,filtro=''
  const capas=red.gruposMovilidad,categorias=['norte','parques','conjuntos',...Object.keys(capas)]
  function filtrar(k){
@@ -269,6 +279,7 @@ export function mapa(red,p,viajar,marcar){
   const pasaje=q.porBloque?q:q.residencia===1244655650?red.norte.get('villa-marisol'):null
   const grupo=pasaje?[pasaje.id,pasaje.plantasFijas.length]:vistasPorConjunto[q.residenciaPropia||q.residencia|| (q.id==='buena-alameda-casas'?677562759:0)]
   viviendas.hidden=!grupo&&!q.fachada
+  for(const a of vistasCentro)a.hidden=q.id!=='mallplaza'
   viviendas.onclick=null
   if(q.fachada){
    const f=q.fachada

@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-arcos-56':1,'riomar-lateral-56':1,'riomar-tejas-56':1,
  'villa-102-buhardillas':1,'villa-102-palmas':1,'villa-nenane-49c':1,'villa-49c-104':1,'villa-49c-36':1,'villa-49c-60':1,
  'villa-gaviotas-49c':1,'villa-49c-148':1,'villa-49c-99-interior':1,'villa-interior-96a':1,
  'riomar-terraza-90':1,'riomar-baru':1,

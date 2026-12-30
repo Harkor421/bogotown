@@ -8,6 +8,61 @@ const situar=(u,v)=>[X+cos(A)*u+sin(A)*v,Z-sin(A)*u+cos(A)*v]
 const cal=0xeeeae1,piedra=0xcfc4ad,acero=0xb4babc,aluminio=0xdadad4,
  metal=0x4f585e,miel=0xdca951,marfil=0xf5f2e9,vidrio=0x556772
 
+// Desde el patio de la 102 se ven las dos terrazas inferiores, el paño
+// color arena y la pareja de rejillas. Arriba solo se distingue una parte.
+function trasera(b,baja,detalle){
+ // El vuelo cabe en el contorno de planta. Se retrasa el cerramiento 1,59 m
+ // en las plantas residenciales y se mantiene el basamento al borde.
+ const gris=0x77878c,arena=0xd2ba89
+ // Costados estimados y huecos pequeños del testero al borde del patio.
+ for(const [u,signo,paños] of [[10.167,1,[-7.003,-3.84,1.08,5.87]],[-7.844,-1,[-5.441,-1.41,2.416]]]){
+  for(const v of paños){
+   b(u,1.827,v,.136,1.395,2.072,aluminio)
+   b(u+.082*signo,1.827,v,.079,1.262,1.972,vidrio)
+   if(detalle){
+    b(u+.14*signo,1.827,v,.058,1.336,.046,aluminio)
+    b(u+.08*signo,1.132,v,.248,.064,2.18,marfil)
+   }
+  }
+ }
+ b(9.372,1.928,-8.338,.923,.463,.176,metal)
+ b(9.374,1.928,-8.437,.052,.476,.067,marfil)
+ const tramo=(x,w,color)=>{
+  b(x,.08,-8.801,w,.248,1.214,marfil)
+  b(x,.308,-9.282,w,.615,.253,color)
+  b(x,1.011,-9.317,w-.084,.852,.069,gris)
+  b(x,1.459,-9.328,w-.018,.056,.082,aluminio)
+  b(x,1.576,-8.325,w-.379,2.483,.135,vidrio)
+  b(x+.004,1.553,-8.416,.061,2.487,.07,aluminio)
+  if(detalle)for(let k=-1;k<=1;k++)b(x+k*.342*w,1.005,-9.367,.044,.894,.049,acero)
+ }
+ tramo(1.183,5.046,marfil)
+ b(-1.526,1.5,-8.801,.281,3.011,1.198,marfil)
+ b(-2.478,1.68,-8.333,.901,1.611,.117,gris)
+ b(4.829,1.496,-8.842,2.216,3.001,1.106,cal)
+ if(baja){
+  tramo(7.517,3.134,arena)
+  b(9.207,1.5,-8.801,.242,3.004,1.197,marfil)
+  b(4.839,1.541,-9.433,2.165,2.923,.116,metal)
+ }else{
+  b(7.527,1.5,-8.79,3.162,3.007,1.234,arena)
+  b(7.52,1.66,-9.445,2.512,1.303,.128,gris)
+  b(7.518,1.66,-9.53,.042,1.302,.062,aluminio)
+  b(4.833,2.161,-9.432,1.747,.381,.138,metal)
+  b(4.835,.92,-9.436,2.122,1.377,.119,metal)
+ }
+ const altura=baja?2.991:1.532,y=baja?1.514:.946
+ b(4.839,y,-9.533,.144,altura,.139,marfil)
+ if(detalle){
+  for(const t of [3.776,5.902])b(t,y,-9.518,.067,altura,.109,marfil)
+  for(let i=0;i<(baja?21:11);i++)b(4.831,y-altura*.481+i*.14,-9.507,2.151,.052,.139,aluminio)
+ }else b(4.84,y,-9.535,2.037,altura-.141,.061,gris)
+}
+
+function celosia(b){
+ for(let j=0;j<22;j++)b(-9.388,.708+j*.104,9.708,1.47,.047,.123,acero)
+}
+
 function danges(d){
  d.orientar(X,Z,A)
  const base=cota(X,Z)
@@ -17,7 +72,8 @@ function danges(d){
 
  // Los dos quiebres del muro izquierdo corresponden a la planta 678022380.
  // Por delante quedan 1,55 m libres para las terrazas y sus vigas.
- b(3.39,16.77,-.785,13.5,36.46,18.13,cal)
+ b(3.39,16.77,.01,13.5,36.46,16.54,cal)
+ b(3.391,1.268,-9.012,13.499,5.701,1.674,cal)
  b(-5.598,16.765,.68,4.482,36.45,15.2,cal)
  b(-8.97,16.755,6.33,2.29,36.43,3.88,cal)
  b(.29,34.79,9.036,19.72,.42,1.591,cal)
@@ -52,7 +108,7 @@ function danges(d){
   // Hueco de lamas a la izquierda y ventana partida sobre antepecho gris.
   b(-9.388,y+1.495,8.99,1.477,3.001,1.365,metal)
   b(-9.387,y+.345,9.735,1.486,.643,.204,miel)
-  if(detalle)for(let j=0;j<22;j++)b(-9.388,y+.708+j*.104,9.708,1.47,.047,.123,acero)
+  if(detalle)d.planta('danges-lamas',0,y,0,0,1,celosia)
   b(-5.985,y+1.501,9.01,5.35,3.002,1.499,cal)
   ventana(-6.014,y+1.768,9.777,3.92,1.469,0,paños[i%5])
   b(-6.014,y+1.018,9.89,3.926,.221,.083,0x81888c)
@@ -69,10 +125,7 @@ function danges(d){
    b(10.057,y+.341,9.026,.121,.471,1.417,miel)
    b(10.057,y+1.356,9.026,.089,.059,1.417,metal)
   }
-  // Ventanas secundarias aproximadas en los tramos de pared interiores.
-  for(const v of [-7.93,-3.84,1.08,5.87])ventana(10.167,y+1.824,v,1.972,1.262,PI/2)
-  for(const v of [-5.441,-1.41,2.416])ventana(-7.844,y+1.836,v,1.531,1.286,-PI/2)
-  for(const u of [-1.638,1.677,5.273,8.322])ventana(u,y+1.736,-9.874,1.813,1.551,PI)
+  d.planta(i<2?'danges-patio-bajo':'danges-patio-alto',0,y,0,0,1,m=>trasera(m,i<2,detalle))
   if(detalle){
    b(-5.99,y+.228,9.765,5.322,.027,.022,0xd7d2c9)
    b(-5.99,y+2.732,9.765,5.322,.022,.022,0xd7d2c9)
@@ -196,7 +249,7 @@ function danges(d){
  d.adoquin(3.217,15.868,4.414,3.604,0xc2ada0)
  d.adoquin(-.91,13.64,3.737,2.99,0xdad5ca)
  d.adoquin(8.394,15.348,5.795,4.254,0xccc4b5)
- for(let k=0;k<4;k++)d.adoquin(-10.317+5.628*k,17.797,5.604,1.087,0xbdb9b0)
+ for(let k=0;k<4;k++)d.adoquin(-10.317+5.628*k,17.473,5.604,.737,0xbdb9b0)
  d.adoquin(-7.673,15.308,4.119,5.313,0xc9c1b8)
  // Muros de las jardineras escalonados con la rasante de la calle.
  function jardin(u,v,w,f,h){
@@ -236,13 +289,15 @@ const [x,z]=situar(-7.46,26.15),[u,v]=situar(-.16,9.72)
 export const villaApartamentos=[{
  id:'villa-danges',n:'Edificio Danges',dir:'Calle 103 #50-56',
  x,z,a:atan2(u-x,z-v),elevacion:-.252,radio:126,
- alcance:'Frente sobre la calle 103 · coronación, costados y fondo aproximados',
+ alcance:'Frente en la 103 y terrazas traseras vistas desde la 102. Costados y remate estimados.',
  fuente:'https://cdn2.infocasas.com.uy/repo/img/6a0e07f99eea1_infocdn__97350-25-18795340jpeg.jpeg',
  ocultar:[[X,Z]],pisosJuego:11,alturaJuego:35,
  edificio:{x:X,z:Z,h:35,ancho:20.4,encuadre:.556,nombre:'Edificio Danges'},
 
  perspectivas:[{vista:'calle',nombre:'Danges y la 103',origen:[X,Z],
-  ojo:[-3796.647,1.0594,-1444.5472],rumbo:2.705,inclinacion:-.27822,campo:66.606,encuadre:.68}],
+  ojo:[-3796.647,1.0594,-1444.5472],rumbo:2.705,inclinacion:-.27822,campo:66.606,encuadre:.68},
+  {vista:'terrazas',nombre:'Terrazas desde el patio de la 102',origen:[-3764.38,-1401.88],
+   ojo:[-3768.643,2.149,-1410.207],rumbo:-.9312,inclinacion:-.466,campo:76,encuadre:.992}],
  solidos:[limite(10.109,6.174,13.238,10.01),limite(13.303,11.86,19.697,12.21),limite(10.539,12.013,13.317,13.27)],
  alto:3.866,altosSolidos:[3.866,2.87,1.08],
  dibujar:danges
