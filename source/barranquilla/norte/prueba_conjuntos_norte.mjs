@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-edificio-58':1,'riomar-ejecutivos-91':1,'riomar-lago-91':1,'riomar-esquina-90b-57':1,
  'villa-96a-teja-clara':1,
  'villa-carmen':1,
  'riomar-casa-portico-55':1,'riomar-ventana-esquina-55':1,'riomar-ala-patio-55':1,'riomar-patio-bajo-55':1,'riomar-voladizo-55':1,'riomar-dos-panos-55':1,'riomar-ala-estrecha-55':1,'riomar-vecina-pietra-55':1,
