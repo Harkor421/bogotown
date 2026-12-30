@@ -1,3 +1,4 @@
+import {borde56,costado56} from './rioReja56.js'
 import {canchaEncanto,vistasEncanto} from './rioEncantoPatio.js'
 // Intervenciones por predio de Riomar y Altos de Riomar. Las referencias
 // visuales y los alcances de cada fachada se listan en riomarFotos.md.
@@ -65,6 +66,7 @@ function predio(d,x,z,a){
 // Planta con nave diagonal. Los tangentes del frente forman la rotonda,
 // el alero y los cuatro peldaños concéntricos sobre el atrio.
 function espiritu(d){
+  borde56(d)
   const {c,cuerpo,paño,jardin}=predio(d,-2547.25,-1633.14,-2.85)
   const caliza=0xf0e9d8,hierro=0x323435
   cuerpo(0,-12.48,14.48,8.26,21.15,caliza)
@@ -572,7 +574,7 @@ function vista(id,n,dir,dibujar,ocultar,x,z,X,Z,elevacion,fuente){
   return {id:'riomar-'+id,n,dir,dibujar,ocultar,x,z,a:atan2(X-x,z-Z),elevacion,fuente,radio:164}
 }
 export const riomarFotos=[
-  vista('espiritu-santo','Parroquia Espíritu Santo','Calle 96 #56-10 · Altos de Riomar',espiritu,[[-2541,-1619]],-2555.32,-1658.09,-2548.2,-1636.5,-.212,'https://www.escuelateologiasje.com/images/_pitagoras_website/slider-portada-parroquia.jpg'),
+  {...vista('espiritu-santo','Parroquia Espíritu Santo','Calle 96 #56-10 · Altos de Riomar',espiritu,[[-2541,-1619]],-2555.32,-1658.09,-2548.2,-1636.5,-.212,'https://www.escuelateologiasje.com/images/_pitagoras_website/slider-portada-parroquia.jpg'),...costado56},
   vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],-1316.63,-1151.8,-1334.32,-1156.49,-.104,'https://epocacafe.co/pages/epoca-plaza-59'),
   vista('amaria','Amaría Repostería','Calle 94 #53-44 · Altos de Riomar',amaria,[[-2499.9,-1429.7]],-2509.69,-1448.64,-2503.76,-1441.94,-.168,'https://amaria-reposteria.wheree.com/'),
   vista('biffi','Colegio Biffi La Salle','Calle 85 #53-71 · Riomar',biffi,[[-1834,-977],[-1815.9,-1000.8]],-1788.73,-954.1,-1808.06,-966.21,-.032,'https://www.elheraldo.co/tags/colegio-biffi-la-salle/'),

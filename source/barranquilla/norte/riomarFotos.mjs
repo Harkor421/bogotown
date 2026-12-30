@@ -135,3 +135,47 @@ console.log(todas.size,'piezas ·',cerca,'instancias de cerca ·',lejos,'a dista
 assert.deepEqual(errores,[])
 assert.ok(cerca<4300&&lejos<1300)
 
+
+import {pilares56} from '../../../dist/barranquilla/rioReja56.js'
+{
+ const q=red.norte.get('riomar-espiritu-santo')
+ const [foto,reja,parqueo]=q.perspectivas
+ const d=tallerUrbano(-10,-7,true)
+ q.dibujar(d)
+ red.norte.get('riomar-grove-ii').dibujar(d)
+ const g=d.terminar()
+ g.updateMatrixWorld(true)
+ const piedra=g.getObjectByName('Espíritu Santo · piedra'),aros=g.getObjectByName('Espíritu Santo · aros')
+ assert.equal(piedra.geometry.attributes.position.count,14*4)
+ assert.equal(aros.geometry.attributes.position.count,14*3*13*5)
+ for(const m of [piedra,aros])for(const a of Object.values(m.geometry.attributes))assert.ok(a.array.every(Number.isFinite))
+ function encuadre(t){
+  const [x,h,z]=t.ojo
+  assert.ok(!red.sectores.bloqueo(x,z,.408,0,'pie'))
+  const cam=new PerspectiveCamera(t.campo,1000/450,.05,110)
+  cam.position.set(x,cota(...t.origen)+h,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld(true)
+  return cam
+ }
+ const cam=encuadre(foto)
+ const errores=[]
+ // Centros de las tapas en la foto 3 de SAE. El árbol cubre el vano 5.
+ for(const [j,i,k] of [[10,716,253],[9,692,252],[8,666,251],[7,632,251],[6,575,247],[4,462,243],[3,386,240],[2,288,237]]){
+  const u=pilares56[10-j],a=-Math.atan2(22.9,62.1)
+  const x=-2551.6+(u+30.785)*cos(a)+10.702*sin(a)
+  const z=-1667.4-(u+30.785)*sin(a)+10.702*cos(a)
+  const v=new Vector3(x,cota(x,z)+2.29,z).project(cam)
+  errores.push(hypot(500*v.x+500-i,225-225*v.y-k))
+  assert.ok(red.solidosNorte(x,z,.05,1))
+ }
+ const rms=Math.sqrt(errores.reduce((r,v)=>r+v*v,0)/errores.length)
+ assert.ok(rms<5&&Math.max(...errores)<8)
+ for(const [t,u,v] of [[foto,-.4,-.3],[reja,0,-.3],[parqueo,-.4,-.12]]){
+  const r=new Raycaster()
+  r.setFromCamera({x:u,y:v},encuadre(t))
+  const golpe=r.intersectObject(g,true)[0]
+  assert.equal(golpe.object,piedra)
+ }
+ console.log('Parroquia frente a Grove II · ocho puntos de referencia y tres encuadres',rms)
+}

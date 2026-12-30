@@ -20,13 +20,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 50 | 149 | 129 | 2 | 14 | 72 | 0 | 26 |
 | Riomar | 19 | 13 | 70 | 1 | 0 | 0 | 5 | 9 |
-| Altos De Riomar | 21 | 32 | 53 | 6 | 0 | 34 | 0 | 25 |
+| Altos De Riomar | 22 | 31 | 53 | 6 | 0 | 34 | 0 | 25 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 96 | 377 | 262 | 9 | 14 | 106 | 5 | 65 |
+| Total | 97 | 376 | 262 | 9 | 14 | 106 | 5 | 65 |
 
 744 huellas tienen alguna referencia visual del sitio o del conjunto, con 565 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 190 huellas con modelo.
 
-[Revisar 1907 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1906 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 892 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -147,7 +147,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-encanto | 0 | 21 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-encanto-piscina | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
 | riomar-epoca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| riomar-espiritu-santo | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-espiritu-santo | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-esquina-59b-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-esquina-64c-94 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-esquina-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
