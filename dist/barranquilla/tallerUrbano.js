@@ -1,12 +1,13 @@
-import {medirAleros} from './aleros.js'
+import {medirAleros,medirJambas} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
+import {acabadoGranito,acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
 const {sin,cos,PI,min,max,hypot}=Math
 const color=new T.Color(),arriba=new T.Vector3(0,1,0)
 const material=new T.MeshLambertMaterial({flatShading:true})
+const granitoExpuesto=acabadoGranito(new T.MeshLambertMaterial({color:0xd9d6c9}))
 const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
 const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),true)
 const macizo=new T.MeshLambertMaterial({flatShading:true,vertexColors:true})
@@ -579,10 +580,10 @@ export function tallerUrbano(i,j,detalle){
  function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
-  const {geometria,map,vanosEsquina,coloresPropios,terrazo}=crear(T)
+  const {geometria,map,vanosEsquina,coloresPropios,terrazo,granito}=crear(T)
   // Los contornos extruidos conservan el color de fachada del horizonte.
   // Se asigna por vértice para compartir el material entre torres.
-  let base=coloresPropios?macizo:material
+  let base=granito?granitoExpuesto:coloresPropios?macizo:material
   if(!map&&tono!=null){
    const color=new T.Color(tono),n=geometria.attributes.position.count
    const rgb=new Float32Array(3*n)
@@ -639,7 +640,10 @@ export function tallerUrbano(i,j,detalle){
    const a=listas[k];if(!a.length)continue
    const vuelos=k===0&&detalle&&medirAleros(a,listas[19])
    const geo=vuelos?formas[k].clone():formas[k]
-   if(vuelos)geo.setAttribute('alerosQV',new T.InstancedBufferAttribute(vuelos,4,true))
+   if(vuelos){
+    geo.setAttribute('alerosQV',new T.InstancedBufferAttribute(vuelos,4,true))
+    geo.setAttribute('jambasQV',new T.InstancedBufferAttribute(medirJambas(a),4,true))
+   }
    const o=new T.InstancedMesh(geo,vuelos?bajoAlero:k===23?piedraTorneada:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:(k===17||k===24)?follaje:k===7?baldosa:k===25?cuadrosPatio:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    // El entorno libera las instancias al salir de la celda. Solo se
    // desecha la copia privada que lleva este atributo de sombra.

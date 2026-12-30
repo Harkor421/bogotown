@@ -185,7 +185,7 @@ export function acabadoTransparente(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-8'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-9'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -198,6 +198,8 @@ export function acabadoLocal(material,soloVidrio=false){
     attribute vec3 posicionQV;
    #elif defined(ALEROS_QV)
     attribute vec4 alerosQV;
+    attribute vec4 jambasQV;
+    varying vec2 resalteQV;
    #endif
   `+luzPatio+varian+s.vertexShader.replace('#include <project_vertex>',`
    #include <project_vertex>
@@ -219,9 +221,13 @@ export function acabadoLocal(material,soloVidrio=false){
      vec3 tinta=instanceColor;
     #endif
     #ifdef ALEROS_QV
+     resalteQV=vec2(0.);
      float ladoAlero=tam.x<tam.z?normal.x:normal.z;
      if(abs(ladoAlero)>.99){
       vec2 bajo=ladoAlero>0.?alerosQV.xy:alerosQV.zw;
+      // Al mirar desde atrás, las jambas cambian de lado.
+      vec2 jamba=ladoAlero>0.?jambasQV.xy:jambasQV.wz;
+      resalteQV=1.76*jamba*jamba;
       claseYPatio.zw=bajo*vec2(3.23,1.18);
       claseYPatio.w+=max(0.,.5*tam.y-frenteLocal.y);
      }
@@ -241,6 +247,9 @@ export function acabadoLocal(material,soloVidrio=false){
    #endif
   `)
   s.fragmentShader=reflejoLocal+varian+`
+   #ifdef ALEROS_QV
+    varying vec2 resalteQV;
+   #endif
    uniform float solNorte;
    uniform float ocasoNorte;
    float semillaFrente(vec2 v){vec3 p=fract(v.xyx*vec3(.1031,.103,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
@@ -446,6 +455,17 @@ export function acabadoLocal(material,soloVidrio=false){
      }
     }
    }
+   #ifdef ALEROS_QV
+    // Pérdida de luz lateral por los muros perpendiculares. La anchura
+    // del gradiente disminuye con el saliente y se filtra a distancia.
+    vec2 distanciaJ=max(vec2(0.),.5*tamF.x+vec2(locF.x,-locF.x));
+    vec2 radioJ=.056+.54*resalteQV;
+    vec2 pesoJ=resalteQV/(resalteQV+.18+anchoF);
+    vec2 oscureceJ=pesoJ*radioJ/(radioJ+distanciaJ*2.68);
+    float contactoJ=oscureceJ.x+oscureceJ.y-oscureceJ.x*oscureceJ.y;
+    float ambienteJ=(1.-smoothstep(.066,.28,anchoF))*(.43+.57*solNorte);
+    outgoingLight*=1.-vec3(.406,.362,.311)*contactoJ*ambienteJ*(1.-.39*sombraV);
+   #endif
    #ifdef PORTAL_QV
     if(localNormal.z>.92){
      // Los focos de la marquesina bañan la pared y los tiradores. El
@@ -526,6 +546,48 @@ export function acabadoPiscina(material){
      outgoingLight=mix(outgoingLight,tonoAgua,vaso);
     }
    #endif
+   #include <opaque_fragment>
+  `)
+ }
+ return material
+}
+
+// Granito lavado de la terraza exterior de la 55. La posición se expresa
+// en metros y continúa de una huella de escalón a la siguiente.
+export function acabadoGranito(material){
+ material.customProgramCacheKey=()=>'granito-55-1'
+ material.onBeforeCompile=s=>{
+  const datos='varying vec2 pisoG; varying float bordeG;\n'
+  s.vertexShader=datos+s.vertexShader.replace('#include <project_vertex>',`
+   #include <project_vertex>
+   pisoG=position.xz;
+   bordeG=uv.y;
+  `)
+  s.fragmentShader=datos+`
+   vec3 agregadoG(vec2 punto,float huella){
+    vec2 celda=floor(punto);
+    vec3 semilla=fract(celda.xyx*vec3(.1031,.103,.0973));
+    semilla+=dot(semilla,semilla.yzx+33.33);
+    vec3 azar=fract((semilla.xxy+semilla.yzz)*semilla.zyx);
+    vec2 d=fract(punto)-.229-.542*azar.xy;
+    d.x+=d.y*(azar.x-.45)*1.164;
+    d.y*=.697+azar.y*.69;
+    float radio=.071+.197*azar.z;
+    float piedra=1.-smoothstep(radio-huella,radio+huella,max(length(d)*.82,max(abs(d.x),abs(d.y))));
+    vec3 tono=mix(vec3(.133,.117,.108),vec3(.51,.452,.418),azar.y);
+    tono=mix(tono,vec3(1.22,1.19,1.125),step(.817,azar.x));
+    return mix(vec3(1.),tono,piedra);
+   }
+  `+s.fragmentShader.replace('#include <opaque_fragment>',`
+   vec2 pixelG=fwidth(pisoG);
+   float pasoG=max(.0004,max(pixelG.x,pixelG.y));
+   vec2 planoG=mat2(.8,.6,-.6,.8)*pisoG;
+   vec3 gravilla=agregadoG(planoG*36.,clamp(pasoG*21.,.018,.421));
+   vec3 finaG=agregadoG(pisoG*71.+vec2(.254,.371),clamp(pasoG*42.,.018,.421));
+   vec3 mezclaG=mix(vec3(.943),gravilla,1.-smoothstep(.005,.024,pasoG));
+   mezclaG*=mix(vec3(.968),.37+.63*finaG,1.-smoothstep(.004,.013,pasoG));
+   float bordePiedra=1.-smoothstep(.001,.016+pasoG,bordeG);
+   outgoingLight*=mezclaG*(1.+.113*bordePiedra*(1.-smoothstep(.006,.04,pasoG)));
    #include <opaque_fragment>
   `)
  }

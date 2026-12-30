@@ -142,3 +142,51 @@ console.log({muestras,torres,materiales})
   anterior=peso
  }
 }
+
+// La sombra lateral se conserva al girar un conjunto. Una jamba a
+// distinta altura, al otro lado o con un retiro grande no se mezcla.
+import {medirJambas} from '../../../dist/barranquilla/aleros.js'
+import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
+{
+ const orig=(x,y,z,w,h,f,a)=>{
+  const c=Math.cos(a),s=Math.sin(a)
+  return new T.Matrix4().makeRotationY(a).scale(new T.Vector3(w,h,f))
+   .setPosition(-3318.07+x*c+z*s,84.24+y,-1429.76-x*s+z*c)
+ }
+ for(const angulo of [0,Math.PI/2,1.134,-2.308]){
+  const cajas=[]
+  const agregar=(...p)=>cajas.push(orig(...p,angulo),0)
+  agregar(0,0,0,2.4,2.1,.096)
+  agregar(-1.325,0,.421,.213,2.67,.979)
+  agregar(1.374,0,-.186,.336,2.114,.47)
+  agregar(1.356,3,.42,.296,2.21,.897)
+  agregar(2.021,0,.48,.427,2.22,1.05)
+  const [iz,de,revIz,revDe]=medirJambas(cajas)
+  assert.ok(iz>142&&iz<186)
+  assert.equal(de,0)
+  assert.equal(revIz,0)
+  assert.ok(revDe>94&&revDe<125)
+ }
+ const detalle=tallerUrbano(-10,-6,true)
+ red.norte.get('riomar-casa-portico-55').dibujar(detalle)
+ const g=detalle.terminar(),p=g.getObjectByName('Pórtico · granito lavado')
+ assert.ok(p&&p.geometry.index.count===48)
+ assert.ok(p.geometry.attributes.normal.array.every((n,i)=>Math.abs(n-(i%3===1?1:0))<.001))
+ const suelo={...T.ShaderLib.lambert,uniforms:{}}
+ p.material.onBeforeCompile(suelo)
+ assert.ok(suelo.vertexShader.includes('bordeG=uv.y;'))
+ assert.ok(suelo.fragmentShader.includes('vec3 gravilla=agregadoG('))
+ const lejos=tallerUrbano(-10,-6,false)
+ red.norte.get('riomar-casa-portico-55').dibujar(lejos)
+ assert.ok(!lejos.terminar().getObjectByName('Pórtico · granito lavado'))
+ const d=tallerUrbano(-13,-5,true)
+ red.norte.get('villa-baskonia').dibujar(d)
+ const caja=d.terminar().getObjectByName('Cerramientos y mobiliario')
+ const a=caja.geometry.attributes.jambasQV
+ assert.ok(a.normalized&&a.itemSize===4&&a.count===caja.count)
+ assert.ok(a.array.filter(t=>t>0).length>=24)
+ const marco={...T.ShaderLib.lambert,uniforms:{}}
+ caja.material.onBeforeCompile(marco)
+ assert.ok(marco.vertexShader.includes('jambasQV.wz'))
+ assert.ok(marco.fragmentShader.includes('contactoJ*ambienteJ'))
+}

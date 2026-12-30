@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-casa-portico-55':1,'riomar-ventana-esquina-55':1,'riomar-ala-patio-55':1,'riomar-patio-bajo-55':1,'riomar-voladizo-55':1,'riomar-dos-panos-55':1,'riomar-ala-estrecha-55':1,'riomar-vecina-pietra-55':1,
  'villa-50-medianera':1,'villa-50-retiro':1,'villa-50-102':1,'villa-50-116':1,'villa-50-hilera':1,'villa-98-anden':1,'villa-50-patio':1,'villa-50-angulo':1,'villa-98-corta':1,
  'riomar-ala-84':1,'riomar-escalones-58':1,'riomar-ocre-59b':1,'riomar-ala-clara-59b':1,'riomar-regines':1,'riomar-karen':1,
  'villa-la-rebeca':1,'villa-fondo-rebeca':1,

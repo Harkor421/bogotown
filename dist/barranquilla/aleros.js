@@ -67,3 +67,58 @@ export function medirAleros(cajas,cielos){
  }
  return datos
 }
+
+// Dos lados por cara. El dato es el vuelo equivalente en el borde
+// del vano, limitado al intervalo de contacto con una jamba o tabique.
+// Se consulta una sola vez por celda, no en cada cambio de cámara.
+export function medirJambas(cajas){
+ const indice=new Map()
+ const datos=new Uint8Array(cajas.length*2)
+ for(let i=0;i<cajas.length;i+=2){
+  const m=cajas[i].elements,h=m[5]
+  if(h<.59)continue
+  const w=hypot(m[0],m[2]),f=hypot(m[8],m[10])
+  if(min(w,f)<.061||min(w,f)>1.64||max(w,f)<.167||max(w,f)>8.5)continue
+  const lado={x:m[12],z:m[14],y:m[13],h:h*.5,w:w*.5,f:f*.5,c:m[0]/w,s:m[2]/w}
+  const k=clave(floor(m[12]/6),floor(m[14]/6),floor(m[13]/4))
+  let g=indice.get(k)
+  if(!g)indice.set(k,g=[])
+  g.push(lado)
+ }
+ for(let i=0;i<cajas.length;i+=2){
+  const m=cajas[i].elements,h=m[5]
+  if(h<.65||h>4.35)continue
+  const w=hypot(m[0],m[2]),f=hypot(m[8],m[10]),a=max(w,f)*.5,t=min(w,f)
+  if(t>.39||a<.262||a>3.981)continue
+  const nx=(w<f?m[0]:m[8])/t,nz=(w<f?m[2]:m[10])/t
+  const x=m[12],y=m[13],z=m[14]
+  const radio=a+2.25
+  for(let j=floor((x-radio)/6);j<=floor((x+radio)/6);j++)
+  for(let k=floor((z-radio)/6);k<=floor((z+radio)/6);k++)
+  for(let b=floor((y-3.75)/4);b<=floor((y+3.75)/4);b++){
+   const lista=indice.get(clave(j,k,b))
+   if(!lista)continue
+   for(const l of lista){
+    const dy=l.y-y
+    const comun=min(.5*h,dy+l.h)-max(-.5*h,dy-l.h)
+    if(comun<.67*h)continue
+    const alineacion=abs(l.c*nx+l.s*nz)
+    if(alineacion>.052&&alineacion<.9986)continue
+    const lado=alineacion>.5?l.f:l.w,prof=alineacion>.5?l.w:l.f
+    const dx=l.x-x,dz=l.z-z,u=dx*nz-dz*nx,v=dx*nx+dz*nz
+    const margen=abs(u)-lado-a
+    if(margen< -min(a*.375,.148)||margen>.305)continue
+    // El muro que separa dos ventanas puede proyectar en ambas caras.
+    for(let cara=0;cara<2;cara++){
+     const centro=(cara?-v:v)-t*.5
+     if(centro-prof>.128||centro+prof<.047)continue
+     const profundidad=min(1.76,centro+prof)
+     const efecto=profundidad*(comun/h)/(1.+max(0,margen)*6.4)
+     const j=i*2+2*cara+(u>0?1:0)
+     datos[j]=max(datos[j],round(255*Math.sqrt(efecto/1.76)))
+    }
+   }
+  }
+ }
+ return datos
+}
