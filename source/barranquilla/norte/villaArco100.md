@@ -1,0 +1,42 @@
+# Villa Santos · la cuadra del arco sobre la calle 100
+
+La [ficha Casa Villa Santos en Evendo](https://evendo.com/locations/colombia/barranquilla/villa-santos/landmark/casa-villa-santos) muestra una [vista de la calle](https://media.evendo.com/locations-resized/LandmarkImages/1440x800/8223da76-34c9-4af4-b061-338f958d699a.81293&pitch=0&thumbfov=100) con una fachada central de cuatro niveles, parte de la vecina de tres y las piezas menores al otro lado. Se consultó la foto principal abriéndola desde la ficha. El enlace suelto puede no responder. Se utilizó para dibujar los volúmenes y materiales con geometría del juego. No se descarga la toma para usarla como textura.
+
+Las plantas de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright), ODbL, siguen en sus coordenadas. Todas las vistas miran hacia el costado occidental de la calle 100, entre las carreras 49C y 49D. Las alturas del juego incluyen los bordes de cubierta. Los nombres describen lo que se distingue en la calle. No se pudieron leer placas individuales.
+
+| Vista y planta | Centro en el juego | Altura | Alcance |
+| --- | --- | --- | --- |
+| `villa-100-arco` · [751585035](https://www.openstreetmap.org/way/751585035) | −3625,1 / −1112,2 | 4 niveles, 14,01 m | Frente central. Tres hileras de vanos bajo un arco escalonado de tono arena. Balcones con paneles verdes, petos blancos y borde oscuro de cubierta. Jardín elevado, palmas y escalones a la derecha. |
+| `villa-100-reja` · [751585034](https://www.openstreetmap.org/way/751585034) | −3616 / −1129,6 | 3 niveles, 10,21 m | Frente parcial. Dos filas de ventanas horizontales con reja y vano estrecho. Balcón saliente de baranda oscura, portón blanco y franjas de baldosa roja entre bandas verdes. |
+| `villa-100-antepecho` · [751585033](https://www.openstreetmap.org/way/751585033) | −3631,9 / −1102,6 | 2 niveles, 7,69 m | Detalle parcial del volumen bajo a la izquierda del jardín. Antepecho, vano oscuro, columna ocre próxima al lindero y tramo de alero recto. |
+| `villa-100-vecina` · [751540760](https://www.openstreetmap.org/way/751540760) | −3635,9 / −1094,8 | 2 niveles, 7,69 m | Fragmento de la parte alta tras la palma. La continuidad de la losa y el límite entre las dos viviendas bajas son provisionales. |
+
+## Posición de la toma
+
+Se buscó el registro [Casa Villa Santos en el directorio de lugares](https://www.google.com/maps/search/?api=1&query=Casa%20Villa%20Santos&query_place_id=ChIJicclh0Et9I4RvVgYwPlhPEg). Con el mismo identificador se consultaron las distancias redondeadas desde siete puntos.
+
+| Latitud | Longitud | Distancia |
+| --- | --- | ---: |
+| 11,00945 | −74,83095 | 239 m |
+| 11,01045 | −74,83095 | 233 m |
+| 11,00845 | −74,83095 | 291 m |
+| 11,00945 | −74,82995 | 345 m |
+| 11,00945 | −74,83195 | 138 m |
+| 11,00845 | −74,83195 | 216 m |
+| 11,01045 | −74,83195 | 127 m |
+
+El punto estimado de la ficha es 11,0100665 / −74,8330472, cerca de x = −3611,66 y z = −1113,51. La pista de numeración distrital `CL 100 49C-69` se ubica en −3611,7 / −1106,9 frente a 751585035. El registro aporta la referencia espacial de la manzana. El nombre exacto del edificio del arco y su placa siguen pendientes. El conteo de tres plantas de 751585034 en `pisos_bajos` coincide con la vista. Los demás conteos se estiman del encuadre.
+
+Para comprobar el orden se ensayó una cámara a x = −3597,98, z = −1108,48 y altura de ojo de 73,2 m en la escala vertical del juego, rumbo −1,3344 desde −Z, inclinación descendente de 0,0665 y focal de 419,6 píxeles para una copia de 1000 × 556. El comienzo del edificio del arco ocupa x ≈ 240 en la proyección y 260 en la foto. Su arco queda centrado cerca de x = 380, frente a x ≈ 390. El borde del edificio vecino cae sobre x ≈ 685 y el inicio de la reja cerca de 625. Los dos cuerpos bajos se superponen entre sí y con los extremos del jardín. La perspectiva sirve para localizar la secuencia. La diferencia de decenas de píxeles en los extremos impide medir vanos con precisión.
+
+El [alojamiento anunciado en la calle 100 #49C-45](https://hotelesbarranquilla.co/habitacion-al-norte-de-barranquilla) corresponde al entorno de las dos piezas bajas. Las pistas `49C-41` y `49C-45` comparten coordenadas locales en −3630,6 / −1095,5. La galería de interiores no permite adjudicar una puerta ni identificar la distribución actual de esas dos piezas.
+
+## Límites y prueba
+
+La palma y el poste ocultan el extremo derecho del edificio del arco. Las plantas bajas de las dos construcciones menores tienen vegetación delante. Se aproximaron accesos, divisiones de vidrios, proporciones de gradas, predios posteriores y caras fuera del encuadre. No se copiaron marcas ni se atribuyó el muro de un inmueble a una empresa.
+
+Se inspeccionó en perspectiva el grupo de cuatro mallas. Con terreno y Three.js, las cuatro cámaras apuntan a la planta prevista y alcanzan su propia malla en el ensayo de rayos. En el orden de la tabla se obtuvieron 129/457 con el tendido, 69/182, 29/57 y 28/56 instancias en detalle intermedio y cercano, con matrices y colores finitos. Los centros y extremos de las cajas de las instancias próximas no alcanzaron otras huellas y quedaron al menos a 1,41 m del borde vial. Se conservaron los cuatro contornos de colisión. La prueba aislada no simula la vegetación que añade el resto de la escena.
+
+## Calzada y postes
+
+La toma `cuadra` deja el arco y la casa de la reja en el mismo plano. El poste a la derecha de la palma tiene tres bandas, una caja clara, cruceta y bucle de cable. La posición de los dos soportes laterales y la flecha de los cables son aproximadas. Se añadieron las juntas, el parche oscuro y las grietas superficiales que se ven en primer plano. La textura se recorta al ancho del tramo 46375 en la celda −15005 y usa una semilla fija. No se asigna profundidad a las grietas ni se presenta la foto como reporte de un daño actual.

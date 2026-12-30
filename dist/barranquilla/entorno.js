@@ -1,3 +1,4 @@
+import {calzada100} from './villaArco100.js'
 import {crearHorizonte} from './edificiosLejanos.js'
 import {bordeMarisol} from './villaMarisol.js'
 import {bordeIpanema} from './ipanema.js'
@@ -132,6 +133,7 @@ function pintar(g,red,x,z,l,detalle,lista){
   }
  }
  if(detalle){
+  if(l===256&&x===-3840&&z===-1280)calzada100(g)
   // Las rodadas suaves sí se pintan en la textura. Las líneas finas van en 3D.
   g.lineCap='butt';g.lineWidth=.46;g.strokeStyle='#17192719'
   for(const s of calles){

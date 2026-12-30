@@ -1,3 +1,4 @@
+import {calzada100} from '../../../dist/barranquilla/villaArco100.js'
 import {crearHorizonte} from '../../../dist/barranquilla/edificiosLejanos.js'
 import {puntoSantillana,nivelPatio} from '../../../dist/barranquilla/santillanaSuelo.js'
 import {evidencia} from '../../../dist/barranquilla/evidenciaNorte.js'
@@ -34,6 +35,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-pabellones-58':1,'riomar-toldo-58':1,'villa-100-arco':1,'villa-100-reja':1,'villa-100-antepecho':1,'villa-100-vecina':1,
  'riomar-oculo-57':1,'riomar-chaflan-85':1,'riomar-jardin-57':1,
  'villa-49c-losa':1,'villa-49c-cercha':1,'villa-49c-retranqueo':1,
  'riomar-marymount':1,
@@ -555,4 +557,19 @@ for(const [id,destino] of red.norte){
   const [X,Z]=bonavista.ocultar[i],r=new T.Vector3(X,cota(X,Z)+34,Z).project(cam)
   assert.ok(r.x>a&&r.x<b&&Math.abs(r.y)<.91&&r.z<1,'Bonavista '+i+' / '+r.x)
  }
+}
+
+{
+ const tramo=red.segmentos.find(s=>s.id===46375)
+ assert.ok(tramo&&tramo.nombre==='Calle 100'&&tramo.an>=6.66)
+ const pintar=()=>{
+  const trazo=[]
+  calzada100(new Proxy({},{get:(_,k)=>(...v)=>trazo.push([k,...v])}))
+  return trazo
+ }
+ const trazo=pintar()
+ assert.deepEqual(trazo,pintar())
+ assert.equal(trazo[0][0],'save')
+ assert.equal(trazo.at(-1)[0],'restore')
+ assert.ok(trazo.every(([, ...nums])=>nums.every(Number.isFinite)))
 }
