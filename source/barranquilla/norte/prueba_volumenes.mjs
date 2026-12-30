@@ -82,7 +82,7 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
    cajas.push({origen:[X,Z],x:X+x*Math.cos(A)+z*Math.sin(A),z:Z-x*Math.sin(A)+z*Math.cos(A),h:y+h/2,c})
   }
  },{get:(o,k)=>o[k]??(()=>{})}))
- for(const [j,[h,tono]] of pares.entries()){
+ for(const [j,[h,tono,plantas]] of pares.entries()){
   const [x,z]=q.ocultar[j]
   // En Casa Grande el machón continuo es excéntrico. Exigimos tanto
   // el centro real de la torre como la distancia del machón a ese eje.
@@ -90,7 +90,7 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
    ? Math.hypot(b.origen[0]-x,b.origen[1]-z)<.01&&Math.abs(Math.hypot(b.x-x,b.z-z)-Math.hypot(6.944,9.087))<.01
    : Math.hypot(b.x-x,b.z-z)<10.1
   assert.ok(cajas.some(b=>alineada(b)&&Math.abs(b.h-(q.desnivel?.[j]||0)-h)<.006&&b.c===tono),id+' · cuerpo '+j)
-  const m={...original,volumenesNorte:new Map([[3800,[h,tono]]])}
+  const m={...original,volumenesNorte:new Map([[3800,[h,tono,plantas]]])}
   const [cerca]=lotes(m,false,true),[lejos]=lotes(m,true,true)
   assert.equal(cerca.h,6)
   // Una pieza menor de 12 m se descarta en el horizonte estrecho de la prueba.
@@ -100,6 +100,7 @@ for(const [id,pares] of Object.entries(volumenesNorte)){
    continue
   }
   assert.equal(lejos.h,h);assert.equal(lejos.tonoNorte,tono)
+  assert.equal(lejos.pisosVisuales,plantas)
   assert.equal(lejos.tipo,Math.round(h/3.12)>=5?'torre':'casa',id);cantidad++
  }
 }

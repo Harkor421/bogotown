@@ -1,3 +1,4 @@
+import {acabadoLejano,volumenesLejanos} from './horizonte.js'
 import {bordeMarisol} from './villaMarisol.js'
 import {bordeIpanema} from './ipanema.js'
 import {campoReflejos,luzReflejos} from './reflejoLocal.js'
@@ -344,7 +345,7 @@ export function entorno(escena,red,calidad=1){
  escena.add(terminal,estaciones)
  hitos.push({h:terminal,id:'pista',x:2220,z:12060,r:0})
  const fachadas=crearFachadas(T),moviles=mobiliario(red),activos=new Map,cola=[]
- const cubo=new T.BoxGeometry(),pintura=new T.MeshLambertMaterial()
+ const cubo=new T.BoxGeometry(),pintura=acabadoLejano(new T.MeshLambertMaterial())
  const matriz=new T.Matrix4(),color=new T.Color()
  const siluetas=new Map,porCelda=new Map
  for(const [k,m] of red.manzanas){
@@ -357,7 +358,7 @@ export function entorno(escena,red,calidad=1){
   lote.push(...edificios)
  }
  for(const [id,edificios] of siluetas){
-  const inst=new T.InstancedMesh(cubo,pintura,edificios.length)
+  const inst=volumenesLejanos(T,cubo,pintura,edificios)
   edificios.forEach((b,i)=>{
    matriz.makeRotationY(b.a).scale(new T.Vector3(b.w*.88,b.h,b.d*.88)).setPosition(b.x,cota(b.baseX??b.x,b.baseZ??b.z)+(b.baseY||0)+(b.y||0)+b.h*.5,b.z)
    inst.setMatrixAt(i,matriz);inst.setColorAt(i,color.set(b.tonoNorte??[0xb4a697,0xc9bcb1,0xa4acb2,0xcead8e][b.semilla%4]))
@@ -443,6 +444,7 @@ export function entorno(escena,red,calidad=1){
   const ang=(h-6)*PI/12,di=min(1,max(0,sin(ang)*3+.55))
   noche=1-di
   const at=max(0,1-Math.abs(sin(ang)))**3*di
+  pintura.userData.anochecer.value=noche
   luzVidrios(di,at)
   mundo.material.uniforms.hora.value=h
   const ocaso=min(1,max(0,(h-15)/2.5))

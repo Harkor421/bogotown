@@ -1,3 +1,4 @@
+import {plantasVisibles,acabadoLejano,volumenesLejanos} from '../../../dist/barranquilla/horizonte.js'
 import assert from 'node:assert/strict'
 import * as T from '../../../dist/three.module.min.js'
 import {acabadoMarquesina,acabadoPiscina,acabadoLocal,relojPiscina,luzVidrios} from '../../../dist/barranquilla/vidrios.js'
@@ -136,3 +137,28 @@ for(const cerca of [false,true]){
  }
 }
 console.log('Cumbreras de dos y cuatro aguas a ambas distancias')
+
+const cuboLejano=new T.BoxGeometry(),matLejano=acabadoLejano(new T.MeshLambertMaterial())
+const bloques=[
+ {h:55.752,pisosVisuales:17,pisos:18,semilla:915617},
+ {h:6.24,pisos:2,semilla:218941},
+ {h:20.06,pisosVisuales:7,pisos:6,semilla:771639},
+ {h:16,pisos:18,semilla:13},
+ {h:17,tipo:'bodega'},{h:26,porteria:true}
+]
+const mallaLejana=volumenesLejanos(T,cuboLejano,matLejano,bloques)
+assert.equal(mallaLejana.geometry.attributes.position,cuboLejano.attributes.position)
+assert.equal(mallaLejana.geometry.index,cuboLejano.index)
+const atributo=mallaLejana.geometry.attributes.ritmoLejano
+assert.equal(atributo.isInstancedBufferAttribute,true)
+assert.equal(atributo.array.byteLength,bloques.length*2)
+assert.deepEqual(bloques.map((b,i)=>atributo.getX(i)),[17,0,7,5,0,0])
+assert.equal(plantasVisibles({h:12.48}),4)
+assert.notEqual(atributo.getY(0),atributo.getY(2))
+const fachadaLejana=inyectar(()=>matLejano)
+assert.ok(fachadaLejana.vertexShader.includes('attribute vec2 ritmoLejano;'))
+assert.ok(fachadaLejana.fragmentShader.includes('fwidth(bandaLejana.xy)'))
+assert.ok(fachadaLejana.fragmentShader.indexOf('outgoingLight=mix')<fachadaLejana.fragmentShader.indexOf('#include <fog_fragment>'))
+matLejano.userData.anochecer.value=.91
+assert.equal(fachadaLejana.uniforms.nocheLejana.value,.91)
+console.log('Torres distantes · paños por planta y variación nocturna')

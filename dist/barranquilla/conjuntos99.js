@@ -427,12 +427,49 @@ function accesoVizcaya(d){
  }
 }
 
+// Ventanas de la habitación y del estudio en la galería de TBR.
+// Se alterna la altura de los travesaños en cada hueco de la reja.
+// Una sola geometría cambia de ancho según la planta de cada vivienda.
+function celosiaAlameda(caja){
+ for(const s of [-1,1]){
+  caja(.495*s,0,0,.035,1.806,.088,marfil)
+  caja(0,.867*s,0,1.018,.068,.088,marfil)
+ }
+ for(let i=1;i<8;i++){
+  caja(i/8-.5,0,.004,i===4?.027:.013,1.687,.036,marfil)
+ }
+ for(let i=0;i<8;i++){
+  const a=i%2?.203:0
+  for(let y=-.614+a;y<.818;y+=.411)
+   caja((i+.5)/8-.5,y,.007,.121,.026,.034,marfil)
+ }
+}
+
+// Segundo ejemplo de patio cerrado. Las puertas de lamas son perpendiculares
+// al zócalo de piedra. La jardinera se apoya en la pared posterior.
+function patioPiedra(b){
+ const piedra=[0xb19677,0xd6c1a8,0xc4ad91,0xb6a088,0xc5b69b]
+ for(let i=0;i<12;i++){
+  const a=i%2?.38:.64
+  b(-1.44+a*1.45,.138+i*.19,.211,2.898*a,.184,.075,piedra[i%5])
+  b(.01+a*1.45,.138+i*.19,.211,2.898*(1-a),.184,.075,piedra[(2*i+1)%5])
+ }
+ b(.012,.202,.448,2.889,.397,.411,0x2e3233)
+ b(.012,.399,.452,2.916,.053,.431,0x51504b)
+ b(1.491,1.162,1.165,.107,2.32,1.821,marfil)
+ for(let i=0;i<21;i++)b(1.426,.165+i*.098,1.164,.046,.067,1.651,0xbcbeb8)
+ for(const z of [.29,1.163,2.038])b(1.411,1.166,z,.068,2.327,.083,marfil)
+}
+
 // El frente alto tiene tres paños con dos cambios de profundidad.
 // Medidas y límites de la extrapolación en norte/conjuntos99.md.
 function hilera(d,[x,z,a,w,f,id]){
  d.orientar(x,z,a)
  const b=caja(d),v=f*.5,vidrio=cristal[id%5],metal=0x464344,teca=0x794c33
  const muro=[0xf0e5d4,0xeee4cf,0xe5d7c6,0xe9dec9][id%4]
+ // La galería no identifica la hilera. Se alternan los dos patios como
+ // variación visual, sin fijar la casa de la foto en un lote determinado.
+ const piedra=id%5===1
  const fondo=-v+2.121,calle=v-.036,puerta=calle-4.871
  const escala=(w-.062)/6,origen=-3*escala
  const u=t=>origen+t*escala
@@ -450,17 +487,19 @@ function hilera(d,[x,z,a,w,f,id]){
   const ancho=(fin-ini)*escala,centro=u((ini+fin)/2),cara=fondo+l
   const medio=fondo+l/2,central=ini===1.83,der=fin===6
   b(centro,5.799,medio,ancho+.002,5.966,l,central?marfil:muro)
-  b(centro,8.865,medio,ancho+.023,.197,l+.332,0x654e42)
+  b(centro,8.865,medio,ancho+.023,.197,l+.332,0xa05840)
   for(let j=0;j<2;j++){
    const alto=der&&j?2.243:1.725,y=4.271+2.878*j-(alto-1.725)*.47
    const W=ancho*(central?.65:der?.804:.706)
    b(centro,y,cara+.041,W,alto,.088,vidrio)
    if(!d.detalle)continue
-   d.perfiles(centro,y,cara+.105,W-.051,alto,.052,3,false,central?metal:marfil)
+   if(!j)d.planta('alameda-reja',centro,y,cara+.131,0,W,celosiaAlameda)
+   else d.perfiles(centro,y,cara+.105,W-.051,alto,.052,3,false,marfil)
    b(centro,y-alto*.5,cara+.068,W+.113,.071,.192,0xd0c4b2)
   }
   if(d.detalle){
-   b(centro,8.722,cara+.077,ancho+.009,.099,.24,marfil)
+   b(centro,8.722,cara+.077,ancho+.009,.102,.241,marfil)
+   d.tejado(centro,8.934,cara-.227,ancho-.016,.167,.914,teja)
    b(centro,5.778,cara+.027,ancho,.067,.068,0xd3bfa3)
   }
  }
@@ -478,9 +517,17 @@ function hilera(d,[x,z,a,w,f,id]){
  // Patio de luz continuo en las medianeras. El remate delantero se
  // recorta para que los huecos de la sala miren a cielo abierto.
  b(0,1.132,-v+.095,w-.037,3.636,.14,muro)
- b(0,1.421,fondo-.043,w*.626,2.43,.073,vidrio)
- for(const y of [4.27,7.19])b(0,y,fondo-.018,w*.657,1.596,.073,vidrio)
+ // Dos ventanas de los dormitorios sobre el patio según la planta del
+ // segundo piso y el alero con teja visto desde la habitación de enfrente.
+ b(0,1.421,fondo-.043,w*.626,2.43,.073,piedra?0x679f94:vidrio)
+ for(const s of [-1,1]){
+  b(s*w*.231,4.271,fondo-.037,w*.286,1.728,.078,vidrio)
+  if(d.detalle)d.planta('alameda-reja',s*w*.231,4.271,fondo-.122,PI,w*.286,celosiaAlameda)
+ }
+ b(0,7.19,fondo-.018,w*.657,1.596,.073,vidrio)
  if(!d.detalle)return
+ b(0,8.714,fondo-.056,w-.069,.128,.257,marfil)
+ d.tejado(0,8.929,fondo+.183,w-.072,.169,.872,teja)
  d.perfiles(bx,6.745,bz+.879,bw-.068,.424,.045,5,false,metal)
  b(u(5.014),1.26,puerta+.842,.038,.478,.046,0xc8c0ad)
  b(u(4.54),2.661,puerta+1.757,.46,.045,.24,0xffedcc)
@@ -492,15 +539,19 @@ function hilera(d,[x,z,a,w,f,id]){
   b(lado,1.545,calle+.028,.163,.251,.062,0x504941)
   b(lado,1.555,calle+.068,.109,.119,.023,0xffe2b3)
  }
- // Perfilería, piso arcilla y parasoles como en el ejemplo de la casa 48.
- d.adoquin(0,-v+1.129,w-.194,1.997,0xc68e5c,.169)
- b(-w*.274,1.421,fondo-.537,.053,2.421,1.072,0x49656b)
- d.perfiles(0,1.421,fondo-.099,w*.62,2.429,.045,3,false,metal)
- b(-w*.274,1.421,fondo-1.049,.061,2.421,.068,metal)
- // Pérgola de cinco apoyos ligeros. Reutiliza perfiles en sentido del fondo.
- d.perfiles(.106*w,2.817,-v+1.112,w*.741,.095,1.976,5,false,marfil)
- d.tronco(.31*w,.401,-v+.584,.261,.209,.466,0x744a32)
- d.mata(.31*w,.578,-v+.586,1.686,id*.3,0x577133)
+ // Correderas a escuadra en los dos ejemplos fotografiados.
+ d.adoquin(0,-v+1.129,w-.194,1.997,piedra?0xd8cebc:0xc68e5c,.169)
+ b(-w*.274,1.421,fondo-.537,.053,2.421,1.072,piedra?0x639b90:0x49656b)
+ d.perfiles(0,1.421,fondo-.099,w*.62,2.429,.045,3,false,piedra?marfil:metal)
+ b(-w*.274,1.421,fondo-1.049,.061,2.421,.068,piedra?marfil:metal)
+ if(piedra){
+  d.planta('alameda-patio-piedra',0,.182,-v,0,escala,patioPiedra)
+  d.mata(-.429,.582,-v+.445,.388,1.81,0x446438)
+ }else{
+  d.perfiles(.106*w,2.817,-v+1.112,w*.741,.095,1.976,5,false,marfil)
+  d.tronco(.31*w,.401,-v+.584,.261,.209,.466,0x744a32)
+  d.mata(.31*w,.578,-v+.586,1.686,id*.3,0x577133)
+ }
  const sitio=u(5.595)
  if(id%3){
   d.tronco(sitio,.431,calle-.338,.241,.182,.657,0x915532)
@@ -539,7 +590,8 @@ export const conjuntos99=[
  },
  {
   id:'buena-alameda-casas',n:'Casas de Alameda Campestre',dir:'Carrera 64 #98-90 · Vía interna',
-  fuente:'https://es.slideshare.net/slideshow/alameda-campestre/1026283',alcance:'Tres plantas y dos garajes según folleto. Medidas de un frente y foto de un patio del conjunto. Acabados y reformas por casa estimados',
+  fuente:'https://colombia.slideprop.com/venta/casa/atlantico/barranquilla/id-3717552.php',
+  alcance:'Fotos de ventanas en dos casas y dos ejemplos de patio. Volumen según proyecto y deslinde. Posición y reformas por vivienda estimadas',
   x:-2547.1,z:-2129.2,a:2.294,elevacion:-.181,radio:205,
   ocultar:puntos(alameda),
   dibujar(d){for(const p of alameda)hilera(d,p);d.orientar()}

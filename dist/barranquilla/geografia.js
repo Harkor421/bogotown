@@ -165,7 +165,10 @@ export function lotes(m,lejos=false,silueta=false){
   const margen=Math.abs(x+235.9)+Math.abs(z-814.4)<1?.83:1
   const b={x,z,w:w*margen,d:l*margen,h,a,tipo:tipos[d.getUint8(k+10)],semilla:((x*10|0)*73856093^(z*10|0)*19349663)>>>0}
   if(m.contornos){
-   if(volumen)b.tonoNorte=volumen[1]
+   if(volumen){
+    b.tonoNorte=volumen[1]
+    if(volumen[2])b.pisosVisuales=volumen[2]
+   }
    b.osm=osm;b.ficha=volumen?{...ficha,color:volumen[1]}:osm===olimpica93?{...ficha,nombre:'Superalmacén Olímpica 93'}:ficha;b.pisos=volumen?Math.round(volumen[0]/3.12):osm===790712093?6:pisos
    if(perfil)b.retranqueos=plantasAltas(perfil,pisos,h)
    oficina(b)

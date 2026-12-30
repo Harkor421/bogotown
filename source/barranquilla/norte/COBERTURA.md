@@ -21,10 +21,10 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Villa Santos | 29 | 128 | 47 | 14 | 109 | 1 | 21 |
 | Riomar | 13 | 9 | 13 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 29 | 39 | 0 | 34 | 1 | 0 |
-| Buenavista | 5 | 104 | 6 | 0 | 20 | 61 | 0 |
-| Total | 65 | 270 | 105 | 14 | 163 | 68 | 21 |
+| Buenavista | 5 | 164 | 6 | 0 | 20 | 1 | 0 |
+| Total | 65 | 330 | 105 | 14 | 163 | 8 | 21 |
 
-440 huellas tienen alguna referencia visual del sitio o del conjunto, con 330 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 266 huellas con modelo.
+500 huellas tienen alguna referencia visual del sitio o del conjunto, con 337 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 206 huellas con modelo.
 
 654 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -37,7 +37,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | aqualina-plaza | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | buena-alameda-anexo | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| buena-alameda-casas | 0 | 0 | 0 | 0 | 0 | 60 | 0 |
+| buena-alameda-casas | 0 | 60 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda-entrada | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alkosto | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-balcones | 0 | 2 | 0 | 0 | 0 | 0 | 0 |

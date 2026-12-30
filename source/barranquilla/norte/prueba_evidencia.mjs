@@ -36,7 +36,11 @@ const entrada=evidencia({id:'osm_-1004_706183746',modelo:'buena-alameda-entrada'
 assert.ok(entrada.fotos.some(([,url])=>url.includes('caracoltv.brightspotcdn.com')))
 assert.equal(entrada.nivel,'frente')
 assert.ok(entrada.fotos.some(([,url])=>url.includes('www.elheraldo.co')))
-assert.equal(modelos['buena-alameda-casas'].nivel,'proyecto')
+const hilera=modelos['buena-alameda-casas']
+assert.equal(hilera.nivel,'conjunto')
+assert.ok(hilera.nota.includes('compartida'))
+assert.ok(hilera.fotos.some(([,url])=>url.endsWith('gr25932520250512095915.jpg')))
+assert.ok(hilera.fotos.some(([,url])=>url.includes('3717552.php')))
 for(const ficha of [entrada,modelos['buena-alameda-casas']])
  assert.ok(!ficha.fotos.some(([,url])=>url.endsWith('/9285013')))
 assert.equal(evidencia({id:'osm_-1004_682830839',modelo:'buena-bonavista-salon'}).nivel,'proyecto')
