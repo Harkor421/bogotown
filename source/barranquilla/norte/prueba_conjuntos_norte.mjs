@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-axis':2,'riomar-milan-87':1,'riomar-esquina-87':1,
  'riomar-andrea':1,'riomar-tejas-156':1,'riomar-tejas-164':1,'riomar-tejas-180':1,'riomar-tejas-26':1,'villa-salon-108':1,'villa-cubiertas-108':3,
  'villa-latitud':1,'villa-esquina-101c':1,'villa-yerli':2,'villa-101b-balcon':1,
  'villa-delfoz':1,'villa-balcones-108':1,'villa-baja-109':1,
@@ -983,4 +984,65 @@ for(const id of ['buena-vizcaya-esquina','buena-vizcaya-hilera']){
  assert.ok(corte.geometry.attributes.position.array.every(Number.isFinite))
  assert.ok(g.children.some(p=>p.name.startsWith('Parqueo · ')&&p.isInstancedMesh))
  console.log('Latitud · dos proyecciones, calle y portón libres, cuatro destinos y nueve cámaras')
+}
+
+// La oficina de la carrera 47 tiene una planta inscrita en otra. Los dos
+// registros corresponden al mismo sitio y se dibuja una sola fachada.
+{
+ const q=red.norte.get('villa-axis')
+ const piezas=grupos.get(q.id)
+ assert.deepEqual(piezas.map(p=>p.osm).sort(),[1001167149,751884083])
+ const ang=-.507,c=Math.cos(ang),s=Math.sin(ang)
+ const punto=(u,v)=>[-3946.7+c*u+s*v,-1082.9-s*u+c*v]
+ assert.equal(evidencia({id:'osm_-16005_1001167149',modelo:q.id}).nivel,'detalle')
+ assert.equal(evidencia({id:'osm_-16005_751884083',modelo:q.id}).nivel,'frente')
+ for(const u of [-3.748,.241]){
+  for(let v=10;v<21;v+=.438){
+   const [x,z]=punto(u,v)
+   assert.ok(q.pasoCubierto(x,z,.36)&&!red.sectores.bloqueo(x,z,.36,0,'pie'))
+  }
+  assert.ok(!q.pasoCubierto(...punto(u,9.12),.36))
+ }
+ assert.ok(red.solidosNorte(...punto(8.602,12.52),.3,0))
+ const t=q.perspectivas[0]
+ const [X,Y,Z]=t.ojo,[ox,oz]=punto(0,0)
+ const pan=t.rumbo+ang,inc=t.inclinacion,k=-.04027
+ const f=375/Math.tan(t.campo*Math.PI/360)
+ const hitos=[[-6.055,4.72,42,75],[8.2,4.72,658,312],[-6.055,0,42,612],[8.2,0,660,501],
+  [-2.87,3.35,327,303],[-2.87,0,328,563],[1.5,3.35,519,345],[1.5,0,524,532]]
+ for(const [x,h,u,v] of hitos){
+  const dx=x-((X-ox)*c-(Z-oz)*s),dz=8.971-((X-ox)*s+(Z-oz)*c),dy=h+.516-Y
+  const r=dx*Math.cos(pan)+dz*Math.sin(pan),d=dx*Math.sin(pan)-dz*Math.cos(pan)
+  const p=dy*Math.cos(inc)+d*Math.sin(inc),w=d*Math.cos(inc)-dy*Math.sin(inc)
+  const m=500+f*(r*Math.cos(k)+p*Math.sin(k))/w,n=375+f*(r*Math.sin(k)-p*Math.cos(k))/w
+  assert.ok(Math.abs(m-u)<14&&Math.abs(n-v)<14,'Axis · esquina o división fuera de encuadre')
+ }
+ console.log('Axis · dos plantas, un frente, acceso libre y ocho puntos de contraste')
+}
+
+// Los enlaces directos a las seis vistas deben funcionar aun cuando
+// exista una dirección de residencia para la portería de la urbanización.
+{
+ const p=red.norte.get('buena-la-castellana')
+ assert.equal(grupos.get(p.id).length,20)
+ assert.deepEqual(p.perspectivas.map(t=>t.vista),['entrada','porche','terraza','jardin','arcos','pergola'])
+ const m=red.norte.get('riomar-milan-87')
+ assert.equal(m.pisosJuego,4)
+ for(const q of [p,m,red.norte.get('riomar-esquina-87')]){
+  const g=new T.Group()
+  for(let i=Math.floor((q.x-112)/256);i<=Math.floor((q.x+112)/256);i++)
+   for(let j=Math.floor((q.z-112)/256);j<=Math.floor((q.z+112)/256);j++){
+    const t=tallerUrbano(i,j,true)
+    q.dibujar(t);g.add(t.terminar())
+   }
+  g.updateMatrixWorld()
+  for(const t of q.perspectivas){
+   const [x,y,z]=t.ojo,l=t.inclinacion
+   const ojo=new T.Vector3(x,cota(...t.origen)+y,z)
+   const dir=new T.Vector3(Math.sin(t.rumbo)*Math.cos(l),-Math.sin(l),-Math.cos(t.rumbo)*Math.cos(l))
+   const hit=new T.Raycaster(ojo,dir,.06,102).intersectObject(g,true)[0]
+   assert.ok(hit&&hit.distance>.65,q.id+' · '+t.vista)
+  }
+ }
+ console.log('La Castellana, Milán y esquina de la 87 · trece vistas con geometría')
 }

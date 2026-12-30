@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 393 | 436 | 377 |
-| Riomar | 358 | 66 | 292 | 151 |
+| Villa Santos | 829 | 395 | 434 | 376 |
+| Riomar | 358 | 68 | 290 | 149 |
 | Altos De Riomar | 612 | 134 | 478 | 234 |
 | Buenavista | 204 | 198 | 6 | 0 |
-| Total | 2003 | 791 | 1212 | 762 |
+| Total | 2003 | 795 | 1208 | 759 |
 
-313 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+312 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 41 | 137 | 92 | 2 | 14 | 87 | 1 | 19 |
-| Riomar | 15 | 14 | 32 | 0 | 0 | 0 | 5 | 0 |
+| Villa Santos | 42 | 137 | 93 | 2 | 14 | 87 | 1 | 19 |
+| Riomar | 15 | 14 | 34 | 0 | 0 | 0 | 5 | 0 |
 | Altos De Riomar | 18 | 32 | 43 | 6 | 0 | 34 | 1 | 0 |
 | Buenavista | 5 | 184 | 8 | 0 | 0 | 0 | 1 | 0 |
-| Total | 79 | 367 | 175 | 8 | 14 | 121 | 8 | 19 |
+| Total | 80 | 367 | 178 | 8 | 14 | 121 | 8 | 19 |
 
-629 huellas tienen alguna referencia visual del sitio o del conjunto, con 435 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
+633 huellas tienen alguna referencia visual del sitio o del conjunto, con 444 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 162 huellas con modelo.
 
-[Revisar 1924 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1923 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-741 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+745 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -120,6 +120,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-epoca | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-espiritu-santo | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-esquina-59b-85 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-esquina-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-forest-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-franja-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gaia-58 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -139,6 +140,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-med-94 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-meridiem | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-merkakosta | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-milan-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-monticello | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-montpellier | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-monza | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -227,6 +229,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-altos | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-antilia | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-apartaestudios | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-axis | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-bahamas | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-baja-109 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-balcones-108 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

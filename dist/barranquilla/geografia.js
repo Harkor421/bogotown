@@ -111,7 +111,7 @@ function despejar(b,calles){
 }
 // Sustituciones por plantas municipales. Incluye las seis piezas de la Aduana.
 // Niveles documentados en norte/villaResidencias.md y rioResidencias.md.
-const pisosCorregidos=new Map([[624212971,2],[703270632,7],[703270634,7],[751625243,2],[674643101,17],[1342572763,4],[1002707833,5],[676318915,16],[677170753,7]])
+const pisosCorregidos=new Map([[1001167149,1],[751884083,1],[516502251,4],[682514536,3],[624212971,2],[703270632,7],[703270634,7],[751625243,2],[674643101,17],[1342572763,4],[1002707833,5],[676318915,16],[677170753,7]])
 const sustituidos=new Set([706814153,1002762012,676847544,
  111665901,111665904,681681888,681681889,709853580,782270178,782270179,782270180])
 // Al caminar desde una entrada, elegir la cara que mira a esa calle.
