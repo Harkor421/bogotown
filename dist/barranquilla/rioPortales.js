@@ -272,7 +272,9 @@ function plaza94(d){
 export const rioPortales=[
  {id:'riomar-portarossa',pisosJuego:9,n:'Edificio Portarossa',dir:'Carrera 57 #94-73 · Altos de Riomar',
   x:-2390.658,z:-1692.654,a:-2.803304,elevacion:-.28,radio:129,
-  ocultar:[[-2398.1,-1671.5]],dibujar:portarossa,alcance:'Frente de ladrillo, balcones y gradas según fotos. Vestíbulo y piscina según el proyecto',
+  ocultar:[[-2398.1,-1671.5]],dibujar:portarossa,
+  perspectivas:[{vista:'vecinos',nombre:'Maya y los miradores del 94-93',origen:[-2398.1,-1671.5],ojo:[-2388.476,1.462,-1698.856],rumbo:-2.803304,inclinacion:-.478,campo:68}],
+  alcance:'Frente de ladrillo, balcones y gradas según fotos. Vestíbulo y piscina según el proyecto',
   edificio:{x:-2398.1,z:-1671.5,h:28.08,ancho:12.27,encuadre:.522,nombre:'Edificio Portarossa'},
   fuente:'https://www.construiza.com/gal_porta/index.html'},
  {id:'riomar-plaza-94',pisosJuego:4,n:'Edificio Plaza 94',dir:'Carrera 58 #94-150 · Altos de Riomar',

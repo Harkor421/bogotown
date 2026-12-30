@@ -37,6 +37,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'riomar-maya':1,'riomar-vecino-paris':1,'riomar-64c-89':3,'riomar-64c-131':4,'riomar-64c-167':5,'villa-casas-frente-fenix':4,'villa-casas-curva-51':2,
  'riomar-encanto-piscina':3,
  'riomar-castello':1,'riomar-cubierta-155':1,'riomar-ala-118':1,'riomar-planta-185':1,'riomar-grove-iii':1,'riomar-retiro-72':1,'riomar-olarte':1,
  'riomar-grove-ii':1,
