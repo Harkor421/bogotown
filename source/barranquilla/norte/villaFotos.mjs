@@ -121,3 +121,23 @@ for(const v of villaFotos){
 }
 assert.ok(total<5900)
 console.log('Instancias cercanas',total)
+
+// Alameda 100-46. El contorno anterior atravesaba el vaso del patio.
+// Revisar ambos lados largos y las cabeceras con el radio de un peatón.
+{
+ const q=red.norte.get('villa-alameda-100')
+ const [X,Z]=q.perspectivas[0].origen,a=-.539162,C=Math.cos(a),S=Math.sin(a)
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['piscina','terraza','calle-100','torre-100'])
+ for(let j=0;j<100;j++){
+  const t=j/99
+  for(const s of [-1,1])for(const [u,v] of [[2.205+9.004*s,4.198*(t-.5)],[2.205+18.008*(t-.5),2.099*s]]){
+   const x=X+u*C+v*S,z=Z-u*S+v*C
+   assert.ok(!enPunto(x,z,.51).includes(751877389),'Agua dentro de la torre de la calle 100')
+  }
+ }
+ for(const {ojo:[x,h,z],vista} of q.perspectivas){
+  assert.ok(!red.solidosNorte(x,z,.22,h),'Alameda · rejas en '+vista)
+  if(h<5)assert.deepEqual(enPunto(x,z,.22),[],vista)
+ }
+ console.log('Alameda · 400 puntos junto al agua y cuatro cámaras')
+}

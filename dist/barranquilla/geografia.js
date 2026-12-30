@@ -174,7 +174,11 @@ export function lotes(m,lejos=false,silueta=false){
    oficina(b)
    if(!silueta){
     b.materiales=m.materiales?.osm.get(osm)
-    b.huella=plantaBarrioAbajo(osm,contorno(m,inicio))
+    // Alameda 100-46. Se conserva el entrante posterior y se libera la
+    // piscina y el paso junto a la calle 100. Ver norte/villaFotos.md.
+    b.huella=osm===751877389
+     ?new Float32Array([-3693.7,-976.7,-3707,-951.2,-3712.2,-953.9,-3715.66,-946.63,-3697.32,-937.06,-3680.1,-970.07])
+     :plantaBarrioAbajo(osm,contorno(m,inicio))
     const planta=local&&huellaLocal(osm)
     if(planta){b.parcela=b.huella;b.huella=planta}
     const numerada=m.numeros?.get(osm)

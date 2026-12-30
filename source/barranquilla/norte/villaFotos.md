@@ -34,6 +34,43 @@ Las tres franjas de colisión de la tapia superaron una comprobación aislada en
 
 **Alameda 100-46, carrera 47 #100-14.** Se contrastaron el [proyecto de Impulso Urbano](https://www.impulsourbano.com/alameda/), la [escalera de entrada](https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg) y la [terraza con dos jacuzzis](https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_15.jpg). La entrada tiene dintel recto, ventanales, pasamanos, dos pilares de ladrillo y rótulo sobre el muro derecho. Los balcones alternan marcos y barandas de vidrio. Se conservaron los niveles de la cartografía del juego. En el oeste, catastro registra una planta adicional, que puede corresponder al remate. En el este el cruce no arrojó una altura independiente.
 
+### Alameda 100-46, esquina de la calle 100
+
+La [vista aérea de Impulso Urbano](https://www.impulsourbano.com/alameda/img/fachada_alamedas.jpg) muestra la torre oriental detrás de la piscina. La [foto de Pintuco y Área Esquadra, página 3](https://www.pintuco.com.co/wp-content/uploads/2019/07/contratista-area-esquadra.pdf#page=3), tomada durante las obras al otro lado de la calle 100, permite distinguir el flanco largo con la banda clara de la escalera, dos cuerpos de balcones a sus lados, las ventanas de esquina y un tercer balcón más estrecho en el extremo lejano. Hacia la piscina aparece otra hilera de balcones anchos, un lienzo de ladrillo, las molduras de los pisos superiores y una pérgola en la cubierta. Se mantiene la altura previa de 50,90 m hasta la cornisa y se modelan quince pisos de apartamentos sobre la base de servicios. La foto no permite precisar las cotas ni la parte de atrás.
+
+- [Vista diurna de la piscina](https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_04.jpg). Se distinguen el salón acristalado a pie de torre, la pared de piedra del extremo, dos escaleras metálicas, el borde blanco, las franjas de madera, las palmas y las tumbonas.
+- [Vista nocturna hacia la calle 100](https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_05.jpg). Se ve el vaso pequeño tras el cerramiento de vidrio y el murete de ladrillo con reja blanca. Se conserva la posición relativa de esos elementos. El acabado del agua se genera localmente.
+- La [foto de la cancha](https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_14.jpg) muestra una casa de tejado inclinado detrás del cerramiento. No se distingue con seguridad cuál de las cuatro plantas próximas a la carrera 48 corresponde a esa casa. La cancha y esa cubierta quedan pendientes.
+
+#### Corrección de la planta oriental
+
+El contorno anterior de [751877389](https://www.openstreetmap.org/way/751877389) atravesaba la [piscina 1002707839](https://www.openstreetmap.org/way/1002707839). Las fotos y el vaso permiten separar la torre del patio. La planta estimada conserva el retranqueo de la izquierda y retrocede unos 6 m en el lado hacia el agua. Se separa también de la calzada para dar cabida a los voladizos de la calle 100. Estos son los vértices en metros del juego, en orden de recorrido.
+
+| X | Z |
+| ---: | ---: |
+| −3693,70 | −976,70 |
+| −3707,00 | −951,20 |
+| −3712,20 | −953,90 |
+| −3715,66 | −946,63 |
+| −3697,32 | −937,06 |
+| −3680,10 | −970,07 |
+
+La geometría usa el centro de la piscina (−3713,75, −939,00) y su eje largo a −0,53916 radianes. El vaso grande mide aproximadamente 13,6 × 4,2 m según el mapa. La superficie de agua queda a cota 74,026 m. El lado corto de la torre se gira a −0,48076 radianes según el eje de la medianera. La anchura de las zonas de paso, el vaso pequeño, las alturas y los acabados son estimados. Las cinco bandas de colisión rodean el patio en el perímetro de la reja y del recinto lateral.
+
+#### Cámaras y prueba aislada
+
+El destino `villa-alameda-100` mantiene la llegada original frente al letrero y añade cuatro perspectivas.
+
+| Vista | Encuadre | Primer impacto con el modelo |
+| --- | --- | ---: |
+| `piscina` | Desde las tumbonas hacia el salón | 16,49 m |
+| `terraza` | Hacia el vaso pequeño y la calle 100 | 14,37 m |
+| `calle-100` | Esquina con balcones | 33,12 m |
+| `torre-100` | Vista elevada de ambos costados | 99,12 m |
+
+Se comprobó en Three.js la sección de instancias y rótulos de `villaFotos.mjs` en sus dos niveles de detalle, con el terreno del juego y un lienzo simulado. El conjunto pasó de 420 y 1170 instancias a 320 y 808 al reutilizar la geometría de cada planta de la torre oriental. Los cuatro ojos quedan fuera del contorno propuesto. Al muestrear los bordes, 400 puntos del vaso quedaron fuera de la torre, y los 2000 puntos sobre los cinco cierres no entraron en las plantas ni en las calzadas. La distancia mínima entre la pared de la torre y la calzada fue de 1,75 m antes de los balcones. Los 612 rayos verticales lanzados sobre los dos vasos alcanzaron primero el plano de agua. Esta prueba no evalúa los reflejos en el navegador ni las colisiones con peatones o vehículos.
+
+
 **La Ría, carrera 47 #102-170.** La [foto desde la acera](https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg) muestra escalinata ancha, tres rótulos, jardineras, cubierta blanca con dos pares de apoyos metálicos y balcones entre cuerpos de ladrillo claro. Se reprodujo este frente en ambas torres. La segunda entrada es una inferencia a partir de la repetición de la planta. OSM registra 16 niveles y catastro 17 para la construcción 41122, compartida. Hay unidades hasta la planta 16.
 
 La [vista lateral](https://media.evendo.com/locations-resized/RestaurantImages/1440x800/8084ba13-f9df-46be-bbd0-45c08cfda575.077053&pitch=0&thumbfov=100) de la [galería de Italos Grill](https://evendo.com/locations/colombia/barranquilla/villa-santos/restaurant/italos-grill) permite distinguir el zócalo oscuro con tres líneas metálicas, las ventanas del vestíbulo y dos escaleras separadas por un descanso. En primer plano se ven una baranda, un rebaje entre bordillos, un árbol y un poste. Las dos columnas del lado izquierdo, el alero blanco y parte de las letras del muro coinciden con el portal de la foto anterior. La dirección de las dos fichas es la carrera 47 #102-170. Los resultados de directorio de [Italos Grill](https://www.google.com/maps/search/?api=1&query=Italos%20Grill&query_place_id=ChIJIVYbXVAs9I4RYvSjJOfHIFw) y [Condominio La Ría](https://www.google.com/maps/search/?api=1&query=Condominio%20La%20R%C3%ADa&query_place_id=ChIJVSwSX1As9I4R-KRJ38HMCbE) arrojan iguales distancias redondeadas desde siete posiciones. El punto común cae cerca de 11,01055 / −74,83739 en el predio. No se ubicó un negocio en el primer piso.

@@ -4,11 +4,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 406 | 423 | 368 |
+| Villa Santos | 829 | 407 | 422 | 367 |
 | Riomar | 358 | 100 | 258 | 121 |
 | Altos De Riomar | 612 | 135 | 477 | 233 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 845 | 1158 | 722 |
+| Total | 2003 | 846 | 1157 | 721 |
 
 304 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 45 | 137 | 116 | 2 | 14 | 72 | 1 | 19 |
+| Villa Santos | 45 | 136 | 118 | 2 | 14 | 72 | 1 | 19 |
 | Riomar | 17 | 13 | 63 | 0 | 0 | 0 | 5 | 2 |
 | Altos De Riomar | 18 | 32 | 43 | 6 | 0 | 34 | 1 | 1 |
 | Buenavista | 6 | 183 | 10 | 0 | 0 | 0 | 0 | 5 |
-| Total | 86 | 365 | 232 | 8 | 14 | 106 | 7 | 27 |
+| Total | 86 | 364 | 234 | 8 | 14 | 106 | 7 | 27 |
 
-691 huellas tienen alguna referencia visual del sitio o del conjunto, con 492 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 154 huellas con modelo.
+692 huellas tienen alguna referencia visual del sitio o del conjunto, con 496 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 154 huellas con modelo.
 
 [Revisar 1917 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-800 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+803 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -261,7 +261,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-96a-palmas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-98b-bloques | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-99-107 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| villa-alameda-100 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-alameda-100 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-alameda-towers | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-alcatraces | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
 | villa-alpha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -320,6 +320,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-mauray-ladrillo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-maxxis | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-melilla | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-monte-cassino | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-montearagon | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-mykonos | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-obra-49d | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -374,7 +375,6 @@ Las siguientes piezas admiten una revisión más precisa. Los nombres provisiona
 | [osm_-14004_751570671](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751570671) | Villa Santos | Plaza 99 | [Consultar](https://valortotal.com.co/edificio/barranquilla/carrera-48-99-17) | Siete pisos según la ficha. Punto dentro de la planta. Faltan imágenes de la entrada y los costados. |
 | [osm_-16005_1144259967](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-16005_1144259967) | Villa Santos | Pravia 102 | [Consultar](https://mapcarta.com/es/W1144259967) | La planta de OpenStreetMap confirma el nombre. El censo de 2021 la ubica en la carrera 49C #101-166. Falta ubicar el ingreso en foto. |
 | [osm_-14004_674278662](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_674278662) | Villa Santos | Atenas | [Consultar](https://valortotal.com.co/edificio/barranquilla/carrera-48-99-51) | Seis pisos. La planta en H y la dirección del anuncio apoyan la atribución. Confirmar rótulo y exterior. |
-| [osm_-14005_751625231](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14005_751625231) | Villa Santos | Monte Cassino | [Consultar](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2020/12/notiaviso_res_17137_edificio_montecasino.pdf#page=2) | El identificador del mapa coincide con Monte Cassino. La resolución de Planeación usa Montecasino y esta placa. Queda por comprobar el frente. |
 | [osm_-14004_751630058](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630058) | Villa Santos | Loorissa · probable | [Consultar](https://www.barranquilla.gov.co/wp-content/uploads/dlm_uploads/2024/11/res-0204-2009.pdf#page=2) | Los cinco pisos son compatibles con la dirección. El punto de lugar está junto a la construcción vecina. Pendiente verificar la portería. |
 | [osm_-14004_751625242](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751625242) | Villa Santos | Torre de Gala | [Consultar](https://mapcarta.com/W751625242) | Nombre y planta según el identificador de OpenStreetMap. Falta la placa y una vista del acceso. |
 | [osm_-14004_751630094](../../../dist/barranquilla/fachadas.html?filtro=revision#osm_-14004_751630094) | Villa Santos | Tajamares | [Consultar](https://www.mineducacion.gov.co/1759/articles-397373_pdf.pdf#page=4) | Cuatro niveles en la planta y dirección registrada. Falta fotografía exterior. |
