@@ -75,6 +75,25 @@ for(const [id,ids] of patios){
   assert.equal(frente.object,laminas[0],id+' · hay un obstáculo delante del agua')
   assert.ok(red.sectores.bloqueo(frente.point.x,frente.point.z,.21,0,'pie'),id+' · vaso sin colisión')
   const abajo=new T.Vector3(0,-1,0)
+  if(id==='buena-alameda-piscina'){
+   const anexo=red.norte.get('buena-alameda-anexo')
+   const p=anexo.solidos[0]
+   assert.equal(p.length,8)
+   // Los dos vasos comparten la lámina, con el contorno infantil estimado.
+   // Se comprueban las esquinas y el centro sin confundirlos con datos OSM.
+   const nivel=cota(q.solidos[0][0],q.solidos[0][1])
+   const cx=(p[0]+p[4])/2,cz=(p[1]+p[5])/2
+   for(let j=0;j<=8;j+=2){
+    const X=j===8?cx:.997*p[j]+.003*cx
+    const Z=j===8?cz:.997*p[j+1]+.003*cz
+    assert.ok(!ocupa(q.solidos[0],X,Z,.015))
+    assert.ok(red.solidosNorte(X,Z,.018,0),'Piscina infantil sin colisión')
+    const hit=new T.Raycaster(new T.Vector3(X,nivel+4,Z),abajo,.1,5).intersectObjects(laminas,false)[0]
+    assert.ok(hit&&Math.abs(hit.point.y-frente.point.y)<.005,'Desnivel en el vaso infantil')
+   }
+   assert.ok(!red.solidosNorte(anexo.x,anexo.z,.71,0))
+   console.log('Lámina y colisión del vaso infantil de Alameda Campestre')
+  }
   for(const [j,osm] of ids.entries()){
    const p=q.solidos[j],original=suelos.get(osm)
    assert.ok(original,'No aparece la piscina '+osm)

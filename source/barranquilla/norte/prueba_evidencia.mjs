@@ -25,7 +25,7 @@ for(const [modelo,r] of Object.entries(modelos)){
  assert.equal(r.fotos.length===0,r.nivel==='planta')
  for(const [t,url] of r.fotos)assert.ok(t&&url.startsWith('https://')&&!/[\\\r\n]/.test(url))
 }
-for(const [id,filtro,real] of [['riomar-lunique','proyecto',false],['villa-santoral','sector',false],['villa-marisol','conjunto',true],['villa-soho-102','frente',true]]){
+for(const [id,filtro,real] of [['riomar-lunique','proyecto',false],['villa-santoral','sector',false],['villa-hilera-49c','indirecta',false],['buena-alameda-anexo','frente',true],['villa-marisol','conjunto',true],['villa-soho-102','frente',true]]){
  const q={ref:modelos[id]}
  assert.ok(admite(q,filtro))
  assert.equal(admite(q,'fotos'),real)

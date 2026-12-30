@@ -32,6 +32,7 @@ import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
 const destinos={
+ 'villa-hilera-49c':14,'buena-alameda-anexo':1,
  'villa-sunset-100':2,
  'riomar-autoservicio-64':0,'riomar-merkakosta':1,
  'riomar-trinitaria-64':1,'riomar-ladrillo-64':1,'villa-piamonti':1,'riomar-patio-64b':2,'riomar-casa-64b-44':1,
@@ -285,6 +286,7 @@ comprobarRecinto('riomar-cayenas-96',18)
 comprobarRecinto('riomar-villa-margarita',2)
 comprobarRecinto('ipanema',2)
 comprobarRecinto('riomar-patio-64b',2)
+comprobarRecinto('villa-hilera-49c',14)
 for(const [i,r,a,b] of [[96958,-642094108,14534,14535],[96953,-642094092,14533,14534],[97410,-4816608,75536,75537]]){
  assert.equal(red.segmentos[i].recinto,r)
  for(const k of [a,b])assert.ok(paraAuto(red.segmentos[k]),'El acceso bloqueó la calle '+k)
@@ -333,9 +335,9 @@ for(const [i,r,a,b] of [[96958,-642094108,14534,14535],[96953,-642094092,14533,1
  for(const [x,z] of sunset.ocultar)assert.ok(red.solidosNorte(x,z,.15,0))
  for(const nombre of ['villa-piamonti','villa-maxxis']){
   const {x,z}=red.norte.get(nombre)
- const via=red.cerca(x,z,1,4)
- assert.equal(via?.s.nombre,'Carrera 48')
- assert.ok(!red.solidosNorte(x,z,.71,0))
- assert.ok(!red.solidosNorte(via.x,via.z,via.s.an/2,0))
+  const via=red.cerca(x,z,1,4)
+  assert.equal(via?.s.nombre,'Carrera 48')
+  assert.ok(!red.solidosNorte(x,z,.71,0))
+  assert.ok(!red.solidosNorte(via.x,via.z,via.s.an/2,0))
  }
 }

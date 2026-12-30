@@ -58,9 +58,9 @@ function refraccion(g,b,f){
  g.restore()
 }
 function textura(g,W,H,s,formas){
- const [,,,ancho,fondo,z0]=s,b=ancho/2,f=fondo/2+Math.abs(z0)
+ const [,,,ancho,fondo,z0,dx=0]=s,b=ancho/2+Math.abs(dx),f=fondo/2+Math.abs(z0)
  g.save()
- g.scale(W/ancho,H/fondo);g.translate(b,fondo*.5-z0)
+ g.scale(W/ancho,H/fondo);g.translate(ancho*.5-dx,fondo*.5-z0)
  let semilla=307
  function azar(){semilla=Math.imul(semilla,1664525)+1013904223|0;return (semilla>>>0)/4294967296}
  // Baldosas de piedra y grano fino a lo largo de las juntas.
@@ -74,6 +74,11 @@ function textura(g,W,H,s,formas){
   g.fillStyle=i%2?'rgba(78,63,51,.13)':'rgba(244,235,220,.3)'
   g.fillRect(b*(2*azar()-1),f*(2*azar()-1),.012+.023*azar(),.014)
  }
+ if(s===ejeAlameda){
+  g.fillStyle='#b8ad97'
+  for(let i=-8.983;i<15;i+=2.67)g.fillRect(i,-f,.103,2*f)
+  for(let k=-6.963;k<7;k+=2.574)g.fillRect(-b,k,2*b,.105)
+ }
  for(const [j,p] of formas.entries()){
   g.save()
   trazado(g,p);g.clip()
@@ -81,6 +86,10 @@ function textura(g,W,H,s,formas){
   col.addColorStop(0,'#50b1b9');col.addColorStop(.35,'#278898')
   col.addColorStop(.74,j?'#74c9c9':'#349aaf');col.addColorStop(1,'#5cc5c7')
   g.fillStyle=col;g.fillRect(-b,-f,b*2,f*2)
+  if(s===ejeAlameda&&!j){
+   g.fillStyle='#244584'
+   g.fillRect(-9.02,2.261,18.112,3.923)
+  }
   cuadricula(g,b,f,.143,'rgba(202,230,217,.18)')
   refraccion(g,b,f)
   for(let i=0;i<1250;i++){
@@ -176,11 +185,12 @@ function banca(d,x,z,h){
  if(d.detalle)for(let j=-2;j<=2;j++)b(0,.535,.119*j,1.726,.045,.106,0xab7547)
 }
 function conjunto(d,s,ids,h,extra){
- const [x,z,a,w,l,v]=s,formas=ids.map(id=>planta(s,id))
+ const [x,z,a,w,l,v,u=0]=s,formas=ids.map(id=>planta(s,id))
+ if(s===ejeAlameda)formas.push(infantil)
  d.orientar(x,z,a)
- d.caja(0,h-.438,v,w,.863,l,0,piedra)
- d.caja(0,h-.063,v,w+.051,.106,l+.047,0,marfil)
- if(d.detalle)d.losa(0,h,v,w,l,(g,W,H)=>textura(g,W,H,s,formas),true)
+ d.caja(u,h-.438,v,w,.863,l,0,piedra)
+ d.caja(u,h-.063,v,w+.051,.106,l+.047,0,marfil)
+ if(d.detalle)d.losa(u,h,v,w,l,(g,W,H)=>textura(g,W,H,s,formas),true)
  for(const [j,p] of formas.entries()){
   if(!d.detalle)superficie(d,p,j?0x55b6b9:0x2f8a9c,h)
   borde(d,p,h)
@@ -206,19 +216,74 @@ function castellana(d,h,[p]){
  baranda(d,5.531,-3.89,5.531,.957,h)
  maceta(d,4.981,-3.266,h)
 }
+// La planta cartográfica solo registra el vaso grande. El vaso de niños
+// de la fotografía se mantiene aparte del inventario de polígonos OSM.
+// +x hacia el anexo y +z hacia la terraza con las sombrillas.
+const ejeAlameda=[-2505.95,-2208.3,.74579633,24.12,14.25,-.475,2.5]
+const infantil=[[9.172,-4.703],[9.172,3.177],[13.252,3.177],[13.252,-4.703]]
+export const patioAlameda={
+ eje:ejeAlameda.slice(0,3),infantil:Float32Array.from(infantil.flatMap(p=>punto(ejeAlameda,...p))),
+ foto:'https://image.wasi.co/eyJidWNrZXQiOiJzdGF0aWN3Iiwia2V5IjoiaW5tdWVibGVzL2dyMTE1NTk2MTUyMDI2MDgwNjAzMTU1NC5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjEyMDAsIndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZX0sInRvRm9ybWF0Ijoid2VicCJ9fQ%3D%3D'
+}
+function cercaBlanca(d,x,z,X,Z,h){
+ const l=hypot(X-x,Z-z),a=atan2(z-Z,X-x),n=ceil(l/2.812)
+ for(const y of [.113,1.174])d.caja((x+X)/2,h+y,(z+Z)/2,l,.071,.073,a,0xefeeea)
+ for(let j=0;j<=n;j++){
+  const u=x+(X-x)*j/n,v=z+(Z-z)*j/n
+  d.caja(u,h+.574,v,.106,1.376,.106,a,0xf8f6ed)
+  if(j===n||!d.detalle)continue
+  const U=u+(X-x)/(2*n),V=v+(Z-z)/(2*n)
+  if(d.verja)d.verja(U,h+.647,V,l/n-.115,1.038,.036,a,0xf8f6ed)
+  else if(z===Z)d.perfiles(U,h+.647,V,l/n-.115,1.038,.036,22,false,0xf8f6ed)
+  else for(let k=1;k<20;k++)d.caja(u,h+.647,v+k*(Z-z)/(20*n),.033,1.038,.033,0,0xf8f6ed)
+ }
+}
+function sombrilla(d,x,z,h){
+ // Dos parasoles recogidos, con mesa blanca y pie cuadrado oscuro.
+ d.caja(x,h+.049,z,.541,.098,.541,0,0x3a3936)
+ d.tronco(x,h+1.37,z,.035,.035,2.707,0x4d4841)
+ d.caja(x,h+.767,z,1.048,.047,.792,0,0xe9e9df)
+ for(const a of [-1,1])for(const b of [-1,1])
+  d.caja(x+.467*a,h+.379,z+.334*b,.045,.775,.041,0,metal)
+ d.tronco(x,h+1.964,z,.205,.087,1.564,0xb52032)
+ if(d.detalle)for(let j=0;j<8;j++){
+  const a=j*PI/4,u=cos(a),v=sin(a)
+  d.viga(x+.083*u,h+2.677,z+.083*v,x+.216*u,h+1.193+.11*sin(3*j),z+.216*v,.063,j%2?0x93132a:0xc8323e)
+ }
+ d.tronco(x,h+2.749,z,.146,.035,.273,0xa21b25)
+}
 function alameda(d,h,[p]){
  escalera(d,p,0,h)
  escalera(d,p,2,h)
- baranda(d,-8.891,-6.469,8.97,-6.469,h)
- baranda(d,8.973,-6.469,8.973,6.131,h)
- baranda(d,8.96,6.134,-6.322,6.134,h)
- baranda(d,-8.895,-6.465,-8.895,.975,h)
+ cercaBlanca(d,-9.308,-7.301,14.217,-7.301,h)
+ cercaBlanca(d,-9.308,-7.301,-9.308,2.656,h)
+ cercaBlanca(d,14.217,-7.301,14.217,-.937,h)
+ cercaBlanca(d,14.217,.758,14.217,11.577,h)
+ // La ladera sube hacia la torre. Dos peldaños sostienen el extremo
+ // oeste del solado sin alterar la cota del vaso grande.
+ const caja=(x,y,z,w,l,c)=>d.caja(x,y-.552,z,w,1.104,l,0,c)
+ for(const [a,b,y] of [[-9.535,-5.638,.543],[-5.638,-.879,.372],[-.879,14.532,h]]){
+  caja((a+b)/2,y,9.232,b-a,5.169,0xa69983)
+  if(d.detalle){
+   const n=ceil((b-a)/2.751)
+   for(let j=0;j<n;j++)for(let k=0;k<2;k++){
+    const x=a+(j+.5)*(b-a)/n,z=7.943+k*2.573
+    d.caja(x,y+.011,z,(b-a)/n-.096,.039,2.462,0,(k+j)%2?0xe5d9bd:0xded3bc)
+    for(const s of [-1,1])d.caja(x+.298*s,y+.033,z,.013,.012,2.46,0,0xcfc3ad)
+    d.caja(x,y+.033,z,(b-a)/n-.102,.012,.017,0,0xcfc3ad)
+   }
+  }
+ }
+ sombrilla(d,-5.817,10.138,.579)
+ sombrilla(d,7.349,10.221,h+.034)
+ d.caja(5.681,h+.072,11.592,16.656,.432,.476,0,0xddd5c1)
+ for(let j=0;j<22;j++)d.esfera(-2.364+j*.773,h+.316,11.585,.537,.302+.077*cos(j),.341,j%2?0x4f733d:0x5e793a)
 }
 function visita(id,n,dir,s,ids,h,cam,extra){
  const [u,v,U,V,elevacion]=cam,[x,z]=punto(s,u,v),[X,Z]=punto(s,U,V)
  return {id:'buena-'+id+'-piscina',n,dir,x,z,a:atan2(X-x,z-Z),elevacion,radio:76,
-  alcance:'Contorno cartográfico y materiales del sector',
-  fuente:'https://www.openstreetmap.org/way/'+ids[0],
+  alcance:s===ejeAlameda?'Vaso principal del mapa · infantil, terraza y parasoles según fotografía, dimensiones estimadas':'Contorno cartográfico y materiales del sector',
+  fuente:s===ejeAlameda?patioAlameda.foto:'https://www.openstreetmap.org/way/'+ids[0],
   ocultar:[],solidos:ids.map(i=>vasos.get(i).map(v=>v*.1)),alto:.72,
   dibujar:d=>conjunto(d,s,ids,h,extra)}
 }
@@ -230,6 +295,6 @@ export const buenaPatios=[
   [-3184,-1328,-.412,11.63,8.16,-.105],[1244655635],.156,
   [7.07,5.38,0,1.15,.154],castellana),
  visita('alameda','Alameda Campestre · Piscina','Carrera 64 #98-90 · Patio',
-  [-2505.95,-2208.3,.74579633,18.61,13.195,-.1],[1275818921],.153,
-  [-5.612,8.571,-1.87,0,.174],alameda)
+  ejeAlameda,[1275818921],.218,
+  [-9.971,7.933,6.423,2.152,.151],alameda)
 ]

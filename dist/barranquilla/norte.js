@@ -1,3 +1,4 @@
+import {villaHilera49C} from './villaHilera49C.js'
 import {rio94Comercios} from './rio94Comercios.js'
 import {rioComercio64} from './rioComercio64.js'
 import {villaVecinos} from './villaVecinos.js'
@@ -166,7 +167,7 @@ function celdas(x,z,r,fn){
 const token=b=>b.osm?'o'+b.osm:b.catastro?'c'+b.catastro+'_'+b.pieza:b.x+'_'+b.z
 // Incorporar el cerramiento antes de indexar los sectores. No tocar el grafo vial.
 export function agruparViviendas(red){
- for(const q of [...rioConjuntos,...rioCalle96,...rioHileras,...rioVecinos64B,...pasajes48()])if(q.cerramiento)registrarRecinto(red,q)
+ for(const q of [...rioConjuntos,...rioCalle96,...rioHileras,...rioVecinos64B,...villaHilera49C,...pasajes48()])if(q.cerramiento)registrarRecinto(red,q)
 }
 export function prepararNorte(red,lotes){
  const frentes=new Map(),reemplazos=new Map(),vistas=new Map(),solidos=new Map(),norte=new Map()
@@ -175,7 +176,7 @@ export function prepararNorte(red,lotes){
  // edificios con varias piezas. No asignar por semejanza de nombre.
  red.frentePorHuella=new Map()
  red.modeloNorte=b=>red.frentePorHuella.get(token(b))
- for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios]){
+ for(const grupo of [plazaParque,paseo99,torresPlaza,castellana,miradores,villaSantos,riomar,corredor,villaFotos,riomarFotos,buenaFotos,villaDos,rioDos,buenaDos,palmAvenue,altosVilla,conjuntos99,villasPatios,laCastellana,patiosRio,patiosNorte,castillaVieja,rioCalle,rioResidencias,buenaComercio,villaResidencias,buenaMas,rioMas,villaMas,pasajes48(),villa47,rioSur,villaTiendas,villaFrentes,rioFrentes,buenaPatios,alamedaCasas,buenaEste,rioVillas,villaCincuenta,rioFachadas,villaGalerias,rioBalcones,villaFenix,villaPlacas,rioNegocios,buenaAnexos,rioCasas,rioEje,villaOccidente,villaApartamentos,villaEje,rioTorres,rioJardines,villaPareja,villaPatios47,rioAltos,villaAlpha,villaPista,rioPortales,villaGradas,rioMarques,rioConjuntos,rioCalle96,rioSoho,rioPlacas,rioAlturas,villaNuevas,rioArte57,rioCasas57,rioVecinas58,rioMontpellier,rioLaurens,villaVecinas100,rioParque64,rioHileras,villaCasasSur,rioComercio64,villaVecinos,rioVecinos64B,rioCasa64B,rio94Comercios,villaHilera49C]){
   for(const v of grupo){
    const q={elevacion:-.194,fuente:fuentes[v.id],...v,norte:true,aPie:true,portada:v===grupo[0]}
    if(q.id==='riomar-duville')q.elevacion=-.255

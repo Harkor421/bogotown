@@ -1,3 +1,4 @@
+import {patioAlameda} from './buenaPatios.js'
 // Altos de Bonavista. Planta general del proyecto y encaje en la huella
 // OSM 682830839 documentados en source/barranquilla/norte/buenaAnexos.md.
 // El módulo no modifica los accesos del conjunto ni las torres de Brizo.
@@ -169,10 +170,179 @@ function dibujar(d){
  }
 }
 const [x,z]=sitio(25.31,7.73),[X,Z]=sitio(5.95,-1.13)
+
+// Alameda Campestre, planta en L 679345398. Los tres arcos se miran
+// desde el vaso grande. La terraza del vaso de niños se dibuja en buenaPatios.
+const ejePatio=patioAlameda.eje
+const haciaPiscina=(u,v)=>{
+ const [x,z,a]=ejePatio
+ return [x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a)]
+}
+const ejeAnexo=[-2486.1,-2221.4,-.69564]
+function anexoAlameda(d){
+ d.orientar(...ejeAnexo)
+ const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ const crema=0xf1e6c6,cal=0xf4f4ec,marco=0xefece5,verde=0x558681,
+  zinc=0xb9b5a5,penumbra=0x464744,base=1.121
+ // El juego toma la cota en el centro de la huella. El andén del anexo
+ // queda al nivel del borde de la piscina, unos 90 cm más alto.
+ b(-.089,.356,2.728,14.038,1.519,9.633,0xc8bea7)
+ b(5.093,4.628,-4.727,3.909,10.331,5.631,crema)
+ b(5.093,9.914,-4.773,4.207,.266,5.877,zinc)
+ b(-.109,5.422,.675,13.982,8.701,5.445,crema)
+ for(const y of [base,4.029,6.95,9.838]){
+  b(-.143,y,2.709,14.088,.181,9.665,cal)
+  if(d.detalle)b(-.143,y-.037,7.546,14.049,.036,.039,0xb8ac92)
+ }
+ // Pórtico abierto frente a los dos vasos. La sala cierra al fondo.
+ for(const x of [-6.907,-2.809,2.361,6.738]){
+  b(x,2.608,5.365,.434,2.971,4.362,x<0?cal:crema)
+  b(x,2.586,7.472,.506,2.942,.362,cal)
+ }
+ for(const [i,[x,w]] of [[-4.857,3.655],[-.224,4.724],[4.553,3.929]].entries()){
+  const tono=i===1?cal:crema
+  b(x,2.516,3.427,w+.035,2.638,.126,penumbra)
+  b(x,2.481,3.534,w-.202,2.432,.088,0x263d43)
+  d.perfiles(x,2.487,3.597,w-.196,2.486,.061,5,false,marco)
+  b(x,3.94,7.376,w+.136,.365,.376,tono)
+  if(d.dintel)d.dintel(x,3.537,7.39,w+.091,.753,.383,0,tono)
+  else{
+   const n=d.detalle?32:12
+   for(let j=0;j<n;j++){
+    const u=2*(j+.5)/n-1,h=.129+.653*u*u
+    b(x+u*w*.5,3.913-h*.5,7.392,(w+.128)/n,h,.381,tono)
+   }
+  }
+  // Barandillas blancas que cruzan cada vano a media altura.
+  for(const y of [1.287,2.041])b(x,y,7.111,w,.059,.072,marco)
+  b(x,1.677,7.113,.056,.779,.064,marco)
+  if(d.detalle)for(const s of pares)d.perfiles(x+s*w*.25,1.659,7.113,w*.457,.714,.036,22,false,marco)
+  // El ventanal central en marfil ocupa un cuerpo más adelantado.
+  const v=i===1?7.49:7.413
+  b(x,5.462,5.418,w+.071,2.919,3.963,tono)
+  if(i)b(x,8.387,5.42,w+.071,2.878,3.965,tono)
+  if(!i){
+   // En la esquina superior izquierda se ve el cielo a través del corredor.
+   b(x,7.511,7.204,w+.184,1.113,.469,crema)
+   b(x,7.159,4.044,w+.085,.257,1.316,cal)
+   ventanaAnexo(d,b,x,5.558,v,w-.375,1.412,verde,3)
+  }else{
+   ventanaAnexo(d,b,x,5.557,v,w-.992,1.452,verde,i===1?2:3)
+   ventanaAnexo(d,b,x,8.563,v,w-.952,1.364,0x32414b,i===1?2:3)
+   for(const t of pares){
+    const u=x+t*(w*.5-.295)
+    b(u,8.583,v+.046,.314,1.257,.111,penumbra)
+    d.perfiles(u,8.588,v+.118,.336,1.234,.049,8,true,marco)
+    b(u,5.555,v+.046,.207,1.417,.091,0x65736b)
+    d.perfiles(u,5.557,v+.112,.207,1.408,.037,8,true,marco)
+   }
+   b(x,8.374,v+.183,w-.577,.057,.051,marco)
+   d.perfiles(x,8.112,v+.189,w-.541,.529,.026,22,false,marco)
+  }
+ }
+ for(const x of [-6.893,-2.81,2.368,6.731]){
+  b(x,5.542,5.298,.475,2.931,4.287,crema)
+  const largo=x===-6.893?.624:4.325
+  b(x,8.438,7.451-largo/2,.47,2.851,largo,x===-6.893?crema:cal)
+ }
+ // Cornisa delgada y plano de cubierta de baja pendiente.
+ b(-.109,9.978,2.768,14.639,.224,10.066,0x9c9a8c)
+ b(-.118,10.129,2.832,14.807,.106,10.23,marco)
+ b(-.149,10.22,2.801,14.622,.107,9.956,zinc)
+ for(const x of [-7.243,6.951])b(x,5.912,-.89,.139,8.126,.172,cal)
+ for(const x of [-4.937,.062])for(const y of [2.521,5.556,8.519]){
+  b(x,y,-2.064,2.676,1.366,.136,cal)
+  b(x,y,-2.156,2.521,1.211,.088,verde)
+  if(d.detalle)b(x,y,-2.223,.047,1.236,.042,marco)
+ }
+ // Marquesina baja a la izquierda, visible junto a la palma.
+ b(-7.856,3.764,6.534,2.584,.318,2.407,cal)
+ b(-8.846,2.352,7.082,.219,2.654,.251,cal)
+ b(-7.245,2.347,7.127,.145,2.314,.171,rojo)
+ d.orientar()
+ d.arbol(...haciaPiscina(14.491,-8.366),9.611,'palma')
+}
+function ventanaAnexo(d,b,x,y,z,w,h,c,n){
+ b(x,y,z,w,h,.151,0xf6f1dd)
+ b(x,y,z+.106,w-.087,h-.091,.077,c)
+ d.perfiles(x,y,z+.156,w-.048,h-.041,.047,n,false,0xdadfda)
+ if(d.detalle)b(x,y-h*.5,z+.071,w+.072,.062,.255,marfil)
+}
+
+// El parque queda a la derecha de la rampa, junto al único retranqueo
+// del bloque de apartamentos. La fotografía no fija su extensión.
+function parqueAlameda(d){
+ d.orientar(...ejePatio)
+ const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ const cal=0xf8f6ec,piedra=0xe5d7b7,azul=0x2775ac,tablero=0x57392b,rojo=0xc94239,nivel=1.904
+ // La rampa de adoquín asciende desde la vía hacia el tramo retranqueado.
+ const pie=1.311
+ for(let i=0;i<18;i++){
+  const y=pie+(17-i)*.0523
+  b(-24.651,y-.418,6.209+i*.607,3.176,.836,.611,0xb96347)
+  d.adoquin(-24.65,6.211+i*.607,3.167,.604,0xc7734d,y+.012)
+ }
+ for(const x of [-25.27,-24.093])d.tronco(x,1.726,12.273,.213,.21,.081,0x645a4e)
+ b(-24.888,3.016,5.988,1.688,1.756,.161,0x383e40)
+ b(-24.888,3.029,6.117,1.468,1.626,.123,0x242c2f)
+ b(-24.837,3.981,6.891,2.618,.102,2.078,cal)
+ for(let i=0;i<4;i++){
+  const x=-26.192,z=8.479+i*1.755
+  b(x,2.142-i*.092,z,.472,.416,1.707,cal)
+  d.esfera(x,2.499-i*.092,z,.376,.323,.866,0x516a36)
+  if(d.detalle)for(let j=0;j<7;j++)
+   d.esfera(x+.123*cos(j),2.669-i*.092+.107*sin(i+j),z+.202*(j-3),.113,.114,.142,j%2?0xd24f97:0xa73282)
+ }
+ b(-17.731,1.292,11.79,10.493,1.164,8.602,piedra)
+ b(-17.731,1.884,11.79,10.467,.042,8.556,0x749f42)
+ b(-17.559,1.255,16.102,9.93,1.289,.177,piedra)
+ for(const [u,l] of [[-21.785,2.121],[-16.159,7.159]]){
+  for(const y of [2.162,2.838])b(u,y,16.154,l,.069,.058,cal)
+  for(let j=0;j<=4;j++)b(u+(j/4-.5)*l,2.372,16.154,.065,.977,.061,cal)
+ }
+ // Marquesina del descansillo y arranque de la escalera.
+ for(const s of pares){
+  b(-20.051+s*1.813,3.038,14.471,.224,3.504,.246,0xd5c6a9)
+  b(-20.051+s*1.813,4.674,14.66,.147,.134,3.395,0xa29985)
+  d.viga(-20.05+s*.642,2.616,15.977,-20.05+s*.642,2.021,17.232,.038,cal)
+ }
+ b(-20.038,4.827,14.664,4.781,.134,3.688,0xe7e0cf)
+ if(d.detalle)for(let j=0;j<24;j++)
+  b(-22.321+j*.2,4.751,14.646,.049,.101,3.691,gris)
+ for(let j=0;j<4;j++)b(-20.05,1.811-.151*j,16.269+j*.298,1.387,.177,.297,0xb5aa98)
+ for(const [u,v,techo] of [[-15.726,12.521,rojo],[-13.51,10.17,azul]]){
+  const y=nivel+1.028
+  for(const a of pares)for(const s of pares)
+   b(u+.618*a,y+.188,v+.599*s,.089,2.554,.097,tablero)
+  b(u,y,v,1.427,.123,1.399,tablero)
+  d.tejado(u,y+1.438,v,1.823,.508,1.771,techo)
+  for(const s of pares)b(u+.637*s,y+.648,v,.079,.109,1.266,tablero)
+  d.perfiles(u,y+.376,v-.574,1.102,.71,.052,5,false,tablero)
+ }
+ d.viga(-15.149,nivel+1.071,12.677,-13.875,nivel+.16,13.176,.227,azul)
+ d.viga(-15.158,nivel+1.071,12.263,-13.889,nivel+.16,12.762,.229,azul)
+ b(-18.649,3.763,10.986,3.709,.123,.129,tablero)
+ for(const s of pares){
+  for(const t of pares)d.viga(-18.644+1.608*s,3.811,10.953,-18.648+1.814*s,nivel,10.962+.851*t,.061,tablero)
+  const x=-18.634+.738*s
+  b(x,nivel+.445,10.921,.486,.091,.34,rojo)
+  if(d.detalle)for(const t of pares)b(x+t*.217,nivel+1.138,10.942,.018,1.443,.019,gris)
+ }
+ d.orientar()
+}
+const [xa,za]=haciaPiscina(-11.737,8.382)
+const [xb,zb]=haciaPiscina(15.937,4.732)
 export const buenaAnexos=[{
  id:'buena-bonavista-salon',n:'Altos de Bonavista · Salón y piscina',dir:'Calle 99 #58-112',
  x,z,a:atan2(X-x,z-Z),elevacion:.076,aPie:true,radio:99,
  fuente:'https://image3.slideserve.com/6495905/slide6-l.jpg',
  alcance:'Planta y perspectiva de proyecto',alturaJuego:4.34,pisosJuego:1,
  ocultar:[salon.slice(0,2)],solidos:[solido],alto:.85,dibujar
+},{
+ id:'buena-alameda-anexo',n:'Alameda Campestre · Pabellón de la piscina',dir:'Carrera 64 #98-90 · Patio',
+ x:xa,z:za,a:atan2(xb-xa,za-zb),elevacion:-.106,aPie:true,radio:103,
+ fuente:patioAlameda.foto,alcance:'Frente del anexo de tres pisos según fotografía · laterales y posición de los juegos estimados',
+ alturaJuego:10.274,pisosJuego:3,edificio:{x:ejeAnexo[0],z:ejeAnexo[1],h:10.274,ancho:14.192,encuadre:.52,nombre:'Alameda Campestre · Pabellón de la piscina'},
+ ocultar:[ejeAnexo.slice(0,2)],solidos:[patioAlameda.infantil],alto:.881,
+ dibujar(d){anexoAlameda(d);parqueAlameda(d)}
 }]
