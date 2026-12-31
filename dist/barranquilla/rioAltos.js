@@ -1,3 +1,4 @@
+import {terrazaTrivento,patioTrivento} from './rioMalibu.js'
 import {cota} from './terreno.js'
 // La carrera 59B separa los accesos de Carolina y Trivento. Los giros de las torres y el de
 // la calle son diferentes. Véanse la planta y las fotos en norte/rioAltos.md.
@@ -115,7 +116,62 @@ function trivento(d){
  c(16.087,1.606,9.825,1.17,.057,16.731,0x6a5b43)
  for(let i=0;i<26;i++)d.esfera(16.129,1.862+.104*sin(i),1.795+i*.632,.472,.447,.492,i%3?0x537338:0x6e943d)
  entradaTrivento(d)
+ balconesTrivento(d)
+ terrazaTrivento(d)
 }
+
+// El lado de la piscina se ve en la galería 7653 de Posada Gónima.
+// Esta primera crujía del frente norte tiene balcones blancos y vidrio azulado.
+function balconesTrivento(d){
+ const {c,vano}=piezas(d)
+ d.orientar(-1969.8,-1767,PI-.027)
+ const acero=0x60777b
+ for(let j=0;j<11;j++){
+  const y=5.31+3.047*j,x=-10.646
+  vano(x,y+1.388,9.567,4.256,2.417,4,j%2?ventana:0x53646d)
+  if(j===1){
+   for(const u of [-10.316,-9.601])c(u,y+1.391,10.177,.034,2.515,.043,acero)
+   for(const t of [.186,2.617])c(x,y+t,10.177,4.382,.085,.062,aluminio)
+   if(d.detalle)d.cristalClaro(-11.522,y+1.391,10.169,2.314,2.321,.029,0x75a9aa)
+   if(d.detalle)d.cristalClaro(-8.984,y+1.391,10.178,1.185,2.321,.033,0xa8bfb3)
+  }
+  c(x,y,10.475,4.628,.294,2.155,nieve)
+  if(j===1||d.detalle){
+   d.cristalClaro(x,y+.662,11.465,4.432,1.059,.046,0x8db9bb)
+   for(const s of [-1,1]){
+    d.cristalClaro(x+s*2.221,y+.662,10.503,.045,1.045,2.015,0x94b9b9)
+    c(x+s*2.221,y+1.224,10.501,.066,.077,2.034,acero)
+    c(x+s*2.218,y+.666,11.456,.058,1.072,.055,acero)
+   }
+   c(x,y+.666,11.465,.036,1.072,.062,acero)
+  }else c(x,y+.676,11.463,4.494,1.063,.066,celeste)
+  c(x,y+1.224,11.468,4.503,.081,.088,acero)
+  for(const u of [-14.111,-7.243]){
+   c(u,y+1.629,9.572,1.096,1.19,.117,ventana)
+   c(u,y+.987,9.695,1.246,.112,.247,nieve)
+  }
+ }
+ c(-10.646,38.827,10.523,4.638,.29,2.094,nieve)
+ if(!d.detalle)return
+ const y=8.512
+ // Mesa redonda, macetas y dos sillas de la toma desde el comedor.
+ for(const [x,s] of [[-10.358,-1],[-9.245,1]]){
+  c(x,y+.427,11.094,.484,.076,.457,0x60554b)
+  for(const i of [-1,1]){
+   for(const k of [-1,1])d.viga(x+i*.223,y,11.094+k*.217,x+i*.174,y+.423,11.094+k*.148,.029,gris)
+   d.viga(x+s*.183,y+.446,11.094+i*.171,x+s*.286,y+.853,11.112+i*.216,.028,gris)
+  }
+  c(x+s*.254,y+.732,11.093,.086,.261,.434,0x574c41)
+ }
+ d.tronco(-9.811,y+.592,11.112,.232,.228,.052,acero)
+ d.tronco(-9.811,y+.296,11.112,.052,.051,.594,acero)
+ d.tronco(-9.811,y+.671,11.112,.066,.062,.114,cal)
+ for(const [x,h] of [[-11.251,.827],[-8.755,.429]]){
+  d.tronco(x,y+.177,10.597,.204,.17,.355,gris)
+  for(let j=0;j<10;j++)d.mata(x+.095*sin(j*7.9),y+.338,10.597+.096*cos(j*7.9),h+.14*cos(j*2.01),j*1.57,j%3?0x497733:0x77a03b)
+ }
+}
+
 
 function entradaTrivento(d){
  const {c,vano,seto}=piezas(d)
@@ -391,7 +447,7 @@ export const rioAltos=[
   fuente:'https://www.construiza.com/gal_trivento/img/01.jpg'},
  {id:'riomar-trivento',pisosJuego:12,n:'Edificio Trivento',dir:'Carrera 59B #91-74 · Altos de Riomar',
   x:-2006.353,z:-1751.907,a:.823777,elevacion:-.226,radio:153,
-  ocultar:[[-1969.8,-1767]],dibujar:trivento,alcance:'Dos alas, patio y acceso. Recepción según el proyecto. Altura y distribución estimadas',
+  ...patioTrivento,ocultar:[[-1969.8,-1767]],dibujar:trivento,alcance:'Acceso, balcón y dos vasos de piscina según fotos. Planta de terraza estimada. Recepción según el proyecto.',
   edificio:{x:-1969.8,z:-1767,h:39.48,ancho:40.682,encuadre:.575,nombre:'Edificio Trivento'},
   fuente:'https://www.construiza.com/gal_trivento/'},
  {id:'riomar-carolina-59b',pisosJuego:4,n:'Edificio Carolina',dir:'Carrera 59B #91-203 · Altos de Riomar',

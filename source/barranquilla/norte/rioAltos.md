@@ -1,6 +1,6 @@
-# Dos frentes de la carrera 59B en Altos de Riomar
+# Frentes de la carrera 59B en Altos de Riomar
 
-Las dos plantas y el eje de la vía proceden de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Se mantienen las dos huellas y sus colisiones. Las fotos y los renders se consultaron como referencia visual. No hay imágenes de terceros empaquetadas en el juego.
+Las plantas y el eje de la vía proceden de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Se mantienen las huellas y sus colisiones. Las fotos y los renders se consultaron como referencia visual. No hay imágenes de terceros empaquetadas en el juego.
 
 ## Trivento
 
@@ -28,7 +28,15 @@ La [galería de la constructora IZA](https://www.construiza.com/gal_trivento/) r
 
 IZA indica 66 apartamentos, dos vestíbulos a doble altura y 2,70 m de altura libre. [ValorTotal en el 91-54](https://valortotal.com.co/edificio/barranquilla/carrera-59b-91-54) lista 68 apartamentos en once pisos. La diferencia de número y de dirección impide atribuir esa cifra de unidades a la portería del 91-74. Para el modelo se estimaron once pisos de vivienda sobre un acceso alto, doce niveles en total y 39,48 m hasta la cubierta. La huella original tenía 16 m genéricos sin pisos registrados.
 
-El área de recepción que se ve tras la puerta se dibujó siguiendo [el render de IZA](https://www.construiza.com/gal_trivento/img/05.jpg). Son aproximados el mostrador, el pavimento con marcos oscuros y el revestimiento del fondo. La planta de la terraza sigue pendiente. La [imagen de la piscina](https://www.construiza.com/gal_trivento/img/08.jpg) es un render y no basta para ubicarla en una de las alas. También faltan fotos de la cubierta y del frente de la carrera 64.
+El área de recepción que se ve tras la puerta se dibujó siguiendo [el render de IZA](https://www.construiza.com/gal_trivento/img/05.jpg). Son aproximados el mostrador, el pavimento con marcos oscuros y el revestimiento del fondo. La [ilustración de la piscina](https://www.construiza.com/gal_trivento/img/08.jpg) muestra una propuesta inicial. La terraza se trazó a partir de la [galería real del apartamento 7653 de Posada Gónima](https://pgpropiedadescol.com/detalle/7653/apartamento-en-arriendo-en-altos-de-riomar/?domus_reg=3701993).
+
+### Ala de la carrera 64
+
+- [Vista de juego de la piscina](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-trivento&vista=piscina) y [foto del descanso](https://s3-us-west-2.amazonaws.com/pictures.domus.la/inmobiliaria_234/7653_14_1780601610.jpg). Se trazaron el vaso grande con el entrante y los peldaños, el menor, el acceso metálico, los tramos de baranda, las asoleadoras y la sombrilla cerrada. Se añadió colisión al zócalo de la terraza que da a la 64.
+- [Vista de juego del balcón](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-trivento&vista=balcon) y [foto desde la puerta corredera](https://s3-us-west-2.amazonaws.com/pictures.domus.la/inmobiliaria_234/7653_4_1780601606.jpg). El vidrio sobre el antepecho, las sillas, las macetas y la mesa se observan también [desde el comedor](https://s3-us-west-2.amazonaws.com/pictures.domus.la/inmobiliaria_234/7653_2_1780601606.jpg).
+- La [vista desde abajo](https://s3-us-west-2.amazonaws.com/pictures.domus.la/inmobiliaria_234/7653_19_1780601611.jpg) permite distinguir balcones blancos y un muro elevado con jardineras. Se repitió una hilera de balcones en la cara que mira a la piscina. Las ventanas restantes, la planta desde la que se tomó la foto, las alturas del zócalo y su distribución son aproximadas. La cubierta y el resto del frente hacia la 64 quedan por verificar.
+
+Las dos vistas muestran los mismos paños de terraza del conjunto [Malibú Plaza](rioMalibu.md). Su ficha registra los puntos de ajuste y las diferencias con las fotos. El lado del balcón se dibuja desde [rioAltos.js](../../../dist/barranquilla/rioAltos.js) y la plataforma, las cámaras y las dos huellas vecinas desde [rioMalibu.js](../../../dist/barranquilla/rioMalibu.js).
 
 ## Carolina
 

@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-malibu-plaza':1,'riomar-malibu-ala':1,'villa-fila-98-47':3,'villa-frentes-47-98':3,'villa-retiro-98-47':1,'villa-dintel-96a':1,'villa-entrante-47':1,'villa-patio-47-96a':5,
  'villa-49c-100-castillete':1,'villa-101-panos':1,'villa-101-remate':1,
  'villa-46-bloque-largo':1,'villa-46-retiro':1,'villa-47-tres-plantas':1,'villa-47-pareja':1,'villa-46-pareja':1,'villa-47-medianera':1,'villa-46-medianera':1,'villa-foscari':1,'villa-98-sur-1':1,'villa-98-sur-2':1,'villa-98-sur-3':1,'villa-jardin-47-98':1,'villa-costado-98-47':1,'villa-fila-48-oeste':4,'villa-fila-48-este':4,
  'riomar-patio-90':1,'riomar-geraldine-1':1,'riomar-geraldine-2':1,'villa-48-gemelas':1,
