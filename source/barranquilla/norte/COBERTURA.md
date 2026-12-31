@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 699 | 130 | 110 |
+| Villa Santos | 829 | 711 | 118 | 98 |
 | Riomar | 358 | 149 | 209 | 86 |
 | Altos De Riomar | 612 | 217 | 395 | 177 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1269 | 734 | 373 |
+| Total | 2003 | 1281 | 722 | 361 |
 
-188 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+185 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 56 | 154 | 156 | 5 | 14 | 69 | 0 | 245 |
+| Villa Santos | 56 | 154 | 156 | 5 | 14 | 69 | 0 | 257 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
 | Altos De Riomar | 25 | 31 | 66 | 8 | 0 | 39 | 0 | 48 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 109 | 380 | 310 | 14 | 14 | 108 | 5 | 329 |
+| Total | 109 | 380 | 310 | 14 | 14 | 108 | 5 | 341 |
 
-813 huellas tienen alguna referencia visual del sitio o del conjunto, con 690 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 456 huellas con modelo.
+813 huellas tienen alguna referencia visual del sitio o del conjunto, con 697 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 468 huellas con modelo.
 
 [Revisar 1894 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1228 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1240 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -383,11 +383,15 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-103-damero | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-103-fondo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-103-logia | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-103-nueve | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-103-tres | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-104-piedra | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-104-terraza | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-104-tres | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-105-cubierta-gris | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-105-cubierta-vino | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-105-estrechas | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| villa-105-pareja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-106-balcon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-106-hastiales | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-106-local | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -463,6 +467,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-50-102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-50-116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-50-angulo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-50-estrechas | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-50-franja-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-50-hilera | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-50-l-101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -566,6 +571,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-escalon-48-44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-escalonado-49c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-esquina-101c | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-esquina-104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-esquina-109 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-esquina-49c-99 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-esquina-50-101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -669,6 +675,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-santoral | 0 | 0 | 9 | 0 | 0 | 35 | 0 | 0 |
 | villa-santos-110 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-sector-crisol | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
+| villa-silver-tower | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-skorpio | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-sofia-98b | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-soho-102 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

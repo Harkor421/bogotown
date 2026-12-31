@@ -25,3 +25,19 @@ Se conservan los 17 niveles del inventario y sus 53,04 m estimados hasta la terr
 La [toma oblicua desde la carrera 51](https://cdn2.infocasas.com.uy/repo/img/69cbdcc60839e_infocdn__107560-1-1774642665-17jpg.jpg) permite ubicar el cerramiento horizontal y reconocer el despiece claro del adoquín al lado del descansillo. En la [foto de la casa junto a Baskonia](https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/QJ4KQXMFX5AYRDTX3UUZMLZ6SY.jpg) aparece al fondo una torre de ladrillo compatible con la planta de Fénix y su posición relativa. Se reproducen la columna de balcones oscuros, los ventanales a ambos lados y las ranuras exteriores. El encuadre solo cubre unas plantas y la correspondencia es probable. Se estima la repetición vertical hasta el remate. La azotea se aprecia en la órbita aérea.
 
 La vista `?idioma=es&lugar=villa-fenix` apunta al frente desde la carrera 51. La variante `&vista=aerea` usa el centro de la torre. Se comprobó la correspondencia con una sola huella, el espacio libre de la cámara inicial y la intersección de la vista con el frente en la geometría generada.
+
+## Ajuste desde la carrera 51
+
+[Vista hacia el remate](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fenix&vista=torre) · [escalinata y marquesina](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fenix&vista=marquesina) · [costado del portón](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fenix&vista=porton)
+
+Las tres fotos del acceso permiten ajustar la pendiente del césped, las dos hojas centrales, los cristales de piso a techo, el retorno transparente por la izquierda, el vuelo de la marquesina y las huellas de los escalones. El modelo tiene dos taludes continuos recortados a la escalera, una baranda de tres tubos en el lado izquierdo y un volumen libre detrás del vidrio. El mesón, las luminarias y los muebles interiores son de ambientación. No se ha identificado el mobiliario real.
+
+La [prueba de geometría](prueba_conjuntos_norte.mjs) compara las esquinas de la marquesina, la escalinata y las puertas donde se distinguen. Cada cámara se ajusta por separado. En ambas distancias de dibujo se comprueba que tres rayos alcancen las superficies y que cada lado de la escalera tenga una malla continua.
+
+| Cámara | Recorte | Marcas | Error cuadrático medio |
+| --- | --- | ---: | ---: |
+| Torre | 750 × 1000 | 12 | 14,21 px |
+| Marquesina | 555 × 416 | 12 | 5,22 px |
+| Portón | 800 × 593 | 8 | 13,85 px |
+
+El gran angular y la altura de observación son estimaciones. Las medidas no verifican los pisos altos, el fondo ni los niveles de la calle.

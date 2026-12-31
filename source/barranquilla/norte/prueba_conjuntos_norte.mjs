@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-silver-tower':1,'villa-103-nueve':1,'villa-esquina-104':1,'villa-104-tres':2,'villa-50-estrechas':2,'villa-105-estrechas':3,'villa-105-pareja':2,
  'villa-v98-anexo':1,'villa-v98-curva-oeste':1,'villa-v98-curva-doble':1,'villa-v98-curva-retiro':1,'villa-v98-curva-patio':1,'villa-v98-curva-este':1,'villa-v98-locales':1,'villa-v98-98a-49d':1,'villa-v98-98a-ala':1,'villa-v98-98-50':1,'villa-v98-98a-entrante':1,'villa-v98-98-medianera':1,'villa-v98-98-saliente':1,'villa-v98-98-77':1,'villa-v98-mussa':1,'villa-v98-98-115':1,'villa-v98-98a-49e':1,'villa-v98-98a-doble':1,'villa-v98-98-opuesta':1,'villa-v98-50-117':1,'villa-banda-110':1,'villa-corta-49e':1,'villa-inicio-109':2,'villa-junto-lemans':1,'villa-tres-109':3,'villa-despues-lemans':1,'villa-antes-duplex':1,'villa-tres-108':3,'villa-recodo-107':3,
  'villa-patio-109':1,'riomar-rochelle':1,'riomar-rosa-59b':1,'riomar-bandas-59b':1,'riomar-frente-59b-69':1,
  'riomar-curva-59':1,'riomar-escuadra-91':1,'riomar-fondo-58':1,'riomar-anexo-58':1,'villa-rossini':1,'villa-bahia-conchy':1,'villa-49e-profunda':1,'villa-101c-38':1,'villa-101c-49e-patio':1,'villa-101c-85':1,'villa-101c-45':1,'villa-101c-esquina-49e':1,'villa-49e-medianera':1,'villa-50-101c-24':1,'villa-101c-50-7':1,'villa-50-101-75':1,'villa-50-101-59':1,'villa-49e-central':1,'villa-101-49e-21':1,'villa-49e-101-8':1,'villa-50-l-101':1,'villa-terraza-108':1,'villa-teja-109':2,'villa-retorno-109':1,
@@ -2452,4 +2453,50 @@ import {puntoVilla,dibujarVillaSantos} from '../../../dist/barranquilla/parqueVi
   assert.ok(shader.fragmentShader.includes('float anchoHoja='))
  }
  console.log('Cancha de Villa Santos',marcas.length,rms,'· sala sobre la 49D',puntos.length,err)
+}
+
+// Fénix. Los puntos se refieren al borde de calle y la boca de la
+// marquesina. Los encuadres no utilizan transformación de las fotografías.
+{
+ const fenix=red.norte.get('villa-fenix')
+ const [X,Z]=fenix.ocultar[0],A=Math.atan2(7.9,-15.2),a=Math.cos(A),b=Math.sin(A)
+ function mundo(x,y,z){return new T.Vector3(X+a*x+b*z,cota(X,Z)+y,Z-b*x+a*z)}
+ const z=mundo(-.427,0,14.81),bajo=cota(z.x,z.z)-z.y+.042
+ const puntos=[[-2.243,5.087,14.901],[1.389,5.087,14.901],[-2.243,4.853,9.016],[1.389,4.853,9.016],
+  [-1.8835,1.65,11.215],[1.0295,1.65,11.215],[-1.8835,bajo,14.815],[1.0295,bajo,14.815],
+  [-1.537,1.65,9.016],[.683,1.65,9.016],[-1.537,3.9,9.016],[.683,3.9,9.016]]
+ const fotos=[
+  ['torre',750,1000,[[257,473],[511,473],[309,664],[433,664],[290,790],[450,784],[206,991],[585,990],[326,787],[409,784],[326,696],[409,695]]],
+  ['marquesina',555,416,[[194,110],[328,97],[250,177],[342,174],[248,243],[333,243],[187,317],[313,319],[276,246],[329,244],[274,198],[325,195]]],
+  ['porton',800,593,[[438,392],[472,386],[405,412],[443,414],[404,464],[440,474],[473,509],[513,517]]]
+ ]
+ for(const [vista,w,h,ref] of fotos){
+  const t=fenix.perspectivas.find(q=>q.vista===vista)
+  const cam=new T.PerspectiveCamera(Math.max(t.campo+12*Math.max(0,1-w/h),Math.min(105,360/Math.PI*Math.atan(t.encuadre*h/w))),w/h,.035,175)
+  const [x,y,z]=t.ojo
+  cam.position.set(x,cota(X,Z)+y,z)
+  cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  cam.updateMatrixWorld(true)
+  let suma=0
+  for(const [i,[u,v]] of ref.entries()){
+   const p=mundo(...puntos[i]).project(cam)
+   suma+=(w*(1+p.x)*.5-u)**2+(h*(1-p.y)*.5-v)**2
+  }
+  const error=Math.sqrt(suma/ref.length)
+  console.log('Fénix',vista,ref.length,error)
+  assert.ok(error<18,vista+' · proyección '+error)
+  for(const detalle of [false,true]){
+   const d=tallerUrbano(-13,-5,detalle)
+   fenix.dibujar(d)
+   const g=d.terminar()
+   g.updateMatrixWorld(true)
+   assert.equal(g.children.filter(o=>o.name==='Talud de Fénix').length,2)
+   if(detalle)assert(g.children.some(o=>o.name==='Cristal claro'&&o.count>=20))
+   for(const p of [[-.427,4.955,14.823],[-.424,1.345,12.03],[-.527,2.637,8.97]]){
+    const dir=mundo(...p).sub(cam.position)
+    const ray=new T.Raycaster(cam.position,dir.clone().normalize(),.04,dir.length()+.28)
+    assert(ray.intersectObject(g,true).length,vista+' · '+p.join())
+   }
+  }
+ }
 }

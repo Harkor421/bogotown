@@ -14,58 +14,135 @@ function portal(d,b,suelo){
  const umbral=1.65
  b(-2.64,.11,-.189,17.266,3.08,19.836,0x908980)
  b(8.362,.11,-1.623,6.74,3.08,16.965,0x908980)
- b(-2.41,3.217,-1.513,16.47,3.69,16.55,0x46474a)
- b(8.535,3.266,-2.64,5.772,3.78,14.129,0x444648)
+ // La planta baja acristalada es continua hasta el retorno de la izquierda.
+ // En la foto lateral se ve el cielo raso a través de las dos esquinas.
+ b(-2.48,1.566,-.181,17.42,.166,19.852,piedra)
+ b(8.476,1.566,-1.648,6.682,.166,16.977,piedra)
+ b(-.8,3.293,-2.214,18.27,3.321,.171,0xbab5a8)
+ b(9.981,3.284,1.546,.216,3.349,12.241,0x787470)
+ b(-5.71,3.224,2.346,.198,3.387,9.106,0x8a837a)
+ b(-.69,3.277,.784,4.066,3.606,.239,0x846249)
  b(-3.239,5.173,0,17.134,.36,20.707,blanco)
  b(8.566,5.173,-1.588,6.552,.36,17.497,blanco)
- // Paños continuos de vidrio. La marquesina vuela sobre las dos hojas centrales.
- for(let j=0;j<11;j++){
-  const x=(j-5)*1.882-.217,z=x>5?6.971:9.199
-  b(x,3.326,z,1.859,3.34,.148,vidrio[j%3===1?4:6])
-  if(d.detalle){
-   b(x-.938,3.318,z+.097,.043,3.388,.061,acero)
-   if(j%3===1)b(x-.751,3.234,z+.118,.217,3.146,.086,0xabb9b9)
+ b(-.136,4.925,5.097,21.744,.161,7.931,0xeae7df)
+ const cristal=(x,z,w,f,t)=>d.cristalClaro(x,3.271,z,w,3.275,f,t)
+ // El dintel y las puertas se ajustan con respecto al eje de la escalera.
+ const e=-.427,g=9.016
+ for(const [m,r,n,v] of [[-11.166,e-1.118,5,g],[e+1.118,5.215,2,g],[5.215,11.671,3,6.971]]){
+  const w=(r-m)/n
+  for(let j=0;j<n;j++){
+   const x=m+j*w
+   cristal(x+w/2,v,w-.012,.036,j%2?0x91b6bf:0x74969f)
+   b(x,3.275,v,.027,3.281,.081,0x596569)
+   if(d.detalle){
+    b(x+w*.5,1.679,v,w,.051,.074,acero)
+    b(x+w*.5,4.859,v,w,.052,.074,acero)
+   }
   }
  }
- b(5.159,3.308,8.04,.132,3.343,2.331,vidrio[0])
- for(let i=0;i<7;i++)b(-11.167,3.32,8.011-2.279*i,.121,3.335,2.235,vidrio[1])
- for(const x of [-10.276,-5.042,4.801,10.483])b(x,3.289,x>5?6.819:9.378,.38,3.543,.454,blanco)
- b(-.22,2.981,9.438,2.727,2.7,.126,0x293637)
- for(const x of [-.851,.411])b(x,2.965,9.531,1.219,2.532,.11,vidrio[2])
- b(-.22,5.035,11.335,4.007,.234,6.533,blanco)
+ cristal(5.215,7.987,.039,2.039,0x86a9b4)
+ for(let i=0;i<8;i++){
+  const z=7.827-2.378*i
+  cristal(-11.166,z,.041,2.338,0x7c9fa9)
+  b(-11.166,3.278,z-1.176,.067,3.285,.038,acero)
+ }
+ for(const x of [-10.276,-5.042,4.801,10.483])b(x,3.289,x>5?6.269:8.155,.384,3.543,.454,blanco)
+ for(const x of [e-1.13,e+1.13])b(x,3.24,g,.056,3.287,.144,bronce)
+ for(const x of [e-.555,e+.555]){
+  d.cristalClaro(x,2.764,g,1.09,2.226,.056,0x5e7b83)
+  b(x+Math.sign(e-x)*.536,2.759,g,.032,2.215,.064,bronce)
+ }
+ b(e,3.9,g,2.252,.072,.144,acero)
+ d.cristalClaro(e,4.39,g,2.184,.909,.039,0x769ba6)
+ b(e,4.97,11.919,3.632,.234,5.964,blanco)
  if(d.detalle){
-  for(const x of [-.341,-.099])b(x,2.74,9.66,.042,.588,.055,acero)
-  for(const x of [-1.58,1.14])for(const z of [10,12,14])b(x,4.913,z,.181,.026,.181,0xffefc2)
- }
- b(-.218,1.498,10.388,3.497,.305,1.659,piedra)
- const bajo=suelo(-.218,14.698)+.042,h=(umbral-bajo)/11
- for(let j=0;j<11;j++){
-  const z=11.37+j*.316,y=umbral-j*h
-  b(-.218,(y+bajo)/2-.19,z,3.364,y-bajo+.38,.32,piedra)
-  if(d.detalle){
-   b(-.218,y-.036,z+.154,3.394,.053,.06,blanco)
-   for(const x of [-1.051,.615])b(x,y-.076,z+.161,.013,.151,.022,0xb0aaa1)
+  for(const x of [e-.109,e+.109])b(x,2.711,g+.067,.032,.602,.052,acero)
+  for(const x of [e-1.146,e+1.146])for(const z of [9.844,11.952,14.092]){
+   b(x,4.846,z,.182,.019,.182,0x737675)
+   b(x,4.83,z,.131,.017,.13,0xfff2d6)
+  }
+  // Interior aproximado detrás del vidrio. No se oculta la línea de visión
+  // por la doble puerta cuando el jugador se acerca al descansillo.
+  for(let i=0;i<6;i++)for(const v of [2.427,5.683,8.153])b(-9.21+i*3.31,4.825,v,.231,.06,.166,0xfff4d7)
+  b(.288,2.055,3.096,3.446,.816,.822,0xb0a392)
+  b(.288,2.496,3.096,3.594,.081,.94,0x4f5150)
+  for(const u of [-8.9,-6.84,2.97]){
+   b(u,1.827,6.372,1.944,.289,.844,0x514c4c)
+   d.cojin(u,2.014,6.385,1.949,.229,.829,0xc2bbb2)
+   d.cojin(u,2.234,6.091,1.932,.719,.214,0xcac2b8)
+  }
+  for(const u of [-1.708,1.61,-4.97]){
+   d.tronco(u,1.868,7.87,.287,.198,.458,0xc1bcb0)
+   d.mata(u,2.033,7.87,1.077,u,0x366336)
   }
  }
- for(const y of [.38,.99])d.viga(-1.78,umbral+y,11.209,-1.78,bajo+y,14.697,.043,acero)
- for(const i of [0,3,7,10])b(-1.78,umbral-i*h+.48,11.308+i*.316,.066,.998,.066,acero)
- d.adoquin(-.218,15.195,5.38,1.021,0xb08772)
+ b(e,1.498,10.388,3.093,.305,1.659,piedra)
+ const bajo=suelo(e,14.81)+.042,h=(umbral-bajo)/11
+ for(let j=0;j<11;j++){
+  const z=11.38+j*.327,y=umbral-j*h
+  b(e,(y+bajo)/2-.19,z,2.913,y-bajo+.38,.33,piedra)
+  if(d.detalle){
+   b(e,y-.027,z+.147,2.936,.037,.051,marco)
+   b(e,y-.007,z+.113,2.94,.017,.11,blanco)
+   for(const x of [-1.155,.302])b(x,y-.076,z+.166,.011,.143,.012,0x9a968d)
+  }
+ }
+ for(const y of [.28,.58,.99]){
+  d.viga(-1.789,umbral+y,11.21,-1.789,bajo+y,14.816,.027,acero)
+  d.viga(-1.789,umbral+y,9.942,-1.789,umbral+y,11.21,.026,acero)
+ }
+ for(const i of [0,3,7,10])d.viga(-1.789,umbral-i*h,11.294+i*.327,-1.789,umbral-i*h+.989,11.294+i*.327,.026,acero)
+ d.adoquin(e,15.323,5.54,1.018,0xb08772)
  b(8.193,.309,8.349,6.489,2.629,3.142,0x89857d)
+ b(8.192,1.539,8.368,6.472,.196,3.165,piedra)
  b(8.382,5.135,8.667,6.455,.422,3.228,blanco)
  for(let j=0;j<5;j++)b(5.799+j*1.286,5.832,10.238,1.263,1.026,.067,vidrio[1])
  b(8.384,6.356,10.224,6.529,.069,.106,acero)
  rampas(d,b,suelo)
 }
 
-function rampas(d,b,suelo){
- // Franjas cortas para enlazar cada talud con el andén sin cortar la escalera.
- for(const [u,w] of [[-6.48,9.158],[6.327,9.726]]){
-  const n=d.detalle?18:6
-  for(let i=0;i<n;i++)for(let k=0;k<4;k++){
-   const x=u+(k-1.5)*w/4,t=(i+.5)/n,v=9.7+t*5.01
-   const bajo=suelo(x,14.68),alto=1.639+(bajo-1.55)*t
-   b(x,(alto+bajo)/2-.22,v,w/4+.007,alto-bajo+.44,5.01/n+.009,0x557837)
+// Empalme continuo de la acera con las dos jardineras, recortado a los
+// costados de la escalera. Una superficie por jardín a ambas distancias.
+function talud(d,a,b,suelo){
+ d.superficie(0,0,0,'Talud de Fénix',T=>{
+  const vertices=[],colores=[],indices=[],n=d.detalle?24:6,m=d.detalle?13:3
+  const tono=new T.Color()
+  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+   const u=i/n,t=j/m,x=a+u*(b-a),z=9.712+t*5.105
+   const y=1.639+(suelo(x,14.817)-1.583)*t
+   vertices.push(x,y,z)
+   const cerca=Math.exp(-5*Math.min(u,1-u))
+   tono.set(0x628239).multiplyScalar(.824-.145*cerca+.239*t+.09*sin(u*33+t*7.59)*sin(t*29))
+   colores.push(tono.r,tono.g,tono.b)
+   if(i<n&&j<m){
+    const k=j*(n+1)+i
+    indices.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)
+   }
   }
+  const geometria=new T.BufferGeometry()
+  geometria.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  geometria.setAttribute('color',new T.Float32BufferAttribute(colores,3))
+  geometria.setIndex(indices);geometria.computeVertexNormals()
+  return {geometria,coloresPropios:true}
+ })
+ for(const x of [a,b]){
+  // Murete de contención rematado con piedra fina en el canto inclinado.
+  const nivel=suelo(x,14.817)+.04
+  d.viga(x,1.641,9.712,x,nivel,14.817,.045,piedra)
+  d.superficie(x,0,0,'Perfil del jardín',T=>{
+   const cara=new T.Shape()
+   cara.moveTo(9.712,-1.514);cara.lineTo(14.817,-1.514)
+   cara.lineTo(14.817,nivel);cara.lineTo(9.712,1.641);cara.closePath()
+   const geometria=new T.ExtrudeGeometry(cara,{bevelEnabled:false,depth:.059})
+   geometria.rotateY(-PI/2).translate(.0295,0,0)
+   return {geometria}
+  },0xbcb5a4)
+ }
+}
+
+function rampas(d,b,suelo){
+ for(const [u,w] of [[-6.476,9.196],[6.122,10.174]]){
+  talud(d,u-w/2,u+w/2,suelo)
   const centro=u-.34,s=1.639+(suelo(centro,14.68)-1.55)*.24
   d.tronco(centro,s+.254,10.904,.119,.085,.766,0x654933)
   for(let j=0;j<12;j++){
@@ -200,7 +277,16 @@ function terraza(d,b){
 }
 
 const [x,z]=punto(-16.18,47.375),[u,v]=punto(-1.056,8.881)
+function foto(vista,nombre,u,y,v,a,inclinacion,campo,encuadre){
+ const [x,z]=punto(u,v)
+ return {vista,nombre,origen:[X,Z],ojo:[x,y,z],rumbo:a-A,inclinacion,campo,encuadre}
+}
 export const villaFenix=[{
+ perspectivas:[
+  foto('torre','Desde el pie de la escalera',-0.838646,0.774401,19.470641,0.052296,-0.720237,89,0.930011),
+  foto('marquesina','Vestíbulo de la 51',2.060245,1.595648,21.782398,-0.261837,-0.128906,67.63301,0.893682),
+  foto('porton','Costado del portón',-12.506943,1.762637,25.11128,0.595729,-0.634856,89,1.758147),
+ ],
  id:'villa-fenix',n:'Edificio Fénix',dir:'Carrera 51 #96A-79',
  fuente:'https://cdn2.infocasas.com.uy/repo/img/696919c163256_infocdn__47fe3921-a056-4f57-a17d-10391595cfcb.jpeg',
  alcance:'Acceso, fachada y piscina · altura en metros y caras secundarias estimadas',
@@ -208,7 +294,7 @@ export const villaFenix=[{
  edificio:{x:X,z:Z,h:alto,ancho:23.71,encuadre:.55,nombre:'Edificio Fénix'},
  dibujar(d){
   const base=cota(X,Z),suelo=(u,v)=>cota(...punto(u,v))-base
-  const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+  const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t,t===0x846249?'chapa':t===piedra?'lavado':undefined)
   d.orientar(X,Z,A)
   portal(d,b,suelo)
   plantas(d,b)

@@ -119,9 +119,9 @@ function lateral(c,cerca,nivel){
 // Desde Duville se distinguen dos huecos grandes a la izquierda y
 // paños más cerrados hacia el parque. Los vuelos centrales llevan
 // vidrio y el de la derecha combina vidrio corto y lamas retiradas.
-const vuelos=[[-8.037,3.689,7.091,false],[-3.434,4.167,7.728,true],
+const vuelos=[[-8.237,3.289,7.091,false],[-3.234,3.767,7.728,true],
  [1.082,1.936,7.722,true],[2.475,.842,7.109,false],[5.561,2.813,7.095,false]]
-const macizos=[[-13.721,-9.878,7.064],[-6.197,-5.511,7.121],
+const macizos=[[-13.721,-9.878,7.064],[-6.597,-5.111,7.121],
  [-1.357,.119,7.164],[2.892,4.161,7.034],[6.958,13.721,7.038]]
 function planta(c,cerca,nivel){
  // El fondo visible desde Laureles mantiene sus posiciones.
@@ -135,6 +135,9 @@ function planta(c,cerca,nivel){
   }
  }
  lateral(c,cerca,nivel)
+ // En el escorzo de la Lonja se ve una ventana vertical en la pilastra
+ // entre el vuelo de lamas y el primer balcón acristalado.
+ if(nivel<8)ventana(c,-5.848,1.581,7.169,.867,1.269,2,0x33424f,cerca)
  if(nivel<7){
   for(const args of vuelos)balcon(c,...args,cerca)
   for(const [x,z,w,h,y] of [[-10.991,7.102,.862,1.691,1.567],[-.635,7.202,.851,1.324,1.591],
@@ -143,8 +146,8 @@ function planta(c,cerca,nivel){
    if(cerca)c(x,y-h*.5-.051,z+.056,w+.157,.076,.209,arena)
   }
  }else if(nivel===7){
-  balcon(c,-8.037,3.689,7.091,false,cerca)
-  balcon(c,-3.434,4.167,7.728,true,cerca)
+  balcon(c,-8.237,3.289,7.091,false,cerca)
+  balcon(c,-3.234,3.767,7.728,true,cerca)
   ventana(c,-.634,1.492,7.179,1.057,1.819,2,azul,cerca)
   ventana(c,3.014,1.64,7.139,5.142,1.292,7,azul,cerca)
   ventana(c,8.789,1.548,7.093,1.088,1.268,2,azul,cerca)
@@ -176,7 +179,13 @@ function cubierta(c,tela){
 }
 function torre(d,c,tela){
  const medio=(base+H)/2,h=H-base
- c(0,medio,-.825,27.44,h,13.366,crema)
+ // Hueco de una sola altura para mostrar el interior de la galería.
+ c(0,base+paso/2,-.825,27.44,paso,13.366,crema)
+ const corte=base+2*paso
+ c(0,(H+corte)/2,-.825,27.44,H-corte,13.366,crema)
+ c(0,corte-paso/2,-3.729,27.44,paso,7.558,crema)
+ c(-10.33,corte-paso/2,2.954,6.78,paso,5.808,crema)
+ c(6.09,corte-paso/2,2.954,15.26,paso,5.808,crema)
  c(-4.554,medio,-7.728,.868,h,.519,arena)
  c(-7.359,medio,-7.954,.576,h,.926,crema)
  tela(0,medio,-7.521,27.434,h,false,Math.PI)
@@ -225,7 +234,18 @@ function placa(g){
  g.restore()
 }
 function acceso(d,c,tela){
- c(0,1.427,-1.912,27.429,4.774,11.206,crema)
+ c(0,1.427,-4.115,27.429,4.774,6.8,crema)
+ c(1.12,1.427,1.489,12.514,4.774,4.408,crema)
+ c(-5.165,1.923,2.933,.077,2.999,1.362,metal)
+ c(-5.218,1.926,2.933,.034,2.924,1.289,0x182832)
+ c(-5.241,3.05,2.933,.037,.069,1.345,plata)
+ c(-9.425,.041,2.438,8.58,.702,6.324,piedra)
+ c(-12.687,1.862,1.731,.682,3.579,.713,crema)
+ c(-8.691,1.862,1.731,.698,3.579,.713,crema)
+ c(-11.996,.518,5.637,3.156,.604,.351,crema)
+ c(-11.996,.816,5.643,3.147,.095,.386,marfil)
+ for(let i=0;i<3;i++)flores(d,-12.785+i*.765,.482,6.175,59+i)
+ c(-11.987,.067,6.243,3.15,.854,.812,piedra)
  c(0,3.663,5.427,27.438,.332,4.046,marfil)
  c(-.032,1.629,4.512,6.758,3.915,2.734,arena)
  // La abertura sobre el letrero corre hasta el pilar del vestíbulo.
@@ -305,9 +325,162 @@ function antejardin(d,c,tela){
   c(x,y-.346,(desde+15.224)/2,1.475,.692,15.224-desde,0xa8a8a7)
  }
 }
+
+// La muestra interior queda tras una sola corredera. La posición dentro
+// del tercer piso es provisional. Solo se ven el estar y la cocina.
+const suelo=base+paso+.225,roble=0xd2bda2,topo=0xb8a498,hueso=0xf3ece2
+const cuero=0xe5d1b3,grafito=0x23252a,pizarra=0x706867
+function estar(c,cerca){
+ c(-4.24,-.112,2.954,5.4,.224,5.801,piedra)
+ c(-4.24,2.627,2.954,5.4,.283,5.807,hueso)
+ c(-4.24,1.23,.073,5.4,2.52,.046,topo)
+ c(-1.569,1.231,2.954,.058,2.52,5.805,hueso)
+ c(-6.911,1.231,2.954,.058,2.52,5.805,hueso)
+ c(-5.082,1.231,5.161,.117,2.52,1.369,topo)
+ c(-5.011,1.608,5.142,.049,1.116,.728,0x372b25)
+ c(-4.978,1.608,5.142,.024,1.024,.647,0x976d51)
+ c(-3.32,1.16,5.751,3.41,2.33,.04,0xe0d3b8)
+ for(let i=0;i<6;i++)c(-4.741+i*.563,1.16,5.701,.539,2.32,.041,i%2?0xf9f6eb:0xfffdf2)
+ c(-3.315,2.366,5.711,3.414,.215,.192,topo)
+ c(-2.155,1.069,.144,.919,2.136,.113,roble)
+ c(-4.481,1.243,.578,.161,2.497,.973,topo)
+ c(-4.38,1.048,.582,.055,2.09,.865,roble)
+ c(-2.499,1.083,.224,.176,.028,.06,metal)
+ c(-3.447,.049,.115,1.656,.101,.047,piedra)
+ // Cocina en L con barra de canto continuo y nevera en el paso lateral.
+ c(-5.729,1.233,.586,2.334,2.506,1.069,hueso)
+ c(-6.513,.437,2.367,.692,.828,2.475,roble)
+ c(-5.557,.437,1.442,1.222,.828,.636,roble)
+ c(-6.51,.853,2.381,.745,.064,2.514,pizarra)
+ c(-5.537,.853,1.453,1.218,.064,.669,pizarra)
+ c(-6.68,2.037,2.374,.405,.876,2.49,roble)
+ c(-5.513,2.037,1.327,1.949,.876,.416,roble)
+ c(-5.54,1.544,1.432,.778,.135,.585,grafito)
+ c(-5.552,.896,1.475,.619,.037,.513,grafito)
+ c(-5.552,.456,1.778,.626,.669,.049,grafito)
+ c(-5.552,.693,1.816,.574,.044,.042,plata)
+ c(-6.457,.891,2.517,.461,.018,.613,acero)
+ c(-6.441,.906,4.112,.784,1.801,.88,acero)
+ c(-6.028,1.252,4.112,.055,.023,.866,grafito)
+ c(-5.986,1.193,5.72,1.81,2.382,.06,arena)
+ c(-5.986,1.507,5.668,1.659,1.384,.066,plata)
+ for(const s of [-1,1]){
+  c(-5.986+.401*s,1.52,5.612,.774,1.291,.06,0xd2e9ee)
+  c(-5.986+.401*s,.99,5.574,.772,.226,.04,s>0?0x9eb083:0x80956c)
+ }
+ c(-4.681,1.069,2.287,.451,.063,2.173,pizarra)
+ c(-4.681,.521,3.341,.451,1.042,.067,pizarra)
+ if(!cerca)return
+ for(let i=0;i<10;i++)for(let j=0;j<7;j++){
+  const w=5.274/7
+  c(-6.879+w*(j+.5),.003,.379+.566*i,w-.002,.006,.564,
+   [0xd6c4a9,0xd9c8b3,0xe2d1b9,0xddcdb9,0xc8b8a3][(j*j+i*3+j*i)%5])
+ }
+ for(const x of [-2.564,-1.743])c(x,1.068,.208,.053,2.131,.063,0xbfa78c)
+ for(const x of [-6.263,-5.895,-5.163,-4.789])c(x,2.048,1.542,.008,.846,.019,0x978476)
+ for(let i=1;i<6;i++)c(-6.47,2.042,1.124+i*.415,.025,.856,.009,0xa69781)
+ for(let i=0;i<3;i++)c(-6.162,.138+i*.219,3.244,.034,.018,.47,acero)
+ for(let i=0;i<2;i++)c(-6.02,.729,4.481-i*.083,.058,.226,.076,0x616a72)
+ c(-6.463,1.041,2.913,.037,.364,.037,plata)
+ c(-6.463,1.21,2.791,.037,.037,.275,plata)
+ c(-6.463,1.184,2.664,.036,.092,.037,plata)
+ c(-4.435,1.417,1.321,.047,.197,.129,marfil)
+ for(const x of [-3.01,-3.986])c(x,1.105,.104,.077,.146,.028,marfil)
+}
+// Reflejo fijo para la vista «cocina». Proyectamos los mismos muebles
+// sobre el espejo a través del ojo simétrico, sin una segunda escena.
+const ojoCocina=[-1.911,1.456,4.55]
+function espejo(T){
+ const lienzo=document.createElement('canvas')
+ lienzo.width=lienzo.height=256
+ const g=lienzo.getContext('2d'),[x,y,z]=ojoCocina,f=z-.201,caras=[]
+ const proyectar=(a,b,h)=>{
+  const s=f/(f+h-.201)
+  return [128+234*(x+3.506+(a-x)*s),128-234*(y-1.271+(b-y)*s)]
+ }
+ estar((u,v,k,w,h,m,color)=>{
+  if(k<=.265)return
+  const a=u-w/2,b=u+w/2,r=v-h/2,t=v+h/2,p=Math.max(.202,k-m/2),q=k+m/2
+  const cara=(z,tono,...pt)=>caras.push([z,tono,pt.map(v=>proyectar(...v)),color])
+  cara(p,1,[a,r,p],[b,r,p],[b,t,p],[a,t,p])
+  const l=x>b?b:a
+  if(x>b||x<a)cara(k,.75,[l,r,p],[l,r,q],[l,t,q],[l,t,p])
+  if(y>t)cara(k,1.1,[a,t,p],[b,t,p],[b,t,q],[a,t,q])
+ },false)
+ g.fillStyle='#deecf1'
+ g.fillRect(0,0,256,256)
+ for(const [,tono,pt,col] of caras.sort((a,b)=>b[0]-a[0])){
+  const canal=s=>Math.min(255,Math.round((col>>s&255)*tono))
+  g.fillStyle='rgb('+[canal(16),canal(8),canal(0)].join(',')+')'
+  g.beginPath()
+  for(const [a,b] of pt)g.lineTo(a,b)
+  g.closePath()
+  g.fill()
+ }
+ g.fillStyle='rgba(179,205,214,.23)'
+ g.fillRect(0,0,256,256)
+ const map=new T.CanvasTexture(lienzo)
+ map.colorSpace=T.SRGBColorSpace
+ return {geometria:new T.CircleGeometry(.547,48),map}
+}
+function muebles(d,c){
+ d.planta('riomar-madrid-estar',0,suelo,0,0,1,poner=>estar(poner,d.detalle))
+ const coj=(x,y,z,w,h,f)=>d.cojin(x,suelo+y,z,w*.5,h*.5,f*.5,cuero)
+ for(const [x,z,t,n] of [[-3.109,4.921,1,2],[-2.943,2.207,-1,1]]){
+  const w=.694*n
+  c(x,suelo+.072,z,w+.17,.112,.662,0x544135)
+  coj(x,.249,z,w+.478,.346,.911)
+  for(let i=0;i<n;i++){
+   const u=x+(i-(n-1)*.5)*.694
+   coj(u,.415,z-.078*t,.704,.198,.712)
+   coj(u,.686,z+.291*t,.717,.578,.283)
+   if(d.detalle)coj(u,.596,z+.179*t,.654,.224,.156)
+  }
+  for(const s of [-1,1]){
+   coj(x+s*(w+.233)*.5,.442,z,.232,.378,.839)
+   coj(x+s*(w+.202)*.5,.617,z-.063*t,.278,.149,.616)
+  }
+ }
+ c(-4.106,suelo+.168,3.711,.619,.233,.681,0x58453c)
+ coj(-4.106,.283,3.711,.69,.382,.724)
+ d.cristalClaro(-2.993,suelo+.434,3.593,1.379,.027,.717,0xb2c6bd)
+ for(const s of [-1,1]){
+  c(-2.993+s*.546,suelo+.187,3.593,.143,.364,.544,grafito)
+  d.tronco(-2.993+s*.546,suelo+.391,3.593,.041,.041,.067,acero)
+ }
+ d.redondo(-3.506,suelo+1.271,.143,.562,.562,.026,metal)
+ d.redondo(-3.506,suelo+1.271,.167,.549,.549,.027,0xadc0c1)
+ if(!d.detalle)return
+ d.superficie(-3.506,suelo+1.271,.201,'Sala de Madrid · espejo',espejo)
+ d.caja(-4.681,suelo+1.103,2.287,.451,.011,2.173,0,pizarra,'lavado')
+ d.caja(-4.681,suelo+.521,3.379,.451,1.042,.011,0,pizarra,'lavado')
+ for(let i=0;i<5;i++){
+  const q=i*2
+  d.esfera(-4.961,suelo+1.51+.261*cos(q),5.128+.107*sin(q),.011,.052+.029*i,.117,i%2?0x623b29:0xb29164)
+ }
+ for(let i=0;i<4;i++){
+  const x=-5.558+.155*(i%2?1:-1),z=1.466+.121*(i<2?1:-1)
+  d.tronco(x,suelo+.926,z,.088,.088,.024,0x555456)
+  d.tronco(x,suelo+.949,z,.068,.068,.022,grafito)
+ }
+ // Tres arcos de la lámpara. Los tensores convergen en el rosetón.
+ const x=-3.108,z=3.575
+ d.tronco(x,suelo+2.461,z,.093,.093,.059,metal)
+ for(let k=0;k<3;k++){
+  const u=.432*cos(k*2.094),v=.432*sin(k*2.094)
+  const p=t=>[x+u*t,suelo+1.92+.033*k+.148*t*t,z+v*t]
+  for(let i=0;i<10;i++)d.viga(...p(i*.2-1),...p(i*.2-.8),.027,plata)
+  for(const s of [-1,1])d.viga(...p(s),x,suelo+2.445,z,.004,acero)
+ }
+}
+
 function perspectiva(vista,nombre,i,j,h,inclinacion,campo){
  const [x,z]=punto(i,j)
  return {vista,nombre,origen:[X,Z],ojo:[x,h,z],rumbo:atan2(X-x,z-Z),inclinacion,campo}
+}
+function toma(vista,nombre,u,h,v,a,e,campo,encuadre){
+ const [x,z]=punto(u,v)
+ return {vista,nombre,origen:[X,Z],ojo:[x,h,z],rumbo:a-A,inclinacion:e,campo,encuadre}
 }
 const [x,z]=punto(-7.033,25.292),[u,v]=punto(-.517,6.81)
 export const rioMadrid=[{
@@ -316,14 +489,18 @@ export const rioMadrid=[{
  pisosJuego:9,alturaJuego:H,ocultar:[[X,Z]],
  edificio:{x:X,z:Z,h:H,ancho:27.69,encuadre:.542,nombre:'Edificio Madrid'},
  perspectivas:[perspectiva('costado','Costado y calle 85',-43.111,25.712,28.101,.218,49),
-  perspectiva('cubierta','Cubierta y parte posterior',-39.472,-29.191,41.827,.464,48)],
- alcance:'Acceso y balcón en fotos de calle. Costado, paños superiores y cubierta en tres vistas aéreas. Alturas y lado del parque estimados.',
+  perspectiva('cubierta','Cubierta y parte posterior',-39.472,-29.191,41.827,.464,48),
+  toma('lonja','Desde la otra acera en 2019',22.46981,1.54,31.2364,-.8399847,-.195969,31.09961,.43478),
+  toma('sala','Sala de muestra',-2.673,suelo+1.526,.448,3.372,.164,58,.682),
+  toma('cocina','Cocina y recibidor',ojoCocina[0],suelo+ojoCocina[1],ojoCocina[2],-.627,.15,63,.83)],
+ alcance:'Acceso y balcón en fotos de calle. Costado, paños superiores y cubierta en tres vistas aéreas. Sala y cocina según la galería. Ubicación interior, alturas y lado del parque estimados.',
  fuente:'https://grupovpglobal.com/inmobiliaria/',
  dibujar(d){
   d.orientar(X,Z,A)
   const c=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t),panos=[]
   const tela=d.detalle?(...p)=>panos.push(p):()=>{}
   torre(d,c,tela)
+  muebles(d,c)
   acceso(d,c,tela)
   antejardin(d,c,tela)
   if(d.detalle)d.superficie(0,0,0,'Ladrillo claro del Madrid',T=>ladrillos(T,panos))
