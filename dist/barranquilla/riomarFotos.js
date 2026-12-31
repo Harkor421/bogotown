@@ -391,77 +391,254 @@ const ojosBoutique=ojos52(-2652.52,-1134.75,2.974,[
   ['teja','Tejado al costado del hotel',8.142,1.82,8.538,.035,.164,42]
 ])
 
-// En Plaza 59 el local de la esquina vuelve sobre la cara perpendicular.
-// Los cristales terminan detrás de la perfilería y las sillas de la terraza.
-function epoca(d){
-  const {c,cuerpo,paño,placa,planta,jardin}=predio(d,-1337.15,-1152.95,.897)
-  const azul=0x224574,tinta=0x162f57,miel=0xae865a
-  cuerpo(-.88,-4.033,21.46,5.78,7.61,marfil)
-  cuerpo(-.31,-10.806,9.891,5.78,8.09,marfil)
-  c(-15.414,2.171,-6.227,8.59,7.25,15.02,marfil,.267)
-  c(6.13,2.23,-8.173,3.713,7.1,16.112,hueso,-.242)
-  c(-.946,5.876,-3.77,21.965,.229,8.96,hueso)
-  // El extremo izquierdo del volumen sigue la alineación oblicua del lote.
-  for(let i=0;i<6;i++){
-    const u=-18.421+i*1.151,v=2.402-.273*(u+18.421)
-    c(u,2.404,v,1.142,3.683,.137,0x4f6f79,.267)
-    c(u-.514,2.404,v+.276,.088,3.729,.113,marfil,.267)
-    c(u,4.646,v+.191,1.211,.438,.54,hueso,.267)
-  }
-  paño(3.62,2.28,-.099,11.74,3.975,8,0x6794a4,niebla)
-  paño(-6.47,2.19,-.118,7.24,3.767,5,0x547683,gris)
-  for(const u of [-10.29,-2.549,9.549])c(u,2.316,.09,.477,4.944,.55,marfil)
-  c(3.522,4.796,.348,12.38,1.147,.193,azul)
-  placa(3.563,4.789,.462,5.48,1.067,'É P O C A','#ffe7ae','500 107px Georgia,serif')
-  placa(-.187,4.779,.462,3.11,.495,'SPECIALTY COFFEE','#fff6dd')
-  placa(7.531,4.776,.462,3.11,.495,'ALL DAY CAFÉ','#fff6dd')
-  for(const s of lados){
-    c(3.522,4.796+s*.513,.457,12.291,.028,.027,marfil)
-    c(3.522+s*6.11,4.796,.457,.028,1.029,.027,marfil)
-    c(3.51+s*.161,1.759,.091,.036,.828,.063,laton)
-  }
-  // Retorno del rótulo y persianas de listones orientales.
-  c(9.822,4.794,-3.671,.169,1.132,7.987,tinta)
-  c(9.797,2.438,-3.483,.187,3.2,7.33,0x50778b)
-  placa(9.938,4.829,-2.884,5.42,1.011,'É P O C A','#ffe7ae','500 107px Georgia,serif',PI/2)
-  if(d.detalle)for(let i=0;i<19;i++)c(9.939,1.107+i*.149,-3.478,.089,.071,7.31,miel)
-  c(2.057,5.52,1.662,15.704,.219,4.771,marfil)
-  c(2.057,5.378,1.846,15.694,.072,4.231,0xd1c3ae)
-  // Pavimento, bombillas esféricas y mesas de la galería.
-  c(3.472,-.33,1.96,13.19,1.182,3.919,gris)
-  if(d.detalle){
-    for(let j=0;j<4;j++)for(let i=0;i<13;i++)c(i-2.5,.267,j+.47,.995,.032,.957,(i+j)%2?hueso:niebla)
-    for(let i=0;i<9;i++){
-      c(i*1.643-4.46,5.307,3.116,.16,.063,.151,luz)
-      if(i%2===0){
-        const u=-1.69+i*1.299
-        c(u,3.951,.483,.031,.643,.03,nogal)
-        d.esfera(u,3.516,.48,.179,.18,.183,luz)
-      }
+// Plaza 59. Se fija el origen en el encuentro de los dos frentes de
+// Garmin. La calle 84 está hacia +v y la carrera 59 hacia +u.
+const X59=-1337.8812,Z59=-1144.9985,A59=.897
+const punto59=(u,v)=>[X59+cos(A59)*u+sin(A59)*v,Z59-sin(A59)*u+cos(A59)*v]
+const bloque59=(u,v,w,f)=>[...punto59(u,v),...punto59(w,v),...punto59(w,f),...punto59(u,f)]
+const vistas59=ojos52(X59,Z59,A59,[
+  ['galeria','La galería de Plaza 59 desde la acera opuesta',-21.348,2.865,20.721,.69821,.07433,45.63],
+  ['relojes','Garmin y entrada a la galería',-20.808,2.13,7.204,1.07978,.16588,41.95],
+  ['terraza','Época y la escalera del costado',26.424,2.168,3.812,-.624,.064,69.21],
+  ['mercado','Vitrina del segundo nivel',14.286,5.697,1.18,-.856,.12,78],
+  ['barra','Mostrador de Época',16.622,2.128,-1.168,.686,-.086,59]
+])
+
+// Las carpinterías y el mobiliario cercano comparten una sola geometría
+// de color por vértice. Las láminas de cristal se dibujan aparte.
+function detalles59(T,partes){
+  const pos=[],rgb=[],idx=[],c=new T.Color()
+  const caras=[0,2,1,1,2,3,4,5,6,6,5,7,0,4,2,2,4,6,1,3,5,5,3,7,0,1,4,4,1,5,2,6,3,3,6,7]
+  for(const [x,y,z,w,h,f,tono] of partes){
+    const k=pos.length/3
+    c.set(tono)
+    for(let j=0;j<8;j++){
+      pos.push(x+(j&1?w:-w)/2,y+(j&2?h:-h)/2,z+(j&4?f:-f)/2)
+      rgb.push(c.r,c.g,c.b)
     }
-    for(const u of [-.358,1.359,6.087,7.795]){
-      const v=2.104
-      d.tronco(u,1.071,v,.461,.461,.081,nogal)
-      d.tronco(u,.662,v,.045,.045,.742,grafito)
-      for(const s of lados){
-        c(u,.748,v+s*.732,.52,.08,.514,miel)
-        c(u,1.053,v+s*.955,.53,.323,.056,nogal)
-        for(const k of lados){
-          c(u+k*.22,.732,v+s*.965,.045,.883,.051,grafito)
-          c(u+k*.22,.513,v+s*.542,.045,.431,.043,grafito)
-        }
-      }
-    }
-    planta(-1.91,1.117,2.34);planta(8.978,.883,2.42)
-    c(1.734,1.001,3.144,.761,1.253,.064,nogal)
-    c(1.733,1.008,3.187,.68,1.099,.049,grafito)
-    placa(1.731,1.262,3.229,.596,.32,'CAFÉ','#fff3cf')
-    for(let i=0;i<6;i++)c(1.723,1.042-.082*i,3.217,.38+.12*cos(i),.021,.021,marfil)
+    for(const j of caras)idx.push(k+j)
   }
-  jardin(-3.377,.677,2.359,marfil,.568)
-  d.orientar()
+  const geometria=new T.BufferGeometry()
+  geometria.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  geometria.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+  geometria.setIndex(idx)
+  geometria.computeVertexNormals()
+  return {geometria,coloresPropios:true}
 }
 
+function epoca(d){
+  const {c,placa,planta}=predio(d,X59,Z59,A59)
+  const azul=0x20395d,tinta=0x152c56,miel=0xbd945f,yeso=0xefece3,
+    perfil=0xc9d1d0,crema=0xddd7cf,metal=0x414548,
+    vidrio=0x5f828b,vidrioClaro=0x9dbfc2,oscuro=0x131e27,pan=0xe8b15b
+  const piezas=[],b=(...p)=>{if(d.detalle)piezas.push(p)}
+  const cristal=(x,y,z,w,h,f)=>d.cristalClaro(x,y,z,w,h,f,d.detalle?vidrioClaro:vidrio)
+  // La cartografía anterior representa una U retranqueada. Se estiman
+  // los linderos del fondo y se abre el patio de estacionamiento actual.
+  c(12,-.368,-8,24,1.554,16,gris)
+  c(-6.9,-.372,-15.172,13.8,1.562,4.744,gris)
+  c(12,4.59,-15.924,24.01,8.467,.171,crema)
+  c(23.92,4.59,-11.74,.172,8.467,8.42,crema)
+  c(-6.821,4.59,-17.435,13.983,8.476,.199,crema)
+  c(-13.707,4.59,-15.107,.201,8.484,4.861,yeso)
+  c(.057,4.592,-16.652,.166,8.489,1.571,yeso)
+  // Interiores en sombra tras el vidrio. Se deja libre la esquina del café.
+  c(8.67,4.01,-3.818,14.112,7.315,.161,0x4c4f4b)
+  c(2.893,4.01,-8.249,.173,7.32,9.202,0x37474e)
+  c(-6.916,4.02,-16.041,13.691,7.3,.154,0x494b49)
+  c(16.012,4.031,-3.84,.125,7.171,7.739,crema)
+  c(20.009,4.056,-7.623,8.081,7.266,.187,tinta)
+  for(const [y,h] of [[3.999,.313],[7.934,.252]]){
+    d.cieloRaso(11.876,y,-7.344,26.67,h,17.937,0x899094)
+    d.cieloRaso(-7.987,y,-14.292,12.388,h,6.515,0x899094)
+    c(11.881,y+.031,1.64,26.712,h+.078,.093,yeso)
+    c(-1.492,y+.033,-4.729,.136,h+.081,12.787,yeso)
+    c(25.222,y+.032,-7.277,.121,h+.081,17.899,yeso)
+    c(-7.82,y+.033,-11.025,12.794,h+.079,.121,yeso)
+  }
+  c(12.02,8.623,-8.181,24.107,1.17,16.483,crema)
+  c(-6.954,8.624,-15.244,13.946,1.172,5.008,crema)
+  // Cada cara tiene pilares de dos niveles, escaparates bajos y una
+  // baranda continua de vidrio. Las tres esquinas conservan el retorno.
+  function paños(x,z,a,bordes,extremos,atras=.24){
+    const C=Math.round(cos(a)),S=Math.round(sin(a))
+    const q=(fn,u,y,v,w,h,f,t)=>fn(x+C*u+S*v,y,z-S*u+C*v,C?w:f,h,C?f:w,t)
+    const lo=bordes[0],hi=bordes.at(-1),m=(lo+hi)*.5
+    q(cristal,m,1.854,-.084,hi-lo,2.882,.052)
+    q(cristal,m,5.881,-atras,hi-lo,3.449,.049)
+    q(c,m,3.523,-.065,hi-lo,.676,.147,crema)
+    q(c,m,7.461,-.054,hi-lo,.688,.116,yeso)
+    const [i,j]=extremos,n=Math.ceil((j-i)/1.624)
+    q(cristal,(i+j)/2,4.692,1.518,j-i,1.042,.041)
+    q(c,(i+j)/2,5.224,1.518,j-i,.042,.052,perfil)
+    for(const u of bordes){
+      // Un solo pilar por esquina compartida.
+      if((a===-PI/2&&u===0)||(a===PI/2&&u===.193)||(x<0&&u===13.503))continue
+      q(c,u,4.084,0,.432,7.359,.405,yeso)
+    }
+    if(!d.detalle)return
+    for(let k=0;k<=n;k++){
+      const u=i+(j-i)*k/n
+      q(b,u,4.68,1.519,.047,1.082,.065,metal)
+      q(b,u,4.203,1.516,.081,.108,.089,perfil)
+    }
+    for(let k=1;k<bordes.length;k++){
+      const l=bordes[k-1],r=bordes[k],s=Math.ceil((r-l)/1.76)
+      for(let t=1;t<s;t++)for(const [y,v,h] of [[1.796,-.083,2.78],[5.651,-atras,2.985]])
+        q(b,l+t*(r-l)/s,y,v,.052,h,.076,perfil)
+      for(const s of [-1,1])q(b,(r+l)/2+s*.168,1.537,-.026,.036,.673,.049,metal)
+      q(b,(r+l)/2,3.806,.787,.169,.028,.169,luz)
+    }
+  }
+  paños(0,0,0,[0,4.292,9.474,15.597,20.266,24],[-1.50,25.171],.411)
+  paños(0,0,-PI/2,[-12.78,-7.066,-3.344,0],[-11.242,1.52])
+  paños(-13.69,-12.81,0,[0,4.997,10.237,13.503],[-.452,12.22])
+  paños(23.989,0,PI/2,[.193,3.755,7.548],[-1.429,7.56])
+
+  // Garmin ocupa los locales 5 y 6. La banda de marca vuelve desde
+  // el extremo del escaparate junto al aparcamiento hasta la calle 84.
+  c(-.147,3.499,-6.366,.221,.774,12.374,oscuro)
+  c(2.164,3.496,.167,3.868,.779,.183,oscuro)
+  placa(2.167,3.507,.273,2.972,.423,'GARMIN','#f1f2ee')
+  for(const [v,t] of [[-10.676,'SHOKZ'],[-6.923,'GARMIN'],[-2.561,'Tacx']])
+    placa(-.281,3.507,v,2.66,.416,t,'#f1f2ee','600 98px sans-serif',-PI/2)
+  c(6.887,3.521,.091,4.745,.719,.153,0x996d5c)
+  placa(6.886,3.528,.184,3.153,.394,'agua bendita','#fff2dd','500 92px Georgia,serif')
+  c(-1.653,1.759,-12.789,2.677,2.733,.077,oscuro)
+  c(-1.653,3.497,-12.758,2.711,.707,.325,crema)
+  placa(-1.656,3.535,-12.57,2.088,.358,'PLAZA 59','#212528','700 98px sans-serif')
+  for(let j=0;j<4;j++){
+    b(-2.541+j*.591,1.713,-12.695,.041,2.582,.054,perfil)
+    b(1.71,1.844+j*.33,-6.71,.351,.073,9.75,perfil)
+  }
+  for(let j=0;j<11;j++)b(.685,1.334+.146*sin(j),-11.5+j*.981,.508,.84,.497,j%3?metal:crema)
+  // Franja de Época, dos paños con persianas en la vuelta de la 59.
+  c(19.876,3.504,.291,7.831,.737,.206,azul)
+  c(24.287,3.498,-3.836,.222,.74,7.197,tinta)
+  placa(19.875,3.505,.418,3.036,.561,'É P O C A','#ffe7ae','500 107px Georgia,serif')
+  placa(17.127,3.505,.418,1.921,.269,'SPECIALTY COFFEE','#fff6dd')
+  placa(22.62,3.505,.418,1.889,.269,'ALL DAY CAFÉ','#fff6dd')
+  placa(24.414,3.508,-1.955,2.547,.521,'É P O C A','#ffe7ae','500 107px Georgia,serif',PI/2)
+  placa(24.414,3.508,-5.573,2.773,.278,'COFFEE   •   BRUNCH','#fff6dd','600 98px sans-serif',PI/2)
+  for(const s of lados){
+    b(19.872,3.505+s*.304,.406,7.723,.018,.016,perfil)
+    b(19.872+s*3.854,3.505,.406,.018,.608,.016,perfil)
+    for(let i=0;i<16;i++)b(23.875,1.318+i*.11,-3.811+s*1.849,.083,.054,3.325,miel)
+  }
+  // La barra, vitrina, repisas, lámparas y taburetes siguen la foto de
+  // la cafetería. La ubicación del mostrador dentro del local se estima.
+  if(d.detalle){
+    c(20.06,.456,-3.777,7.72,.088,7.439,marfil)
+    b(20.371,1.022,-5.649,5.402,1.124,1.101,miel)
+    b(20.375,1.563,-5.649,5.529,.111,1.186,niebla)
+    for(let j=0;j<36;j++)b(17.803+j*.147,1.016,-5.083,.061,.913,.076,0xdaae76)
+    cristal(18.626,1.934,-5.144,1.931,.704,.019)
+    for(const h of [1.682,1.979,2.311])b(18.624,h,-5.494,1.946,.06,.755,grafito)
+    for(let j=0;j<9;j++)b(17.894+.368*(j%5),j<5?1.783:2.082,-5.329,.259,.129,.227,j%3?pan:miel)
+    for(let j=0;j<5;j++){
+      const x=18.207+j*.981
+      b(x,.922,-4.692,.079,.88,.081,grafito)
+      d.tronco(x,1.353,-4.692,.281,.265,.089,nogal)
+      b(x,3.459,-5.58,.043,.868,.045,grafito)
+      d.esfera(x,2.943,-5.58,.244,.238,.244,luz)
+      b(x,2.297,-7.361,.066,2.059,.059,nogal)
+    }
+    for(const y of [1.497,2.007,2.513,3.044])b(20.179,y,-7.263,5.603,.078,.324,nogal)
+    for(let j=0;j<38;j++){
+      const x=17.649+.319*(j%16),y=1.539+[0,.511,1.022][Math.floor(j/16)]
+      const t=[0x8a6138,0x38563b,vidrio,crema][j%4]
+      b(x,y+.157,-7.193,.097,.314,.121,t)
+      b(x,y+.362,-7.193,.047,.096,.055,t)
+      b(x,y+.156,-7.129,.096,.113,.012,j%2?0xeccf8e:0x722f1b)
+    }
+    // Luminaria lineal de la barra y carpintería superior.
+    b(20.364,1.487,-5.027,5.362,.041,.043,luz)
+    b(20.421,3.691,-5.565,7.031,.195,.381,arena)
+    for(const x of [17.75,20.312,22.842])b(x,3.693,-3.512,.249,.201,6.864,arena)
+    for(let j=0;j<9;j++){
+      const u=17.423+.419*(j%5)
+      b(u,j<5?1.742:2.044,-5.361,.339,.033,.265,cal)
+    }
+    for(const [u,v] of [[17.572,-1.447],[21.733,-1.414],[22.938,-3.05],[17.98,1.131],[22.516,1.078]]){
+      d.tronco(u,1.183,v,.44,.44,.08,nogal)
+      b(u,.794,v,.091,.775,.092,grafito)
+      for(const s of lados){
+        b(u+s*.654,.687,v,.126,.548,.128,nogal)
+        b(u+s*.654,.957,v,.445,.068,.433,nogal)
+        b(u+s*.873,1.137,v,.065,.389,.432,nogal)
+      }
+    }
+    planta(16.473,.871,2.04)
+    planta(23.745,.62,2.08)
+  }
+  // Escalera abierta junto al retorno de las persianas.
+  c(12.39,-.362,1.227,26.582,1.544,2.451,gris)
+  c(-1.13,-.346,-6.235,2.177,1.512,12.617,gris)
+  c(-8.041,-.366,-11.831,11.79,1.555,1.918,gris)
+  c(24.962,-.332,-3.692,1.94,1.479,7.662,gris)
+  for(let j=0;j<5;j++)
+    c(18.991,-.501,2.601+j*.276,8.11,1.53-j*.328,.289,crema)
+  if(d.detalle){
+    d.adoquin(12.257,1.179,25.644,2.272,0xbcc0be,.43)
+    for(const v of [-.59,-2.73,-4.806,-6.865])b(25.927,.843,v,.065,.987,.065,perfil)
+    b(25.926,1.375,-3.733,.079,.086,6.436,perfil)
+    b(25.926,1.301,-3.733,.059,.062,6.436,metal)
+    cristal(25.92,.898,-3.733,.048,.84,6.28)
+    for(const v of [-2.27,-3.93,-5.61]){
+      b(25.731,.604,v,.496,.387,1.497,marfil)
+      for(let j=0;j<7;j++)d.mata(25.758,.736,v-.49+j*.143,.585+.312*sin(j*4),j,0x477837)
+    }
+  }
+
+  // Vitrina de Global Gourmet según su foto del local 11. El número
+  // acredita la segunda planta, la posición en ella es aproximada.
+  c(11.525,6.928,-.217,4.123,.615,.176,oscuro)
+  placa(10.721,6.913,-.107,1.115,.437,'Global','#fffdf1')
+  placa(12.216,6.917,-.107,1.796,.444,'gourmet','#ffc040')
+  if(d.detalle){
+    for(const x of [10.201,11.931,13.636])b(x,5.173,-.959,.061,1.993,.12,metal)
+    for(let j=0;j<4;j++){
+      const y=4.304+j*.475
+      b(11.923,y,-.981,3.459,.065,.442,miel)
+      for(let i=0;i<15;i++){
+        const h=.153+.144*(1+sin(3*i+j))*.5
+        b(10.398+i*.215,y+.032+h/2,-.934,.15,h,.156,
+          [0xaf4935,marfil,0xdfac5a,0xbc6c37,0x698149][(i+j*4)%5])
+        b(10.398+i*.215,y+.036+h,-.934,.151,.023,.157,j%2?crema:laton)
+        b(10.398+i*.215,y+.033+h*.423,-.853,.107,.046,.012,j%2?marfil:0x5e3339)
+      }
+    }
+    b(-8.121,.238,-7.457,10.614,.533,4.481,0x908e88)
+    b(-11.17,7.508,-12.657,1.41,.642,.132,0x982737)
+    placa(-11.174,7.52,-12.574,1.101,.393,'like','#fec04e','600 100px sans-serif')
+    d.adoquin(-8.121,-7.457,10.622,4.478,0xb4b1a5,.52)
+    for(let x=-12.902;x<=-2.99;x+=2.384){
+      b(x,.584,-7.517,.065,.066,4.502,0xeec56b)
+      for(const u of [.5,1.72])b(x+u,.682,-9.119,.761,.191,.175,metal)
+    }
+    b(-9.509,.818,-4.284,.069,1.318,.068,metal)
+    b(-9.508,1.242,-4.242,1.327,.697,.078,grafito)
+    placa(-9.512,1.235,-4.186,1.242,.289,'PARQUEADERO','#f5f7ec')
+    // Borde floral entre la galería y el andén de la 84.
+    b(6.874,.178,3.265,12.565,.54,.476,gris)
+    for(let j=0;j<21;j++){
+      const u=1.01+j*.586
+      d.esfera(u,.586,3.261,.369,.244+.063*sin(j),.234,j%4?0x485e30:0x759546)
+      if(j%3===0)d.esfera(u,.739,3.405,.102,.111,.071,0xdd7848)
+    }
+    d.superficie(0,0,0,'Plaza 59 · montantes, galería y mostradores',T=>detalles59(T,piezas))
+  }
+  d.orientar()
+}
+const plaza59={
+  ...vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],
+    -1316.63,-1151.8,-1325.159,-1160.932,-.142,'https://epocacafe.co/pages/epoca-plaza-59'),
+  perspectivas:vistas59,alturaJuego:9.21,pisosJuego:2,
+  edificio:{x:-1345.8,z:-1153.1,h:9.21,ancho:37.8,encuadre:.6,nombre:'Plaza 59'},
+  solidos:[bloque59(0,-16,24,0),bloque59(-13.8,-17.544,0,-12.8)],
+  alto:9.21,altosSolidos:[9.21,9.21],
+  alcance:'Galería de dos pisos, esquina del café y acceso de Garmin. La barra y el local superior se sitúan de forma aproximada. Falta verificar el fondo y el sótano.'
+}
 function amaria(d){
   const {c,cuerpo,paño,placa,jardin,escalera}=predio(d,-2505.7,-1436.6,-2.451)
   const menta=0x598780,verde=0x365e57
@@ -742,7 +919,7 @@ function vista(id,n,dir,dibujar,ocultar,x,z,X,Z,elevacion,fuente){
 }
 export const riomarFotos=[
   {...vista('espiritu-santo','Parroquia Espíritu Santo','Calle 96 #56-10 · Altos de Riomar',espiritu,[[-2541,-1619]],-2555.32,-1658.09,-2548.2,-1636.5,-.212,'https://www.escuelateologiasje.com/images/_pitagoras_website/slider-portada-parroquia.jpg'),...costado56},
-  vista('epoca','Época · Plaza 59','Calle 84 #58-47 · Riomar',epoca,[[-1339,-1158]],-1316.63,-1151.8,-1334.32,-1156.49,-.104,'https://epocacafe.co/pages/epoca-plaza-59'),
+  plaza59,
   vista('amaria','Amaría Repostería','Calle 94 #53-44 · Altos de Riomar',amaria,[[-2499.9,-1429.7]],-2509.69,-1448.64,-2503.76,-1441.94,-.168,'https://amaria-reposteria.wheree.com/'),
   vista('biffi','Colegio Biffi La Salle','Calle 85 #53-71 · Riomar',biffi,[[-1834,-977],[-1815.9,-1000.8]],-1788.73,-954.1,-1808.06,-966.21,-.032,'https://www.elheraldo.co/tags/colegio-biffi-la-salle/'),
   {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2326.1,-1304.98,-2323.08,-1316.08,-.237,'https://cdn2.infocasas.com.uy/repo/img/67577ca4730a9_infocdn__413-2-104163136jpg.jpg'),residenciaPropia:845263051,radio:250,perspectivas:vistasEncanto},

@@ -18,7 +18,7 @@ Siete vistas de peatón y 28 piezas de la cartografía local. Las referencias fo
 
 La identificación se cotejó con el POT de la Alcaldía de Barranquilla, el callejero y los predios del juego. Las huellas son de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, ODbL. El inventario de comercios, la numeración y las licencias de las capas distritales corresponden a la distribución del proyecto. Los identificadores de edificio usados por cada vista están en la prueba adjunta.
 
-Las fotografías no permiten medir con precisión alturas, distancias, cubiertas, costados ocultos o patios. En los dos hoteles se ubicó el cuerpo principal hacia el lado de la huella más cercano a su placa de la carrera 52. El local de Época ocupa parte de un predio mayor. El rótulo y la ubicación de los bloques del Biffi dentro del terreno son aproximaciones. Los paneles de letra, vitrales y motivos son reinterpretaciones. Se trabajaron exteriores.
+Las fotografías no permiten medir con precisión alturas, distancias, cubiertas, costados ocultos o patios. En los dos hoteles se ubicó el cuerpo principal hacia el lado de la huella más cercano a su placa de la carrera 52. El local de Época ocupa parte de un predio mayor. El rótulo y la ubicación de los bloques del Biffi dentro del terreno son aproximaciones. Los paneles de letra, vitrales y motivos son reinterpretaciones. En Plaza 59 se añadió una muestra del interior de la cafetería y de la vitrina del local 11.
 
 ## El Encanto, Altos de Riomar
 
@@ -61,3 +61,29 @@ El reflejo de la puerta recoge una fachada clara con alero. En la aproximación 
 Ejecutar `node source/barranquilla/norte/riomarFotos.mjs` desde la raíz. La prueba monta las capas binarias, comprueba las 28 huellas y sus sustituciones, evalúa la posición de la cámara en el barrio y la vía, y comprueba el espacio de llegada con un radio de 1,2 m. Compara tres rayos de la cámara en el modelo aislado y en el sector completo para cada vista. Verifica además que las demás huellas urbanas queden fuera del recorrido de esos rayos.
 
 La prueba conserva el límite de 4.300 instancias cercanas y 1.300 intermedias entre los siete destinos. Estos conteos evalúan el coste geométrico y no predicen la tasa de fotogramas de un teléfono. La prueba de Node utiliza un lienzo simulado.
+
+## Plaza 59, calle 84 #58-47
+
+El destino `riomar-epoca` sigue anclado en la [huella 697242595](https://www.openstreetmap.org/way/697242595). [Colliers](https://www.colliers.com/es-co/propiedades/locales-en-arriendo-centro-comercial-plaza-59/col-calle-84-no-58-47-barranquilla/col12001557) identifica la dirección, dos plantas, un sótano y aparcamiento sobre la 84. La entrada de la galería queda entre los dos brazos y el letrero de la foto general dice «Plaza 59». La [lista de tiendas de Garmin](https://www.garmin.com.co/localizador-de-tiendas) confirma los locales 5 y 6. [Época](https://epocacafe.co/pages/epoca-plaza-59) indica el local 1 y [Global Gourmet](https://www.globalgourmetmarket.com/blogs/noticias/global-gourmet-market-abre-su-tienda-gourmet-en-barranquilla-los-sabores-del-mundo-llegan-al-caribe-colombiano) señala el local 11 en el piso 2.
+
+| Referencia | Rasgos contrastados |
+| --- | --- |
+| [Frente de la 84 con las dos alas](https://listingsprod.blob.core.windows.net/ourlistings-col/ad245f80-7812-4c20-ab53-63269595cb20/37bb857f-bf49-4d03-9bdf-e7d4083d8ab6-w) | Esquina saliente, galería continua, barandas de vidrio, pilares, banda de Garmin, vitrina contigua y quiebre hacia el acceso. |
+| [Acceso y Garmin](https://listingsprod.blob.core.windows.net/ourlistings-col/ad245f80-7812-4c20-ab53-63269595cb20/50265b51-43e8-4c1a-a112-71278bebfe5f-w) | Nombre del centro, rótulos negros sobre los ventanales, luces bajo la marquesina, escalones, macizo vegetal y señal de parqueadero. |
+| [Esquina antes de Época](https://listingsprod.blob.core.windows.net/ourlistings-col/ad245f80-7812-4c20-ab53-63269595cb20/6030685f-ddea-47d8-9329-d7b92f3d5b58-w) | Dos paños en el retorno de la esquina a la derecha del comercio de ropa. Pasamanos metálico y jardinera. |
+| [Aparcamiento y retorno](https://listingsprod.blob.core.windows.net/ourlistings-col/ad245f80-7812-4c20-ab53-63269595cb20/b1285633-2ef4-4fdb-9ef2-c124bc801a3e-w) | Dos grandes módulos a la izquierda de la puerta, rótulo rojo en el piso superior, adoquín, franjas amarillas y topes de rueda. |
+| [Época · terraza y rótulos](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/c8/b9/4b/fachada.jpg?h=900&s=1&w=1200) | Esquina ocupada por el café, letras doradas en fondo azul, persianas horizontales, macetas y baranda exterior. |
+| [Época · mostrador](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/c8/b9/37/barra.jpg?h=400&s=1&w=500) | Frente de listones, mostrador de repostería, lámparas, estantes y taburetes. |
+| [Global Gourmet · nivel superior](https://cdn.shopify.com/s/files/1/0089/6352/2607/files/Imagen_de_WhatsApp_2025-07-14_a_las_15.14.25_6c9a8e36.jpg?v=1756995305) | Acristalamiento del comercio, perfil oscuro con letras naranja y blanco, estantes claros y productos a distintas alturas. |
+
+La vista de la esquina vacía y la de la cafetería muestran el mismo retorno de dos vanos, junto al pasamanos y al lado derecho del escaparate central. Se incluye el café en ese extremo. Las fotos publicadas en distintos momentos no prueban que los demás comercios permanezcan simultáneamente abiertos. La posición de la barra y el emplazamiento de Global Gourmet en el corredor superior son aproximados. La escalera exterior se insinúa por el remate y el pasamanos. No se modelan el sótano ni su interior.
+
+### Planta, cámaras y comprobación
+
+La huella anterior forma una U con una abertura al fondo. Las fotos muestran un patio abierto hacia la calle y una planta en L. El modelo sigue esa lectura y emplea dos polígonos de colisión para los cuerpos actuales. El tramo de la 84 se prolonga hacia la 59 hasta la esquina de Época. La planta posterior, la cubierta plana y la ubicación exacta de los extremos son estimaciones. El pretil llega a **9,21 m** sobre la cota del encuentro de los dos frentes de Garmin. Se estiman 37,8 m de longitud total y 12,8 m de retranqueo del brazo izquierdo. Son medidas de ajuste visual.
+
+El origen de las vistas está en (−1337,8812, −1144,9985) del juego. El eje horizontal de la calle 84 se aproxima con una rotación de 0,897 radianes. Las perspectivas `galeria` y `relojes` reproducen la toma general y el acercamiento de Colliers. Las otras tres vistas recorren la esquina, el local superior y la cafetería. La geometría y los rótulos se generan en el navegador sin descargar estas imágenes.
+
+`node source/barranquilla/norte/prueba_plaza59.mjs` comprueba el anclaje, las dos plantas, los polígonos de colisión, el encuadre de las cinco vistas y la visibilidad de las placas mediante rayos. Compara los vértices con las huellas próximas y las calzadas de la 84 y la 59. El margen mínimo frente a la calzada es de 1,16 m. El mayor error de ajuste es de 11,12 píxeles en los once controles generales de 1024 × 768 y de 30,28 píxeles en los diez controles de 1536 × 1152. Estos controles miden concordancia en cada imagen, sin validar las distancias reales en profundidad.
+
+Hay 174 instancias cercanas y 81 intermedias. La malla de marcos, vitrinas y mobiliario agrega 8160 triángulos en el nivel cercano. Entre los siete destinos del módulo quedan 4164 instancias cercanas y 1283 intermedias.

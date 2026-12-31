@@ -28,11 +28,11 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Palmas Del Rio | 2 | 12 | 14 | 0 | 0 | 0 | 2 | 6 |
 | Total | 119 | 385 | 422 | 20 | 13 | 85 | 7 | 988 |
 
-946 huellas tienen alguna referencia visual del sitio o del conjunto, con 921 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1093 huellas con modelo.
+946 huellas tienen alguna referencia visual del sitio o del conjunto, con 926 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1093 huellas con modelo.
 
 [Revisar 1920 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1990 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1991 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
