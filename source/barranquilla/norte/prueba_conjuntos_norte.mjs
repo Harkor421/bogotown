@@ -1908,7 +1908,7 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
 
 {
  const q=red.norte.get('villa-sunset-view')
- assert.deepEqual(q.perspectivas.map(t=>t.vista),['patio','piscina','puente','ventanas','sala-view','terraza-view','cocina-view'])
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['patio','piscina','puente','ventanas','sala-view','terraza-view','cocina-view','porteria','marquesina','patio-dia','juegos','gimnasio'])
  for(const detalle of [false,true]){
   const d=tallerUrbano(-14,-5,detalle)
   q.dibujar(d)

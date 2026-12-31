@@ -1,5 +1,6 @@
 // Sunset View, carrera 49E. Los tramos siguen las cuerdas de la planta
 // 814815363. Todas las plantas se nivelan con una misma cota de referencia.
+import {salasSunset} from './villaSunsetSalas.js'
 import {cota} from './terreno.js'
 const ancla=[-3361,-1107.5],H=34.32
 const blanco=0xedeae1,marco=0xcad0ce,acero=0x687781,vidrio=0x3c5466,
@@ -8,7 +9,7 @@ const frente=[
  [-3383.6,-1091.4,-3371.7,-1096.7,17.76,arcilla],
  [-3372.9,-1099.4,-3365.8,-1101.5,16.19,carbon],
  [-3365.8,-1101.5,-3357.9,-1102.5,16.37,blanco],
- [-3357.9,-1102.5,-3351,-1102.7,16.44,0xb6917d],
+ [-3357.9,-1102.5,-3351,-1102.7,16.44,blanco],
  [-3351,-1102.7,-3343,-1101.5,16.31,blanco],
  [-3342.4,-1102.9,-3338,-1101.3,15.23,0xe2dccc]
 ]
@@ -52,9 +53,9 @@ function testero(d,b,w){
 // Anuncio 60775d54. Una sola planta de referencia en el tramo de las
 // terrazas, sin repetir la distribución interior en el resto de la torre.
 const vivienda=6,rasante=3.92+vivienda*3.04
-function estratos(b,u,z,w,f,t){
+function estratos(b,u,z,w,f,t,suelo=-2){
  const bajo=rasante+.069,sobre=rasante+2.966
- b(u,bajo*.5-1,z,w,bajo+2,f,t)
+ b(u,(bajo+suelo)*.5,z,w,bajo-suelo,f,t)
  b(u,(sobre+H)*.5,z,w,H-sobre,f,t)
 }
 function apartamento(d,{b,y0}){
@@ -217,15 +218,14 @@ function balconesPatio(d,{b,vano,w,y0}){
 }
 function torre(d){
  for(const [j,[x,z,X,Z,f,c]] of frente.entries()){
-  const {w,b,vano}=tramo(d,x,z,X,Z)
+  const {w,b,vano,y0}=tramo(d,x,z,X,Z)
   // La planta se ensancha hacia la cara convexa. Un núcleo más ancho
   // completa cada junta por detrás de la piel de las viviendas.
   const retranqueo=j===0?1.29:0,fondo=j===0?16.84:f
   if(j===0){
-   // Se vacía la banda de una sola planta sin cambiar la altura de
-   // la torre ni el retorno de ladrillo del testero.
-   estratos(b,0,-(fondo+retranqueo)/2,w+.12,fondo-retranqueo,c)
-   estratos(b,0,-fondo*.56,w,fondo*.821,c)
+   // Reservar también la franja del primer nivel para las salas.
+   estratos(b,0,-(fondo+retranqueo)/2,w+.12,fondo-retranqueo,c,3.748)
+   b(0,.904,-13.062,w+.07,5.792,7.585,c)
    b(0,rasante+1.5,-3.912,w+.1,2.946,5.311,c)
    b(-3.837,rasante+1.5,-11.438,5.316,2.946,10.824,c)
   }else{
@@ -236,16 +236,10 @@ function torre(d){
   if(j===0){
    testero(d,b,w)
    b(-2.19,H*.5+1.96,-.65,8.76,H-3.92,1.42,arcilla)
-   b(0,1.22,-.62,w,5.51,1.39,0xa8573e)
-   for(const u of [-4.47,.12,4.42])vano(u,2.3,.121,2.59,1.31,2,sombra)
+   salasSunset(d,y0,w)
   }
   if(j===1)b(0,H*.5+.75,.075,w-.09,H-1.51,.17,carbon)
-  if(j===3&&d.detalle){
-   for(let i=0;i<35;i++){
-    b((i-17)*.19,8.25,.082,.071,9.04,.135,i%2?0x99725b:0x9b745e)
-    b((i-17)*.19,25.61,.082,.071,17.36,.135,i%2?0x99725b:0x9b745e)
-   }
-  }
+  if(j>=2&&j<=4)frenteCurvo(d,w,y0,j)
   if(j===5){
    b(-w*.5+.45,H*.5,.72,.98,H,1.54,blanco)
    b(0,1.47,.62,w,4.87,1.69,arcilla)
@@ -260,21 +254,17 @@ function torre(d){
     b(4.33,y+.63,.493,4.23,.93,.066,0x618093)
     b(4.33,y+1.14,.493,4.31,.051,.081,marco)
     if(d.detalle){
+     d.perfiles(1.564,y+1.573+y0,.164,1.16,2.578,.093,8,true,marco)
+     b(4.326,y-.124,.539,4.285,.278,.159,i===0?arcilla:blanco)
+     if(!i)for(let j=0;j<9;j++){
+      const x=2.56+j*.424
+      d.mata(x,y0+y+.997,.34,.483,.324*j,0x4a5f3f)
+      d.esfera(x,y0+y+1.362,.494,.221,.123,.231,j%3?0xbc2144:0xcc3063)
+     }
      for(let k=-2;k<=2;k++)b(4.33+k*1.057,y+.64,.532,.056,.99,.046,marco)
      b(6.45,y+.64,-.354,.054,.97,1.73,0x556f82)
      b(-2.2,y+.018,.07,8.73,.04,.028,0xa8523b)
     }
-   }else if(j===2||j===4){
-    const derecha=j===4
-    if(derecha&&i%3===1)b(.08,y+.67,.065,w-.49,1.34,.139,miel)
-    vano(0,y+1.96,.137,w-1.47,1.41,derecha?4:5,i%4===(derecha?3:1)?sombra:vidrio)
-    if(d.detalle){
-     b(0,y,.065,w-.03,.046,.092,0xa6998a)
-     b((derecha?1:-1)*w*.48,y+1.52,.131,.22,3.04,.33,blanco)
-    }
-   }else if(j===3&&i===3){
-    vano(0,y+1.7,.128,w-1.18,1.98,4,sombra)
-    b(0,y+.33,.127,w-.06,.69,.27,miel)
    }
    if(j===5)for(let k=0;k<3;k++)b(w*.5+.083,y+1.56,-3.77-k*4.37,.113,1.52,1.76,vidrio)
   }
@@ -312,29 +302,134 @@ function torre(d){
   }
  }
 }
+// Las cuatro luces del centro van en pares, separadas por columnas claras.
+// La galería diurna distingue el enchape que cambia de columna en altura.
+function frenteCurvo(d,w,y0,j){
+ const tonos=['bbbbaabbbb','aaambbbbmb','bbmbbmbbbb','bmbbbbmbbb','aabbbbbaab','bbbmbbbmbb']
+ const luz=w/2
+ for(let k=0;k<2;k++){
+  const x=luz*(k-.5),col=2*(j-2)+k
+  for(let i=0;i<10;i++){
+   const y=3.92+i*3.04,clase=tonos[col][i]
+   d.planta('sunset-49e-'+clase,x,y+y0,0,0,luz,c=>{
+    if(clase==='a'){
+     c(0,1.52,.086,1,3.039,.16,0xa07761)
+     if(d.detalle){
+      // Ladrillos de tonalidad variable y juntas alternadas por hilada.
+      for(let n=0;n<23;n++){
+       const h=(n+.5)*3.04/23
+       c(0,h-.064,.174,.993,.012,.023,0x754f44)
+       for(let m=-4;m<=4;m++){
+        const u=m*.096+(n%2?.046:0)
+        c(u,h,.175,.09,.113,.025,[0xaa8068,0xa27560,0x92684e,0xb48a70][(3*m+n*5)&3])
+       }
+      }
+     }
+     return
+    }
+    c(0,.612,.082,1,1.224,.184,clase==='m'?miel:blanco)
+    c(0,2.828,.08,1,.425,.167,blanco)
+    c(0,1.917,.111,.959,1.415,.112,vidrio)
+    if(d.detalle){
+     for(const t of [-.46,-.242,-.078,.258,.46])c(t,1.926,.181,.012,1.42,.046,marco)
+     c(-.36,1.926,.174,.176,1.356,.021,0x6b8cab)
+     c(.066,1.926,.177,.25,1.358,.019,0x313d48)
+     c(0,.296,.18,.978,.024,.019,0xafa895)
+     for(const h of [1.21,2.635])c(0,h,.191,.948,.052,.053,marco)
+    }
+   })
+  }
+  if(d.detalle)for(let i=0;i<10;i++){
+   const y=y0+3.92+i*3.04
+   d.tronco(x+luz*.5,y+1.52,.087,.276,.276,3.03,0xebe1cc)
+   d.tronco(x+luz*.5,y+.188,.086,.307,.307,.471,0xded5c6)
+  }
+ }
+}
+
+function placaSol(g){
+ // Tamaño del atlas 1024 por 128. Aquí se pinta en coordenadas cuadradas.
+ g.save()
+ g.scale(8,1)
+ const sol=g.createRadialGradient(62,64,1,63,64,54)
+ for(const [u,c] of [[0,'#f4cb54'],[.56,'#e89b42'],[.9,'#c45138'],[1,'#e28970']])sol.addColorStop(u,c)
+ g.fillStyle=sol
+ g.beginPath();g.arc(64,64,52,0,Math.PI*2);g.fill()
+ g.strokeStyle='#ffeed8';g.lineWidth=1.1
+ g.beginPath();g.arc(64,64,56,-2.91,1.57);g.stroke()
+ g.fillStyle='#fff5e7'
+ for(let i=0;i<3;i++){
+  const u=i*8+2,v=52-i*6
+  g.beginPath();g.moveTo(u,v-7);g.lineTo(u+3,v-2);g.lineTo(u+9,v-3)
+  g.lineTo(u+4,v);g.lineTo(u+3,v+7);g.closePath();g.fill()
+ }
+ g.restore()
+}
+function letrasSol(g){
+ g.fillStyle='#f7f6ed';g.font='bold 94px sans-serif'
+ g.textAlign='center';g.textBaseline='middle';g.fillText('SUNSET VIEW',512,41,980)
+ for(const [y,c] of [[77,'#86d8f1'],[97,'#3d98d2']]){
+  g.lineWidth=13;g.strokeStyle=c;g.beginPath();g.moveTo(121,y)
+  g.bezierCurveTo(493,y-48,478,y+63,893,y-4);g.stroke()
+ }
+}
+function placaDireccion(g){
+ g.fillStyle='#f2ebe1';g.font='bold 104px sans-serif'
+ g.textAlign='center';g.textBaseline='middle';g.fillText('Cra 49E # 98A - 52',512,64,994)
+}
 function acceso(d){
- const {b,y0,vano}=tramo(d,-3365.8,-1101.5,-3351,-1102.7)
- b(-.81,1.59,.162,13.03,4.43,.76,0x524942)
- vano(-1.13,1.94,.594,10.79,3.26,8,sombra)
- b(5.66,1.66,1.04,1.16,4.36,1.89,0x8f705d)
- b(-1.81,3.898,1.82,14.82,.27,4.06,blanco)
- b(-1.81,3.72,1.73,14.64,.092,3.81,acero)
- for(const u of [-6.39,2.73]){
-  d.viga(u,3.97+y0,3.65,u,6.82+y0,.14,.042,acero)
-  b(u,6.8,.21,.143,.22,.23,acero)
+ const {b,y0}=tramo(d,...frente[1])
+ // El rótulo queda en el muro gris, a la izquierda de la puerta.
+ d.panel(.68,2.28+y0,.191,0,1.56,1.56,'sunset-view-sol',placaSol)
+ d.panel(.68,1.243+y0,.192,0,2.055,.588,'sunset-view-nombre',letrasSol)
+ d.panel(.68,.812+y0,.193,0,2.563,.275,'sunset-view-direccion',placaDireccion)
+ for(let i=0;i<10;i++)b(0,4.067+i*3.04,.168,7.271,.025,.029,0x34363c)
+ // Vidrio azul bajo la viga de hormigón y zaguán del lado derecho.
+ d.bajoMarquesina(7.518,2.128+y0,1.54,7.619,3.085,.172,0x203b56)
+ b(8.377,2.204,1.646,.767,2.928,.091,0x154278)
+ b(12.81,1.995,2.373,2.617,3.276,.136,0x202935)
+ b(11.523,2.164,2.715,.364,3.119,1.306,0x885c47)
+ b(14.066,2.039,2.317,.611,3.447,.948,0xe2d6be)
+ for(const x of [4.151,6.407,11.382]){
+  b(x,2.022,1.786,.283,3.381,.35,0x996f55)
+  if(d.detalle)for(let i=0;i<25;i++)b(x,.531+i*.124,1.967,.282,.013,.027,0xcdad8d)
  }
- for(let i=0;i<4;i++)b(-3.74,.012-.116*i,1+i*.71,5.15,1.27,.76,0xd5c7b4)
- // Cerramiento bajo de láminas blancas, interrumpido frente a los escalones.
- for(const [x,w] of [[5.57,12.91],[-8.56,3.85]]){
-  b(x,.11,3.49,w,1.37,.271,0x948b83)
-  b(x,1.11,3.49,w,.78,.071,0x8e8982)
-  if(d.detalle)for(let u=x-w/2;u<x+w/2;u+=.19)b(u,1.134,3.604,.133,.953,.155,blanco)
+ b(9.14,3.792,1.824,10.564,.481,3.273,0x938e87)
+ b(5.797,3.87,3.017,4.443,.273,2.69,blanco)
+ b(5.675,4.11,4.292,4.69,.368,.277,0xf4f3ec)
+ d.cieloRaso(5.792,3.687+y0,3.184,4.15,.105,2.284,0xb9b4a9)
+ for(const u of [4.182,7.003]){
+  const f=u<6?.377:.94
+  d.viga(u,3.99+y0,4.191,u,6.786+y0,f,.04,carbon)
+  b(u,6.786,f,.146,.21,.251,carbon)
  }
- b(-10.21,.31,2.19,4.65,1.62,1.61,0x65615c)
- b(-10.21,1.27,2.19,4.53,.41,1.56,0x385530)
- if(d.detalle)for(let i=0;i<13;i++)d.esfera(-12.24+i*.335,y0+1.52+.12*Math.sin(i*2),2.14,.42,.41,.61,0x456334)
- b(-6.36,H+1.09,-9.6,7.88,2.17,5.11,0xbeb8ab)
- d.arbol(12.29,2.93,7.4,'arbol')
+ const rec=0xbdb6ad
+ for(let i=0;i<6;i++)b(5.397,-.124-.134*i,2.18+i*.353,3.94,1.611,.354,rec)
+ for(const u of [4.09,6.741]){
+  for(let i=0;i<3;i++){
+   const v=2.234+i*.884
+   b(u,1.151-.334*i,v,.058,.991,.062,marco)
+  }
+  for(const y of d.detalle?[.872,1.143,1.412,1.689]:[1.689])
+   d.viga(u,y+y0,2.235,u,y-.665+y0,4.004,.027,acero)
+ }
+ // Cerca de lamas claras delante de la entrada y el antejardín.
+ for(const [x,w,z] of [[12.633,10.514,4.015],[-.566,7.168,2.861]]){
+  const rebaje=x<0?.524:0
+  b(x,.014-rebaje,z,w,.953,.221,0xbabbba)
+  for(const y of [.635,1.287])b(x,y-rebaje,z,w,.061,.066,0x888784)
+  if(d.detalle){
+   for(let i=0;i<3;i++)d.verja(x+(i-1)*w/3,y0+1.05-rebaje,z+.078,w/3,1.234,.102,0,blanco)
+  }else b(x,.994-rebaje,z,w,1.075,.078,0xbebdb7)
+ }
+ b(-1.386,.328,1.754,2.974,1.163,1.41,0x65615c)
+ if(d.detalle){
+  for(let i=0;i<6;i++)d.mata(-2.471+i*.325,y0+.956,1.89,1.51-.091*i,i*.64,0x395831)
+  for(let i=0;i<2;i++)d.arbol(-1.744+i*.768,1.624,2.842-i*.303,'palma')
+ }
+ d.arbol(21.65,8.11,7.4,'arbol')
+ const techo=tramo(d,-3365.8,-1101.5,-3351,-1102.7)
+ techo.b(-6.36,H+1.09,-9.6,7.88,2.17,5.11,0xbeb8ab)
  d.orientar()
 }
 
@@ -428,10 +523,25 @@ function patioAgua(d){
  }
  if(!d.detalle){d.orientar();return}
  d.cristalClaro(0,nivel+.541,8.015,26.47,.938,.039,0x8caab6)
- // Cubiertas oscuras bajas junto a un paño de la fachada.
- for(const [x,w,z,a] of [[-9.77,3.786,.021,-.139],[2.68,6.54,.487,.107]]){
-  b(x,.813,z,w,1.67,1.43,0x866353,a)
-  b(x,1.688,z,w+.087,.14,1.474,negro,a)
+ // En la foto 518914201 se ve el quiebre del murete de ladrillo,
+ // el salvavidas en el testero y la sombrilla recogida.
+ for(const [x,w,z,a] of [[-9.77,3.786,.021,-.139],[-3.276,3.812,.456,-.139],[2.371,7.566,.559,.054]]){
+  b(x,.853,z,w,1.74,1.436,0xb66242,a)
+  b(x,1.788,z,w+.087,.14,1.474,negro,a)
+ }
+ if(d.detalle){
+  for(let i=0;i<14;i++){
+   const t=i*Math.PI/7,q=(i+1)*Math.PI/7
+   v(-5.24,1.036+.378*Math.sin(t),.808+.378*Math.cos(t),-5.24,
+    1.036+.378*Math.sin(q),.808+.378*Math.cos(q),.082,i%4?0xee6226:0xf4c690)
+  }
+  b(-5.25,.838,.965,.039,1.572,.053,0x36363c)
+  b(11.676,1.199,2.946,.046,2.391,.055,negro)
+  b(11.676,.092,2.946,.531,.181,.519,0x4c4742)
+  for(let i=0;i<8;i++){
+   const t=Math.PI*i/4
+   v(11.676,2.415,2.946,11.676+.258*Math.cos(t),.998,2.946+.258*Math.sin(t),.084,i%2?0xc3ad93:0x9e8668)
+  }
  }
  for(const [x,z] of [[-7.08,3.316],[-4.79,3.343]]){
   b(x,.044,z,.17,.089,3.867,0x455f6a)
@@ -452,7 +562,7 @@ function patioAgua(d){
   }
   for(let k=0;k<8;k++)b(x+.625+k*.058,.38+k*.083,z,.102,.115,.625,0x4d515b)
  }
- for(let z of [2.05,2.635]){
+ for(let z of [3.493,4.078]){
   v(8.59,.029,z,8.59,.7,z,.029,marco)
   v(8.59,.7,z,8.694,.798,z,.029,marco)
   v(8.694,.798,z,9.095,.798,z,.029,marco)
@@ -465,7 +575,7 @@ function patioAgua(d){
 export const villaMas=[{
  id:'villa-sunset-view',n:'Sunset View',dir:'Carrera 49E #98A-52',
  fuente:'https://hotelandplace.com/es/hotel/acogedor-apartamento-en-exclusivo-barrio-de-barranquilla',
- alcance:'Acceso en la 49E. Testero y balcones de la 99 por posición. Piscina doble y ventanas según foto nocturna. Interior y terraza del anuncio de venta. Posición y altura aproximadas.',
+ alcance:'Placa, reja y marquesina en la 49E. Testero y balcones de la 99 por posición. Piscina doble y ventanas según fotos de día y noche. Interior y terraza del anuncio de venta. Juegos y gimnasio del alojamiento. Ubicación y alturas estimadas.',
  perspectivas:[{vista:'patio',nombre:'Balcones hacia la calle 99',origen:ancla,
   ojo:[-3425.7,20.46,-1125.85],rumbo:Math.atan2(38.65,-15.86),inclinacion:.019,campo:48},
   {vista:'piscina',nombre:'Piscinas desde arriba',origen:ancla,
@@ -476,8 +586,18 @@ export const villaMas=[{
    ojo:[-3362.944,5.56,-1124.675],rumbo:-2.327,inclinacion:-.518,campo:75},
   tomaInterior('sala-view','Sala y balcón',3.743,1.52,5.313,1.093,1.022,.143,58),
   tomaInterior('terraza-view','Muro de ladrillo y jardín vertical',4.774,1.519,2.531,6.141,1.241,-.211,59),
-  tomaInterior('cocina-view','Cocina y barra',2.902,1.648,4.411,2.831,1.223,7.786,56)],
- x:-3349,z:-1084,a:Math.atan2(-12,18),elevacion:-.319,radio:116,
+  tomaInterior('cocina-view','Cocina y barra',2.902,1.648,4.411,2.831,1.223,7.786,56),
+  {vista:'porteria',nombre:'Placa de la carrera 49E',origen:ancla,
+   ojo:[-3373.574,1.687,-1078.624],rumbo:.29674,inclinacion:-.345,campo:50.53,encuadre:.514},
+  {vista:'marquesina',nombre:'Marquesina y frentes curvos',origen:ancla,
+   ojo:[-3354.194,2.139,-1089.615],rumbo:-.53951,inclinacion:-.37582,campo:50.76,encuadre:.49},
+  {vista:'patio-dia',nombre:'Piscina y tumbonas de día',origen:ancla,
+   ojo:[-3351.885,13.974,-1125.687],rumbo:-2.07936,inclinacion:.56875,campo:66.8,encuadre:.644},
+  {vista:'juegos',nombre:'Salón de juegos',origen:ancla,
+   ojo:[-3376.923,2.274,-1102.783],rumbo:2.89566,inclinacion:.05022,campo:46.8,encuadre:.58},
+  {vista:'gimnasio',nombre:'Gimnasio',origen:ancla,
+   ojo:[-3383.399,1.842,-1099.281],rumbo:2.74471,inclinacion:.18883,campo:50.5,encuadre:.62}],
+ x:-3349,z:-1084,a:Math.atan2(-12,18),elevacion:-.281,radio:116,
  ocultar:[ancla],alto:4.48,
  solidos:[[[-13.5,-2.45],[13.5,-2.45],[13.5,8.91],[-13.5,8.91]].flatMap(([u,v])=>[
   centroAgua[0]+u*Math.cos(ejeAgua)+v*Math.sin(ejeAgua),

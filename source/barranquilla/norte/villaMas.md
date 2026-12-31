@@ -8,7 +8,7 @@ La [planta 814815363 de OpenStreetMap](https://www.openstreetmap.org/way/8148153
 
 Se conservaron los cambios de dirección de la planta, el frente retranqueado y la curvatura de la cara posterior mediante seis tramos por cara. El volumen principal mide 34,32 m, estimación de la capa base. Se nivelaron los pisos desde una sola cota para evitar escalones en las juntas.
 
-En las fotos del acceso se distinguen el ala izquierda de ladrillo con ventanas altas y balcones de vidrio, una franja ancha de color carbón, paños blancos con antepechos mostaza y una pieza acanalada de tono tierra. La entrada de vidrio está protegida por una marquesina con tirantes y una cerca de lamas claras. Se omitió el texto que no se distingue en las fotos. La posición exacta del acceso, las proporciones, la repetición de las ventanas en los pisos altos del frente, el resto de la cara posterior y la cubierta son estimaciones. El modelo usa geometría propia y las fotos se consultan en el sitio original.
+En las fotos del acceso se distinguen el ala izquierda de ladrillo con ventanas altas y balcones de vidrio, una franja ancha de color carbón, paños blancos con antepechos mostaza y una pieza acanalada de tono tierra. La entrada de vidrio está protegida por una marquesina con tirantes y una cerca de lamas claras. El texto del muro se incorporó al cotejar un acercamiento del directorio con las dos vistas del alojamiento. La posición exacta del acceso, las proporciones, la repetición de las ventanas en los pisos altos del frente, el resto de la cara posterior y la cubierta son estimaciones. El modelo usa geometría propia y las fotos se consultan en el sitio original.
 
 Se verificó en la malla del juego que `(-3361, -1107.5)` cae en una única planta sin modelo anterior y que la vista desde `(-3349, -1084)` queda libre a pie. El rayo de la cámara intercepta la fachada en el nivel de detalle alto. Se mantuvieron las once plantas. La vista `patio` permite ver el lado corto y las terrazas del extremo desde una posición elevada sobre la calle 99.
 
@@ -31,7 +31,7 @@ La prueba aislada con `tallerUrbano` produjo 371 instancias a media distancia y 
 
 ## Pendientes de verificación
 
-[Villa Marisol](../miramar/VILLA_MARISOL.md) ya cuenta con imágenes de la entrada y las galerías. Para [Park 100](https://aptologia.com/inmueble/800019006334) hay galerías asociadas a inmuebles en venta. Queda por verificar que incluyan vistas exteriores que permitan modelar las porterías y las viviendas. Otras búsquedas de Villa Santos arrojaron direcciones o apartamentos, sin una imagen exterior que se pudiera relacionar con seguridad con la planta correspondiente. Se conservaron sus modelos de base.
+[Villa Marisol](../miramar/VILLA_MARISOL.md) ya cuenta con imágenes de la entrada y las galerías. Para [Park 100](https://aptologia.com/inmueble/800019006334) hay galerías asociadas a inmuebles en venta. Queda por verificar que incluyan vistas exteriores que permitan modelar las porterías y las viviendas. Otras búsquedas de Villa Santos arrojaron direcciones o apartamentos, sin una imagen exterior que se pudiera relacionar con seguridad con la planta correspondiente. Las referencias actualizadas de esos inmuebles se llevan en sus fichas individuales.
 
 ## La piscina y la fachada del patio
 
@@ -60,4 +60,35 @@ La [galería de Imnobi 60775d54](https://imnobi.com/propiedades/venta/apartament
 
 Se eligió un apartamento del extremo de la calle 99, con una terraza continua de unos 7,5 m en la malla previa. La rasante de 22,16 m corresponde a la séptima hilera de balcones sobre el podio. Son decisiones de encaje para mostrar las dependencias visibles. El orden de las habitaciones, las cotas, el ancho de las puertas y el pasillo son estimados. El juego mantiene las otras nueve hileras, las colisiones y el contorno de la torre. Las perspectivas permiten mirar el interior sin abrir un acceso peatonal ficticio ni replicar el apartamento en los otros 59.
 
-[La prueba de vistas](villaTerrazaView.mjs) reconstruye ambas calidades, mide siete ejes de cámara y comprueba la línea visual hacia siete piezas en la malla cercana. La prueba aislada registró 465 instancias en distancia media y 1932 de cerca. El primer contacto del rayo central a corta distancia ocurre a 5,92 m en sala, 2,80 m junto al balcón y 3,80 m en cocina. La prueba usa Three.js, el relieve del proyecto y el módulo de Sunset View por separado.
+[La prueba de vistas](villaTerrazaView.mjs) reconstruye ambas calidades, mide siete ejes de cámara y comprueba la línea visual hacia siete piezas en la malla cercana. Antes de ajustar la entrada, la prueba aislada registró 465 instancias en distancia media y 1932 de cerca. El primer contacto del rayo central a corta distancia ocurre a 5,92 m en sala, 2,80 m junto al balcón y 3,80 m en cocina. La prueba usa Three.js, el relieve del proyecto y el módulo de Sunset View por separado.
+
+## Acceso de la carrera 49E y piscina de día
+
+La [cuarta foto del directorio](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-sunset-view) muestra de cerca la [placa de la 49E #98A-52](https://lh5.googleusercontent.com/p/AF1QipNXBSMKM5Ln6Zoy4RakcT0r8rAGpBa2eiCnfawF=w144-h144-k-no-p). Se reconocen el sol y las aves, las dos ondas azules, la dirección, el paño gris, el borde del muro de ladrillo, las lamas blancas y el pasamanos oblicuo. La primera imagen de esa ficha muestra un cartel de venta con una ilustración del proyecto. Se descartó para el alzado construido.
+
+Dos perspectivas de [Hoteles Barranquilla](https://en.hotelesbarranquilla.co/acogedor-apartamento-en-exclusivo-barrio-de-barranquilla-buenavista-sunset-view) permiten comprobar la posición de la placa respecto a la puerta. En ellas coinciden el balcón con flores, la portería azul, la cancelería, el escalón de la marquesina blanca frente al dintel gris y los dos tensores oscuros. La segunda vista permite localizar las columnas redondas y las bandas mostaza a ambos lados de un paño de ladrillo. Se usaron los intervalos visibles entre columnas para corregir la modulación de los pisos. La parte alta y el extremo de la torre fuera de encuadre se repiten por analogía. La cota de los pasamanos, la escala del logotipo, la altura variable de la verja y la vegetación del jardín se estimaron.
+
+La vista de día de la piscina confirma dos tumbonas con una sombrilla recogida, el salvavidas, el pretil de ladrillo y su cubierta oscura con un quiebre en planta. Permitió corregir la posición de la escalera con respecto al ancho de la piscina. Se conservaron los vasos, la cota de la terraza, los sólidos de colisión y las vistas nocturnas.
+
+La [prueba de Three.js](villaTerrazaView.mjs) compara las proyecciones en reproducciones cuadradas de 512 × 512 píxeles. El error es la raíz de la media de las distancias al cuadrado entre cada marca y su proyección. Las cámaras se ajustaron sobre esas mismas marcas. La comparación cuantifica el encuadre, sin garantizar las medidas del edificio.
+
+| Cámara | Fotografía | Marcas | Error en píxeles |
+| --- | --- | ---: | ---: |
+| [Portería](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=porteria) | [516762169](https://q-xx.bstatic.com/xdata/images/hotel/768x768/516762169.jpg?k=cfab4b68d11487571a4a89ad1b3982b1e5af20e1fdde4fe0b66d3381cb8de1de&o=) | 32 | 17,69 |
+| [Marquesina](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=marquesina) | [516762127](https://q-xx.bstatic.com/xdata/images/hotel/768x768/516762127.jpg?k=4b53f0f7295862dbea5ef7b6ec9cb7f3340db70f3701e0f7506831dd1037cc30&o=) | 19 | 14,30 |
+| [Patio de día](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=patio-dia) | [518914201](https://q-xx.bstatic.com/xdata/images/hotel/768x768/518914201.jpg?k=6c08e174de1eb02c326432547c09f6b7ad4204a2452e5c5a11976d86caef8ff6&o=) | 11 | 18,12 |
+
+En el modelo cercano hay contacto a menos de 39 cm del punto de control en los 62 rayos. En la vista de llegada se comprobaron por separado los centros del sol, las letras y la dirección. Las diez vistas conservan línea de visión en ambas calidades. El conteo de la torre con sus patios y el primer apartamento es de 530 instancias medias y 1893 de cerca. Las fotografías se consultan en los enlaces originales.
+
+## Salones de juegos y entrenamiento
+
+La [galería de la carrera 49E #98A-52](https://hu.planetofhotels.com/kolumbia/barranquilla/acogedor-apartamento-en-exclusivo-barrio-de-barranquilla-buenavista-sv) agrupa dos fotografías en formato horizontal a continuación de la vista nocturna del agua. Son las imágenes 28 y 29 en esa versión de la ficha. Sus identificadores permiten distinguirlas si cambia el orden.
+
+| Vista | Foto | Rasgos usados |
+| --- | --- | --- |
+| [Salón de juegos](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=juegos) | [516762176](https://q-xx.bstatic.com/xdata/images/hotel/max500/516762176.jpg?a=2195102&k=f391ad523b5f3242425744348999cab06c6b37400d08af7dadeb082db1a21263&o=) | Mesa azul con cantonera roja y red, mesa de billar, tacos apoyados en el rincón, vigas, tuberías, luminarias colgantes y soporte de pantalla. |
+| [Gimnasio](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-sunset-view&vista=gimnasio) | [516762180](https://q-xx.bstatic.com/xdata/images/hotel/max500/516762180.jpg?a=2195102&k=f384530c5ff1f431d96596fe69468a45fb15bef29c1e8127981a70dd347f8555&o=) | Baldosas oscuras, columna entre las ventanas, banco y barra, saco suspendido, trampolín y tres equipos de ejercicio. |
+
+Las fotos documentan dos espacios comunes del alojamiento. La posición dentro del edificio sigue pendiente de verificación. Para esta reconstrucción se abrieron dos salas en la franja inferior del ala de ladrillo al lado de la entrada, donde se distingue desde fuera al menos un vano dividido en paños. La separación de los cuartos, la cota de 52 cm respecto a la base del modelo, el segundo ventanal, los equipos parcialmente ocultos y las zonas posteriores se han estimado. Se conservaron la envolvente general y las colisiones, con acceso visual por cámara.
+
+La [prueba](villaTerrazaView.mjs) coteja 14 marcas de cada interior en la malla de cerca. En copias de 500 por 333 píxeles da 8,92 px de error RMS en juegos y 6,36 px en el gimnasio. El primer contacto de cada rayo se encuentra a menos de 25 cm de su marca. En vertical a 390 por 844 quedan visibles las mesas y los aparatos. El extremo de la columna de la derecha del gimnasio se recorta. Las doce vistas tienen el centro despejado a ambas distancias. La torre completa con las dos salas pasa a 530 instancias a distancia media y 1927 de cerca.
