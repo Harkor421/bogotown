@@ -43,12 +43,13 @@ Se ajustó una cámara aproximada en la toma de mayo a 1.000 × 667, comparando 
 | Villa Castelo, [624138788](https://www.openstreetmap.org/way/624138788) | Agua turquesa detrás de tres palmas hacia (474, 128), entre las casas y la 51B. | Centro en (476, 138). Se respeta la planta de cinco vértices registrada en `suelos.bin`. El pavimento, los peldaños de acero y las alturas de la vegetación se estiman. La piscina privada del anuncio de una casa sigue sin localizar. |
 | Villa Castelo, primera hilera junto al hotel | Entre x ≈ 461 y 679 se distinguen cubiertas unidas, paños blancos altos y marcos de las ventanas. | Se ajustan la cumbrera, el revestimiento claro, los huecos y el alero de 676311798, 676311799 y 676311624 a 676311634. Los primeros pisos y patios se ven parcialmente ocultos. |
 
-Las placas oscuras sobre la teja tienen bordes rectos y divisiones regulares. Se interpretan como paneles solares en doce tramos de cubierta. En el modelo se asignan a las siguientes huellas según el orden de las casas, el tramo en planta y los cambios de dirección.
+Las placas oscuras sobre la teja tienen bordes rectos y divisiones regulares. Se interpretan como paneles solares en trece tramos de cubierta. En el modelo se asignan a las siguientes huellas según el orden de las casas, el tramo en planta y los cambios de dirección.
 
 | Grupo | Huellas usadas para sostener los paneles |
 | --- | --- |
 | Castelo, primera hilera | 676311633, 676311632, 676311631, 676311630, 676311627, 676311625 y 676311624 |
 | Castelo, hilera contigua | 676311636 y 676311641 |
+| Santoral, fondo de la carrera 50 | 676321492, probable |
 | Santoral, lado de la 51B | 676312376, 676312372 y 676312373 |
 
 La atribución de una placa a un número de casa, el número de celdas y las dimensiones de cada módulo son aproximaciones. Los paneles se agrupan por celda del mapa y se inclinan con el faldón bajo ellos. Se mantiene el conteo de casas documentadas. Ver una cubierta no confirma la fachada individual.
@@ -97,7 +98,7 @@ En la prueba JavaScript cada uno de los 71 puntos de sustitución cae dentro de 
 
 La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral en la primera versión. Con la casa de ejemplo son 680 y 2234, y en Castelo son 612 y 1628 al incluir la corrección del testero junto a la 51B. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
 
-La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las cuatro superficies de agua en tres planos de textura, la posición de las cámaras y el ajuste de los 424 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas en los andenes comunes y 10,20 m en el patio de la 50. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
+La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las cuatro superficies de agua en tres planos de textura, la posición de las cámaras y el ajuste de los 472 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas en los andenes comunes y 10,20 m en el patio de la 50. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
 
 ## Recorrido para comparar
 
@@ -116,10 +117,10 @@ Se midió en Three.js la altura del tejado de cada pieza sobre el terreno del ce
 | 675053156 | Santoral | 1 | 3,770 |
 | 676321485 | Santoral | 2 | 7,882 |
 | 676321487 | Santoral | 2 | 7,169 |
-| 676321494 | Santoral | 3 | 10,169 |
-| 676321488 | Santoral | 3 | 10,169 |
-| 676321492 | Santoral | 3 | 10,169 |
-| 676321490 | Santoral | 3 | 10,169 |
+| 676321494 | Santoral | 3 | 10,597 |
+| 676321488 | Santoral | 3 | 10,515 |
+| 676321492 | Santoral | 3 | 10,557 |
+| 676321490 | Santoral | 3 | 10,425 |
 | 675053653 | Santoral | 2 | 7,748 |
 | 676321483 | Santoral | 2 | 7,820 |
 | 676321482 | Santoral | 2 | 7,760 |
@@ -143,18 +144,18 @@ Se midió en Three.js la altura del tejado de cada pieza sobre el terreno del ce
 | 624138765 | Santoral | 3 | 10,169 |
 | 676312371 | Santoral | 2 | 7,336 |
 | 676312370 | Santoral | 2 | 7,407 |
-| 675053155 | Santoral | 2 | 7,169 |
+| 675053155 | Santoral | 2 | 7,463 |
 | 676312368 | Santoral | 2 | 7,169 |
 | 676312369 | Santoral | 2 | 7,481 |
 | 675053158 | Santoral | 2 | 7,169 |
 | 676312375 | Santoral | 2 | 7,309 |
-| 676312378 | Santoral | 2 | 7,169 |
+| 676312378 | Santoral | 2 | 7,465 |
 | 676312374 | Santoral | 2 | 7,409 |
 | 676312373 | Santoral | 2 | 7,494 |
-| 676312377 | Santoral | 2 | 7,169 |
+| 676312377 | Santoral | 2 | 7,473 |
 | 676312372 | Santoral | 2 | 7,580 |
 | 675053159 | Santoral | 2 | 7,169 |
-| 676312376 | Santoral | 2 | 7,169 |
+| 676312376 | Santoral | 2 | 7,487 |
 | 624138775 | Santoral | 3 | 10,169 |
 | 707107811 | Castelo | 1 | 3,770 |
 | 624138783 | Castelo | 2 | 8,004 |
@@ -196,7 +197,7 @@ En [Constructora Bolívar · mayo](https://cbolivarstoragedev.blob.core.windows.
 
 Se mantienen siete plantas y dos cubiertas a dos aguas, de 37,14 por 10,27 y 30,32 por 13,36 m en el modelo. Cada una tiene su cota común. Las alturas de la tabla se miden por encima del terreno en el centro de cada planta hasta la cota de cumbrera. Se excluye el remate de cerámica. El sombreado cercano varía con la dirección del sol y el perfil de la teja. El efecto se atenúa con la distancia.
 
-Con `?idioma=es&lugar=villa-santoral&vista=galeria-51b` se ven los huecos de la 374 y con `vista=solares` se pueden comparar los paneles. La prueba sigue ambos rayos centrales, comprueba los encuadres en vertical y horizontal y mide cada cubierta con tres o cuatro rayos. Al proyectar los tejados, las ventanas, las viseras y las piscinas sobre las tomas de 1000 × 667, el error cuadrático medio es de 4,86 px en mayo con diez marcas y 4,91 en agosto con once. Las cámaras son ajustes aproximados a estas mismas fotos. Una ventana puede ocupar solo diez píxeles, por lo que el ajuste no sirve para medir el detalle de las divisiones.
+Con `?idioma=es&lugar=villa-santoral&vista=galeria-51b` se ven los huecos de la 374 y con `vista=solares` se pueden comparar los paneles. La prueba sigue ambos rayos centrales, comprueba los encuadres en vertical y horizontal y mide cada cubierta con tres o cuatro rayos. Al proyectar los tejados, las ventanas, las viseras y las piscinas sobre las tomas de 1000 × 667, el error cuadrático medio es de 4,92 px en mayo con doce marcas y 5,43 en agosto con trece. Las cámaras son ajustes aproximados a estas mismas fotos. Una ventana puede ocupar solo diez píxeles, por lo que el ajuste no sirve para medir el detalle de las divisiones.
 
 ## Ventanas y cubiertas del jardín de Santoral
 
@@ -210,8 +211,19 @@ Se cruzaron la panorámica de GHL del apartado inicial y las vistas de obra de m
 
 La prueba usa 19 marcas incluyendo la piscina y doce centros de cubierta de ambas urbanizaciones. El error cuadrático medio es de 8,51 px. El mayor queda en el extremo próximo al agua y ronda los 17 px. La resolución solo permite asignar rasgos del grupo. Un rayo en cada uno de los doce centros confirma qué cubierta le corresponde. El nivel alto de la casa de esquina se incorpora al tejado común, conservando las cuatro pruebas de cámara interior.
 
-El recorrido añade `vista=hilera-jardin` y `vista=patios-altos` en `lugar=villa-santoral`. Con todas las filas, el conjunto usa 685 instancias a media distancia y 2237 de cerca.
+El recorrido añade `vista=hilera-jardin` y `vista=patios-altos` en `lugar=villa-santoral`.
 
 ## Patio junto a la carrera 50
 
 El [patio del extremo de Villa Castelo](villaCastelo50.md) añade una galería en L, un balcón de vidrio y una vista de la ventana de la hilera opuesta. Las torres visibles desde dos lados permiten una ubicación probable. No se ha confirmado el número de casa, la relación entre las dos plantas vecinas ni su equivalencia con otros anuncios. La portería sigue sin foto confirmada.
+
+## Dos hileras más de Santoral
+
+Las tomas de obra de mayo y agosto permiten seguir los caballetes a ambos lados de la piscina. Las dimensiones de la tabla son las del modelo, obtenidas con las plantas del mapa. Cada fila usa dos faldones continuos. Se mantiene una ficha por vivienda y la altura de cada una se corrige con la cota local.
+
+| Huellas en orden | Medidas del techo en el juego | Lectura de las dos imágenes |
+| --- | --- | --- |
+| 676321494, 676321492, 676321488 y 676321490 | 37,84 × 12,81 m | Desde el jardín, la placa oscura hacia (922, 108) en mayo y (872, 145) en agosto cae probablemente en la segunda casa de tres pisos. Se representa con seis columnas y dos filas sobre un área de 6,61 × 3,75 m. |
+| 675053155, 676312378, 676312377 y 676312376 | 28,81 × 12,52 m | Desde el agua hasta la esquina. Se mantiene la placa de la última casa hacia (707, 173) en mayo y (698, 195) en agosto, adaptada al nuevo faldón. |
+
+En [la vista de la carrera 50](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-santoral&vista=cubierta-50) se puede comprobar la primera hilera. La prueba de las cinco cubiertas comunes compara los veinte centros de las viviendas con la altura del tejado. En total se simulan 118 módulos entre los dos conjuntos. Su división interna y los deslindes entre vecinos son aproximados. Las fotos dejan ocultos los accesos.
