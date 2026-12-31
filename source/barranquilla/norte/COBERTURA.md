@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 595 | 234 | 206 |
+| Villa Santos | 829 | 613 | 216 | 189 |
 | Riomar | 358 | 149 | 209 | 86 |
 | Altos De Riomar | 612 | 204 | 408 | 186 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1152 | 851 | 478 |
+| Total | 2003 | 1170 | 833 | 461 |
 
-227 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+220 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 55 | 154 | 145 | 3 | 14 | 72 | 0 | 152 |
+| Villa Santos | 55 | 154 | 146 | 3 | 14 | 72 | 0 | 169 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
 | Altos De Riomar | 24 | 31 | 61 | 7 | 0 | 39 | 0 | 42 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 107 | 380 | 294 | 11 | 14 | 111 | 5 | 230 |
+| Total | 107 | 380 | 295 | 11 | 14 | 111 | 5 | 247 |
 
-792 huellas tienen alguna referencia visual del sitio o del conjunto, con 664 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 360 huellas con modelo.
+793 huellas tienen alguna referencia visual del sitio o del conjunto, con 664 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 377 huellas con modelo.
 
 [Revisar 1896 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1111 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1129 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -445,11 +445,19 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-51-retorno | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-51b-baja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-51b-par | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-96a-15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-96a-25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-96a-35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-96a-51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-51b | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-alero | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-96a-antes-retorno | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-arco | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-96a-doble-placa | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-96a-entre-35-51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-96a-lateral | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-palmas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-96a-retiro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-teja-clara | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -584,6 +592,16 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-reja-48-77 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-retiro-48-28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-retiro-98-47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-110 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-49c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-49c-98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-98-80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-98-sur | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-retorno-blanco | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-retorno-centro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-retranqueo-48-93 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-rincon-parque | 0 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
 | villa-rosa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

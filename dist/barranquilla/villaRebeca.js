@@ -308,7 +308,7 @@ function isla(d){
   return {geometria,coloresPropios:true}
  })
  for(let j=0;j<p.length;j++)d.viga(...punto(p[j],.208),...punto(p[(j+1)%p.length],.208),.127,0xddd9c9)
- const [u,h,v]=punto([14.687,27.446],0)
+ const [u,h,v]=punto([9.25,27.43],0)
  const rama=(x,y,z,X,Y,Z,r)=>d.viga(u+x,h+y,v+z,u+X,h+Y,v+Z,r,0x6e574a)
  rama(0,0,0,-.27,2.51,.26,.205)
  for(let i=0;i<6;i++){
@@ -321,12 +321,24 @@ function isla(d){
    for(let s of [-1,1])rama(U,H,V,U+1.1*cos(a+s),H+1.23,V+.883*sin(a+s),.013)
   }
  }
- for(let [x,z,altura] of [[3.865,27.148,8.29],[-.53,28.83,7.143],[8.776,28.984,6.965]]){
+ d.viga(u,h+.023,v,u-.096,h+.944,v+.096,.211,0xdeddd3)
+ if(d.detalle){
+  for(let k=0;k<16;k++){
+   const a=k*2.4,L=2.17+Math.sin(a*3)*.47,x=L*Math.cos(a),z=L*Math.sin(a),y=3.48+k*.163
+   rama(-.27,2.51,.26,x,y,z,.046)
+   for(const s of [-1,1]){
+    const b=a+.652*s,f=x+1.587*Math.cos(b),p=z+1.765*Math.sin(b)
+    rama(x,y,z,f,y+1.343,p,.022)
+    for(const j of [-1,1])rama(f,y+1.343,p,f+Math.cos(b+j)*.97,y+2.08,p+Math.sin(b+j)*.85,.012)
+   }
+  }
+ }
+ for(let [x,z,altura] of [[3.865,27.148,8.29],[-.53,28.83,7.143],[6.266,27.384,6.965]]){
   const [m,n]=mundo(x,z)
   d.orientar(m,n,A)
   d.arbol(0,0,altura)
  }
- d.orientar(...mundo(12.539,26.771),A)
+ d.orientar(...mundo(10.55,25.97),A)
  d.tronco(0,4.049,0,.095,.068,8.225,0xada38f)
  d.caja(0,7.993,0,.099,.143,1.479,0,0x7c705d)
  for(let z of [-.598,0,.598])d.tronco(0,8.133,z,.076,.081,.211,carbon)

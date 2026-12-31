@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-retorno-blanco':1,'villa-retorno-83':1,'villa-retorno-centro':1,'villa-retorno-29':1,'villa-retorno-98':1,'villa-retorno-98-sur':1,'villa-retorno-49c':1,'villa-retorno-110':1,'villa-retorno-49c-98':1,'villa-retorno-98-80':1,'villa-96a-lateral':1,'villa-96a-antes-retorno':1,'villa-96a-doble-placa':1,'villa-96a-51':1,'villa-96a-entre-35-51':1,'villa-96a-35':1,'villa-96a-25':1,'villa-96a-15':1,
  'riomar-berlin-64':1,'riomar-cittanova':1,'riomar-patio-64':1,'villa-reja-48-77':1,'villa-retranqueo-48-93':2,'villa-fondo-48-109':2,'villa-retiro-48-28':2,'villa-escalon-48-44':1,'villa-dos-alas-48-60':1,'villa-frentes-48-78':2,'villa-oficina-48-94':1,'villa-quiebre-48-110':1,
  'villa-48-panos':1,'villa-100-cubierta':1,'villa-sector-crisol':6,
  'riomar-malibu-plaza':1,'riomar-malibu-ala':1,'villa-fila-98-47':3,'villa-frentes-47-98':3,'villa-retiro-98-47':1,'villa-dintel-96a':1,'villa-entrante-47':1,'villa-patio-47-96a':5,
@@ -2238,4 +2239,60 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   }
  }
  console.log('Sunset · proyección de la terraza y vistas de la cuadra',rms)
+}
+
+// Vista oblicua de La Rebeca. El portal blanco aparece en el borde
+// izquierdo. La foto sirve para ajustar la perspectiva, no como textura.
+{
+ const q=red.norte.get('villa-retorno-blanco')
+ const t=q.perspectivas.find(p=>p.vista==='calzada')
+ const cam=new T.PerspectiveCamera(t.campo,4/3,.04,170)
+ const [x,h,z]=t.ojo
+ cam.position.set(x,h+cota(...t.origen),z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+ cam.updateMatrixWorld(true)
+ const puntos=[]
+ const mundo=(X,Z,g,u,v)=>[X+u*Math.cos(g)+v*Math.sin(g),Z-u*Math.sin(g)+v*Math.cos(g)]
+ for(const [u,y,v,i,j] of [[-11.78,12.48,11.57,475,257],[11.81,12.48,11.57,690,83],
+  [-11.78,3.86,11.87,474,350],[11.81,3.86,11.87,742,339],[8.91,10.747,11.848,624,173],
+  [5.35,8.384,11.85,573,254],[-1.39,10.751,11.65,527,247],[-2.915,5.835,11.65,506,313]]){
+  const [a,b]=mundo(-3190,-1030.2,-.4815,u,v)
+  puntos.push([a,y+cota(-3190,-1030.2),b,i,j])
+ }
+ const A=Math.atan2(5.8,-12.7)
+ for(const [u,v,y,i,j] of [[.263,4.845,0,25,396],[6.49,4.845,0,117,389],[8.86,4.845,0,147,391],
+  [7.675,4.845,3.535,132,335],[7.675,4.845,0,132,392],[.263,4.845,2.64,28,347],
+  [6.49,4.845,2.64,118,348],[7,.74,6.87,80,287]]){
+  const [a,b]=mundo(-3209.7,-988.6,A,u,v)
+  puntos.push([a,y+(y>4?cota(-3221.1,-980.6):cota(a,b)),b,i,j])
+ }
+ let error=0
+ for(const [a,y,b,i,j] of puntos){
+  const p=new T.Vector3(a,y,b).project(cam)
+  error+=(384+384*p.x-i)**2+(288-288*p.y-j)**2
+ }
+ const rms=Math.sqrt(error/puntos.length)
+ assert.ok(rms<10)
+ for(let i=0;i<=60;i++){
+  const [a,b]=mundo(-3209.7,-988.6,A,.16+13.69*i/60,4.845)
+  assert.ok(red.solidosNorte(a,b,.1,0))
+ }
+ const grupo=new T.Group()
+ for(const id of ['villa-retorno-blanco','villa-la-rebeca','villa-retorno-83','villa-retorno-98','villa-fondo-rebeca']){
+  for(const j of [-4,-5]){
+   const d=tallerUrbano(-13,j,true)
+   red.norte.get(id).dibujar(d)
+   const g=d.terminar()
+   g.name=id
+   grupo.add(g)
+  }
+ }
+ grupo.updateMatrixWorld(true)
+ for(const [u,v,id] of [[126,371,'villa-retorno-blanco'],[571,273,'villa-la-rebeca']]){
+  const ray=new T.Raycaster()
+  ray.setFromCamera(new T.Vector2(u/384-1,1-v/288),cam)
+  const h=ray.intersectObject(grupo,true)[0]
+  assert.equal(h?.object.parent.name,id)
+ }
+ console.log('Retorno de la 49D · dos fachadas',puntos.length,'controles',rms,'px RMS')
 }

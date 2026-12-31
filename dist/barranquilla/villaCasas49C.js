@@ -18,7 +18,7 @@ function casa(q,id,n,dir,fuente,alcance,calle,arriba,acera,s,detalle,vistas){
  }
  return {...t,dibujar(d){
   t.dibujar(d)
-  entrada(d,q,acera,s)
+  if(!q.portada)entrada(d,q,acera,s)
   if(!detalle)return
   d.orientar(q.x,q.z,g)
   const caja=(x,y,z,w,h,l,c,a=0)=>d.caja(x+u,y,z+v,w,h,l,a,c)
