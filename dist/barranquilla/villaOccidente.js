@@ -19,6 +19,178 @@ function vista(id,n,dir,fuente,alcance,p,h,ancho,u,v,dx,dz,elevacion,modelo){
   }}
 }
 
+// La puerta conserva el calado de la calle. La unión del comedor y el
+// recibidor se deduce de las fotos contrapuestas, sin plano de interiores.
+function atrio(d,b){
+ const hueso=0xfff0d7,miel=0xe6b970,oro=0xc49d56,oscuro=0x392d28,luz=0xffdb90,verde=0x04463e
+ const X=-1.93,Z=-3.159
+ b(.25,-.365,-3.17,10.2,1.74,7.36,cal)
+ b(.25,9.269,-3.17,10.2,.362,7.36,rosa)
+ b(-3.44,4.8,-3.17,2.82,8.61,7.36,rosa)
+ b(5.28,4.802,-3.17,.14,8.62,7.36,rosa)
+ b(1.59,4.8,-6.735,7.28,8.61,.23,rosa)
+ b(.158,4.8,.415,4.406,8.61,.19,rosa)
+ b(3.784,5.633,.415,2.896,6.95,.19,rosa)
+ b(2.408,1.346,.425,.118,1.7,.162,forja)
+ // Desde fuera se ve el vestíbulo solo a corta distancia.
+ if(!d.detalle){b(3.831,1.344,.569,2.749,1.704,.16,0x302829);return}
+ d.cristalClaro(3.819,1.335,.569,2.748,1.668,.027,0xaaa296)
+ b(1.586,.502,-3.158,7.263,.024,6.954,0xe4d4bc)
+ b(1.586,4.79,-6.601,7.244,8.596,.04,hueso)
+ b(5.202,4.79,-3.138,.036,8.596,6.918,hueso)
+ b(-2.013,4.79,-3.138,.042,8.596,6.918,hueso)
+ b(1.586,9.073,-3.158,7.244,.04,6.954,hueso)
+ b(.166,4.785,.298,4.394,8.596,.044,hueso)
+ b(3.783,5.636,.29,2.869,6.954,.06,hueso)
+ // Fachada interior del mostrador, copas, lámparas y panel de grecas.
+ b(X,2.2,Z,.132,3.49,3.44,cal)
+ d.ventanaArco(X+.074,1.816,Z,2.975,2.56,.046,oscuro,PI/2)
+ for(const y of [1.682,2.066,2.451,2.784]){
+  const w=y>2.68?1.51:y>2.3?2.114:2.66
+  b(X+.119,y,Z,.103,.038,w,oro)
+  for(let i=-3;i<=3;i++)if(i%2||y!==2.784)d.tronco(X+.142,y+.112,Z+w*i/8,.041,.038,.178,i%2?laton:0x704633)
+ }
+ for(let i=0;i<15;i++){
+  const t=i*PI/15
+  d.viga(X+.107,1.752+1.415*sin(t),Z+1.53*cos(t),X+.107,1.752+1.415*sin(t+PI/15),Z+1.53*cos(t+PI/15),.037,arena)
+ }
+ for(const s of [-1,1]){
+  b(X+.167,2.011,Z+.57*s,.055,1.844,.041,oro)
+  d.esfera(X+.084,3.043,Z+1.287*s,.066,.179,.182,arena)
+  b(X+.019,6.311,Z+1.706*s,.087,4.95,.094,cal)
+ }
+ for(const y of [3.352,3.417,3.8,3.873,8.779])b(X+.087,y,Z,.157,.061,3.566,cal)
+ b(X+.048,3.601,Z,.109,.3,3.45,0xecd5b7)
+ b(X,6.331,Z,.08,4.845,3.41,oscuro)
+ // Celosía de nueve paños. Las grecas giran hacia el centro de cada paño.
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+  const y=6.331+1.569*j,z=Z+1.093*i
+  for(const s of [-1,1]){
+   b(X+.086,y+.778*s,z,.056,.028,1.09,miel)
+   b(X+.086,y,z+.539*s,.056,1.567,.022,miel)
+  }
+  if(i||j){
+   d.planta('elixir-greca',X+.084,y,z,PI/2,1,c=>{
+    for(const s of [-1,1])for(const t of [-1,1]){
+     let a=.042,f=.682
+     for(const [u,v] of [[.452,.682],[.452,.067],[.257,.067],[.257,.431],[.356,.431],[.356,.22],[.144,.22],[.144,.521],[.041,.521],[.041,.087]]){
+      c(s*(a+u)/2,t*(f+v)/2,0,Math.abs(a-u)+.032,Math.abs(f-v)+.032,.031,oro)
+      a=u;f=v
+     }
+    }
+   })
+  }else{
+   // Letras en relieve sobre el paño central.
+   const trazo=(a,f,u,v)=>d.viga(X+.09,y+.214*f,z-.125*a,X+.09,y+.214*v,z-.125*u,.014,miel)
+   for(const k of [-3.72,-2.38,-.942,1.777,2.613])trazo(k,0,k,1)
+   for(const h of [0,.5,1])trazo(-3.72,h,-2.819,h)
+   trazo(-2.38,0,-1.52,0)
+   trazo(-.37,0,1.024,1);trazo(1.024,0,-.37,1)
+   trazo(2.613,1,3.619,1);trazo(3.619,1,3.619,.52)
+   trazo(3.619,.52,2.611,.52);trazo(2.993,.5,3.716,0)
+   trazo(-2.418,-.473,2.418,-.473)
+  }
+ }
+ b(-1.135,1.043,Z,.492,1.052,3.159,hueso)
+ b(-1.111,1.596,Z,.591,.071,3.27,oro)
+ b(-.882,1.515,Z,.048,.071,3.129,luz)
+ for(let i=-1;i<=1;i++){
+  b(-.864,1.003,Z+1.041*i,.059,.91,1.014,arena)
+  b(-.83,1.003,Z+1.041*i,.041,.822,.931,cal)
+  d.esfera(-.8,1,Z+1.041*i,.028,.052,.082,oro)
+ }
+ for(const s of [-1,1]){
+  const z=Z+1.289*s
+  d.tronco(-1.12,1.838,z,.027,.027,.421,laton)
+  d.tronco(-1.12,2.069,z,.129,.097,.166,luz)
+  for(let j=-1;j<=1;j++)d.tronco(-1.049,1.757,z+.213*s+j*.049,.017,.016,.237,0xa84e39)
+ }
+ for(const [x,y,z] of [[-.329,4.148,-2.17],[.118,5.29,-2.53],[.381,3.326,-2.949],[-.426,3.797,-3.183],[.148,6.118,-3.782],[.026,4.267,-4.201],[-.389,3.144,-3.717],[.632,5.624,-3.542]]){
+  b(x,(y+9.04)/2,z,.009,9.04-y,.009,oscuro)
+  d.esfera(x,y,z,.129,.226,.129,0xa35c20)
+  d.esfera(x,y+.023,z,.118,.108,.141,luz)
+  d.tronco(x,y+.183,z,.074,.053,.106,oro)
+ }
+ // Sofá curvo modular y mesas bajas de distinto diámetro.
+ for(let j=-4;j<=4;j++){
+  const a=PI/2+j*.336,x=1.989+1.435*sin(a),z=-3.644+1.435*cos(a)
+  d.planta('elixir-sofa',x,.516,z,a,1,c=>{
+   c(0,.096,.24,.041,.192,.048,oro)
+   c(0,.096,-.243,.041,.192,.048,oro)
+   c(0,.188,0,.54,.073,.668,oro)
+   c(0,.299,0,.532,.175,.653,verde)
+   c(0,.531,.271,.565,.408,.16,verde)
+   c(0,.407,.365,.551,.042,.034,oro)
+  })
+  if(j===-3||j===1||j===2||j===4)d.caja(x,1.043,z,.318,.313,.141,a,j%2?0xf0d9b9:0xc58568)
+ }
+ for(const [x,z,h,r] of [[1.729,-3.401,.401,.438],[1.411,-4.04,.516,.276]]){
+  d.tronco(x,.516+h,z,r,r,.035,0x513c32)
+  d.tronco(x,.541,z,r*.84,r*.84,.024,oro)
+  for(let i=0;i<3;i++)d.tronco(x+.74*r*cos(i*2.094),.52+h/2,z+.74*r*sin(i*2.094),.01,.01,h,oro)
+ }
+ // La hornacina vidriada mira al arco del lado contrario.
+ d.ventanaArco(5.157,1.862,-3.482,2.192,2.651,.067,luz,-PI/2)
+ for(let j=-2;j<=2;j++)b(5.092,1.728,-3.482+.424*j,.071,2.115-.124*j*j,.035,oro)
+ for(let j=0;j<4;j++){
+  b(5.094,.826+j*.554,-3.482,.084,.031,j===3?1.767:2.137,oro)
+  for(let k=-1;k<2;k++)d.tronco(5.104,.942+j*.554,-3.481+.443*k,.062,.038,.192,k?miel:oscuro)
+ }
+ // Tramo de escalera al fondo y vuelta al balcón de los dormitorios.
+ d.planta('elixir-escalones',-.169,.688,-6.012,0,1,c=>{
+  for(let j=0;j<18;j++){
+   const x=j*.243,y=j*.177
+   c(x,y-.125,0,.251,.25,1.036,cal)
+   c(x,y+.427,.484,.021,.925,.021,oro)
+  }
+ })
+ d.viga(-.241,1.542,-5.528,4.131,4.725,-5.528,.03,oro)
+ b(4.637,3.564,-5.938,1.134,.269,1.299,hueso)
+ for(const h of [3.627,6.468]){
+  b(4.721,h,-2.55,.989,.189,5.778,cal)
+  b(4.198,h+.427,-2.567,.055,.842,5.727,cal)
+  b(4.198,h+.964,-2.567,.055,.049,5.727,miel)
+  d.planta('elixir-barandilla',4.198,h+.866,-5.251,0,1,c=>{
+   for(let j=0;j<19;j++)c(0,0,j*.298,.02,.188,.024,oro)
+  })
+  b(-.912,h,-5.862,2.184,.203,1.464,cal)
+  b(-1.301,h+1.105,-6.527,.975,1.972,.079,oscuro)
+  d.dintel(-.943,h+2.358,-5.15,2.11,.894,.145,0,hueso)
+  d.tronco(-.193,h+1.37,-5.176,.141,.141,2.74,cal)
+  for(const dx of [.116,.439,.814]){
+   d.mata(4.428,h+.85,-2.524+dx,.765,dx*6,0x4a6034)
+   d.mata(-1.88+dx,h+.073,-5.33,.632,dx*6,0x5b7338)
+  }
+ }
+ for(const [x,z,y,l] of [[-.659,-5.052,6.982,4.48],[-1.853,-5.003,4.626,2.57],[4.152,-2.338,7.319,4.47],[4.151,-4.741,4.468,2.51],[4.151,-1.949,4.481,2.61]]){
+  d.viga(x,y,z,x,y-l,z,.01,0x597341)
+  for(let i=0;i<=15;i++)d.esfera(x+.057*sin(i),y-l*i/15,z+.066*cos(i*3),.061,.095,.075,i%3?0x4d5c2c:0x677a3b)
+ }
+ // Comedor bajo el vuelo de la fachada, abierto hacia el sofá.
+ b(.226,2.913,-.628,4.452,.185,1.877,cal)
+ b(.217,1.654,.233,4.37,2.303,.079,0x624835)
+ b(2.364,1.664,.016,.161,2.314,.642,cal)
+ b(-1.946,1.662,-.675,.063,2.306,1.658,0x543628)
+ d.ventanaArco(-1.91,1.52,-.675,1.17,1.921,.036,0x7d3528,PI/2)
+ for(let j=0;j<5;j++)for(let k=0;k<2;k++){
+  const x=-1.542+j*.862,z=-.259-k*.843
+  b(x,2.813,z,.702,.044,.702,0xac4c29)
+  d.esfera(x,2.71,z,.067,.097,.067,luz)
+ }
+ b(.108,1.237,-.54,2.698,.193,.977,0xc09d78)
+ b(.115,1.362,-.537,1.766,.062,.296,0x6a4028)
+ for(const s of [-1,1]){
+  b(.109+s*.957,.833,-.541,.164,.639,.778,0xb08f6a)
+  d.esfera(.218+s*1.023,2.098,.166,.273,.282,.041,laton)
+  for(let j=-1;j<=1;j++)d.tronco(.089+.814*j,1.34,-.538+s*.303,.149,.149,.017,0x845233)
+ }
+}
+function desdeElixir(vista,nombre,x,h,z,u,v,w,campo){
+ const ancla=[-3257.6,-867,-.463648],[X,Z]=mundo(ancla,x,z),[P,Q]=mundo(ancla,u,w)
+ return {vista,nombre,origen:ancla.slice(0,2),ojo:[X,h,Z],rumbo:atan2(P-X,Z-Q),
+  inclinacion:atan2(h-v,Math.hypot(P-X,Q-Z)),campo,encuadre:.663}
+}
+
 // Casa Elixir. El nivel más alto del ala izquierda es una terraza escalonada.
 function elixir(d,b,suelo){
  const barandal=(x,y,z,w,h,n)=>{
@@ -27,7 +199,7 @@ function elixir(d,b,suelo){
   for(let i=0;i<=n;i++)b(x+(i/n-.5)*w,y,z+.056,.048,h,.08,laton)
  }
  // Volumen alto que vuelve sobre la terraza y ala de los solarios.
- b(.25,4.12,-3.17,10.2,10.66,7.36,rosa)
+ atrio(d,b)
  b(-6.33,1.73,-4.25,8.02,6.04,4.98,cal)
  b(-7.47,1.71,-1.83,5.45,6.18,7.46,salmon)
  b(-6.334,2.021,-9.851,8.028,6.7,6.18,cal)
@@ -44,8 +216,9 @@ function elixir(d,b,suelo){
  // Huecos alineados detrás de las tres bandas de antepechos.
  for(const [y,h,w,x] of [[1.8,1.09,5.34,-.56],[4.23,1.65,5.14,-.55],[7.41,1.73,4.61,-.16]]){
   barandal(x,y,.493,w,h,4)
-  if(d.detalle)for(let i=1;i<4*9;i++)
-   b(x+w*(i/36-.5),y,.624,.014,h,.027,i%3?0x705c42:0x877252)
+  if(d.detalle)d.planta('elixir-frente-'+y,x,y,.624,0,1,c=>{
+   for(let i=1;i<36;i++)c(w*(i/36-.5),0,0,.014,h,.027,i%3?0x705c42:0x877252)
+  })
  }
  for(const [x,y,z,w,h,f] of [
   [-.436,.849,1.583,5.64,1.02,.478],[-.496,3.11,1.616,5.65,1.25,.63],
@@ -62,7 +235,6 @@ function elixir(d,b,suelo){
  barandal(3.9,4.757,.578,3.15,.63,3)
  b(2.79,7.228,.472,.665,.51,.11,vidrio)
  b(4.612,6.589,2.268,2.014,2.095,.06,0xe7ab9a)
- b(3.893,1.31,.569,2.814,1.863,.16,0x201f20)
  b(3.18,1.322,.685,.072,1.901,.105,forja)
  b(3.826,.394,1.226,2.981,.222,1.837,cal)
  b(2.91,5.715,.895,.736,4.41,.816,rosa)
@@ -101,6 +273,20 @@ function elixir(d,b,suelo){
   }
  }
  if(!d.detalle)return
+ // La sala al aire libre queda resguardada por la pérgola y el calado.
+ for(let i=-3;i<=3;i++){
+  const x=-7.678+i*.578
+  b(x,5.715,-12.132,.122,.513,.572,cal)
+  b(x,5.995,-12.132,.583,.119,.645,0xaba393)
+  d.caja(x,6.231,-12.367,.467,.417,.161,.081*sin(2*i),i%3?0xf5e7cf:0xe8c694)
+ }
+ b(-7.491,5.691,-10.767,1.298,.447,.846,cal)
+ for(const s of [-1,1]){
+  b(-7.511+s*1.068,5.673,-10.534,.547,.407,.653,cal)
+  d.tronco(-7.463+s*1.766,5.819,-9.243,.307,.233,.701,cal)
+  d.mata(-7.471+s*1.769,6.129,-9.224,1.27,s,0x747c3d)
+  d.tronco(-7.453+s*.241,6.056,-10.739,.054,.047,.184,0xe4a551)
+ }
  // Jardineras, barro del acceso y rejilla diagonal.
  d.adoquin(-8.488,4.342,4.421,4.554,0xb15a43)
  d.adoquin(3.27,4.312,3.704,4.493,0xb26147)
@@ -136,8 +322,10 @@ function elixir(d,b,suelo){
    for(let j=0;j<6;j++)d.esfera(u+.246*cos(j),y+.176+.041*sin(i+j),z+.069*sin(j),.117,.145+.07*cos(i+j),.12,j%2?0x627a30:0x7b843a)
   }
  }
- for(let j=0;j<22;j++)b(-10.275,5.846,-6.46+j*.34,.029,1.837,.023,forja)
- for(let j=0;j<7;j++)b(-10.278,5.178+j*.228,-2.901,.026,.024,7.561,forja)
+ d.planta('elixir-valla',-10.275,5.846,-2.901,0,1,c=>{
+  for(let j=0;j<22;j++)c(0,0,-3.559+j*.34,.029,1.837,.023,forja)
+  for(let j=0;j<7;j++)c(-.003,-.668+j*.228,0,.026,.024,7.561,forja)
+ })
  b(-8.684,5.62,-2.976,.815,.128,2.739,0xd2a16f)
  for(const x of [-9.397,-7.992])for(const z of [-4.107,-2.885,-1.832]){
   b(x,5.209,z,.441,.487,.453,0x975136)
@@ -305,13 +493,19 @@ function thePoint(d,b){
 export const villaOccidente=[
  {...vista('elixir','Casa Elixir Boutique','Carrera 48 #96A-68',
    'https://es.planetofhotels.com/colombia/barranquilla/casa-elixir-boutique',
-   'Frente y terraza escalonada · fondo y ancho aproximados',
+   'Frente, solario y vestíbulo · distribución interior y escala aproximadas',
    [-3257.6,-867,-.463648],9.45,16.01,-1.65,21.69,-2.45,1.52,-.134,elixir),
    perspectivas:[
     {vista:'frente',nombre:'Jardineras y antepechos',origen:[-3257.6,-867],
      ojo:[-3268.366,3.304,-843.696],rumbo:.341385,inclinacion:-.092966,campo:35.774},
     {vista:'solario',nombre:'Terrazas y pérgola',origen:[-3257.6,-867],
-     ojo:[-3280.608,17.935,-855.763],rumbo:.865531,inclinacion:.514532,campo:31.511}
+     ojo:[-3280.608,17.935,-855.763],rumbo:.865531,inclinacion:.514532,campo:31.511},
+    desdeElixir('umbral','Desde la reja',4.691,1.574,1.687,2.309,1.69,-3.664,63),
+    desdeElixir('recepcion','Mostrador y galería',4.866,1.851,-2.831,-1.827,3.046,-4.192,67),
+    desdeElixir('galeria','Vista desde el balcón',4.399,5.348,-4.966,-.905,3.486,-3.11,72),
+    desdeElixir('escalera','Sofá y escalera',-.563,1.79,-1.627,2.669,1.789,-4.609,76),
+    desdeElixir('comedor','Comedor del vestíbulo',3.55,1.646,-1.116,-1.876,1.681,-.622,57),
+    desdeElixir('pergola','Sala de la terraza',-6.091,6.747,-7.764,-7.747,6.173,-11.97,49)
    ],
    pisosJuego:3},
  {...vista('the-point','Edificio The Point','Calle 96A #50-59',

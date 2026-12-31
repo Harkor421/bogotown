@@ -1,3 +1,4 @@
+import {villaPasos} from '../../../dist/barranquilla/villaPasos.js'
 import {conjuntos99} from '../../../dist/barranquilla/conjuntos99.js'
 import {lotesConEdificios} from '../../../dist/barranquilla/rioBosques.js'
 import {calzada100} from '../../../dist/barranquilla/villaArco100.js'
@@ -46,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-100-esquina-49d':1,'villa-100-49d-12':1,'villa-100-corta':1,'villa-49e-esquina-103':1,'villa-105-cerca-50':1,'villa-51b-contigua':1,'villa-49c-velero':1,'villa-49c-quiebres':1,'villa-49c-98-honda':1,'villa-49c-98-43':1,'villa-49c-posterior':1,'villa-47-98-84':1,'villa-47-fondo-84':1,'villa-47-98-60':1,'villa-47-entre-patios':1,'villa-103-fondo-49e':1,'villa-104-cuatro-2':1,'villa-104-cuatro-3':1,'villa-104-cuatro-4':1,'villa-104-cuatro-1':1,'riomar-helechos-40':1,'riomar-esquina-86-60':1,
  'riomar-retiro-53':1,'riomar-aleros-73':1,'riomar-retiro-fondo':1,'riomar-panos-103':1,'riomar-retiro-costado':1,'riomar-galeria-117':1,'riomar-retiro-patio':1,'riomar-cumbrera-121':1,
  'villa-esquina-baja-102':1,'villa-retiro-155':1,'villa-dos-salientes':1,'villa-pabellon-49c':1,'villa-costado-84':1,'villa-casa-profunda-49c':1,'villa-casa-l-154':1,'villa-solar-64':1,'villa-ancha-cassandra':1,'villa-casa-curva-100':1,
  'villa-alero-50':1,'villa-esquina-50-105':1,'villa-larga-105':1,'villa-angosta-105':1,'villa-baja-106':1,'villa-fondo-106':1,'villa-ancha-105':1,'villa-ingenieria-105':1,'villa-esquina-49e-105':1,'villa-retiro-105':1,'villa-retiro-106':1,'villa-50-96a-75':1,'villa-50-96a-105':1,'villa-50-96a-91':1,'villa-50-patio-59':1,'villa-50-patio-doble':1,'villa-50-96a-casa-central':1,'villa-50-patio-bajo':1,'villa-50-96a-casa-final':1,'riomar-marsella-91a':1,'riomar-chiqui-64b':1,'riomar-semisotano-64c':1,'riomar-entrante-94':1,'riomar-patios-59b':1,
@@ -2578,5 +2580,53 @@ import {puntoVilla,dibujarVillaSantos} from '../../../dist/barranquilla/parqueVi
   const rms=Math.sqrt(error/marcas.length)
   assert(rms<limite,nombre+' · '+rms+' px')
   console.log('Fundanat',nombre,marcas.length,rms)
+ }
+}
+
+// En los patios la primera intersección debe ser del destino, incluso
+// cuando se incluyen las medianeras, aleros y copas de los vecinos.
+{
+ const grupo=new T.Group(),ray=new T.Raycaster()
+ for(const q of red.norte.values()){
+  if(!q.dibujar||!q.ocultar?.some(([x,z])=>villaPasos.some(t=>Math.hypot(t.x-x,t.z-z)<50)))continue
+  const g=new T.Group(),celdas=new Set()
+  g.name=q.id
+  for(const [x,z] of q.ocultar)for(let i=Math.floor((x-38)/256);i<=Math.floor((x+38)/256);i++)
+   for(let j=Math.floor((z-38)/256);j<=Math.floor((z+38)/256);j++){
+    const k=i*1000+j
+    if(celdas.has(k))continue
+    celdas.add(k)
+    const d=tallerUrbano(i,j,true)
+    q.dibujar(d)
+    for(const o of [...d.terminar().children])g.add(o)
+   }
+  grupo.add(g)
+ }
+ grupo.updateMatrixWorld(true)
+ let vistas=0
+ for(const q of villaPasos){
+  const llegada={vista:'entrada',ojo:[q.x,1.65,q.z],origen:[q.x,q.z],rumbo:q.a,inclinacion:q.elevacion,campo:60}
+  for(const v of [llegada,...q.perspectivas]){
+   const [x,h,z]=v.ojo,cam=new T.PerspectiveCamera(v.campo,1,.05,120)
+   cam.position.set(x,h+cota(...v.origen),z)
+   cam.rotation.set(-v.inclinacion,-v.rumbo,0,'YXZ')
+   cam.updateMatrixWorld(true)
+   ray.setFromCamera({x:0,y:0},cam)
+   ray.near=.07
+   ray.far=110
+   const pieza=ray.intersectObject(grupo,true)[0]
+   assert.equal(pieza?.object.parent.name,q.id,q.id+' · '+v.vista)
+   vistas++
+  }
+ }
+ console.log('Villa Santos',vistas,'vistas entre patios y aceras')
+}
+{
+ const quintas=inv.filter(t=>t.modelo==='villa-quintas-bellavista')
+ assert.equal(quintas.length,93)
+ assert.deepEqual([1,2,3].map(n=>quintas.filter(q=>q.pisos===n).length),[2,61,30])
+ for(const t of quintas){
+  assert.ok(t.alto>=3.3&&t.alto<=10.05)
+  if(/_(751913413|751913414)$/.test(t.id))assert.deepEqual([t.pisos,t.alto],[3,9.99])
  }
 }

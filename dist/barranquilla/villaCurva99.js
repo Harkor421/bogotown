@@ -29,7 +29,7 @@ function casa(q,id,n,dir,fuente,nota,calle,arriba,l,s,arte,vistas){
 }
 
 // Un pórtico en cada extremo deja visibles los dos anchos de jardín.
-function doble(k,q,l,s,h){
+export function doble(k,q,l,s,h){
  const {caja:b,d,u,v,barra}=k,w=q.ancho,x=w*.5
  const puerta=x+s*.074*w,r=x-s*.279*w,a=x+s*.284*w
  const y=h(puerta,.5)+.15,m=h(r,.2)

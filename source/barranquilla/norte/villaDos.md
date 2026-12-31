@@ -8,6 +8,10 @@ El [acceso en la carrera 49D 106-17](https://www.waze.com/es/live-map/directions
 
 Se conservan los centros de las 93 piezas registradas en el motor, incluidas dependencias y partes adosadas. Su número no permite deducir cuántas familias o casas tiene el conjunto. Se orientan por hileras hacia las vías internas y se respeta la pendiente en cada centro. Los seis grupos distritales 26147, 26148 y 26280 a 26283 señalan tres niveles en el bloque. Se retranquea el tercero en las piezas individuales con altura conocida. La vista de calle sirve de referencia para las hileras que no se distinguen en la segunda foto. La reja y el diseño de la portería se estiman sobre la vía de ingreso, sin afirmar que sean una copia exacta. El mapa indica «Casa de referencia».
 
+### Revisión del salón y las calles internas
+
+La [ficha de Quintas de Bellavista](villaQuintas.md) documenta las 93 alturas y las ocho vistas posteriores al primer estudio aéreo. La nueva galería sitúa el salón social en 707252865 y muestra su fachada, sus interiores, los juegos, la cancha y las casas del fondo de la piscina. Las viviendas de ladrillo con balcón central y dos vanos basculantes se aplican a las piezas de ancho compatible de tres niveles. La identificación de cada casa particular sigue pendiente.
+
 ### Vista elevada hacia la calle 106
 
 La [vista desde un balcón](https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg) procede de Finca Raíz, anuncio 191707653. La [ficha del anuncio](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191707653) redirige a un listado general. La identificación se apoya en la coincidencia de la imagen con el mapa, no en el título del anuncio.
@@ -18,7 +22,7 @@ La [vista desde un balcón](https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2
 - La pieza 707252865 pasa de una vivienda genérica de dos niveles a un volumen bajo de cubierta inclinada, con una secuencia de vanos orientados hacia el agua. La altura de una planta concuerda con la cartografía y la imagen. La cantidad de divisiones del ventanal y el acceso lateral son aproximaciones. Se acorta el retorno del muro junto al paso interno para mantenerlo fuera de la calzada de 4,30 m.
 - En las cinco piezas 751913415 a 751913419 se representan las ventanas corridas con divisiones claras que se ven en primer plano. Se sustituyen las cubiertas planas de las hileras por faldones de teja y aleros blancos. La dirección de cada cumbrera y el reparto de huecos entre las plantas son aproximados. Las hileras de fondo se distinguen por sus tejados, sin detalle suficiente para verificar puerta por puerta.
 
-En las dos distancias se comprobó con un rayo vertical la cubierta baja de 707252865. La prueba de cercanía también verifica la posición y el material de agua de la terraza. El modelo del conjunto genera 979 instancias en distancia media y 2366 en distancia corta. Una comprobación adicional sobre las cajas de las nuevas mallas cotejó 4598 puntos con las vías y las demás plantas. El margen mínimo en el muestreo fue 0,23 m en el anexo y 0,27 m en la terraza. No se alteraron las colisiones ni los 93 puntos de sustitución.
+En las dos distancias se comprobó con un rayo vertical la cubierta baja de 707252865. La prueba de cercanía también verifica la posición y el material de agua de la terraza. La primera versión aérea generaba 979 instancias en distancia media y 2366 en distancia corta. Tras el trabajo de la galería son 1427 y 4097, respectivamente. En la versión aérea, una comprobación sobre las cajas de las mallas cotejó 4598 puntos con las vías y las demás plantas. El margen mínimo en el muestreo fue 0,23 m en el anexo y 0,27 m en la terraza. No se alteraron las colisiones ni los 93 puntos de sustitución.
 
 Cartografía de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) y datos de construcción del Distrito ya presentes en el juego.
 

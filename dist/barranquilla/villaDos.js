@@ -1,5 +1,6 @@
 // Villa Santos. Las cotas de cada vivienda se toman por separado. Las
 // fotografías solo sirven de referencia, la geometría se instancia por celda.
+import {zonasQuintas,mejorarQuintas,verQuintas} from './villaQuintas.js'
 import {cota} from './terreno.js'
 const {sin,cos,sqrt,atan2}=Math
 const blanco=0xf3f1ea,gris=0xc4c0b5,azul=0x517da1,marino=0x263b4c,cristal=0x59727c,
@@ -442,6 +443,40 @@ function teresita(d){
 // Los 93 cuerpos cartográficos no equivalen a 93
 // apartamentos. Cada tupla representa una pieza de la planta existente.
 // Centro, ancho y fondo en metros y ángulo del frente hacia la vía interna.
+// Altura hasta la cubierta, color y niveles por pieza de villaQuintas.md.
+const medidasQuintas={
+ 751946923:[10.042,0xf3f1ea,3], 751946924:[7.781,0xf3f1ea,2], 751946926:[7.339,0xf3f1ea,2],
+ 751946927:[7.255,0xf3f1ea,2], 751946928:[7.851,0xf3f1ea,2], 751946929:[7.302,0xf3f1ea,2],
+ 751946930:[7.053,0xf3f1ea,2], 751946931:[10.042,0xf3f1ea,3], 751946932:[7.027,0xf3f1ea,2],
+ 751946933:[7.599,0xf3f1ea,2], 751946934:[7.287,0xf3f1ea,2], 751946935:[7.807,0xf3f1ea,2],
+ 751946936:[7.138,0xf3f1ea,2], 751946937:[9.993,0xeceae6,3], 751946938:[7.755,0xf3f1ea,2],
+ 751946939:[7.625,0xf3f1ea,2], 751946940:[9.993,0xeceae6,3], 751946941:[7.235,0xf3f1ea,2],
+ 751946942:[10.042,0xf3f1ea,3], 751946943:[7.851,0xf3f1ea,2], 751946944:[10.042,0xf3f1ea,3],
+ 751946945:[7.232,0xf3f1ea,2], 751946946:[9.993,0xeceae6,3], 751946947:[9.993,0xeceae6,3],
+ 751946948:[7.349,0xf3f1ea,2], 751946949:[7.391,0xf3f1ea,2], 751946950:[7.209,0xf3f1ea,2],
+ 751946951:[9.993,0xeceae6,3], 751946952:[7.255,0xf3f1ea,2], 751946953:[7.495,0xf3f1ea,2],
+ 751946954:[7.232,0xf3f1ea,2], 751946955:[10.042,0xf3f1ea,3], 751946956:[9.993,0xeceae6,3],
+ 753677980:[9.993,0xeceae6,3], 753677982:[7.851,0xf3f1ea,2], 707252865:[4.65,0xf7f4e9,1],
+ 751913399:[7.184,0xf3f1ea,2], 751913400:[7.261,0xf3f1ea,2], 751913401:[7.208,0xf3f1ea,2],
+ 751913402:[9.686,0xf3f1ea,3], 751913403:[7.043,0xf3f1ea,2], 751913404:[6.95,0xf3f1ea,2],
+ 751913405:[6.973,0xf3f1ea,2], 751913406:[7.279,0xf3f1ea,2], 751913407:[10.042,0xf3f1ea,3],
+ 751913408:[9.686,0xf3f1ea,3], 751913409:[9.819,0xf3f1ea,3], 751913410:[9.553,0xf3f1ea,3],
+ 751913411:[6.926,0xf3f1ea,2], 751913412:[7.396,0xf3f1ea,2], 751913413:[9.993,0xeceae6,3],
+ 751913414:[9.993,0xeceae6,3], 751913415:[7.02,0xe5ddd0,2], 751913416:[7.184,0xe5ddd0,2],
+ 751913417:[9.857,0xe5ddd0,3], 751913418:[9.819,0xe5ddd0,3], 751913419:[9.819,0xe5ddd0,3],
+ 751913420:[7.443,0xf3f1ea,2], 751913421:[10.042,0xf3f1ea,3], 751913422:[7.339,0xf3f1ea,2],
+ 751913423:[7.495,0xf3f1ea,2], 751913424:[7.325,0xf3f1ea,2], 751913425:[9.781,0xf3f1ea,3],
+ 751913426:[7.851,0xf3f1ea,2], 751913427:[7.819,0xf3f1ea,2], 751913428:[7.607,0xf3f1ea,2],
+ 751913429:[9.952,0xf3f1ea,3], 751913430:[7.851,0xf3f1ea,2], 751913431:[7.851,0xf3f1ea,2],
+ 751913432:[7.851,0xf3f1ea,2], 751913433:[7.851,0xf3f1ea,2], 751913434:[7.851,0xf3f1ea,2],
+ 751946920:[6.975,0xf3f1ea,2], 751946921:[7.851,0xf3f1ea,2], 751946922:[7.851,0xf3f1ea,2],
+ 751946959:[9.993,0xeceae6,3], 751946960:[7.325,0xf3f1ea,2], 751946961:[7.105,0xf3f1ea,2],
+ 751946962:[7.208,0xf3f1ea,2], 751946963:[7.067,0xf3f1ea,2], 751946964:[7.373,0xf3f1ea,2],
+ 751946965:[7.043,0xf3f1ea,2], 751946966:[6.975,0xf3f1ea,2], 751946967:[7.067,0xf3f1ea,2],
+ 751946968:[6.926,0xf3f1ea,2], 751946969:[7.184,0xf3f1ea,2], 753677981:[9.993,0xeceae6,3],
+ 707252866:[3.33,0xf3f1ea,1], 707252867:[7.851,0xf3f1ea,2], 751899918:[9.762,0xf3f1ea,3],
+ 751899919:[9.819,0xf3f1ea,3], 751899920:[9.591,0xf3f1ea,3], 751899921:[7.537,0xf3f1ea,2],
+}
 const piezas=[
  [-4204.1,-1282.9,7.1,7.8,1.7],[-4201.1,-1290.6,7.8,6,1.7],[-4206.6,-1307.9,6.2,4.3,1.7],
  [-4209,-1320.5,4.4,4.8,1.7],[-4207.5,-1314.7,7.5,10.4,1.7],[-4143.4,-1320.1,4.6,6,3.262],
@@ -561,34 +596,13 @@ function recreoQuintas(d){
  }
 }
 
-// El cuerpo 707252865 tiene una crujía baja abierta hacia el agua.
-// El paño de la izquierda queda retranqueado como en la planta.
-function pabellonQuintas(d,x,z){
- const {b}=base(d,x,z,.116)
- b(.63,1.08,0,8.54,4.16,7.76,marfil)
- b(-3.84,1.061,-1.41,.44,4.13,4.94,marfil)
- b(.56,3.145,0,8.93,.182,8.26)
- d.tejado(.56,3.23,0,9.07,1.42,8.45,0xad5338)
- b(-.19,1.84,3.92,6.42,1.76,.13,marino)
- b(-.19,.91,3.96,6.68,.14,.21)
- b(3.82,1.58,3.911,1.54,2.63,.13,cristal)
- if(!d.detalle)return
- for(let j=-3;j<=3;j++)b(-.19+j*1.07,1.81,4.014,.134,1.97,.116)
- b(-.19,1.99,4.03,6.48,.074,.093)
- b(3.82,1.59,4,.069,2.64,.073)
- b(.28,.18,4.422,8.58,.29,.82,0x9b533a)
- for(let j=-1;j<=1;j++){
-  b(4.933,1.88,j*2.2,.124,1.57,1.63,cristal)
-  b(5,1.88,j*2.2,.092,1.62,.069)
- }
-}
-
 const tejasQuintas=[0xb0573d,0x9b4933,0xb15a40,0xa34c36]
 function quintas(d){
  recreoQuintas(d)
- const rosa=0xe7beba,rosado=0xdeb1ac
+ zonasQuintas(d)
+ const rosa=0xd6a277,rosado=0xd29268
  piezas.forEach(([x,z,w,f,a],i)=>{
-  if(i===35)return pabellonQuintas(d,x,z)
+  if(mejorarQuintas(d,x,z,w,f,a,i))return
   // La garita del costado oriental de la puerta tiene su propia planta.
   const {b}=base(d,x,z,a),v=f*.5,t=i%3===0?rosado:rosa
   if(i===87){
@@ -1002,7 +1016,8 @@ export const villaDos=[
  {...ficha('quintas-bellavista','Quintas de Bellavista','Carrera 49D #106-17',
   'https://cdn2.infocasas.com.uy/repo/img/68f147ee803ae_infocdn__gr89698620251007022159jpeg.jpeg',
   [-4095,-1321,-.115],[-4112,-1292],piezas.map(([x,z])=>[x,z]),quintas,814812906),
-  radio:206,alcance:'Viviendas, terraza y cancha junto a la 106 · portería y detalles interiores estimados'},
+  radio:206,medidasPorHuella:medidasQuintas,perspectivas:verQuintas(piezas),
+  alcance:'Salón, cancha, juegos y casas pareadas según la galería. Distribución entre hileras, detalles de portería y medidas estimados.'},
  ficha('gran-logia','Gran Logia Nacional de Colombia','Carrera 49E #102-30',
   'https://granlogianacionaldecolombia.com/Images/GLNC03.jpeg',
   [-3839,-1239,-.198],[-3851,-1257],[[-3843,-1265.2]],logia),
