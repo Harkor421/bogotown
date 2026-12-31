@@ -8,6 +8,12 @@ La foto 12 de la [galería de PuntoPropiedad, referencia 9637572](https://www.pu
 
 La planta está junto a la carrera 49E y a la izquierda del [edificio Luxor en esta vista](https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg). Allí se aprecia también la esquina clara con paños de vidrio y zócalo del volumen contiguo. La asignación a Alpha tiene confianza alta. El inventario del juego registra 16 niveles y 49,92 m para la planta. El modelo reserva dos niveles para el vestíbulo y el entrepiso y extiende el ritmo de las galerías de la foto hasta completar la altura. Esa distribución y el pabellón retirado en la cubierta son estimaciones.
 
+## Testero visible desde Quintas de Bellavista
+
+En la [foto del vaso de la piscina](https://www.sales.com.co/images/inmuebles/6440-WhatsApp%20Image%202026-09-16%20at%2012.01.54%20PM1400x1050.jpeg) y la [foto tomada desde un balcón](https://www.sales.com.co/images/inmuebles/1617-WhatsApp%20Image%202026-09-16%20at%2012.01.58%20PM%20%283%291400x1050.jpeg) del [aviso de Sales 18354](https://www.sales.com.co/inmueble-venta/casa-conjunto-en-venta-en-barranquilla/18354) coincide el mismo testero beige. A la izquierda se lee una ranura de pequeños vanos, luego una galería ancha y otra estrecha con una ventana vertical entre ambas. Al llegar al remate los huecos se desplazan hacia el centro. Se distinguen lados largos opuestos en las dos vistas. Desde la piscina se ve menos la fachada contigua y desde el balcón queda expuesto el fondo que mira a Elisa.
+
+La [prueba de Quintas](prueba_villaQuintas.mjs) verifica la vista `quintas` de `villa-alpha` y cuatro rayos de las dos fotos de Sales. En las dos calidades alcanzan el lateral de coordenada local inferior a −12,48 m, en dos puntos de pared y dos de galería. Se conserva la altura de 49,92 m con 16 niveles. El piso exacto del cambio de ritmo, los colores bajo sombra y las plantas bajas tapadas por árboles son estimaciones. El costado opuesto conserva la versión anterior. El [registro de las posiciones de cámara](villaQuintas.md) identifica la zona de la piscina y el frente adosado utilizados como referencias.
+
 ## Vistas de referencia
 
 Los índices corresponden a las dieciséis imágenes de la galería de PuntoPropiedad. Las fotos solo sirven de referencia para mallas, proporciones y colores. El juego no las descarga ni las redistribuye.

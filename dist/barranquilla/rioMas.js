@@ -65,7 +65,31 @@ function vitra(d){
     for(const [u,w,n] of [[-9.303,7.822,4],[-1.699,6.283,3],[5.358,6.52,3],[13.789,6.369,4]]){
       ventana(u,y+1.473,3.449,w,2.515,n,(j+Math.floor(u))%4?vidrio:azul)
     }
-    caja(.431,y+1.483,-7.338,29.621,1.538,.126,azul)
+    // Reverso visible desde Alhambra. Los huecos cortos alternan con
+    // ventanas de dos hojas. La pauta se prolonga por encima de la foto.
+    for(const [u,w,H] of [
+      [-16.433,.74,.742],[-11.233,2.184,1.892],[-9.42,.764,.731],
+      [-7.491,2.462,1.417],[-4.368,2.842,1.422],[-1.195,1.86,1.421],
+      [2.863,1.714,1.392],[5.171,1.549,1.436],[8.46,2.582,1.494],
+      [11.418,1.729,1.402],[14.438,2.877,1.415],[16.837,.86,.764]
+    ]){
+      const r=y+(H<1?1.901:1.442)
+      caja(u,r,-7.324,w,H,.115,H<1?azul:vidrio)
+      if(d.detalle&&w>1){
+        caja(u,r,-7.397,.074,H,.071,inox)
+        caja(u,r-H*.5,-7.395,w+.093,.067,.178,caliza)
+      }
+    }
+    // Galería angosta, paño en sombra, dintel y baranda blanca.
+    caja(-14.192,y+1.467,-7.329,2.752,2.429,.135,azul)
+    caja(-14.192,y+.071,-7.821,2.863,.171,1.278,marmol)
+    caja(-14.192,y+1.015,-8.366,2.825,.066,.083,blanco)
+    caja(-14.192,y+.57,-8.339,2.775,.803,.053,0x84969d)
+    for(const x of [-15.672,-12.778])caja(x,y+1.529,-7.862,.207,3.096,1.196,blanco)
+    if(d.detalle){
+      caja(-14.157,y+1.452,-7.437,.079,2.414,.089,inox)
+      for(const u of [-15.458,-14.605,-13.705,-12.902])caja(u,y+.55,-8.379,.048,.901,.063,blanco)
+    }
     for(const s of [-1,1])for(const p of [-5.5,-2.641,.394]){
       caja(.22+17.737*s,y+1.611,p,.135,1.708,1.996,vidrio)
       if(d.detalle)caja(.22+17.823*s,y+1.608,p,.084,1.744,.068,inox)

@@ -5,6 +5,7 @@ import {gunzipSync} from 'node:zlib'
 import * as T from '../../../dist/three.module.min.js'
 import {instalarTerreno,cota} from '../../../dist/barranquilla/terreno.js'
 import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
+import {villaAlpha} from '../../../dist/barranquilla/villaAlpha.js'
 import {villaDos,patioQuintas} from '../../../dist/barranquilla/villaDos.js'
 
 function leer(nombre){
@@ -21,7 +22,7 @@ const {id,x,z,a,radio}=q
 assert.equal(id,'villa-quintas-bellavista')
 assert.equal(q.ocultar.length,93)
 assert.equal(new Set(q.ocultar.map(p=>p.join())).size,93)
-assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas,hileras,hastiales,medianeras,ventanales')
+assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas,hileras,hastiales,medianeras,ventanales,cochera,balcones-107,pergola')
 
 // Controles medidos en las dos tomas del balcón. Coordenadas en píxeles
 // desde la esquina superior izquierda. Los parámetros de la foto incluyen
@@ -63,6 +64,85 @@ const ventanales=[
  [55,751913418,431,682,430,710,0x303839],
  [56,751913419,400,679,391,709,0x303839]
 ]
+// Sales 18354. El control usa las fotos originales de 563 por 1000 px.
+// El jugador ve un recorte más cerrado y sin giro de cámara.
+const sales=[
+ {foto:9,camara:[-4106.19606,53.79795,-1245.57321,.628482,.199961,106.14558,0],
+  fuente:'https://www.sales.com.co/images/inmuebles/6440-WhatsApp%20Image%202026-09-16%20at%2012.01.54%20PM1400x1050.jpeg',
+  puntos:[
+   [707252865,'jamba',116,621,[115,115,111]],
+   [null,'pérgola',459,606,[57,38,18]],
+   [751942766,'galería',183,466,[80,75,67]],
+   [751942766,'muro',190,493,[76,71,63]]
+  ]},
+ {foto:12,camara:[-4148.56864,58.19842,-1295.17159,.637983,-.089514,109.4982,.001007],
+  fuente:'https://www.sales.com.co/images/inmuebles/1617-WhatsApp%20Image%202026-09-16%20at%2012.01.58%20PM%20%283%291400x1050.jpeg',
+  puntos:[
+   [751946937,'teja',251,445,[196,127,108]],
+   [751946937,'teja',251,455,[174,101,82]],
+   [751946937,'ladrillo',292,534,[165,126,99]],
+   [751946937,'ladrillo',251,524,[128,95,72]],
+   [751946940,'faldón',80,551,[136,70,57]],
+   [751946940,'faldón',100,549,[177,108,89]],
+   [751942766,'muro',365,387,[150,145,127]],
+   [751942766,'galería',378,373,[140,138,127]]
+  ]}
+]
+function comprobarSales(g,detalle){
+ const torre=villaAlpha[0],a=new T.Group()
+ for(const i of [-17,-16])for(const j of [-6,-5]){
+  const d=tallerUrbano(i,j,detalle)
+  torre.dibujar(d)
+  a.add(d.terminar())
+ }
+ a.updateMatrixWorld(true)
+ const [X,Z]=torre.ocultar[0],ang=1.13223306
+ const v=torre.perspectivas.find(p=>p.vista==='quintas')
+ const [x,y,z]=v.ojo,o=new T.Vector3(x,y+cota(...v.origen),z)
+ const dir=new T.Vector3(Math.sin(v.rumbo),-Math.tan(v.inclinacion),-Math.cos(v.rumbo)).normalize()
+ const centro=new T.Raycaster(o,dir,.1,160).intersectObjects([g,a],true)[0]
+ assert.ok(centro?.distance>80&&centro.distance<106,'Alpha desde Quintas')
+ let n=0
+ for(const {foto,camara:[x,y,z,r,b,f,roll],puntos} of sales){
+  const cam=new T.PerspectiveCamera(f,.563,.01,240)
+  cam.position.set(x,y,z)
+  cam.rotation.set(b,-r,roll,'YXZ')
+  cam.updateMatrixWorld()
+  for(const [osm,parte,u,v,[rojo,verde,azul]] of puntos){
+   const rayo=new T.Raycaster()
+   rayo.setFromCamera(new T.Vector2(2*u/563-1,1-v/500),cam)
+   const hit=rayo.intersectObjects([g,a],true).find(h=>h.object.name!=='Cristal claro')
+   const clave=JSON.stringify([foto,osm,parte,u,v,hit?.object.name])
+   assert.ok(hit,clave)
+   const {x,y,z}=hit.point
+   if(osm===751942766){
+    const testero=(x-X)*Math.cos(ang)-(z-Z)*Math.sin(ang)
+    assert.ok(testero< -12.48&&testero> -13.44&&y>cota(X,Z)+18,clave)
+    assert.equal(hit.object.name,parte==='muro'?'Cerramientos y mobiliario':'Pisos de vivienda',clave)
+   }else if(osm===707252865){
+    assert.ok(Math.abs(x+4102.82)<.31&&Math.abs(z+1260.06)<.64,clave)
+   }else if(!osm){
+    assert.ok(Math.abs(x+4093.46)<.25&&Math.abs(z+1253)<2,clave)
+   }else{
+    const [cx,cz]=q.ocultar[osm===751946937?13:16]
+    const U=(x-cx)*Math.cos(.12)-(z-cz)*Math.sin(.12)
+    const V=(x-cx)*Math.sin(.12)+(z-cz)*Math.cos(.12)
+    assert.ok(rojo>verde*1.22&&verde>azul&&rojo-azul>47,clave)
+    if(parte==='faldón'){
+     assert.ok(U>2.48&&U<5.21&&V>1.6&&V<4.45,clave)
+     assert.ok(['Cubiertas de dos aguas','Tubos y barandas'].includes(hit.object.name),clave)
+    }else{
+     assert.ok(Math.abs(U)<2.56&&V>.49&&V<3.81,clave)
+     if(parte==='teja')assert.equal(hit.object.name,'Cubiertas de dos aguas',clave)
+     else assert.ok(y>cota(cx,cz)+3&&y<cota(cx,cz)+6.44,clave)
+    }
+   }
+   n++
+  }
+ }
+ assert.equal(n,12)
+}
+
 function verificarTejas(g){
  const posiciones=new T.Matrix4()
  const ojos=fotos.map(([w,h,x,y,z,a,b,c,r])=>{
@@ -154,6 +234,7 @@ for(const detalle of [false,true]){
  }
  g.updateMatrixWorld()
  verificarTejas(g)
+ comprobarSales(g,detalle)
  assert.ok(n>0&&n<5500,id)
  if(!detalle)intermedio=n
  else{
@@ -236,5 +317,5 @@ if(listar){
  const huellas=referencias.map(([indice,osm,u,v,x,y])=>({indice,osm,parte:'cubierta',a:[u,v],b:[x,y]}))
  const fila=ventanales.map(([indice,osm,u,v,x,y])=>({indice,osm,cubierta:[u,v],
   fachada:[x,y],parte:indice===54?'saliente probable':'ventanal probable',fuente:'A'}))
- console.log(JSON.stringify({id,fuentes,huellas,fila}))
+ console.log(JSON.stringify({id,fuentes,huellas,fila,sales}))
 }

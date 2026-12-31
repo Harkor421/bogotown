@@ -67,16 +67,16 @@ En el enlace del juego se usa `lugar=villa-quintas-bellavista` con el parámetro
 | 10 | 751946934 | 2 | 7,287 | Entorno |
 | 11 | 751946935 | 2 | 7,807 | Entorno |
 | 12 | 751946936 | 2 | 7,138 | Entorno |
-| 13 | 751946937 | 3 | 9,993 | Par por tipología · cubierta A + B |
+| 13 | 751946937 | 3 | 9,993 | Cubierta A + B · balcón y ladrillo probables S12 |
 | 14 | 751946938 | 2 | 7,755 | Entorno · cubierta A + B |
 | 15 | 751946939 | 2 | 7,625 | Entorno · cubierta A + B |
-| 16 | 751946940 | 3 | 9,993 | Par por tipología · cubierta A + B |
+| 16 | 751946940 | 3 | 9,993 | Cubierta A + B · faldón lateral probable S12 |
 | 17 | 751946941 | 2 | 7,235 | Entorno |
 | 18 | 751946942 | 3 | 10,042 | Entorno |
 | 19 | 751946943 | 2 | 7,851 | Entorno |
 | 20 | 751946944 | 3 | 10,042 | Entorno |
 | 21 | 751946945 | 2 | 7,232 | Entorno |
-| 22 | 751946946 | 3 | 9,993 | Par por tipología |
+| 22 | 751946946 | 3 | 9,993 | Cochera por tipología S1 · origen aproximado S12 |
 | 23 | 751946947 | 3 | 9,993 | Par por tipología · cubierta A + B |
 | 24 | 751946948 | 2 | 7,349 | Entorno · cubierta A + B |
 | 25 | 751946949 | 2 | 7,391 | Entorno |
@@ -150,7 +150,7 @@ En el enlace del juego se usa `lugar=villa-quintas-bellavista` con el parámetro
 
 ## Controles
 
-La prueba `node source/barranquilla/norte/prueba_villaQuintas.mjs` usa Three.js y el relieve del juego. Verifica 93 anclajes distintos, las alturas de las once piezas de fachada modificadas, el salón y la garita por rayo vertical, la visibilidad del rótulo de la portería y el del salón, las catorce cámaras y la vista original del patio. Cuenta 1624 instancias a media distancia y 4816 de cerca. En la revisión del salón y las primeras casas pareadas se comprobaron adicionalmente los vértices y cajas de las piezas modificadas con los anchos de 112 tramos viales próximos. Sin contar el piso de adoquín, las muestras no se acercaron a menos de 13 cm de la calzada.
+La prueba `node source/barranquilla/norte/prueba_villaQuintas.mjs` usa Three.js y el relieve del juego. Verifica 93 anclajes distintos, las alturas de las once piezas de fachada modificadas, el salón y la garita por rayo vertical, la visibilidad del rótulo de la portería y el del salón, las 18 cámaras y la vista original del patio. Cuenta 1697 instancias a media distancia y 4989 de cerca. En la revisión del salón y las primeras casas pareadas se comprobaron adicionalmente los vértices y cajas de las piezas modificadas con los anchos de 112 tramos viales próximos. Sin contar el piso de adoquín, las muestras no se acercaron a menos de 13 cm de la calzada.
 
 En la foto 15 de 1000 × 562, la vista `agua` deja una desviación cuadrática media de 7,41 px. Se proyectan diez puntos del interior del borde del vaso grande y las cuatro coordenadas extremas visibles del vaso circular. La primera versión daba 66,3 px al comparar diez vértices y cuatro radios en planta contra esos píxeles. Cambiaron el contorno, la cámara y la forma de medir los extremos en perspectiva. La esquina entre los dos vasos es la referencia más incierta. Siete comprobaciones adicionales siguen la escalera y la diagonal del frente. Son medidas de ajuste en la propia foto. La planta conserva el centro cartográfico como ancla y aproxima las dimensiones. La colisión, la lámina, el gres y las piezas perimetrales de ambos vasos usan el mismo contorno. Las vías y el terreno conservan su posición.
 
@@ -196,4 +196,21 @@ La [panorámica A de La Ría](https://cdn2.infocasas.com.uy/repo/img/673e77a1c90
 
 Son cuatro identificaciones probables de detalles. Se mantuvieron los cinco contornos, sus centros y el máximo de cada cubierta. En la pieza [751913415](https://www.openstreetmap.org/way/751913415) solo se estima el final de la serie. La franja que queda antes del árbol es demasiado corta para separarla con seguridad. El segundo nivel se retranquea en los dos cuerpos más bajos y se prolonga la planta superior en los altos. Para evitar solapes se repartieron las separaciones entre vecinos. El número de montantes, las profundidades de los aleros, los pisos a los que corresponden las ventanas y el acceso de cada unidad siguen siendo aproximaciones.
 
-La [prueba de la hilera](prueba_villaQuintas.mjs) reutiliza la cámara de A sin cambiar su proyección. Por cada pieza se exige que la teja y el detalle de fachada se vean en los dos niveles de calidad y que los rayos centrales y cuatro rayos contiguos a un píxel alcancen el material de la pieza indicada. Estos 40 rayos por calidad se suman a los 80 de la prueba de cubiertas anterior. Los puntos formaron parte del ajuste. El informe con `--cobertura` los separa en el campo `fila` para conservar la distinción entre una y dos imágenes de apoyo. En la última prueba hubo 15 vistas, 1639 instancias a distancia media y 4782 de cerca.
+La [prueba de la hilera](prueba_villaQuintas.mjs) reutiliza la cámara de A sin cambiar su proyección. Por cada pieza se exige que la teja y el detalle de fachada se vean en los dos niveles de calidad y que los rayos centrales y cuatro rayos contiguos a un píxel alcancen el material de la pieza indicada. Estos 40 rayos por calidad se suman a los 80 de la prueba de cubiertas anterior. Los puntos formaron parte del ajuste. El informe con `--cobertura` los separa en el campo `fila` para conservar la distinción entre una y dos imágenes de apoyo. En la prueba anterior a Sales hubo 15 vistas, 1639 instancias a distancia media y 4782 de cerca.
+
+## Desde la piscina y el balcón de Sales
+
+La [galería 18354 de Sales](https://www.sales.com.co/inmueble-venta/casa-conjunto-en-venta-en-barranquilla/18354) muestra una casa de tres plantas de Villa Santos. El vínculo con Quintas de Bellavista se apoya en la posición de la piscina pequeña respecto al gran vaso, el salón de arcos con la puerta en un extremo y la combinación de cancha azul, arco de básquet y parque de juegos. La [foto 9](https://www.sales.com.co/images/inmuebles/6440-WhatsApp%20Image%202026-09-16%20at%2012.01.54%20PM1400x1050.jpeg), la [10](https://www.sales.com.co/images/inmuebles/5141-WhatsApp%20Image%202026-09-16%20at%2012.01.54%20PM%20%282%291400x1050.jpeg) y la [11](https://www.sales.com.co/images/inmuebles/9030-WhatsApp%20Image%202026-09-16%20at%2012.01.54%20PM%20%281%291400x1050.jpeg) permiten contrastarlo con las tomas de FazWaz y con el patio del modelo. La torre de la esquina de la calle 106 con 49E aparece también detrás de la piscina y al fondo de la [foto 12 del balcón](https://www.sales.com.co/images/inmuebles/1617-WhatsApp%20Image%202026-09-16%20at%2012.01.58%20PM%20%283%291400x1050.jpeg). Esa segunda dirección aporta una comprobación del [testero de Alpha](villaAlpha.md).
+
+| Huella | Vista o foto | Alcance |
+|---|---|---|
+| 707252865 | `pergola`, S9 | Salón. Zócalo gris, umbral, tiradores, paso lateral y revestimiento junto al patio. La [vista desde la cancha](https://cdn2.infocasas.com.uy/repo/img/6a8c659dc8349_infocdn__1opg3f2b4uvuj0ieyum93vhpzgm1v93zhvdiv22mjpg.jpg) del [aviso 194154696](https://www.fincaraiz.com.co/casa-en-venta-en-villa-santos-barranquilla/194154696) ayuda a graduar los peldaños del otro lado. |
+| 1244655641 | S9 | La pérgola bordeando la piscina es una pieza del patio. Su posición y longitud se estiman en el espacio entre la terraza y la carrera 49D. Se conservan el vaso, los pasos transitables y sus colisiones. |
+| 751946937 | `balcones-107`, S12 | Frente probable del par con antepecho, dos arcos, dos basculantes cuadrados en el ladrillo y cubierta volada a dos aguas. Las dos fotos desde La Ría ya sustentaban el tejado. |
+| 751946940 | `balcones-107`, S12 | Faldón de la derecha de la pareja vecina, junto al ventanal. El resto del frente sigue por tipología. |
+| 751946946 | `cochera`, [S1](https://www.sales.com.co/images/inmuebles/5006-WhatsApp%20Image%202026-09-16%20at%2012.01.54%20PM%20%284%291400x1050.jpeg) | Ejemplo de una casa del conjunto en el par opuesto. Se modelaron el garaje abierto y la puerta retirada, con rombo en el fondo, jardinera y alero de teja. El carro ilustra la escala del porche. No se atribuye un número de casa. |
+| 751942766 | `villa-alpha`, vista `quintas`, S9 y S12 | Paños, vanos y galerías del testero orientado a las casas. |
+
+La cámara estimada de S12 se situó en (−4148,569, 58,198, −1295,172). En los ejes de la pieza 22 queda cerca del extremo de la vivienda y unos metros fuera de su balcón central. Mirando en esa dirección se ven las dos alas en el orden correcto, con las azoteas de los hoteles a la izquierda de Alpha y la cara posterior de Alpha a la vista. Desde S9, en (−4106,196, 53,798, −1245,573), se ve su otra esquina. Las ópticas muy abiertas, la topografía y los vuelos de los balcones introducen incertidumbre en el ajuste. Los campos verticales estimados son 109,50° y 106,15°. Las cámaras de juego recortan la escena para que se lean las fachadas. La posición dentro de la casa, las alturas de los faldones y la repartición de las dos unidades siguen siendo aproximadas. La placa de S1 no es legible con suficiente precisión. Se conserva la evidencia de conjunto de la pieza 22.
+
+La prueba `node source/barranquilla/norte/prueba_villaQuintas.mjs --cobertura` agrega el campo `sales` con las dos URLs, cámaras y doce muestras en total. Comprueba en ambas calidades que los rayos alcancen el muro, el vuelo o la teja señalados. Se indican las coordenadas sobre originales de 563 × 1000 y el color de la foto en cada punto. Los puntos se eligieron durante el ajuste. Permiten localizar regresiones del modelo y no constituyen una medida independiente de precisión métrica.

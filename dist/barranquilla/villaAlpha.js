@@ -158,6 +158,7 @@ function pisos(d,b){
     b(x,y+2.032,7.759,.502,.437,.087,0x344c4f)
     if(d.detalle)b(x,y+1.752,7.762,.748,.072,.213,0xc2ad95)
    }
+   if(s<0)continue
    for(const z of [-5.396,2.521,5.128]){
     if(d.detalle)b(s*12.381,y+1.578,z,.139,1.307,1.971,perfil)
     b(s*12.467,y+1.585,z,.059,1.189,1.875,tono)
@@ -169,6 +170,50 @@ function pisos(d,b){
    b(s*1.992,y+.286,7.612,3.323,.013,.021,0xa99a8d)
    for(let j=0;j<2;j++)b(s*12.491,y+.322+j*.244,-.887,.044,.018,3.629,0x9f856d)
   }
+ }
+}
+
+// El lateral hacia Quintas se distingue desde el balcón y la piscina.
+// En el último tramo los huecos se repliegan y los vuelos cambian de eje.
+function testero(d,b){
+ const fondo=0xe0c6a2,cenefa=0xdbc6ad,metal=0x6d6157,oscuro=0x48403c
+ b(-12.514,(H+alzado)*.5,-.081,.081,H-alzado,15.014,fondo)
+ b(-12.584,(H+alzado)*.5,-6.372,.153,H-alzado,.255,cenefa)
+ b(-12.595,(H+alzado)*.5,6.79,.168,H-alzado,.221,0xc7a88a)
+ b(-12.631,H-.143,.082,.228,.259,15.604,cenefa)
+ for(let j=0;j<14;j++){
+  const y=alzado+j*alto,remate=j>=11
+  // Los dos balcones desiguales y las ventanillas entre ambos se
+  // instancian como un único paño por nivel.
+  d.planta(remate?'alpha-quintas-corona':'alpha-quintas-ala',-12.559,y,0,0,1,t=>{
+   function vano(v,h,w,l,c){
+    t(-.044,h,v,.091,l,w,c)
+    if(!d.detalle)return
+    t(-.126,h-l*.5,v,.214,.086,w+.118,metal)
+    if(w>1.2)t(-.103,h,v,.035,l,.043,cenefa)
+   }
+   vano(-5.411,1.863,.684,.482,oscuro)
+   if(remate){
+    vano(-3.104,1.645,1.62,.964,0x506365)
+    vano(1.175,1.389,2.047,1.913,0x384749)
+    vano(5.877,1.976,1.083,.736,oscuro)
+   }else{
+    vano(1.029,1.774,.766,1.035,oscuro)
+    vano(-1.962,1.341,2.508,2.233,0x3e5254)
+    vano(4.108,1.308,1.511,2.053,0x4b4741)
+   }
+   for(const [z,w,f] of remate?[[1.165,2.487,.545]]:[[-1.957,2.986,.794],[4.084,1.985,.67]]){
+    t(-f*.5,.173,z,f,.276,w,cenefa)
+    t(-f,.413,z,.097,.245,w,0xcdb69e)
+    t(-f,.778,z,.058,.517,w-.042,0x728984)
+    t(-f,1.084,z,.09,.069,w+.011,metal)
+    if(!d.detalle)continue
+    t(-f,.299,z,.062,.058,w+.011,metal)
+    for(const i of [-1,0,1])t(-f,.743,z+i*(w-.065)*.5,.097,.621,.049,metal)
+    for(const i of [-1,1])t(-f*.5,1.078,z+i*(w-.043)*.5,f,.06,.051,metal)
+   }
+  })
+  if(d.detalle&&!remate&&j%4===1)b(-13.299,.831+y,-1.947,.058,.314,2.809,0x95aeaa)
  }
 }
 
@@ -336,9 +381,11 @@ const [x,z]=punto(5.185,17.124),[u,v]=punto(-.477,6.209)
 export const villaAlpha=[{
  id:'villa-alpha',n:'Edificio Alpha',dir:'Calle 106 #49E-21',
  fuente:'https://www.puntopropiedad.com/inmueble/8cce-8e53-19a9fb9-187564ee025-7eb7',
- alcance:'Acceso y terraza en la galería de Alpha · cara posterior probable desde Elisa · laterales y remate estimados',
+ alcance:'Acceso y terraza en la galería de Alpha · cara posterior probable desde Elisa · costado hacia Quintas en dos fotos · lateral opuesto y remate estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.261,radio:151,
  ocultar:[[X,Z]],alturaJuego:H,pisosJuego:16,
+ perspectivas:[{vista:'quintas',nombre:'Galerías hacia Quintas de Bellavista',origen:[X,Z],
+  ojo:[-4099.21,12.42,-1276.772],rumbo:.42,inclinacion:-.182,campo:33,encuadre:.236}],
  edificio:{x:X,z:Z,h:H,ancho:24.962,encuadre:.51,nombre:'Edificio Alpha'},
  dibujar(d){
   d.orientar(X,Z,A)
@@ -347,6 +394,7 @@ export const villaAlpha=[{
   jardines(d,b)
   pisos(d,b)
   fondo(d,b)
+  testero(d,b)
   azotea(d,b)
   d.orientar()
  }

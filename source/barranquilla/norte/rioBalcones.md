@@ -44,6 +44,20 @@ La ficha de Activos describe una torre medianera de cinco pisos y sótano. Se de
 
 El modelo estima 18,60 m para los cinco pisos con el acceso elevado. La foto permite distinguir la piedra clara de la escalera, los pasamanos oscuros, la placa, la reja a la izquierda y las losas curvas entre pilares de ladrillo. Quedan por medir los radios y los escalones y por contrastar la parte alta, los costados y la cara posterior.
 
+### Dos balcones de Alhambra y el fondo visto desde el quinto
+
+La [galería de la SAE](https://www.saesas.gov.co/index.php/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/apartamento-040-238956-1) describe una vivienda en el quinto piso. Se cotejó el [salón en agosto de 2020](https://www.saesas.gov.co/index.php/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a14565-9082-72ca-8877-3b2d36ed6a97/1-WhatsApp-Image-2020-08-26-at-5-09-27-PM-3.jpeg?size=original) con la [vista de abril de 2026](https://www.saesas.gov.co/index.php/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a1456a-2bbc-73e7-beea-a237e53507db/IMG-20260428-101209-175653-20260520081326.jpg?size=original). Se repiten las dos puertas de alturas diferentes, la baranda negra con cruces, un nicho de obra y el cielo de tablas. La cámara [sala](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-alhambra&vista=sala) reproduce la segunda toma. Las personas y los carteles de oferta se omitieron.
+
+En coordenadas de la torre, con eje positivo Z hacia la 58, el frente medido en OSM incluye las aristas (−5,65, 12,01) a (−2,06, 15,91) y de allí a (4,34, 10,01). Las puertas y las barandas se orientaron a 0,81 radianes de la calle, en planos perpendiculares. La posición del ojo, (−1,50, 17,024, 2,80), deja el pavimento a 1,49 m por debajo. Se conservan los 18,60 m de altura del edificio. El campo de 48,27° en la ventana de 1000 por 750 equivale a 837 píxeles de focal. Los anchos, la profundidad de los balcones y la extensión de la pauta a las plantas inferiores son aproximados. El modelo deja abierto el vano entre los marcos. El resto del apartamento no se conoce con esas imágenes.
+
+En el vano de la izquierda aparece una torre blanca con hileras de ventanas, respiraderos cortos y galerías estrechas en el extremo. Se identificó como la cara posterior de [Vitra 57](rioMas.md) por la posición de la torre, la altura aparente y su orientación. No se identificó el volumen bajo beige que cruza la parte inferior izquierda del paño. No se cambió la altura de 674744518.
+
+### Entrada desde el costado del garaje
+
+La [vista del portón en agosto de 2020](https://www.saesas.gov.co/index.php/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a14565-905b-7049-ae10-b86522879544/2-WhatsApp-Image-2020-08-26-at-5-09-27-PM-4.jpeg?size=original) y la foto de la escalera muestran la misma palma y el paño de ladrillo entre escalera y garaje. La cámara [garaje](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-alhambra&vista=garaje) permite ver la plataforma superior con enredadera de flor clara, el pavimento rojo y el portón de paneles con ranuras debajo del descanso. La pendiente se ajustó a la topografía disponible. La posición exacta del umbral y la profundidad del sótano no se midieron. El acceso permanece cerrado. Se añadieron sólidos para el cierre, la escalera, el jardín entre accesos, el portón y el muro lateral.
+
+Desde la raíz, `node source/barranquilla/norte/prueba_alhambra.mjs` prueba la visibilidad de la placa, las llegadas, las dos perspectivas y 24 rayos sobre la sala, el reverso de Vitra y el acceso vehicular. La [prueba con Three](prueba_alhambra.mjs) dio 1688 instancias en calidad media y 4314 de cerca contando Alhambra y Vitra. En una revisión auxiliar de vértices de Alhambra no se detectó ocupación de otros edificios. La separación mínima al borde de la 58 fue de 1,63 m en el adoquinado y 4,44 m en los sólidos.
+
 ## Frentes pendientes de confirmar
 
 Las distancias se miden desde el punto de cada directorio hasta el borde de la huella candidata. Se mantienen los modelos genéricos mientras faltan vistas de fachada o una posición inequívoca.
