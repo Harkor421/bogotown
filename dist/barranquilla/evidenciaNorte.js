@@ -2,6 +2,13 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "riomar-nexo-87":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Unión ciega por el oeste y paso estrecho al otro lado. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
+ "riomar-patio-618":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Frente de 14,8 metros. Sin placa propia. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
+ "riomar-patio-620":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Rectángulo detrás del 86-125. No se ha verificado el uso. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
+ "riomar-tras-pentium":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Cuerpo bajo casi tangente al edificio. No consta que pertenezca a su predio. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
+ "riomar-costado-313":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Lado largo de 18,7 metros hacia el vacío central. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
+ "riomar-fondo-153":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Alineación con el frente próximo a la placa 86-153 sin confirmar lote común. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
+ "riomar-estrecho-57":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Una planta según el complemento de Catastro. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
  "riomar-patio-675179509":{"nivel":"planta","fuente":"norte/rioFondosAltos","nota":"Planta cartográfica. Niveles indicados en la cartografía. Sin foto propia. Alzados y acabados interpretados. Los puntos de inspección no acreditan un acceso.","fotos":[]},
  "riomar-patio-675179505":{"nivel":"planta","fuente":"norte/rioFondosAltos","nota":"Planta cartográfica. Niveles indicados en la cartografía. Sin foto propia. Alzados y acabados interpretados. Los puntos de inspección no acreditan un acceso.","fotos":[]},
  "riomar-patio-675179493":{"nivel":"planta","fuente":"norte/rioFondosAltos","nota":"Planta cartográfica. Niveles indicados en la cartografía. Sin foto propia. Alzados y acabados interpretados. Los puntos de inspección no acreditan un acceso.","fotos":[]},
