@@ -16,6 +16,21 @@ En la [galería del edificio](https://cl.theinformationspot.com/c/barranquilla/e
 
 El anuncio de la esquina indica doce pisos. [ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-102-50-15) indica ocho para esa placa. Se habían representado doce niveles equivalentes. La [vista hacia la 102](https://cdn2.infocasas.com.uy/repo/img/672bf8d07f99a_infocdn__gr-venta-apartamento-villa-santos-1730934719-9043-5340jpeg.jpeg) permite ahora cotejar el remate de Antilia con las otras dos torres. El [directorio](https://valortotal.com.co/edificio/barranquilla/calle-102-50-15) especifica 33 apartamentos en ocho pisos y sitúa los edificios vecinos de 50-56 y 49E-89 a 40 y 60 m. Las distancias coinciden con el orden en la foto.
 
+### Acceso y juegos desde cuatro ángulos
+
+La [primera imagen de Piazza Inmobiliaria](https://lh5.googleusercontent.com/p/AF1QipN2wMEtU95jpr0YnjjjZxSiwRgIjJRFvgeBmtM-=w640-k-no) reúne el jardín circular, el pórtico y el límite de la zona de juegos. El [segundo ángulo de la entrada](https://lh5.googleusercontent.com/p/AF1QipPX1-8V-zGd_SwD8GbDNyjgK1MwWDoaqy5dx0Gc=w144-h144-k-no-p) despeja la fachada sobre el jardín vertical. Mirando hacia la entrada se ven primero las ventanas altas entre dos machones de piedra y después el balcón de vidrio. Antes esos dos vanos estaban invertidos. Los paños entre los pilares, las rejillas del costado, el pedestal de las letras y los peldaños se ajustaron a ambas perspectivas. Los ángulos de las fotos fijan el orden y la posición relativa de los elementos de la base. Las repeticiones altas y los límites de la rampa son aproximaciones.
+
+El [ángulo hacia la reja](https://lh5.googleusercontent.com/p/AF1QipNn4P6xDh1fBjTdBL3Y-XMcPsFdifpma350vlo_=w144-h144-k-no-p) y la [contratoma hacia el edificio](https://lh5.googleusercontent.com/p/AF1QipNr68DP-jRmL8p7_odAxAvHR1Tn4oOItwJKfE7k=w144-h144-k-no-p) permiten colocar el rodadero y los columpios a ambos lados de la casita. Se corrigió el sentido de la viga para que los columpios queden hacia la reja, con la escalera en el costado opuesto. Se añadieron los peldaños, los apoyos de distintos colores, el pasamanos y la curvatura del remate azul. El recinto se mantiene en la carrera 50 por su relación con el ventanal lateral en la toma de la recepción. Las fotos pequeñas de los juegos permiten reconocer las formas. Su posición exacta, tono, dimensiones y cierre posterior siguen siendo estimaciones.
+
+| Cámara | Foto de la galería | Puntos | Error cuadrático medio |
+| --- | --- | ---: | ---: |
+| [Recepción](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-antilia&vista=recepcion) | 1 · 640 × 480 | 29 | 6,92 px |
+| [Jardín vertical](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-antilia&vista=jardin) | 5 · 144 × 144 | 16 | 3,37 px |
+| [Rodadero](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-antilia&vista=rodadero) | 3 · 144 × 144 | 16 | 2,91 px |
+| [Columpios](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-antilia&vista=columpios) | 4 · 144 × 144 | 11 | 5,76 px |
+
+La prueba `node source/barranquilla/norte/prueba_antilia102.mjs` proyecta las 72 marcas con las mallas y el relieve del juego en ambos niveles de detalle. Busca una cara a menos de 36 cm del punto, incluso si queda detrás de una reja, y comprueba por separado que el centro del rótulo esté despejado desde la llegada. Verifica el centro de cada una de las seis vistas de Antilia también en 390 × 844 y 16∶9. Se excluyen la vía, otros edificios y el arbolado municipal.
+
 ### Altura desde la calle 103
 
 La [cámara de Equus](villaEquus.md) se ajustó sin usar Antilia como referencia de altura. En el [balcón de la 103](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-equus&vista=balcon-103) se distinguen el paño ocre del costado, los vanos del extremo, tres columnas de balcones oscuros y un borde de cubierta blanco en las filas 283–290 de la foto. La proyección de la línea superior de Antilia en cuatro puntos de su fachada produce estas posiciones respecto del borde superior.
@@ -64,4 +79,4 @@ La [primera foto de la galería](https://cl.theinformationspot.com/c/barranquill
 
 Los identificadores, vías y plantas proceden de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright), ODbL. La antigua planta 24535 se adaptó de la [capa 310 de Catastro distrital de Barranquilla](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310), CC BY-SA 4.0, según la geometría incluida en el proyecto. Cada destino reemplaza un solo cuerpo del inventario.
 
-En la prueba aislada con el relieve y las mallas del juego se verificaron la pertenencia de cada anclaje a su huella, las matrices finitas, la vista frontal y la visibilidad del rótulo de Antilia desde la cámara. Los dos grados de detalle generan 279 y 910 instancias en Antilia, 26 y 80 en Montearagón, 171 y 245 en Palmagua. La fotografía no cubre las caras ocultas ni permite certificar medidas a escala.
+En la prueba aislada con el relieve y las mallas del juego se verificaron la pertenencia de cada anclaje a su huella, las matrices finitas, la vista frontal y la visibilidad del rótulo de Antilia desde la cámara. Los dos grados de detalle generan 349 y 876 instancias en Antilia, 26 y 80 en Montearagón, 171 y 245 en Palmagua. La fotografía no cubre las caras ocultas ni permite certificar medidas a escala.

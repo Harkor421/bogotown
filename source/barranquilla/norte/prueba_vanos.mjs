@@ -30,6 +30,7 @@ import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
 import {crearFachadas} from '../../../dist/barranquilla/fachadas.js'
 import {detalleRiomar} from '../../../dist/barranquilla/casasRiomar.js'
 import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
+import {vanosInventario} from '../../../dist/barranquilla/vanosInventario.js'
 import {vanosNorte} from '../../../dist/barranquilla/vanosNorte.js'
 import {codigo,visita,edificioEn} from '../../../dist/barranquilla/visita.js'
 // La cara que queda en el plano, más los fondos de las ventanas,
@@ -114,7 +115,15 @@ for(const [k,m] of red.manzanas){
 modelo.liberar()
 console.log('Frentes bajos dibujados por tipo',bajas.size,porSector)
 for(const id of [683777933,751630053])assert.ok(bajas.has(id)||[...quienes.values()].some(q=>q.id.endsWith('_'+id)&&q.modelo),id)
-assert.ok(casos>200)
+// Un modelo propio sustituye el relieve automático de esa misma huella.
+// Conservar la cobertura conjunta y comprobar cada transición en el archivo
+// de referencia, incluso al regenerarlo.
+const conModelo=new Set([...quienes.values()].filter(q=>q.modelo).map(q=>q.id))
+const cubiertas=new Set([...ids,...conModelo])
+assert.equal(cubiertas.size,casos+conModelo.size)
+assert.ok(cubiertas.size>=1727,'Pérdida de cobertura de fachadas')
+for(const id of vanosInventario)assert.ok(cubiertas.has(id),id+' sin relevo')
+assert.ok(conModelo.has('osm_-10006_675028707'))
 // Mykonos tiene ahora portería y malla propias. No debe sumarse a las genéricas.
 assert.ok(!accesos.has('Mykonos'))
 const torre=quienes.get('osm_-14005_751540777')

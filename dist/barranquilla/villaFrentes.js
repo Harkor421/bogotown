@@ -22,8 +22,10 @@ function acceso(d,p){
  return {caja,piso,escalones}
 }
 
+// El rodadero mira a la calle 102. La viga de los columpios se
+// extiende hacia la reja, a la derecha al mirar desde el fondo.
 function parqueInfantil(d,b){
- const madera=0x926741
+ const madera=0x926741,azul=0x246baf,y=1.273
  b(-12.52,.47,4,6.8,1.52,8.14,0xb5aba0)
  b(-12.52,1.248,4,6.62,.05,7.96,0x58813d)
  for(const lado of [0,1]){
@@ -36,20 +38,40 @@ function parqueInfantil(d,b){
    else b(-15.82+j*2.2,1.876,8,.082,1.31,.08,metal)
   }
  }
- b(-13.66,2.34,3.92,1.46,.14,1.39,madera)
- for(const x of [-14.28,-13.04]){
-  for(const z of [3.32,4.52])b(x,2.565,z,.116,2.6,.116,madera)
-  for(let k=0;k<7;k++)d.viga(x,3.84,3.16+k*.25,-13.66,4.44,3.16+k*.25,.094,
-   [0xcd6243,0xe7b031,0x2194a9,0x9c5c94][k%4])
+ for(let k=0;k<6;k++)b(-12.52,1.47+k*.191,.072,6.661,.059,.066,metal)
+ for(let k=1;k<4;k++)b(-15.82+k*2.2,1.876,.072,.082,1.31,.081,metal)
+ const x=-11.194,z=3.078
+ b(x,y+.802,z,.739,.103,.867,madera)
+ for(const s of [-1,1]){
+  const u=x+s*.312
+  for(const v of [z-.395,z+.395]){
+   b(u,y+.88,v,.081,1.76,.081,madera)
+   b(u,y+.375,v,.088,.75,.088,s<0?v<z?0xdf532d:0x438437:0x923b89)
+  }
+  for(let k=0;k<5;k++)d.viga(u,y+1.761,z-.44+k*.22,x,y+2.241,z-.44+k*.22,
+   .047,[0x2868ba,0xe85436,0xf0c634,0x43823c,0x833963][k])
+  d.viga(u,y+1.744,z-.445,u,y+1.744,z+.445,.036,madera)
+  // Escalera de barras al costado opuesto de los dos columpios.
+  d.viga(x+.332,y+.85,z+s*.244,x+.863,y+.074,z+s*.244,.039,madera)
  }
- d.viga(-13.04,3.65,3.93,-10.07,3.65,3.93,.089,madera)
- b(-10.08,2.45,3.93,.146,2.42,.146,madera)
- for(const x of [-12.26,-10.96]){
-  for(const s of [-1,1])d.viga(x+s*.27,3.65,3.93,x+s*.21,1.83,4.02,.014,marco)
-  b(x,1.799,4.02,.55,.067,.26,0x328885)
+ for(let j=0;j<4;j++)b(x+.821-.127*j,y+.118+.189*j,z,.115,.059,.468,madera)
+ d.viga(x-.312,y+1.638,z,x-2.378,y+1.638,z,.069,madera)
+ b(x-2.378,y+.856,z,.115,1.712,.119,madera)
+ b(x-2.378,y+.352,z,.12,.704,.124,0x7c3991)
+ for(const [j,u] of [x-1.045,x-1.791].entries()){
+  for(const s of [-1,1])d.viga(u+s*.246,y+1.626,z,u+s*.166,y+.387,z,.011,marco)
+  b(u,y+.365,z,.428,.057,.206,j?0x343d42:0x677d7f)
  }
- for(let i=-3;i<=3;i++)d.viga(-13.66+i*.096,2.41,4.55,-13.66+i*.096,1.56,6.46,
-  Math.abs(i)===3?.119:.073,0x2984bb)
+ for(let i=-3;i<=3;i++){
+  const r=Math.abs(i)===3?.063:.043,f=x+i*.074
+  d.viga(f,y+.856,z+.388,f,y+.835,z+.611,r,azul)
+  d.viga(f,y+.835,z+.611,f,y+.166,z+1.941,r,i%2?azul:0x3486cc)
+  d.viga(f,y+.166,z+1.941,f,y+.152,z+2.042,r,azul)
+ }
+ if(!d.detalle)return
+ for(const v of [z-.371,z+.371])for(const h of [1.172,1.368])
+  b(x,y+h,v,.467,.044,.06,madera)
+ for(const i of [-1,1])d.viga(x+i*.167,y+1.372,z-.371,x+i*.167,y+1.372,z+.371,.023,madera)
 }
 
 // Costado visto desde los portones y el patio de la casa del #50-39.
@@ -106,25 +128,28 @@ function antilia(d,{caja:b,escalones}){
  b(-1.19,6.14,-5.92,15.22,.52,12.23,arena)
  b(-8.04,medio,-9,.886,alto,5.64,laja)
  b(-6.99,medio-.15,-8.83,1.29,alto-.3,5.77,laja)
- b(-6.72,medio-.06,11.39,4.87,alto-.12,2.313,arena)
+ b(-6.108,medio-.06,11.39,6.095,alto-.12,2.313,arena)
  b(-8.223,medio,8.606,2.298,alto-.09,4.028,arena)
- b(6.54,medio,11.33,5.59,alto-.03,2.36,arena)
- b(1.05,medio,11.44,.48,alto-.09,2.53,laja)
- b(-4.12,medio,11.43,.36,alto-.1,2.54,laja)
+ b(5.897,medio,11.33,6.876,alto-.03,2.36,arena)
+ // En las dos vistas de la calle se ven en este orden las hojas
+ // verticales entre machones, el balcón y la ventana angosta.
+ for(const u of [-2.966,-.338])b(u,medio,11.44,.316,alto-.09,2.56,laja)
+ b(-1.65,medio,11.31,2.38,alto-.1,2.28,arena)
  b(-8.95,medio,2.166,.68,alto,.51,laja)
  for(let j=0;j<8;j++){
   const y=base+j*3.14,t=j%4===1?0x68828c:vidrio
-  b(-6.55,y+1.5,12.59,.39,1.97,.108,t)
-  b(-8.52,y+2.139,12.58,.45,.61,.095,oscuro)
-  b(-9.407,y+1.497,7.928,.123,2.89,1.279,oscuro)
-  b(6.54,y+1.57,12.605,1.08,.85,.17,t)
+  b(-5.666,y+1.5,12.59,.776,2.84,.108,t)
+  b(-8.261,y+2.139,12.58,.45,.61,.095,oscuro)
+  b(-9.407,y+1.497,9.764,.123,2.89,1.279,oscuro)
+  b(3.557,y+1.5,12.605,.631,1.617,.17,t)
+  b(5.11,y+2.26,12.605,.55,.557,.17,oscuro)
   b(.05,y,12.37,18.81,.205,1.012,arena)
   b(-.16,y,11.04,8.8,.195,1.73,arena)
-  b(-1.47,y+1.46,10.263,4.811,2.64,.104,t)
-  b(-1.47,y+.58,12.598,4.953,.927,.083,0x7c929c)
-  b(-1.47,y+1.07,12.582,4.99,.056,.096,metal)
-  b(2.52,y+1.51,12.48,2.32,2.71,.19,vidrio)
-  b(2.54,y+1.46,11.27,2.44,3.08,2.29,arena)
+  b(1.137,y+1.46,10.263,2.566,2.64,.104,t)
+  d.cristalClaro(1.137,y+.58,12.598,2.646,.927,.04,0x7c929c)
+  b(1.137,y+1.07,12.582,2.716,.056,.096,metal)
+  b(-1.652,y+1.568,12.489,2.314,1.74,.166,t)
+  b(-1.652,y+.425,12.487,2.322,.546,.121,0xbac4c5)
   for(const v of [-3.79,4.33]){
    const x=v<0?-7.042:-7.011
    b(x,y+1.418,v,.089,2.656,4.358,t)
@@ -140,11 +165,13 @@ function antilia(d,{caja:b,escalones}){
    b(-.4+sign*3.17,y+1.487,-11.907,2.479,1.759,.12,t)
   }
   if(!d.detalle)continue
-  for(let i=-2;i<=2;i++)b(-1.47+i*1.166,y+.586,12.653,.043,.941,.031,metal)
-  for(const u of [-2.63,-1.47,-.31])b(u,y+1.481,10.348,.061,2.646,.089,marco)
-  for(const u of [1.956,3.13])b(u,y+1.528,12.604,.052,2.71,.078,metal)
+  for(let i=-1;i<=1;i++)b(1.137+i*.843,y+.586,12.653,.043,.941,.031,metal)
+  for(const u of [.697,1.577])b(u,y+1.481,10.348,.061,2.646,.089,marco)
+  for(const u of [-2.043,-1.261])b(u,y+1.567,12.604,.048,1.776,.074,metal)
+  b(-5.666,y+1.5,12.658,.038,2.842,.049,metal)
+  b(-5.666,y+.833,12.658,.813,.036,.05,metal)
   for(const v of [-.37,.66])b(-9.64,y+1.518,v,.062,2.78,.045,metal)
-  for(let k=0;k<9;k++)b(-9.503,y+.224+.313*k,7.928,.077,.04,1.29,0x52544f)
+  for(let k=0;k<9;k++)b(-9.503,y+.224+.313*k,9.764,.077,.04,1.29,0x52544f)
  }
  // El patio de la 103 revela tres franjas verticales en sombra, el
  // retorno claro del testero y las losas salientes del último piso.
@@ -170,60 +197,90 @@ function antilia(d,{caja:b,escalones}){
  b(-.08,H-.155,7.76,19.32,.31,10.173,arena)
  b(-1.28,H-.125,-4.89,16.62,.25,14.78,arena)
 
- // Vestíbulo acristalado de doble altura. La franja vegetal se apoya en
- // el mismo pedestal que las letras y el acceso retranqueado al garaje.
- b(-3.64,3.528,10.458,8.524,5.185,.211,0x46616b)
- b(-7.753,3.522,6.582,.294,5.19,7.761,0x526a72)
+ // Los dos pilares no son simétricos. El de la esquina es más
+ // ancho. El montante negro de la carrera retorna detrás del pilar.
+ b(-3.714,3.593,10.278,5.106,5.037,.119,0x556571)
+ b(-6.207,3.584,8.521,.172,5.038,3.623,0x556571)
+ b(-7.77,3.53,5.077,.299,5.184,5.263,0x526a72)
  b(-7.267,2.942,1.43,1.279,6.322,2.768,arena)
  b(-8.476,.384,4.063,1.598,1.691,8.171,0xbab6ab)
  b(-7.262,3.228,-2.34,.743,5.687,4.646,0x889599)
- b(-7.591,3.51,10.511,1.331,5.226,1.315,laja)
- b(.334,3.49,10.786,.735,5.284,.839,laja)
- b(2.463,3.56,10.542,3.097,5.032,.287,0x45592a)
- b(2.453,1.937,10.986,3.279,1.47,.755,laja)
+ b(-6.064,3.603,10.111,1.399,5.063,1.289,laja)
+ b(-1.408,3.54,10.816,.877,5.284,.833,laja)
+ b(.846,3.56,10.968,3.199,5.032,.311,0x45592a)
+ b(.848,1.937,10.986,3.182,1.47,.755,laja)
+ b(3.296,3.368,10.849,1.512,5.505,.197,arena)
  b(6.59,1.655,11.027,4.523,2.44,.189,oscuro)
  b(6.59,4.68,11.034,4.295,1.755,.206,metal)
- b(-2.082,.532,13.13,10.35,1.597,5.92,baldosa)
- b(2.01,.557,13.35,3.75,1.561,5.47,0xd4ccbd)
- b(2.05,1.341,13.57,3.47,.086,4.77,0x879b48)
- escalones(-1.21,16.098,2.66,1.329,3)
- d.adoquin(-1.21,19.715,2.72,5.27,0xb2987f)
+ b(-3.845,.532,12.53,6.467,1.597,5.721,baldosa)
+ b(.811,.557,12.973,3.613,1.561,4.875,0xd4ccbd)
+ b(.811,1.341,13.068,3.373,.086,4.503,0x879b48)
+ escalones(-3.736,15.395,3.448,1.329,3)
+ d.adoquin(-3.736,19.173,3.534,5.588,0xb2987f)
  d.adoquin(6.61,16.838,4.73,11.23,0xada598)
- b(-9.784,.482,11.041,5.609,1.157,6.58,0xbcb9af)
- b(-9.987,1.051,11.226,4.998,.094,6.141,0x869842)
- b(-7.732,.512,17.49,9.71,1.11,6.47,0xbcb9af)
- b(-7.732,1.078,17.49,9.52,.09,6.23,0x869842)
- d.tronco(-6.54,1.178,17.568,1.132,1.132,.123,0x826746)
- d.tronco(-6.54,1.902,17.568,.292,.07,1.71,0x536e2d)
+ b(-9.91,.482,11.815,5.706,1.157,7.592,0xbcb9af)
+ b(-9.91,1.051,11.815,5.473,.094,7.378,0x869842)
+ b(-12.708,1.063,11.803,.112,.088,7.508,blanco)
+ d.tronco(-9.477,1.126,11.586,1.132,1.132,.101,0x826746)
+ d.tronco(-9.477,1.947,11.586,.244,.07,1.665,0x536e2d)
+ for(let i=0;i<10;i++){
+  const h=1.496+i*.136,p=.238-.016*i
+  d.esfera(-9.477+cos(i*1.91)*p*.49,h,11.586+sin(i*1.91)*p*.49,p,.151,p,i%3?0x5f792f:0x789441)
+ }
+ parqueInfantil(d,b)
  if(!d.detalle)return
- d.panel(2.452,2.165,11.389,0,3.062,.545,'villa-antilia-nombre',g=>{
+ d.panel(.848,2.165,11.389,0,2.908,.545,'villa-antilia-nombre',g=>{
   g.fillStyle='#4e4a3d';g.textAlign='center';g.textBaseline='middle'
   g.font='500 114px Georgia, serif';g.fillText('A N T I L I A',512,65,982)
  })
  for(let k=0;k<15;k++)b(6.59,.873+k*.126,11.158,4.482,.04,.044,metal)
  for(let k=0;k<27;k++)b(4.523+k*.159,4.677,11.163,.037,1.71,.043,oscuro)
- for(const u of [-6.658,-5.408,-4.158,-2.908,-1.658,-.408])b(u,3.611,10.625,.07,4.975,.097,metal)
- for(const v of [3,4.72,6.44,8.16])b(-7.937,3.61,v,.07,4.975,.059,metal)
- for(const y of [1.332,3.762,4.946,6.078]){
-  b(-3.58,y,10.626,7.154,.078,.084,metal)
-  b(-7.941,y,6.789,.073,.072,7.601,metal)
+ for(const u of [-5.154,-4.048,-2.942,-1.836])b(u,3.611,10.357,.067,4.975,.097,metal)
+ for(const v of [3,4.27,5.54,6.81])b(-7.951,3.61,v,.073,4.975,.061,metal)
+ for(const y of [1.332,3.762,4.946,5.894]){
+  b(-3.714,y,10.351,5.106,.067,.097,metal)
+  b(-7.941,y,5.111,.073,.072,5.248,metal)
  }
- for(const u of [-1.775,-1.542])b(u,2.565,10.704,.034,.75,.085,marco)
- for(let k=0;k<16;k++)for(const u of [-7.594,.338]){
-  b(u,1.375+k*.302,11.189,u<0?1.309:.709,.018,.054,0xa48f76)
- }
+ for(const u of [-3.083,-2.792])b(u,2.565,10.469,.034,.75,.085,marco)
+ d.planta('antilia-pilares',0,0,0,0,1,c=>{
+  for(const [u,z,w,f] of [[-6.064,10.774,1.402,1.132],[-1.408,11.245,.877,.79]]){
+   for(let k=0;k<26;k++){
+    const h=1.377+.176*k
+    c(u,h,z,w,.014,.052,0xae987a)
+    c(u+.13*(k%4-2),h+.083,z,.018,.155,.051,0xddcaaa)
+    c(u-w*.5-.005,h,z-f*.5,.028,.014,f,0xae987a)
+   }
+  }
+ })
+ b(-7.961,3.637,5.89,.09,4.924,1.373,metal)
+ b(-7.989,3.894,4.425,.089,.742,3.042,arena)
+ for(let k=0;k<39;k++)b(-8.023,1.389+.118*k,5.889,.056,.032,1.329,0x515251)
  for(let i=0;i<13;i++)for(let j=0;j<14;j++){
-  const x=1.047+i*.234,y=2.83+j*.227+sin(19*i+j)*.046
+  const x=-.618+i*.243,y=2.83+j*.227+sin(19*i+j)*.046
   const t=sin(i+j*.8)>.6?0x668431:j>5+.35*i&&j<9+.35*i?0x672835:0x395725
-  d.esfera(x,y,10.744,.161,.169,.166+sin(i*23-j)*.06,t)
+  d.esfera(x,y,11.174,.161,.169,.166+sin(i*23-j)*.06,t)
  }
  for(let k=0;k<21;k++){
   const a=k*2*PI/21
-  d.esfera(-6.54+cos(a)*.989,1.247,17.568+sin(a)*.985,.192,.148,.18,
+  d.esfera(-9.477+cos(a)*.989,1.247,11.586+sin(a)*.985,.192,.148,.18,
    k%3===1?0xede8d2:k%3===2?0xb84867:0x773148)
  }
  for(const u of [-6.45,-2.58,.96])b(u,5.872,11.877,.219,.054,.223,luz)
- parqueInfantil(d,b)
+}
+
+const esquina102=[-3779.553,-1383.566,1.142848]
+function cercaAntilia(){
+ function vista(vista,nombre,u,y,v,dir,inclinacion,campo,encuadre){
+  const [x,z]=posicion(esquina102,u,v)
+  return {vista,nombre,origen:esquina102.slice(0,2),ojo:[x,y,z],rumbo:dir-esquina102[2],
+   inclinacion,campo,encuadre}
+ }
+ return [
+  vista('recepcion','Recepción desde la esquina',-14.519,2.491,16.612,.82098,-.22754,59.147,.749),
+  vista('jardin','Jardín vertical y acceso',3.728,2.653,20.349,-.26373,-.2995,66.941,.653),
+  vista('rodadero','Rodadero junto a la reja',-9.268,2.651,6.712,-.752,.11,60.558,.535),
+  vista('columpios','Columpios desde el fondo',-14.0326,2.381,.7104,2.5544,-.05462,50.115,.46)
+ ]
 }
 
 // La cara hacia la carrera 49C tiene 15,12 m y el fondo se estrecha por la derecha.
@@ -386,11 +443,12 @@ function frente(id,n,dir,ruta,alcance,p,u,v,objetivo,elevacion,modelo,pisosJuego
 export const villaFrentes=[
  {...frente('antilia','Edificio Antilia','Calle 102 #50-15','edificio/edificio-antilia',
   'Esquina, acceso y juegos. Ocho niveles de apartamentos sobre vestíbulo alto según el encaje desde la 103. Altura estimada.',
-  [-3779.553,-1383.566,1.142848],-17.75,30.94,9.24,-.224,antilia,10),perspectivas:[
+  esquina102,-17.75,30.94,9.24,-.224,antilia,10),perspectivas:[
    {vista:'lateral',nombre:'El costado de la 102',origen:[-3764.38,-1401.88],
     ojo:[-3752.545,2.537,-1393.548],rumbo:-1.91715,inclinacion:-.491,campo:65,encuadre:.835},
    {vista:'patio',nombre:'Balcones vistos desde el patio',origen:[-3764.38,-1401.88],
-    ojo:[-3771.446,2.331,-1412.148],rumbo:-2.9283,inclinacion:-.459,campo:52,encuadre:.668}
+    ojo:[-3771.446,2.331,-1412.148],rumbo:-2.9283,inclinacion:-.459,campo:52,encuadre:.668},
+   ...cercaAntilia()
   ]},
  {...frente('montearagon','Edificio Montearagón','Carrera 49C #100-103','edificio/edificio-montearag%C3%B3n',
   'Balcones y ventanas · acceso estimado',

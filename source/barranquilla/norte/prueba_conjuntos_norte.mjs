@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-project-house':1,
  'riomar-duplex-53':1,
  'riomar-55-tramo-91-44':1,'riomar-56-tramo-91-123':1,'riomar-56-tramo-91-107':1,'riomar-56-tramo-91-91':1,'riomar-55-tramo-91-60':1,'riomar-55-tramo-91-72':1,'riomar-55-tramo-91-86':1,'riomar-55-tramo-91-102':1,'riomar-56-tramo-91-120':1,'riomar-94-tramo-56-53':1,'riomar-55-tramo-91-124':1,'riomar-53-tramo-bajo':1,'riomar-58-133':1,'riomar-57-paneles':1,'riomar-57-trinitaria':1,'riomar-58-227':1,'riomar-86-57-32':1,'riomar-57-232':1,'riomar-57-200':1,'riomar-57-ala-178':1,'riomar-57-bajo-178':1,'riomar-57-fondo-138':1,'riomar-58-181':1,'riomar-58-169':1,
  'riomar-clinica-53':1,
