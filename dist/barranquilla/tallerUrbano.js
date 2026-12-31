@@ -118,19 +118,26 @@ function arco(){
  return new T.ExtrudeGeometry(s,{depth:1,curveSegments:9,bevelEnabled:false}).translate(0,0,-.5)
 }
 const teja=new T.MeshLambertMaterial({flatShading:true})
-teja.customProgramCacheKey=()=>'teja-curva-v3'
+teja.customProgramCacheKey=()=>'teja-curva-v4'
 teja.onBeforeCompile=s=>{
- const vars='varying vec3 tejaP; varying vec3 tejaN;\n'
+ const vars='varying vec3 tejaP; varying vec3 tejaN; varying vec2 tejaRampa;\n'
  s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
   #include <project_vertex>
-  tejaP=(instanceMatrix*vec4(transformed,1.)).xyz-instanceMatrix[3].xyz;
-  tejaN=mat3(instanceMatrix)*vec3(normal.x,0.,normal.z);
+  // Las medidas siguen la pendiente en metros. El escalado de cada
+  // vivienda cambia la normal de los faldones, incluso en un mismo lote.
+  mat3 ejesT=mat3(instanceMatrix);
+  tejaP=ejesT*transformed;
+  vec3 escalasT=vec3(length(ejesT[0]),length(ejesT[1]),length(ejesT[2]));
+  vec3 normalT=normal/max(escalasT,vec3(.0001));
+  float senoT=length(normalT.xz)/max(length(normalT),.00001);
+  tejaN=ejesT*vec3(normal.x,0.,normal.z);
   tejaN/=max(.00001,length(tejaN));
   tejaN.y=step(.025,normal.y);
+  tejaRampa=vec2(tejaP.y,escalasT.y-tejaP.y)/max(.004,senoT);
  `)
  s.fragmentShader=vars+s.fragmentShader.replace('#include <color_fragment>',`
   #include <color_fragment>
-  vec2 tc=vec2(dot(tejaP.xz,vec2(tejaN.z,-tejaN.x))/.184,dot(tejaP.xz,tejaN.xz)/.364);
+  vec2 tc=vec2(dot(tejaP.xz,vec2(tejaN.z,-tejaN.x))/.184,-tejaRampa.x/.364);
   float detalleT=tejaN.y*(1.-smoothstep(.23,.91,max(fwidth(tc.x),fwidth(tc.y))));
   float relieveT=tejaN.y*(1.-smoothstep(.12,.58,max(fwidth(tc.x),fwidth(tc.y))));
   float polvo=fract(sin(dot(floor(tc),vec2(127.1,311.7)))*43758.5453);
@@ -140,6 +147,13 @@ teja.onBeforeCompile=s=>{
   float tramo=dot(tejaP.xz,vec2(tejaN.z,-tejaN.x));
   float mancha=sin(tramo*1.3+sin(tc.y*.47))*sin(tc.y*.35+tramo*.49);
   float contraste=(.90+.21*polvo+.081*lomo)*(.73+.27*junta);
+  // Caballete redondeado con juntas transversales y labio junto al canal.
+  float difT=min(.31,.006+.62*fwidth(tejaRampa.y));
+  float tapaT=(1.-smoothstep(.104-difT,.104+difT,tejaRampa.y))*relieveT;
+  float fisuraT=smoothstep(.004,.055,abs(fract(tramo/.398+.5)-.5));
+  float bordeT=1.-smoothstep(.035,.215,tejaRampa.x);
+  contraste=mix(contraste,1.107-.25*(1.-fisuraT),tapaT);
+  contraste*=1.-bordeT*(.087+.129*polvo);
   diffuseColor.rgb*=mix(1.,contraste,detalleT)*(1.+.061*mancha*tejaN.y);
   diffuseColor.gb*=1.+.039*mancha*tejaN.y+(polvo-.5)*detalleT*vec2(.11,.16);
  `).replace('#include <normal_fragment_begin>',`
@@ -150,6 +164,8 @@ teja.onBeforeCompile=s=>{
   vec3 aleroT=cross(normal,transversalT);
   float labioT=smoothstep(.0,.048,fract(tc.y))*(1.-smoothstep(.048,.129,fract(tc.y)));
   vec3 curvaT=.376*sin(faseT)*transversalT+.185*labioT*aleroT;
+  vec3 radioT=mat3(viewMatrix)*vec3(tejaN.x,0.,tejaN.z);
+  curvaT=mix(curvaT,radioT*(.748*smoothstep(0.,.108,tejaRampa.y)-.126),tapaT);
   normal=normalize(normal+relieveT*curvaT);
  `)
 }

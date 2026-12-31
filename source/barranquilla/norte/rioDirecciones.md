@@ -1,6 +1,6 @@
 # Dos direcciones en las carreras 64B y 64C
 
-Ambas reconstrucciones están en **nivel planta**, con cero fotos del exterior contrastadas. El recuento de pisos sigue abierto. Los 6 m que muestra el juego son su estimación anterior. Las dos hileras de ventanas son una ayuda visual provisional. Los datos de garajes no permiten deducir el número de plantas. No se copiaron rótulos ni se asignó una portería compartida.
+Marsella conserva el nivel planta y la altura provisional de 6 m. En Chiqui hay una referencia parcial probable de la cubierta. El número de pisos de ambos sigue sin comprobarse. Los datos de garajes no permiten deducirlo. Se conservan las entradas independientes sin rótulos.
 
 ## Edificio Marsella en la calle 91A #64C-38
 
@@ -18,6 +18,12 @@ Ambas reconstrucciones están en **nivel planta**, con cero fotos del exterior c
 - El [marcador de Chiqui](https://www.google.com/maps/search/?api=1&query=Edificio+Chiqui&query_place_id=ChIJ56yiojct9I4R7Y9GhOyEIyU) sólo da el rango de la manzana. Las [cuatro distancias](rioEsquinas.md) lo sitúan en (−2033,73, −1954,04), dentro de la huella.
 - El punto distrital #91-243 en (−2035,3, −1954,5) queda dentro de la misma planta, a 1,64 m del marcador. [Invías, página 120](https://valorizacion.invias.gov.co/pdf/barranquilla_exentos.pdf#page=120) registra los garajes 4, 5, 8 y 9 en esa dirección. No se infiere su emplazamiento exacto. Falta leer el nombre sobre la entrada.
 
+### Cubierta probable en las fotos de Argento
+
+En las dos vistas de 2016 se ve un remate verde detrás del solar de la carrera 64. La [toma de la placa](https://media.emisoraatlantico.com.co/2016/12/edificio_argento2-1024x573.jpg) y la [toma lateral](https://media.emisoraatlantico.com.co/2016/12/edificio_argentob.jpg) permiten [cruzar las visuales](rioArgento.md#comparación-en-perspectiva) cerca del centro de este edificio. La fotografía no muestra su entrada en la 64B y tampoco permite confirmar el nombre.
+
+El modelo pasa de 6 m sin recuento a un cuerpo estimado de 10,47 m con tres niveles provisionales y una pieza verde que alcanza los 12,67 m. La asignación a esta huella es probable y depende de las alturas interpuestas. La profundidad de la terraza, los vanos y la distribución de los niveles se interpretan por proporción. La [prueba de la carrera 64](prueba_argento.mjs) comprueba la intersección de las dos visuales y el primer impacto sobre el remate.
+
 ## Control de geometría
 
-Se comprobaron los primeros impactos de las cuatro cámaras en calidad media y alta con el terreno del juego. Se revisaron también los encuadres rasterizados. No se detectaron vértices dentro de las plantas vecinas. Las piezas más próximas al borde de las calzadas dejaron márgenes de 1,13 m y 1,20 m respectivamente.
+Se comprobaron los primeros impactos de las cuatro cámaras en calidad media y alta con el terreno del juego. No se detectaron vértices dentro de las plantas vecinas. Las piezas más próximas al borde de las calzadas dejaron márgenes de 1,13 m y 1,20 m respectivamente.

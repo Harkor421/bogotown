@@ -573,6 +573,123 @@ function piscinaSantoral(d){
  }
 }
 
+// El chaflán aparente del extremo de la 51B son dos planos distintos
+// de la cartografía. Conservar el escalón de 1,7 m en las dos plantas.
+function esquina51B(d){
+ d.tejado(0,6.154,.034,10.007,1.153,12.049,0xc47354)
+ d.planta('santoral-368',0,0,0,0,1,b=>{
+  b(-1.997,2.21,.013,5.615,7.573,11.593,0xeee3d6)
+  b(2.839,2.21,.895,4.029,7.573,9.911,0xf2e6da)
+  b(0,6.062,.034,9.914,.195,11.947,cal)
+  b(-4.793,2.952,0,.658,.187,11.572,cal)
+  for(const v of [-2.887,.046,2.961]){
+   b(-4.825,4.512,v,.114,1.271,2.271,0x575f60)
+   b(-4.827,1.424,v,.133,2.618,2.475,0x51473d)
+   if(!d.detalle)continue
+   b(-4.88,3.837,v,.223,.092,2.397,cal)
+   b(-4.89,4.865,v,.041,.052,2.269,cal)
+   for(const s of [-1,1])b(-4.896,4.504,v+s*.444,.045,1.278,.047,metal)
+  }
+  if(!d.detalle)return
+  for(const u of [-2.578,.146,2.872]){
+   b(u,4.418,5.856,1.847,1.417,.082,0x5f7172)
+   b(u,1.424,5.85,1.72,1.689,.107,0x6d6358)
+  }
+  for(const v of [-4.341,-1.424,1.458,4.406])b(-4.977,1.326,v,.414,3.148,.231,marfil)
+  b(2.684,4.503,-4.132,2.146,1.391,.125,0x537079)
+  b(2.706,1.33,-4.136,2.694,2.419,.132,0x5b4f47)
+  b(2.914,2.755,-4.69,3.97,.092,1.468,0xb57455)
+  b(-2.018,5.831,-5.828,5.517,.274,.132,marfil)
+ })
+}
+
+function costado51B(d,id){
+ const alta=id===624138765,h=alta?9.171:6.122,w=alta?10.579:9.286,f=alta?12.999:11.712
+ d.tejado(0,h,0,w+.271,alta?1.465:1.151,f+.428,alta?0xb86a4c:0xbf7055)
+ d.planta('santoral-costado-'+id,0,0,0,0,1,b=>{
+  b(0,h*.5-1.085,0,w,h+1.855,f,alta?marfil:0xe8ddcc)
+  b(0,h-.132,0,w+.178,.268,f+.319,cal)
+  for(const u of [-.227*w,.227*w]){
+   b(u,1.383,f*.5,w*.388,2.709,.229,u<0?0x6c5646:0xe7dbcc)
+   for(let i=1;i<(alta?3:2);i++){
+    b(u,1.482+i*3,f*.5,w*.261,1.443,.185,0x537172)
+    if(d.detalle)b(u,1.482+i*3,f*.5+.107,.077,1.45,.049,metal)
+   }
+  }
+  if(!alta){
+   for(const v of [-2.884,.17,3.216]){
+    b(-4.648,4.558,v,.11,1.428,1.864,0x4a6561)
+    if(d.detalle)b(-4.742,3.811,v,.256,.115,2.007,cal)
+   }
+  }else{
+   b(.208,7.272,-f*.5,5.297,1.375,.124,0x51433e)
+   if(d.detalle)for(const u of [-1,0,1])b(.203+u*1.313,7.255,-f*.5-.115,.075,1.362,.059,cal)
+  }
+  if(d.detalle)b(0,2.795,f*.5+.046,w-.11,.201,.943,cal)
+ })
+}
+
+// Cubierta aislada junto al vaso. La foto de GHL deja ver el paño
+// lateral claro y la sombra del alero. El uso del interior se desconoce.
+function lateralAgua(d){
+ const u=-2.657,v=-.896,w=9.268,l=13.892
+ d.tejado(u,5.489,v,w,1.445,l,0xc97052)
+ d.tejado(4.247,3.241,.026,5.117,.698,15.714,0xb86546)
+ d.planta('santoral-lateral-agua',0,0,0,0,1,b=>{
+  b(u,1.902,v,8.109,7.037,12.679,0xecd4ba)
+  b(u,5.354,v,9.024,.277,13.645,cal)
+  b(4.102,.723,.026,4.773,4.97,15.076,marfil)
+  b(4.13,3.184,.026,4.898,.139,15.408,cal)
+  b(u,2.454,5.497,7.891,4.967,.273,0xd6b69d)
+  b(u,1.649,5.671,2.463,2.786,.194,0x583c36)
+  for(const z of [-5.364,-2.391,.582,3.555]){
+   b(-6.686,2.165,z,.114,3.419,2.645,0x5f5750)
+   if(!d.detalle)continue
+   for(const s of [-1,1])b(-6.76,2.117,z+.647*s,.095,3.304,1.243,0x547071)
+   b(-6.83,3.007,z,.061,.064,2.681,arena)
+  }
+  for(let i=0;i<=4;i++)b(-6.863,1.847,-6.85+2.973*i,.532,6.879,.315,marfil)
+  if(!d.detalle)return
+  b(-6.88,.137,v,.868,.384,12.617,0xcdac89)
+  b(u,1.673,5.782,.077,2.702,.036,0xaa8165)
+  b(u,3.16,5.698,2.71,.122,.515,marfil)
+  for(const z of [-5.046,-.617,4.175])b(6.517,1.691,z,.081,1.577,2.017,0x507375)
+  for(const s of [-1,1]){
+   b(u,5.46,v+6.913*s,9.189,.089,.105,barro)
+   b(u+4.6*s,5.46,v,.105,.089,13.779,barro)
+  }
+ })
+}
+
+// Pieza 779, separada por árboles de la otra orilla. Los huecos
+// inferiores y el portón son provisionales, como en las casas vecinas.
+function alOtroLado(d){
+ d.tejado(0,9.127,0,11.208,1.125,15.363,0xc47958)
+ d.planta('santoral-junto-arboles',0,0,0,0,1,b=>{
+  b(0,3.44,0,10.693,11.124,15.01,0xf2e4d5)
+  b(0,9,0,11.04,.256,15.206,marfil)
+  b(-2.262,1.273,7.549,4.682,2.526,.172,0x6d5950)
+  b(1.405,1.234,7.578,1.386,2.473,.221,0x885743)
+  for(const h of [4.516,7.436]){
+   for(const x of [-2.971,1.698])b(x,h,7.549,2.527,1.696,.168,0x567375)
+   for(const z of [-5.54,-1.819,1.986,5.647]){
+    b(-5.37,h,z,.095,1.592,1.823,0x5c7173)
+    if(d.detalle){
+     b(-5.454,h,z,.111,1.627,.065,cal)
+     b(-5.423,h-.831,z,.25,.087,2.024,marfil)
+    }
+   }
+  }
+  if(!d.detalle)return
+  b(0,2.898,7.61,10.805,.162,.502,marfil)
+  for(const x of [-4.59,0,4.59])b(x,5.613,7.548,.347,6.513,.272,0xedd6c0)
+  for(const s of [-1,1]){
+   b(s*5.552,9.114,0,.097,.075,15.16,barro)
+   b(0,9.114,s*7.609,11.133,.075,.098,barro)
+  }
+ })
+}
+
 // En las dos vistas desde Castellana 51 se distingue un tejado bajo,
 // separado de la hilera. Las palmas ocultan casi todo el nivel inferior.
 function anexoCastelo(d,b){
@@ -809,6 +926,10 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
  const b=base(d,x,z,a)
  if(techoSur(id))return galeria51B(d,b,w,f,id)
  if(!p)return garita(d,b,w,f,s)
+ if(id===676312368)return esquina51B(d)
+ if(id===624138765||id===676312366)return costado51B(d,id)
+ if(id===624138767)return lateralAgua(d)
+ if(id===624138779)return alOtroLado(d)
  if(id===624138786)return anexoCastelo(d,b)
  const v=f*.5,alto=3*p,tercero=p===3
  const t=i>=0?cal:tercero?blanco:s?(id%4===1?0xe8deca:crema):(id%3===2?0xf3e9d9:0xefe6d9)
@@ -956,13 +1077,13 @@ const medidasPatios={
  676321487:[7.169,crema,2], 676321494:[10.597,blanco,3], 676321488:[10.515,blanco,3],
  676321492:[10.557,blanco,3], 676321490:[10.425,blanco,3], 675053653:[7.748,0xe8deca,2],
  676321483:[7.82,crema,2], 676321482:[7.76,crema,2], 676321505:[10.628,blanco,3],
- 676321498:[10.755,blanco,3], 675053654:[7.748,crema,2], 624138779:[10.169,blanco,3],
+ 676321498:[10.755,blanco,3], 675053654:[7.748,crema,2], 624138779:[10.252,0xf2e4d5,3],
  676321480:[7.71,crema,2], 676321507:[10.574,blanco,3], 676321496:[10.692,blanco,3],
  675053655:[7.748,crema,2], 676321509:[10.521,blanco,3], 676321501:[10.65,blanco,3],
  675053656:[7.748,crema,2], 624138763:[10.479,blanco,3], 676321503:[10.612,blanco,3],
- 675053657:[7.748,0xe8deca,2], 624138767:[4.596,crema,1], 676312366:[7.169,crema,2],
- 624138777:[10.169,blanco,3], 624138765:[10.169,blanco,3], 676312371:[7.336,crema,2],
- 676312370:[7.407,crema,2], 675053155:[7.463,crema,2], 676312368:[7.169,crema,2],
+ 675053657:[7.748,0xe8deca,2], 624138767:[6.934,0xecd4ba,1], 676312366:[7.273,0xe8ddcc,2],
+ 624138777:[10.169,blanco,3], 624138765:[10.636,marfil,3], 676312371:[7.336,crema,2],
+ 676312370:[7.407,crema,2], 675053155:[7.463,crema,2], 676312368:[7.307,0xeee3d6,2],
  676312369:[7.481,0xe8deca,2], 675053158:[7.169,crema,2], 676312375:[7.309,0xf3f0e8,2],
  676312378:[7.465,crema,2], 676312374:[7.409,0xe6ded2,2], 676312373:[7.494,0xe6ddcc,2],
  676312377:[7.473,0xe8deca,2], 676312372:[7.58,0xf2e7d7,2], 675053159:[7.169,crema,2],
@@ -997,6 +1118,10 @@ function destino(s){
     ojo:[-4173.528,8.917,-1682.915],rumbo:-2.81268,inclinacion:.225802,campo:39,encuadre:.488},
    {vista:'solares',nombre:'Paneles de las dos hileras',origen:[-4173.95,-1659.55],
     ojo:[-4160.19,36.91,-1696.2],rumbo:-3.140085,inclinacion:.693474,campo:46,encuadre:.562},
+   {vista:'esquina-51b',nombre:'Extremo junto a la 51B',origen:[-4198.8,-1659.8],
+    ojo:[-4191.78235,12,-1683.41096],rumbo:-2.85269,inclinacion:.293707,campo:41,encuadre:.501},
+   {vista:'orilla',nombre:'Teja al borde de la piscina',origen:[-4154.2,-1624.6],
+    ojo:[-4175.0255,16,-1612.70955],rumbo:1.08748,inclinacion:.40251,campo:47,encuadre:.525},
    {vista:'cubierta-50',nombre:'Paneles hacia la carrera 50',origen:[-4207.61,-1589.814],
     ojo:[-4194.594,28.727,-1608.182],rumbo:-2.8371,inclinacion:.7881,campo:45,encuadre:.512},
    {vista:'hilera-jardin',nombre:'Casas junto a la portería',origen:[-4170.3,-1587.6],

@@ -179,7 +179,20 @@ const placa50=norte50(6.49,-3.584)
 revisar(camara(santoral,'cubierta-50'),'Villa Santos · paneles solares',
  [placa50,norte50(3.213,-1.751),norte50(9.768,-5.409)])
 const placaEsquina=metrica(-4147.25,-1647.325,1.538,10.98,7.543-2*1.274*2.56/12.517,2.56)
+const sobreAgua=(u,v)=>metrica(-4154.2,-1624.6,1.11674,-2.657+u,6.934,v-.896)
+const caballete=sobreAgua(0,0)
+const juntoArboles=metrica(-4181.6,-1598.4,-1.9635,0,10.252,0)
+revisar(camara(santoral,'orilla'),'Tejados',[caballete,sobreAgua(0,-2.346),sobreAgua(0,2.346)])
+const extremos=[
+ [metrica(-4198.8,-1659.8,-1.6567,0,7.307,.034),926,208,886,222],
+ [metrica(-4201.4,-1648.6,-.09817,0,7.273,0),937,190,896,210],
+ [metrica(-4191.1,-1646.9,-.09817,0,10.636,0),897,171,858,191]
+]
+revisar(camara(santoral,'esquina-51b'),'Pisos de vivienda')
 const marcas=[
+ ...extremos,
+ [caballete,765,129,744,161],
+ [juntoArboles,857,102,824,140],
  [placa50,922,108,872,145],
  [placaEsquina,707,173,698,195],
  [frente(-18.36,6.218,5.137),744,188,727,210],
@@ -218,6 +231,35 @@ comprobarMes(1,-4161.915,143.8095,-1867.5324,2.760796,.615921,681.605)
 const plancha={...T.ShaderLib.lambert}
 tejados[0].material.onBeforeCompile(plancha)
 assert.ok(plancha.vertexShader.includes('tejaN.y=step('))
+assert.ok(plancha.vertexShader.includes('vec3 normalT=normal/max(escalasT'))
+assert.ok(plancha.fragmentShader.includes('float tapaT='))
+assert.ok(plancha.fragmentShader.includes('-tejaRampa.x/.364'))
+// En ambas geometrías la distancia de alero a caballete calculada con
+// la normal inversa coincide con la longitud de la pendiente construida.
+for(const tipo of ['Tejados','Cubiertas de dos aguas']){
+ const lotes=todo.filter(m=>m.name===tipo)
+ let caras=0
+ const M=new T.Matrix4(),escala=new T.Vector3(),v=new T.Vector3()
+ for(const m of lotes){
+  const {normal,position}=m.geometry.attributes
+  for(let i=0;i<m.count;i++){
+   m.getMatrixAt(i,M)
+   escala.setFromMatrixScale(M)
+   for(let j=0;j<normal.count;j+=3){
+    if(normal.getY(j)<.025)continue
+    v.fromBufferAttribute(normal,j).divide(escala).normalize()
+    const seno=Math.hypot(v.x,v.z)
+    const avance=Math.abs(v.x)>.5*seno?.33*escala.x:.5*escala.z
+    const longitud=Math.hypot(avance,escala.y)
+    assert.ok(Math.abs(longitud-escala.y/Math.max(.004,seno))<.002)
+    for(let k=0;k<3;k++)assert.ok([0,1].includes(position.getY(j+k)))
+    caras++
+   }
+  }
+ }
+ assert.ok(caras>0)
+ console.log(tipo,caras,'triángulos con teja en pendiente')
+}
 const iColor=plancha.fragmentShader.indexOf('float relieveT=')
 const iNormal=plancha.fragmentShader.indexOf('normal=normalize(normal+relieveT')
 assert.ok(iColor>0&&iNormal>iColor&&iNormal<plancha.fragmentShader.indexOf('#include <lights_lambert_fragment>'))
@@ -249,7 +291,7 @@ revisar(camara(santoral,'patios-altos'),'Cubiertas de dos aguas')
    assert.ok(Math.abs(alturas[id][0]+cota(u,v)-Y)<.001)
   }
  }
- const muestras=[]
+ const muestras=[[caballete,319,337],[juntoArboles,181,349]]
  for(const [i,u,dy,v,U,V] of [[0,-14.49,0,6.006,90,396],[0,14.49,0,6.006,218,371],[1,-17.96,0,6.76,149,350],[1,17.96,0,6.76,254,326],[2,17.99,1.327,0,137,332],[2,-17.99,1.327,0,247,315]]){
   const [x,z,a,h]=filas[i]
   muestras.push([metrica(x,z,a,u,h+dy,v),U,V])
