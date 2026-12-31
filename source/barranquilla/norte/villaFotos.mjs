@@ -47,6 +47,7 @@ globalThis.document={createElement(){return {getContext(){return {
  createLinearGradient(){return {addColorStop(){}}},fillRect(){},moveTo(){},quadraticCurveTo(){},stroke(){},
  save(){},translate(){},beginPath(){},rect(){},clip(){},restore(){},fillText(){}
 }}}}}
+const galerias48=[new Map(),new Map()]
 let total=0
 for(const v of villaFotos){
  const {x,z,id,a,radio}=v
@@ -113,6 +114,7 @@ for(const v of villaFotos){
    })
    assert.ok(visible,id+' · rótulo oculto')
   }
+  if(['villa-alameda-100','villa-alameda-towers','villa-sunset-100'].includes(id))galerias48[+detalle].set(id,cuerpos)
   cantidad.push(n)
  }
  assert.ok(cantidad[0]>50&&cantidad[0]<cantidad[1]&&cantidad[1]<1550,id)
@@ -127,7 +129,7 @@ console.log('Instancias cercanas',total)
 {
  const q=red.norte.get('villa-alameda-100')
  const [X,Z]=q.perspectivas[0].origen,a=-.539162,C=Math.cos(a),S=Math.sin(a)
- assert.deepEqual(q.perspectivas.map(t=>t.vista),['piscina','terraza','calle-100','torre-100'])
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['piscina','terraza','calle-100','torre-100','balcones-48','patio-48'])
  for(let j=0;j<100;j++){
   const t=j/99
   for(const s of [-1,1])for(const [u,v] of [[2.205+9.004*s,4.198*(t-.5)],[2.205+18.008*(t-.5),2.099*s]]){
@@ -139,7 +141,28 @@ console.log('Instancias cercanas',total)
   assert.ok(!red.solidosNorte(x,z,.22,h),'Alameda · rejas en '+vista)
   if(h<5)assert.deepEqual(enPunto(x,z,.22),[],vista)
  }
- console.log('Alameda · 400 puntos junto al agua y cuatro cámaras')
+ console.log('Alameda · 400 puntos junto al agua y seis cámaras')
+}
+
+// La foto desde Sunset 100 encuadra tres galerías distintas. La terraza,
+// la torre contigua y la propia torre comparten la prueba de oclusión.
+for(const [detalle,mallas] of galerias48.entries()){
+ const grupo=[...mallas.values()].flat()
+ const casos=[
+  ['villa-alameda-100','balcones-48',80.76],
+  ['villa-alameda-100','patio-48',125.66],
+  ['villa-alameda-towers','marco-48',140.22]
+ ]
+ for(const [id,nombre,distancia] of casos){
+  const v=red.norte.get(id).perspectivas.find(p=>p.vista===nombre)
+  const [x,h,z]=v.ojo,[a,b]=[v.rumbo,v.inclinacion]
+  const ojo=new Vector3(x,h+cota(...v.origen),z)
+  const dir=new Vector3(Math.sin(a)*Math.cos(b),-Math.sin(b),-Math.cos(a)*Math.cos(b))
+  const hit=new Raycaster(ojo,dir,.01,165).intersectObjects(grupo,false)[0]
+  assert.ok(hit&&mallas.get(id).includes(hit.object),nombre+' · bloqueo desde Sunset')
+  assert.ok(Math.abs(hit.distance-distancia)<1.5,nombre+' · primer plano de la galería')
+  console.log(nombre,'· detalle',detalle,'· primer impacto',hit.distance)
+ }
 }
 
 // Proyección de la foto indexada de Skorpio, de 1024 × 758.

@@ -46,6 +46,12 @@ El punto de la galería queda dentro de la planta, a 4,41 m del borde más cerca
 
 Las fotos permiten distinguir los dos cuerpos de balcones, el vidrio oscuro, los cantos de arcilla, la separación central y un remate blanco retrasado. La planta carece de altura comprobada. Para reconstruir el volumen se prolongó el ritmo visible hasta nueve bandas residenciales sobre el acceso, con 31,20 m hasta la losa principal. El número de pisos, la distribución exacta de los dos lados y el frente a ras de calle quedan pendientes de una toma general. Se omitió el rótulo.
 
+### Costado posterior probable
+
+La [vista del balcón de Trivento](https://s3-us-west-2.amazonaws.com/pictures.domus.la/inmobiliaria_234/7653_4_1780601606.jpg) en la [galería de Posada Gónima](https://pgpropiedadescol.com/detalle/7653/apartamento-en-arriendo-en-altos-de-riomar/?domus_reg=3701993) permite ver el reverso de una torre anaranjada por encima de las [dos alas de la carrera 64](rioBerlin.md). Las esquinas de su paño posterior se observan hacia las columnas 580 y 715 en 768 × 576. Al proyectar la planta de Monza con la cámara de estudio de esa ficha se obtienen 588 y 715. La cota de la losa arroja filas 102 y 74, unos 30 a 53 px más abajo que los remates aparentes. La atribución es probable por dirección y posición relativas. La diferencia vertical, el ángulo incierto y la falta de una vista completa desde la calle impiden deducir un número de plantas nuevo.
+
+Se añadieron la junta vertical en sombra, los vanos individuales, las perforaciones pequeñas de servicio y un remate de dos alturas. Las hileras inferiores se prolongan por debajo de la zona visible. Se conserva la altura de 31,20 m hasta la losa. La [vista de comparación](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-monza&vista=reverso) adelanta el ojo 2,5 m en el eje Z para librar el muro cercano de Trivento y encuadra el costado en un campo de 31,5°. Su eje alcanza la torre a 81,06 m en los dos niveles de detalle.
+
 ## Verificación
 
 En el inventario anterior a la integración, los tres puntos se cruzaron con una sola pieza pendiente cada uno. La carga de la red y del terreno confirmó las cámaras libres en las carreras 58, 64C y 64B. Se probaron las mallas de Three.js en ambos niveles de detalle, la intersección del eje de cámara con el frente y la visibilidad de los dos rótulos. Las alturas y colores de los cuerpos principales se cotejaron con las cajas de la geometría intermedia.
@@ -54,4 +60,4 @@ En el inventario anterior a la integración, los tres puntos se cruzaron con una
 | --- | ---: | ---: | --- |
 | Villa Valladolid | 154 | 1260 | Visible |
 | Bambú 94 | 271 | 662 | Visible |
-| Monza | 245 | 737 | Sin rótulo |
+| Monza | 292 | 847 | Sin rótulo |

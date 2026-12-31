@@ -77,7 +77,7 @@ Las superficies de las envolventes se usan para escoger una tipología compatibl
 - [Casas de dos plantas junto a piscinas, Nuroa](https://pics.nuroa.com/casa_en_venta_villa_santos_3460001759401740667.jpg). Aleros de teja cerámica, repello en crema, pórticos arqueados, columnas cilíndricas y palmas.
 - [Patio de casas de dos niveles, Finca Raíz 192135836](https://cdn2.infocasas.com.uy/repo/img/6a1b003e74c64_infocdn__gr896982220211219112304jpeg.jpeg). Alternancia de estuco y acabado rojizo, puertas de garaje claras, paños salientes y balcones cortos sobre el acceso.
 - [Casa de tres niveles, Nuroa](https://pics.nuroa.com/venta_casa_de_tres_niveles_conjunto_residencial_villa_santos_5940000777631814445.jpg). Ladrillo en la segunda planta, antepecho calado blanco y pequeñas cubiertas sobre la cochera.
-- [Entrada de una vivienda de la zona, Ciencuadras 3162519](https://www-img-cc.s3.amazonaws.com/inmuebles/images/3162519/__173335240680_plana.jpeg). Herrería blanca, divisiones verticales, pilares con zócalo y palmas.
+- Se retiró la foto de entrada del anuncio 3162519. El portón y la reja corresponden a [las dos aceras de la 48](villaDosAceras.md).
 
 Estas son referencias de tipología y materiales. Quedan sin verificar los colores y la correspondencia de los vanos con cada unidad, los logotipos, las puertas exactas y la posición de la piscina privada de Castelo. Las fotos no forman parte de los recursos del juego. La geometría de cubierta, arcos, ventanas y rótulos se dibuja en el navegador. No se representa el interior de las viviendas.
 

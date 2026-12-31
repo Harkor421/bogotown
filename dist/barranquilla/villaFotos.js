@@ -373,6 +373,47 @@ function juegosTowers(d,c,arbol){
  arbol(-8.26,-24.372,5.07,'copa')
 }
 
+// Remate de Alameda Towers sobre el patio de la 48. La terraza
+// de Sunset permite distinguir el marco superior y la franja lateral.
+function remateTowers(d,c){
+ const ladrillo=0xad6046,sepia=0x92503b,hueso=0xf4eddf
+ c(12.687,25.069,-11.304,.164,49.317,20.614,ladrillo)
+ c(12.865,24.626,-13.416,.278,48.619,1.916,0x97543b)
+ c(12.812,24.552,-16.451,.216,48.311,.657,sepia)
+ for(let j=0;j<15;j++){
+  const y=4.713+j*3
+  d.planta('towers-banda-48',12.776,y,0,Math.PI/2,1,b=>{
+   b(11.934,1.591,.166,1.138,1.49,.227,oscuro)
+   b(14.512,1.393,.199,1.221,2.242,.23,sombra)
+   b(14.461,.12,.411,1.793,.493,.828,hueso)
+   b(14.428,1.109,.749,1.621,.069,.093,acero)
+   b(17.172,1.529,.071,1.233,1.516,.157,cristal)
+   if(d.detalle){
+    b(14.426,.784,.764,1.58,.521,.041,0x536567)
+    b(17.172,1.728,.167,1.217,.053,.056,acero)
+    b(11.929,1.177,.294,1.199,.059,.069,acero)
+    for(const x of [13.64,15.203])b(x,.754,.733,.043,.714,.046,acero)
+   }
+  })
+ }
+ // El rectángulo claro dobla sobre el lateral, por encima del
+ // antepecho de las dos últimas filas. El ancho de cada vano se estima.
+ c(12.996,46.899,-19.118,.691,6.595,5.931,hueso)
+ c(12.977,46.841,-3.465,.681,6.48,5.71,hueso)
+ for(const h of [43.644,50.089])c(1.917,h,-22.597,22.377,.516,1.793,hueso)
+ for(const u of [-8.943,-5.56,-.486,4.198,9.179])c(u,46.924,-22.909,.427,6.549,1.138,hueso)
+ c(11.021,46.858,-22.497,4.496,6.892,1.934,hueso)
+ for(const y of [45.206,48.315]){
+  c(6.957,y,-22.192,3.837,2.57,.203,oscuro)
+  c(-2.949,y,-22.259,3.963,2.431,.198,sombra)
+  if(d.detalle)for(const u of [5.766,7.513,-2.676])c(u,y,-22.412,.064,2.425,.076,acero)
+ }
+ c(6.825,46.765,-22.764,4.912,.285,1.411,hueso)
+ c(1.118,51.118,-13.141,9.185,2.9,6.554,ladrillo)
+ c(3.311,52.938,-12.762,6.251,1.703,5.327,0xb16846)
+ for(const x of [2.437,4.094])c(x,52.822,-15.471,1.239,.647,.093,0x663a2d)
+}
+
 function towers(d){
  cercaAlameda(d)
  for(const oeste of [true,false]){
@@ -386,7 +427,12 @@ function towers(d){
    laterales(12.01,-.07,10.57,19.21,15,3,4.7)
   }else{
    cuerpo(0,-1.06,25.21,20.75,49.7,ladrillo)
-   laterales(0,-1.06,25.21,20.75,15,3,4.7,false)
+   for(let j=0;j<15;j++){
+    const y=6.383+3*j
+    c(-12.635,y,-6.888,.129,1.47,2.45,cristal)
+    if(d.detalle)c(-12.636,y,-16.006,.124,1.651,3.423,sombra)
+   }
+   remateTowers(d,c)
    traseraTowers(d,c)
    juegosTowers(d,c,arbol)
   }
@@ -447,6 +493,88 @@ const cierres100=[[-8.414,6.93,13.184,7.167],[12.947,-6.411,13.184,6.933],
  .map(([x,z,u,v])=>[[x,z],[u,z],[u,v],[x,v]].flatMap(([r,t])=>punto100(vaso100,r,t)))
 const gris100=0x877166,beige100=0xe5d1b1,cristal100=0x416c70
 
+// Paños que miran al conjunto Villa Marisol. En la foto de Sunset
+// las sombras se interrumpen en el mismo sitio en cada nivel.
+// Las posiciones de las divisiones más finas son aproximadas.
+function patios100(d,c,oriental){
+ const fondo=oriental?-37.382:-16.094
+ const p=oriental?15:14,ladrillo=0xad6148,hueso=0xe4d4c0
+ const claro=0xddd0b7,aluminio=0x949b98
+ for(let j=0;j<p;j++){
+  const y=5.15+3.05*j
+  const luz=j%4,amplio=oriental||j>p-5
+  d.planta('patio-100-'+(oriental?'este':'oeste')+'-'+luz+'-'+amplio,0,y,fondo,0,1,b=>{
+   function hueco(u,w,h,t,s=.068){
+    b(u,1.487,-s,w,h,.136,t)
+    if(d.detalle){
+     b(u,1.511,-s-.081,.063,h,.047,aluminio)
+     b(u,1.487-h*.5,-s-.112,w+.073,.058,.226,claro)
+    }
+   }
+   function balcon(u,w,f,t){
+    // La losa queda por delante del vidrio, entre las jambas rojas.
+    const cristal=luz===1?0x506a6b:luz===3?0x40575f:0x293c40
+    b(u,1.43,-.073,w-.102,2.654,.189,0x302e30)
+    b(u,.153,-f*.5,w,.356,f+.133,t)
+    b(u,.655,-f+.053,w-.116,.79,.118,0x313c42)
+    b(u,1.116,-f+.038,w-.058,.064,.068,aluminio)
+    b(u,1.617,-.211,w*.613,1.876,.095,cristal)
+    if(!d.detalle)return
+    const n=w>4?4:2
+    for(let k=0;k<=n;k++){
+     const x=u+(k/n-.5)*(w-.107)
+     b(x,.699,-f,.047,.803,.06,aluminio)
+     b(x,1.519,-.296,.059,2.296,.066,0x393a3a)
+    }
+    for(const s of [-1,1]){
+     b(u+s*(w*.5-.056),.752,-f*.5,.076,.694,f-.037,0x45555b)
+     b(u+s*(w*.5-.056),1.11,-f*.5,.07,.059,f-.039,acero)
+    }
+    if(w>4)b(u,.284,-f-.068,w,.167,.125,hueso)
+   }
+   if(oriental){
+    balcon(3.337,6.784,1.426,hueso)
+    balcon(9.118,2.011,1.109,claro)
+    balcon(13.016,1.541,.912,claro)
+    hueco(11.626,.361,.413,0x653932)
+    b(7.293,1.486,-.195,.884,3.051,.435,ladrillo)
+   }else{
+    balcon(7.762,7.165,1.612,claro)
+    if(amplio)balcon(2.118,4.272,1.311,claro)
+    else hueco(2.179,3.081,1.912,luz?cristal100:sombra)
+    balcon(-3.921,1.915,.957,hueso)
+    hueco(-1.363,1.604,1.574,luz?oscuro:cristal100)
+    hueco(-7.216,2.462,1.753,0x615d55)
+    hueco(-10.297,1.341,1.682,luz?cristal100:sombra)
+    b(11.417,1.521,1.682,.18,2.545,3.572,0x3e4847)
+    b(11.759,.117,1.629,1.113,.251,5.744,claro)
+    b(12.188,.668,1.662,.065,.81,5.612,0x425356)
+    b(11.417,1.459,8.963,.148,1.712,2.677,cristal100)
+    b(-11.373,1.588,4.119,.12,1.47,2.45,cristal)
+    if(d.detalle)b(-11.373,1.588,10.584,.12,1.65,3.422,sombra)
+   }
+  })
+ }
+ if(oriental){
+  c(3.321,50.654,fondo-.778,6.874,.561,1.535,hueso)
+  c(9.124,50.631,fondo-.616,2.122,.516,1.194,hueso)
+  c(13.019,50.635,fondo-.412,1.679,.481,1.146,claro)
+  c(14.981,49.288,fondo+.824,.665,3.244,2.016,claro)
+  c(6.749,2.859,fondo-.142,13.169,3.622,.228,0x28383e)
+  for(const x of [.481,6.899,11.49,14.112])c(x,2.337,fondo-.249,.469,5.553,.758,ladrillo)
+  c(6.676,1.283,fondo-.617,13.464,.329,1.434,0x88644c)
+ }else{
+  c(5.537,47.866,fondo-.727,11.773,.543,1.752,hueso)
+  c(11.709,47.886,fondo+1.596,1.329,.478,5.928,claro)
+  c(2.734,48.964,fondo+3.082,5.118,2.196,5.086,gres)
+  c(2.748,50.356,fondo+3.145,5.027,.601,4.772,ladrillo)
+  c(3.531,49.213,fondo+.479,1.418,.891,.228,0x6d4635)
+  c(-5.444,49.234,fondo+5.024,6.344,2.539,4.474,ladrillo)
+  c(-5.418,50.537,fondo+4.989,6.564,.219,4.678,0xb9734c)
+  c(-5.519,48.541,fondo+2.769,2.693,1.107,.115,0x68483d)
+ }
+}
+
 function planta100(b,detalle){
  // Los vanos de la esquina dan a dos calles. El segundo grupo
  // mira a la calle 100 a ambos lados de la escalera.
@@ -479,7 +607,6 @@ function planta100(b,detalle){
  terraza(15.12,-22.595,5.126,true)
  terraza(15.12,-35.729,2.544,true)
  vano(15.285,-18.299,.891,.551,1.872,sombra,true,1)
- for(const x of [1.92,6.861,11.882])vano(x,-37.543,2.669,1.596,1.66,cristal)
  for(const z of [-11.001,-16.323,-23.04,-29.332,-34.43])b(-.039,1.533,z,.129,1.613,1.941,agua)
  b(-5.799,1.551,-3.822,.172,1.563,3.793,sombra)
 }
@@ -500,6 +627,7 @@ function torrePiscina100(d){
    b(15.195,y-.025,-3.635,.39,.247,7.379,gris100)
   }
  }
+ patios100(d,b,true)
  b(10.524,50.536,-.055,9.361,.729,.569,0xad7656)
  b(1.684,50.519,.421,8.451,.748,1.711,caliza)
  b(7.527,H+.241,-11.662,14.898,.369,20.635,beige100)
@@ -613,15 +741,25 @@ function vista100(vista,nombre,u,v,h,U,V,inclinacion,campo,encuadre){
  const [x,z]=punto100(vaso100,u,v),[a,b]=punto100(vaso100,U,V)
  return {vista,nombre,origen:vaso100.slice(0,2),ojo:[x,h,z],rumbo:atan2(a-x,z-b),inclinacion,campo,encuadre}
 }
+// Desde la misma posición que la panorámica de la 48. Se utiliza
+// una cámara más cerrada para reconocer el orden de cada galería.
+function vistaAlameda48(vista,nombre,x,z,y,encuadre){
+ const origen=[-3619.9,-1016.9],ojo=[-3629.318,35.289,-1029.928]
+ const h=cota(...origen)+ojo[1]-cota(x,z)-y
+ return {vista,nombre,origen,ojo,rumbo:atan2(x-ojo[0],ojo[2]-z),
+  inclinacion:atan2(h,Math.hypot(x-ojo[0],z-ojo[2])),campo:34,encuadre}
+}
 const vistas100=[
  vista100('piscina','Piscinas y salón social',10.024,5.915,3.328,-.221,-2.717,-.07,62,.831),
  vista100('terraza','Terraza hacia la calle 100',-6.128,-3.568,3.188,6.607,1.686,.079,62,.87),
  vista100('calle-100','Esquina desde la calle 100',29.318,17.574,3.427,9.761,-11.143,-.493,68,.766),
- vista100('torre-100','Torre oriental desde la avenida',78.157,65.31,35.76,3.2,-14.289,.098,38,.41)
+ vista100('torre-100','Torre oriental desde la avenida',78.157,65.31,35.76,3.2,-14.289,.098,38,.41),
+ vistaAlameda48('balcones-48','Torre de la 100 desde Sunset',-3687.313,-973.261,26.292,.283),
+ vistaAlameda48('patio-48','Torre de la 47 desde Sunset',-3733.917,-959.856,28.254,.347)
 ]
 
 function alameda(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin}=obra(d,-3745.43,-948.28,-.49)
+ const {c,nombre,vidrio,balcon,cuerpo,escalinata,jardin}=obra(d,-3745.43,-948.28,-.49)
  const fondo=16.1,H=47.85,p=14
  cuerpo(0,-1.4,22.73,fondo-1.4,H,gres)
  const z=-2.45
@@ -638,9 +776,9 @@ function alameda(d){
   for(const u of [2.68,5.53])vidrio(u,y+1.58,-1.34,2.36,1.81,agua,2)
   if(i%3===1)for(const s of [-1,1])c(9.21+s*1.91,y+1.55,.04,.25,3.17,.48,caliza)
  }
- laterales(0,-1.4,22.73,fondo-1.4,p,3.05,5.15)
+ patios100(d,c,false)
  c(0,H+.89,-3.5,18.68,1.36,.09,agua)
- c(-5.5,H+1.55,-10,6.17,3.1,5.1,marfil)
+ c(-5.5,H+1.55,-8.171,6.17,3.1,1.411,marfil)
  if(d.detalle){
   for(const m of [1,8])for(const v of [-5,-10])c(m,H+1.64,v,.18,3.09,.18,0x855134)
   for(let i=0;i<12;i++)c(.7+i*.69,H+3.14,-7.5,.15,.21,6,0x945b34)
@@ -1072,7 +1210,7 @@ function skorpio(d){
 function sitio(id,n,dir,fuente,[x,z,elevacion],ocultar,modelo,residenciaPropia,objetivo){
  const u=ocultar.reduce((s,p)=>s+p[0],0)/ocultar.length
  const v=ocultar.reduce((s,p)=>s+p[1],0)/ocultar.length
- return {id:'villa-'+id,n,dir,fuente,x,z,elevacion,a:objetivo?atan2(objetivo[0]-x,z-objetivo[1]):atan2(u-x,z-v),radio:110,ocultar,residenciaPropia,
+ return {id:'villa-'+id,n,dir,fuente,x,z,elevacion,a:objetivo?atan2(objetivo[0]-x,z-objetivo[1]):atan2(u-x,z-v),radio:id==='alameda-towers'?188:id==='alameda-100'?161:110,ocultar,residenciaPropia,
   dibujar(d){modelo(d);d.orientar()}}
 }
 export const villaFotos=[
@@ -1085,18 +1223,19 @@ export const villaFotos=[
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
   [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),
   solidos:tramosAlameda.map(t=>t.poligono),alto:2.38,
-  alcance:'Torres, parque infantil y cerramiento sobre la 48 · pisos altos y medidas estimados',
+  alcance:'Torres, parque y tapia sobre la 48. Marco blanco desde Sunset. Alturas y paños ocultos estimados.',
   perspectivas:[{vista:'tapias',nombre:'Cerramiento de la 48',origen:[-3781.8375,-1011.875],
    ojo:[-3785.939,2.202,-1019.556],rumbo:3.12196,inclinacion:.02457,campo:70.652,encuadre:.56},
    {vista:'juegos',nombre:'Columpios y tobogán',origen:[-3775.33,-982.98],
     ojo:[-3766.287,2.929,-1005.203],rumbo:2.201,inclinacion:.224,campo:66,encuadre:.873},
    {vista:'vecina',nombre:'Balcones desde Lanzerotti 2',origen:[-3756.64046,-1031.85038],
-    ojo:[-3757.736,6.06,-1034.181],rumbo:3.116,inclinacion:.04,campo:59.21,encuadre:.613}]},
+    ojo:[-3757.736,6.06,-1034.181],rumbo:3.116,inclinacion:.04,campo:59.21,encuadre:.613},
+   vistaAlameda48('marco-48','Remate blanco desde Sunset',-3768.412,-1003.324,37.085,.293)]},
  {...sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),
   solidos:cierres100,alto:4.57,
-  perspectivas:vistas100,alcance:'Piscina, balcones y remate de la torre sobre la 100. Patio y caras interiores estimados.'},
+  perspectivas:vistas100,alcance:'Piscina y salón de la 100. Balcones de las dos torres desde Sunset. Planta baja interior estimada.'},
  {...sitio('la-ria','La Ría','Carrera 47 #102-170',
   'https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg',
   [-4093,-1112,-.291],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141,[-4075,-1139]),

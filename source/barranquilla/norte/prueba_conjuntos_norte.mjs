@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-berlin-64':1,'riomar-cittanova':1,'riomar-patio-64':1,'villa-reja-48-77':1,'villa-retranqueo-48-93':2,'villa-fondo-48-109':2,'villa-retiro-48-28':2,'villa-escalon-48-44':1,'villa-dos-alas-48-60':1,'villa-frentes-48-78':2,'villa-oficina-48-94':1,'villa-quiebre-48-110':1,
  'villa-48-panos':1,'villa-100-cubierta':1,'villa-sector-crisol':6,
  'riomar-malibu-plaza':1,'riomar-malibu-ala':1,'villa-fila-98-47':3,'villa-frentes-47-98':3,'villa-retiro-98-47':1,'villa-dintel-96a':1,'villa-entrante-47':1,'villa-patio-47-96a':5,
  'villa-49c-100-castillete':1,'villa-101-panos':1,'villa-101-remate':1,

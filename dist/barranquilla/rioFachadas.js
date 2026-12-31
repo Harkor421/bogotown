@@ -256,12 +256,38 @@ function monza(d){
  c(.012,14.931,-1.907,20.252,32.538,19.376,barro)
  c(-.062,15.22,8.698,1.616,31.831,2.21,crema)
  c(-.026,15.26,9.844,.946,31.34,.326,humo)
+ // El balcón de Trivento deja ver el dorso detrás de los bloques de la 64.
+ // Se conserva la altura de la torre. Las dos bandas laterales avanzan
+ // respecto a la junta central en sombra, con ventanas mucho menores.
+ const teja=0xba815d,junta=0x55453f,ventana=0x566474
+ for(const [x,w,z,t] of [[-5.856,8.424,-12.26,teja],[-.207,2.912,-11.646,junta],[4.539,6.463,-11.934,0xb37958],[8.832,2.009,-12.116,teja]]){
+  c(x,15.28,(z-11.546)/2,w,31.826,-11.546-z,t)
+  c(x,31.317,(z-11.391)/2,w+.014,.239,-11.391-z,gris)
+ }
+ c(-5.921,32.273,-10.967,6.281,2.153,2.486,teja)
+ c(-5.924,33.398,-10.967,6.442,.127,2.572,gris)
+ c(-5.381,34.386,-10.642,3.346,1.926,2.383,0x898376)
+ c(-3.626,32.722,-12.234,.888,.492,.151,humo)
+ for(let j=0;j<9;j++){
+  const y=4.553+j*3.12
+  for(const [x,w,z] of [[-4.866,1.357,-12.313],[-7.376,.426,-12.314],[3.566,1.182,-11.988],[8.946,.753,-12.192]]){
+   const h=w<.5?.417:1.274
+   c(x,y,z,w,h,.13,j%4?ventana:0x759395)
+   if(!d.detalle||w<.5)continue
+   for(const a of [-.5,0,.5])c(x+a*w,y,z-.089,.04,h,.047,metal)
+   c(x,y-h/2,z-.109,w+.081,.069,.225,crema)
+  }
+  for(const [z,w] of [[-10.074,1.361],[-7.151,.584],[-5.668,.931],[-2.024,.765],[1.639,1.003]]){
+   c(-10.179,y,z,.127,1.097,w,ventana)
+   if(d.detalle)c(-10.259,y-.606,z,.187,.079,w+.096,metal)
+  }
+ }
  // Huecos prolongados en los testeros y una franja vertical de remate.
  for(const s of [-1,1]){
   c(s*9.495,15.39,9.109,1.322,31.595,3.263,barro)
   c(s*10.137,15.391,5.951,.095,31.592,1.927,humo)
   c(s*10.166,15.391,4.704,.107,31.592,.531,crema)
-  c(s*10.14,15.388,-7.838,.107,31.592,.725,humo)
+  if(s>0)c(s*10.14,15.388,-7.838,.107,31.592,.725,humo)
  }
  for(let j=0;j<9;j++){
   const y=3.12*(j+1)
@@ -277,11 +303,9 @@ function monza(d){
    c(x+s*4.245,y+.219,10.661,.247,.91,2.025,arcilla)
    c(x,y+.898,z-.073,8.614,.441,.079,0x587481)
    c(x,y+1.121,z-.054,8.728,.038,.06,gris)
-   c(s*5.113,y+1.31,-11.634,6.714,2.074,.125,tono)
-   for(const v of [-9.629,-3.788,1.594])c(s*10.159,y+1.387,v,.137,1.636,1.776,tono)
+   if(s>0)for(const v of [-9.629,-3.788,1.594])c(s*10.159,y+1.387,v,.137,1.636,1.776,tono)
    if(!d.detalle)continue
    for(let k=0;k<8;k++)c(x+1.217*(k-3.5),y+.89,z-.022,.042,.479,.063,gris)
-   for(let k=-2;k<=2;k++)c(s*5.113+k*1.264,y+1.314,-11.709,.048,2.083,.039,marfil)
    for(const t of [-1,1])c(x+t*4.294,y+1.47,z-.351,.077,2.946,.083,gris)
    c(x,y+2.962,z-.132,8.621,.065,.486,crema)
   }
@@ -327,7 +351,9 @@ export const rioFachadas=[
   fuente:galeria+'bambu-94'},
  {id:'riomar-monza',pisosJuego:10,n:'Edificio Monza',dir:'Carrera 64B #91-139 · Altos de Riomar',
   x:-1928.69,z:-1885.36,a:-2.362182,elevacion:-.437,radio:143,
-  ocultar:[[-1941.8,-1872.1]],dibujar:monza,alcance:'Balcones y remate superior, altura aproximada',
+  ocultar:[[-1941.8,-1872.1]],dibujar:monza,alcance:'Balcones del frente y remate. Costado posterior probable desde Trivento. Altura estimada.',
+  perspectivas:[{vista:'reverso',nombre:'Monza desde Trivento',origen:[-1985.8,-1800.7],ojo:[-1955.293,13.25,-1780.177],
+   rumbo:.093,inclinacion:-.053,campo:31.5}],
   edificio:{x:-1941.8,z:-1872.1,h:31.2,ancho:20.72,encuadre:.518,nombre:'Edificio Monza'},
   fuente:galeria+'edificio-monza'}
 ]

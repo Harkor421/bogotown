@@ -69,7 +69,7 @@ La geometría usa el centro de la piscina (−3713,75, −939,00) y su eje largo
 
 #### Cámaras y prueba aislada
 
-El destino `villa-alameda-100` mantiene la llegada original frente al letrero y añade cuatro perspectivas.
+El destino `villa-alameda-100` mantiene la llegada original frente al letrero y añade seis perspectivas.
 
 | Vista | Encuadre | Primer impacto con el modelo |
 | --- | --- | ---: |
@@ -77,9 +77,24 @@ El destino `villa-alameda-100` mantiene la llegada original frente al letrero y 
 | `terraza` | Hacia el vaso pequeño y la calle 100 | 14,37 m |
 | `calle-100` | Esquina con balcones | 33,12 m |
 | `torre-100` | Vista elevada de ambos costados | 99,12 m |
+| `balcones-48` | Torre oriental desde Sunset | 80,76 m |
+| `patio-48` | Torre occidental desde Sunset | 125,66 m |
 
-Se comprobó en Three.js la sección de instancias y rótulos de `villaFotos.mjs` en sus dos niveles de detalle, con el terreno del juego y un lienzo simulado. El conjunto pasó de 420 y 1170 instancias a 320 y 808 al reutilizar la geometría de cada planta de la torre oriental. Los cuatro ojos quedan fuera del contorno propuesto. Al muestrear los bordes, 400 puntos del vaso quedaron fuera de la torre, y los 2000 puntos sobre los cinco cierres no entraron en las plantas ni en las calzadas. La distancia mínima entre la pared de la torre y la calzada fue de 1,75 m antes de los balcones. Los 612 rayos verticales lanzados sobre los dos vasos alcanzaron primero el plano de agua. Esta prueba no evalúa los reflejos en el navegador ni las colisiones con peatones o vehículos.
+Antes de incorporar las dos vistas desde Sunset se comprobó en Three.js la sección de instancias y rótulos de `villaFotos.mjs` en sus dos niveles de detalle, con el terreno del juego y un lienzo simulado. El conjunto pasó de 420 y 1170 instancias a 320 y 808 al reutilizar la geometría de cada planta de la torre oriental. Los cuatro ojos quedan fuera del contorno propuesto. Al muestrear los bordes, 400 puntos del vaso quedaron fuera de la torre, y los 2000 puntos sobre los cinco cierres no entraron en las plantas ni en las calzadas. La distancia mínima entre la pared de la torre y la calzada fue de 1,75 m antes de los balcones. Los 612 rayos verticales lanzados sobre los dos vasos alcanzaron primero el plano de agua. Esta prueba no evalúa los reflejos en el navegador ni las colisiones con peatones o vehículos.
 
+### Los tres contrafrentes vistos desde Sunset 100
+
+La [octava foto](https://wsrv.nl/?output=webp&q=80&url=cdn2.infocasas.com.uy%2Frepo%2Fimg%2F6a972e2f28b24_infocdn__gr-venta-de-apartamento-pent-hous-1785377005-4262-5572jpeg.jpeg&w=3840&we=) del [anuncio de Imnobi](https://imnobi.com/propiedades/venta/apartamento/barranquilla/apartamento-3-habitaciones-villa-santos-barranquilla-6d8e4118) reúne las tres torres en un solo encuadre. Se tomó como punto de partida la [panorámica de la 48](villaCubiertas48.md), con el ojo desplazado 28 cm para salir del alero. Las tres nuevas vistas mantienen ese origen y cierran el campo vertical a 34°. La imagen se usó como referencia de modelado.
+
+| Planta y recorte | Lectura de la foto de 512 × 384 | Detalle incorporado |
+|---|---|---|
+| [751877389](https://www.openstreetmap.org/way/751877389) · [torre de la calle 100](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-alameda-100&vista=balcones-48) | A la izquierda, entre x ≈ 16 y 134. La fachada corta alterna ladrillo rojizo, una sucesión de viseras, una banda de vanos pequeños y una galería ancha que llega al extremo. | Dos columnas de balcones estrechos con pasamanos, losas claras, jambas y una tercera serie ancha con barandas oscuras. El salón y la piscina conservan el encuadre de la constructora. |
+| [751892514](https://www.openstreetmap.org/way/751892514) · [torre de la carrera 47](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-alameda-100&vista=patio-48) | Entre x ≈ 130 y 222. Las galerías largas doblan por la esquina, el último tramo es más estrecho y dos cuerpos escalonados sobresalen de la cubierta. | Vuelos en la esquina y prolongación de las galerías altas. En el lado opuesto se distinguen una serie estrecha y una banda de vanos pareados. |
+| [674278642](https://www.openstreetmap.org/way/674278642) · [Alameda Towers oriental](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-alameda-towers&vista=marco-48) | Entre x ≈ 244 y 338. Dos filas altas enmarcadas en blanco, escalonamiento en el remate y una línea estrecha de salientes en la cara lateral. | Recercado de dos alturas con retorno sobre el lateral, vanos en sombra, pequeños voladizos a distinta profundidad y caja superior de ladrillo. La segunda torre de Alameda Towers permanece sin cambios. |
+
+La proyección identifica el orden de los edificios y las caras visibles. En la panorámica general, los dos primeros remates aparecen unos 20 a 40 píxeles más abajo que en la fotografía. Se conservaron las alturas de los cuerpos de 50,90, 47,85 y 49,70 m y las huellas previas. La foto por sí sola no resuelve el desnivel de los lotes ni la altura exacta de los casetones. La distribución del zócalo detrás de las casas, las divisiones de las barandas, los tonos y los anchos de los huecos son aproximados.
+
+Se probó la sección de geometría y rótulos de `villaFotos.mjs` con Three.js y terreno del juego. Las tres vistas nuevas se comprueban con la terraza de Sunset y las dos parejas de torres en la misma prueba de oclusión. En ambos niveles de detalle el primer impacto fue a 80,76, 125,66 y 140,22 m respectivamente. Alameda 100-46 pasó a 339 y 771 instancias y Alameda Towers a 456 y 891. Los siete destinos suman 5454 en detalle cercano. El muestreo de vértices frente a las otras plantas y las calzadas de la manzana no detectó invasiones. Las pruebas aisladas no incluyen el tráfico ni el arbolado automático de la partida.
 
 **La Ría, carrera 47 #102-170.** La [foto desde la acera](https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg) muestra escalinata ancha, tres rótulos, jardineras, cubierta blanca con dos pares de apoyos metálicos y balcones entre cuerpos de ladrillo claro. Se reprodujo este frente en ambas torres. La segunda entrada es una inferencia a partir de la repetición de la planta. OSM registra 16 niveles y catastro 17 para la construcción 41122, compartida. Hay unidades hasta la planta 16.
 
