@@ -1,5 +1,5 @@
 // Borde de Castilla Vieja. Documentación y límites en norte/villaCastilla.md.
-// Dos fotos del patio interior desde un alojamiento de la carrera 50.
+// Patio desde la 50 y Baskonia. Paño de la 51 desde los juegos del parque.
 // Siguen sin confirmarse los frentes de la 98B y el acceso al recinto.
 import {vistaCalle98} from './villaCincuenta.js'
 import {cota} from './terreno.js'
@@ -85,6 +85,32 @@ function galerias98(d,b,dy,corto){
  }
 }
 
+// Ala 751607591 hacia la carrera 51. Dos huecos estrechos superpuestos
+// aparecen entre ramas. La continuidad arriba y abajo es estimada.
+function costado51(d,dy){
+ for(let j=0;j<4;j++){
+  const visto=j===1||j===2
+  d.planta('98b-hacia-51-'+j,0,dy+3.12*j,-14.74,Math.PI,1,b=>{
+   b(33.865,1.551,.013,12.592,3.098,.036,0xf4f3ef)
+   for(const [x,w,h,y] of [[31.078,.928,1.372,1.108],[37.82,1.535,1.395,1.674]]){
+    const angosto=x<33
+    const vidrio=visto&&angosto?(j===1?0x4b484b:0x775e61):vidrios[j]
+    b(x,y,.045,w+.193,h+.202,.048,0xd4d5ce)
+    b(x,y,.081,w,h,.036,vidrio)
+    b(x,y+h/2+.076,.144,w+.192,.104,.227,cal)
+    b(x,y-h/2-.064,.139,w+.258,.097,.21,cal)
+    if(!d.detalle)continue
+    for(const k of [-1,1])b(x+k*(w/2+.031),y,.132,.068,h+.061,.158,0xedece7)
+    b(x,y+.348,.113,w,.042,.044,marco)
+    if(angosto){
+     b(x,y+.542,.111,w,.303,.022,0x645a58)
+     b(x,y+.366,.135,w,.043,.051,humo)
+    }else b(x,y,.113,.039,h,.045,marco)
+   }
+  })
+ }
+}
+
 function bloque(d,[centro,p]){
  d.orientar(X,Z,A)
  const corto=p===bloques[0][1]
@@ -121,6 +147,7 @@ function bloque(d,[centro,p]){
   }else cara(l/2,-.227,.026,l+.034,1.376,.061,sombra)
   cara(l/2,H+.135,.012,l+.045,.403,.141,cal)
   cara(l/2,H+.35,.018,l+.083,.061,.193,marco)
+  if(!corto&&k===3){costado51(d,dy);continue}
   if(k===11)continue
   const n=Math.floor(l/2.65)
   if(!n)continue
@@ -339,11 +366,13 @@ function vista(u,v,x,z,elevacion){
 export const villaCastilla=[
  {id:'villa-98b-bloques',n:'Bloques de la calle 98B',dir:'Calle 98B #50-48 · ubicación probable',
   fuente:'https://valortotal.com.co/edificio/barranquilla/calle-98b-50-48',
-  alcance:'Dos alas de cuatro pisos desde Baskonia. Jardín y bajos según fotografías. Fachada exterior estimada.',
+  alcance:'Patio desde Baskonia y huecos del costado de la 51 desde el parque. Frente de la 98B pendiente.',
   perspectivas:[{vista:'jardinera',nombre:'Palmas y pilares',origen:[-3262.285,-1161.894],
    ojo:[-3262.285,1.812,-1161.894],rumbo:-1.0675,inclinacion:0.0843,campo:52,encuadre:0.426},
    vistaCalle98('desde-baskonia','Galerías y calados',-3274.38,-1158.49,10.592,.277),
-   vistaCalle98('ala-norte','Ventanales hacia el patio',-3261.268,-1181.675,10.743,.274)],
+   vistaCalle98('ala-norte','Ventanales hacia el patio',-3261.268,-1181.675,10.743,.274),
+   {vista:'hacia-51',nombre:'Ventanas desde el parque',origen:[-3275.27143,-1227.52561],
+    ojo:[-3274.39162,4.11303,-1245.27851],rumbo:3.0461,inclinacion:-.0349,campo:31,encuadre:.306}],
   ...vista(-45.55,-26.3,-36,-1.8,-.227),radio:164,alturaJuego:12.86,pisosJuego:4,
   ocultar:bloques.map(([centro])=>centro),
   dibujar(d){

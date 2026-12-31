@@ -247,7 +247,9 @@ function sendero(d){
  d.caja(0,.439,0,2.68,.156,.541,0,0xbab196,'lavado')
  for(const t of [-1,1])d.caja(.994*t,.171,0,.186,.471,.491,0,0xbab196,'lavado')
  d.orientar()
- for(const [u,v,h] of [[11.74,-6.43,8.21],[7.36,3.52,9.82],[-8.62,-8.426,8.83],[-9.27,-15.22,7.19],[5.47,-16.35,8.79]]){
+ // En la vista desde la escalera, el tronco de la izquierda queda junto
+ // al borde de la malla y la copa se abre sobre las ventanas de la 51.
+ for(const [u,v,h] of [[11.74,-6.43,8.21],[7.36,3.812,16.56],[-8.62,-8.426,8.83],[-9.27,-15.22,7.19],[5.47,-16.35,8.79]]){
   d.arbol(...puntoJuegos51(u,v),h)
  }
 }

@@ -24,3 +24,7 @@ Se usaron como escala una baranda estimada de 1 m y un columpio de 2,36 m. Se aj
 El gimnasio tiene una cámara de recorrido libre. Se mantienen accesibles los caminos de la base de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright). La plataforma blanda se rebaja unos 19 cm respecto de la muestra original en su centro para hacer compatible la transición de cota con la de la cancha. Se conservaron las cotas del eje y ambos bordes de la carrera 51.
 
 [La prueba](prueba_juegos51B.mjs) comprueba el acceso peatonal, la exclusión de vehículos, las coordenadas proyectadas y la visibilidad de las referencias libres de obstrucción en ambas calidades. Se midieron 2958 muestras de ejes de vías y senderos en un radio de 43 m. Los máximos de pendiente longitudinal sobre un metro fueron 4,82 % en la calzada y 9,56 % en los senderos. Las comprobaciones de visibilidad son de esta instalación aislada, sin tráfico ni elementos de otras capas.
+
+## Contraplano hacia la carrera 51
+
+Se mantuvo la cámara de la escalera y se ajustó la posición de un árbol para despejar los dos huecos superpuestos del fondo. A 3,44 m de altura, el eje de su tronco cae hacia (46, 293), cerca del borde izquierdo de la imagen. El pie cae en torno a (77, 589). Se usa un ejemplar de copa alta para respetar ese espacio en las dos calidades. No se conoce su altura real. La [comparación de los calados](castillaVieja.md) y el [paño de la 51](villaCastilla.md) acotan la referencia. El cierre común no identifica casas individuales.

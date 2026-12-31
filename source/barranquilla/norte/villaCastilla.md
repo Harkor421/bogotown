@@ -60,3 +60,18 @@ La [fotografía del noveno piso de Baskonia](https://cdn2.infocasas.com.uy/repo/
 Se distinguen dos casetones claros con escalón y algunas franjas de sombra en las cubiertas. Colores y tamaños del vidrio, trama de los paños rojos, divisiones del último piso, posición de cada caseta y zonas bajas detrás de la baranda son estimaciones. La perspectiva no permite leer nombres, contar departamentos ni atribuir una administración común.
 
 Con estas modificaciones quedan 480 instancias de detalle intermedio y 1303 de cerca en los dos cuerpos juntos. El rayo central de cada vista entra en su respectiva galería a 123,08 y 124,11 m. Los siete puntos de foto de ambas alas se comprueban en [villaBaskonia98.mjs](villaBaskonia98.mjs).
+
+## Vista del brazo de la 51 desde los juegos
+
+La [foto de la escalera de aros](https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/81/90/ca/parque-de-villa-santos.jpg?h=1200&s=1&w=1200) de [Tripadvisor](https://www.tripadvisor.com.pe/Attraction_Review-g297473-d8587709-Reviews-Parque_de_Villa_Santos-Barranquilla_Atlantico_Department.html) muestra la [tapia de la 51](castillaVieja.md) y dos aberturas oscuras superpuestas en un paño claro. La perspectiva desde [la escalera del parque](../../../dist/barranquilla/index.html?idioma=es&lugar=parque-villa-51b&vista=escalera) ya estaba ajustada sobre diez puntos del mobiliario. Se mantuvo sin cambios. Una segunda [vista centrada en las ventanas](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-98b-bloques&vista=hacia-51) conserva el punto de observación.
+
+La atribución a [751607591](https://www.openstreetmap.org/way/751607591) es probable por posición. Las dos marcas de la foto caen cerca de la misma vertical del paño de 12,61 m que da a la 51. El otro bloque empieza más a la derecha y las casas bajas quedan a la izquierda. Los rayos desde la escalera alcanzan las dos aberturas a 54,63 y 54,74 m en ambas calidades. El ala junto al parque tapa buena parte del espacio entre los dos cuerpos.
+
+| Marca en la foto de 1200 × 721 | Proyección aproximada del modelo |
+| --- | --- |
+| Vano inferior (235, 231) | (237, 226) |
+| Vano superior (235, 181) | (234, 174) |
+
+Se sustituyeron las ventanas repartidas a intervalos iguales en ese paño por una serie estrecha y una segunda serie ancha. Se distinguen dos aberturas de la serie estrecha, con una banda más oscura arriba. La carpintería, la segunda serie y la repetición en los otros dos pisos son aproximaciones. No se atribuye la franja rojiza inferior a un alero determinado. Las ramas ocultan los bordes y parte de los vanos. La foto no identifica la administración, la entrada de la calle 98B ni el anexo 751607553. Se conservan los niveles y alturas previos.
+
+La [prueba de la carrera 51](prueba_castilla51.mjs) incluye las casas, el muro, las dos alas, el jardín, las cubiertas y el área de juegos. Los dos bloques juntos pasan a 452 instancias intermedias y 1211 próximas. Se mantienen los 18 puntos y las cinco vistas de la [prueba de la calle 98](villaBaskonia98.mjs).

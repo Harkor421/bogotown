@@ -177,23 +177,60 @@ function tapia98(d){
  d.orientar()
 }
 
+// Tres tramos de tapia en la 51. El encuentro con la esquina de la 98B
+// queda fuera. El cierre es parcial y no tapa la llegada por la 51.
+const lado51=-Math.atan2(39.1,77.9),u51=4.063
+const punto51=(u,v)=>[-3274.8+Math.cos(lado51)*u+Math.sin(lado51)*v,
+ -1207.3-Math.sin(lado51)*u+Math.cos(lado51)*v]
+const cierre51=[
+ ...punto51(.225,.046),...punto51(.46+3*u51,.046),
+ ...punto51(.46+3*u51,.342),...punto51(.225,.342)
+]
+function tapia51(d){
+ const yeso=0xf2efeb,calado=0xe6e5dd
+ for(let j=0;j<3;j++){
+  d.orientar(...punto51(.342+u51*(j+.5),.196),lado51)
+  d.planta('castilla-51-tapia',0,0,0,0,1,b=>{
+   b(0,.248,0,u51+.02,1.13,.177,yeso)
+   b(0,1.836,0,u51+.02,.452,.177,yeso)
+   b(0,2.059,0,u51+.024,.079,.24,0xe5e1d8)
+   for(const s of pares)b(s*(u51/4+.4275),1.216,0,u51/2-.851,.83,.177,yeso)
+   b(0,.826,0,1.794,.054,.212,calado)
+   b(0,1.604,0,1.794,.051,.209,calado)
+   b(-u51/2,.928,0,.219,2.294,.238,calado)
+   if(!d.detalle)b(0,1.217,0,1.72,.74,.089,0xb6bab3)
+  })
+  if(j===2)d.caja(u51/2,.929,0,.219,2.294,.238,0,calado)
+  if(!d.detalle)continue
+  // Rombo de 24,6 cm. Recortar las dos familias de diagonales en el marco.
+  for(const s of pares)for(let k=-9;k<=9;k++){
+   const m=.123*k,a=Math.max(-.86,m-.379),b=Math.min(.86,m+.379)
+   d.viga(a,1.215+s*(a-m),0,b,1.215+s*(b-m),0,.022,calado)
+  }
+ }
+ d.orientar()
+}
+
 // Punto de llegada estimado de la manzana, sobre la carrera 51.
 // La cartografía no identifica una portería ni incluye ejes interiores.
 export const castillaVieja=[{
  id:'villa-castilla-vieja',n:'Castilla Vieja',dir:'Villa Santos · Vista desde la carrera 51',
  fuente:'https://www.elheraldo.co/local/2012/10/15/continuan-apagones-en-villa-santos-85522/',
- alcance:'Tres cubiertas de la 98 y tapia calada desde Baskonia. Balcones y puertas por referencia del barrio.',
- residenciaPropia:686352095,solidos:[cierre98],alto:2.12,
+ alcance:'Tres cubiertas de la 98 y calados en la 98 y la 51. Balcones y puertas por referencia del barrio.',
+ residenciaPropia:686352095,solidos:[cierre98,cierre51],alto:2.12,
  x:-3224.374847895087,z:-1190.741337733037,a:-2.768168018928385,elevacion:-.112,radio:149,
  perspectivas:[{vista:'extremo',nombre:'Extremo de la hilera',origen:[-3248.185,-1199.303],
    ojo:[-3248.185,9.067,-1199.303],rumbo:2.9351,inclinacion:0.3297,campo:52,encuadre:0.59},
   vistaCalle98('desde-baskonia','Seis paños sobre las tejas',-3217.556,-1144.358,6.717,.305),
   {vista:'tapia-98',nombre:'Tapia y calados de la 98',origen:origenTapia,
    ojo:[origenTapia[0],1.72,origenTapia[1]],rumbo:-lado98,
-   inclinacion:.137,campo:58,encuadre:.849}],
+   inclinacion:.137,campo:58,encuadre:.849},
+  {vista:'celosias-51',nombre:'Calados de la carrera 51',origen:[-3266.787,-1216.458],
+   ojo:[-3266.787,1.668,-1216.458],rumbo:-2.959,inclinacion:.028,campo:47,encuadre:.568}],
  ocultar:casas.map(([,x,z])=>[x,z]),
  dibujar(d){
   for(const p of casas)vivienda(d,p)
   tapia98(d)
+  tapia51(d)
  }
 }]
