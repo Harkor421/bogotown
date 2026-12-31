@@ -592,7 +592,7 @@ async function iniciar(){
    // contiguo al girar el teléfono. El ángulo habitual se restaura al salir.
    const marco=campoToma&&edificio.toma.encuadre
    const campo=campoToma
-    ?max(campoToma+12*acotar(1-cam.aspect,0,1),marco?min(105,360/PI*Math.atan(marco/cam.aspect)):0)
+    ?max(campoToma+(edificio.toma.fotoVertical?0:12*acotar(1-cam.aspect,0,1)),marco?min(105,360/PI*Math.atan(marco/cam.aspect)):0)
     :mostrar?base+cerca*(acotar(360/PI*Math.atan(edificio.encuadre/cam.aspect),base,111)-base):base
    if(campo!==cam.fov&&panelFotos.hidden&&!sitio){cam.fov=campo;cam.updateProjectionMatrix()}
    campoAviso=!!(mostrar||campoToma)
@@ -637,6 +637,7 @@ async function iniciar(){
   const base=postura(p)
   if(!pie&&!avion){pos.y+=base.y;objetivo.y+=base.y+(primera?base.cabeceo*11:0)}
   cam.position.copy(pos);cam.lookAt(objetivo)
+  if(panorama&&edificio?.toma?.alabeo)cam.rotateZ(edificio.toma.alabeo)
   if(!avion&&primera)cam.rotateZ(base.balanceo*.7)
   if(avion)cam.rotateZ(-p.inclinacion*.35)
   if(auto){

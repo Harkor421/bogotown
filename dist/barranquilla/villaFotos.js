@@ -1,3 +1,4 @@
+import {frenteOnix,miradasOnix} from './villaOnix48.js'
 import {entrada100,vistasEntrada100,solidosEntrada100} from './villaEntradaAlameda100.js'
 import {cancha100,vistaCancha100,baseCancha100} from './villaAlamedaCancha.js'
 import {portalTowers,miradasTowers,baseTowers} from './villaAlamedaAcceso.js'
@@ -249,38 +250,14 @@ function fondoOnix(d,c){
 }
 
 function onix(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-3831.85,-1036.1,0)
- cuerpo(.52,-1.13,15.58,20.18,32,marfil)
- laterales(.52,-1.13,15.58,20.18,9,3,5,false)
- fondoOnix(d,c)
- // La caja blanca del último dúplex abraza la ranura vertical.
- for(const u of [-4.45,5.72])c(u,18.44,-.58,5.16,26.85,1.16,gres)
- c(-6.85,18.35,-10,2.84,27.24,1.62,0x954a36)
- c(-7.51,18.35,-11.13,.36,27.24,.69,oscuro)
- c(-.21,31.14,.025,11.51,2.12,.61,marfil)
- for(const s of [-1,1])c(-.21+s*5.12,28.34,.03,1.28,5.1,.58,marfil)
+ const kit=obra(d,-3831.85,-1036.1,0)
+ kit.cuerpo(.52,-1.692,15.58,19.618,32,marfil)
  for(let i=0;i<9;i++){
-  const y=5+i*3
-  if(i<8)vidrio(5.96,y+1.58,.025,2.95,1.4,i%3?cristal:sombra,2)
-  vidrio(.72,y+1.32,-1.065,4.4,2.43,cristal,3)
-  balcon(.67,y,-1.09,4.8,marfil,0x435e66)
-  vidrio(-6.24,y+1.96,.038,1.59,1.54,sombra,2)
-  c(-7.03,y+1.96,-.9,.13,1.54,1.91,sombra)
-  c(-7.68,y,-5.65,1.99,.28,7.83,marfil)
-  if(d.detalle){
-   c(-7.33,y+1.37,-5.29,.18,2.38,4.64,cristal)
-   for(const j of [.37,.65,.91,1.17])c(-8.62,y+j,-5.65,.045,.043,7.8,grafito)
-   for(const j of [-9.46,-5.67,-1.84])c(-8.62,y+.64,j,.056,1.09,.06,grafito)
-  }
+  kit.c(8.324,6.62+i*3,-6.77,.104,1.463,2.413,cristal)
+  kit.c(8.324,6.62+i*3,-15.56,.113,1.547,2.956,sombra)
  }
- c(-4.57,3,-.51,5.14,3.65,.95,0x524944)
- nombre(-4.57,3,.016,4.1,'ONIX 48','#d9ceba')
- vidrio(1,3,-1,5.5,3.55,oscuro,3)
- c(1,1,-.53,5.55,1.3,1.36,piedra)
- escalinata(1,.16,5,1.65,10,.32,piedra)
- for(const u of [-1.34,3.34])d.viga(u,2.66,.16,u,1,3.42,.041,acero)
- for(const u of [-4.42,5.92])jardin(u,.72,4.69,1.43)
- arbol(-5.39,2,3.8,'palma')
+ fondoOnix(d,kit.c)
+ frenteOnix(d,kit)
 }
 // Dos proyectos vecinos del mismo promotor. El primero remata con grandes
 // marcos alrededor de los dúplex y la segunda pareja tiene pérgolas abiertas.
@@ -1366,7 +1343,7 @@ export const villaFotos=[
   'https://staticw.s3.amazonaws.com/inmuebles/gr129054420190321105724.jpg',
   [-3846,-1023,-.35],[[-3831.9,-1046.8]],onix),
   alcance:'Esquina de la 48 y parte superior de la trasera desde Villa Valentina. Plantas bajas traseras estimadas.',
-  perspectivas:[{vista:'fondo',nombre:'Desde el portón de Villa Valentina',origen:[-3840.5,-1082.7],
+  perspectivas:[...miradasOnix,{vista:'fondo',nombre:'Desde el portón de Villa Valentina',origen:[-3840.5,-1082.7],
    ojo:[-3843.95,2.308,-1096.493],rumbo:2.85,inclinacion:-.456,campo:41,encuadre:.575}]},
  {...sitio('luxor','Luxor','Calle 106 #49E-59 · Villa Santos',
   'https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg',
