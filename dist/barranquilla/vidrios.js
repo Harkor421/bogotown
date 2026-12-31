@@ -877,3 +877,40 @@ export function acabadoArcilla(material){
  }
  return material
 }
+
+// Luz reflejada por el pavimento satinado de una entrada. La posición
+// de la fuente se mide desde el centro del paño, en metros. Se refleja
+// la ventana lateral del vestíbulo. No requiere otra cámara ni textura.
+export function brilloPavimento(s){
+ s.uniforms.solAdoquin=dia
+ const vary='varying vec3 rayoB; varying float caraB;\n'
+ s.vertexShader=vary+s.vertexShader.replace('#include <project_vertex>',`
+  #include <project_vertex>
+  mat4 mB=modelMatrix*instanceMatrix;
+  vec3 vB=cameraPosition-(mB*vec4(transformed,1.)).xyz;
+  rayoB=vec3(dot(vB,normalize(mB[0].xyz)),dot(vB,normalize(mB[1].xyz)),dot(vB,normalize(mB[2].xyz)));
+  caraB=normal.y;
+ `)
+ s.fragmentShader=vary+'uniform float solAdoquin;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+  if(caraB>.9){
+   vec3 ojoB=normalize(rayoB);
+   float detalleB=1.-smoothstep(.017,.104,pixelB);
+   vec2 pulsoB=vec2(indiceB,calB)-.5;
+   vec2 rugosidadB=detalleB*(.036*pulsoB+.037*perfilB*sign(recorteB)+.007*granoB);
+   vec3 norB=normalize(vec3(rugosidadB.x,1.,rugosidadB.y));
+   vec3 reboteB=reflect(-ojoB,norB);
+   float fresnelB=pow(clamp(1.-dot(norB,ojoB),0.,1.),4.);
+   // Intersección de la dirección reflejada y el plano del umbral.
+   float pasoB=(-6.46-patioUV.y)/min(-.04,reboteB.z);
+   vec2 deltaB=vec2(patioUV.x,0.)+pasoB*reboteB.xy-vec2(-5.98,3.18);
+   vec2 difB=max(abs(deltaB)-vec2(2.83,2.52),vec2(0.));
+   float luzB=exp(-.42*dot(difB,difB))*(1.-smoothstep(-.29,-.08,reboteB.z));
+   float nocheB=1.-smoothstep(.04,.66,solAdoquin);
+   float satinadoB=(1.-juntaB*.94)*(.65+.24*indiceB+.15*granoB);
+   vec3 reflejoB=mix(vec3(.038,.057,.075),vec3(.21,.314,.45),solAdoquin);
+   reflejoB+=luzB*mix(vec3(.152,.153,.139),vec3(.68,.784,.738),nocheB);
+   outgoingLight=outgoingLight*(1.-.12*satinadoB)+satinadoB*(.041+.41*fresnelB)*reflejoB;
+  }
+  #include <opaque_fragment>
+ `)
+}

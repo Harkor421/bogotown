@@ -1,6 +1,6 @@
 import {medirAleros,medirJambas} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
-import {acabadoArcilla,acabadoGranito,acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
+import {brilloPavimento,acabadoArcilla,acabadoGranito,acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
 import * as T from '../three.module.min.js'
 import {cota,cabeceoVial,peralte} from './terreno.js'
 import {crearVehiculo} from './vehiculos.js'
@@ -171,9 +171,9 @@ teja.onBeforeCompile=s=>{
 }
 // El aparejo y el desgaste se mantienen a escala real al variar el ancho
 // del acceso. Se atenúan las juntas que ocupan menos de un píxel.
-function materialPatio(cuadros){
+function materialPatio(cuadros,trenzado=false){
  const piso=new T.MeshLambertMaterial({flatShading:true})
- piso.customProgramCacheKey=()=>cuadros?'baldosa-patio-v2':'adoquin-v2'
+ piso.customProgramCacheKey=()=>trenzado?'adoquin-trenzado-1':cuadros?'baldosa-patio-v2':'adoquin-v2'
  piso.onBeforeCompile=s=>{
   const vars='varying vec2 patioUV; varying vec2 limitePatio;\n'
   s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
@@ -192,8 +192,14 @@ function materialPatio(cuadros){
    vec2 uvB=(patioUV+limitePatio)/tamB;
    vec2 huellaB=max(fwidth(patioUV),vec2(.0003));
    float pixelB=max(huellaB.x,huellaB.y);
-   ${cuadros?'':'uvB.x+=mod(floor(uvB.y),2.)*.5;'}
+   ${trenzado?`
+   vec2 cajaB=floor((patioUV+limitePatio)/.288);
+   bool giroB=mod(cajaB.x+cajaB.y,2.)>.5;
+   if(giroB)tamB=tamB.yx;
+   uvB=(patioUV+limitePatio)/tamB;
+   `:cuadros?'':'uvB.x+=mod(floor(uvB.y),2.)*.5;'}
    vec2 celdaB=floor(uvB);
+   ${trenzado?'celdaB+=cajaB*vec2(3.,5.);':''}
    vec2 recorteB=fract(uvB)-.5;
    vec2 separacionB=(.5-abs(recorteB))*tamB;
    vec2 juntasB=1.-smoothstep(vec2(.001),vec2(.004)+huellaB*.54,separacionB);
@@ -215,10 +221,11 @@ function materialPatio(cuadros){
    float bordeB=1.-.116*exp(-min(margenB.x,margenB.y)*11.);
    diffuseColor.rgb*=mix(vec3(.973),colorB*bordeB,visibleB);
   `)
+  if(trenzado)brilloPavimento(s)
  }
  return piso
 }
-const baldosa=materialPatio(false),cuadrosPatio=materialPatio(true)
+const baldosa=materialPatio(false),cuadrosPatio=materialPatio(true),trenzado=materialPatio(false,true)
 // Balcón de El Encanto. La silueta, la losa y los balaustres comparten
 // una sola geometría por distancia. El origen coincide con el vano del piso.
 function balconClasico(detalle){
@@ -470,7 +477,7 @@ function almohadon(){
 }
 const liso=new T.MeshPhongMaterial({shininess:28,specular:0x302c28})
 const tejido=new T.MeshLambertMaterial({vertexColors:true})
-formas.push(new T.SphereGeometry(1,12,8),almohadon())
+formas.push(new T.SphereGeometry(1,12,8),almohadon(),formas[0])
 
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
@@ -667,7 +674,7 @@ export function tallerUrbano(i,j,detalle){
   const rx=altura==null?Math.atan((p(0,-l*.46)-p(0,l*.46))/(.92*l)):0
   const rz=altura==null?Math.atan((p(w*.46,0)-p(-w*.46,0))/(.92*w)):0
   q.setFromEuler(new T.Euler(rx,A,rz,'YXZ'))
-  listas[cuadros?25:7].push(mat.compose(u.set(m,y-.087,n),q,v.set(w,.174,l)).clone(),c)
+  listas[cuadros==='trenzado'?28:cuadros?25:7].push(mat.compose(u.set(m,y-.087,n),q,v.set(w,.174,l)).clone(),c)
  }
  function estacionado(x,z,a,tono,altura,compacto=false,escala=1){
   const m=X+C*x+S*z,n=Z-S*x+C*z
@@ -765,13 +772,13 @@ export function tallerUrbano(i,j,detalle){
     geo.setAttribute('alerosQV',new T.InstancedBufferAttribute(vuelos,4,true))
     geo.setAttribute('jambasQV',new T.InstancedBufferAttribute(medirJambas(a),4,true))
    }
-   const o=new T.InstancedMesh(geo,granular?gravilla:vuelos?bajoAlero:k===26?liso:k===27?tejido:k===23?piedraTorneada:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:(k===17||k===24)?follaje:k===7?baldosa:k===25?cuadrosPatio:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
+   const o=new T.InstancedMesh(geo,granular?gravilla:vuelos?bajoAlero:k===28?trenzado:k===26?liso:k===27?tejido:k===23?piedraTorneada:k===21?vidrioClaro:k===20?iluminado:k===19?marquesina:(k===17||k===24)?follaje:k===7?baldosa:k===25?cuadrosPatio:(k===5||k===22)&&detalle?teja:(k===0||k===6)&&detalle?superficies:k===1&&detalle?seto:material,a.length/2)
    // El entorno libera las instancias al salir de la celda. Solo se
    // desecha la copia privada que lleva este atributo de sombra.
    if(vuelos)o.addEventListener('dispose',()=>geo.dispose())
    o.userData.compartida=!vuelos;o.receiveShadow=true;o.castShadow=detalle&&k!==21
    for(let j=0;j<a.length;j+=2){o.setMatrixAt(j/2,a[j]);o.setColorAt(j/2,color.set(a[j+1]))}
-   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===26?'Piezas lisas':k===27?'Cojines':k===25?'Baldosas de patio':k===24?'Flores de trinitaria':k===23?'Balaustres de piedra':k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
+   o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===28?'Adoquín trenzado':k===26?'Piezas lisas':k===27?'Cojines':k===25?'Baldosas de patio':k===24?'Flores de trinitaria':k===23?'Balaustres de piedra':k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
   rotulos(filas,grupo);frentes(panos,grupo)

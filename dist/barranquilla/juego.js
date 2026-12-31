@@ -231,15 +231,19 @@ async function iniciar(){
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(ajustarVista).observe(panelFotos)
  const regla=ritmo(tamano,null)
  tamano();addEventListener('resize',tamano)
+ // Las fotos nocturnas pueden proponer su propia luz durante la visita.
+ // El reloj del perfil sigue avanzando y vuelve al salir de la toma.
+ let horaToma=null
+ const horaVisible=()=>horaToma??perfil.hora
  function luz(){
-  const h=perfil.hora
+  const h=horaVisible()
   $('#reloj').textContent=$('#horaValor').textContent=reloj(h);$('#hora').value=h
   mundo.hora(h)
  }
  luz()
  $('#ritmo').value=perfil.ritmo
  $('#ritmo').onchange=e=>{perfil.ritmo=+e.target.value;salvar()}
- $('#hora').oninput=e=>{perfil.hora=+e.target.value;luz();ubicar(0);mundo.actualizar(p,cam,0);dibujar(escena,cam,calidad);salvar()}
+ $('#hora').oninput=e=>{horaToma=null;perfil.hora=+e.target.value;luz();ubicar(0);mundo.actualizar(p,cam,0);dibujar(escena,cam,calidad);salvar()}
  $('#calidad').onchange=e=>{perfil.calidad=calidad=+e.target.value;mundo.calidad(calidad);mundo.actualizar(p,cam,0,true);tamano();dibujar(escena,cam,calidad);salvar()}
  function enfocar(){
   orbita=0;libre=0;elevacion=.05;panorama=false;camara=0;edificio=null
@@ -303,6 +307,7 @@ async function iniciar(){
   if(toma&&q.aPie&&!q.recorrer){
    edificio={...q.edificio,x:toma.origen[0],z:toma.origen[1],acceso:{x:p.x,z:p.z},toma}
    panorama=true;orbita=0;elevacion=toma.inclinacion
+   horaToma=toma.hora??null;luz()
   }
   if(q.recorrer){
    const h=lugares.find(t=>t[0]===q.id)
@@ -457,7 +462,7 @@ async function iniciar(){
   if(modo==='foto'){
    // La cámara o el lugar pueden haber cambiado sin que haya pasado otro cuadro.
    ubicar(0);dibujar(escena,cam,calidad)
-   const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(perfil.hora),visitas.find(v=>v.id===dentro()))
+   const {foto,nombre,nueva,id}=coleccion.tomar(p,vista,reloj(horaVisible()),visitas.find(v=>v.id===dentro()))
    detalle.append(foto);texto(nombre+(nueva?' · + '+fmt(2500):'')+' · '+perfil.fotos.length+' / '+coleccion.total)
    const a=document.createElement('a');a.download='Quilla-Vice-'+id+'.jpg';a.className='primario'
    a.textContent=tr('Guardar foto');detalle.append(a)
@@ -573,6 +578,7 @@ async function iniciar(){
    if(panorama){panorama=false;orbita=0;elevacion=-.08}
    edificio=null
   }
+  if(horaToma!=null&&(!panorama||!edificio?.toma)){horaToma=null;luz()}
   if(panorama&&!edificio?.toma&&!tactil.mirando)orbita+=dt*.08
   const a=p.a+orbita,primera=!!p.recinto||camara===2&&!panorama
   // En vertical, mantener en pantalla los extremos del aviso al llegar a
@@ -675,7 +681,7 @@ async function iniciar(){
    }
    if(!eventos.sinTrafico)trafico.actualizar(dt,p)
    ubicar(dt);mundo.actualizar(p,cam,dt)
-   rio.userData.actualizar?.(tiempo,perfil.hora>18||perfil.hora<6?1:0)
+   rio.userData.actualizar?.(tiempo,horaVisible()>18||horaVisible()<6?1:0)
    sala.actualizar(dt);atlas.actualizar(dt,sitio);callejero.actualizar()
    if((ciclo+=dt)>.07){
     ciclo=0;actualizarDestino();actualizarVisita()

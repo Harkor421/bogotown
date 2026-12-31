@@ -1,3 +1,4 @@
+import {entrada100,vistasEntrada100,solidosEntrada100} from './villaEntradaAlameda100.js'
 import {cancha100,vistaCancha100,baseCancha100} from './villaAlamedaCancha.js'
 import {portalTowers,miradasTowers,baseTowers} from './villaAlamedaAcceso.js'
 // Villa Santos. +Z apunta a la acera y el origen está en el borde de cada
@@ -885,9 +886,9 @@ const vistas100=[
 ]
 
 function alameda(d){
- const {c,nombre,vidrio,balcon,cuerpo,escalinata,jardin}=obra(d,-3745.43,-948.28,-.49)
- const fondo=16.1,H=altura100,p=15
- cuerpo(0,-1.4,22.73,fondo-1.4,H,gres)
+ const {c,vidrio,balcon}=obra(d,-3745.43,-948.28,-.49)
+ const H=altura100,p=15
+ entrada100(d,c,H)
  const z=-2.45
  c(-5.92,H/2,-1.43,3.57,H,1.65,caliza)
  for(let i=0;i<p;i++){
@@ -913,16 +914,7 @@ function alameda(d){
    c(m,H+.69,-7.5,2.27,.08,2.24,agua)
   }
  }
- // Dintel corrido y dos pilares de ladrillo. El tramo derecho aloja el rótulo.
- vidrio(1,3.07,-1.31,16.61,3.38,0x345056,7)
- c(1,4.82,-.07,17.61,.55,3.73,0x85715f)
- for(const u of [-2.4,3.79])c(u,2.13,-1.13,.69,5.03,.8,gres)
- escalinata(.69,-1.1,5.38,1.64,10,.34,0x988f81)
- for(const u of [-1.8,.71,3.15])d.viga(u,2.64,-1,u,1.01,2.32,.037,acero)
- for(const u of [-5.28,6.7])jardin(u,.47,6.15,1.14)
- c(9.36,1.21,.41,4.62,3.52,1.31,gres)
- nombre(9.36,2.1,1.09,4.38,'ALAMEDA 100-46')
- if(d.detalle)for(let i=0;i<26;i++)c(7.12+i*.178,3.66,.69,.083,1.54,.18,marfil)
+
  torrePiscina100(d)
  borde100(d)
 }
@@ -1360,8 +1352,8 @@ export const villaFotos=[
  {...sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),
-  solidos:[...cierres100,baseCancha100],alto:4.57,
-  perspectivas:[...vistas100,vistaCancha100],alcance:'Piscina y salón de la 100. Ubicación probable del minifútbol detrás de la torre oriental. Balcones de las dos torres desde Sunset. Planta baja interior estimada.'},
+  solidos:[...cierres100,baseCancha100,...solidosEntrada100],alto:4.57,
+  perspectivas:[...vistas100,vistaCancha100,...vistasEntrada100],alcance:'Piscina y salón de la 100. Ubicación probable del minifútbol detrás de la torre oriental. Escalinata, ventanilla y sala desde dos fotos de la 47. Pasillo interior y medidas estimados.'},
  {...sitio('la-ria','La Ría','Carrera 47 #102-170',
   'https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg',
   [-4093,-1112,-.291],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141,[-4075,-1139]),

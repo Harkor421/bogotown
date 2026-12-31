@@ -6,11 +6,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
 | Riomar | 358 | 269 | 89 | 32 |
-| Altos De Riomar | 612 | 324 | 288 | 120 |
+| Altos De Riomar | 612 | 328 | 284 | 116 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1626 | 377 | 152 |
+| Total | 2003 | 1630 | 373 | 148 |
 
-76 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+75 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -20,15 +20,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 57 | 151 | 201 | 7 | 14 | 34 | 0 | 365 |
 | Riomar | 22 | 13 | 97 | 1 | 1 | 14 | 5 | 116 |
-| Altos De Riomar | 29 | 31 | 82 | 11 | 0 | 38 | 0 | 133 |
+| Altos De Riomar | 29 | 31 | 84 | 11 | 0 | 38 | 0 | 135 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 114 | 377 | 391 | 19 | 15 | 86 | 5 | 619 |
+| Total | 114 | 377 | 393 | 19 | 15 | 86 | 5 | 621 |
 
-901 huellas tienen alguna referencia visual del sitio o del conjunto, con 849 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 725 huellas con modelo.
+903 huellas tienen alguna referencia visual del sitio o del conjunto, con 855 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 727 huellas con modelo.
 
 [Revisar 1889 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1586 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1590 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -71,6 +71,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | ipanema | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | olimpica-villa-santos | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plaza-del-parque | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-52-92-34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-52b-calado | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-52b-estrecha | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-52b-teja | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -185,6 +186,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-92-larga | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-56-42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-56-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-94-escalonada | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-tanaya | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-tramo-56-53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-aberdeen | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -492,6 +494,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-portarossa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-project-house | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-puerta-sol | 0 | 3 | 8 | 0 | 0 | 0 | 0 | 0 |
+| riomar-puerto-vallarta | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-quiebres-85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-recodo-173 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-regines | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -516,6 +519,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-soho-53 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-sol-64b | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| riomar-spartivento | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tarragona | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-teja-64b | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-tejado-200 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

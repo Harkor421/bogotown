@@ -87,3 +87,11 @@ En la toma de 1000 × 563 el muro exterior del lado de la calle empieza cerca de
 El acabado se genera con grano, zonas barridas y dos franjas de desgaste. La foto no establece la composición del pavimento, las dimensiones reglamentarias, el estado actual de las líneas ni que la cancha siga en uso. La cara que mira a la cámara está parcialmente tapada por las copas de los árboles. Los huecos de esa cara, el reparto de la reja y la altura de 8,20 m hasta los postes son estimados. Se conserva la clasificación de detalle parcial.
 
 Abrir la [vista desde Duville](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-casa-59-84&vista=cancha) o el [detalle de la cubierta](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-casa-59-84&vista=cubierta). Las dos se dibujan con la cámara de perspectiva del juego. El ajuste cilíndrico corresponde al contraste de la foto.
+
+## Calle 90 por la noche
+
+[Visitar la entrada de Forest 59](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-forest-59&vista=porteria) · [Fotografía del edificio](https://lh5.googleusercontent.com/p/AF1QipPCiiu0aUXVOENRuO4-_gpVeFPeUcnHIh9x2ql3=w640-k-no) · [Prueba de cámara](prueba_forest59.mjs)
+
+La foto vertical de 562 × 1000 px, ya registrada para esta huella, permite situar el límite izquierdo del letrero, las dos celosías altas, el ventanal inferior, la banda de ladrillo, la reja frontal de la jardinera y parte de los balcones. Se ajustaron la proyección de la franja de ladrillo, la longitud de la jardinera y la distribución de las luminarias. Se conserva la posición de la calle del mapa. El ancho y el aparejo del adoquín, la intensidad de la luz, el brillo del pavimento y la vegetación son interpretaciones de la toma.
+
+Se compararon 19 marcas en la proyección vertical. El error cuadrático medio fue 5,74 px y la mayor desviación corresponde a la rejilla baja, unos 16 px. Una hoja tapa parcialmente una esquina en el nivel cercano. El resultado cuantifica la coincidencia con esa foto y depende de la posición estimada de la cámara. Se cuentan 862 instancias en el nivel intermedio y 3.371 cerca, en las cuatro celdas del ensayo. El ángulo vertical de referencia es 53,86 grados. El juego deja un margen al girar el teléfono. Se usa luz de las 20:15 durante la vista. El control de hora tiene prioridad y al salir se recupera la hora de la partida.
