@@ -110,6 +110,10 @@ for(const [id,alto,pisos,nivel] of [[682888723,61.31,18,'frente'],[674921339,61.
  const q=selectBali.find(t=>t.id.endsWith('_'+id))
  assert.deepEqual([q.alto,q.pisos,evidencia(q).nivel],[alto,pisos,nivel])
 }
+const river=casas.filter(q=>q.modelo.startsWith('buena-river-'))
+assert.deepEqual(river.map(q=>evidencia(q).nivel).sort(),['detalle','planta','planta','planta','proyecto','proyecto'])
+assert.ok(river.filter(q=>q.modelo.includes('palms')).every(q=>q.alto===28.04&&q.pisos===9))
+assert.equal(red.residencias.get('residencia-1155645879').n,'River Palms')
 const claves=new Set()
 for(const q of casas){
  const indicio=indicios.get(q.id)

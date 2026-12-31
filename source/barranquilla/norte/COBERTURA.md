@@ -8,8 +8,8 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Riomar | 358 | 358 | 0 | 0 |
 | Altos De Riomar | 612 | 612 | 0 | 0 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Palmas Del Rio | 36 | 16 | 20 | 0 |
-| Total | 2039 | 2019 | 20 | 0 |
+| Palmas Del Rio | 36 | 22 | 14 | 0 |
+| Total | 2039 | 2025 | 14 | 0 |
 
 El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 116 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
 
@@ -25,14 +25,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
 | Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 6 | 178 | 15 | 0 | 0 | 0 | 0 | 5 |
-| Palmas Del Rio | 1 | 8 | 5 | 0 | 0 | 0 | 0 | 2 |
-| Total | 117 | 388 | 405 | 20 | 15 | 85 | 5 | 984 |
+| Palmas Del Rio | 1 | 8 | 6 | 0 | 0 | 0 | 2 | 5 |
+| Total | 117 | 388 | 406 | 20 | 15 | 85 | 7 | 987 |
 
-930 huellas tienen alguna referencia visual del sitio o del conjunto, con 911 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1089 huellas con modelo.
+931 huellas tienen alguna referencia visual del sitio o del conjunto, con 915 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1094 huellas con modelo.
 
 [Revisar 1922 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1970 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1976 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -68,6 +68,11 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-portobelo | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-raquetas | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-reserva | 0 | 49 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-river-oriental | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| buena-river-palms-1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| buena-river-palms-2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| buena-river-sur | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| buena-river-transversal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | buena-santillana | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-santillana-entrada | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-santillana-piscina | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |

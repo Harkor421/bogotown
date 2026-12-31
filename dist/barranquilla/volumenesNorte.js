@@ -2,6 +2,8 @@
 // de sus anclajes. Se miden en el modelo de calle, no son datos de catastro.
 // El cambio de celda conserva la misma altura y la silueta de cada plaza.
 export const volumenesNorte={
+ 'buena-river-palms-1':[[28.04,0xd3bc96,9]],
+ 'buena-river-palms-2':[[28.04,0xd3bc96,9],[28.04,0xd3bc96,9]],
  'riomar-cl91-lote-675012496':[[12.48,0xf0e5d3,4]],
  'riomar-quiebre-40930':[[12.48,0xe1cdb5,4]],
  'riomar-quiebre-40931':[[12.48,0xdec9b0,4]],
