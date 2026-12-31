@@ -45,7 +45,7 @@ export const volumenesNorte={
  'riomar-ala-84':[[12.183,0xdacbb5,4]],
  'riomar-escalones-58':[[12.183,0xe3dfd8,4]],
  'riomar-ocre-59b':[[12.183,0xb88b62,4]],
- 'riomar-regines':[[12.48,0xe1d3ba,4]],
+ 'riomar-regines':[[12.48,0x953b3b,4]],
  'villa-la-rebeca':[[12.48,0xa15e4c,4]],
  'villa-fondo-rebeca':[[12.48,0xe6e0ce,4]],
  'villa-101c-arena':[[12.48,0xdcc8aa,4]],

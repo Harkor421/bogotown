@@ -73,8 +73,124 @@ function obra(d,x,z,a){
  }
  return {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}
 }
+// Revestimiento de la planta baja de Luxor. Las lajas no repiten un
+// mosaico de imagen. Cada hilada alterna longitud, canto, matiz y relieve.
+function lajasLuxor(T){
+ const xyz=[],rgb=[],indices=[]
+ let semilla=352
+ const azar=()=>{semilla=(Math.imul(1664525,semilla)+1013904223)|0;return (semilla>>>0)/4294967296}
+ const tintes=[0xc3b09d,0xb7a291,0xe1c9b6,0xdbc6b5,0xa8998d,0xc5b6a9,0xcdb5a4]
+ function paño(izq,der,pie,alto,z){
+  for(let y=pie;y<alto-.016;){
+   const h=Math.min(alto-y,.052+azar()*.071)
+   for(let u=izq;u<der-.014;){
+    const w=Math.min(der-u,.116+azar()*.372)
+    const s=z+.014+azar()*.035,d=s+.011*(azar()-.5)
+    const i=xyz.length/3,x=u+.005,a=u+w-.004,b=y+.004,k=y+h-.003
+    const tono=new T.Color(tintes[Math.floor(azar()*tintes.length)])
+    xyz.push(x,b,s,a,b,d,a,k,d,x,k,s,x,b,z,a,b,z,a,k,z,x,k,z)
+    for(const t of [1,.87,.96,1.047,.52,.52,.64,.64])rgb.push(tono.r*t,tono.g*t,tono.b*t)
+    for(const j of [0,1,2,0,2,3,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0,0,4,5,0,5,1])indices.push(i+j)
+    u+=w
+   }
+   y+=h
+  }
+ }
+ paño(3.858,7.945,1.454,3.94,-1.022)
+ paño(6.007,6.833,5.479,8.18,.199)
+ paño(-8.78,-4.824,4.73,8.178,.14)
+ paño(2.575,7.95,.07,.524,.174)
+ const geometria=new T.BufferGeometry()
+ geometria.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ geometria.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ geometria.setIndex(indices);geometria.computeVertexNormals()
+ return {geometria,coloresPropios:true}
+}
+
+function placaLuxor(g){
+ const metal=g.createLinearGradient(0,0,1024,128)
+ metal.addColorStop(0,'#817b75');metal.addColorStop(.27,'#dcd9d3')
+ metal.addColorStop(.68,'#aaa7a1');metal.addColorStop(1,'#e8ded6')
+ g.fillStyle=metal;g.fillRect(0,0,1024,128)
+ g.save();g.scale(1024/75,128/105);g.fillStyle='#312c29'
+ g.textAlign='left';g.textBaseline='middle'
+ g.font='bold 5.6px sans-serif';g.fillText('E D I F I C I O',12,9)
+ g.font='600 9.2px sans-serif'
+ for(let i=0;i<5;i++)g.fillText('LUXOR'[i],57,21+14*i)
+ g.font='5.4px sans-serif';g.fillText('CALLE 106   No. 49E - 59',6,96,65)
+ for(const dx of [8,19,30])for(let i=0;i<6;i++)for(let j=0;j<4;j++){
+  if(dx===19&&i<2||dx===30&&i<1)continue
+  g.fillRect(dx+2.25*j,65+i*2.81,1.02,1.52)
+ }
+ g.restore()
+}
+
+function frenteLuxor(d,c,nombre,arbol){
+ const cal=0xeddfcc,marron=0x937965
+ c(0,1.598,-1.241,20.32,5.103,.346,cal)
+ c(0,4.571,-.424,20.459,1.014,1.471,marfil)
+ c(6.115,4.85,.209,7.458,1.572,.21,0xddd7ce)
+ c(-2.57,4.603,.195,9.911,.971,.217,marfil)
+ for(const [x,w,t] of [[-6.78,3.06,0x2d6154],[-2.715,4.09,0x214538],[1.19,2.78,0x17543e]]){
+  c(x,2.701,-1.05,w+.086,2.53,.08,oscuro)
+  d.cristalClaro(x,2.71,-1.024,w,2.42,.048,t)
+  c(x,1.437,-.975,w+.109,.126,.214,marfil)
+  if(d.detalle)d.perfiles(x,2.705,-.992,w-.048,2.383,.022,x===-2.715?3:2,false,grafito)
+ }
+ // La banda de piedra no tapa la placa metálica de la izquierda.
+ c(5.901,2.698,-1.056,4.087,2.495,.067,marron)
+ c(3.26,2.716,-1.021,.795,1.092,.081,0x786f65)
+ d.panel(3.26,2.716,-.974,0,.75,1.046,'Luxor · placa',placaLuxor)
+ nombre(5.93,2.728,-.935,2.346,'LUXOR','#ebe9e5')
+ nombre(5.624,3.17,-.935,1.371,'EDIFICIO','#ebe9e5')
+ // Nueve escalones suben de la acera al umbral. La franja de terreno
+ // entre edificio y calzada mide apenas 3 m en el mapa del juego.
+ for(let i=0;i<(d.detalle?9:3);i++){
+  const n=d.detalle?i:i*3+1
+  const h=1.438-.1575*n,l=d.detalle?.308:.924
+  c(-2.83,h*.5-.187,-1.01+(i+.5)*l,4,h+.374,l,0xede3d8)
+  if(d.detalle)c(-2.83,h-.031,-1.01+(i+1)*l,4.018,.057,.065,0xfff8ee)
+ }
+ for(const x of [-6.69,1.21]){
+  c(x,.445,-.815,3.56,1.368,.345,0xac9986)
+  c(x,1.168,-.792,3.599,.087,.434,marfil)
+  c(x,.98,.001,3.56,.122,1.371,caliza)
+  c(x,-.061,.277,3.55,.469,1.834,0x6d8741)
+ }
+ c(5.262,.024,-.332,5.405,.982,1.021,marron)
+ c(5.262,.498,-.311,5.424,.061,1.056,caliza)
+ c(6.139,-.036,1.188,7.139,.393,1.994,0x7f8286)
+ c(-.33,.053,2.407,19.629,.251,.79,0xc1b9a7)
+ for(const x of [2.986,4.181,6.234,7.429]){
+  c(x,.224,.592,.717,.103,.171,0xe3aa18)
+  if(d.detalle)for(let i of [-1,1])c(x+.155*i,.226,.592,.111,.108,.177,0x202120)
+ }
+ for(let i=0;i<3;i++){
+  const u=-9.8+.534*i
+  c(u,.71-i*.12,1.308-i*.702,.56,2.278-i*.223,.96,0x69584c)
+  c(u,1.864-i*.23,1.308-i*.702,.61,.092,1.023,marfil)
+ }
+ arbol(3.576,2.211,10.89,'palma')
+ arbol(-8.612,2.249,7.5,'copa')
+ if(!d.detalle)return
+ d.superficie(0,0,0,'Luxor · lajas del acceso',lajasLuxor)
+ c(6.011,.993,-.364,4.109,.073,.626,caliza)
+ for(let i=0;i<12;i++){
+  const x=3.017+.381*i
+  d.esfera(x,.889,-.365,.327,.408+cos(4*i)*.071,.358,i%2?0x517331:0x32572e)
+  for(let j=0;j<2;j++)d.esfera(x-.121+.173*j,.964+.193*cos(i+j),-.026,.081,.062,.08,i%3?0xd55332:0xe7834d)
+ }
+ for(const x of [-7.657,-6.736,1.604,3.615]){
+  d.esfera(x,.456,1.744,.591,.424,.581,0x526d36)
+  d.esfera(x+.125,.778,1.724,.12,.067,.152,0xd54a27)
+ }
+ c(8.882,2.88,-1.02,1.378,1.09,.115,grafito)
+ d.perfiles(8.882,2.88,-.954,1.366,1.005,.128,8,true,0xb8ada4)
+ for(let i=1;i<=4;i++)c(-2.548,4.184+i*.174,.307,9.826,.009,.018,0xc8bcab)
+}
+
 function luxor(d){
- const {c,nombre,vidrio,balcon,cuerpo,laterales,escalinata,jardin,arbol,nivel}=obra(d,-4036.56,-1400.32,1.118)
+ const {c,nombre,vidrio,balcon,cuerpo,laterales,arbol}=obra(d,-4036.56,-1400.32,1.118)
  cuerpo(0,-1.16,20.32,18.14,29.2,caliza)
  laterales(0,-1.16,20.32,18.14,8,3,5.2)
  c(-7.22,17.2,-.55,5.85,24,1.35,piedra)
@@ -89,15 +205,7 @@ function luxor(d){
   if(d.detalle)for(let j=0;j<5;j++)c(-7.22,y+.33+j*.59,.14,5.83,.035,.05,0x98826d)
  }
  c(-2,30.2,-9,5,1.93,6,marfil)
- c(0,2,-.54,20.33,6.17,1.16,marfil)
- for(const u of [-7.2,-2.63,1.95])vidrio(u,2.8,.1,4.24,2.51,0x365b60,2)
- c(6.85,2.77,.095,5.53,2.52,.16,0x78685a)
- nombre(6.85,2.8,.19,4.22,'LUXOR')
- nombre(6.04,3.26,.19,2.11,'EDIFICIO')
- escalinata(-2.65,.08,4,1.51,9,.32,marfil)
- for(const x of [-7.23,1.84])jardin(x,2.48,4.25)
- arbol(3.45,3.54,10,'palma')
- arbol(-8.76,3.79,7.5,'copa')
+ frenteLuxor(d,c,nombre,arbol)
 }
 // Desde la carrera 49C se ve el testero detrás del portón de Villa
 // Valentina. Las piezas del mismo piso se agrupan en una sola malla.
@@ -1279,8 +1387,10 @@ export const villaFotos=[
   alcance:'Esquina de la 48 y parte superior de la trasera desde Villa Valentina. Plantas bajas traseras estimadas.',
   perspectivas:[{vista:'fondo',nombre:'Desde el portón de Villa Valentina',origen:[-3840.5,-1082.7],
    ojo:[-3843.95,2.308,-1096.493],rumbo:2.85,inclinacion:-.456,campo:41,encuadre:.575}]},
- sitio('luxor','Luxor','Calle 106, Villa Santos',
+ {...sitio('luxor','Luxor','Calle 106 #49E-59 · Villa Santos',
   'https://s3.webcms.dev/biz/59/files/apartamento-en-villa-santos-de-148-m2-sl34j.jpg',
   [-4026,-1415,-.29],[[-4045.2,-1404.5]],luxor,undefined,[-4038,-1405]),
+  perspectivas:[{"vista":"escalinata","nombre":"Acceso desde la calle 106","origen":[-4036.56,-1400.32],"ojo":[-4026.352182,1.489803,-1392.294322],"rumbo":-1.054735,"inclinacion":0.0050326,"campo":81.90796,"encuadre":1.1571701},{"vista":"placa","nombre":"Placa y piedra de Luxor","origen":[-4036.56,-1400.32],"ojo":[-4029.589401,1.471113,-1401.925748],"rumbo":-1.2721903,"inclinacion":-0.2019402,"campo":77.27813,"encuadre":0.5997891}],
+  alcance:'Acceso de Luxor por dos fotos exteriores y placa de la 106. La profundidad del retiro se adapta al ancho de acera disponible. Laterales y repetición superior estimados.'},
  ...villa48Norte,
 ]

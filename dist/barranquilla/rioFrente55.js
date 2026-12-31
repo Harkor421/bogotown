@@ -1,10 +1,10 @@
 // Esquinas de la 55 y la 94. Véase rioFrente55.md para la separación
 // entre la evidencia de los muros y la composición estimada de los pisos.
 const {sin,cos,atan2,PI,hypot}=Math
-const marfil=0xf3f0e9,arena=0xe1d3ba,crema=0xe5d6ab,arcilla=0xaf624f,
+const marfil=0xf3f0e9,vino=0x953b3b,arena=0xe1d3ba,crema=0xe5d6ab,arcilla=0xaf624f,
       barro=0x994937,metal=0xbabbb2,grafito=0x444340,cemento=0xa69c8b
 const plantas=[
- [[-2385.4,-1535.1],-.444,arena,4,[
+ [[-2385.4,-1535.1],-.444,vino,4,[
   [-9.81,5.21],[.25,5.21],[.25,6.49],[9.72,6.49],[9.72,-6.51],
   [-2.69,-6.51],[-2.69,-2.44],[-6.36,-2.44],[-6.36,-5.5],[-9.81,-5.5]
  ]],
@@ -30,12 +30,13 @@ function construir(d,k){
  for(let j=0;j<p.length;j++){
   const [x,z]=p[j],[u,v]=p[(j+1)%p.length],g=atan2(z-v,u-x),w=hypot(u-x,v-z)
   const b=(y,m,l,t)=>c((x+u)*.5,y,(v+z)*.5,w+.067,m,l,t,g)
-  b(h+.151,.326,.188,marfil)
+  const trasera=!k&&j>=4
+  b(h+.151,.326,.188,trasera?vino:marfil)
   b(-.426,1.77,.119,cemento)
   if(d.detalle){
-   b(h+.339,.068,.262,k?barro:metal)
+   b(h+.339,.068,.262,k?barro:trasera?0x763031:metal)
    b(.482,.088,.167,marfil)
-   for(let i=1;i<pisos;i++)b(i*3.12+.098,.186,.138,marfil)
+   if(!trasera)for(let i=1;i<pisos;i++)b(i*3.12+.098,.186,.138,marfil)
   }
  }
  function cara(x,z,g=0){
@@ -113,9 +114,44 @@ function construir(d,k){
   esquina.fila(-.74,1.122,3)
   esquina.fila(3.085,2.202,4,2)
   const patio=cara(0,-6.51,PI)
-  for(const u of [-7.673,-3.507,.697])patio.fila(u,2.243,3)
-  cara(0,-2.44,PI).fila(4.578,1.315,4)
-  cara(0,-5.5,PI).fila(8.123,1.931,0)
+  // Testero rojo con ventanas apaisadas y un vano menor en el entrante.
+  const rincon=cara(0,-2.44,PI),ala=cara(0,-5.5,PI)
+  for(let j=0;j<4;j++){
+   const y=j*3.12+1.774
+   for(const [u,w] of [[-7.646,2.716],[-4.134,3.285],[-.948,2.73],[1.802,.716]]){
+    patio.b(u,y,.019,w+.112,1.156,.09,0x562e32)
+    patio.b(u,y,.069,w,1.041,.065,0x273035)
+    if(d.detalle&&w>1){
+     patio.b(u,y,.114,.062,1.099,.045,0x463438)
+     patio.b(u,y-.54,.109,w+.078,.063,.094,0x623538)
+    }
+   }
+   rincon.b(4.482,y,.033,1.556,1.088,.142,0x2f3639)
+   ala.b(8.231,y,.049,1.927,1.094,.145,0x2e3438)
+   ala.b(6.922,y,.064,.449,.921,.149,0x402632)
+   if(d.detalle){
+    rincon.b(4.56,y-.981,.312,1.731,.751,.648,0xae635b)
+    rincon.b(4.53,y-.581,.297,1.812,.047,.679,0xeca293)
+    ala.b(8.221,y,.138,.076,1.124,.088,0x482b2f)
+   }
+  }
+  // Los tres paneles claros también asoman sobre la cubierta en el
+  // encuadre general. La caseta posterior se ve detrás del grupo.
+  c(3.789,13.761,-2.873,3.127,2.877,2.663,0xe5e2d8)
+  c(3.789,15.215,-2.873,3.323,.113,2.851,0x898985)
+  for(let j=0;j<3;j++){
+   const u=1.157+j*.842,v=-5.312+.18*j,a=.262-.36*j
+   d.tronco(u,14.807,v,.051,.041,4.697,metal)
+   c(u,16.005,v-.148,.346,1.923,.148,0xf1f0e8,a)
+   if(d.detalle){
+    for(const y of [15.247,16.723])c(u,y,v,.156,.051,.528,0x8f9692,a)
+    c(u-.064,13.921,v,.027,2.597,.066,0x59534e)
+   }
+  }
+  if(d.detalle){
+   c(-2.608,7.013,-6.597,.064,11.485,.067,0xd38a78)
+   d.tronco(5.61,13.978,-3.292,.022,.021,3.279,metal)
+  }
   // La calle 94 llega en diagonal al extremo del cerramiento.
   verja(-20.287,7.528,-16.943,-3.812,.19,arcilla,4)
   verja(-20.287,7.528,-17.71,7.528,.19,arcilla,1)
@@ -221,7 +257,7 @@ function visita(k,id,n,dir,cam,tomas,fuente,alcance){
   return {vista,nombre,origen:[X,Z],ojo:[i,Y,b],rumbo:atan2(o-u,v-j)-a,inclinacion,campo}
  })
  return {id,n,dir:dir+' · Altos de Riomar',x,z,a:atan2(t-x,z-s),elevacion,radio:138,
-  ocultar:[[X,Z]],alturaJuego:h,pisosJuego,alto:h+.373,
+  ocultar:[[X,Z]],alturaJuego:h,pisosJuego,alto:k?h+.373:17.156,
   edificio:{x:X,z:Z,h,ancho:k?21.5:19.53,nombre:n,encuadre:.42},perspectivas,
   dibujar:d=>construir(d,k),fuente,alcance}
 }
@@ -230,9 +266,10 @@ export const rioFrente55=[
   [-11.629,12.458,-3.137,5.161,-.244],[
    ['esquina','Cerramiento junto a la calle 94',-24.254,4.582,11.194,-13.473,4.599,.134,45],
    ['ventana','Acabados de la habitación',-7.091,5.479,6.747,-8.427,3.053,.33,43],
-   ['patio','Entrante del patio posterior',-4.715,18.642,-14.434,-4.202,-2.45,.577,51]
+   ['patio','Entrante del patio posterior',-4.715,18.642,-14.434,-4.202,-2.45,.577,51],
+   ['azotea','Cara roja desde el 55-40',-6.13,1.294,-32.29,.182,-5.136,-.371,38]
   ],'https://rumis.co/habitaciones/Barranquilla/carrera-55-91-144-riomar-barranquilla-atlantico-colombia',
-  'Planta y cuatro niveles de mapa. Ventana con habitación inspirada en la oferta de esta dirección, sin ubicación interior verificada. La vista de la esquina solo permite aproximar el cerramiento.'),
+  'Cara roja hacia el 55-40 y paneles sobre cubierta según dos fotos de la casa vecina. Frente estimado y habitación sin posición interior confirmada.'),
  visita(1,'riomar-karen','Karen','Calle 94 entre carreras 54 y 55',
   [1.427,22.438,-1.694,5.019,-.172],[
    ['cancha','Vista desde el costado del parque',-14.395,8.142,36.451,-3.62,5.12,.11,38],
