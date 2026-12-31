@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-cl94-lote-674645877':1,'riomar-kr55-91-28':1,'riomar-kr56-91-100':1,'riomar-kr56-91-28':1,'riomar-kr56-91-38':1,'riomar-kr56-91-54':1,'riomar-kr56-91-57':1,'riomar-kr56-91-74':1,'riomar-kr56-91-86':1,'riomar-kr56-lote-674742660':1,'riomar-kr56-lote-675179490':1,'riomar-kr56-lote-675179494':1,'riomar-kr56-lote-675179496':1,'riomar-kr56-lote-675179502':1,'riomar-kr57-91-115':1,'riomar-kr57-91-62':1,'riomar-kr57-91-83':1,'riomar-kr57-91-99':1,'riomar-kr57-lote-42147':1,'riomar-kr57-lote-674645854':1,'riomar-kr57-lote-674645879':1,'riomar-kr57-lote-674645880':1,'riomar-kr57-lote-674645882':1,'riomar-kr57-lote-674742670':1,'riomar-kr58-91-59':1,'riomar-kr58-lote-674645869':1,'riomar-kr58-lote-674645873':1,'riomar-kr58-lote-674645875':1,'riomar-kr58-lote-674728104':1,'riomar-53-baja':1,'riomar-53-entrante':1,'riomar-53-escalon':1,'riomar-53-92-75':1,'riomar-53-92-43':1,'riomar-53-92-25':1,'riomar-53-91-78':1,'riomar-53-91-60':1,'riomar-92-larga':1,'riomar-54-fondo':1,'riomar-54-costado':1,'riomar-54-estrecha':1,'riomar-53-junto-arco':1,
  'riomar-project-house':1,
  'riomar-duplex-53':1,
  'riomar-55-tramo-91-44':1,'riomar-56-tramo-91-123':1,'riomar-56-tramo-91-107':1,'riomar-56-tramo-91-91':1,'riomar-55-tramo-91-60':1,'riomar-55-tramo-91-72':1,'riomar-55-tramo-91-86':1,'riomar-55-tramo-91-102':1,'riomar-56-tramo-91-120':1,'riomar-94-tramo-56-53':1,'riomar-55-tramo-91-124':1,'riomar-53-tramo-bajo':1,'riomar-58-133':1,'riomar-57-paneles':1,'riomar-57-trinitaria':1,'riomar-58-227':1,'riomar-86-57-32':1,'riomar-57-232':1,'riomar-57-200':1,'riomar-57-ala-178':1,'riomar-57-bajo-178':1,'riomar-57-fondo-138':1,'riomar-58-181':1,'riomar-58-169':1,
@@ -233,11 +234,12 @@ for(const [id,cuantos] of [['villa-marisol',8],['ipanema',6]]){
 const portal=red.norte.get('buena-vizcaya-fuente')
 assert.ok(portal&&!red.sectores.bloqueo(portal.x,portal.z,.51,0,'pie'))
 assert.ok(red.sectores.bloqueo(-3379.609,-1387.631,.25,0,'pie'))
-const grupos=new Map(),rio=[]
+const grupos=new Map(),rio=[],casasDeRiomar=[]
 for(const m of red.manzanas.values()){
  if(!m.casaRio&&m.i< -23)continue
  for(const b of lotes(m)){
   const q=red.modeloNorte(b)
+  if(b.casaRiomar)casasDeRiomar.push(b)
   if(q){
    if(!grupos.has(q.id))grupos.set(q.id,[])
    grupos.get(q.id).push(b)
@@ -319,7 +321,12 @@ for(const b of rio){
  }
 }
 console.log('Casas candidatas por tipología',distribucion)
-assert.ok(rio.length>250)
+// Las casas que recibieron su propia malla dejan de usar la fachada de sector.
+const propias=casasDeRiomar.filter(b=>red.modeloNorte(b))
+assert.ok(casasDeRiomar.length>250)
+assert.equal(rio.length+propias.length,casasDeRiomar.length)
+for(const b of propias)assert.ok(grupos.get(red.modeloNorte(b).id).includes(b))
+console.log('Casas de Riomar por tipo de malla',rio.length,'de sector y',propias.length,'propias')
 const inv=inventarioNorte(red)
 const conModelo=inv.filter(b=>b.modelo)
 for(const q of conModelo)assert.ok(evidencia(q)?.nota,q.id+' · falta la ficha de referencia')
