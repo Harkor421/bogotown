@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-51-reborde':1,'villa-51-entrante':1,'riomar-rivera-91a':1,'riomar-amarillo-64c':1,'riomar-cubierta-91a':1,'villa-102-par':1,'villa-quintas-sur':1,'villa-quintas-centro':1,'villa-quintas-norte':1,'villa-104-entrantes':1,'villa-103-peniel':1,'villa-103-50-15':1,'villa-104-entre':1,'villa-104-fondo':1,'villa-104-51b':1,'villa-50-patio-103':1,'villa-51b-retiro':1,
  'villa-peniel':1,
  'villa-50-98-giro':1,'villa-50-98-clara':1,'villa-50-98-estrecha':1,'villa-50-98-larga':1,'villa-50-98a-esquina':1,'villa-angela-este':1,'villa-angela-oeste':1,'villa-50-99-baja':1,'villa-50-99-ala':1,'villa-50-99-ochava':1,'villa-50-99-patio':1,'villa-98b-anexo':1,'villa-50-98-anexo':1,'villa-51-98-primera':1,'villa-51-98-pasaje':1,'riomar-cuadrilatero-59b':1,'riomar-escalonado-59b':1,'riomar-las-rocas-64':1,'riomar-vina-del-mar-58':1,'riomar-vecino-luz':1,'villa-50-101-alta':2,'villa-50-101-media':2,'villa-50-101-baja':2,'villa-50-101-recorte':1,'villa-50-101-43':1,'villa-50-101-ochava':1,'villa-101-abanico':1,'villa-100-junto-piacenza':1,'villa-101-49c-154':1,
  'villa-silver-tower':1,'villa-103-nueve':1,'villa-esquina-104':1,'villa-104-tres':2,'villa-50-estrechas':2,'villa-105-estrechas':3,'villa-105-pareja':2,
@@ -2499,6 +2500,50 @@ import {puntoVilla,dibujarVillaSantos} from '../../../dist/barranquilla/parqueVi
     const ray=new T.Raycaster(cam.position,dir.clone().normalize(),.04,dir.length()+.28)
     assert(ray.intersectObject(g,true).length,vista+' · '+p.join())
    }
+  }
+ }
+}
+
+// Modelado de Vizcaya. Las habitaciones viven en la misma parcela que
+// el patio. Las marcas se midieron en imágenes de 768 × 576 de la SAE.
+{
+ const q=red.norte.get('buena-vizcaya'),A=-1.61988
+ const x=-3350.9,z=-1315.1
+ const y=cota(x,z)+.573
+ const centro=(u,h,t)=>new T.Vector3(x+u*Math.cos(A)+(t-5.4)*Math.sin(A),y+h,z-u*Math.sin(A)+(t-5.4)*Math.cos(A))
+ assert.equal(q.ocultar.length,36)
+ assert.deepEqual(q.perspectivas.map(p=>p.vista),['cocina','sala','labores'])
+ const fotos=[
+  [[-3.5136,1.03471,0.08,470,245],[-2.07994,1.03471,0.08,744,275],[-3.5136,1.87224,0.08,480,100],[-2.07994,1.87224,0.08,760,93],[-2.79677,2.06924,0.08,613,50],[-2.79677,1.45348,0.08,602,169],[-3.29872,0.91601,0.69,453,292],[-3.29872,0.105,0.69,449,435],[-3.29872,0.91601,2.32104,180,370],[-3.90872,0.91601,0.11,421,244],[-3.41172,0.94701,1.84762,270,326],[-3.41172,0.94701,0.95044,393,292],[-3.87372,0.94601,1.84762,182,296],[-3.35372,1.65062,1.84762,276,139],[-3.35372,1.65062,0.95044,398,143],[-3.91272,1.26859,0.90544,367,210]],
+  [[2.33913,2.79029,4.25642,299,22],[2.33913,0,4.25642,312,440],[2.52351,0.16,4.25642,337,403],[2.15475,0.17,4.25642,294,404],[0.25205,0,0.15,444,298],[2.07941,0,0.15,558,308],[0.25205,2.19088,0.15,444,154],[2.07941,2.19088,0.15,558,142],[-0.64595,0,4.67123,112,347],[-0.64595,2.50029,4.67123,85,114],[-0.64595,0,0.12,405,292],[-0.64595,2.61029,0.12,404,122],[-0.56595,0,0.98591,372,302],[-0.56595,2.54029,0.98591,365,118],[2.53913,0.171,4.25642,338,412],[2.33913,2.63029,4.25642,298,48]],
+  [[-6.49121,1.43206,1.06698,6,86],[-6.49121,1.43206,0.21358,240,97],[-6.49121,1.43206,0.64028,139,88],[-6.50521,1.10272,0.1,263,177],[-6.50521,0.82,0.65037,152,250],[-5.72025,0.82,0.65037,281,288],[-5.72025,0.82,0.1,391,254],[-5.72025,0.04,0.65037,281,514],[-5.72025,0.04,0.1,390,435],[-6.38521,1.04772,0.16,277,197],[-5.72025,0.82,0.23951,364,263],[-6.50521,1.10272,0.99401,45,150],[-4.92286,1.10272,0.11,607,227]]
+ ]
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-14,-6,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.updateMatrixWorld(true)
+  for(const [j,p] of q.perspectivas.entries()){
+   const cam=new T.PerspectiveCamera(Math.max(p.campo,360/Math.PI*Math.atan(p.encuadre*.75)),4/3,.04,260)
+   const [X,h,Z]=p.ojo
+   cam.position.set(X,cota(...p.origen)+h,Z)
+   cam.rotation.set(-p.inclinacion,-p.rumbo,0,'YXZ')
+   cam.updateMatrixWorld(true)
+   let total=0
+   for(const [u,w,t,U,V] of fotos[j]){
+    const a=centro(u,w,t).project(cam)
+    assert.ok(a.z>0&&a.z<1)
+    total+=((a.x+1)*384-U)**2+((1-a.y)*288-V)**2
+   }
+   const rms=Math.sqrt(total/fotos[j].length)
+   assert(rms<[12.1,7.8,13.5][j],p.vista+' · error de encuadre')
+   const ray=new T.Raycaster()
+   for(const [u,v] of [[0,0],[-.47,.02],[.61,-.29],[-.31,.48]]){
+    ray.setFromCamera(new T.Vector2(u,v),cam)
+    const p0=ray.intersectObject(g,true)[0]
+    assert.ok(p0&&p0.distance>.63&&p0.distance<10.5,'Campo de la vista '+p.vista+' '+p0?.distance)
+   }
+   console.log('Vizcaya',p.vista,detalle?'cerca':'media',fotos[j].length,rms)
   }
  }
 }

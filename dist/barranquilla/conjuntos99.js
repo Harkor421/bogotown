@@ -1,3 +1,4 @@
+import {casa14,fotosCasa14} from './vizcayaCasa.js'
 import {cota} from './terreno.js'
 // Datos en metros. Centro, normal hacia la vía interna, ancho, fondo y OSM.
 // El acceso y las hileras son independientes del eje de la calle pública.
@@ -241,13 +242,15 @@ function galeriaVizcaya(d,v,suelo,id){
   for(const [r,y] of [[.142,.064],[.147,2.372],[.175,2.469]])
    d.tronco(u,h+y,-v-2.143,r,r,.109,0xeee4d4)
  }
- d.ventanaArco(-2.744,h+1.406,-v-.017,1.501,1.177,.09,marfil,PI)
- d.ventanaArco(-2.744,h+1.409,-v-.066,1.346,1.057,.062,0x53615e,PI)
+ if(id!==muestraPatio[5]){
+  d.ventanaArco(-2.744,h+1.406,-v-.017,1.501,1.177,.09,marfil,PI)
+  d.ventanaArco(-2.744,h+1.409,-v-.066,1.346,1.057,.062,0x53615e,PI)
+ }
  for(const s of [-1,1]){
   d.caja(1.32+s*1.146,h+1.099,-v-.275,.579,2.076,.063,-s*.998,0x627374)
   if(!d.detalle)continue
   d.caja(1.32+s*1.146,h+1.064,-v-.308,.584,.05,.063,-s*.998,marfil)
-  d.viga(-2.744,h+1.788,-v-.124,-2.744+s*.369,h+1.917,-v-.126,.018,marfil)
+  if(id!==muestraPatio[5])d.viga(-2.744,h+1.788,-v-.124,-2.744+s*.369,h+1.917,-v-.126,.018,marfil)
  }
  if(!d.detalle)return
  // Dinteles triangulados, cabios y jardinera baja de contorno ondulado.
@@ -502,6 +505,10 @@ function marcosMirador(b){
  b(0,1.206,.051,1,.047,.055,marfil)
  for(const j of [-1,0,1])b(j*.25,1.216,.051,.02,2.032,.054,marfil)
 }
+function crucetaServicio(b){
+ b(0,1.691,.13,.045,.658,.052,marfil)
+ b(0,1.869,.131,1,.043,.053,marfil)
+}
 function puertaServicio(b){
  b(0,1.066,-.03,.997,2.138,.155,marfil)
  b(0,1.066,.064,.799,1.954,.051,0x977f6d)
@@ -547,16 +554,21 @@ function casona(d,[x,z,a,w,f,id]){
  const giro=id===677169767
  const p=giro?Math.max(suelo(.439*w,v),suelo(-.04*w,v))+.112:Math.max(suelo(-.439*w,v),suelo(.04*w,v))+.112
  const fondo=v-4.316,h=suelo(.339*w,fondo)+.084
- b(0,.86,-2.16,w-.16,4.28,f-4.32,estuco)
+ const muestra=id===muestraPatio[5]
+ if(muestra)casa14(d,v,estuco)
+ else b(0,.86,-2.16,w-.16,4.28,f-4.32,estuco)
  if(giro)frenteRetorno(d,w,v,p,suelo,estuco)
  else{
   b(-.205*w,.86,v-2.373,.577*w,4.28,3.94,estuco)
   b(l-.289,.824,v-.189,.373,4.317,.404,estuco)
  }
- b(0,3.007,0,w+.21,.263,f+.334,marfil)
+ if(muestra){
+  b(0,3.007,3.338,w+.21,.263,4.507,marfil)
+  b(0,3.007,-v-.051,w+.21,.263,.242,marfil)
+ }else b(0,3.007,0,w+.21,.263,f+.334,marfil)
  d.tejado(0,3.131,v-1.189,w+.413,.624,2.976,teja)
  // Los paños exteriores se adelantan respecto a la ventana central.
- b(0,4.603,-.509,w-.154,3.163,f-1.125,estuco)
+ b(0,muestra?4.793:4.603,-.509,w-.154,muestra?2.783:3.163,f-1.125,estuco)
  b(0,6.186,-.477,w+.294,.196,f-.589,marfil)
  d.tejado(0,6.278,-.393,w+.613,1.317,f-.189,id%2?teja:0xb4583d)
  const claro=[0x789c9e,0x87a9a3,0x799c96,0x86a59e,0x91afad][id%5]
@@ -612,8 +624,7 @@ function casona(d,[x,z,a,w,f,id]){
   const u=k*w,an=w*(k<.2?.089:.066)
   d.ventanaArco(u,h+1.687,fondo,an+.124,.795,.136,marfil)
   d.ventanaArco(u,h+1.696,fondo+.077,an,.659,.085,0x334342)
-  b(u,h+1.691,fondo+.13,.045,.658,.052,marfil)
-  b(u,h+1.869,fondo+.131,an,.043,.053,marfil)
+  d.planta('vizcaya-cruceta',u,h,fondo,0,an,crucetaServicio)
  }
  // Losas de entrada y adoquín en la prolongación del garaje.
  const peldaño=-.071*w
@@ -1187,9 +1198,10 @@ export const conjuntos99=[
  {
   id:'buena-vizcaya',n:'Conjunto Residencial Vizcaya',dir:'Carrera 52 #98-187 · Paseo de la Castellana',
   alias:'Paseo de la Castellana',residenciaPropia:490951148,
-  fuente:'https://rossanaulloque.com/propiedad/9285013',alcance:'Acceso y casa de referencia',
+  fuente:'https://rossanaulloque.com/propiedad/9285013',alcance:'Acceso y variante de la casa 14 de Vizcaya. Se desconocen su ubicación en el conjunto y la distribución exacta.',
   x:-3375.544,z:-1405.668,a:Math.atan2(-4.705,-20.935),elevacion:-.057,radio:190,
   solidos:[jardinVizcaya,...limitesPatio,...limitesEsquina,...limitesRetorno],alto:1.51,
+  perspectivas:fotosCasa14(muestraPatio),
   ocultar:[...puntos(vizcaya),[-3380.9,-1382]],
   dibujar(d){
    for(const p of vizcaya)casona(d,p)

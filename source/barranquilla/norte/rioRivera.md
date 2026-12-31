@@ -1,0 +1,32 @@
+# Rivera y las dos cubiertas que se ven desde la cocina
+
+## Calle 91A #64C-83
+
+[Deslumbra](https://deslumbra.com/inmuebles/riomar/) identifica el Edificio Rivera, la dirección, el piso 5, los 89 m² de la vivienda y una terraza de 20 m². [La galería en Imnobi](https://imnobi.com/propiedades/venta/apartamento/barranquilla/apartamento-2-habitaciones-altos-de-riomar-barranquilla-992ae749) permite reconocer el estar y comparar la manzana opuesta. Se usa una sola oferta inmobiliaria, aunque tenga dos páginas. Todas las fotos son referencias externas.
+
+Se eligió la [huella 674138033](https://www.openstreetmap.org/way/674138033), centro (−1830,9, −2001,1), por la acera impar de la 91A, los escalones de su contorno y el eje visual hacia la 64C. Desde el punto distrital #64C-61 (−1823,2, −1979,4), avanzar unos 22 m paralelos a la calle lleva al costado de la planta frente al #64C-84 (−1802,1, −1989,1). Falta una vista de calle que muestre la placa en la puerta.
+
+El mapa contiene cuatro niveles. Se conservan los 12,48 m del volumen inferior y se añade un quinto nivel con terraza hasta 15,60 m. El espacio exterior mide 7,98 × 2,58 m antes de descontar el peto. La oferta respalda el quinto piso y la terraza, pero faltan las medidas del retiro y la altura real. La posición y división interior se dedujeron de las visuales y de la conexión del salón con la terraza. Los vanos inferiores, el acceso y las caras que no aparecen en la oferta siguen siendo aproximaciones. No se modelaron habitaciones privadas ni la estructura eléctrica visible a distancia, que carece de eje confirmado en el mapa.
+
+| Visita | Fotos del apartamento | Rasgos visibles |
+| --- | --- | --- |
+| [Terraza](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-rivera-91a&vista=terraza) | [Desde la corredera](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd1045ba_infocdn__gr179753820261004114640jpg.jpg), [asientos](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd26ad51_infocdn__gr179753720261004114640jpg.jpg) y [corredera](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd312dd6_infocdn__gr179753920261004114641jpg.jpg) | Pavimento rojo, murete ocre, macetas, silla de lamas y equipo exterior |
+| [Sala](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-rivera-91a&vista=sala) | [Sofá](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd3a9b8d_infocdn__gr179753120261004114635jpg.jpg), [televisor](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd8cd2f1_infocdn__gr1797531320261004114644jpg.jpg) y [ventana lateral](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd65c741_infocdn__gr179753520261004114638jpg.jpg) | Retorno del sofá, mesa baja, puerta con vidrio y división central |
+| [Comedor](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-rivera-91a&vista=comedor) | [Mesa circular](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd7921ba_infocdn__gr1797531120261004114643jpg.jpg) | Cuatro sillas, ventana larga y aire acondicionado |
+| [Cocina](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-rivera-91a&vista=cocina) | [Mesón](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd45b44e_infocdn__gr179753220261004114636jpg.jpg) y [estufa](https://cdn2.infocasas.com.uy/repo/img/6ac7cfd5005c5_infocdn__gr179753320261004114637jpg.jpg) | Mesón oscuro, cajoneras, estufa y campana metálicas |
+| [Ventana](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-rivera-91a&vista=ventana) | [Vista de la 64C](https://cdn2.infocasas.com.uy/repo/img/6ac7cfdce4680_infocdn__gr1797531920261004114649jpg.jpg) | Lavaplatos, grifo alto, marco de tres paños y cubiertas opuestas |
+| [Retiro](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-rivera-91a&vista=retiro) | Vista de control sobre la planta | Relación de la terraza con el quinto piso y las muescas traseras |
+
+## Dos vecinos en la foto del lavaplatos
+
+Se usó el fotograma de 979 × 734 px con bandas laterales incluidas. Se tomó el centro de imagen (489,5, 367,5) y una distancia focal estimada de 280 px. La cámara del juego está en (−1837,25, −1995,98), 13,82 m sobre la cota de Rivera, con rumbo 3,563126 rad y depresión 0,135 rad. El encuadre horizontal de 325 px equivale a una tangente de medio ángulo de 0,581. La comparación incluye la pendiente entre los tres solares.
+
+- [Edificio amarillo de la 64C](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-amarillo-64c&vista=costado), [674675048](https://www.openstreetmap.org/way/674675048), centro (−1863,4, −1941,7). El punto distrital de carrera 64C #91A-12 (−1858,7, −1942,8) cae dentro de la huella. Con cuatro pisos y 12,48 m el borde superior proyecta entre x 438 y 553, y 317 a 320. El edificio amarillo visible ocupa aproximadamente x 438 a 555 y empieza en y 319. Se distinguen franjas de sombra, paños centrales y ventana al extremo. Se prolonga la modulación en los pisos ocultos. El nombre y la fachada de entrada siguen pendientes.
+- [Casa de cubierta gris](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cubierta-91a&vista=cubierta), [674166754](https://www.openstreetmap.org/way/674166754), centro (−1853,3, −1958,5). El muro de dos pisos alcanza 6,24 m y la cubierta estimada 6,98 m. El perfil superior proyecta entre x 395 y 557, y 358 a 370 antes de añadir la cumbrera. El paño gris bajo el edificio amarillo es compatible con esta posición, pero la parte izquierda se confunde con otras cubiertas. Se conserva el entrante sin prolongar el techo a toda la parcela. El punto #64C-31 (−1836,4, −1952,5) queda fuera de la planta. Se deja sin placa y con entrada aproximada.
+- Al fondo, Monza a 31,20 m proyecta entre x 550 y 593, cerca de la torre de franjas rojizas de la foto. La segunda silueta clara es compatible con la dirección de Trivento. No se adjudica esa silueta al solar intermedio 674264152, cuya altura no está comprobada.
+
+La fuente de ambos vecinos es la misma toma hecha en Rivera. La coincidencia de bordes es una comprobación del ajuste visual con una cámara estimada. No equivale a una medición catastral. Las tres plantas mantienen accesos independientes.
+
+## Comprobaciones
+
+Se generaron las tres mallas en los dos niveles de detalle con el relieve del juego. Se comprobaron las once cámaras con rayos centrales y se revisaron vistas rasterizadas, incluida la cocina junto a los modelos de Monza y Trivento. No se encontraron vértices de estas tres construcciones dentro de otra planta. Los márgenes más pequeños al borde de la calzada son 5,30 m en Rivera, 1,21 m en la 64C y 6,38 m en la casa.

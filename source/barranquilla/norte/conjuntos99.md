@@ -63,6 +63,20 @@ La asociación de la ventana con la 767 es probable, condicionada a la identific
 
 **Comprobación de la curva.** Con el terreno y las mallas del juego, los rayos centrales de las vistas nuevas alcanzan la segunda casa a 23,55 m y la ventana a 9,20 m. Se comprobaron las vistas del anexo, de la piscina y del acceso. La placa de la portería sigue visible. Los vértices de los siete sólidos nuevos dejan al menos 70 cm al borde de las vías. La colisión del automóvil se prolonga desde el contorno del garaje. Se agruparon los perfiles de los miradores y las puertas de servicio. El conjunto completo utiliza 1.683 instancias a distancia media y 5.268 de cerca. La prueba aislada en Three.js usa lienzos simulados y omite tráfico y arbolado externo.
 
+### Casa 14 vista desde adentro
+
+La [ficha de Activos por Colombia](https://activosporcolombia.com/en/inmueble/34890/casa-en-venta-barranquilla-atlantico) identifica la casa 14, con 212 m² privados en dos niveles. Menciona el salón, la cocina y el área de ropas en la primera planta. La [galería de la Sociedad de Activos Especiales](https://saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/casa-040-383961) permite contrastar los acabados. Su numeración no sitúa la casa dentro de la manzana.
+
+El modelo reutiliza la misma casa de muestra 677161641 que ya contiene la galería y el asador. Las tres vistas son de esa única vivienda. El orden de los cuartos es una hipótesis basada en la posición relativa de la ventana de arco y el mirador de la galería. La casa conserva el contorno de colisión y su acceso desde la calle interna.
+
+| Vista en buena-vizcaya | Fotografía de referencia de la SAE | Rasgos reproducidos | Marcas | Error RMS en la imagen |
+| --- | --- | --- | ---: | ---: |
+| cocina | [Cocina y arco](https://saesas.gov.co/files/9ecd29c8-468b-4829-9c97-34599ac4a07d/9ecd2ed7-7c25-40fd-8d0b-b6f39c49e02d/images-6.jpg?size=original) y [patio](https://saesas.gov.co/files/9ecd29c8-468b-4829-9c97-34599ac4a07d/9ecd2ed7-6f85-496d-a8ff-c9d88171fe8b/images-5.jpg?size=original) | Ventana a la galería, lavaplatos doble, mesón en L, fogones y campana | 16 | 11,99 px |
+| sala | [Salón](https://saesas.gov.co/files/9ecd29c8-468b-4829-9c97-34599ac4a07d/9ecd2ed7-918f-47cf-807b-09c884be406f/images-8.jpg?size=original) | Columna estriada en la esquina del peldaño, bandejas de cielo raso, cortina y rejilla | 16 | 7,68 px |
+| labores | [Lavadero](https://saesas.gov.co/files/9ecd29c8-468b-4829-9c97-34599ac4a07d/9ecd2ed7-8958-4fdf-9916-ab803b119f35/images-7.jpg?size=original) | Lavadero con puerta, ventana alta, cenefa, conexiones y baldosas | 13 | 13,39 px |
+
+Las 45 marcas en el ensayo comparan puntos de la reconstrucción con posiciones en fotos de 768 × 576. El error mide el encuadre. Las fotos no permiten deducir el plano completo ni las dimensiones exactas. Solo se enlazan los originales. Los materiales y objetos se construyen en el juego.
+
 ## Alameda Campestre
 
 El [folleto de Alameda Campestre](https://es.slideshare.net/slideshow/alameda-campestre/1026283) muestra el trazado de las hileras y el reparto en tres niveles con garaje, dormitorios y balcón. La vista interior conserva la orientación de cada hilera hacia su vía de servicio y los distintos anchos de las casas. No se reconstruyeron habitaciones interiores.

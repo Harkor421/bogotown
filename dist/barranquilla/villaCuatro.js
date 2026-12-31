@@ -1,5 +1,5 @@
 // Villa Santos. Contornos © colaboradores de OpenStreetMap. Cinco plantas
-// documentadas en villaCuatro.md. El alzado de cada una sigue sin foto.
+// documentadas en villaCuatro.md. Munich, según la vista de Fénix.
 import {destinoPlanta} from './plantasNorte.js'
 import {cota} from './terreno.js'
 const {sin,cos,atan2,hypot,PI}=Math
@@ -10,11 +10,11 @@ const cal=0xedece4,marco=0xb8b6ac,sombra=0x464e50,hierro=0x726b63,piso=0xb4ac9e
 // Desplazamientos de los vértices originales en metros desde el centro
 // del inventario, incluido el quiebre de 80 cm de la huella 751585038.
 function planta(x,z,t,ancho,p){return {x,z,t,ancho,p,filas:4,h:12.48}}
-const munich=planta(-3190.3,-1197,0xe4dacb,14.1,[
+const munich=planta(-3190.3,-1197,0xb45342,14.1,[
  [9.6,-3.9],[-3.2,-9.8],[-9.5,3.8],[3.2,9.7]
 ])
-munich.frente=2
-munich.salida=.776
+munich.frentePropio=2
+munich.medianeras=[3]
 const vecino=planta(-3201.6,-1200.5,0xdcdad1,7.6,[
  [-.8,-7.3],[-5.6,3.4],[-2.1,4.9],[-2.5,5.9],[.8,7.3],[5.9,-4.3]
 ])
@@ -77,11 +77,115 @@ function paso(d,calle,u,v,w,f,color=piso){
  d.adoquin(0,0,w,f,color)
  d.orientar()
 }
+// Foto 3 de la galería 08827502 desde Fénix. U aumenta hacia la 98,
+// V hacia la 51. Se conservan los cuatro pisos y la planta del visor.
 function aproximacion(d){
- paso(d,calle98,-2.708,11.613,4.761,8.314)
- paso(d,calle98,2.338,11.627,2.697,8.246,0xc2a78e)
- jardin(d,calle98,5.529,10.53,3.061)
- jardin(d,calle98,-6.018,10.38,1.46)
+ const rojo=0xb4513e,teja=0xbd614c,gris=0x817769,blanco=0xe6e3d7,
+  perfil=0xc2bfb3,oscuro=0x302e2d,oxido=0x86413a,concreto=0x87837a
+ d.orientar(...calle98)
+ const b=(x,y,z,w,h,f,color)=>d.caja(x,y,z,w,h,f,0,color)
+ // Las dos bandas grises de la cara de la calle 98 sobresalen del ladrillo.
+ for(const z of [5.842,-4.997])b(7.394,6.045,z,.949,13.226,2.703,gris)
+ for(const z of [2.557,-1.827]){
+  b(7.244,6.119,z,.566,12.601,3.912,rojo)
+  b(7.488,6.211,z-1.799,.417,12.518,.334,teja)
+  b(7.488,6.211,z+1.799,.417,12.518,.334,teja)
+ }
+ b(7.394,6.088,.361,.737,12.581,.999,teja)
+ for(let i=0;i<4;i++){
+  const y=i*3.12
+  for(const z of [5.842,-4.997]){
+   // Aro claro y hueco interior. Los de abajo quedan tras los árboles.
+   d.viga(7.853,y+1.768,z,7.941,y+1.768,z,.429,blanco)
+   d.viga(7.94,y+1.768,z,7.971,y+1.768,z,.261,concreto)
+   if(d.detalle){
+    d.viga(7.969,y+1.768,z,7.995,y+1.768,z,.193,perfil)
+    b(8.008,y+1.767,z,.022,.447,.027,hierro)
+   }
+  }
+  for(const z of [2.561,-1.829]){
+   b(7.54,y+1.654,z,.068,1.488,3.069,i%2?oscuro:0x423c37)
+   b(7.648,y+.517,z,.334,1.035,3.331,teja)
+   b(7.658,y+2.837,z,.361,.655,3.363,rojo)
+   if(d.detalle){
+    b(7.814,y+1.063,z,.134,.073,3.282,oxido)
+    b(7.58,y+1.713,z,.068,1.346,.063,perfil)
+    for(let k=-2;k<=2;k++)b(7.828,y+1.219,z+k*.663,.033,.337,.032,sombra)
+    b(7.821,y+1.391,z,.045,.045,3.16,sombra)
+   }
+  }
+  // Cara corta sobre la carrera 51.
+  for(const x of [-5.126,-1.134,3.843]){
+   if(i===0&&x<0)continue
+   b(x,y+1.662,7.514,2.772,1.846,.114,oscuro)
+   b(x,y+.486,7.661,3.208,.977,.517,rojo)
+   b(x,y+2.934,7.628,3.194,.427,.394,teja)
+   b(x-1.532,y+1.84,7.691,.34,2.012,.444,teja)
+   b(x+1.534,y+1.84,7.683,.32,2.023,.424,rojo)
+   if(!d.detalle)continue
+   b(x,y+1.807,7.574,.068,1.747,.082,perfil)
+   b(x,y+1.047,7.681,3.137,.135,.533,oxido)
+   b(x,y+1.414,7.882,3.094,.045,.062,hierro)
+   for(let k=-3;k<=3;k++)b(x+.441*k,y+1.247,7.887,.039,.344,.043,hierro)
+  }
+ }
+ // Acceso y garaje aproximados detrás del cerramiento de ladrillo.
+ b(.781,1.263,7.498,2.088,2.963,.156,oscuro)
+ b(.767,1.267,7.618,1.715,2.414,.088,0x5b534a)
+ b(-3.596,1.275,7.534,5.151,2.832,.191,hierro)
+ if(d.detalle){
+  d.perfiles(-3.596,1.319,7.66,5.034,2.547,.062,8,true,perfil)
+  b(.021,1.334,7.724,.067,.514,.076,perfil)
+ }
+ b(-1.93,2.975,8.155,8.93,.239,1.712,teja)
+ b(5.997,6.021,7.571,1.637,12.947,.316,teja)
+ b(0,12.486,-.019,14.399,.179,15.31,blanco)
+ b(.066,12.597,-.077,14.04,.051,14.99,concreto)
+ for(const k of [-1,1]){
+  b(k*7.123,12.84,0,.148,.669,15.115,teja)
+  b(0,12.84,k*7.491,14.28,.671,.181,teja)
+ }
+ b(-1.89,13.806,-.618,4.028,2.602,3.87,rojo)
+ b(-1.888,15.163,-.613,4.184,.154,4.038,0xc67a58)
+ b(1.72,13.389,-1.386,3.263,1.681,2.08,0x575663)
+ b(1.63,14.279,-1.359,3.439,.164,2.365,0x536b82)
+ // Mástiles y equipos del remate. Su número y altura son aproximados.
+ for(const [x,z,h] of [[4.466,5.719,6.139],[-4.592,5.817,4.053],[5.26,-2.018,4.746],[-.868,-.965,5.008]]){
+  const y=x===-.868?15.247:12.581
+  d.viga(x,y,z,x,y+h,z,.053,perfil)
+  b(x,y+h-.597,z,.202,.84,.222,blanco)
+  if(!d.detalle)continue
+  for(let k=0;k<3;k++){
+   const a=k*2*PI/3,l=1.19
+   d.viga(x,y+h*.711,z,x+l*cos(a),y,z+l*sin(a),.024,marco)
+  }
+  d.viga(x-.643,y+h*.761,z,x+.613,y+h*.761,z,.046,hierro)
+  b(x+.557,y+h*.776,z,.159,.834,.137,perfil)
+ }
+ d.orientar()
+ paso(d,calle98,-3.55,11.942,5.3,8.995)
+ paso(d,calle98,.899,11.942,1.993,8.995,0xb48a71)
+ paso(d,calle98,5.804,11.922,7.649,8.945,0x9f5a49)
+ // Tramos a cota local, chaflán en la esquina y reja de lamas claras.
+ function cierre(x,z,a,w){
+  d.orientar(...punto(calle98,x,z),calle98[2]+a)
+  b(0,.037,0,w,1.512,.358,rojo)
+  b(0,.791,0,w+.058,.104,.418,blanco)
+  b(0,1.353,0,w,1.026,.108,0xd3cec0)
+  b(0,1.867,0,w+.037,.118,.207,perfil)
+  for(const k of [-1,1])b(k*(w-.113)/2,1.331,0,.168,1.109,.294,rojo)
+  if(d.detalle)d.perfiles(0,1.386,0,w-.209,.91,.151,8,true,blanco)
+ }
+ cierre(3.735,15.032,0,3.63)
+ cierre(7.166,15.032,0,3.23)
+ cierre(9.907,13.898,PI*.25,3.24)
+ for(let i=0;i<5;i++)cierre(11.023,10.853-3.815*i,PI*.5,3.817)
+ jardin(d,calle98,7.064,11.399,3.23)
+ jardin(d,calle98,-6.584,12.421,1.056)
+ for(const [u,v,h] of [[9.175,1.539,8.427],[9.269,-4.876,6.264]]){
+  d.arbol(...punto(calle98,u,v),h,'arbol')
+ }
+ d.orientar()
 }
 function vecino51(d){
  puerta(d,vecino,3,1.899)
@@ -124,11 +228,17 @@ grupo.perspectivas.push({
  vista:'costado',nombre:'Entrante hacia la calle 100',origen:[px,pz],ojo:[px,2.079,pz],
  rumbo:atan2(ax-px,pz-az),inclinacion:-atan2(3.196,hypot(ax-px,pz-az)),campo:48,encuadre:.723
 })
-export const villaCuatro=[
- destino([munich],'villa-munich','Edificio Munich','Calle 98 #51-11 · esquina de la carrera 51',
+const esquina=destino([munich],'villa-munich','Edificio Munich','Calle 98 #51-11 · esquina de la carrera 51',
   'https://barranquilla.gov.co/espaciopublico/personeria-juridica-propiedad-horizontal',
-  'Resolución 0576 de 2001 · cuatro niveles del mapa, alzado y acceso estimados sin foto',
-  calle98,[11.679,28.384],[1.129,7.317],[11.563,14.732,30.236],aproximacion),
+  'Dos caras y remate por posición en la foto 3 de Fénix. Acceso, altura y linderos aproximados.',
+  calle98,[26.639,17.119],[4.82,3.13],[11.563,14.732,30.236],aproximacion)
+esquina.elevacion=-.181
+esquina.perspectivas.push({
+ vista:'munich-fenix',nombre:'Óculos y terraza desde Fénix',origen:[-3136.4,-1124.9],
+ ojo:[-3138.744,17.41,-1135.134],rumbo:-.6918,inclinacion:.182,campo:32,encuadre:.424
+})
+export const villaCuatro=[
+ esquina,
  destino([vecino],'villa-51-junto-munich','Bloque junto a Munich','Carrera 51 entre calles 98 y 98B',
   'https://www.openstreetmap.org/way/751607592',
   'Cuatro niveles y contorno escalonado · identificación y fotos pendientes',
