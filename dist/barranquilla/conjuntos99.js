@@ -544,6 +544,30 @@ function frenteRetorno(d,w,v,p,suelo,estuco){
  }
 }
 
+// Testero del extremo de la 51B, en la foto de la cancha. El ancho de
+// la ranura y el intervalo entre casa y tapia son estimaciones.
+function testero51(d,b,l,v){
+ b(l-.036,4.61,-.503,.111,3.022,2*v-1.14,0xe9e7df)
+ b(l+.08,6.081,-.451,.461,.145,2*v-.376,marfil)
+ b(l+.25,6.237,-.451,.175,.137,2*v-.376,0xb96947)
+ b(l+.032,5.233,2.205,.068,.451,1.976,0x373837)
+ if(d.detalle){
+  b(l+.095,5.012,2.205,.183,.089,2.148,0xbbaf9d)
+  b(l+.084,5.255,2.205,.047,.399,.041,0x585854)
+ }
+}
+function remate51(d){
+ // Remate sobre el muro existente de sectores, desde la esquina
+ // compartida con La Castellana hasta el cambio de paño.
+ d.orientar(-3297.4,-1282.8,-.1128)
+ const b=caja(d)
+ b(-5.596,1.976,-.026,11.192,1.852,.242,0xcebaa1)
+ b(-5.596,2.92,-.026,11.192,.138,.291,0xb69779)
+ b(-.136,2.191,-.183,.274,1.581,.454,0xb59d87)
+ b(-.273,3.53,-3.517,.271,3.548,6.667,0xe8e5db)
+ b(-.273,5.34,-3.517,.35,.085,6.7,marfil)
+ d.orientar()
+}
 function casona(d,[x,z,a,w,f,id]){
  d.orientar(x,z,a)
  const b=caja(d),l=w*.5,v=f*.5,vidrio=cristal[id%5]
@@ -591,9 +615,10 @@ function casona(d,[x,z,a,w,f,id]){
  if(id===esquinaInterior[5])jardinEsquina(d,v,suelo)
  if(enHilera(id))galeriaVizcaya(d,v,suelo,id)
  if(daALaCalle)calleVizcaya(d,w,f,vidrio)
+ if(id===677161653)testero51(d,b,l,v)
  for(const y of [1.67,4.72]){
   if(y<2?!enHilera(id):!daALaCalle)for(const u of [-.26,.244])b(w*u,y,-v,w*.19,1.65,.08,vidrio)
-  for(const k of [-1,1])if(k<0||id!==esquinaInterior[5])b(k*(l-.053),y,-.21*f,.099,1.69,f*.24,vidrio)
+  for(const k of [-1,1])if(k<0||id!==esquinaInterior[5]&&id!==677161653)b(k*(l-.053),y,-.21*f,.099,1.69,f*.24,vidrio)
  }
  if(giro)return
  // Ventanal del salón formado por un frente plano y dos retornos oblicuos.
@@ -1205,6 +1230,7 @@ export const conjuntos99=[
   ocultar:[...puntos(vizcaya),[-3380.9,-1382]],
   dibujar(d){
    for(const p of vizcaya)casona(d,p)
+   remate51(d)
    fondoHilera(d)
    accesoVizcaya(d)
    d.orientar()

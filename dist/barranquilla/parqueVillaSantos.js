@@ -60,6 +60,10 @@ function disco(g,u,v,r,c){
 }
 export function pintarCanchaVilla(g){
  roto(g)
+ pintarPistaMultiple(g)
+ g.restore()
+}
+export function pintarPistaMultiple(g){
  g.fillStyle='#bb5953';g.fillRect(-14.9,-9,29.8,18)
  g.fillStyle='#466e9e';g.fillRect(-13.1,-7.38,26.2,14.76)
  g.lineWidth=.119;g.strokeStyle='#f5e8c9'
@@ -74,7 +78,6 @@ export function pintarCanchaVilla(g){
   g.beginPath();g.arc(11.1*s,0,6.37,a-PI/2,a+PI/2);g.stroke()
   for(const j of [-1,1])g.strokeRect(12.075*s-.99,j*6.37,1.98,.012)
  }
- g.restore()
 }
 export function pintarJuegosVilla(g){
  roto(g,...juegos)
@@ -125,12 +128,12 @@ function rombos(d,x,z,w,h,base,horizontal=false){
  },0x354359)
 }
 
-function portico(d,s){
- const x=14.99*s,g=13.05*s,p=11.4*s
- d.caja(x,.105,0,.27,.43,17.2,0,piedra,'lavado')
- for(let i=-3;i<=3;i++)d.viga(x,.23,i*2.86,x,3.12,i*2.86,.061,azul)
- for(const y of [.335,1.71,3.1])d.viga(x,y,-8.58,x,y,8.58,.043,azul)
- rombos(d,x,0,17.16,2.75,.335)
+export function porticoVilla(d,s,eje=14.99,poste=13.05,tablero=11.4,paso=2.86){
+ const x=eje*s,g=poste*s,p=tablero*s,l=3*paso
+ d.caja(x,.105,0,.27,.43,2*l+.04,0,piedra,'lavado')
+ for(let i=-3;i<=3;i++)d.viga(x,.23,i*paso,x,3.12,i*paso,.061,azul)
+ for(const y of [.335,1.71,3.1])d.viga(x,y,-l,x,y,l,.043,azul)
+ rombos(d,x,0,2*l,2.75,.335)
  for(const t of [-1,1]){
   const v=1.5*t
   d.viga(g,0,v,g,2.04,v,.045,hueso)
@@ -243,7 +246,7 @@ function zonaInfantil(d){
 
 export function dibujarVillaSantos(d){
  d.orientar(X,Z,A)
- for(const s of [-1,1])portico(d,s)
+ for(const s of [-1,1])porticoVilla(d,s)
  for(const [u,v] of [[7,-10.83],[-8,-10.9],[11,11],[-13,11]]){
   d.viga(u,0,v,u,4.76,v,.061,plata)
   d.tronco(u,.27,v,.12,.07,.64,plata)

@@ -359,6 +359,26 @@ const limites=[
  ...[-7.138,-2.869,1.836,6.588].map(x=>rect(vecina,x-.124,-9.501,.248,.319,2.94))
 ]
 
+// Cara corta en la primera casa junto a Vizcaya. El paño claro y
+// el vuelo del alero se ven parcialmente detrás de las palmas.
+function casa51(d,b,l,f){
+ b(-l+.121,4.657,-.542,.211,3.061,f-1.63,0xf3ecde)
+ b(-l-.125,6.296,-.61,.482,.178,f-.563,crema)
+ b(-l-.308,6.47,-.61,.164,.146,f-.566,0xc3774b)
+ b(-l+.039,2.783,-f*.32,.182,.36,f*.25,0xd6c7b3)
+ if(d.detalle)b(-l-.014,4.737,-f*.32,.137,2.899,.153,crema)
+}
+function muro51(d){
+ d.orientar(-3297.4,-1282.8,-.11425)
+ const b=caja(d)
+ // Solo la coronación. El límite físico y el zócalo los aporta sectores.
+ b(7.54,2.225,-.027,15.08,1.166,.255,0xe0cfb7)
+ b(7.54,2.884,-.027,15.08,.153,.306,0xf0e9da)
+ b(3.982,3.624,-.059,7.94,1.434,.158,0xeae8e1)
+ b(3.982,4.391,-.059,7.94,.113,.241,crema)
+ b(7.904,3.676,-.144,.286,1.845,.309,0xdfd2c0)
+ d.orientar()
+}
 function casa(d,p){
  const [id,X,Z,a,w,f,patio,retiro,izq=0,der=0,corte=0]=p
  d.orientar(X,Z,a)
@@ -428,6 +448,7 @@ function casa(d,p){
    if(p!==esquina)b(cx,.535,z-.042,ancho-.44,.98,.167,0xd2a26c)
    if(p!==esquina)b(cx,1.06,z,ancho-.34,.105,.21,crema)
   }
+  if(id===677161657&&s<0){casa51(d,b,lateral,f);continue}
   // Luz lateral alta. Se mantiene por dentro de los linderos de la hilera.
   b(s*(lateral-.184),4.69,-f*.154,.104,1.25,1.54,crema)
   b(s*(lateral-.12),4.69,-f*.154,.055,1.04,1.32,cristal[(v+1)%7])
@@ -584,6 +605,7 @@ export const laCastellana=[{
  ocultar:casas.map(([,x,z])=>[x,z]),
  dibujar(d){
   for(const p of casas)casa(d,p)
+  muro51(d)
   acceso(d)
  }
 }]
