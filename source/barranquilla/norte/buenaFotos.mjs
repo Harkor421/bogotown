@@ -91,6 +91,22 @@ for(const [k,q] of buenaFotos.entries()){
   const pieza=zona.find(b=>b.osm===ids[k][j])
   if(!pieza||!ocupa(pieza.huella,X,Z,.024)||red.modeloNorte(pieza)?.id!==q.id||!ocupa(propiedad.contorno,X,Z,0))errores.push([id,'huella',X,Z,pieza?.osm])
  }
+ if(id==='buena-alameda'){
+  // La cerca y el murete ajardinado dejan libres los dos pasos.
+  // La distancia a las vías se mide a partir del ancho de cada tramo.
+  let menor=Infinity
+  for(const p of q.solidos)for(let i=0;i<p.length;i+=2)for(let l=0;l<=32;l++){
+   const j=(i+2)%p.length,t=l/32
+   const x=p[i]*(1-t)+p[j]*t,z=p[i+1]*(1-t)+p[j+1]*t
+   const s=red.cerca(x,z,0,32)
+   if(s)menor=Math.min(menor,s.d-s.s.an/2)
+   assert.ok(!zona.some(b=>b.huella&&ocupa(b.huella,x,z,.2)),'Muro sobre edificio')
+  }
+  assert.ok(menor>1.2,'Margen de Alameda '+menor)
+  const [x,h,z]=q.perspectivas.find(r=>r.vista==='bulevar').ojo
+  assert.ok(!red.sectores.bloqueo(x,z,.35,h,'pie'))
+  console.log('Aceras de Alameda · distancia a calzada',menor.toFixed(2))
+ }
  if(id==='buena-portobelo'){
   // Se muestrean el portal, el lateral vehicular y los muros.
   const frente=q.perspectivas.find(r=>r.vista==='escalinata')

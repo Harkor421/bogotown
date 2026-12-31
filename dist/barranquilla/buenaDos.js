@@ -448,43 +448,151 @@ function luxury(d){
 
 // La cubierta de teja a la derecha de Atlantis corresponde a la primera
 // planta contigua de la 52. No se propaga a las demás casas sin fotografía.
+// El marco de Atlantis permite cotejar ambas fotos sin depender del
+// punto de cámara de las casas. Se conserva el centro original en ocultar.
 const casas=[-2943.7,-1326.1,-.388]
+const limite52=Float32Array.from([
+ [17.52,-17.39],[46.84,-17.39],[46.84,13.57],[10.62,13.57],
+ [10.62,-5.96],[17.52,-5.96]
+].flatMap(p=>mundo(torre,...p)))
+function vistaCasas(vista,nombre,u,y,v,x,h,z,campo,encuadre){
+ const [X,Z]=mundo(torre,u,v)
+ return {vista,nombre,origen:torre.slice(0,2),ojo:[X,y,Z],campo,encuadre,
+  rumbo:atan2(x-u,v-z)-torre[2],inclinacion:atan2(y-h,Math.hypot(x-u,v-z))}
+}
 function casas52(d){
- const {b,alta,vidrio,jardin}=taller(d,casas)
- const yeso=0xffefd6,teja=0xca725c
- b(0,2.22,-1,29.24,7.57,24.36,yeso)
- b(0,6.03,-.48,29.63,.25,25.85,cal)
- b(0,6.24,-.48,29.57,.24,25.8,teja)
- b(0,6.48,-.64,27.55,.29,22.16,0xd58669)
- for(const s of pares){
-  b(14.36*s,2.99,12.26,.34,5.99,2.35,cal)
-  b(13.33*s,3.05,-1.4,1.32,6.93,21.5,cal)
-  for(let i=0;i<8;i++)b(14.64*s,4.59,7.95-i*2.76,.12,1.48,1.38,vidrios[i%5])
+ const {b,alta,jardin}=taller(d,torre)
+ const hueso=0xf3ead6,ocre=0xe8cda5,piedra=0xb6a687,teja=0xd78770
+ // Quiebro hacia el lindero del hotel y cuatro tramos de cubierta.
+ // Solo se alcanzan a distinguir los dos primeros desde la calle.
+ b(32.18,2.86,-4.56,29.32,7.88,25.66,hueso)
+ b(14.17,2.73,1.14,6.7,8.04,14.2,hueso)
+ b(27.58,6.813,-11.776,20.52,.16,11.715,cal)
+ d.tejado(27.58,6.89,-11.776,20.52,1.036,11.715,0xce8871)
+ b(42.233,6.841,-11.776,9.43,.24,11.715,cal)
+ d.tejado(42.233,6.956,-11.776,9.43,.95,11.715,teja)
+ function vano(u,y,v,w,h,n,tinte){
+  b(u,y,v,w+.177,h+.156,.12,cal)
+  b(u,y,v+.071,w,h,.067,tinte)
+  if(!alta)return
+  for(let i=1;i<n;i++)b(u+w*(i/n-.5),y,v+.125,.035,h,.044,cal)
+  d.perfiles(u,y,v+.119,w,h-.21,.026,3,true,0xd7dedb)
+  b(u,y-h*.5-.077,v+.06,w+.268,.084,.235,cal)
  }
- for(let j=0;j<4;j++){
-  const x=(j-1.5)*7.18
-  b(x,2.45,11.94,6.46,6.93,1.85,yeso)
-  b(x,6.05,12.39,7.16,.188,2.11,cal)
-  b(x,6.21,12.39,7.17,.175,2.04,teja)
-  vidrio(x-.98,4.47,12.94,2.71,1.63,3,j+1)
-  vidrio(x+1.82,4.47,12.94,1.31,1.65,2,j)
-  b(x-.97,1.34,12.99,3.63,2.95,.18,cal)
-  b(x+1.84,1.35,12.99,1.03,2.92,.18,antracita)
-  b(x,3.09,13.07,6.46,.21,.46,cal)
-  if(!alta)continue
-  for(let k=0;k<13;k++)b(x-2.59+.27*k,1.48,13.106,.056,2.5,.086,0x6f706c)
-  for(let k=0;k<21;k++)b(x-3.3+.33*k,6.342,12.37,.09,.088,2.08,0xda8e70)
-  for(const t of [-.98,1.82]){
-   const w=t<0?2.88:1.45
-   for(const s of pares)b(x+t+s*w*.5,4.45,13.048,.08,1.73,.092,cal)
-   b(x+t,4.42,13.061,w,.062,.097,cal)
-   b(x+t,3.62,13.08,w+.27,.11,.23,cal)
+ // Dos alas a distinto nivel. El vano largo y la ventanilla inferior
+ // se ven en la vista elevada del primer saliente.
+ for(let j=0;j<2;j++){
+  const x=12.46+17.67*j,H=6.83+j*.445
+  b(x+7.414,H-.195,1.258,18.04,.276,14.693,cal)
+  d.tejado(x+7.414,H-.057,1.258,18.04,1.323,14.693,j?0xde957d:teja)
+  b(x+7.52,H*.5,7.98,17.19,H-.258,1.23,j?hueso:ocre)
+  if(j)b(37.843,6.867,1.223,17.628,.418,14.384,hueso)
+  b(x+3.786,2.015+j*.143,j?8.456:9,6.98,3.811+j*.391,j?1.216:1.87,hueso)
+  for(let i=0;i<2;i++){
+   const X=j?(i?33.61:29.32):(i?20.29:14.211)
+   const V=j?(i?9.07:9.587):(i?10.94:10.597)
+   const largo=!(i||j),h=largo?2.146:1.127
+   b(X,H-1.468,V-.852,3.51,2.84,1.712,hueso)
+   b(X,H-2.941,V-.612,3.584,.148,1.348,cal)
+   b(X,H-.076,V-1.529,3.968,.154,3.561,cal)
+   d.tejado(X,H,V-1.529,3.968,.562,3.561,j?0xe19880:0xd7886d)
+   vano(X,H-(largo?1.545:1.071),V+.008,largo?1.43:1.247,h,largo?4:3,j?0x465957:0x34474a)
+   if(largo)vano(X-.117,3.234,9.959,1.217,.914,2,0x344045)
+   if(alta)for(const s of pares)b(X+s*1.668,H-1.495,V+.027,.127,2.714,.078,cal)
+  }
+  if(!j)b(17.32,5.305,8.61,2.88,2.604,1.481,ocre)
+  // El patio y los huecos detrás de los árboles son una aproximación.
+  for(const u of j?[8.76,12.034,14.938]:[10.859,14.554])vano(x+u,H-1.329,8.612,1.501,1.575,3,vidrios[(j+Math.round(u))%6])
+  b(x+5.695,2.238,9.969,1.072,2.793,.153,0x725339)
+  b(x+9.263,3.604,10.93,5.278,.297,4.831,j?piedra:ocre)
+  b(x+9.263,3.778,10.93,5.345,.115,4.956,hueso)
+  b(x+9.263,1.696,13.253,4.488,3.421,.181,0xded9cd)
+  d.perfiles(x+9.263,2.134,13.375,4.51,2.366,.056,8,true,cal)
+  for(const s of pares)b(x+9.263+s*2.404,1.666,13.184,.332,3.734,.529,j?hueso:ocre)
+  b(x+13.506,1.522,13.342,3.502,3.396,.222,hueso)
+  d.verja(x+13.504,3.489,13.326,3.458,.689,.064,0,cal)
+  jardin(x+13.1,12.376,3.755,1.738)
+  if(alta)for(const u of [8.289,9.798])d.esfera(x+u,3.442,11.988,.166,.044,.166,0xfbeecc)
+ }
+ // Primer plano de la acera. Paño calado lateral y celosía del tramo
+ // de frente, con huecos reales entre las diagonales.
+ function celosia(x,z,w,h,giro){
+  const y=h+2.76
+  for(const [dy,t] of [[-.657,.105],[.652,.119]])
+   b(x,y+dy,z,w+.088,t,.145,cal,giro)
+  for(const s of [-1,0,1])b(x+s*w/2*cos(giro),y,z-s*w/2*sin(giro),.106,1.332,.165,cal,giro)
+  if(!alta){b(x,y,z,w,1.158,.069,0xd5d3c4,giro);return}
+  for(const s of pares)for(let t=-w*.5-.59;t<w*.5+.575;t+=.385){
+   const a=Math.max(-w*.5,t-.58),c=Math.min(w*.5,t+.58)
+   if(c-a<.048)continue
+   d.viga(x+a*cos(giro),y+s*(a-t),z-a*sin(giro),x+c*cos(giro),y+s*(c-t),z-c*sin(giro),.038,cal)
   }
  }
- for(const x of [-11,10.36]){
-  jardin(x,14.06,4)
-  d.arbol(x,14.22,6.42,'palma')
+ b(10.749,1.451,2.285,.261,4.773,16.49,piedra)
+ b(10.749,1.008,11.964,.261,2.505,3.133,0xb2aa92)
+ celosia(10.749,12.012,2.933,0,PI/2)
+ for(let j=0;j<2;j++){
+  const x=10.72+17.67*j,Y=j*.345
+  b(x+1.531,1.563+Y,13.421,3.053,3.638,.147,0x8c9da0)
+  d.perfiles(x+1.531,2.161+Y,13.521,3.077,2.159,.092,8,true,cal)
+  b(x+4.927,1.033+Y,13.421,3.818,2.38,.272,ocre)
+  celosia(x+4.927,13.434,3.715,Y,0)
+  b(x+8.167,1.671,13.415,2.77,3.611,.265,hueso)
+  b(x+8.09,2.145+Y,13.556,1.204,2.26,.062,0xe1e3dc)
+  d.perfiles(x+8.09,2.145+Y,13.61,1.2,2.168,.052,8,true,cal)
+  d.arbol(x+7.81,14.816,7.461,'palma')
+  d.arbol(x+11.261,14.882,5.742,'palma')
+  if(alta)jardin(x+8.042,14.202,2.214,.527+Y)
  }
+ // Costado alto junto al hotel. Azotea de servicio, tanque y dos
+ // condensadores en la franja que queda sobre el cerramiento.
+ b(11.38,4.063,1.18,1.866,.135,13.67,cal)
+ for(const v of [-3.416,-.561,2.408,5.711,7.755]){
+  b(10.789,5.396,v,.162,1.18,.622,0xc8cac6)
+  b(10.682,5.396,v,.064,1.078,.515,vidrios[4])
+ }
+ b(12.952,7.352,1.34,1.37,.879,1.46,0x42758d)
+ b(12.952,7.838,1.34,1.447,.097,1.531,0x27475c)
+ for(const v of [-4.429,5.657]){
+  b(10.479,4.487,v,.588,.789,1.098,0xbac4ca)
+  if(alta)d.esfera(10.175,4.492,v,.048,.318,.318,0x59686b)
+ }
+ // Retorno del lindero de la derecha y patio posterior estimados.
+ for(let i=0;i<7;i++){
+  const v=-15.156+i*3.505
+  b(46.86,5.03,v,.149,1.638,1.288,cal)
+  b(46.947,5.03,v,.074,1.473,1.149,vidrios[(i+2)%6])
+ }
+ for(let i=0;i<8;i++){
+  const u=19.737+i*3.495
+  b(u,5.196,-17.434,1.375,1.337,.136,cal)
+  b(u,5.196,-17.516,1.23,1.207,.083,vidrios[i%6])
+ }
+ // Paneles oscuros dispuestos en dos faldones. Inclinación paralela
+ // al tejado. Las divisiones de las células son estimadas.
+ function paneles(x,y,z,w,f,alfa,giro,n){
+  d.superficie(x,y,z,'Paneles de la carrera 52',T=>{
+   const geometria=new T.BoxGeometry(w,.09,f)
+   geometria.rotateX(alfa)
+   geometria.rotateY(giro)
+   return {geometria}
+  },0x324d63)
+  if(!alta)return
+  const p=(u,v)=>[x+u*cos(giro)+v*sin(giro)*cos(alfa),y+.062-v*sin(alfa),z-u*sin(giro)+v*cos(giro)*cos(alfa)]
+  for(let i=0;i<=n;i++){
+   const u=w*(i/n-.5)
+   d.viga(...p(u,-f/2),...p(u,f/2),.024,acero)
+  }
+  for(const t of pares){
+   d.viga(...p(-w/2,t*f/2),...p(w/2,t*f/2),.026,acero)
+   for(const s of pares){
+    const [u,h,v]=p(s*w*.389,t*f*.353)
+    d.viga(u,h-.072,v,u,h-.739,v,.052,antracita)
+   }
+  }
+ }
+ paneles(19.382,7.551,5.24,5.331,2.738,.178,0,4)
+ paneles(13.057,7.444,7.397,2.811,1.592,.237,-PI/2,3)
  d.orientar()
 }
 
@@ -718,8 +826,14 @@ export const buenaDos=[
    ojo:[mundo(locales,-4.61,-47.03)[0],1.39,mundo(locales,-4.61,-47.03)[1]],
    rumbo:-locales[2]+atan2(6.02,-20.5),inclinacion:-.102,campo:59,encuadre:.482}],
   ...camara(locales,-44,16,-8,3,-.025),ocultar:[locales.slice(0,2)],dibujar:luxury},
- {id:'buena-casas52',n:'Casas de la carrera 52',dir:'Junto a Atlantis Suites',fuente:foto52,alcance:'A la derecha de la torre',
-  ...camara(casas,-2,30.2,0,13,-.018),ocultar:[casas.slice(0,2)],dibujar:casas52},
+ {id:'buena-casas52',n:'Casas de la carrera 52',dir:'Junto a Atlantis Suites',fuente:foto52,alcance:'Primer saliente y muro junto a Atlantis',
+  perspectivas:[
+   vistaCasas('ventanal','Ventanal junto al hotel',7.297,2.219,18.882,14.19,4.797,10.605,53,.441),
+   vistaCasas('paneles','Cubiertas y paneles',-.861,13.232,45.953,15.229,6.62,9.153,34,.366),
+   vistaCasas('calados','Celosía y costado del jardín',7.781,2.141,17.148,12.826,2.681,13.037,51,.498)
+  ],
+  ...camara(torre,13.532,27.491,14.192,10.618,-.078),
+  ocultar:[casas.slice(0,2)],huella:limite52,alto:8.64,dibujar:casas52},
  {id:'buena-alkosto',n:'Alkosto Buenavista',dir:'Calle 98 #51B-91',fuente:'https://www.coninsa.co/arquitectura/proyectos/productivo-comercio/alkosto-barranquilla/',
   ...camara(esquina,30,18,-1,-2.7,-.127),ocultar:[[-3110.8,-1292.6]],dibujar:alkosto},
  {id:'buena-bonavista',n:'Altos de Bonavista',dir:'Calle 99 #58-112',

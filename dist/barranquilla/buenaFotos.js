@@ -1071,20 +1071,99 @@ brizzo.perspectivas.push(
 // La rampa del patio termina en la esquina que deja libre la torre.
 // La foto enseña el cerramiento lateral y el pasillo hasta el núcleo
 // ciego. Se conservan las ocho plantas del modelo y el contorno OSM.
+// Los vanos del extremo que asoma sobre la portería se distinguen en
+// la foto diurna. El resto de la crujía se mantiene como aproximación.
+function alaFrente(d,b,alta){
+ const crema=0xf4dda1,miel=0xe5c47e,marco=0xeeeae0,blanco=0xf6f4ed,
+       ocre=0xd6c19a,azul=0x587479
+ b(-44.646,12.287,7.847,8.387,27.106,1.194,crema)
+ b(-50.36,12.218,7.387,3.21,26.464,.354,0xdfd5c2)
+ b(-51.88,12.218,7.621,.17,26.464,1.041,marco)
+ b(-48.798,12.391,7.764,.147,26.65,1.472,miel)
+ b(-44.646,25.857,7.888,8.465,.089,1.258,ocre)
+ // Bandas corridas con pasamanos claros y antepecho macizo.
+ for(let i=0;i<8;i++){
+  const y=.7643+i*3.0383
+  d.planta('alameda-bulevar-'+(i%2),-48.84,y,8.444,0,1,c=>{
+   // Galería a la izquierda, remetida tras la baranda de tres tablas.
+   c(-1.539,1.55,-.817,2.837,2.042,.157,i%2?0x62605a:0x71675c)
+   c(-1.553,0,-.708,3.119,.232,.819,blanco)
+   for(const h of [.184,.435,.697])c(-1.555,h,-.308,3.053,.128,.083,marco)
+   c(-1.555,.952,-.306,3.053,.067,.082,blanco)
+   for(const u of [-2.866,-.362])c(u,.523,-.298,.074,1.029,.089,marco)
+   for(const u of [2.609,6.389]){
+    // La banda conserva dos ritmos. Solo la hoja inferior es fija.
+    const w=u<4?2.329:1.932
+    c(u,1.676,.09,w+.136,1.612,.081,ocre)
+    c(u,1.676,.126,w,1.513,.065,u>4?(i%2?0x49656b:0x99b6b4):(i%2?0x9dbcb8:0x8aafa9))
+    c(u,.899,.147,w+.17,.079,.207,marco)
+    c(u,2.465,.146,w+.119,.048,.154,marco)
+    if(alta){
+     for(const t of [-1,0,1])c(u+t*(w/2-.014),1.674,.179,.038,1.561,.059,marco)
+     c(u,1.218,.173,w,.047,.06,marco)
+     if(u>4&&i%2)c(u-.411,1.854,.163,.769,1.173,.022,0x384344)
+    }
+   }
+   if(alta){
+    c(4.16,.088,.012,8.362,.024,.019,miel)
+    c(5.22,1.496,.013,.024,3.011,.021,miel)
+   }
+  })
+  for(let j=0;j<2;j++){
+   const l=j?-30.151:-40.453,r=j?-19.4:-30.151,x=(l+r)*.5,w=r-l
+   d.planta('alameda-pareja-'+j+'-'+(i%2),x,y,8.04,0,1,c=>{
+    c(0,.008,.474,w,.188,2.216,marco)
+    c(0,.246,1.477,w,.282,.201,blanco)
+    c(0,1.023,1.53,w,.062,.084,marco)
+    c(0,1.429,-.632,w-.038,2.772,.237,0xe5decf)
+    for(const t of lados){
+     const u=t*w*.25,k=t<0?i%2:j
+     c(u,1.381,-.472,w*.417,2.399,.142,k?0x54797a:0x465859)
+     c(u-t*.874,1.419,-.381,1.004,2.368,.04,k?0x96aba7:0x6f8581)
+     if(alta){
+      for(let a=-2;a<=2;a++)c(u+a*w*.101,1.422,-.349,.049,2.381,.053,marco)
+      c(u,.976,-.342,w*.408,.029,.068,marco)
+     }
+    }
+    // Los tabiques finos separan dos pares de ventanales.
+    c(0,1.531,.408,.298,3.032,2.282,marco)
+    for(const t of lados)c((w*.5-.093)*t,1.531,.286,.184,3.031,2.166,blanco)
+    for(let a=0;a<=8;a++)c(w*(a/8-.5),.711,1.552,.044,.736,.058,marco)
+    if(!alta)c(0,.704,1.49,w-.08,.61,.061,azul)
+   })
+   if(alta){
+    d.cristalClaro(x,y+.692,9.528,w-.201,.617,.026,0xbad8da)
+    if((i===3&&j===1)||(i===1&&!j)){
+     for(let k=0;k<3;k++){
+      b(x-2.81+k*.577,y+.311,8.78,.418,.46,.398,0xb8916f)
+      d.mata(x-2.79+k*.577,y+.542,8.804,.638+i*.069,k*.897,0x478247)
+     }
+    }
+   }
+  }
+ }
+ b(-29.922,25.067,8.582,21.119,.214,2.094,blanco)
+ b(-29.922,25.318,9.397,21.119,.382,.342,marco)
+ b(-29.21,25.648,8.646,8.264,.783,1.597,marco)
+ b(-29.21,26.055,8.686,8.434,.122,1.714,blanco)
+ b(-19.257,12.644,8.391,.383,25.532,1.644,crema)
+}
 function alaTorres(d,t){
  const {b,ventana,terraza,remate,alta}=obra(d,t)
  const blanco=0xf2efe8,marfil=0xe5d3a1,sombra=0x938e80,humo=0x537775
  const principal=0xece9e0
- b(-7.65,11.6,.04,88.63,27.08,16.08,principal)
+ b(-35.6825,11.6,-.381,32.565,27.08,15.238,principal)
+ b(8.6325,11.6,.04,56.065,27.08,16.08,principal)
+ alaFrente(d,b,alta)
  remate(25.16,88.63,16.08,estuco,-7.65,.04)
  // El cuerpo bajo la galería queda 1,44 m por detrás de la baranda.
  b(44.37,11.6,-3.613,15.35,27.08,8.774,0xd0c4ad)
  b(38.904,11.6,1.414,4.521,27.08,1.703,marfil)
  b(50.167,11.6,1.573,3.787,27.08,2.043,principal)
  remate(25.16,15.35,10.22,estuco,44.37,-2.89)
- // Paños de las habitaciones que dan al bulevar y al patio.
- for(let j=0;j<4;j++){
-  const k=22.1575,m=-51.965+k*(j+.5)
+ // Los otros tramos de la fachada y el reverso se estiman.
+ for(let j=0;j<3;j++){
+  const k=56.065/3,m=-19.4+k*(j+.5)
   for(const s of lados){
    const u=m+k*.41*s
    b(u,12.476,8.197,k*.18,25.17,.638,blanco)
@@ -1104,7 +1183,7 @@ function alaTorres(d,t){
    terraza(m,y,8.08,k*.62,1.38,cal,0x789599)
    // Antepecho blanco y pasamanos sobre el vidrio del balcón.
    b(m,y+.266,9.357,k*.62,.426,.204,blanco)
-   ventana(m,y+1.46,-8,k*.78,1.75,tono(i+2,j))
+
    if(alta){
     b(m,y+1.33,8.227,.21,2.6,.24,cal)
     for(const s of lados){
@@ -1114,6 +1193,8 @@ function alaTorres(d,t){
    }
   }
  }
+ for(let j=0;j<4;j++)for(let i=0;i<8;i++)
+  ventana(-51.965+22.1575*(j+.5),2.03+3.06*i,-8,17.28285,1.75,tono(i+2,j))
  // Aberturas de esquina, canto de concreto, corredor con tres tubos,
  // puertas de servicio y máquinas de aire a distintas alturas.
  for(let j=0;j<8;j++){
@@ -1167,37 +1248,52 @@ function alaTorres(d,t){
 const ejeAlameda=[-2573.79,-2114.51,5.93]
 const [xAlameda,zAlameda]=punto(ejeAlameda,6.278,0)
 portales[677562759]={x:xAlameda,z:zAlameda,ancho:33.5}
+// Junto a la cerca se lee el nombre de frente aunque el plano de
+// los barrotes se ve oblicuo. La profundidad del jardín se estima.
+const pared64=[...punto(ejeAlameda,-8.71,2.681),ejeAlameda[2]+1.035]
 function alaAcceso(d,p){
- const {b,placa,alta}=obra(d,p)
- const crema=0xe2c592,musgo=0x536f37
- // Muro curvo con una moldura de mayor espesor y un pequeño distintivo.
- d.ventanaArco(-6.61,.641,-.511,4.166,2.657,.595,0xbfa06e)
- d.ventanaArco(-6.61,.62,-.463,3.922,2.551,.576,crema)
- b(-6.61,.034,-.534,4.325,.405,.871,0xc3a779)
- placa('Alameda',-6.61,1.014,-.141,2.825,false,true)
- placa('Campestre',-6.61,.731,-.141,1.914,false,true)
- b(-6.61,1.53,-.136,.318,.327,.086,0xf1e5c5)
- if(alta){
-  for(const i of lados){
-   d.viga(-6.61,1.438,-.081,-6.61+.134*i,1.641,-.081,.019,basalto)
-   b(-6.61+i*1.851,.81,-.148,.081,1.479,.066,0xc9af85)
+ const {b,alta}=obra(d,p)
+ const musgo=0x536f37
+ {
+  const {b,placa}=obra(d,pared64)
+  d.ventanaArco(0,.641,-.056,4.402,2.546,.512,0xbfa06e)
+  d.ventanaArco(0,.598,.017,4.224,2.427,.539,0xe2c592)
+  b(0,.115,-.013,4.604,.427,.923,0xc3a779)
+  placa('Alameda',0,.957,.341,2.615,false,true)
+  placa('Campestre',0,.647,.341,1.794,false,true)
+  b(0,1.45,.312,.37,.353,.053,0xf1e5c5)
+  if(alta){
+   for(const i of lados){
+    d.viga(0,1.352,.361,.134*i,1.569,.361,.025,basalto)
+    b(i*1.994,.951,.319,.066,1.274,.065,0xc9af85)
+    b(i*2.213,.756,0,.241,1.663,.495,arena)
+   }
   }
+  d.orientar(...p)
+ }
+ // Palmeras delante del testero y seto entre la cerca y el muro.
+ for(const [x,z,h] of [[-17.54,-1.528,11.3],[-15.649,-2.517,12.172],[-11.126,-1.358,10.784]])
+  d.arbol(x,z,h,'palma')
+ for(let i=0;i<9;i++){
+  const x=-9.934+i*.581
+  d.esfera(x,.574,.161,.531,.546,.454,i%2?0x467347:0x52733b)
+  if(alta)d.mata(x,.549,.259,.69+.13*sin(i),i*.78,0x69923c)
  }
  // Tramos macizos cortos y barrotes del lado del jardín. Se deja libre
  // el carril que desemboca en la calle frente al monolito.
- for(const [u,l] of [[-9.572,1.856],[-3.565,1.873],[5.994,6.472]]){
+ for(const [u,l] of [[-7.291,6.42],[6.385,4.39]]){
   b(u,-.055,-.405,l,.581,.288,estuco)
   for(const y of [.31,1.83])b(u,y,-.405,l,.058,.102,cal)
   for(const s of lados)b(u+s*(l*.5-.045),.823,-.405,.126,2.356,.139,cal)
   const n=Math.ceil(l/(alta?.151:.45))
   for(let j=1;j<n;j++)b(u+l*(j/n-.5),1.055,-.413,.052,1.547,.055,cal)
  }
- for(const [u,w] of [[-3.655,1.284],[5.373,4.785]]){
+ for(const [u,w] of [[-4.712,1.144],[6.362,4.161]]){
   b(u,.193,.089,w,.658,.688,musgo)
   if(alta)for(let j=.154;j<w;j+=.285)
    d.esfera(u-w*.5+j,.561+.059*sin(j*12),.097,.233,.208,.382,cos(j*8)<0?0x385e35:musgo)
  }
- for(const u of [3.293,7.909]){
+ for(const u of [4.463,7.909]){
   d.tronco(u,1.155,.124,.056,.056,2.843,cal)
   d.tronco(u,2.541,.124,.278,.075,.127,cal)
   d.esfera(u,2.439,.124,.112,.135,.119,0xf0e9b7)
@@ -1206,12 +1302,20 @@ function alaAcceso(d,p){
  d.arbol(5.75,-1.797,4.446,'palma')
 }
 const alameda=visita('alameda','Alameda Campestre','Carrera 64 #98-90',677562759,
- ejeAlameda,[4,19,-3,-8,-.245],
+ ejeAlameda,[4,19,-10,-8,-.176],
  [[-2550.2,-2162.6,.759]],alaTorres,alaAcceso,
- [rect(ejeAlameda,-6.61,-.511,4.166,.595),rect(ejeAlameda,5.994,-.405,6.472,.29)])
+ [rect(pared64,0,-.056,4.579,.607),rect(ejeAlameda,-7.291,-.405,6.42,.288),rect(ejeAlameda,6.385,-.405,4.39,.29)])
 
 
-alameda.alcance='Costado de la rampa según foto · repetición de vanos y cara al bulevar estimadas'
+alameda.alcance='Galería, dos columnas de ventanas y balcones sobre la entrada según foto. Costado de la rampa contrastado. El resto del bloque se aproxima.'
+alameda.perspectivas=[
+ {vista:'bulevar',nombre:'Galería y balcones de la entrada',origen:[-2550.2,-2162.6],
+  ojo:[-2562.19917,2.90351,-2096.34839],rumbo:-.678915,inclinacion:-.072128,
+  campo:59.01927,alabeo:-.006239,horizonte:.285044,encuadre:.81},
+ {vista:'vanos',nombre:'Ventanales del bloque amarillo',origen:[-2550.2,-2162.6],
+  ojo:[-2562.19917,2.90351,-2096.34839],rumbo:-.314206,inclinacion:-.318721,
+  campo:51,alabeo:0,encuadre:.23}
+]
 
 // El número de la fachada de Toledo identifica la carrera 58. Se recorta
 // el muro aquí en vez de usar la llegada automática por la calle 99.

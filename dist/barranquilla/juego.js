@@ -1,3 +1,4 @@
+import {encuadrarToma} from './encuadrarToma.js'
 import {accesoMallplaza,pasarela} from './mallplaza.js'
 import {pisoMarisol} from './villaMarisol.js'
 import {pisoIpanema} from './ipanema.js'
@@ -594,7 +595,7 @@ async function iniciar(){
    const campo=campoToma
     ?max(campoToma+(edificio.toma.fotoVertical?0:12*acotar(1-cam.aspect,0,1)),marco?min(105,360/PI*Math.atan(marco/cam.aspect)):0)
     :mostrar?base+cerca*(acotar(360/PI*Math.atan(edificio.encuadre/cam.aspect),base,111)-base):base
-   if(campo!==cam.fov&&panelFotos.hidden&&!sitio){cam.fov=campo;cam.updateProjectionMatrix()}
+   if(panelFotos.hidden&&!sitio)encuadrarToma(cam,campo,campoToma&&edificio.toma)
    campoAviso=!!(mostrar||campoToma)
   }
   let l=panorama?132:primera?0:pie?4.1:avion?18:bus?15.5:8.2
