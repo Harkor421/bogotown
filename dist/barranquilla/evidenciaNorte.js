@@ -2,6 +2,10 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "riomar-duquesa":{"nivel":"frente","fuente":"norte/rioDuquesa","nota":"Vitrinas a dos alturas, portón blanco, baldosas y parqueadero lateral según la foto oficial. Fondo del local y alzados laterales estimados.","fotos":[["foto de la sede Barranquilla","https://www.duquesainternacional.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-16-at-13.50.27.jpeg"]],"ficha":"https://www.duquesainternacional.com/"},
+ "riomar-corto-59b":{"nivel":"planta","fuente":"norte/rioEntrePatios","nota":"Planta junto al antejardín de la casa del 85-156. Placa pendiente. Sin foto propia. Altura, uso y fachada provisionales.","fotos":[]},
+ "riomar-tras-ocre":{"nivel":"planta","fuente":"norte/rioEntrePatios","nota":"Planta en L detrás del bloque de cuatro niveles. Se desconoce si comparten acceso. Sin foto propia. Altura, uso y fachada provisionales.","fotos":[]},
+ "riomar-cubierto-64":{"nivel":"planta","fuente":"norte/rioEntrePatios","nota":"Cuerpo de unos cuatro por seis metros. Propiedad y relación con los vecinos por verificar. Sin foto propia. Altura, uso y fachada provisionales.","fotos":[]},
  "riomar-kr58-90-88":{"nivel":"planta","fuente":"norte/rioPatios59","nota":"Planta de OpenStreetMap. Niveles según el mapa. Placa próxima por comprobar. Fachadas, cubierta y acceso pendientes de foto.","fotos":[]},
  "riomar-kr58-91-144":{"nivel":"planta","fuente":"norte/rioPatios59","nota":"Planta de OpenStreetMap. Niveles según el mapa. Placa próxima por comprobar. Fachadas, cubierta y acceso pendientes de foto.","fotos":[]},
  "riomar-kr58-lote-675043632":{"nivel":"planta","fuente":"norte/rioPatios59","nota":"Planta de OpenStreetMap. Niveles según el mapa. Fachadas, cubierta y acceso pendientes de foto.","fotos":[]},

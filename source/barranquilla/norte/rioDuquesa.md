@@ -1,0 +1,13 @@
+# Duquesa Internacional · Calle 94
+
+[Vitrina desde la 94](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-duquesa&vista=vitrina) · [Vista alta](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-duquesa&vista=vestidos) · [Vidriera a nivel del parqueadero](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-duquesa&vista=local)
+
+## Identificación
+
+La firma indica calle 94 #52C-14 en la [sección de sedes](https://www.duquesainternacional.com/) y en la [tienda](https://www.duquesainternacional.com/tienda-duquesa). En la primera enlaza la [foto de la sede Barranquilla](https://www.duquesainternacional.com/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-16-at-13.50.27.jpeg). El archivo del modelo no requiere descargar la fotografía para jugar. La [huella 674225238](https://www.openstreetmap.org/way/674225238) tiene un frente escalonado hacia la 94, un fondo alineado y un tramo adelantado a la derecha. La marca de nomenclatura queda a 1,37 m del quiebre en el sentido longitudinal y a 8,22 m hacia la vía respecto al paño atrasado. La casa de la [planta 674225237](https://www.openstreetmap.org/way/674225237) queda atrás y conserva su dirección de la 52C. Cartografía de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright) y [nomenclatura distrital](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105).
+
+## Ajuste del frente
+
+La planta mide cerca de 17,25 m de ancho, con un quiebre de 3,21 m y unos 6,59 m desde el quiebre hasta el patio posterior. Se conserva la escala horizontal de la cartografía. En la foto la vitrina prolonga hacia la izquierda el cuerpo adelantado en planta. Tiene tres vestidos claros, un letrero vino con letras doradas, una ventana pequeña a su derecha y una franja de sombra bajo el voladizo. En el nivel inferior se ve el escaparate iluminado junto a la explanada de baldosas. Se modelaron los pliegues de los vestidos, las luces sobre el cerramiento y el enrejado de la puerta. Cada escaparate tiene profundidad propia.
+
+La [prueba de geometría](prueba_rioDuquesa.mjs) proyecta 31 marcas sobre la foto de 750 × 1000, incluidas cinco luces del cerramiento que quedan por delante del edificio. La desviación RMS de 3,78 píxeles corresponde a la misma perspectiva en que se hizo el ajuste. El modelo usa 7,48 m en el frente alto, con dos niveles. La altura, la profundidad de las vitrinas y la distribución de la tienda son aproximaciones. Los laterales y el patio del fondo quedan por verificar. Se probaron tres cámaras en ambas calidades de dibujo. El color aparente depende de la hora dentro del juego.
