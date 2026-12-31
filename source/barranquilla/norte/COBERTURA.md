@@ -5,12 +5,12 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
-| Riomar | 358 | 196 | 162 | 68 |
+| Riomar | 358 | 205 | 153 | 64 |
 | Altos De Riomar | 612 | 234 | 378 | 163 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1463 | 540 | 231 |
+| Total | 2003 | 1472 | 531 | 227 |
 
-145 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+141 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 57 | 151 | 187 | 7 | 14 | 46 | 0 | 367 |
-| Riomar | 22 | 13 | 91 | 1 | 0 | 6 | 5 | 58 |
+| Riomar | 22 | 13 | 93 | 1 | 0 | 7 | 5 | 64 |
 | Altos De Riomar | 27 | 31 | 71 | 9 | 0 | 38 | 0 | 58 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 112 | 377 | 360 | 17 | 14 | 90 | 5 | 488 |
+| Total | 112 | 377 | 362 | 17 | 14 | 91 | 5 | 494 |
 
-866 huellas tienen alguna referencia visual del sitio o del conjunto, con 790 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 597 huellas con modelo.
+868 huellas tienen alguna referencia visual del sitio o del conjunto, con 796 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 604 huellas con modelo.
 
 [Revisar 1891 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1423 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1432 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -93,10 +93,17 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-58-84-38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-58-84-62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-58-techo-pardo | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| riomar-59-103 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59-104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59-116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59-125 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-59-139 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-59-154 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-29-85 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-59-ala-corta | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-ala-doble | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-junto-angolo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59b-129 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-59b-156 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-157 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-185 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -104,6 +111,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-59b-85-32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59b-85-fondo | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-59b-85-pareja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59b-88 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59b-ala-patio | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59b-casa-retiro | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-59b-nueve | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
@@ -231,6 +239,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-esquina-90b-57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-esquina-clara-86 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-estacion-bosques | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-fondo-129 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-fondo-58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-fondo-59b | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-forest-59 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

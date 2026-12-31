@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-59-139':1,'riomar-59-125':1,'riomar-59-103':1,'riomar-59-154':1,'riomar-59-116':1,'riomar-59-104':1,'riomar-59b-129':1,'riomar-fondo-129':1,'riomar-59b-88':1,
  'riomar-54-91-150':1,'riomar-54-franja':1,
  'riomar-59-ala-doble':1,'riomar-59-ala-corta':1,'riomar-58-techo-pardo':1,
  'riomar-estacion-bosques':1,

@@ -25,7 +25,7 @@ Se hizo una segunda comprobación de perspectiva usando el sistema local del pat
 
 | Referencia | Abscisa estimada en la imagen | Proyección del modelo |
 | --- | ---: | ---: |
-| Torre de luces de la curva | 135 | 133 |
+| Torre de luces de la curva | 135 | 149 |
 | Cubierta gris | 0–100 | −30–86 |
 | Casa de la ventana horizontal | 190–270 | 194–265 |
 | Bloque blanco | 275–345 | 275–349 |
@@ -47,3 +47,9 @@ La [fotografía de El Heraldo del 22 de abril de 2018](https://www.elheraldo.co/
 
 * [Retornos de Park 100](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-park-tribuna&vista=retornos), huella 751602086. Se distinguen ranuras y vanos de diferente ancho al girar cada paño, un paño mayor sobre el remate claro y bajantes en las esquinas. Se añadieron al modelo sin mover los cinco paños principales. La secuencia se prolongó en las plantas bajas ocultas por las gradas, con una distribución estimada. La altura anterior se mantiene porque el techo de la foto de obra no da una referencia de nivel fiable.
 * [Jardín junto a la recta](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-recta-gris&vista=jardin), huella 751602073. Se distinguen las dos aguas, dos hileras de huecos oscuros y cajas bajo algunos vanos. Se retiró el balcón continuo que atravesaba ese lado. El extremo con terraza se estima a partir de la vista desde Mykonos, que muestra un estado distinto. El toldo azul se ve también en la toma cenital de noviembre de 2018. Se agrupó el arbolado junto al muro y se ajustó la plataforma para respetar el lindero de la piscina contigua. La forma de los equipos, el número de vanos tras las plantas, la vigencia del toldo y la altura de cada nivel están pendientes de comprobación. Se mantienen los tres niveles del inventario, aunque solo se reconocen dos filas de ventanas desde este lado.
+
+## Comprobación de la torre de luces desde el balcón
+
+El [contraste con las dos curvas](villaPista.md) sitúa el eje de la torre de la 49D en u = 32,45 y v = −21,56, frente a los 30,21 y −20,15 anteriores. En el ajuste horizontal original de la tabla la torre pasa de la columna 133 a la 149. La diferencia de 14 píxeles se conserva explícitamente. Se da prioridad a la posición de la base respecto al límite de la pista en la vista cenital.
+
+La prueba `prueba_curvaVilla.mjs` hace otra comprobación en tres dimensiones a partir de los tejados de las casas, la obra y los dos edificios altos. Se ajustó la cámara dejando fuera los dos puntos del poste. Se estima u = 68,42, v = 92,57 y altura 20,60 m sobre el óvalo, con focal de 444,77 píxeles para la foto de 1000 × 750. La proyección de la luz superior cae en (146, 325) frente a (135, 316) en la foto. El extremo bajo cae en (154, 420) frente a (138, 415). Es una orientación aproximada y no identifica el apartamento desde donde se hizo la toma. Se verificó la línea de visión del reflector en los dos niveles de detalle.

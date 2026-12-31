@@ -150,16 +150,33 @@ function tribuna(d,b){
  for(const s of [-1,1]){
   d.viga(s*31.983,-.42,22.12,s*32,8.01,20.257,.299,blanco)
   d.viga(s*31.983,-.42,22.12,s*31.245,6.526,23.36,.223,blanco)
-  // Torres de iluminación en el borde opuesto a la marquesina.
-  const x=s*30.21,z=-20.15
-  for(const t of [-1,1])b(x+.816*t,7.47,z,.219,15.404,.28,acero)
-  for(let i=0;i<11;i++)b(x,.763+i*1.365,z,1.862,.122,.269,acero)
-  for(let j=0;j<3;j++)for(const k of [-1,0,1]){
-   b(x+k*.56,13.626+j*.535,z+.112,.431,.317,.366,metal)
-   b(x+k*.56,13.626+j*.535,z+.322,.339,.217,.062,0xfffbe1)
+ }
+ // Las dos patas de cada soporte se ven separadas en las fotos de
+ // las dos curvas. Las bases caen a distinta distancia de la recta.
+ for(const [x,z,a] of soportes){
+  const h=altura(x,z),u=cos(a),v=sin(a)
+  const pieza=(i,y,j,w,l,f,t)=>b(x+i*u+j*v,y,z-i*v+j*u,w,l,f,t,a)
+  for(const s of [-1,1]){
+   pieza(1.131*s,(h+18.262)/2,0,.317,18.93-h,.406,humo)
+   pieza(1.131*s,h+.209,0,.491,.707,.583,0xafa99c)
+  }
+  for(const y of [2.751,5.846,8.938,12.032,15.128,18.224]){
+   pieza(0,y,0,2.827,.297,.442,humo)
+   if(d.detalle)pieza(0,y-.143,.181,2.786,.049,.135,0x928d84)
+  }
+  for(const s of [-1,0,1])pieza(1.184*s,19.553,-.143,.069,2.709,.087,metal)
+  for(let j=0;j<3;j++){
+   const y=18.781+j*.841
+   pieza(0,y-.162,0,2.988,.105,.118,metal)
+   for(const k of [-1,0,1]){
+    pieza(k*.957,y,.112,.493,.412,.414,metal)
+    pieza(k*.957,y,.333,.378,.282,.062,0xfffbe1)
+    if(d.detalle)pieza(k*.957,y,-.122,.325,.269,.183,0x353739)
+   }
   }
  }
 }
+const soportes=[[-40.74,-18.77,.468],[32.45,-21.56,-.461]]
 const aluminio=0xdce0e1
 function cujavante(d){
  d.orientar(X,Z,A)
@@ -290,17 +307,34 @@ function casaBlanca(d){
   for(let j=0;j<4;j++)b(11.359,6.112+j*.134,13.083,.119,.066,.976,0x6e7475)
   for(let j=0;j<3;j++)b(11.354,5.484+j*1.063,12.073,.19,.046,.335,acero)
  }
- // Ventanas alargadas bajo la caja superior y retorno de la terraza.
- ventana(b,-3.163,4.105,11.912,5.444,1.506,0x444344,0,3)
- ventana(b,5.522,3.882,13.802,5.351,1.487,0x535455,0,3)
- ventana(b,9.822,3.883,13.802,1.716,1.501,0x444a4e)
- b(5.064,6.86,13.639,8.785,3.459,1.277,blanco)
- ventana(b,5.838,6.785,14.289,6.357,2.073,0x534c49,0,3)
- b(5.849,6.682,14.495,6.384,.065,.071,acero)
+ // Sobre el cierre aparecen cinco huecos de tamaños distintos.
+ // El vano alto derecho queda dentro de una caja blanca y una celosía.
+ for(const [x,z,y,w,h] of [[-4.173,11.91,4.098,2.822,1.398],[-1.901,11.91,4.492,.899,.802],
+   [-.485,11.911,4.492,1.027,.802],[2.916,13.801,4.161,2.476,1.325],[6.953,13.802,3.948,3.938,1.587]]){
+  ventana(b,x,y,z,w,h,x>5?0x584946:0x393b41,0,w>2?3:1)
+ }
+ b(5.876,6.841,13.64,9.281,3.462,1.282,blanco)
+ ventana(b,4.262,6.873,14.286,4.903,1.763,0x544748,0,3)
+ ventana(b,8.889,6.821,14.286,1.392,1.991,0x363b40)
+ b(4.204,6.033,14.429,5.274,.586,.478,blanco)
+ b(8.941,6.106,14.544,2.154,.324,.757,blanco)
  b(.027,7.182,13.536,3.412,3.43,1.645,blanco)
- ventana(b,.232,7.117,14.393,1.153,.474,metal)
+ ventana(b,.896,7.199,14.393,.755,.471,0x282c30,0,1)
  b(-4.219,6.853,11.853,5.057,3.02,.621,blanco)
  ventana(b,-4.158,6.809,12.184,4.522,1.88,0x424748,0,3)
+ b(-4.223,5.974,12.416,5.057,.721,.603,0xaba39a)
+ b(-3.985,7.914,12.434,5.569,.237,.714,humo)
+ b(-7.268,4.235,8.815,2.216,3.233,5.378,blanco)
+ b(-7.213,5.929,8.878,2.843,.166,5.785,0x595a60)
+ ventana(b,-7.199,4.598,11.522,.961,1.141,metal,0,1)
+ if(d.detalle){
+  for(let j=0;j<10;j++)b(4.264,6.391+.145*j,14.439,4.857,.037,.057,0x968478)
+  for(let j=0;j<6;j++)b(6.957,3.333+.251*j,13.958,3.917,.033,.049,0x796c64)
+  for(const x of [7.284,7.742])b(x,6.859,14.369,.065,1.823,.154,humo)
+  b(-4.251,6.335,12.483,5.047,.077,.535,humo)
+  b(-2.657,6.063,12.727,.614,.581,.052,0xbdb5aa)
+  d.tronco(-2.662,6.188,12.683,.137,.107,.386,0x81766a)
+ }
  b(-.886,8.391,-3.506,8.764,.399,5.76,humo)
  b(2.179,8.391,5.27,14.894,.399,11.792,humo)
  const n=d.detalle?41:12
@@ -318,11 +352,17 @@ function casaBlanca(d){
  d.adoquin(-1.154,-20.945,9.74,13.457,0xbfb7af)
  d.orientar(X,Z,A)
  b(-35.134,2.329,-23.077,19.127,5.685,.432,0x858c98,.074)
- for(let j=0;j<54;j++){
-  const x=-42.23+j*.302
-  b(x,5.55,-23.03-(x+35)*.074,.093,1.193,.106,blanco)
+ // Tramo claro sobre la parte central del muro, entre la dependencia
+ // lateral y el patio. El extremo izquierdo conserva alambre superior.
+ for(let j=0;j<39;j++){
+  const x=-37.581+j*.302
+  b(x,5.704,-23.077-(x+35.134)*.074,.091,1.279,.111,blanco)
  }
- b(-34.22,6.18,-23.116,16.69,.069,.166,blanco,.074)
+ b(-31.838,6.336,-23.321,11.701,.091,.153,blanco,.074)
+ if(d.detalle){
+  for(let j=0;j<4;j++)b(-43.657+j*1.826,5.503,-22.465-j*.135,.057,.84,.054,metal)
+  for(let j=0;j<5;j++)b(-40.912,5.321+j*.142,-22.649,5.706,.027,.032,metal,.074)
+ }
  d.orientar()
 }
 
@@ -334,20 +374,35 @@ function bloqueOcre(d){
  b(12.112,6.273,4.607,6.991,17.636,7.576,crema)
  b(15.93,6.234,2.716,1.118,17.699,3.659,ocre)
  b(-.646,6.412,9.608,9.497,17.436,2.468,ocre)
- for(const v of [-11.75,-7.608,2.766,7.306,12.98]){
+ // Detrás de la curva hay antepechos opacos. En el paño de color
+ // teja la ventana es corrida, sin la franja de balcón de los lados.
+ for(const [x,z,w] of [[-11.689,8.614,3.667],[-7.611,8.614,3.513],
+   [6.847,8.617,4.077],[13.099,8.449,3.005]]){
   for(let j=0;j<5;j++){
-   const z=v===2.766?10.895:8.604,y=1.534+j*2.989
-   ventana(b,v,y,z,3.517,1.65,j%2?0x675c55:metal,0,3)
-   b(v,y-1.217,z+.378,3.899,.281,.94,crema)
-   if(d.detalle)for(let h=0;h<3;h++)b(v,y-.968+h*.349,z+.797,3.822,.043,.056,metal)
-   for(const s of [-1,1])b(v+s*1.87,y-.644,z+.808,.041,.893,.061,metal)
+   const y=1.549+j*2.989
+   ventana(b,x,y,z,w,1.743,j%2?0x544942:0x48434a,0,3)
+   b(x,y-1.011,z+.811,w+.297,1.062,.346,crema)
+   b(x,y-1.389,z+.408,w+.304,.251,1.034,crema)
+   if(d.detalle){
+    b(x,y-.477,z+.825,w+.336,.091,.39,0xf5eed9)
+    b(x-w*.47,y+.416,z+.878,.141,1.841,.178,0x8c583d)
+    b(x+w*.47,y+.377,z+.878,.139,1.784,.158,0x77452f)
+   }
   }
  }
- for(const u of [-15.028,-4.231,.104,10.083,15.04]){
-  const z=u> -5&&u<2?10.983:8.868,w=u===-4.231?2.471:1.739
-  b(u,6.688,z,w,16.981,.781,ocre)
-  if(u===-4.231||u===10.083)b(u,15.973,z-2.817,w+.4,1.921,6.359,ocre)
+ for(const [x,z,w] of [[-15.028,8.868,1.739],[-4.106,10.987,2.619],
+   [3.179,10.934,1.812],[10.118,8.921,2.694],[15.196,8.641,1.213]]){
+  b(x,6.688,z,w,16.981,.781,ocre)
  }
+ for(let j=0;j<5;j++){
+  const y=1.561+j*2.989
+  ventana(b,-.394,y,10.917,4.368,1.542,0x533e37,0,4)
+  b(-.394,y-.826,10.996,4.719,.181,.376,0x8f4f31)
+  if(d.detalle)b(-.327,y+.809,11.014,4.722,.099,.251,0x855133)
+ }
+ b(-1.538,16.067,7.686,5.753,2.103,5.678,ocre)
+ b(9.802,6.691,8.406,3.054,16.956,.971,ocre)
+ b(12.956,15.018,8.613,3.518,.487,1.186,crema)
  for(let j=0;j<5;j++){
   const y=1.563+j*2.989
   for(const x of [-12.931,-8.891,-1.551,4.538,10.212])ventana(b,x,y,-11.092,3.394,1.72,0x5f6567,PI,3)
@@ -356,12 +411,16 @@ function bloqueOcre(d){
   b(-14.86,y+1.238,-11.104,2.784,.437,.658,ocre)
  }
  b(-3.278,15.241,-1.211,25.952,.304,19.893,crema)
- b(-.692,16.163,-3.405,6.778,2.066,6.478,ocre)
+ b(-.692,16.163,-3.405,4.877,2.066,4.378,ocre)
  b(1.888,3.203,-12.396,6.477,.342,3.353,blanco)
  b(1.834,1.44,-11.493,5.774,3.18,.986,metal)
  d.orientar()
 }
 
+function mirador(u,h,v){
+ const [x,z]=puntoPista(u,v)
+ return [x,h,z]
+}
 function vista(x,z,u,v,elevacion){
  const [a,b]=puntoPista(x,z),[c,e]=puntoPista(u,v)
  return {x:a,z:b,a:atan2(c-a,b-e),elevacion}
@@ -387,6 +446,10 @@ function cerramientos(){
    tira(s*(largo+R*cos(a)),R*sin(a),s*(largo+R*cos(b)),R*sin(b),.086)
   }
  }
+ for(const [u,v,a] of soportes)for(const s of [-1,1]){
+  const x=u+s*1.131*cos(a),z=v-s*1.131*sin(a)
+  tira(x-.24*cos(a),z+.24*sin(a),x+.24*cos(a),z-.24*sin(a),.28)
+ }
  return solidos
 }
 export const villaPista=[
@@ -394,7 +457,9 @@ export const villaPista=[
   ...vista(-32.72,-8.26,3.457,12.769,-.077),radio:167,fuente:cenital,
   alcance:'Óvalo y tribuna · distribución de los asientos y altura estimadas',
   perspectivas:[{vista:'eje',nombre:'La recta desde la 49D',origen:[X,Z],ojo:[-3517.894,21.839,-1133.906],
-   rumbo:.85475,inclinacion:.46349,campo:48.476,encuadre:.741}],
+   rumbo:.85475,inclinacion:.46349,campo:48.476,encuadre:.741},
+   {vista:'reflectores',nombre:'Curva de la carrera 50',origen:[X,Z],ojo:mirador(-33.75,2.42,24.82),
+    rumbo:2.199,inclinacion:-.075,campo:54.9,encuadre:.695}],
   solidos:cerramientos(),alto:1.28,dibujar:cujavante},
  {id:'villa-pista-patio',n:'Casa de dos aguas',dir:'Calle 99 · detrás del patinódromo',
   ...vista(-19.19,-4.691,-13.716,-34.48,-.219),radio:114,fuente:foto,
@@ -406,10 +471,14 @@ export const villaPista=[
   ...vista(-24.811,-5.46,-35.091,-24.452,-.293),radio:118,fuente:foto,
   alcance:'Ventanas y muro hacia la pista · frente a la calle estimado',
   perspectivas:[{vista:'costado',nombre:'Ventanas junto a la piscina',origen:[-3471.986,-1174.126],ojo:[-3455.318,12.41,-1167.631],
-   rumbo:1.38084,inclinacion:0.10373,campo:40,encuadre:0.61}],
+   rumbo:1.38084,inclinacion:0.10373,campo:40,encuadre:0.61},
+   {vista:'postigos',nombre:'Ventanas sobre el muro',origen:[X,Z],ojo:mirador(-34.256,2.397,-2.784),
+    rumbo:2.213,inclinacion:-.354,campo:46,encuadre:.449}],
   ocultar:[[-3419.4,-1168.9]],alturaJuego:9.78,pisosJuego:2,dibujar:casaBlanca},
  {id:'villa-pista-ocre',n:'Bloque ocre del patinódromo',dir:'Entorno de la calle 99 y carrera 50',
   ...vista(-40.923,-7.21,-63.47,-42.664,-.281),radio:121,fuente:foto,
   alcance:'Cara hacia la curva · número de pisos y acceso estimados',
+  perspectivas:[{vista:'antepechos',nombre:'Antepechos de la curva',origen:[X,Z],ojo:mirador(-48.516,7.326,-13.457),
+   rumbo:1.902,inclinacion:-.386,campo:41,encuadre:.481}],
   ocultar:[[-3389.9,-1178.5]],alturaJuego:17.2,pisosJuego:5,dibujar:bloqueOcre}
 ]

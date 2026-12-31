@@ -43,3 +43,31 @@ Para reproducir la perspectiva se tomaron como controles el arco de cada extremo
 * Las pilastras del [bloque ocre](https://www.openstreetmap.org/way/751602076) asoman en segundo término. No se dedujo otro número de pisos de esta vista. Para los otros lados véanse [la casa de cubierta gris y Park 100](villaGradas.md) y [Petrópolis](patiosRio.md).
 
 Se conservaron las alturas del juego y las colisiones. En una comprobación aislada con la malla del terreno y los dos niveles de detalle se revisaron las instancias de los tres módulos y los rayos centrales de las seis cámaras nuevas. Estos rayos llegan a la pista, las cuatro viviendas o bloques correspondientes y la cubierta de Petrópolis. La pista y sus tres vecinos sumaron 3881 instancias de cerca y 1470 de lejos en esa prueba. El entorno de prueba simuló el lienzo y los materiales de acabado. Falta el contraste en el navegador con la vegetación y los elementos urbanos de otras capas.
+
+## Desde el borde de la curva
+
+La [galería del parque](https://cl.theinformationspot.com/c/barranquilla/parque/parque-villa-santos) contiene una [fotografía de la curva, de 640 × 480](https://lh5.googleusercontent.com/p/AF1QipNFHChFwW3yqP8C9Fu44vgvPqk47nNHvOPYhApo=w640-k-no). El anuncio sobre los reflectores y la obra sin terminar que se ve detrás de las casas permiten reconocer el estado de ese día. No se conoce la fecha de la toma. Para precisar la posición de la torre de luz se compararon el borde interior, la baranda y las ventanas con las fotos de la Alcaldía de 2018 y 2022 y la [vista desde el aire del lado de la curva](https://pbs.twimg.com/media/Df2glTSWkAAwALE.jpg).
+
+- [Curva de la carrera 50](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-cujavante&vista=reflectores). La pareja de postes sale de la curva, más allá de la recta. La torre de la 49D queda más cerca de la recta. Se sustituyó la distribución simétrica por dos centros en metros del óvalo, (−40,74, −18,77) y (32,45, −21,56). Se ven seis travesaños y tres filas de luminarias. La última fila queda a 20,46 m en la estimación. Las patas tienen colisión por separado. Se conserva el hueco central y se omitió la publicidad temporal. La cámara se situó a 2,42 m de altura cerca de las gradas, en (−33,75, 24,82).
+- [Ventanas sobre el muro](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pista-blanca&vista=postigos) · 751602075. Desde este ángulo se distinguen dos ranuras entre los tres vanos inferiores, el postigo sobre el machón, el paño oscuro de la esquina superior con un resalto claro y la dependencia junto a la torre. A la derecha, la banda clara del cierre es más corta que el muro. La foto de 2022 confirma la distribución. Se estimaron el material de las lamas, las dimensiones y el fondo de la dependencia.
+- [Antepechos y paño teja](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pista-ocre&vista=antepechos) · 751602076. Se corrigieron los antepechos claros de las ventanas y el volumen ocre con huecos oscuros. Sobre el paño central sobresale un solo cuerpo hacia la pista. Se estiman la parte trasera de la azotea y la repetición de ventanas en los niveles más bajos, ocultos por las copas.
+- 751602074. Se usaron la cumbrera, el hueco alargado y el muro de la piscina como referencias de posición. La forma de la casa se conserva.
+
+En la izquierda de la foto se ve otro bloque crema con ventanales que doblan la esquina. La [planta 751602077](villaHilera50.md) tiene un solo nivel en el registro del juego. La toma no basta para asignar esos pisos a un predio concreto. Se mantiene esa casa sin adjudicarle la imagen. Al fondo se ve una obra de varias plantas, también sin atribución precisa.
+
+| Referencia | Foto (x, y) | Juego (x, y) |
+| --- | ---: | ---: |
+| Fila alta de los focos | 330, 64 | 342, 90 |
+| Travesaño inferior | 330, 248 | 342, 271 |
+| Cumbrera blanca | 568, 187 | 593, 192 |
+| Hueco largo junto a la piscina | 517, 201 | 520, 223 |
+| Postigo pequeño | 408, 179 | 377, 186 |
+| Ventanal del cuerpo blanco alto | 439, 181 | 407, 186 |
+| Vano superior a la izquierda | 366, 185 | 342, 196 |
+| Hueco del cuerpo teja | 215, 166 | 192, 165 |
+| Antepecho claro vecino | 246, 176 | 231, 166 |
+| Azotea de color ocre | 203, 136 | 191, 145 |
+
+El error cuadrático medio en distancia es 25,53 píxeles. Los puntos ayudaron a orientar la cámara. El mayor desplazamiento horizontal está en el paño alto blanco, a unos 32 píxeles de su posición en la foto. La [comprobación desde el otro lado](villaGradas.md) utiliza una cámara independiente.
+
+La prueba `node source/barranquilla/norte/prueba_curvaVilla.mjs` mide esas proyecciones, comprueba las cuatro bases, lanza rayos a los puntos visibles y revisa los encuadres en 390 × 844 y 16:9. Incluye los modelos de villaPista y villaGradas y omite obstáculos de capas externas. El óvalo y los tres vecinos suman 3916 instancias en detalle y 1455 a distancia media. No se alteran el peralte, la elevación de la pista ni las alturas registradas de los tres predios.
