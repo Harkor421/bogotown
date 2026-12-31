@@ -420,8 +420,27 @@ function porTorres(d,t){
     terraza(r*4.64,y,s*14.72,6.72,1.51,gris,0x4d6368)
     ventana(r*(w/2-2.11),y+1.44,s*14.6,2.52,1.61,tono(i+2,r),i<5)
     if(alta){
-     b(r*w/2,y+1.35,s*10,.12,1.72,4.74,tono(i,r))
      ventana(r*10.36,y+1.36,s*15.1,1.37,1.42,tono(i+1,r))
+    }
+   }
+  }
+  // El testero que asoma tras la entrada muestra un vano separado
+  // del balcón corto. Se repite por simetría en los otros testeros.
+  for(const r of lados){
+   const x=r*w/2
+   for(let i=0;i<16;i++){
+    const y=3.19+i*3
+    b(x,y+1.53,s*12.4,.11,1.72,1.54,tono(i+3,r))
+    b(x,y+1.32,s*6.94,.11,2.54,2.43,tono(i+1,s))
+    b(x+.616*r,y,s*7.69,1.39,.202,3.312,cal)
+    b(x+1.239*r,y+.577,s*7.69,.095,1.029,3.26,0x617b84)
+    if(!alta)continue
+    b(x+.65*r,y+.584,s*9.286,1.33,1.04,.155,estuco)
+    b(x+1.274*r,y+1.136,s*7.69,.11,.07,3.31,aluminio)
+    b(x+.077*r,y+1.535,s*12.52,.071,1.742,.059,cal)
+    if(i<8){
+     b(x+.114*r,y+.617,s*12.4,.292,.086,1.78,cal)
+     b(x+.07*r,y+1.335,s*6.74,.071,2.605,.081,cal)
     }
    }
   }
@@ -429,28 +448,104 @@ function porTorres(d,t){
  }
  b(0,H+.53,0,9.56,2.34,8.33,gris)
 }
+// El eje del acceso pasa entre las dos columnas. La cota de las
+// gradas se toma en el borde alto de la acera, en pendiente.
 function porAcceso(d,p){
- const {b,placa,gradas,jardin,lobby,alta}=obra(d,p)
- b(.12,2.5,-6.84,16.78,6.65,4.84,cal)
- lobby(14.44,1.16,-4.37,4.1)
- b(-1.55,4.85,-2.71,11.63,.41,6.24,cal)
- gradas(-1.58,-.26,8.81,8)
- b(-1.58,.41,-3.69,9.49,1.6,1.79,estuco)
- for(const s of lados){
-  d.tronco(-1.55+s*4.55,2.16,-1.21,.24,.24,5.01,arena)
-  jardin(11.67*s,-1.97,6,6.51)
+ const {b,alta}=obra(d,p)
+ const piedra=0xc7b9a7,acero=0x969894,blanco=0xf0e8df,marfil=0xe9e1d8
+ const V=.19,h=4.33+V,m=1.65+V
+ const bar=(x,y,z,u,v,w,r=.026)=>d.viga(x,y,z,u,v,w,r,acero)
+ // El vestíbulo se eleva por detrás de la visera, con aletas
+ // blancas y un acceso de vehículos separado a la izquierda.
+ b(.42,2.87,-10.12,15.36,8.04,1.3,marfil)
+ b(.42,m-.98,-6.53,15.36,1.96,6.48,piedra)
+ b(.42,6.864,-7.83,15.36,1.044,3.54,blanco)
+ for(const x of [-6.99,7.836])b(x,3.27,-7.82,.53,8.23,3.52,blanco)
+ b(.42,4.07,-9.36,14.29,4.55,.16,0x484540)
+ b(-11.25,3.79,-7.38,8.04,.57,5.35,0xcbbcac)
+ b(-15.04,1.38,-7.42,.47,4.48,5.16,marfil)
+ b(-11.213,1.31,-10.03,7.31,4.37,.36,noche)
+ b(-11.14,.99,-5.61,6.88,.051,.067,0xd7d4c9)
+ b(-14.035,.925,-5.61,1.08,.063,.072,0xc33b29)
+ // Paños con reflejos y un fondo retranqueado. El pasillo y el
+ // mobiliario detrás de los vidrios son estimaciones.
+ for(let i=0;i<10;i++){
+  const x=.42+(i-4.5)*1.427
+  if(alta)d.cristalClaro(x,m+2.245,-6.571,1.392,4.49,.036,i%3?0x738489:0x54717a)
+  else b(x,m+2.245,-6.571,1.397,4.49,.034,i%3?0x526066:0x55696f)
+  b(x-.713,m+2.25,-6.52,.05,4.51,.101,acero)
  }
- b(5.59,.92,-2.55,5,2.72,3.12,arena)
- placa('PORTOBELO',5.59,1.82,-.96,4.49)
- placa('CALLE 99   58 - 99',5.59,1.26,-.96,3.08)
+ for(const y of [2.83,3,4.39])b(.42,y,-6.516,14.298,.057,.105,acero)
+ b(0,h+.299,-2.05,7.44,.598,12.9,cal)
+ d.cieloRaso(0,h+.03,-2.05,7.38,.067,12.81,0xc7b9a7)
+ for(const x of [-3.132,3.132])d.tronco(x,h/2-.11,-2.959,.241,.241,h+.22,0xc0af9e)
+ for(const x of [-6.194,6.83])d.tronco(x,m+2.251,-6.26,.194,.194,4.502,marfil)
+ for(let i=0;i<10;i++){
+  const y=V+.165*(i+1)
+  b(-1.09,y*.5-.28,-.178-i*.33,7.54,y+.56,.355,i%2?0xcfc2b1:0xccc0af)
+  if(alta)b(-1.09,y-.036,-.009-i*.33,7.54,.071,.05,0xe4dacc)
+ }
+ // Placa al pie de la jardinera y muro lateral de contención.
+ b(4.781,1.014,-2.572,3.206,1.768,2.2,0xbda38c)
+ b(4.754,.23,-1.16,3.828,.533,.701,marfil)
+ b(4.736,.494,-1.14,3.528,.035,.483,0x64574a)
+ b(2.927,.723,-2.22,.475,2.26,2.46,blanco)
+ b(8.569,.581,-4.695,4.188,2.49,3.259,marfil)
+ d.cristalClaro(8.569,m+.631,-3.105,4.177,1.29,.049,0x7d8d93)
+ bar(6.48,m+1.29,-3.105,10.658,m+1.29,-3.105,.034)
+ for(const [t,y,w] of [['PORTOBELO',1.585,2.54],['Calle 99 No. 58 - 99',1.237,2.521]]){
+  d.panel(4.781,y,-1.443,0,w,w*.153,'por99-'+t,g=>{
+   g.textAlign='center';g.textBaseline='middle'
+   g.fillStyle='#151519';g.font=t==='PORTOBELO'?'900 126px Arial':'bold 96px Arial';g.fillText(t,512,68,988)
+  })
+ }
+ // Dos franjas de plantas bajas con baldosa entre ellas. Se dejan
+ // libres la calzada, el paso a las puertas y el acceso vehicular.
+ b(.97,-.404,1.44,14.86,1.015,3.97,piedra)
+ d.adoquin(-1.125,1.26,8.34,2.54,0xb8b1a6,V-.03)
+ for(const z of [4.08,5.13]){
+  b(-2.79,-.38,z,11,.794,.604,0x958e70)
+  if(alta)for(let i=0;i<32;i++)d.mata(-8.13+i*.344,.021,z,.31+.066*cos(i*1.2),2.43*i,i%2?0x5e752e:0x41602a)
+  else for(let i=0;i<9;i++)d.esfera(-7.735+i*1.21,.137,z,.764,.13+.032*cos(i),.365,0x41602a)
+ }
  if(!alta)return
- for(let i=0;i<12;i++)b(-6.86+i*1.23,4.45,-4.18,.076,2.08,.21,aluminio)
- for(const x of [-5.1,-2.66,-.22,2.22])b(x,4.619,-1.16,.23,.069,.23,0xffefbc)
+ for(const x of [-4.81,.13,2.63]){
+  bar(x,V+.942,0,x,m+.942,-3.3,.032)
+  for(const i of [0,3,6,9]){
+   const y=V+.165*i
+   bar(x,y,-.33*i,x,y+.944,-.33*i,.023)
+  }
+  bar(x,m+.942,-3.3,x,m+.942,-5.311)
+ }
+ for(const x of [-2.03,.46,3.01])for(const z of [3.135,-.09,-3.45])
+  d.bajoMarquesina(x,h-.016,z,1.106,.031,.134,0xe8e4ce)
+ for(let i=0;i<12;i++)b(5.77,5.28+i*.089,-6.17,3.51,.041,.178,acero)
+ for(const x of [-2.4,.42,3.31]){
+  d.tronco(x,5.406,-7.15,.02,.02,1.78,basalto)
+  d.racimo(x,4.211,-7.15,.31,0,0xf3dfbc)
+ }
+ for(const x of [1.674,2.021])bar(x,m+1.04,-6.399,x,m+1.735,-6.399)
+ for(const x of [-4.22,4.888]){
+  b(x,2.213,-8.247,2.039,.664,.839,0x826c53)
+  b(x,2.679,-8.247,2.128,.267,.839,0xe4d6bf)
+ }
+ for(let i=0;i<22;i++)d.mata(3.019+.161*i,.496,-1.131+.098*cos(i),.29+.095*cos(i*1.91),i*2.471,i%3?0x899443:0x48622d)
+ for(const x of [7.927,9.514]){
+  b(x,.807,-3.051,.196,.518,.047,0xb4aca4)
+  b(x,1.027,-3.04,.206,.112,.056,0x5c5654)
+ }
 }
-const pPor=[-2758,-2045,1.06]
-const portobelo=visita('portobelo','Portobelo','Calle 99 #58-99',696277616,pPor,[-7,28,1,-11,-.365],
+const pPor=[-2772.08778,-2028.95226,1.106]
+const portobelo=visita('portobelo','Portobelo','Calle 99 #58-99',696277616,pPor,[2.79,13.34,1.63,-1.9,-.045],
  [[-2782.2,-2064.8,-.432,33],[-2833.1,-2083.7,-.414,36.4],[-2886.5,-2101.5,-.494,35.6]],
- porTorres,porAcceso,[rect(pPor,0,-6,16.61,4.04),rect(pPor,5.59,-2.55,5,3.12)])
+ porTorres,porAcceso,[rect(pPor,.42,-8.42,15.36,4.72),rect(pPor,4.781,-2.57,3.21,2.2),rect(pPor,8.57,-4.69,4.19,3.26),rect(pPor,-15.04,-7.42,.47,5.16),rect(pPor,-11.213,-10.03,7.31,.36)])
+portobelo.alto=7.39
+portobelo.altosSolidos=[7.39,1.898,1.826,4.075,4.075]
+portobelo.alcance='Entrada peatonal, placa y dos torres desde la 99. Ubicación longitudinal aproximada. Los accesos de las otras dos torres están pendientes de foto.'
+portobelo.perspectivas=[
+ {vista:'escalinata',nombre:'Portobelo desde la calle 99',origen:pPor.slice(0,2),ojo:[punto(pPor,3.0551,15.3388)[0],1.668,punto(pPor,3.0551,15.3388)[1]],rumbo:-1.188613,inclinacion:-.071149,alabeo:-.017942,campo:360/PI*Math.atan(375/949.7791),encuadre:500/949.7791},
+ {vista:'letras',nombre:'Jardinera y placa',origen:pPor.slice(0,2),ojo:[punto(pPor,4.89,5.9)[0],1.73,punto(pPor,4.89,5.9)[1]],rumbo:-1.121,inclinacion:.05,alabeo:0,campo:64,encuadre:.263}
+]
 
 // El centro de la tercera planta cae en el patio. El ancla queda en su puente.
 portobelo.ocultar[2]=[-2882,-2099]

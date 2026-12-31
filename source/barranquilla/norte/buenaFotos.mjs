@@ -91,6 +91,24 @@ for(const [k,q] of buenaFotos.entries()){
   const pieza=zona.find(b=>b.osm===ids[k][j])
   if(!pieza||!ocupa(pieza.huella,X,Z,.024)||red.modeloNorte(pieza)?.id!==q.id||!ocupa(propiedad.contorno,X,Z,0))errores.push([id,'huella',X,Z,pieza?.osm])
  }
+ if(id==='buena-portobelo'){
+  // Se muestrean el portal, el lateral vehicular y los muros.
+  const frente=q.perspectivas.find(r=>r.vista==='escalinata')
+  const [X,Z]=frente.origen
+  const suelo=(x,z)=>[X+x*cos(1.106)+z*sin(1.106),Z-x*sin(1.106)+z*cos(1.106)]
+  const borde=(x,z,propio)=>{
+   if(propio)assert.ok(ocupa(propiedad.contorno,x,z,0),'límite de Portobelo')
+   const s=red.cerca(x,z,0,30)
+   assert.ok(!s||s.d>s.s.an/2+.55,'entrada de Portobelo sobre calzada')
+   assert.ok(!zona.some(b=>b.huella&&ocupa(b.huella,x,z,.12)),'portal sobre una torre')
+  }
+  for(const p of q.solidos)for(let i=0;i<p.length;i+=2)for(let j=0;j<=20;j++){
+   const k=(i+2)%p.length,v=j/20
+   borde(p[i]+(p[k]-p[i])*v,p[i+1]+(p[k+1]-p[i+1])*v,true)
+  }
+  for(const x of [-4.86,2.68])for(const z of [0,-3.3])borde(...suelo(x,z),true)
+  for(let i=0;i<=60;i++)for(const z of [3.77,4.41,4.82,5.44])borde(...suelo(-8.45+11.3*i/60,z),false)
+ }
  if(id==='buena-reserva'){
   // La piscina se estimó dentro del claro, sin sacar el piso de la
   // propiedad ni cortar el carril interior o las plantas del conjunto.

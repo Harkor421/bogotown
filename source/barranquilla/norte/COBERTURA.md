@@ -25,14 +25,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Riomar | 22 | 20 | 99 | 1 | 1 | 14 | 5 | 196 |
 | Altos De Riomar | 32 | 31 | 84 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
-| Palmas Del Rio | 2 | 12 | 14 | 0 | 0 | 0 | 2 | 6 |
-| Total | 120 | 379 | 428 | 20 | 13 | 85 | 7 | 987 |
+| Palmas Del Rio | 2 | 10 | 16 | 0 | 0 | 0 | 2 | 6 |
+| Total | 120 | 377 | 430 | 20 | 13 | 85 | 7 | 987 |
 
-947 huellas tienen alguna referencia visual del sitio o del conjunto, con 927 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1092 huellas con modelo.
+947 huellas tienen alguna referencia visual del sitio o del conjunto, con 928 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1092 huellas con modelo.
 
 [Revisar 1919 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1991 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1994 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -73,7 +73,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-palm-avenue | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-palm-cancha | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | buena-palmetto | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| buena-portobelo | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-portobelo | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-raquetas | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-reserva | 0 | 49 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-river-oriental | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
