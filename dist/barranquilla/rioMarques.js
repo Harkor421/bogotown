@@ -87,6 +87,43 @@ function espalda(d,b){
  }
 }
 
+// Vista desde Arbebla. El testero a +X y el retorno al fondo pertenecen
+// al segundo cuerpo. Los dos quiebres de la planta siguen siendo visibles.
+function testero91(d,b){
+ const y=(H-.931)/2
+ const hueso=0xf6f2e9
+ // Paños sin ventanas y banda de las perforaciones de servicio.
+ for(const [x,z,f] of [[32.725,3.584,1.212],[33.987,-1.942,3.122],[32.167,-8.738,4.647]]){
+  b(x,y,z,.175,H+.931,f,hueso)
+  b(x,H+.828,z,.174,1.687,f,blanco)
+  b(x,H+1.716,z,.221,.112,f+.076,acero)
+ }
+ // Los vanos del costado estrecho y la vuelta de la esquina.
+ for(const [x,w] of [[25.957,4.623],[18.483,3.039]]){
+  b(x,y,-11.221,w,H+.934,.147,hueso)
+  b(x,H+.784,-11.224,w,1.623,.166,hueso)
+  b(x,H+1.621,-11.291,w+.064,.115,.192,acero)
+ }
+ for(let j=0;j<11;j++){
+  const h=base+j*paso
+  for(const z of [5.427,7.139])b(32.769,h+1.595,z,.115,.852,.554,oscuro)
+  for(const z of [-8.352,-9.634]){
+   b(32.274,h+1.624,z,.117,.475,.441,0x535658)
+   if(d.detalle)b(32.329,h+1.336,z,.161,.057,.552,aluminio)
+  }
+  for(const [x,w] of [[30.789,1.424],[27.304,1.187],[23.985,.827],[18.351,2.314]]){
+   b(x,h+1.606,-11.341,w,1.318,.149,aluminio)
+   b(x,h+1.613,-11.421,w-.136,1.184,.042,vidrios[(j+3)%7])
+   if(d.detalle)b(x,h+1.609,-11.476,.066,1.312,.065,blanco)
+  }
+ }
+ // La fotografía muestra recortes de distinta altura en la cornisa.
+ b(30.856,H+1.342,-8.624,2.627,2.693,4.996,blanco)
+ b(30.878,H+2.731,-8.641,2.752,.136,5.121,acero)
+ b(32.148,H+1.219,-.131,1.719,2.439,4.937,ladrillo)
+ b(32.171,H+2.462,-.123,1.777,.134,5.062,marfil)
+}
+
 function torres(d,b){
  // Contornos locales de las dos huellas. La primera envuelve la
  // esquina de la calle 90 y la segunda tiene dos escalones al costado.
@@ -137,16 +174,9 @@ function torres(d,b){
    if(d.detalle)b(x+s*.125,y+1.599,z,.049,h-.089,.049,blanco)
   }
   for(const z of [-10.3,-6.493,-2.867,2.044,6.231,10.611])retorno(-12.12,z,-1,2.142)
-  for(const z of [-9.067,-6.144])retorno(32.14,z,1,1.626)
-  retorno(32.73,5.224,1,2.282)
-  retorno(33.967,-1.271,1,1.048,.692)
-  for(const [x,z,w] of [
-   [8.923,1.153,2.211],[19.876,-11.19,2.118],[22.977,-11.189,1.719],
-   [26.591,-11.191,1.233],[29.715,-11.177,2.33]]){
-   b(x,y+1.615,z,w,1.327,.121,aluminio)
-   b(x,y+1.616,z-.079,w-.125,1.196,.064,vidrios[(j*3+6)%7])
-   if(d.detalle)b(x,y+1.617,z-.123,.049,1.244,.056,blanco)
-  }
+  b(8.923,y+1.615,1.153,2.211,1.327,.121,aluminio)
+  b(8.923,y+1.616,1.074,2.086,1.196,.064,vidrios[(j*3+6)%7])
+  if(d.detalle)b(8.923,y+1.617,1.03,.049,1.244,.056,blanco)
  }
 }
 
@@ -306,7 +336,7 @@ const [x,z]=punto(20.926,26.61),[u,v]=punto(15.757,11.004)
 export const rioMarques=[{
  id:'riomar-marques',n:'Marqués de Riomar',dir:'Carrera 59B #90-45 · Altos de Riomar',
  fuente:'https://grupovpglobal.com/inmobiliaria/',
- alcance:'Acceso, esquina y balcones según fotos · costado posterior desde Forest 59, alturas y remates estimados',
+ alcance:'Acceso, esquina y balcones según fotos · costado posterior desde Forest 59 y testero desde Arbebla. Alturas y remates estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.211,radio:156,
  ocultar:[[X,Z],[-1944.6,-1630.1]],alturaJuego:H,pisosJuego:12,
  edificio:{x:X,z:Z,h:H,ancho:46.06,encuadre:.53,nombre:'Marqués de Riomar'},
@@ -315,6 +345,7 @@ export const rioMarques=[{
   const b=(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)
   torres(d,b)
   espalda(d,b)
+  testero91(d,b)
   acceso(d,b)
   insignia(d,b)
   jardin(d,b)

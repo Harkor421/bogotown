@@ -36,6 +36,10 @@ La fotografía se redujo a 500 × 375 píxeles. Se compararon el orden y las anc
 
 El cuerpo blanco del primer plano se estudia en [Altos del Golán](rioPortadas.md#altos-del-golán-carrera-59-90-131). Las piezas pequeñas del lado de la carrera 59, tomadas por separado como ubicación de la cámara, desplazan significativamente el extremo derecho de ese cuerpo respecto a las dos torres que lo enmarcan. La fotografía no permite fijar con precisión la orientación del parapeto respecto a las medianeras.
 
-## Comprobaciones
+## Comprobaciones de la primera versión
 
 En Three.js aislado, con el relieve distribuido y las huellas vecinas, se contaron 400 instancias intermedias y 644 cercanas. Los ejes de la visita, la escalera y la terraza alcanzan geometría propia a 13,97, 14,36 y 3,91 m respectivamente. La vista de la terraza se comparó también con las mallas de Golán, Marqués de Riomar, Turkana y Forest 59. Ningún vértice de las instancias invade una huella ajena. El pavimento termina unos 40 cm antes del borde de calzada. Quedan por comprobar en navegador el sombreado, las copas de los árboles y las demás capas urbanas.
+
+## Segunda comparación de la entrada
+
+En la [vista de la escalera](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-arbebla&vista=escalera) se ajustaron el ancho, el retorno izquierdo, la altura de las losas y la posición de los petos, puertas y ventanas. La franja de la izquierda se prolongó unos dos metros respecto al modelo inicial y cuenta con colisión. El campo vertical se ajustó a 42,134°. En la toma 550777769 de 750 × 540 se midieron las seis ventanas pequeñas, cinco huecos de los petos, cuatro esquinas de la entrada y dos de la ventana baja. El [ensayo con los dos niveles de detalle](prueba_rioArbebla.mjs) da 6,35 px de error cuadrático medio en esos 17 puntos de ajuste. No comprueba los linderos, los laterales ni la rampa. La forma de la jardinería y la mesa de la terraza se estiman con la segunda imagen.

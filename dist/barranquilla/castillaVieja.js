@@ -1,6 +1,8 @@
 // Manzana de Castilla Vieja en Villa Santos. Ver castillaVieja.md.
 // Sufijo 751607xxx en OSM, centro x/z, orientación del frente, ancho,
 // fondo y fondo estimado del antejardín hasta el lindero o el patio común.
+import {paneles} from './villaCubiertas48.js'
+import {vistaCalle98} from './villaCincuenta.js'
 const casas=[
  [577,-3234.8,-1144.7,2.68753,9.6,8.9,2.75],
  [578,-3221.7,-1142.4,1.10447,15.2,10.4,2.46],
@@ -31,7 +33,7 @@ function vivienda(d,[id,X,Z,a,w,f,jardin]){
  const s=id%2?-1:1,mitad=w*.5,frente=f*.5-.147,fondo=-frente
  const balcon=Math.min(3.63,w*.461),paso=s*(mitad-balcon*.5-.47)
  const retranqueo=1.04,plano=frente-retranqueo,canto=w-.388
- const tono=tejas[id%3]
+ const tono=id===578?0xbe704b:id===579?0x79594b:id===580?0xa5463c:tejas[id%3]
  // El piso alto vuela sobre el acceso. La terraza queda a la sombra del alero.
  b(0,2.58,-retranqueo*.5,canto,7.202,f-.294-retranqueo,u)
  b(-s*(balcon+.44)*.5,2.601,frente-.618,canto-balcon-.44,7.171,1.236,u)
@@ -39,7 +41,12 @@ function vivienda(d,[id,X,Z,a,w,f,jardin]){
  b(paso,3.118,frente-.471,balcon+.26,.236,1.476,cal)
  b(paso,6.077,frente-.471,balcon+.26,.243,1.372,marfil)
  b(0,6.247,0,w+.056,.218,f+.362,cal)
- d.tejado(0,6.352,0,w+.13,1.08,f+.455,tono)
+ d.tejado(0,6.352,0,w+.13,1.08,f+.455,tono,id>=578&&id<=580)
+ if(id===578){
+  // Seis paños oscuros en el faldón que da a la calle.
+  const pendiente=-2*1.08/(f+.455)
+  paneles(d,3.612,7.489+pendiente*2.821,2.821,6.621,2.113,pendiente,6,1)
+ }
  // Pasamanos ocre y balaustres torneados, también en el pequeño antejardín.
  function balaustrada(x,y,z,l,n){
   b(x,y+.077,z,l,.154,.219,marfil)
@@ -139,17 +146,54 @@ function vivienda(d,[id,X,Z,a,w,f,jardin]){
  d.orientar()
 }
 
+// Lado de la calle 98 del recinto 686352095. No tiene un muro en
+// sectores.bin. A la derecha de la foto, el paso de peatones queda fuera.
+const lado98=Math.atan2(48.1,24.5),C=Math.cos(lado98),S=Math.sin(lado98)
+const largo=Math.hypot(48.1,24.5)
+const punto98=(u,v)=>[-3209.15+u*C+v*S,-1144.15-u*S+v*C]
+const origenTapia=punto98(-3.23,11.12)
+const cierre98=[
+ ...punto98(-largo*.5,-.282),...punto98(largo*.5,-.282),
+ ...punto98(largo*.5,0),...punto98(-largo*.5,0)
+]
+function tapia98(d){
+ const n=17,w=largo/n
+ for(let j=0;j<n;j++){
+  const u=(j-(n-1)*.5)*w
+  d.orientar(...punto98(u,-.146),lado98)
+  d.planta('castilla-98-tapia',0,0,0,0,1,b=>{
+   const cal=0xe6e5dd
+   b(0,.335,0,w+.01,1.312,.17,cal)
+   b(0,1.924,0,w+.01,.236,.184,cal)
+   b(0,2.053,0,w+.032,.079,.232,0xc1c0bf)
+   for(const s of pares)b(s*(w*.5-.399),1.402,0,.816,.838,.17,cal)
+   if(!d.detalle){b(0,1.412,0,w-1.598,.841,.106,0xb2b9b0);return}
+   for(let k=0;k<5;k++)b((k-2)*.249,1.403,0,.077,.896,.142,cal)
+   for(let k=0;k<3;k++)b(0,1.173+k*.231,0,1.57,.07,.142,cal)
+   b(-w*.5,1.019,0,.141,2.12,.239,0xd4d4cd)
+  })
+  if(j%2===1)d.arbol(.24,-.776,3.851+.277*(j%5),'frondoso')
+ }
+ d.orientar()
+}
+
 // Punto de llegada estimado de la manzana, sobre la carrera 51.
 // La cartografía no identifica una portería ni incluye ejes interiores.
 export const castillaVieja=[{
  id:'villa-castilla-vieja',n:'Castilla Vieja',dir:'Villa Santos · Vista desde la carrera 51',
  fuente:'https://www.elheraldo.co/local/2012/10/15/continuan-apagones-en-villa-santos-85522/',
- alcance:'Referencia del sector',residenciaPropia:686352095,
+ alcance:'Tres cubiertas de la 98 y tapia calada desde Baskonia. Balcones y puertas por referencia del barrio.',
+ residenciaPropia:686352095,solidos:[cierre98],alto:2.12,
  x:-3224.374847895087,z:-1190.741337733037,a:-2.768168018928385,elevacion:-.112,radio:149,
  perspectivas:[{vista:'extremo',nombre:'Extremo de la hilera',origen:[-3248.185,-1199.303],
-   ojo:[-3248.185,9.067,-1199.303],rumbo:2.9351,inclinacion:0.3297,campo:52,encuadre:0.59}],
+   ojo:[-3248.185,9.067,-1199.303],rumbo:2.9351,inclinacion:0.3297,campo:52,encuadre:0.59},
+  vistaCalle98('desde-baskonia','Seis paños sobre las tejas',-3217.556,-1144.358,6.717,.305),
+  {vista:'tapia-98',nombre:'Tapia y calados de la 98',origen:origenTapia,
+   ojo:[origenTapia[0],1.72,origenTapia[1]],rumbo:-lado98,
+   inclinacion:.137,campo:58,encuadre:.849}],
  ocultar:casas.map(([,x,z])=>[x,z]),
  dibujar(d){
   for(const p of casas)vivienda(d,p)
+  tapia98(d)
  }
 }]

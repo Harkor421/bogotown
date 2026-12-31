@@ -1,6 +1,7 @@
 // Borde de Castilla Vieja. Documentación y límites en norte/villaCastilla.md.
 // Dos fotos del patio interior desde un alojamiento de la carrera 50.
 // Siguen sin confirmarse los frentes de la 98B y el acceso al recinto.
+import {vistaCalle98} from './villaCincuenta.js'
 import {cota} from './terreno.js'
 const {cos,sin,atan2,hypot}=Math
 const X=-3248,Z=-1163.7,A=-.465,C=cos(A),S=sin(A)
@@ -28,6 +29,62 @@ const bloques=[
 
 // Las franjas de cubierta y los muros se obtienen del mismo contorno.
 // Se respetan también los entrantes pequeños que dan al patio entre las L.
+// Dos alzados distintos que dan al mismo patio. Coordenada v decreciente
+// de izquierda a derecha según la foto tomada al otro lado de la calle 98.
+function galerias98(d,b,dy,corto){
+ const u=corto?-20.54:-19.77,v=corto?15.99:-10.73
+ const claro=0xf6f4ee,granate=0x955957,aluminio=0xc4c4bf
+ const base=corto?'98b-galeria-':'98b-pares-'
+ for(let j=0;j<4;j++){
+  const tipo=Math.min(j,2)
+  d.planta(base+tipo,u,dy+j*3.12,0,Math.PI/2,1,t=>{
+   const cr=vidrios[[2,3,0][tipo]]
+   function vano(z,w,h,y,c,n){
+    t(-z,y,.066,w+.143,h+.163,.134,aluminio)
+    t(-z,y,.151,w,h,.071,c)
+    if(!d.detalle)return
+    t(-z,y-h*.5-.081,.138,w+.235,.1,.317,claro)
+    for(let i=1;i<n;i++)t(-z+w*(i/n-.5),y,.205,.054,h,.054,claro)
+   }
+   function rojo(z){
+    vano(z,1.661,2.166,1.659,0x594648,1)
+    t(-z,.644,.248,1.779,.982,.216,granate)
+    t(-z,1.157,.248,1.843,.061,.286,claro)
+    if(d.detalle&&j>0){
+     for(let i=0;i<7;i++)t(-z-.774+i*.258,1.942,.223,.057,1.559,.069,granate)
+     for(let i=0;i<4;i++)t(-z,1.281+i*.406,.227,1.736,.057,.067,granate)
+    }
+   }
+   if(corto){
+    rojo(22.579)
+    if(j>=2)rojo(11.104)
+    vano(25.715,1.315,1.752,1.691,cr,2)
+    if(j>=2)vano(6.843,1.451,1.746,1.693,cr,2)
+    for(const z of [15.346,18.966])vano(z,3.549,1.62,1.671,j===1?0x233741:cr,j===1?1:3)
+    t(-17.119,.661,.176,7.756,1.055,.379,claro)
+    t(-17.065,2.853,.223,7.621,.194,.519,claro)
+    if(d.detalle)for(const z of [13.104,17.16,21.05])t(-z,1.726,.237,.305,2.968,.594,claro)
+   }else{
+    rojo(-16.982)
+    vano(-2.344,1.512,1.833,1.437,cr,2)
+    vano(-5.241,1.58,1.385,1.723,cr,2)
+    for(const z of [-9.128,-13.141])vano(z,j===1?2.421:2.784,.913,1.841,j===1?0x26313b:cr,2)
+    if(d.detalle)t(17.977,1.554,.139,.189,3.118,.264,claro)
+   }
+  })
+ }
+ // Dos casetones y un segundo escalón con antepecho en el testero alto.
+ const x=u-4.385
+ b(x,13.674,v,5.827,2.333,5.42,claro)
+ b(x,14.883,v,5.97,.18,5.579,marco)
+ b(x-.951,13.184,v+3.69,3.72,1.233,2.018,0xe0e2de)
+ b(x-.817,15.374,v-.184,3.122,.962,2.454,claro)
+ if(d.detalle){
+  for(let k=0;k<4;k++)b(x+2.934,13.97+k*.119,v,.051,.043,1.465,gris)
+  b(x+2.961,13.181,v+1.94,.08,1.193,.894,marco)
+ }
+}
+
 function bloque(d,[centro,p]){
  d.orientar(X,Z,A)
  const corto=p===bloques[0][1]
@@ -64,6 +121,7 @@ function bloque(d,[centro,p]){
   }else cara(l/2,-.227,.026,l+.034,1.376,.061,sombra)
   cara(l/2,H+.135,.012,l+.045,.403,.141,cal)
   cara(l/2,H+.35,.018,l+.083,.061,.193,marco)
+  if(k===11)continue
   const n=Math.floor(l/2.65)
   if(!n)continue
   const ancho=l/n,w=Math.min(ancho*.546,2.129)
@@ -72,7 +130,7 @@ function bloque(d,[centro,p]){
    const y=j*paso+1.674
    for(let i=0;i<n;i++){
     const m=ancho*(i+.5),vidrio=vidrios[(k+i*3+j*2)%vidrios.length]
-    if(corto&&((k===0&&!j&&m<5)||(k===11&&(j<2))))continue
+    if(corto&&k===0&&!j&&m<5)continue
     cara(m,y,.024,w+.186,1.584,.073,cal)
     cara(m,y,.077,w,1.395,.043,vidrio)
     if(!d.detalle)continue
@@ -83,6 +141,7 @@ function bloque(d,[centro,p]){
    }
   }
  }
+ galerias98(d,b,dy,corto)
  if(corto)costado(d,b)
  d.orientar()
 }
@@ -280,10 +339,12 @@ function vista(u,v,x,z,elevacion){
 export const villaCastilla=[
  {id:'villa-98b-bloques',n:'Bloques de la calle 98B',dir:'Calle 98B #50-48 · ubicación probable',
   fuente:'https://valortotal.com.co/edificio/barranquilla/calle-98b-50-48',
-  alcance:'Dos plantas en L con cuatro pisos · jardín y bajos reconstruidos por fotografía',
+  alcance:'Dos alas de cuatro pisos desde Baskonia. Jardín y bajos según fotografías. Fachada exterior estimada.',
   perspectivas:[{vista:'jardinera',nombre:'Palmas y pilares',origen:[-3262.285,-1161.894],
-   ojo:[-3262.285,1.812,-1161.894],rumbo:-1.0675,inclinacion:0.0843,campo:52,encuadre:0.426}],
-  ...vista(-45.55,-26.3,-36,-1.8,-.227),alturaJuego:12.86,pisosJuego:4,
+   ojo:[-3262.285,1.812,-1161.894],rumbo:-1.0675,inclinacion:0.0843,campo:52,encuadre:0.426},
+   vistaCalle98('desde-baskonia','Galerías y calados',-3274.38,-1158.49,10.592,.277),
+   vistaCalle98('ala-norte','Ventanales hacia el patio',-3261.268,-1181.675,10.743,.274)],
+  ...vista(-45.55,-26.3,-36,-1.8,-.227),radio:164,alturaJuego:12.86,pisosJuego:4,
   ocultar:bloques.map(([centro])=>centro),
   dibujar(d){
    for(const p of bloques)bloque(d,p)

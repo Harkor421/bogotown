@@ -62,6 +62,7 @@ function ajustarBaskonia(d,p){
   adoquin(x,z,w,...args){d.adoquin(x*escala,z+desplaza,w*escala,...args)}
  }
  baskonia(local,piezas(local,p,escala,desplaza))
+ balcon98(d)
 }
 function baskonia(d,{b,altura,ventana,jardin,escalera}){
  const ladrillo=0xa76c50,frente=0x906047
@@ -85,7 +86,7 @@ function baskonia(d,{b,altura,ventana,jardin,escalera}){
   b(-6.14,y+.789,8.175,3.902,.703,.053,balcon)
   b(-8.032,y+.789,4.632,.053,.703,7.071,balcon)
   ventana(-5.965,y+1.391,6.08,2.603,2.416)
-  for(const z of [-10.45,-6.47,-2.724])ventana(-7.735,y+1.437,z,1.467,1.345,-PI/2)
+  for(const z of [-10.45,-6.47,-2.724])if(i!==7||z!==-6.47)ventana(-7.735,y+1.437,z,1.467,1.345,-PI/2)
   for(const z of [-9.831,-4.251,.411,4.38])ventana(7.726,y+1.548,z,1.227,1.568,PI/2)
   if(i<7){
    for(let j=0;j<2;j++){
@@ -151,6 +152,111 @@ function baskonia(d,{b,altura,ventana,jardin,escalera}){
  }
 }
 
+// Foto desde el noveno nivel, Grupo Arenas 71038. La posición del
+// vuelo se ajusta al encuadre sobre Forest Hills y la hilera de la 98.
+const ojo98=[-3162.567,26.126,-1107.482],origen98=[-3158.4,-1100.6]
+export function vistaCalle98(vista,nombre,x,z,h,encuadre,campo=30){
+ // Se sale 1,21 m del balcón para dejar los tejados libres de la baranda.
+ const ojo=[-3163.625,26.126,-1108.068],dx=x-ojo[0],dz=ojo[2]-z
+ // El terreno se instala después de cargar los módulos de la ciudad.
+ return {vista,nombre,origen:origen98,ojo,rumbo:atan2(dx,dz),campo,encuadre,
+  get inclinacion(){return atan2(cota(...origen98)+ojo[1]-cota(x,z)-h,hypot(dx,dz))}}
+}
+function balcon98(d){
+ const b=(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)
+ const gris=0xa3a49e,cafe=0x764d3b,marfil=0xe1decf
+ // Las dos jardineras laterales, la hoja oscura y el pasamanos
+ // se distinguen también desde el salón. Sólo se ve el piso superior.
+ b(-7.274,24.675,-5.923,1.575,.164,4.967,marfil)
+ b(-7.874,24.913,-5.926,.147,.427,4.934,marfil)
+ b(-7.912,25.142,-5.952,.164,.059,4.944,gris)
+ b(-6.628,25.985,-5.903,.119,2.524,4.476,0x35444a)
+ for(const z of [-8.258,-3.574]){
+  b(-7.193,26.167,z,1.343,3.024,.187,cafe)
+  b(-7.897,25.51,z,.205,.448,.174,marfil)
+ }
+ b(-6.963,27.659,-5.928,.869,.163,4.938,marfil)
+ b(-7.543,27.621,-8.16,.724,.175,.514,marfil)
+ d.viga(-7.917,25.835,-8.293,-7.917,25.835,-3.612,.032,0xc4c5bc)
+ if(!d.detalle)return
+ d.cristalClaro(-7.894,25.482,-5.912,.021,.666,4.449,0x94adb3)
+ for(const z of [-7.883,-6.331]){
+  b(-7.917,25.478,z,.026,.723,.017,hierro)
+  b(-6.729,26.003,z,.036,2.436,.064,gris)
+ }
+ d.planta('baskonia-98-ladrillo',-7.207,24.777,-8.154,0,1,t=>{
+  for(let i=0;i<32;i++){
+   t(0,i*.088,0,1.295,.009,.012,0xb3987f)
+   for(let j=0;j<5;j++)t(-.581+j*.245+i%2*.123,i*.088+.044,0,.009,.078,.012,0xa1876d)
+  }
+ })
+ for(const z of [-7.884,-3.913]){
+  b(-7.558,25.293,z,.412,.034,.406,gris)
+  for(const s of [-1,1]){
+   b(-7.558+s*.188,25.038,z-.19,.016,.549,.016,gris)
+   b(-7.558+s*.188,25.038,z+.19,.016,.549,.016,gris)
+   d.viga(-7.558+s*.189,24.785,z+.191,-7.558-s*.189,25.258,z+.191,.006,gris)
+  }
+  d.tronco(-7.563,25.401,z,.123,.172,.205,0x635750)
+  d.mata(-7.546,25.47,z,.234,0,0x536546)
+ }
+}
+
+// El testero de Forest Hills aparece casi completo desde Baskonia.
+// Dos ejes de ventanucos, el bajante y la banda calada se distinguen
+// mejor arriba. Las plantas ocultas prolongan la modulación visible.
+function contrafrenteForest(d,b){
+ const crema=0xeee0c2,oscuro=0x303739,claro=0xb1cec8,cal=0xe7e0d1
+ b(0,14.163,-6.47,20.906,30.572,.263,crema)
+ b(-10.406,14.517,-1.335,.284,29.88,10.384,0xdfcfae)
+ b(-10.412,28.692,-1.041,.319,1.572,10.636,crema)
+ b(10.297,14.175,-6.57,.429,30.471,.239,0xb8654e)
+ b(1.918,14.132,-6.717,.078,28.221,.081,0x5d5644)
+ b(2.091,14.234,-6.705,.038,27.741,.042,0x988874)
+ for(let j=0;j<8;j++){
+  const superior=j===7,alto=j>=6,luz=j%2===0
+  const id='forest-98-'+(superior?'corona':alto?'sexto':luz?'par':'impar')
+  d.planta(id,0,4.696+3.119*j,-6.628,0,1,t=>{
+   function ventana(x,w,h,c,y=0){
+    t(x,y,-.023,w+.125,h+.128,.083,aluminio)
+    t(x,y,-.085,w,h,.061,c)
+    if(!d.detalle)return
+    if(w>1.14)t(x,y,-.122,.042,h,.046,hueso)
+    t(x,y-h*.5-.063,-.094,w+.152,.073,.195,cal)
+   }
+   const tinta=luz?0x47534d:0x303537
+   ventana(7.594,1.126,.389,oscuro,.35)
+   ventana(5.716,1.073,1.174,tinta)
+   ventana(3.238,.887,1.149,alto?oscuro:tinta)
+   ventana(1.124,1.063,.344,tinta,.498)
+   ventana(-.491,.767,.359,oscuro,.506)
+   ventana(-2.145,1.015,1.427,alto?oscuro:0x6b7068)
+   ventana(-3.942,1.361,1.285,superior?claro:tinta)
+   ventana(-7.597,1.419,1.233,superior?claro:tinta)
+   if(alto)ventana(-9.684,.706,.369,oscuro,.321)
+   else if(d.detalle){
+    for(let k=0;k<8;k++)t(-2.145,-.61+.17*k,-.146,1.059,.065,.064,cal)
+    t(-2.145,.064,-.181,.058,1.274,.044,aluminio)
+   }
+   t(-10.565,0,3.545,.153,1.351,1.476,tinta)
+   for(const y of [-1.569,-1.365])t(-10.578,y,5.137,.092,.071,10.252,cal)
+  })
+ }
+ // Caseta escalonada por encima de la cubierta y ventilación oscura.
+ b(-2.803,30.529,-3.523,6.241,5.141,4.824,crema)
+ b(-4.781,30.462,-1.283,3.138,4.903,5.659,0xcabc99)
+ b(-1.774,31.997,-5.979,2.513,2.275,.236,0x6c7474)
+ b(-1.716,32.024,-6.131,.053,2.303,.093,aluminio)
+ b(-3.651,30.035,-5.977,.687,.354,.137,oscuro)
+ b(-.098,30.074,-5.979,.761,.557,.171,vidrio)
+ b(-4.304,30.682,-6.083,1.419,5.392,.393,0xdfcfae)
+ if(d.detalle){
+  for(let i=0;i<5;i++)b(-6.394,31.304,-2.223+i*.571,.308,2.179,.146,0xab7659)
+  for(const u of [4.219,6.992])b(u,29.197,-3.122,.069,1.786,.083,hierro)
+  b(5.602,30.044,-3.146,2.856,.075,.082,hierro)
+ }
+}
+
 function forest(d,p){
  const {b,ventana,jardin,escalera}=piezas(d,p)
  const terracota=0xbd6344,manteca=0xe6cfac,marfil=0xfff8ea
@@ -158,9 +264,10 @@ function forest(d,p){
  // ahumado. En el centro sobresale una caja vertical de ladrillo.
  b(0,13.65,-1.346,20.84,28.86,10.084,manteca)
  b(0,14.77,5.015,2.717,26.54,3.715,terracota)
+ contrafrenteForest(d,b)
  for(const lado of [-1,1]){
   b(9.67*lado,15.094,4.113,1.961,26.912,4.51,terracota)
-  b(10.06*lado,14.52,-5.748,1.126,26.572,1.333,terracota)
+  if(lado>0)b(10.06,14.52,-5.748,1.126,26.572,1.333,terracota)
   b(1.022*lado,15.875,6.564,.57,26.36,1.022,terracota)
   b(8.485*lado,14.819,4.206,.585,26.347,1.37,manteca)
   for(let i=0;i<8;i++){
@@ -168,8 +275,8 @@ function forest(d,p){
    const x=4.243*lado
    ventana(x,y+1.362,3.718,4.515,2.493)
    ventana(7.662*lado,y+1.551,3.718,.799,1.327)
-   ventana(10.466*lado,y+1.573,-3.741,1.864,1.474,lado*PI/2)
-   ventana(10.466*lado,y+1.573,.031,.799,1.162,lado*PI/2)
+   if(lado>0)ventana(10.466*lado,y+1.573,-3.741,1.864,1.474,lado*PI/2)
+   if(lado>0)ventana(10.466*lado,y+1.573,.031,.799,1.162,lado*PI/2)
    // Frente recto y tramo oblicuo en continuidad con el saliente.
    b(x,y,5.236,5.643,.222,3.059,marfil)
    b(x,y+.18,6.663,5.63,.405,.213,marfil)
@@ -185,7 +292,6 @@ function forest(d,p){
    b(8.467*lado,y+.774,5.678,.076,.812,.079,aluminio)
    b(4.641*lado,y+2.902,5.305,.423,.039,.339,0xfff6db)
    b(10.448*lado,y+1.973,-1.844,.079,.424,.466,0x806c59)
-   for(const u of [2.75,7.12])ventana(u*lado,y+1.435,-6.424,2.251,1.641,PI)
   }
   b(5.09*lado,27.876,4.31,7.558,.61,1.172,terracota)
   if(lado<0){
@@ -439,10 +545,13 @@ export const villaCincuenta=[
   'https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/QJ4KQXMFX5AYRDTX3UUZMLZ6SY.jpg',vecina74),alturaJuego:6.72,
   perspectivas:[{vista:'archivo',nombre:'Desde la acera de la carrera 50',origen:[-3145.1,-1093],
    ojo:[-3160.098,3.24445,-1070.537],rumbo:.652269,inclinacion:-.005061,campo:45.127,encuadre:.736}]},
- vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3158.4,-1100.6,-.506],10,
+ {...vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3158.4,-1100.6,-.506],10,
   [-6.18,25.41],[.38,9.4],-.249,'Foto del acceso y frente de la torre · altura estimada',
   '2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg',ajustarBaskonia),
- vista('villa-forest-hills','Edificio Forest Hills','Calle 98 #50-50',[-3164.3,-1142.5,2.634],9,
-  [21.56,18.51],[1.59,5.328],-.359,'Balcones y costado · acceso estimado',
-  '2016/05/7-ed-forest-hills-560x385.png',forest)
+  perspectivas:[{vista:'panorama-98',nombre:'La 98 desde el balcón',origen:origen98,
+   ojo:ojo98,rumbo:-.491,inclinacion:-.051,campo:85.932,encuadre:1.205}]},
+ {...vista('villa-forest-hills','Edificio Forest Hills','Calle 98 #50-50',[-3164.3,-1142.5,2.634],9,
+  [21.56,18.51],[1.59,5.328],-.359,'Balcones y contrafrente desde Baskonia. Acceso, base y cotas aproximados.',
+  '2016/05/7-ed-forest-hills-560x385.png',forest),
+  perspectivas:[vistaCalle98('desde-baskonia','Contrafrente y remate',-3166.433,-1136.195,21.315,.6,43)]}
 ]

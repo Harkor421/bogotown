@@ -18,13 +18,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 55 | 154 | 146 | 3 | 14 | 72 | 0 | 179 |
+| Villa Santos | 55 | 154 | 150 | 3 | 14 | 69 | 0 | 178 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
 | Altos De Riomar | 24 | 31 | 64 | 7 | 0 | 39 | 0 | 42 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 107 | 380 | 298 | 11 | 14 | 111 | 5 | 257 |
+| Total | 107 | 380 | 302 | 11 | 14 | 108 | 5 | 256 |
 
-796 huellas tienen alguna referencia visual del sitio o del conjunto, con 666 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 387 huellas con modelo.
+800 huellas tienen alguna referencia visual del sitio o del conjunto, con 669 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 383 huellas con modelo.
 
 [Revisar 1896 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -468,7 +468,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-98-sur-1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-98-sur-2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-98-sur-3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-98b-bloques | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| villa-98b-bloques | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-99-107 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-99-arcos-piedra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-alameda-100 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -499,7 +499,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-castellana-99 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-castelo | 0 | 0 | 21 | 0 | 0 | 6 | 0 | 0 |
 | villa-castilla-cubiertas | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-castilla-vieja | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 1 |
+| villa-castilla-vieja | 0 | 0 | 3 | 0 | 0 | 9 | 0 | 1 |
 | villa-cheveronni | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-claudia-marcela | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-clinialergias | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

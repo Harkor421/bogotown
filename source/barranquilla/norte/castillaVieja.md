@@ -1,6 +1,6 @@
 # Castilla Vieja · Villa Santos
 
-El destino `villa-castilla-vieja` de `dist/barranquilla/castillaVieja.js` mantiene la vista desde la carrera 51. Su alcance es **Referencia del sector**. Se modelaron las doce huellas que tienen dos plantas registradas en la manzana y se incorporó una decimotercera por su planta en el extremo de la hilera.
+El destino `villa-castilla-vieja` de `dist/barranquilla/castillaVieja.js` mantiene la vista desde la carrera 51. La referencia de barrio se conserva para los frentes sin foto. La cubierta de tres casas y la tapia de la 98 cuentan con una segunda imagen identificada al final de la ficha. Se modelaron las doce huellas que tienen dos plantas registradas en la manzana y se incorporó una decimotercera por su planta en el extremo de la hilera.
 
 ## Referencia visual
 
@@ -22,6 +22,22 @@ La pieza [751607590](https://www.openstreetmap.org/way/751607590) mide aproximad
 
 La pieza nueva queda en nivel **planta**. Sus dos pisos son una estimación por continuidad de la hilera. El balcón y el alero siguen las referencias del sector. No hay una fotografía atribuible a esta casa. Las fotos del patio de la carrera 50 no permiten distinguirla.
 
-## Comprobaciones
+## Comprobaciones previas al ajuste de las cubiertas
 
 Con las trece viviendas, el modo próximo creó 2 253 instancias y el modo medio 742. Se validó cada centro contra su propia planta. Los 75 618 vértices de las instancias próximas quedaron dentro del contorno sin entrar en una huella de los bloques o de las cubiertas. La distancia mínima de esos vértices al borde de las vías fue 5,35 m. La vista inicial alcanza la fachada y el rayo de la vista del extremo alcanza la nueva hilera a unos 14,26 m. El encuadre se revisó en formato vertical y horizontal. La prueba de geometría no mide el rendimiento en teléfono.
+
+## Tres cubiertas y el cierre de la calle 98 desde Baskonia
+
+La [quinta imagen del aviso de Grupo Arenas 71038](https://cdn2.infocasas.com.uy/repo/img/6a8c907f43498_infocdn__71038-5-1782313399jpg.jpg) permite separar [las cubiertas al otro lado de la 98](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-castilla-vieja&vista=desde-baskonia). La [ficha del anuncio](https://co.inmuebles.eu.org/propiedad/3081025-apartamento-en-arriendo-en-villa-santos-barranquilla) sitúa la cámara en el noveno piso del 96A-92 de la carrera 50. El [ajuste de la vista](villaCincuenta.md) se contrastó con Forest Hills y los bloques blancos entre la 50 y la 51.
+
+| Huella | Observación | Alcance |
+|---|---|---|
+| [751607578](https://www.openstreetmap.org/way/751607578) | Teja anaranjada y seis paños oscuros alargados en el faldón exterior, en la mitad derecha del techo. | Detalle probable por continuidad de la línea de cubierta. Se aprovecha la malla inclinada de [la carrera 48](villaCubiertas48.md). No se afirma la función ni la marca de los paños. |
+| [751607579](https://www.openstreetmap.org/way/751607579) | Tejado intermedio más oscuro entre la franja anaranjada y la roja. | Tono, pendiente y unión de los faldones aproximados. |
+| [751607580](https://www.openstreetmap.org/way/751607580) | Último tejado rojizo antes de la esquina con la carrera 51. | La arista frontal está parcialmente oculta por los árboles y la baranda. |
+
+La foto confirma la sucesión en la hilera. Las divisiones de las viviendas y la antena del extremo quedan pendientes. No identifica los balcones ni las fachadas de las casas de atrás. Con la cámara ajustada a las torres, el borde de teja y las placas se proyectan de 10 a 25 píxeles más arriba que en la toma de 1000 × 750. La baranda cruza la cubierta en la panorámica. La vista individual se abre justo por fuera de ella.
+
+La [tapia vista desde la calle](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-castilla-vieja&vista=tapia-98) recorre el lado del recinto entre (−3221,4, −1120,1) y (−3196,9, −1168,2), de 53,98 m. Se ven un muro claro, módulos con calados y árboles alineados. Las 17 secciones, los 8 árboles y el alto de 2,12 m son una interpretación. El tramo no existe en la capa de límites de `sectores.bin`. Se añadió una banda de colisión propia dentro del lote, sin cerrar la llegada por la carrera 51. Los otros tres lados conservan su estado previo.
+
+La revisión produjo 775 y 2270 instancias en detalle intermedio y próximo. El rayo central de la vista del tejado llega a la malla de paños a 69,67 m. El de la tapia llega al muro a 11,29 m. En los vértices de las instancias cercanas, la separación mínima del borde de calzada fue 5,00 m. Véase [villaBaskonia98.mjs](villaBaskonia98.mjs) para las pruebas de perspectiva.

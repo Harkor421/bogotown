@@ -41,9 +41,22 @@ Las fotos se consultan como referencia externa. El juego usa sus propios materia
 
 [El Heraldo](https://www.elheraldo.co/local/2012/10/15/continuan-apagones-en-villa-santos-85522/) sitúa Castilla Vieja sobre la carrera 50. Su [imagen de Villa Santos](https://www.elheraldo.co/resizer/v2/FJKZJGEWDZE7TLOONNNJHUOZXA.jpg?auth=4d7736eeb58ccb69d10e1c28c7cbf15ae93b882ae06ce210792bf5ee91579fc4&height=386&quality=70&smart=true&width=760) carece de elementos suficientes para identificar estas piezas. La [ficha del conjunto en Aptología](https://aptologia.com/conjunto/barranquilla/castilla-vieja) tampoco permitió asociar una vista del exterior a estas plantas. Estas dos fuentes no sustentan la revisión del patio.
 
-## Verificación con terreno y mallas de Three.js
+## Verificación inicial con terreno y mallas de Three.js
 
 - Las 25 anclas pertenecen cada una a una huella diferente de la celda `-13005`. La 568, fuera del perímetro, conserva el modelo de la ciudad.
 - Los dos bloques generaron 500 instancias a distancia intermedia y 1 385 de cerca. El grupo de cubiertas y patio generó 151 y 764. Las casas generaron 742 y 2 253.
 - En la malla próxima se cotejaron 38 654 vértices de los bloques, 44 422 del patio y las cubiertas y 75 618 de las casas. Todos se mantuvieron dentro del recinto, sin entrar en una planta de otro grupo. La menor distancia al borde de las vías públicas fue 5,35 m. Los dos autos caben en la proyección de las cubiertas 751607569 y 751607567.
 - Se probaron las cinco cámaras nuevas en formato vertical y horizontal. En las dos inspiradas en las fotos se proyectaron nueve referencias a 390 × 844, 375 × 500 y 16∶9, incluidos los dos extremos del columpio, los asientos, el pilar y la tapa azul. Todas caen en el encuadre. Los rayos centrales de las cinco vistas alcanzan su propio grupo sin que la cámara ocupe una planta del mapa. No se ha medido el rendimiento en teléfono.
+
+## Vistas del patio desde la otra acera de la calle 98
+
+La [fotografía del noveno piso de Baskonia](https://cdn2.infocasas.com.uy/repo/img/6a8c907f43498_infocdn__71038-5-1782313399jpg.jpg) figura en el [aviso de Grupo Arenas 71038](https://co.inmuebles.eu.org/propiedad/3081025-apartamento-en-arriendo-en-villa-santos-barranquilla). El [ajuste de cámara](villaCincuenta.md) parte de la vista de Forest Hills y los extremos de las dos alas. Las caras visibles miran al jardín, en dirección a la calle 98. Siguen pendientes las fachadas opuestas hacia la 98B.
+
+| Huella | Prueba de ubicación | Rasgos individuales |
+|---|---|---|
+| [751607584, ala junto a la carrera 50](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-98b-bloques&vista=desde-baskonia) | En la foto de 1000 × 750 el borde superior arranca cerca de (133, 501) y termina en (242, 482). La proyección da (132, 493) y (243, 481). | Dos series de paños granates flanquean las galerías corridas. El vano inferior tiene una franja oscura más ancha. Se mantiene el espacio abierto bajo el extremo derecho y los detalles vistos desde el jardín. |
+| [751607591, ala junto a la carrera 51](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-98b-bloques&vista=ala-norte) | El mismo borde se distingue de (274, 478) a (356, 469). En el juego se proyecta de (273, 477) a (350, 469). | Se cambió la hilera regular por ventanas cortas agrupadas en pares, un vano vertical en el extremo y un solo tramo rojizo hacia la derecha. |
+
+Se distinguen dos casetones claros con escalón y algunas franjas de sombra en las cubiertas. Colores y tamaños del vidrio, trama de los paños rojos, divisiones del último piso, posición de cada caseta y zonas bajas detrás de la baranda son estimaciones. La perspectiva no permite leer nombres, contar departamentos ni atribuir una administración común.
+
+Con estas modificaciones quedan 480 instancias de detalle intermedio y 1303 de cerca en los dos cuerpos juntos. El rayo central de cada vista entra en su respectiva galería a 123,08 y 124,11 m. Los siete puntos de foto de ambas alas se comprueban en [villaBaskonia98.mjs](villaBaskonia98.mjs).
