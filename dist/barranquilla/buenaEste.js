@@ -244,12 +244,11 @@ function pabellonAlameda(d){
  const muro=0xe8dfcf,marco=0xf6f2e6,gris=0xa19885,empedrado=0xb27354
  // El fondo se conserva bajo el alero visto desde la calle 99.
  b(-.592,1.147,-1.907,8.193,4.387,4.251,0xe6cda1)
- b(-2.445,1.061,1.601,4.465,4.012,3.159,muro)
  b(2.894,1.043,1.606,1.114,4.036,3.193,muro)
- b(-.592,3.139,-.482,8.259,.52,7.106,0xede4d0)
- b(2.955,3.139,3.489,1.056,.52,.922,0xede4d0)
- b(-.592,3.452,0,8.417,.134,8.21,hueso)
- d.tejado(-.592,3.51,0,8.447,.954,8.229,arcilla)
+ b(-.592,3.139,-.3,8.259,.52,7.47,0xede4d0)
+ b(3.175,3.139,3.529,.56,.52,.394,0xede4d0)
+ b(-.592,3.452,0,8.417,.134,7.423,hueso)
+ d.tejado(-.592,3.51,0,8.447,.954,7.452,arcilla)
  for(const [x,z,a,w,n] of [[3.498,-.401,PI/2,6.711,5],[-.592,-4.055,PI,6.791,6],[-4.714,-.471,-PI/2,6.552,4]]){
   const {b,vidrio}=cara(d,x,z,a)
   vidrio(0,1.736,.033,w,2.041,n,hueso)
@@ -259,107 +258,187 @@ function pabellonAlameda(d){
    b(u,1.682,.176,.068,2.076,.094,hueso)
   }
  }
- // Dos ventanillas divididas por montantes y vidrios pequeños en los bordes.
- // El antepecho de la derecha está revestido de piedra por dentro.
- b(-2.418,.272,3.229,4.542,1.036,.447,muro)
- b(-2.418,2.521,3.24,4.549,.646,.498,muro)
- for(const [x,i] of [[-3.556,0],[-1.339,1]]){
-  b(x,1.495,3.222,2.163,1.449,.119,marco)
-  b(x,1.49,3.304,2.067,1.332,.072,i?sombra:cristales[3])
-  b(x,1.392,3.396,.067,1.207,.061,marco)
-  b(x+.297,1.938,3.364,.716,.386,.053,0x948671)
-  b(x,1.768,3.392,1.348,.039,.051,marco)
-  b(x,.811,3.441,2.211,.065,.184,marco)
+ // Frente visto desde la 64A · El Heraldo, foto de Josefina Villarreal.
+ // Los antepechos dan a una sala común. La piedra queda detrás del
+ // paño de vidrio y la ventana izquierda permite ver el tabique.
+ const luna=0x97afb4,caliza=0xe1d4b3
+ b(-4.579,1.358,1.723,.198,3.353,3.107,muro)
+ b(-.124,1.382,1.766,.224,3.493,3.16,muro)
+ b(-2.361,.164,1.794,4.41,.259,3.241,arena)
+ b(-2.436,.298,3.221,4.474,.771,.374,caliza)
+ b(-2.436,2.486,3.218,4.474,.739,.376,caliza)
+ b(-3.04,1.406,3.216,.334,1.449,.383,caliza)
+ b(-.298,1.406,3.216,.205,1.449,.393,caliza)
+ for(const [x,w,i] of [[-3.864,1.319,0],[-1.637,2.475,1]]){
+  b(x,.704,3.361,w+.059,.063,.149,marco)
+  b(x,2.121,3.367,w+.051,.052,.104,marco)
+  if(d.detalle)d.cristalClaro(x,1.413,3.371,w-.056,1.372,.016,luna)
+  else b(x,1.413,3.37,w-.054,1.376,.032,i?sombra:cristales[3])
+  for(const t of lado){
+   const u=x+t*(w/2-.017)
+   b(u,1.409,3.399,.043,1.437,.06,marco)
+   if(!i&&t<0)continue
+   b(u-t*.296,1.408,3.401,.038,1.426,.048,marco)
+   if(d.detalle)for(let j=1;j<5;j++)b(u-t*.147,.704+j*.283,3.404,.272,.031,.04,marco)
+  }
+  b(x-(i?0:.172),1.397,3.406,.046,1.383,.037,marco)
   if(d.detalle){
-   for(const t of lado){
-    b(x+t*.781,1.496,3.394,.043,1.411,.067,marco)
-    b(x+t*1.032,1.497,3.412,.039,1.435,.065,marco)
-    for(let j=-2;j<=2;j++)b(x+t*.906,1.493+j*.267,3.407,.236,.034,.052,marco)
-   }
-   if(i){
-    for(let j=0;j<5;j++)for(let k=0;k<6;k++){
-     const u=x+(k-2.5)*.234+(j%2?.038:-.028)
-     b(u,.881+j*.086,3.361,.222,.083,.035,[arena,gris,0xccb497,0xa28870][(j*3+k)%4])
-    }
-    b(x,1.279,3.367,1.478,.103,.042,0x605041)
-   }
+   b(x-(i?0:.165),1.962,3.368,w-(i?.628:.314),.264,.018,0xb9a982)
+   b(x-(i?0:.165),1.815,3.391,w-(i?.628:.314),.033,.041,marco)
   }
  }
- b(-1.331,2.431,3.499,2.106,.283,.048,0xddd3be)
- d.panel(-1.331,2.425,3.538,0,1.231,.174,'alameda-placa-64',g=>{
+ if(d.detalle){
+  // Mostrador, hoja de la puerta y estantes. Su profundidad se estima.
+  b(-1.593,.659,2.664,2.741,.768,.411,0x9e876c)
+  b(-1.593,1.093,2.656,2.803,.101,.584,0x625443)
+  for(let j=0;j<6;j++)for(let k=0;k<10;k++){
+   const u=-1.597+(k-4.5)*.251+(j%2?.057:-.052)
+   b(u,.525+j*.093,2.88,.244,.087,.028,[arena,gris,0xccb497,0xa28870,0xbdad88][(j*2+k*3)%5])
+  }
+  b(-1.277,1.62,.326,2.483,2.186,.17,0x53483e)
+  for(let j=0;j<4;j++){
+   b(-1.277,1.036+j*.407,.513,2.427,.042,.374,0x8b7967)
+   for(let i=0;i<7;i++){
+    const h=.117+.053*((i*3+j)%4)
+    b(-2.241+i*.317,1.061+j*.407+h/2,.453,.144,h,.149,[0xb0a088,0x574647,0xad8970,0xc6cace][(i+j*3)%4])
+   }
+  }
+  b(-3.592,1.273,.284,1.176,2.096,.074,0xddcdb6)
+  b(-3.118,1.185,.338,.108,.034,.054,acero)
+  b(-3.951,.893,2.079,1.047,.072,.596,cafe)
+  b(-3.926,1.15,2.163,.418,.289,.059,0x343437)
+  b(-3.926,.964,2.163,.071,.105,.057,acero)
+  b(-.298,1.431,2.062,.142,2.42,1.908,caliza)
+ }
+ b(-1.637,2.381,3.456,2.423,.284,.132,0xede0bd)
+ d.panel(-1.637,2.368,3.538,0,1.192,.161,'alameda-placa-64a',g=>{
   g.font='bold 103px Georgia'
   g.textAlign='center'
   g.fillStyle='#383533'
-  g.fillText('CAR. 64 N° 98 90',512,102,976)
+  g.fillText('CAR. 64 N°  98 90',512,102,976)
  })
- // Cornisa y luminarias del alero. El pórtico sobresale hacia la calle.
- b(-2.504,3.022,3.672,4.625,.576,1.039,muro)
- for(const y of [3.358,3.464])b(-2.504,y,3.726,4.659,.083,1.094,marco)
- for(const x of [-4.093,-2.634,-1.133]){
-  d.tronco(x,2.726,3.737,.102,.102,.043,luz)
-  if(d.detalle)d.tronco(x,2.755,3.737,.136,.136,.032,gris)
+ // Cornisa y tres focos empotrados en la cara inferior.
+ b(-2.504,3.088,3.537,4.625,.472,.782,muro)
+ for(const y of [3.363,3.444])b(-2.504,y,3.614,4.659,.063,.738,marco)
+ for(const x of [-4.451,-2.677,-.904]){
+  d.tronco(x,2.832,3.73,.082,.082,.042,luz)
+  if(d.detalle)d.tronco(x,2.853,3.73,.105,.105,.028,gris)
  }
- // La curva deja un vano real en el frente. La bóveda interior
- // repite el arco a menor escala sobre el cristal de la puerta.
- const paso=1.137
- function arco(z,r,h,f,w,y){
-  d.superficie(paso,y,z,'Arco de Alameda Campestre',T=>{
+ // Los bordes del arco principal y el de la puerta tienen centros
+ // distintos en la fotografía. Ambos conservan la luz por debajo.
+ function arco(x,y,z,r,h,f,a,b,cima,tono){
+  d.superficie(x,y,z-f/2,'Arco de Alameda Campestre',T=>{
    const s=new T.Shape()
-   s.moveTo(-w/2,0)
+   s.moveTo(a-x,0)
    s.lineTo(-r,0)
    s.quadraticCurveTo(0,h*2,r,0)
-   s.lineTo(w/2,0)
-   s.lineTo(w/2,h+.334)
-   s.lineTo(-w/2,h+.334)
+   s.lineTo(b-x,0)
+   s.lineTo(b-x,cima-y)
+   s.lineTo(a-x,cima-y)
    s.closePath()
    const geometria=new T.ExtrudeGeometry(s,{depth:f,curveSegments:d.detalle?28:12,bevelEnabled:false})
    geometria.translate(0,0,-f/2)
    return {geometria}
-  })
+  },tono)
  }
- arco(4.004,.947,.643,.811,2.956,2.741)
- arco(3.424,.973,.598,.275,2.554,2.383)
+ arco(1.235,2.753,3.82,.932,.7,.352,-.466,2.898,3.764,marco)
+ arco(.988,2.045,3.46,.923,.665,.256,-.082,2.426,2.931,0xd6c695)
+ const paso=1.172
  for(const s of lado){
-  b(paso+1.153*s,1.234,3.723,.329,3.054,.617,muro)
-  b(paso+1.153*s,2.729,3.804,.393,.082,.699,0xd9cebd)
-  b(paso+s*.983,1.269,3.243,.057,2.381,.109,marco)
-  b(paso+s*.852,1.256,3.248,.219,2.269,.067,cristales[1])
+  const x=paso+s*1.373
+  b(x,1.229,3.511,.426,3.048,.599,muro)
+  b(x,2.697,3.514,.434,.094,.609,0xd9cebd)
+  b(1.186+s*1.046,1.161,3.29,.058,1.861,.097,marco)
+  if(d.detalle)d.cristalClaro(1.186+s*.931,1.164,3.29,.206,1.786,.034,luna)
+  else b(1.186+s*.931,1.164,3.29,.206,1.786,.034,cristales[1])
  }
- b(paso,.065,2.179,2.122,.219,4.628,0xc0ad90)
- b(paso,.149,4.418,2.083,.086,.192,arena)
+ b(paso,.071,1.975,2.356,.292,3.746,0xc0ad90)
+ b(paso,.191,3.856,2.339,.094,.194,arena)
+ b(paso,.241,3.284,2.126,.05,.103,marco)
  b(paso,1.496,.319,1.951,2.675,.135,sombra)
  d.ventanaArco(paso,1.281,.402,1.514,2.233,.073,0x192326)
- b(paso,2.49,3.218,1.991,.096,.114,marco)
- d.tronco(paso,2.844,3.101,.086,.063,.167,luz)
- for(const [x,a] of [[2.311,-PI/2],[-.192,PI/2]]){
-  const {b,vidrio}=cara(d,x,1.819,a)
-  vidrio(0,1.466,.023,2.644,1.717,4,marco)
+ d.tronco(.991,2.581,3.234,.074,.063,.175,luz)
+ for(const [x,a] of [[2.319,-PI/2],[.004,PI/2]]){
+  const {b,vidrio}=cara(d,x,1.791,a)
+  vidrio(0,1.542,.023,2.644,1.681,4,marco)
   b(0,.464,.051,2.772,.509,.13,hueso)
+  b(0,1.518,.129,2.727,.051,.056,marco)
  }
  if(d.detalle){
   for(const t of lado){
-   b(paso+t*.725,1.264,3.269,.044,2.316,.059,marco)
-   b(paso+t*.119,1.165,3.227,.033,.611,.046,acero)
+   b(paso+t*.821,1.148,3.338,.042,1.817,.048,marco)
+   b(paso+t*.867,1.274,3.43,.033,.357,.046,acero)
+   for(const h of [1.113,1.437])b(paso+t*.867,h,3.389,.029,.026,.109,acero)
   }
-  for(let j=0;j<2;j++)b(paso,3.619-.21*j,4.416,2.932,.021,.016,0xb2ab9f)
+  // Cerramiento plegado contra la jamba derecha.
+  b(2.08,1.189,3.39,.189,1.803,.023,0xe4e4d9)
+  d.cristalClaro(2.164,1.244,3.439,.164,1.766,.024,luna)
+  b(2.083,1.192,3.43,.022,1.801,.044,marco)
+  for(const y of [3.696,3.58])b(1.215,y,3.83,3.353,.014,.014,0xb2ab9f)
   for(const t of lado)for(let j=0;j<41;j++){
    const u=(j-20)*.203
-   d.viga(u-.592,3.528,t*4.127,u*.802-.592,3.721,t*3.293,.065,j%3?0xb65137:0xbe603b)
+   if(t>0&&u>-.004&&u<3.553)continue
+   d.viga(u-.592,3.528,t*3.702,u*.802-.592,3.721,t*2.928,.065,j%3?0xb65137:0xbe603b)
   }
  }
+ // El frontón aparece de perfil en la vista diurna desde la calle.
+ d.superficie(1.216,3.732,3.655,'Frontón del acceso',T=>{
+  const s=new T.Shape()
+  s.moveTo(-1.682,0)
+  s.lineTo(-1.682,.273)
+  s.lineTo(0,.682)
+  s.lineTo(1.682,.273)
+  s.lineTo(1.682,0)
+  s.closePath()
+  const geometria=new T.ExtrudeGeometry(s,{depth:.164,bevelEnabled:false})
+  return {geometria}
+ },marco)
+ for(const t of lado){
+  d.viga(1.216,4.409,3.819,1.216+1.714*t,3.991,3.819,.097,marco)
+  d.viga(1.216,4.282,3.818,1.216+1.583*t,3.906,3.818,.029,gris)
+ }
+ b(-2.61,3.458,3.666,4.261,.369,.619,muro)
+ b(-2.612,3.671,3.754,4.297,.085,.514,hueso)
+ b(-2.618,3.736,3.748,4.309,.057,.589,marco)
+ b(-4.625,1.424,3.52,.194,2.949,.245,muro)
+ b(3.172,3.487,3.492,.556,.383,.517,marco)
  // Reja lateral y jardines de la foto. El carril de las casas pasa a la derecha.
  b(2.958,.338,3.883,1.013,.62,.137,marco)
  b(2.958,1.535,3.883,1.013,.087,.137,marco)
  d.perfiles(2.952,1.042,3.887,.938,.901,.064,5,false,marco)
  d.adoquin(paso,7.383,2.233,5.745,empedrado)
- seto(d,-2.301,5.616,4.242)
- seto(d,-2.272,6.833,4.209)
- seto(d,2.878,5.121,.876)
- d.esfera(-2.282,1.209,5.079,.298,.969,.334,verde)
- d.esfera(2.913,.865,4.968,.482,.692,.481,0x305330)
- if(d.detalle)for(let i=0;i<16;i++){
-  const x=-2.034+i*.109,z=7.079+.103*sin(i*3.42)
-  d.esfera(x,.549+.118*cos(i*4.67),z,.123,.104,.109,i%3?0xbf4783:0xe273ac)
+ // El seto bajo deja libre la ventanilla. El arbusto más alto se
+ // eleva ante el montante central. Alternar las hojas evita la cuadrícula.
+ b(-2.301,.185,5.615,4.247,.507,.633,0x34492d)
+ b(-2.283,.177,6.81,4.193,.488,.576,0x324431)
+ b(2.929,.291,5.114,.855,.61,1.61,marco)
+ b(2.929,.582,5.114,.873,.078,1.647,muro)
+ for(let j=0;j<2;j++)for(let i=0;i<14;i++){
+  const x=-4.212+i*.294+.034*sin(i*17),z=5.611+1.19*j+.076*cos(7*i)
+  d.esfera(x,.445,z,.246,.18,.318,j?0x446331:0x5b722f)
+  if(d.detalle){
+   d.mata(x,.354,z+.089,.452+.1*sin(11*i),i*1.71,0x76923e)
+   d.mata(x,.353,z-.144,.407+.07*cos(9*i),i*3.71,0xacc951)
+   d.mata(x,.172,z+.304,.403,i*2.49,0x39592c)
+  }
+ }
+ for(let j=0;j<4;j++){
+  const z=4.565+j*.37
+  d.esfera(2.981,.812,z,.491,.37+.08*sin(j*7),.399,0x305330)
+  if(d.detalle)for(let i=0;i<3;i++)d.mata(2.744+.182*i,.562,z,.62+.106*cos(i*3+j),i*2.13+j,0x3f5b37)
+ }
+ d.tronco(-1.705,.733,5.136,.074,.101,1.385,0x5b442d)
+ for(let i=0;i<5;i++){
+  const h=.321-i*.052
+  d.esfera(-1.705,.647+i*.262,5.136,h,.286,h,0x325431)
+  if(d.detalle)for(let j=0;j<4;j++){
+   const a=i+.5*PI*j
+   d.mata(-1.705+h*.82*cos(a),.52+i*.272,5.136+h*.82*sin(a),.475-i*.044,a,0x416435)
+  }
+ }
+ if(d.detalle)for(let i=0;i<19;i++){
+  const x=-2.124+i*.108,z=7.042+.176*sin(i*3.42)
+  d.racimo(x,.58+.071*cos(i*4.67),z,.18,i*.72,i%3?0xcb4b82:0xe679ab)
  }
  d.orientar()
 }
@@ -379,5 +458,11 @@ export const buenaEste=[
  {id:'buena-alameda-entrada',n:'Alameda Campestre · Pabellón de la carrera 64',dir:'Carrera 64 #98-90',
   fuente:'https://www.elheraldo.co/resizer/v2/JSVUXBQP2JCWJMVSECWOFBJK3Y.jpeg?auth=fa7a619bc5798f9168856333fba5f321e3c514c5fcc8883c1b00d0702807393d&height=675&quality=70&smart=true&width=1200',
   alcance:'Frente y arco según dos fotos · altura y fondo estimados',...vista(alameda,13.56,6.74,13.75,-.101,-.096,8.6,4.46),
+  perspectivas:[
+   {vista:'ventanillas',nombre:'Ventanillas de la portería',origen:[-2559.6,-2114.5],
+    ojo:[-2562.52597,1.58705,-2105.46866],rumbo:.274533,inclinacion:-.0453,campo:47.00748,alabeo:.017545,encuadre:.77245},
+   {vista:'doble-arco',nombre:'Paso de doble arco',origen:[-2559.6,-2114.5],
+    ojo:[-2562.52597,1.58705,-2105.46866],rumbo:.572,inclinacion:-.064,campo:55,alabeo:0,encuadre:.245}
+  ],
   ocultar:[[-2559.6,-2114.5]],dibujar:pabellonAlameda}
 ]

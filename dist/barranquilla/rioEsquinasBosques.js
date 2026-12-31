@@ -148,7 +148,19 @@ function dibujar(d,k){
   lado(-10.12,0,-PI*.5).serie(6.451,2.117,2)
   lado(-8.67,0,-PI*.5).serie(1.324,1.331,4)
   lado(-10.07,0,-PI*.5).serie(-5.417,2.419,2)
-  for(const x of [-2.526,1.517,7.169])lado(0,-8.98,PI).serie(x,1.912,Math.round(x)+4)
+  // Extremo del encuadre de SOHO 53. La banda ocre y dos órdenes
+  // de vanos desiguales se reconocen tras la clínica. Los dos de
+  // abajo prolongan la modulación en la parte tapada por la vegetación.
+  const testero=lado(0,-8.98,PI)
+  testero.serie(7.169,1.912,11)
+  testero.b(-2.664,12.356,.166,4.434,.855,.382,0xae8362)
+  testero.b(-2.711,12.79,.182,4.369,.088,.433,crema)
+  testero.b(-.328,6.082,.105,.139,12.237,.241,grano)
+  for(let j=0;j<4;j++){
+   testero.ventana(-1.951,1.112+3.12*j,2.132,.609,4,2)
+   testero.ventana(.911,1.085+3.12*j,1.391,1.236,2,2)
+  }
+  testero.b(-2.32,8.855,.097,4.477,.121,.303,grano)
  }
  d.orientar()
 }
@@ -175,9 +187,10 @@ export const rioEsquinasBosques=[
    ['perfil','Perímetro de la cubierta',21.84,29.671,22.053,-2.739,.036,.518,60]
   ]),
  visita(1,'riomar-mar-plata','Mar del Plata','Calle 94 #53-08',
-  'Planta en esquina con dos entrantes y punto sobre la calle 94. Silueta muy parcial en una panorámica. Los cuatro niveles, el acceso y la distribución de vanos se estimaron.',
+  'Planta en esquina con dos entrantes y punto sobre la calle 94. Se ven una banda ocre y dos filas de ventanas en el costado probable tras la clínica. Altura, plantas bajas y accesos estimados.',
   [6.394,19.03,-1.188,8.916,-.41],[
    ['cancha','Calle 94 desde el parque',6.616,14.821,39.98,.042,8.966,.231,39],
-   ['patio','Entrantes hacia la carrera 53',21.453,22.216,-15.334,.861,-.162,.473,56]
+   ['patio','Entrantes hacia la carrera 53',21.453,22.216,-15.334,.861,-.162,.473,56],
+   ['clinica','Banda ocre detrás de la clínica',-11.65,.938,-48.23,1.826,-9.092,-.208,30]
   ])
 ]

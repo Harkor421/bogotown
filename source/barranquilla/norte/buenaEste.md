@@ -49,3 +49,9 @@ Las cinco huellas coinciden de una en una con los puntos de sustitución. Se com
 | Alameda Campestre | 64 | 325 | 1,19 m |
 
 En Alameda se retiró 1,18 m el costado del pabellón que linda con la vía interior. Los vértices de la cubierta conservan al menos 43 cm de margen. Al comprobar también las cajas de las plantas y las piezas nuevas, el elemento más próximo al carril es un seto a 39 cm del borde. Las cámaras de Alameda alcanzan los cinco puntos comprobados en cada uno de los tres textos del conjunto, contando las dos líneas del monolito y la placa de la recepción. En Altos de Bonavista la línea de servicio del mapa pasa por los peldaños que ya tiene la entrada. El pasamanos acompaña esos mismos peldaños. La incoherencia con el trazado vial sigue pendiente. Las cuatro vistas conservan los volúmenes de colisión anteriores.
+
+## Encuadre desde el jardín de la recepción
+
+La vista `buena-alameda-entrada&vista=ventanillas` usa la foto de Josefina Villarreal enlazada arriba. Las dos ventanas tienen profundidades independientes del mostrador. Se abrieron los huecos de la antigua caja y se situaron tras ellos la piedra, una mesa y el mueble oscuro. La segunda perspectiva, `doble-arco`, acerca el encuadre al paso peatonal en vertical. El remate a dos aguas se ve de perfil en la foto diurna. Se conservan el anclaje de la planta 706183746 y los carriles.
+
+La [prueba de las ventanillas](prueba_ventanillas64.mjs) usa la foto de 1000 × 563 píxeles. Compara 23 puntos del frente, entre ellos los extremos de los dos arcos, las jambas, los focos y los paños laterales. El error cuadrático medio es de 3,10 píxeles en las mismas marcas usadas para ajustar la perspectiva. Además de la proyección, se sigue el primer impacto del rayo sobre la placa, el vidrio y el paso. El cuarto del fondo, el mobiliario, la distancia a la cubierta y las partes ocultas por las plantas son aproximaciones. Este control del acceso no identifica las casas interiores.

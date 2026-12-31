@@ -8,6 +8,8 @@ La [página de la clínica](https://draangelicagnecco.co/laclinica/) muestra la 
 
 El marcador de la clínica se sitúa alrededor de (−2491, −1412), dentro de la misma planta. La [foto del edificio Soho 53](https://www.habitatpci.com/wp-content/uploads/2019/01/proyectos-soho-53-miniatura-001.jpg) corresponde al #91-132. Al otro lado, Mar del Plata tiene cuatro plantas y su dirección es sobre la 94. La coincidencia de la placa con el cuerpo de dos niveles, el segundo piso adelantado a la derecha y el retiro de unos cuatro metros hacia la izquierda de la foto favorece a 682931720.
 
+Otra [vista desde la carrera 53](https://pics.nuroa.com/apartaestudio_en_arriendo_en_altos_de_riomar_cod_a105749_6800000733863780977.jpg) muestra la franja negra y la ventana en el borde izquierdo del encuadre de SOHO 53. Se usaron como controles de la [cámara de la acera](rioSoho.md) junto con el costado probable de Mar del Plata. La toma aporta una referencia de posición. No permite completar el lateral oculto ni el garaje.
+
 ## Qué se puede contrastar
 
 - La planta baja de cinco vértices y el nivel superior de nueve proceden de los contornos del juego. Se abrió un hueco en la primera para el vestíbulo que se ve por las puertas. La altura de cubierta de 6,24 m corresponde a dos niveles. La cara exterior del rótulo sube hasta unos 6,57 m.
