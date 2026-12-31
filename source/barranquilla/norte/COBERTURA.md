@@ -21,12 +21,12 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 140 | 215 | 7 | 12 | 33 | 0 | 365 |
+| Villa Santos | 57 | 138 | 217 | 7 | 12 | 33 | 0 | 365 |
 | Riomar | 22 | 20 | 99 | 1 | 1 | 14 | 5 | 196 |
 | Altos De Riomar | 32 | 31 | 84 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 10 | 16 | 0 | 0 | 0 | 2 | 6 |
-| Total | 120 | 377 | 430 | 20 | 13 | 85 | 7 | 987 |
+| Total | 120 | 375 | 432 | 20 | 13 | 85 | 7 | 987 |
 
 947 huellas tienen alguna referencia visual del sitio o del conjunto, con 928 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1092 huellas con modelo.
 
@@ -1227,7 +1227,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-alcatraces | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-alero-50 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-alpha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| villa-altos | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-altos | 0 | 16 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-altos-galeria | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-amplio-102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-ancha-105 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

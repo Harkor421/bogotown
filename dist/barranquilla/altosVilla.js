@@ -271,7 +271,26 @@ function vivienda(d,[num,x,z,w,f,a]){
   }else{
    ventana(0,y+1.534,v,w*.497,1.469,j===1&&num%2?oscuro:vidrio)
   }
-  if(d.detalle)b(0,y+1.444,-v,w*.456,1.37,.102,vidrio)
+  if(num>=40&&num<=42&&j===2){
+   // La corredera de Bio Banús recorta la cara trasera de esta
+   // fila. El paño superior y la visera están a distinta altura.
+   const tono=num===40?0xc66842:num===41?0xbe603a:0xb9623e
+   const u=num===40?-.18:0
+   b(u,7.621,-v-.424,w+.183,.143,.916,blanco)
+   d.tejado(u,7.683,-v+.046,w+.244,.586,2.074,tono,true)
+   b(u,6.912,-v-.044,w*.622,1.077,.107,vidrio)
+   if(d.detalle){
+    b(u,7.611,-v-.933,w+.182,.079,.123,caliza)
+    b(u,6.327,-v-.106,w*.652,.063,.241,metal)
+    for(const s of [-1,1]){
+     b(u+s*w*.129,6.912,-v-.122,.041,1.082,.051,metal)
+     b(u+s*w*.388,7.441,-v-.299,.122,.272,.636,gris)
+    }
+    d.viga(u-w*.44,7.628,-v-.992,u+w*.44,7.628,-v-.992,.043,metal)
+    for(let k=-4;k<=4;k++)d.viga(u+k*w*.119,7.739,-v-.962,
+     u+k*w*.119,8.272,-v,.025,0xe2996c)
+   }
+  }else if(d.detalle)b(0,y+1.444,-v,w*.456,1.37,.102,vidrio)
  }
  if(num===42||num===34){
   // Costados visibles desde el acceso y las esquinas de la vía interior.
@@ -570,7 +589,9 @@ export const altosVilla=[{
   camaraCasa('gradas','Escalones de terracota',-6.078,2.755,-3.544,-4.181,2.217,-3.526,76),
   camaraCasa('comedor','Mesa y cocina',-1.23,4.097,1.972,-1.76,3.811,-1.469,78),
   camaraCasa('garajes','Pareja de portones',4.517,1.414,7.525,6.46,3.182,2.732,69),
-  {vista:'bulevar',nombre:'Desde Bio Banús',origen:[-4000.79,-1120.83],ojo:[-4000.79,16.88,-1120.83],rumbo:-.058,inclinacion:.242,campo:51}
+  {vista:'bulevar',nombre:'Desde Bio Banús',origen:[-4000.79,-1120.83],ojo:[-4000.79,16.88,-1120.83],rumbo:-.058,inclinacion:.242,campo:51},
+  {vista:'aleros-47',nombre:'Tejas hacia la carrera 47',origen:[-3985.7,-1140.5],
+   ojo:[-3977.365,10.452,-1134.275],rumbo:-.944,inclinacion:.315,campo:56,encuadre:.719}
  ],
  ocultar:piezas.map(([,x,z])=>[x,z]),
  dibujar(d){
