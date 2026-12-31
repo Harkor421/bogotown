@@ -1,3 +1,4 @@
+import {comedorFundanat} from './fundanatComedor.js'
 import {vistasAlojamiento,bordePiscina,patioAlojamiento} from './villaMosaico.js'
 // Villa Santos. Huellas © colaboradores de OpenStreetMap (ODbL).
 // Fuentes, placas y márgenes de error en source/barranquilla/norte/villaPlacas.md.
@@ -177,11 +178,11 @@ function fundanat(d,b,suelo){
  // El zaguán atraviesa la planta baja. Suelo y cielorraso cierran el
  // volumen a ambos lados, sin una caja maciza detrás de la puerta.
  b(.997,.117,-1.026,9.031,2.154,15.631,blanco)
- b(.997,4.874,-2.392,9.031,2.252,12.899,blanco)
+ comedorFundanat(d,b)
  b(1.73,4.874,5.429,7.565,2.252,2.754,blanco)
  b(-2.099,4.251,5.518,.134,2.517,2.691,blanco)
- b(-2.109,2.471,-1.026,2.813,2.556,15.631,blanco)
- b(4.217,2.471,-1.026,2.591,2.556,15.631,blanco)
+ b(-2.109,2.471,1.936,2.813,2.556,9.706,blanco)
+ b(4.217,2.471,1.936,2.591,2.556,9.706,blanco)
  // Hueco de la habitación sobre el garaje. Las dos alas se recortan
  // hasta el antepecho para que el vidrio tenga vista hacia la calle.
  b(-4.604,2.439,-1.69,2.237,6.797,11.318,cal)
@@ -255,10 +256,10 @@ function fundanat(d,b,suelo){
  }
  b(.973,2.553,-8.788,3.512,1.764,.076,0x9ca69c)
  for(const h of [1.278,2.718,3.179,3.461])b(1.054,h,-8.587,3.592,.073,.13,caoba)
- for(const x of [-.331,2.627])b(x,2.467,-5.876,.31,2.563,.262,0x655149)
+
  for(const z of [4.171,-1.033,-5.419])d.redondo(1.06,3.68,z,.119,.059,.124,0xffeed4)
  if(d.detalle){
-  for(const z of [4.41,1.67,-1.071,-3.874,-6.587]){
+  for(const z of [4.41,1.67,-1.071]){
    b(1.11,1.235,z,3.579,.009,.013,0xc9bcad)
    for(const x of [-.686,2.909]){
     b(x,2.395,z,.031,2.379,1.161,caoba)
@@ -372,6 +373,10 @@ function cuarto(d,b){
 
 const ejeF=[-3387.1,-967.9,atan2(-2.8,10.9)]
 const vistasFundanat=[
+ ['fachada','Ventanal y verja desde la 49C',4.04193,2.76777,30.92785,3.35046,28.00863,-.07255,30],
+ ['comedor','Mesas y escalera',-2.97255,2.60203,-7.99713,-.69187,-6.04819,.28888,60.43243],
+ ['recibo','El paso hacia el patio',.014,2.445,-.454,-.238,-7.492,-.025,50],
+ ['baranda','Desde el descanso de la escalera',2.562,4.437,-5.583,2.978,-7.173,.189,58],
  ['reja','Reja y jardín',1.118,2.471,33.61,.717,8.65,-.055,37.4],
  ['umbral','Puerta tallada',.77251,2.62771,8.83932,.76441,5.83933,-.03749,55.77357],
  ['rombos','Rombos de la hoja derecha',1.189,2.435,7.989,1.722,6.906,.016,63.2],
@@ -381,7 +386,7 @@ const vistasFundanat=[
  ['camas','Vista desde la puerta',-3.261,4.439,4.737,-3.902,7.328,.364,58.4]
 ].map(([vista,nombre,u,h,v,a,b,inclinacion,campo])=>{
  const [x,z]=mundo(ejeF,u,v),[X,Z]=mundo(ejeF,a,b)
- return {vista,nombre,origen:ejeF.slice(0,2),ojo:[x,h,z],rumbo:atan2(X-x,z-Z),inclinacion,campo}
+ return {vista,nombre,...(vista==='fachada'?{encuadre:250/739.52775}:vista==='comedor'?{encuadre:250/321.94765}:{}),origen:ejeF.slice(0,2),ojo:[x,h,z],rumbo:atan2(X-x,z-Z),inclinacion,campo}
 })
 
 export const villaPlacas=[

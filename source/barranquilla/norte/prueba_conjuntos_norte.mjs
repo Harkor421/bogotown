@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-alero-50':1,'villa-esquina-50-105':1,'villa-larga-105':1,'villa-angosta-105':1,'villa-baja-106':1,'villa-fondo-106':1,'villa-ancha-105':1,'villa-ingenieria-105':1,'villa-esquina-49e-105':1,'villa-retiro-105':1,'villa-retiro-106':1,'villa-50-96a-75':1,'villa-50-96a-105':1,'villa-50-96a-91':1,'villa-50-patio-59':1,'villa-50-patio-doble':1,'villa-50-96a-casa-central':1,'villa-50-patio-bajo':1,'villa-50-96a-casa-final':1,'riomar-marsella-91a':1,'riomar-chiqui-64b':1,'riomar-semisotano-64c':1,'riomar-entrante-94':1,'riomar-patios-59b':1,
  'riomar-tres-soles':1,'villa-96a-ventana':1,'villa-48-crisol-este':1,'villa-48-crisol-oeste':1,'villa-48-corredor':1,'villa-49c-96a-47':1,'villa-49c-96a-83':1,'villa-49c-96a-65':1,'villa-48-pieza-interior':1,'villa-49c-96a-baja':1,'villa-49c-96a-29':1,'villa-99-49d-12':1,'villa-99-49d-media':1,'villa-99-49c-10':1,'villa-49d-98a-101':2,'villa-49d-98a-95':2,'villa-49d-98-81':1,'villa-49d-98a-pareja':1,'villa-49d-98a-retiro':1,'villa-49d-98a-ancha':1,'villa-49d-gala-costado':1,'villa-49c-junto-fundanat':1,'villa-99-49c-baja':1,'villa-99-49d-60':1,'villa-99-49d-90':1,'villa-99-49d-108':1,
  'villa-51-reborde':1,'villa-51-entrante':1,'riomar-rivera-91a':1,'riomar-amarillo-64c':1,'riomar-cubierta-91a':1,'villa-102-par':1,'villa-quintas-sur':1,'villa-quintas-centro':1,'villa-quintas-norte':1,'villa-104-entrantes':1,'villa-103-peniel':1,'villa-103-50-15':1,'villa-104-entre':1,'villa-104-fondo':1,'villa-104-51b':1,'villa-50-patio-103':1,'villa-51b-retiro':1,
  'villa-peniel':1,
@@ -2546,5 +2547,34 @@ import {puntoVilla,dibujarVillaSantos} from '../../../dist/barranquilla/parqueVi
    }
    console.log('Vizcaya',p.vista,detalle?'cerca':'media',fotos[j].length,rms)
   }
+ }
+}
+
+// Atrápalo 3348864. Las dos fotos se comprueban a la proporción nativa.
+// La vista general añade espacio vertical en pantallas estrechas.
+{
+ const q=red.norte.get('villa-fundanat'),A=Math.atan2(-2.8,10.9)
+ const [x,z]=q.ocultar[0]
+ const centro=(u,y,v)=>new T.Vector3(x+u*Math.cos(A)+v*Math.sin(A),cota(x,z)+y,z-u*Math.sin(A)+v*Math.cos(A))
+ const objetivos=[
+  ['comedor',375,10.6,[[-2.05506,2,-6.80493,311,207],[-1.03818,2,-6.80493,202,187],[-2.05506,2,-5.81251,402,184],[-1.03818,2,-5.81251,293,171],[-2.02706,1.235,-6.77993,310,348],[-0.45289,2,-7.03269,150,164],[0.62967,2,-7.03269,91,154],[-0.45289,2,-6.21175,224,152],[0.62967,2,-6.21175,156,143],[-0.42489,1.235,-7.00769,148,255],[2.37655,1.245,-4.92545,191,159],[2.14155,1.245,-7.14941,50,183],[3.80162,2.395,-4.92545,156,97],[3.80162,2.395,-6.56241,84,97],[2.37655,2.179,-4.92545,190,121],[2.14155,2.179,-7.14941,54,143],[2.35589,1.247,-2.87,271,141],[2.35589,3.61,-2.87,270,43]]],
+  ['fachada',313,12.9,[[-4.974,4.967,9.093,134,137],[-4.974,3.674,9.093,134,172],[-4.284,4.967,9.093,156,136],[-3.594,4.967,9.093,177,135],[-2.904,4.967,9.093,198,134],[-2.214,4.967,9.093,219,133],[-2.214,3.674,9.093,220,172],[-3.611,3.5,9.102,175,182],[-2.04,5.99,9.05,225,106],[-5.56,5.99,9.05,87,113],[-2.23,3.14,15.841,146,201],[-2.23,1.02,15.841,146,289],[0.337,3.17,15.84,226,195],[0.337,1.03,15.84,226,298],[1.527,3.17,15.84,304,194],[1.527,1.04,15.84,304,301],[4.65,3.19,15.84,455,194],[4.65,1.08,15.84,455,312]]]
+ ]
+ for(const [nombre,alto,limite,marcas] of objetivos){
+  const t=q.perspectivas.find(v=>v.vista===nombre)
+  const [u,h,v]=t.ojo
+  const c=new T.PerspectiveCamera(360/Math.PI*Math.atan(t.encuadre*alto/500),500/alto,.04,110)
+  c.position.set(u,h+cota(...t.origen),v)
+  c.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  c.updateMatrixWorld(true)
+  let error=0
+  for(const [i,y,j,U,V] of marcas){
+   const a=centro(i,y,j).project(c)
+   assert.ok(a.z>0&&a.z<1)
+   error+=((a.x+1)*250-U)**2+((1-a.y)*alto*.5-V)**2
+  }
+  const rms=Math.sqrt(error/marcas.length)
+  assert(rms<limite,nombre+' · '+rms+' px')
+  console.log('Fundanat',nombre,marcas.length,rms)
  }
 }

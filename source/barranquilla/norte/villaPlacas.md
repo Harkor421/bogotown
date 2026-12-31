@@ -40,3 +40,18 @@ La [galería de Hotel Salud Fundanat](https://www.planetacolombia.com/hotel-salu
 - [Dormitorio con puerta de madera](https://i.planetacolombia.com/images/2021/0420/1257362-hotel-salud-fundanat-20210420185330622.jpg) y [ventana de cuatro paños](https://i.planetacolombia.com/images/2021/0420/1257362-hotel-salud-fundanat-20210420185350876.jpg). El [cuarto sobre el garaje](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=ventanal) incorpora dos camas, ropa blanca, cojines rojos, losas y aire acondicionado. Las dos imágenes podrían corresponder a cuartos distintos. La posición es una hipótesis por la ventana. La casa baja y la torre del otro lado del vidrio no se han identificado con certeza. No se han cambiado de sitio para que coincidan con la vista.
 
 Se proyectaron siete puntos del marco y la marquetería y nueve de la habitación sobre las fotos de 500 × 375. Las distancias RMS son de 11,99 y 18,36 píxeles, respectivamente. En la habitación los desacuerdos mayores son la esquina superior de la ventana y el cojín de la derecha. El eje de la primera cámara recorre más de 16 m hasta la carpintería del fondo. En la segunda el rayo central atraviesa el cristal. Las medidas se refieren al modelo.
+
+
+### Fundanat desde la calle, la recepción y la escalera
+
+La galería del albergue ya enlazada permite entrar por cuatro vistas adicionales. La quinta foto enmarca el ventanal sobre el garaje entre el árbol y el muro izquierdo. La segunda y la cuarta miran en ángulos distintos a través de las mesas. La tercera permite ver el dibujo de la forja.
+
+- [Patio desde las mesas](https://cdn.atrapalo.com/hoteles/picture/l/33488/6/4/562381317.jpg?auto=webp%2Cavif&quality=85&width=1920), imagen 1.
+- [Mesas y barandas](https://cdn.atrapalo.com/hoteles/picture/l/33488/6/4/562381318.jpg?auto=webp%2Cavif&quality=85&width=1920), imagen 2.
+- [Giro y pasamanos](https://cdn.atrapalo.com/hoteles/picture/l/33488/6/4/562381319.jpg?auto=webp%2Cavif&quality=85&width=1920), imagen 3.
+- [Desde la recepción](https://cdn.atrapalo.com/hoteles/picture/l/33488/6/4/562381320.jpg?auto=webp%2Cavif&quality=85&width=1920), imagen 4.
+- [Vista frontal de la reja](https://cdn.atrapalo.com/hoteles/picture/l/33488/6/4/562381321.jpg?auto=webp%2Cavif&quality=85&width=1920), imagen 5.
+
+En [fachada](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=fachada) se contrastaron 18 puntos de la toma original de 500 × 313, con 12,69 px de error cuadrático medio en proyección. El juego añade margen vertical. En [comedor](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=comedor) se contrastaron otros 18 puntos de la toma de 500 × 375, con 10,44 px. También se puede mirar desde el [descanso de la escalera](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=baranda) y desde el [recibo](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-fundanat&vista=recibo).
+
+Se conserva un solo acceso. El paso del zaguán se ensancha frente al mostrador. Las proporciones se ajustaron a las fotos, sin plano del inmueble. Las dimensiones de la escalera y el mobiliario son estimadas. Las posiciones relativas de las mesas y el patio pueden cambiar respecto del estado actual.
