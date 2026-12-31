@@ -12,7 +12,7 @@ const casaInterior={x:-3135.9,z:-1174.8,h:5.544,filas:2,t:0xd8d7d0,ancho:11.58,
  p:[[-1.5,7.8],[2.9,-1.1],[6.2,.5],[8.6,-4.4],[-1.8,-9.5],[-8.7,4.3]]}
 const claro=0xeceae4,marco=0xc1c3bc,agua=0x515a5b,oscuro=0x393c3d,piedra=0x918e86
 // Un faldón sencillo con nervaduras. Las cotas se refieren al borde bajo.
-function lamina(d,x,z,w,f,h,l,color){
+function lamina(d,x,z,w,f,h,l,color,invertir=false){
  d.superficie(x,h,z,'Lámina de la 51',T=>{
   const forma=new T.Shape()
   forma.moveTo(-f/2,-.141)
@@ -21,14 +21,15 @@ function lamina(d,x,z,w,f,h,l,color){
   forma.lineTo(-f/2,0)
   forma.closePath()
   const geometria=new T.ExtrudeGeometry(forma,{depth:w,bevelEnabled:false})
-  geometria.translate(0,0,-w*.5).rotateY(Math.PI/2)
+  geometria.translate(0,0,-w*.5).rotateY((invertir?-1:1)*Math.PI/2)
   return {geometria}
  },color)
  if(!d.detalle)return
  const n=Math.ceil(w/.352)
  for(let i=0;i<=n;i++){
   const a=x+w*(i/n-.5)
-  d.viga(a,h+.015,z+f*.497,a,h+l+.015,z-f*.497,.026,0xb2ada3)
+  const v=(invertir?-1:1)*f*.497
+  d.viga(a,h+.015,z+v,a,h+l+.015,z-v,.026,0xb2ada3)
  }
 }
 function alta(d,b,y){
@@ -54,8 +55,13 @@ function alta(d,b,y){
  }
 }
 function baja(d,b,y){
- // Quiebre en L y alero lateral. Solo la forma se toma del mapa.
- lamina(d,4.706,-6.257,7.923,15.245,y+.047,.401,0x86847e)
+ // La línea oscura coincide con la de las fotos 3 y 4 del piso alto
+ // de Fénix. El relieve inferior se estima detrás de las copas.
+ b(1.104,5.728,-9.483,.653,.377,8.862,claro)
+ b(1.135,5.652,-1.828,.711,.244,6.42,0x99958e)
+ lamina(d,5.053,-4.119,7.222,10.993,y+.054,.355,0x807d75)
+ b(5.054,5.964,-9.628,7.266,.072,.148,oscuro)
+ lamina(d,5.05,-11.814,7.197,4.289,y+.068,.339,0xa5957e,true)
  lamina(d,10.536,-11.296,3.575,5.264,y+.031,.376,0xb9b7ad)
  b(4.732,5.68,1.429,8.1,.286,.198,claro)
  b(8.698,5.696,-3.507,.131,.41,10.028,claro)
@@ -144,8 +150,12 @@ alta98.perspectivas.push({
  ojo:[-3138.744,17.41,-1135.134],rumbo:-.167,inclinacion:.231,campo:31,encuadre:.413
 })
 const entrante=casa(casaInterior,'villa-51-entrante','Casa con retiro hacia la curva',
- 'https://www.openstreetmap.org/way/674131131',
- 'Planta del mapa, cubierta y fachada provisionales. Sin altura independiente.',
+ alta98.fuente,
+ 'Detalle probable de cubierta en las fotos 3 y 4 de Fénix. Altura, fachada y parte del tejado estimadas.',
  6,baja,4.701,1.406,3.418,[11.981,8.441])
 entrante.pisosJuego=0
+entrante.perspectivas.push({
+ vista:'cumbrera',nombre:'Cubierta sobre las copas',origen:[-3136.4,-1124.9],
+ ojo:[-3138.744,17.41,-1135.134],rumbo:.041,inclinacion:.293,campo:31,encuadre:.403
+})
 export const villaCubiertas51=[alta98,entrante]

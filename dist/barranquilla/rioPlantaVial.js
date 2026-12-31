@@ -7,12 +7,26 @@ const sombra=0x4e5a59,bronce=0x56544b,vidrio=0x647c7e
 function frente(d,q,r,estilo){
  const i=q.frentePropio,[x,z]=q.p[i],[u,v]=q.p[(i+1)%q.p.length]
  const w=hypot(u-x,v-z),a=atan2(z-v,u-x),c=(u-x)/w,s=(z-v)/w
- const b=(t,y,k,l,h,f,tono)=>d.caja((x+u)*.5+c*t+s*k,y,(z+v)*.5-s*t+c*k,l,h,f,a,tono)
+ const b=(t,y,k,l,h,f,tono,acabado)=>d.caja((x+u)*.5+c*t+s*k,y,(z+v)*.5-s*t+c*k,l,h,f,a,tono,acabado)
  // El fondo coincide con el borde de la planta. Se mantienen libres
  // las paredes que dan a menos de medio metro de otra construcción.
  const n=max(1,round(w/(estilo===2?3.28:4.33))),paso=w/n,dy=q.h/q.filas
  const junta=estilo===0?claro:estilo===1?piedra:estilo===2?celosia:marfil
- b(0,-.246,.04,w,1.182,.109,piedra)
+ // Zócalo continuo sobre la base. La primera hilada puede quedar
+ // parcialmente enterrada donde la acera está en pendiente.
+ const bajo=q.filas===1
+ const borde=bajo?.728:.358
+ b(0,(borde-.918)/2,.047,w,borde+.918,.116,piedra,bajo?(estilo%2?'lajas':'lavado'):undefined)
+ if(d.detalle){
+  b(0,borde+.021,.074,w,.047,.144,claro)
+  b(0,borde-.036,.099,w,.038,.066,bronce)
+ }
+ // La imposta queda por detrás de la visera. El goterón continuo
+ // separa la sombra de la losa de la banda de remate.
+ if(bajo){
+  b(0,q.h-.296,.068,w,.384,.182,junta)
+  if(d.detalle)b(0,q.h-.429,.165,w,.035,.027,bronce)
+ }
  b(0,q.h-.04,.082,w+.024,.188,.218,junta)
  for(let j=0;j<q.filas;j++){
   const y=dy*j
