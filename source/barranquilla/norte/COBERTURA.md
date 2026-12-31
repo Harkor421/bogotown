@@ -21,14 +21,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 138 | 217 | 7 | 12 | 33 | 0 | 365 |
-| Riomar | 22 | 20 | 99 | 1 | 1 | 14 | 5 | 196 |
+| Villa Santos | 57 | 138 | 218 | 7 | 12 | 33 | 0 | 364 |
+| Riomar | 22 | 20 | 100 | 1 | 1 | 14 | 5 | 195 |
 | Altos De Riomar | 33 | 31 | 84 | 12 | 0 | 38 | 0 | 414 |
 | Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 10 | 16 | 0 | 0 | 0 | 2 | 6 |
-| Total | 121 | 375 | 432 | 20 | 13 | 85 | 7 | 986 |
+| Total | 121 | 375 | 434 | 20 | 13 | 85 | 7 | 984 |
 
-948 huellas tienen alguna referencia visual del sitio o del conjunto, con 930 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1091 huellas con modelo.
+950 huellas tienen alguna referencia visual del sitio o del conjunto, con 934 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1089 huellas con modelo.
 
 [Revisar 1918 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -197,7 +197,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-59-116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-125 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59-139 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| riomar-59-151 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59-151 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59-154 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-167 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-205 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -1119,7 +1119,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49d-gemela | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-hastial | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-patio | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| villa-49d-patio-u | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-patio-u | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-retranqueo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-tejas | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-teresita | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |

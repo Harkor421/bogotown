@@ -1,4 +1,4 @@
-// MLS 2068. Cámara del patio, testero visible y accesos de la manzana.
+// MLS 2068 y Financar 191776819. Patio, lateral y accesos de la manzana.
 import assert from 'node:assert/strict'
 import * as T from '../../../dist/three.module.min.js'
 import {readFileSync} from 'node:fs'
@@ -25,7 +25,8 @@ assert.ok(casa.solidos.every((p,i)=>p.length===8&&casa.altosSolidos[i]>2.5))
 assert.equal(casa.pisosJuego,2)
 assert.equal(casa.alturaJuego,6.6)
 assert.equal(frentes.filter(q=>q.pisosJuego===2).length,7)
-assert.equal(frentes.filter(q=>q.pisosJuego===0).length,5)
+assert.equal(frentes.filter(q=>q.pisosJuego===0).length,4)
+assert.equal(frentes.filter(q=>q.pisosJuego===1).length,1)
 const piscina=casa.perspectivas.find(v=>v.vista==='piscina')
 const lateral=vecina.perspectivas.find(v=>v.vista==='costado')
 assert.ok(lateral.ojo.every((v,i)=>Math.abs(v-piscina.ojo[i])<.001))
@@ -40,6 +41,34 @@ function rayo(v,u,y){
  const k=2*Math.tan(v.campo*Math.PI/360)
  eje.addScaledVector(derecha,(u-.5)*k*4/3).addScaledVector(arriba,(.5-y)*k)
  return new T.Raycaster(origen,eje.normalize(),.015,69)
+}
+
+// Píxeles de referencia en la primera imagen del anuncio 191776819.
+const acceso=frentes.find(q=>q.id==='riomar-59-151')
+const calle=acceso.perspectivas.find(v=>v.vista==='frente')
+assert.equal(acceso.pisosJuego,1)
+assert.equal(acceso.alturaJuego,3.2)
+assert.equal(acceso.solidos.length,7)
+assert.ok(acceso.solidos.every((p,i)=>p.length===8&&acceso.altosSolidos[i]>.9))
+const origen=[-1703.5,-1333],U=[-10.1,-7.4],w=Math.hypot(...U)
+for(const [x,z,m] of [[-1683.9,-1337.3,-13.3],[-1698.1,-1348.4,4.75],
+                        [-1712.5,-1359.9,23.16],[-1726.6,-1371.1,41.15]]){
+ const u=((x-origen[0])*U[0]+(z-origen[1])*U[1])/w
+ assert.ok(Math.abs(u-m)<.05,'Placa en '+u)
+}
+function frente151(g){
+ // Postes del portón, jardinera, borde superior e inferior del voladizo,
+ // frontón, puerta en sombra, zócalo del jardín y banda de césped exterior.
+ for(const [i,j,distancia] of [
+  [373,327,9.46],[377,454,9.59],[544,452,9.61],[522,420,9.51],
+  [484,263,13.97],[770,265,15.56],[750,295,15.33],
+  [413,239,16.04],[392,339,16.73],[288,431,9.88],[182,501,8.13]
+ ]){
+  // rayo utiliza un cuadro de 800 × 600. Se conserva el centro del de 809 × 600.
+  const p=rayo(calle,.5+(i-404.5)/800,j/600).intersectObject(g,true)[0]
+  assert.equal(p?.object.parent.name,acceso.id)
+  assert.ok(Math.abs(p.distance-distancia)<.25,[i,j,p.distance].join(' '))
+ }
 }
 for(const detalle of [false,true]){
  const g=new T.Group()
@@ -62,6 +91,7 @@ for(const detalle of [false,true]){
   }
  }
  g.updateMatrixWorld(true)
+ frente151(g)
  for(const [u,v,id,min,max] of [
   [.26,.359,vecina.id,19.35,21.94],[.32,.379,vecina.id,14.9,17.1],[.26,.57,casa.id,9,12.2],
   [.51,.485,casa.id,7,11],[.42,.772,casa.id,2.9,7]
@@ -89,6 +119,6 @@ for(const detalle of [false,true]){
    vistas++
   }
  }
- assert.equal(vistas,26)
+ assert.equal(vistas,28)
  console.log(detalle?'Cerca':'Media',total,'instancias',vistas,'vistas de las carreras 58 y 59')
 }

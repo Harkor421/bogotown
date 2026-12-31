@@ -1,13 +1,13 @@
 # Villa Santos · Entre las carreras 49C y 49D
 
-Se han ajustado los giros de los frentes, los retiros y los patios de 28 huellas. En 22 de ellas se conserva el nivel **planta**, con puertas, ventanas y colores estimados. La [vista desde Sunset 100](villaTejas101.md) permite distinguir otras cinco casas como **conjunto** y el **detalle** de una torre blanca.
+Se han ajustado los giros de los frentes, los retiros y los patios de 28 huellas. La [vista desde Sunset 100](villaTejas101.md) permite distinguir cinco casas como **conjunto** y el **detalle** de una torre blanca. La [galería de Sales](villaPatio49D.md) añade un frente probable al patio 751924489 y una segunda vista de la torre 751924491. Las otras casas se documentan con la evidencia disponible en cada ficha.
 
 ## Recorrido
 
 Cada enlace de la tabla abre la vista de calle. La vista `planta` permite comparar los contornos y la separación entre las casas. Seis cámaras muestran el tramo contiguo.
 
 - [La curva de la 49C](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-64&vista=hilera)
-- [Desde el patio abierto](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-101-87&vista=hilera)
+- [Junto al patio de los balcones](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-101-87&vista=hilera)
 - [Acera de la 102 frente a Pravia](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-102-49c-25&vista=hilera)
 - [Desde los retiros de la 49C](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-cruce-101&vista=hilera)
 - [Hilera frente al parque](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-pareada&vista=hilera)
@@ -37,9 +37,9 @@ Contornos y vías de [© colaboradores de OpenStreetMap, ODbL](https://www.opens
 | [751918068](https://www.openstreetmap.org/way/751918068) | [villa-49d-escalon](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-escalon) | Carrera 49D entre 101 y 102 | 2 | 6,24 | 3,50 | 53 / 95 |
 | [751918067](https://www.openstreetmap.org/way/751918067) | [villa-49d-contigua](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-contigua) | Carrera 49D entre 101 y 102 | 2 | 6,24 | 9,00 | 78 / 155 |
 | [751924499](https://www.openstreetmap.org/way/751924499) | [villa-49d-retranqueo](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-retranqueo) | Carrera 49D junto a la casa de la celosía | — | 6,00 | 10,00 | 90 / 184 |
-| [751924489](https://www.openstreetmap.org/way/751924489) | [villa-49d-patio-u](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-patio-u) | Carrera 49D hacia la calle 101 | 2 | 6,24 | 11,04 | 164 / 335 |
+| [751924489](https://www.openstreetmap.org/way/751924489) | [villa-49d-patio-u](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-patio-u) | Carrera 49D hacia la calle 101 | 2 | 6,75 | 11,04 | 307 / 602 |
 | [751924492](https://www.openstreetmap.org/way/751924492) | [villa-49c-101-giro](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-giro) | Carrera 49C entre 101 y 102 | — | 6,00 | 12,15 | 74 / 156 |
-| [751924491](https://www.openstreetmap.org/way/751924491) | [villa-49c-101-larga](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-larga) | Carrera 49C junto a la 101 | — | 24,96 | 8,14 | 256 / 534 |
+| [751924491](https://www.openstreetmap.org/way/751924491) | [villa-49c-101-larga](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-101-larga) | Carrera 49C junto a la 101 | — | 24,96 | 8,14 | 289 / 522 |
 | [751924484](https://www.openstreetmap.org/way/751924484) | [villa-101-giro-49d](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-giro-49d) | Calle 101 con carrera 49D | 2 | 7,621 | 5,99 | 46 / 65 |
 | [751924483](https://www.openstreetmap.org/way/751924483) | [villa-101-pareada](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-pareada) | Calle 101 entre 49C y 49D | 2 | 7,585 | 9,12 | 42 / 61 |
 | [751924485](https://www.openstreetmap.org/way/751924485) | [villa-101-patio](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-patio) | Calle 101 entre 49C y 49D | 2 probables | 7,362 | 7,56 | 45 / 69 |
@@ -70,6 +70,6 @@ La [ficha de Villa Teresita en Aptología](https://aptologia.com/conjunto/barran
 
 La toma exterior de [Del Vecchio](https://evendo.com/locations/colombia/barranquilla/villa-santos/restaurant/del-vecchio-trattoria) permitió trabajar la [celosía del #101-97](villaCelosia49D.md). La vegetación oculta el predio junto al #101-87. Las imágenes del [parque Villa Santos](https://cl.theinformationspot.com/c/barranquilla/parque/parque-villa-santos) cubren la pista y la zona de la 99 sin distinguir los frentes de la 101. Ni el [aviso del #101-128](https://co.inmuebles.eu.org/propiedad/43107-casa-en-venta-villa-santos-barranquilla) ni [Lonja Radar](https://lonjaradar.com/inmueble/issasaieh/32277) permiten reconocer la casa de 8,60 m de frente. Se descartó extender el [patio del #102-85](villaPatio85.md) a los cuerpos vecinos o reutilizar vistas de otras casas de [Villa Santos](https://imnobi.com/propiedades/venta/casa/barranquilla/barrio/villa-santos).
 
-## Prueba aislada
+## Prueba inicial anterior a la galería de la 49D
 
 Con las mallas de Three, los elementos de taller urbano y el relieve del juego se comprobó que cada punto de reemplazo cae dentro de una sola huella y que el eje de la cámara de calle entra primero en esa planta. En ambos grados de detalle los 65 rayos de cámara llegaron a la pieza prevista entre las 28 de la manzana, con matrices y vértices finitos. La prueba de los vértices contra los polígonos próximos no detectó entradas en otras plantas. La separación mínima respecto del borde de la calzada fue 1,28 m. Las 2.308 y 4.465 instancias corresponden a la suma de las 28 piezas. Esta comprobación no incluye los árboles, el tráfico ni las fachadas externas al módulo.

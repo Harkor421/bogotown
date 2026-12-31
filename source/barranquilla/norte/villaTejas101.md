@@ -27,10 +27,12 @@ Se ven tramos de reja entre apoyos rojizos. La dirección común del cierre y la
 
 ## Torre 751924491
 
-El costado largo de la planta ofrece una correspondencia probable. Su esquina alta cae en (124, 347), cerca del extremo blanco de la imagen en (125, 349). La planta 751924492 se proyecta más a la izquierda y los brazos del patio de 751924489 tendrían otra orientación. Se conservan la pared clara, las ventanas pequeñas en hileras, las ménsulas y equipos, los huecos más anchos y oscuros de la última franja y un remate sobre la terraza. La cara que da a la carrera 49C, la entrada, el pie del muro y la mitad izquierda quedan fuera de campo o tras los tejados. Se repite el módulo de ventanas donde faltan datos.
+El costado largo de la planta ofrece una correspondencia probable. Su esquina alta cae en (124, 347), cerca del extremo blanco de la imagen en (125, 349). La planta 751924492 se proyecta más a la izquierda y los brazos del patio de 751924489 tendrían otra orientación. Se conservan la pared clara, las ventanas pequeñas en hileras, las ménsulas y equipos, los huecos más anchos y oscuros de la última franja y un remate sobre la terraza. En esa toma, la cara que da a la carrera 49C, la entrada, el pie del muro y la mitad izquierda quedan fuera de campo o tras los tejados. Se repite el módulo de ventanas donde faltan datos.
 
 La altura del paño se aproxima a 25 m al proyectar el extremo alto sobre el costado con el relieve del juego. Se simulan ocho niveles equivalentes de 3,12 m y un pequeño remate técnico. Falta una vista frontal y el conteo oficial de pisos. Se registra el nivel **detalle** para el lateral y se deja `pisosJuego` en cero. No se asignó un nombre comercial.
 
-## Cartografía y prueba
+El [testero y el costado opuesto desde el patio de la 49D](villaPatio49D.md) se han podido comparar después con la foto de Sales 18116. Se conserva el encuadre desde la terraza de la 100 y se añade `vista=testero-49d`.
+
+## Cartografía y prueba inicial
 
 Las plantas, las alturas iniciales y las vías son de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). Se conservan los identificadores y los enlaces de [las 28 huellas](villaEntreCarreras.md). La revisión añadió cinco colisiones estrechas en los cerramientos y tres cámaras. Se comprobaron en ambos grados de detalle las 65 direcciones de cámara sobre las mallas de las 28 huellas, incluidas las tres tomas lejanas con un alcance de 165 m. La prueba aislada usa el relieve y no incluye los obstáculos exteriores a esta manzana.

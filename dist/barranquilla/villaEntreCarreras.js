@@ -1,3 +1,4 @@
+import {patio49D} from './villaPatio49D.js'
 import {abrirSala,dibujarSala,garaje} from './salaTeresita.js'
 // Villa Santos. Plantas y alturas de © colaboradores de OpenStreetMap.
 // Fotos desde Sunset 100 en villaTejas101.md. El resto se registra en villaEntreCarreras.md.
@@ -60,7 +61,6 @@ function frente(id,n,dir,fuente,nota,q,calle,mira,alta,l,s){
   if(q.garaje)garaje(d,q)
   if(!s)peatonal(d,q,l)
   else entrada(d,q,l,s)
-  if(q.ala!=null)entrada(d,{...q,frentePropio:q.ala},5.962,-s)
  }}
 }
 
@@ -155,18 +155,17 @@ export const villaEntreCarreras=[
   {x:-3785.9,z:-1159.9,h:6,filas:2,sinConteo:true,ancho:10,t:0xe6d9c4,frentePropio:2,
    p:[[-5.9,14.4],[8,14.4],[7.9,-8.5],[-2.1,-8.5],[-2,-6],[-6,-6]]},
   [-3780.436,-1179.417],[-3782.43,-1168.4],[-3784.589,21.267,-1180.781],5.823,1),
- frente('49d-patio-u','Patio abierto de la 49D','Carrera 49D hacia la calle 101','https://www.openstreetmap.org/way/751924489',
-  'Dos pisos alrededor de un patio que se estrecha hacia el fondo. Subdivisiones por comprobar',
-  {x:-3721.9,z:-1160.4,h:6.24,filas:2,ancho:11.044,t:0xece1cd,frentePropio:7,medianeras:[3],ala:3,
+ patio49D('49d-patio-u','Patio de los balcones de la 49D','Carrera 49D hacia la calle 101',
+  {x:-3721.9,z:-1160.4,h:6.24,filas:2,ancho:11.044,frentePropio:7,
    p:[[-1.9,-9],[-6.5,7.2],[-9.5,6.4],[-8,-8.7],[-19.1,-9.7],[-21.2,11.7],[2,17.5],[8.7,-5.9]]},
-  [-3717.76,-1180.39],[-3719.104,-1168.027],[-3713.323,21.345,-1180.514],6.812,-1),
+  [-3723.19,-1185.93],[-3726.061,-1168.442],[-3713.323,21.345,-1180.514]),
  frente('49c-101-giro','Frente girado de la 49C','Carrera 49C entre 101 y 102','https://www.openstreetmap.org/way/751924492',
   'Planta de 12,15 m de frente en el quiebre de la carrera. Altura sin medir',
   {x:-3721.4,z:-1123.4,h:6,filas:2,sinConteo:true,ancho:12.146,t:0xe0d2c9,frentePropio:0,
    p:[[-8.4,6.4],[3.2,10],[8.4,-6.4],[-3.3,-10]]},
   [-3730.986,-1103.502],[-3724.661,-1115.405],[-3727.424,21.428,-1100.968],8.533,1),
  fila101(491,'49c-101-larga','Torre blanca de la 49C','Carrera 49C junto a la 101',
-  'Costado blanco, hileras de ventanas y equipos desde la calle 100. Estimación de ocho niveles equivalentes. Acceso y cara opuesta sin foto.',
+  'Costado desde la calle 100. Testero y ventanas azules desde la 49D. Ocho niveles equivalentes, acceso sin foto.',
   {x:-3707.2,z:-1117.7,h:24.96,filas:8,ancho:8.144,t:0xebecec,frentePropio:5,
    p:[[3.5,-14.1],[-2.4,-1.9],[-0.5,-1],[-2.7,3.7],[-3.8,3.2],[-6.4,8.5],[1,11.9],[11.6,-10.2]]},
   [-3712.479,-1095.735],[-3708.087,-1106.667],[-3716.887,39.913,-1096.259],6.833,-1),
@@ -215,7 +214,7 @@ function hilera(id,nombre,x,z,rumbo,inclinacion,campo){
  })
 }
 hilera('villa-49c-101-64','La curva de la 49C',-3730.986,-1103.502,-0.94452,-0.068,55)
-hilera('villa-49d-101-87','Desde el patio abierto',-3717.76,-1180.39,-1.89138,-0.044,57)
+hilera('villa-49d-101-87','Junto al patio de los balcones',-3717.76,-1182.68,-1.974,-0.051,57)
 hilera('villa-102-49c-25','Acera de la 102 frente a Pravia',-3859.144,-1159.112,-2.08546,-0.102,55)
 hilera('villa-49c-cruce-101','Desde los retiros de la 49C',-3720.4,-1099.05,1.46918,-0.089,58)
 hilera('villa-101-pareada','Hilera frente al parque',-3669.652,-1120.078,-0.3342,-0.055,57)

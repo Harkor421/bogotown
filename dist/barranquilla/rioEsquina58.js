@@ -25,6 +25,7 @@ export function viviendaDeRiomar(q,id,n,dir,nota,calle,planta,detalle){
  t.edificio.h=t.alturaJuego=q.altura||h
  t.elevacion=atan2(cota(...llegada)+1.65-cota(x,z)-alto,hypot(t.x-X,t.z-Z))
  t.perspectivas[0].inclinacion=atan2(planta[1]-t.alturaJuego*.766,hypot(U-x,V-z))
+ if(detalle===profunda)acceso151(t,punto,g,x,z)
  if(detalle===costado){
   // Mismo punto de observación que la vista piscina de la casa de las aletas.
   const [o,s]=[-1765.5458,-1353.5465],[a,b]=punto(-3.21,-18.531)
@@ -245,17 +246,157 @@ function estrecha({d,c,w,m,r,ventana,puerta,jardin,alero,persiana}){
  if(d.detalle)for(let k=0;k<8;k++)d.adoquin(m+3.427,r+1.016+k*.76,1.99,.732,piedra)
 }
 
-function profunda({d,c,w,m,r,ventana,puerta,jardin,alero}){
- puerta(4.769,1.852)
- for(const x of [2.068,7.602,10.539])ventana(x,1.652,2.28,1.652)
- alero(6.166,3.052,12.201,1.724)
- for(const x of [3.216,9.269])ventana(x,4.641,4.69,1.497,0x416674)
- for(const x of [.391,5.939,12.028])c(x,1.407,1.486,.283,3.155,.283,marfil)
- jardin(8.969,5.436,2.722)
- jardin(1.918,3.136,2.722)
- if(!d.detalle)return
- for(let k=0;k<13;k++)d.adoquin(m+4.731,r+1.101+1.144*k,1.811,1.083,marfil)
- for(let k=0;k<4;k++)jardin(11.791,1.108,4.365+1.824*k)
+// En la foto de Financar, el voladizo y la cancela quedan bastante más
+// cerca de la calzada que el primer quiebre del cuerpo cartografiado.
+// Las medidas corresponden al ajuste de la foto, no a una mensura.
+const venta151='https://www.fincaraiz.com.co/casa-en-venta-en-riomar-barranquilla/191776819'
+function acceso151(t,punto,g,x,z){
+ const [o,s]=punto(5.01,28.32)
+ t.perspectivas.push({
+  vista:'frente',nombre:'Reja y cubierta de la cochera',origen:[x,z],
+  ojo:[o,.925,s],rumbo:-.023-g,inclinacion:-.053,campo:47.119
+ })
+ const [i,j]=punto(8.667,23.618)
+ t.perspectivas.push({
+  vista:'jardin',nombre:'Jardín y gradas tras la reja',origen:[x,z],
+  ojo:[i,1.703,j],rumbo:atan2(4.386-8.667,23.618-12.387)-g,inclinacion:.131,campo:52
+ })
+ // Planta original, más cerramiento, ala y soportes visibles.
+ // La jardinera central sobresale un poco de la línea de la reja.
+ const piezas=[
+  [-.074,18.73,12.556,18.966,2.072],[6.126,18.043,6.718,18.974,.91],
+  [.478,.001,5.863,10.646,3.34],[5.86,8.551,12.026,8.754,2.85],
+  [11.913,8.72,12.132,14.237,2.99],[5.973,11.887,6.18,12.178,2.89],
+  [4.047,11.39,5.892,11.624,2.788]
+ ]
+ t.solidos=piezas.map(([a,b,c,d])=>[...punto(a,b),...punto(a,d),...punto(c,d),...punto(c,b)])
+ t.altosSolidos=piezas.map(p=>p[4])
+ t.alto=3.523
+}
+function profunda({d,c,w,m,r,suelo}){
+ const teja=0xac624d,terracota=0xb37a66,puerta=0x43332c,ant=0x242629
+ const viga=(x,y,z,a,b,f,k,t)=>d.viga(x+m,y,z+r,a+m,b,f+r,k,t)
+ const fronda=(x,y,z,u,h,v,t)=>d.esfera(m+x,y,r+z,u,h,v,t)
+ // El frente se interpreta como la prolongación baja de la planta.
+ // La cresta y el paño blanco asoman detrás del árbol.
+ c(3.165,.517,5.248,5.374,3.342,10.797,tiza)
+ c(2.604,1.485,11.113,6.031,.338,3.7,marfil)
+ c(2.617,1.579,12.936,6.218,.439,.105,tiza)
+ c(3.478,1.954,9.194,5.489,.712,5.444,tiza)
+ // Frontón de remate. El faldón de teja se ve a la izquierda.
+ const pico=4.865
+ for(const [x,L] of [[3.067,3.712],[5.599,1.433]]){
+  const s=x<pico?1:-1
+  // Las vigas se inclinan hacia un mismo encuentro superior.
+  for(let i=0;i<(d.detalle?27:11);i++){
+   const n=d.detalle?27:11,v=7.322+5.074*i/(n-1)
+   viga(pico-s*L,2.352,v,pico,3.421,v,(d.detalle?.106:.262),i%2?teja:0xb96e56)
+  }
+  for(let i=0;i<10;i++){
+   const l=L*(1-i*.097)
+   c(pico-s*l*.5,2.297+i*.106,12.244,l,.127,.21,tiza)
+  }
+ }
+ c(2.221,.453,10.702,2.822,1.069,.189,perfil)
+ c(2.212,.466,10.821,2.693,.997,.063,0x45544e)
+ c(2.222,-.107,10.755,2.968,.099,.359,marfil)
+ if(d.detalle)for(const u of [1.046,1.756,2.512,3.359])c(u,.458,10.867,.046,1.041,.039,aluminio)
+ // Puerta oscura con descanso y dos huellas color ladrillo.
+ c(4.959,.543,11.495,1.869,2.437,.21,puerta)
+ for(const x of [3.996,5.924])c(x,.489,11.911,.159,2.383,.914,tiza)
+ c(4.957,1.597,11.886,2.145,.314,1.273,tiza)
+ if(d.detalle)for(let i=0;i<8;i++)c(4.149+.231*i,.527,11.614,.033,2.194,.054,perfil)
+ // Marquesina plana, canto marfil y alero superior sobre el coche.
+ c(9.01,2.122,11.475,6.442,.798,6.024,tiza)
+ c(8.984,1.706,14.341,6.43,.083,.227,marfil)
+ c(9.009,1.675,11.171,6.103,.076,5.491,0x65443c)
+ c(12.039,.413,11.431,.194,2.773,5.747,tiza)
+ c(6.078,.439,12.033,.206,2.773,.276,tiza)
+ c(8.928,.417,8.646,6.188,2.739,.214,0x805145,'lajas')
+ if(d.detalle){
+  for(let i=0;i<12;i++)c(6.334+.489*i,1.599,11.426,.085,.134,5.325,puerta)
+  c(7.061,.414,8.804,1.192,2.068,.138,puerta)
+  c(7.392,.381,8.896,.051,.461,.058,aluminio)
+ }
+ // El andén se mantiene libre. Los módulos del piso siguen la cota local.
+ for(let i=0;i<12;i++){
+  const v=8.995+i*.861,y=suelo(9.549,v)+.116
+  c(9.394,y-.258,v,5.646,.457,.865,i%2?0xa86d60:0xb67968,'lavado')
+  if(d.detalle&&i%2===0)for(let j=0;j<7;j++)c(6.634+.844*j,y-.021,v,.016,.034,.865,0x93604c)
+ }
+ for(let i=0;i<4;i++){
+  const v=12.347+1.84*i,y=-.435-.096*i
+  c(5.135,y-.311,v,2.139,.626,1.832,terracota,'lavado')
+  c(5.134,y-.042,v+.919,2.142,.094,.042,0x89513d)
+ }
+ // Jardinera y paño fijo de la izquierda, luego paso y portón de corredera.
+ c(2.124,-.844,18.814,4.451,.809,.281,tiza)
+ c(2.124,-.423,18.809,4.467,.069,.313,marfil)
+ c(6.422,-.811,18.528,.594,1.326,.894,tiza)
+ c(6.421,-.143,18.511,.51,.054,.763,0x574138)
+ for(let i=0;i<6;i++)d.mata(m+6.425,-.154,r+18.512,.44+.277*sin(i*1.02),i*2.4,i%2?0x77a153:0x4b6732)
+ for(const [a,b,bajo] of [[0,4.328,-.404],[4.389,6.124,-.661],[6.757,12.481,-.679]]){
+  for(const x of [a,b])c(x,.055,18.833,.084,2.027,.097,ant)
+  for(const y of [bajo,bajo+.203,.862,1.066])c((b+a)*.5,y,18.833,b-a,.044,.043,ant)
+  const n=Math.round((b-a)/(d.detalle?.134:.273))
+  for(let j=1;j<n;j++)c(a+(b-a)*j/n,(1.082+bajo)*.5,18.838,.026,1.082-bajo,.03,ant)
+  if(!d.detalle)continue
+  for(const y of [bajo+.101,.959]){
+   const celdas=Math.round((b-a)/.238)
+   for(let i=0;i<celdas;i++){
+    const u=a+(b-a)*(i+.5)/celdas
+    viga(u-.074,y,18.86,u,y+.094,18.86,.011,ant)
+    viga(u,y+.094,18.86,u+.074,y,18.86,.011,ant)
+    viga(u+.074,y,18.86,u,y-.094,18.86,.011,ant)
+    viga(u,y-.094,18.86,u-.074,y,18.86,.011,ant)
+   }
+  }
+ }
+ for(const u of [7.578,9.655,11.919])c(u,-.652,18.861,.119,.256,.113,perfil)
+ // La copa deja a la vista la apertura de entrada bajo el hastial.
+ c(2.106,-.711,15.701,4.202,.416,5.795,0x5d813f)
+ for(const u of [.536,1.638,2.768]){
+  fronda(u,-.303,13.321,.561,.516,.454,0x496735)
+  if(d.detalle)d.mata(m+u,-.175,r+13.318,.487,2.61,0x769242)
+ }
+ const tronco=0x584836
+ d.tronco(m+.354,.371,r+19.424,.252,.394,2.668,tronco)
+ for(const [x,y,v] of [[-.597,2.563,19.682],[1.217,2.81,19.569],[2.493,3.722,19.331]]){
+  viga(.362,.241,19.433,x,y,v,.197,tronco)
+  fronda(x,y+.773,v,1.436,1.184,1.311,0x365630)
+  if(d.detalle){
+   fronda(x+.47,y+.498,v-.278,.827,.848,.913,0x496d39)
+   fronda(x-.662,y+.396,v+.53,.896,.717,.798,0x325229)
+  }
+ }
+ fronda(.432,3.977,19.471,2.393,1.564,1.728,0x3c6234)
+ for(let i=0;i<3;i++){
+  const u=2.655+.194*i
+  viga(2.107,2.965,19.315,u,3.664,19.227,.065,tronco)
+  fronda(u,3.638,19.217,1.063,.83,.892,i%2?0x578042:0x3c6334)
+ }
+
+ // Continuidad del paso y la entrada de carros sobre la franja de césped.
+ // Terminan antes del borde de la carrera 59. Se mantiene libre el paso.
+ for(let i=0;i<4;i++){
+  const v=19.257+.598*i
+  for(const [u,l,t] of [[2.175,4.376,0x627c48],[5.255,1.785,0x9f6b5e],
+                          [6.451,.595,0x667c4b],[9.593,5.68,0xad7767]]){
+   c(u,suelo(u,v)-.061,v,l,.233,.598,t,i%2?'lavado':undefined)
+   if(d.detalle&&u>8)for(const j of [-1,0,1])c(u+j*1.373,suelo(u,v)+.056,v,.014,.005,.573,0x986055)
+  }
+ }
+ // El árbol interior y la rama baja se recortan sobre la cubierta.
+ viga(1.951,-.57,14.573,1.977,2.133,14.438,.071,tronco)
+ viga(2.005,.34,14.448,2.673,2.302,14.623,.047,tronco)
+ fronda(1.982,2.491,14.545,1.017,.957,.994,0x425c33)
+ viga(1.347,1.53,19.412,3.633,3.297,19.516,.115,tronco)
+ viga(2.903,2.717,19.481,4.822,4.248,19.59,.09,tronco)
+ for(const [u,y,v,l,t] of [[3.91,3.703,19.659,1.148,0x4a663a],[3.263,2.738,19.121,1.245,0x364f29],
+   [3.008,1.917,19.462,.669,0x3a5c32],[4.99,4.677,19.437,1.087,0x54703b]]){
+  fronda(u,y,v,l,l*.882,l*.898,t)
+  if(d.detalle)for(let i=0;i<6;i++)fronda(u+l*.742*cos(i),y+l*.632*sin(i),v+.637,.375,.364,.302,i%2?0x486335:0x375134)
+ }
 }
 
 function patios({c,d,m,r,ventana,persiana,puerta,alero,jardin}){
@@ -326,11 +467,11 @@ export const rioEsquina58=[
   '59-167','Casa estrecha de la carrera 59','Carrera 59 cerca de 85-167',
   'Dos niveles, frente de 10,6 metros y fondo de 29. Se conserva la alineación, sin foto de las aberturas.',
   [5.823,4.264,9.94,2.561],[-8,23,14],estrecha),
- viviendaDeRiomar({osm:674912673,x:-1714.8,z:-1328.2,h:6,filas:2,pisos:0,frentePropio:1,t:0xf0eae1,
+ viviendaDeRiomar({osm:674912673,x:-1714.8,z:-1328.2,h:3.2,filas:1,pisos:1,fuente:venta151,frentePropio:1,t:0xf0eae1,
   p:[[-1.3,12.1],[11.3,-4.8],[1.2,-12.2],[-11.4,4.7]]},
-  '59-151','Casa del retiro profundo','Carrera 59 cerca de 85-151',
-  'Huella retirada 25 metros del eje vial. Altura y distribución del frente por comprobar.',
-  [6.73,7.626,21.742,2.77],[24,21,12],profunda),
+  '59-151','Casa de la reja con rombos','Carrera 59 #85-151',
+  'Reja, jardín, gradas, frontón y cochera por foto de Financar. Correspondencia probable con la placa. Fondo, avance hacia la calle y altura estimados.',
+  [4.919,5.103,21.742,1.273],[24,21,12],profunda),
  viviendaDeRiomar({osm:674912676,x:-1757.8,z:-1368.4,h:6,filas:2,pisos:0,frentePropio:1,t:0xefece5,
   p:[[-3.7,13.4],[12.1,-7],[3.8,-13.4],[-12.1,7]]},
   '59-205','Casa junto a los patios','Carrera 59 cerca de 85-205',

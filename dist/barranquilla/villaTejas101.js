@@ -1,3 +1,4 @@
+import {testero49C} from './villaPatio49D.js'
 // Vista oblicua del parque de Villa Santos desde el remate de Sunset 100.
 // Referencias y proyección en villaTejas101.md. Contornos © OpenStreetMap.
 import {destinoPlanta} from './plantasNorte.js'
@@ -63,16 +64,21 @@ function lateral(d,q){
  b(7.986,20.404,.226,2.955,.144,.487,acero)
  b(6.478,22.738,-.068,.194,3.083,.435,nieve)
  b(9.517,22.738,-.068,.196,3.083,.435,nieve)
- b(4.121,25.782,-3.962,6.32,2.041,3.622,0xd3d4cd)
+ b(4.121,25.782,-3.962,6.32,2.041,3.622,0xaeb7c0)
+ b(4.121,25.782,-5.797,6.312,2.025,.065,0x3a566d)
+ b(7.305,25.782,-3.973,.078,2.036,3.626,0x445e77)
  b(4.121,26.786,-3.962,6.557,.143,3.807,nieve)
  d.orientar()
 }
 
 function torre(q,base,l,s){
+ base.perspectivas.push({vista:'testero-49d',nombre:'Paños azules desde la 49D',origen:[-3723.7,-1184.2],
+  ojo:[-3723.7,2.116,-1184.2],rumbo:2.87,inclinacion:-.375,campo:31,encuadre:.385})
  return {...base,pisosJuego:0,dibujar(d){
   base.dibujar(d)
   entrada(d,q,l,s)
   lateral(d,q)
+  testero49C(d,q)
  }}
 }
 
@@ -182,7 +188,7 @@ function mirador(q,x,z,objetivo,h,campo,encuadre){
 }
 export function fila101(num,id,n,dir,alcance,q,calle,mira,alta,l,s){
  const largo=num===491,H=q.h
- const cuerpo={...q,h:largo?H:6.117,medianeras:largo?[6]:q.p.map((_,i)=>i)}
+ const cuerpo={...q,h:largo?H:6.117,medianeras:largo?[0,6,7]:q.p.map((_,i)=>i)}
  const base=destinoPlanta(cuerpo,'villa-'+id,n,dir,foto,alcance,calle,mira,alta)
  base.alturaJuego=H
  base.edificio.h=H

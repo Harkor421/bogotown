@@ -30,7 +30,7 @@ Las alturas sin conteo se mantienen como supuestos del juego. Los números de ca
 | `riomar-58-197` | [674912671](https://www.openstreetmap.org/way/674912671) | 85-197 a 12,5 de 20 m | 2 | Brazo posterior de 31 m. Cubierta plana y alero blanco probables según tres vistas del dron. Frente y pilares estimados |
 | `riomar-58-anexo` | [675452136](https://www.openstreetmap.org/way/675452136) | 85-197 a 3,2 m de la esquina | Sin dato | Planta baja de 5,5 por 6 m. Uso sin verificar |
 | `riomar-59-167` | [674912674](https://www.openstreetmap.org/way/674912674) | 85-167 a 3,5 de 10,6 m | 2 | Planta. Alzado y portón sin foto |
-| `riomar-59-151` | [674912673](https://www.openstreetmap.org/way/674912673) | 85-151 a 4,7 de 12,5 m | Sin dato | Planta a unos 25 m del eje de la vía. Antejardín estimado |
+| `riomar-59-151` | [674912673](https://www.openstreetmap.org/way/674912673) | 85-151 a 4,7 de 12,5 m | 1 en anuncio | Foto del frente probable. Reja, jardín, puerta, frontón y cochera. Fondo y altura estimados |
 | `riomar-59-205` | [674912676](https://www.openstreetmap.org/way/674912676) | 85-205 a 1,5 de 10,5 m | Sin dato | Planta al fondo de los patios. No se le atribuye el lateral de la foto 3 |
 | `riomar-86-esquina-59` | [675005949](https://www.openstreetmap.org/way/675005949) | 86-17 queda 3,9 m más allá del frente sobre la 86 | 2 | Planta en esquina, sin ingreso verificado en esa placa |
 
@@ -38,6 +38,23 @@ Las alturas sin conteo se mantienen como supuestos del juego. Los números de ca
 
 En los vuelos [2](https://ddes.co/fotos/arte57-dron2.jpg), [3](https://ddes.co/fotos/arte57-dron3.jpg) y [4](https://ddes.co/fotos/arte57-dron4.jpg) de Arte 57 se ve una cubierta blanca, casi horizontal, por encima de las copas. La acompañan un alero recto ancho, una galería en sombra con un montante oscuro, tres huecos pequeños y dos palmeras delante. Se retiraron los dos tejados inclinados de la primera hipótesis. En la toma 3 el remate se ve hacia x = 110. Se ajustó el modelo por la dirección del brazo largo de 674912671 y por comparación de las imágenes desde distintos ángulos. El [registro de la manzana](rioCubiertas86.md) describe el método, incluida la superposición del extremo de 674912669. La perspectiva `vuelo` está sobre la dirección del ángulo 3 y más cerca del alero para poder inspeccionarlo. La asignación es probable. No hay foto propia del acceso desde la 58.
 
+## Carrera 59 #85-151
+
+El anuncio [3194247 de Ciencuadras](https://www.ciencuadras.com/inmueble/casa-en-venta-en-riomar-barranquilla-3194247) identifica la dirección, un solo piso y el código 15787-25976. Se cruzó con el [anuncio de Financar en Finca Raíz](https://www.fincaraiz.com.co/casa-en-venta-en-riomar-barranquilla/191776819). En ambas fichas coinciden barrio, cuatro habitaciones, seis baños, 990 m² y precio de 3.000 millones de pesos. El nombre de la [primera imagen de la galería](https://cdn4.fincaraiz.com.co/repo/img/th.outside800x600.68dc63754abb3_infocdn__5976-0-31865070jpg.jpg) incluye 5976, el final del código. Hay discrepancia de estrato, 5 y 6, y el segundo anuncio no da el número de la casa. La atribución del frente es **probable**.
+
+Se proyectaron cuatro puntos de la numeración distrital sobre la recta definida por los vértices (−1703,5, −1333) y (−1713,6, −1340,4) de 674912673. Es la arista que mira a la 59. El ancho es 12,52 m. Solo 85-151 se proyecta dentro de estos límites. Los dos colindantes más próximos se proyectan sobre sus respectivos cuerpos, 674911845 y 674912674.
+
+| Placa | Punto distrital en el juego (m) | Proyección sobre el frente (m) |
+| --- | --- | --- |
+| 85-139 | −1683,9 / −1337,3 | −13,3 |
+| 85-151 | −1698,1 / −1348,4 | 4,75 |
+| 85-167 | −1712,5 / −1359,9 | 23,16 |
+| 85-185 | −1726,6 / −1371,1 | 41,15 |
+
+La planta de OSM tiene unos 264 m² y termina a unos 25 m del eje de la calzada. Los 990 m² anunciados podrían describir el solar. No se usaron para ampliar la superficie construida. Se conserva el contorno del cuerpo de fondo. Sobre el retiro se añadió el acceso probable, con una pieza baja enlazada a la casa, frontón blanco y faldón rojizo, ventana en sombra, gradas, alero recto de la cochera, macetero central y reja de hierro con dos franjas de rombos. El portón y los volúmenes delanteros cuentan con siete sólidos de colisión. El césped y los pasos que llegan al andén son transitables. La camioneta de la foto es móvil y se omitió. El paño de ladrillo con teja que se ve arriba a la derecha no permite identificar la casa vecina con suficiente precisión.
+
+La cámara `frente` usa el formato de la imagen de 809 × 600, un campo vertical de 47,119° y un ojo a unos 2 m del suelo en (−1690,80, −1358,81). La cámara `jardin` ofrece una vista lateral de la misma composición desde el costado de la entrada para carros. La posición de la reja a 18,84 m delante de la planta y el vuelo de la marquesina hasta los 14,49 m se estimaron por perspectiva. La imagen no resuelve de manera única el fondo, la distribución interior ni la altura. Se cambió la estimación genérica de 6 m por 3,20 m para el cuerpo principal de un piso. Se mantiene nivel de detalle parcial.
+
 ## Prueba de escena
 
-Desde la raíz, ejecutar `node source/barranquilla/norte/prueba_esquina58.mjs`. La [prueba](prueba_esquina58.mjs) verifica los tres tramos sólidos, la coincidencia de los ojos, los impactos sobre el agua, ventanal, muro y casa vecina, los 26 encuadres y las posiciones finitas en Three. En V8 con el terreno distribuido se contaron 1196 instancias en detalle medio y 3235 de cerca para las once plantas y Aletas. La comprobación geométrica auxiliar no detectó vértices en otras huellas de la cuadra. El margen mínimo al borde vial fue de 2,56 m en los once modelos y de 0,51 m al incluir el jardín existente de Aletas.
+Desde la raíz, ejecutar `node source/barranquilla/norte/prueba_esquina58.mjs`. La [prueba](prueba_esquina58.mjs) verifica los sólidos de Aletas y de 85-151, las cuatro proyecciones distritales, once puntos de la perspectiva del acceso sobre la 59, los impactos en el patio y el lateral, los 28 encuadres y las posiciones finitas en Three. En V8 con el terreno distribuido se contaron 1330 instancias en detalle medio y 3797 de cerca para las once plantas y Aletas. La comprobación auxiliar de vértices en ambas calidades de 85-151 no registró invasión de otras plantas de la cuadra. El borde de las piezas de pavimento quedó como mínimo a 0,72 m de la calzada de 6 m y el cerramiento a 3,10 m.
