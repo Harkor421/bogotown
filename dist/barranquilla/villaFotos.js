@@ -1,3 +1,4 @@
+import {portalTowers,miradasTowers,baseTowers} from './villaAlamedaAcceso.js'
 // Villa Santos. +Z apunta a la acera y el origen está en el borde de cada
 // planta. Los puntos de ocultación son interiores a los contornos de OSM.
 import {vaso49C,cubierta49C} from './villaPareja.js'
@@ -587,19 +588,11 @@ function towers(d){
    c(m+w*.17,48.08,b-.59,w*.42,2.93,.51,0x674e43)
    vidrio(m+w*.17,48.1,b-.28,w*.31,1.81,sombra,2)
   }
-  const m=oeste?11.92:0,b=oeste?0:-1
-  vidrio(m,2.7,b+.02,9.4,3.42,sombra,5)
-  c(m,4.43,b+1.31,10.65,.43,3.21,claro)
-  escalinata(m,b+.19,6.05,1.05,6)
-  for(const s of [-1,1]){
-   c(m+s*4.75,2.08,b+2.3,.36,4.51,.36,ladrillo)
-   jardin(m+s*3.93,b+2.11,1.63,.87)
-  }
-  jardin(oeste?4.86:-7.25,1.67,4.13,.63)
-  if(!oeste){
-   c(8.24,2.29,-.78,7.26,2.86,.51,ladrillo)
-   nombre(8.24,2.34,-.51,6.96,'ALAMEDA TOWERS')
-  }
+  if(oeste){
+   vidrio(11.88,2.7,.05,9.4,3.42,sombra,5)
+   jardin(4.86,1.67,4.13,.63)
+   jardin(13.084,.744,7.384,.59)
+  }else portalTowers(d,c,nombre,jardin,agua100)
  }
 }
 // Alameda 100-46 · La torre de la 100 mira al vaso 1002707839.
@@ -1358,16 +1351,16 @@ export const villaFotos=[
    ojo:[-3536.8303,3.19,-1004.4745],rumbo:.39511,inclinacion:-.30908,campo:52.945}]},
  {...sitio('alameda-towers','Alameda Towers','Carrera 47 #100-144',
   'https://www.impulsourbano.com/statics/images/img/TowersB.jpg',
-  [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3774,-983]),
-  solidos:tramosAlameda.map(t=>t.poligono),alto:2.38,
-  alcance:'Torres, parque y tapia sobre la 48. Marco blanco desde Sunset. Alturas y paños ocultos estimados.',
+  [-3790,-947,-.304],[[-3807.8,-996.4],[-3769.6,-992.3]],towers,1244655648,[-3791.978,-975.325]),
+  solidos:tramosAlameda.map(t=>t.poligono).concat(baseTowers),alto:2.38,
+  alcance:'Torres, juegos, cerramiento de la 48, vestíbulo y dos vasos frente a la 47. Distribución oculta, altura y letrero estimados.',
   perspectivas:[{vista:'tapias',nombre:'Cerramiento de la 48',origen:[-3781.8375,-1011.875],
    ojo:[-3785.939,2.202,-1019.556],rumbo:3.12196,inclinacion:.02457,campo:70.652,encuadre:.56},
    {vista:'juegos',nombre:'Columpios y tobogán',origen:[-3775.33,-982.98],
     ojo:[-3766.287,2.929,-1005.203],rumbo:2.201,inclinacion:.224,campo:66,encuadre:.873},
    {vista:'vecina',nombre:'Balcones desde Lanzerotti 2',origen:[-3756.64046,-1031.85038],
     ojo:[-3757.736,6.06,-1034.181],rumbo:3.116,inclinacion:.04,campo:59.21,encuadre:.613},
-   vistaAlameda48('marco-48','Remate blanco desde Sunset',-3768.412,-1003.324,37.085,.293)]},
+   vistaAlameda48('marco-48','Remate blanco desde Sunset',-3768.412,-1003.324,37.085,.293),...miradasTowers]},
  {...sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),

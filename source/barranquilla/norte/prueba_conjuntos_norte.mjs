@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-denver':1,'riomar-52b-teja':1,'riomar-52b-calado':1,'riomar-52b-estrecha':1,
  'riomar-argento-2016':1,'riomar-testero-mostaza-64':1,'riomar-costado-64-obra':1,
  'riomar-cl94-lote-674645877':1,'riomar-kr55-91-28':1,'riomar-kr56-91-100':1,'riomar-kr56-91-28':1,'riomar-kr56-91-38':1,'riomar-kr56-91-54':1,'riomar-kr56-91-57':1,'riomar-kr56-91-74':1,'riomar-kr56-91-86':1,'riomar-kr56-lote-674742660':1,'riomar-kr56-lote-675179490':1,'riomar-kr56-lote-675179494':1,'riomar-kr56-lote-675179496':1,'riomar-kr56-lote-675179502':1,'riomar-kr57-91-115':1,'riomar-kr57-91-62':1,'riomar-kr57-91-83':1,'riomar-kr57-91-99':1,'riomar-kr57-lote-42147':1,'riomar-kr57-lote-674645854':1,'riomar-kr57-lote-674645879':1,'riomar-kr57-lote-674645880':1,'riomar-kr57-lote-674645882':1,'riomar-kr57-lote-674742670':1,'riomar-kr58-91-59':1,'riomar-kr58-lote-674645869':1,'riomar-kr58-lote-674645873':1,'riomar-kr58-lote-674645875':1,'riomar-kr58-lote-674728104':1,'riomar-53-baja':1,'riomar-53-entrante':1,'riomar-53-escalon':1,'riomar-53-92-75':1,'riomar-53-92-43':1,'riomar-53-92-25':1,'riomar-53-91-78':1,'riomar-53-91-60':1,'riomar-92-larga':1,'riomar-54-fondo':1,'riomar-54-costado':1,'riomar-54-estrecha':1,'riomar-53-junto-arco':1,
  'riomar-project-house':1,
