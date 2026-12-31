@@ -105,7 +105,7 @@ function lado(d,q,i){
 }
 
 function fondo(d,q,frentes,medianeras=[]){
- const h=q[4]
+ const h=q[0]===751899943?5.73:q[4]
  for(let j=0;j<q[5].length;j++){
   if(medianeras.includes(j)||frentes.includes(j))continue
   const {w,b,ventana}=lado(d,q,j)
@@ -218,7 +218,34 @@ function medianeras(d,q,i,k){
  }
 }
 
+// Dos depósitos visibles tras la corredera del tercero de Bio Banús.
+// Atribución probable. Mantener el cuerpo del edificio en dos niveles.
+function cubierta943(d){
+ const lamina=0xbeb9ac,pliegue=0xd8d5cb
+ const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ d.tejado(0,5.729,1.002,19.806,.471,5.836,lamina,true)
+ d.tejado(.16,5.729,-3.437,9.796,.177,3.122,lamina,true)
+ for(const u of [-3.456,3.016])b(u,5.796,4.37,3.921,.143,1.199,gris)
+ b(-.25,5.903,-3.246,2.966,.087,1.486,cal)
+ for(const u of [-.875,.374]){
+  d.tronco(u,6.432,-3.251,.449,.449,.965,0x2b83ad)
+  d.tronco(u,6.921,-3.251,.462,.462,.064,0x4f9ec1)
+  d.tronco(u,6.966,-3.251,.357,.357,.058,0x5ca3bf)
+  if(d.detalle)for(const h of [6.001,6.297,6.577,6.826])d.tronco(u,h,-3.251,.465,.465,.034,0x589fbc)
+ }
+ if(!d.detalle)return
+ for(let i=0;i<70;i++){
+  const x=-9.783+i*.2834
+  d.viga(x,5.742,-1.904,x,6.213,.995,.023,pliegue)
+  d.viga(x,6.213,.995,x,5.742,3.886,.023,pliegue)
+  if(x>-4.641&&x<5.009)d.viga(x,5.744,-4.981,x,5.917,-3.442,.022,pliegue)
+ }
+ b(-.217,6.09,-3.758,1.97,.046,.052,perla)
+ b(-.253,6.355,-3.825,.048,1.035,.057,cal)
+}
+
 function pieza943(d,q){
+ cubierta943(d)
  for(const [i,s] of [[6,-1],[14,1]]){
   const {b,ventana}=lado(d,q,i)
   ventana(0,1.773,2.759,1.303)
@@ -306,7 +333,7 @@ function modelo(k,id,n,dir,c,i,x0,z0,alcance){
   vistas.push({vista:'costado',nombre:'Medianera desde el solar',origen,ojo:[a,6.815,b],
    rumbo:atan2(u-a,b-v),inclinacion:.145,campo:44})
  }
- return {id,n,dir,fuente:k===950||k===62?ficha:'https://www.openstreetmap.org/way/'+osm,
+ return {id,n,dir,fuente:k===943?'https://co.inmuebles.eu.org/propiedad/1664423-apartamento-en-arriendo-en-villa-santos-barranquilla':k===950||k===62?ficha:'https://www.openstreetmap.org/way/'+osm,
   alcance:alcance||'Planta y dirección del frente según el mapa. Acceso, vanos, colores y cubierta pendientes de contraste.',
   x,z,a:atan2(X-x,z-Z)-(k===950||k===62?.079:0),elevacion:-atan2(h*.4-1.626,hypot(x-X,z-Z)),radio:125,
   ocultar:[[X,Z]],alturaJuego:h,pisosJuego:Math.round(h/3.12),perspectivas:vistas,
@@ -314,7 +341,7 @@ function modelo(k,id,n,dir,c,i,x0,z0,alcance){
   ...(k===924?{huella:q[5].flatMap(([u,v])=>mundo(q,u,v))}:{}),
   dibujar(d){
    d.orientar(X,Z,A)
-   volumen(d,id,q,h,c)
+   volumen(d,id,q,k===943?5.73:h,c)
    fondo(d,q,k===943?[6,8,10,12,14]:k===82?[0,1]:[i],
     k===950?[1]:k===62?[4]:k===924?[0]:[])
    if(k===950||k===62)medianeras(d,q,i,k)
@@ -332,7 +359,7 @@ export const villaLote49C=[
  modelo(82,'villa-esquina-baja-102','Esquina baja de la calle 102','Carrera 49C con calle 102',hueso,1,-4.052,8.684),
  modelo(924,'villa-retiro-155','Frente de la 49C hacia María Isabel','Carrera 49C cerca del 102-155',arena,3,-2.437,20.164,
   'El frente se retrasa tres metros respecto de la huella que invade la calzada. Altura y alzado estimados.'),
- modelo(943,'villa-dos-salientes','Casa con dos salientes',c102,perla,10,-6.308,13.51),
+ modelo(943,'villa-dos-salientes','Casa con dos salientes',c102,perla,10,-6.308,13.51,'Dos tanques y lámina vistos desde Bio Banús. Cubierta probable. No se ve el frente de la casa.'),
  modelo(944,'villa-pabellon-49c','Pabellón junto al bulevar',c102,cal,2,.354,14.728),
  modelo(950,'villa-costado-84','Medianera blanca del 102-64','Carrera 49C cerca del 102-84',0xf6f6f2,0,-3.476,20.318,
   'Pared blanca probable al lado izquierdo de la foto del solar. Dos niveles cartográficos. Frente de calle, vanos y cubierta estimados.'),

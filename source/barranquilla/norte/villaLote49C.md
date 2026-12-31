@@ -15,7 +15,7 @@ Contornos de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/c
 | [751899951](https://www.openstreetmap.org/way/751899951) | `villa-casa-profunda-49c` | 6,24 m | Planta rectangular de dos pisos, 9,26 m de frente y unos 25,2 m de fondo. |
 | [751899955](https://www.openstreetmap.org/way/751899955) | `villa-casa-l-154` | 6,24 m | Planta de dos pisos y seis lados, de espaldas a los [edificios de Santa Teresita](villaTeresita.md). |
 | [751899924](https://www.openstreetmap.org/way/751899924) | `villa-retiro-155` | 6 m | Planta con el frente replegado junto a [María Isabel](villaHuesca.md). Dos niveles estimados. |
-| [751899943](https://www.openstreetmap.org/way/751899943) | `villa-dos-salientes` | 6 m | Planta de 16 vértices con dos salientes hacia el bulevar. Dos niveles estimados. |
+| [751899943](https://www.openstreetmap.org/way/751899943) | `villa-dos-salientes` | 6 m | Planta de 16 vértices con dos salientes hacia el bulevar. Dos niveles estimados. Dos depósitos azules en la cubierta, asignación probable. |
 | [751899944](https://www.openstreetmap.org/way/751899944) | `villa-pabellon-49c` | 3,33 m | Planta de un nivel estimado delante de la anterior. Se deja libre el paso lateral. |
 | [751884082](https://www.openstreetmap.org/way/751884082) | `villa-esquina-baja-102` | 3,33 m | Planta de un nivel estimado. Testero de 5,87 m y cara larga sobre la calle 102. |
 | [751884089](https://www.openstreetmap.org/way/751884089) | `villa-ancha-cassandra` | 6 m | Planta casi cuadrada de 20 m contigua a [Cassandra](villaCassandra.md). Dos niveles estimados. |
@@ -52,3 +52,11 @@ El error cuadrático medio de ajuste es 2,57 píxeles y el mayor es de 5,32 píx
 ## Verificación
 
 `node source/barranquilla/norte/prueba_villaLote49C.mjs` coteja los contornos, la separación con los edificios inmediatos y las vías, los seis sólidos del solar y el paso de un disco de radio 0,61 m entre los postes. Prueba las 22 vistas nuevas y las seis de las casas del patio en los dos niveles de detalle. Verifica que en los once controles los rayos alcancen las mallas esperadas. Se usan las coordenadas de la placa y los datos de terreno y de edificios del juego. No incluye vegetación externa ni comprueba el aspecto del renderizado en el navegador.
+
+## Cubierta probable de la casa con dos salientes
+
+La [tercera](https://cdn2.infocasas.com.uy/repo/img/6a70e95582db8_infocdn__hybjnobqqrc4kw3ipcxcyikjtfum9aimwn8c9loqjpg.jpg) y la [cuarta foto](https://cdn2.infocasas.com.uy/repo/img/6a70e95583895_infocdn__egyru6ifigydpvauwp7q2rsxpg10atsuoteu62bbjpg.jpg) de un [apartamento del piso 3 de Bio Banús](https://co.inmuebles.eu.org/propiedad/1664423-apartamento-en-arriendo-en-villa-santos-barranquilla) permiten relacionar el tejado que se ve tras la baranda con los edificios de la 49C. En la segunda toma del balcón se distinguen dos depósitos azules contiguos sobre una placa estrecha. La cubierta clara tiene una sucesión de nervaduras. El uso, material y volumen de los depósitos no se determinaron.
+
+El [ajuste de las dos cámaras](villaResidencias.md) sitúa el tramo bajo entre el testero de Altos de Villa Santos y la cara lateral de Ciudad de Huesca. La cubierta de Altos queda por encima de la visual a los depósitos. La pieza 751899944, de un nivel estimado, se encuentra al otro lado del bloque bajo. En el modelo, los rayos desde la sala tocan los depósitos a 16,72 y 16,97 m. El solapamiento de ambas fotos sugiere la pieza **751899943**, aunque no se ve una placa ni la puerta de esta casa.
+
+Se mantiene la altura de referencia de 6 m y dos niveles. El alero del cuerpo central queda a 5,73 m, el caballete a 6,20 m y las tapas a unos 7 m. La inclinación, extensión de los faldones y repetición de las nervaduras son estimaciones. La [toma desde el balcón](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=balcon-49c) mira a los dos depósitos y la [toma desde la sala](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=hacia-49c) incluye el recorte del ventanal. La prueba complementaria es `node source/barranquilla/norte/prueba_villaSalaBanus.mjs`.

@@ -22,9 +22,40 @@ La [ficha por dirección](https://valortotal.com.co/edificio/barranquilla/carrer
 
 Las fotografías solo se consultan como referencias. El recorrido no descarga imágenes de la galería.
 
+### Sala del piso 3 hacia la carrera 49C
+
+El [aviso 1664423](https://co.inmuebles.eu.org/propiedad/1664423-apartamento-en-arriendo-en-villa-santos-barranquilla) de Nova Inmobiliaria menciona Bio Banús, dos dormitorios, piso 3 y 69 m². De las cinco imágenes accesibles, la [primera vista de la barra](https://cdn2.infocasas.com.uy/repo/img/6a70e955400ca_infocdn__gpmcjanbsshdtc6khsgn1t8en38kea9v7wb79vg4jpg.jpg) permite contrastar su acabado de madera clara y la luminaria. Las cuatro siguientes se usaron para ajustar por separado las cámaras de una misma estancia.
+
+| Vista en el juego | Foto del anuncio | Marcas | Error en 1000 × 563 píxeles |
+| --- | --- | ---: | ---: |
+| [Sala](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=sala) | [2. Barra, campana y acceso](https://cdn2.infocasas.com.uy/repo/img/6a70e955426ef_infocdn__vpfvx8audez66v9q685eemu0updqxkemd3kpks9ljpg.jpg) | 18 | 9,52 px |
+| [Corredera](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=corredera) | [3. Ventanal y alero de teja](https://cdn2.infocasas.com.uy/repo/img/6a70e95582db8_infocdn__hybjnobqqrc4kw3ipcxcyikjtfum9aimwn8c9loqjpg.jpg) | 11 | 8,22 px |
+| [Hacia la 49C](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=hacia-49c) | [4. Segundo ángulo del balcón](https://cdn2.infocasas.com.uy/repo/img/6a70e95583895_infocdn__egyru6ifigydpvauwp7q2rsxpg10atsuoteu62bbjpg.jpg) | 17 | 7,67 px |
+| [Cocina](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=cocina) | [5. Vista frontal del mesón](https://cdn2.infocasas.com.uy/repo/img/6a70e95560098_infocdn__g9jaxbmzrf8g1kym1dcc536y0fgqtrwnya9ijkdmjpg.jpg) | 11 | 10,93 px |
+
+Se abrió un único tramo en la cara posterior de la torre. Las medidas de la sala y la posición en el ala de Stilo se estiman por la perspectiva del mesón, la corredera y los edificios visibles al fondo. Las fotos muestran una barra de tono claro, campana de acero, dos hojas horizontales sobre el mesón del fondo, luminaria suspendida de dos curvas, suelo de baldosa, cortinas y baranda de vidrio. Se cerró el pasillo detrás de las puertas de referencia. Faltan fotos de las habitaciones y un plano que confirme este apartamento dentro de la planta.
+
+La [vista directa del balcón](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=balcon-49c) permite comparar las cubiertas también en formato vertical. Desde la foto 3 se contrastó el borde del conjunto [Altos de Villa Santos](altosVilla.md) a la izquierda. Desde la foto 4 queda a la derecha el lateral de [Ciudad de Huesca](villaHuesca.md). El edificio de cuatro plantas solo ocupa una franja pequeña en esa imagen. La pendiente del terreno, la escala de los dos depósitos azules y el espacio entre los dos laterales son compatibles con la [cubierta de la huella 751899943](villaLote49C.md). Se mantiene la atribución provisional sin confirmar la posición de los apartamentos vecinos ni sus frentes.
+
+La prueba `node source/barranquilla/norte/prueba_villaSalaBanus.mjs` carga simultáneamente la torre, la vivienda baja y los dos conjuntos laterales. Las 57 marcas incluyen aristas tras cristales y encuentros de paredes. El error se calcula por distancia cuadrática media en la imagen. Los controles externos exigen que el primer objeto opaco corresponda a la referencia. En la foto 3 los rayos (563, 268) y (597, 287) llegan a Altos. En la foto 4 los rayos (224, 311) y (266, 311) llegan a los dos depósitos y (371, 246) y (381, 266) al lateral de Ciudad de Huesca. Los cristales de la corredera y del balcón se suprimen en detalle medio para mantener esas visuales abiertas. Se comprueba también la visibilidad de ambos depósitos desde el balcón en 390 × 844 y 16∶9. Las distancias en el modelo y el ajuste de cámara no sustituyen una medición de campo.
+
 ## Stilo K47
 
-El [perímetro contiguo](https://www.openstreetmap.org/way/1001167147) y la [ficha de Stilo K47](https://valortotal.com.co/edificio/barranquilla/edificio-stilo-k47) permiten identificar el segundo edificio de la foto de la carrera 47. La ficha detalla apartamentos en cinco plantas. Se modelaron cinco niveles de vivienda sobre la base de acceso, balcones centrales con vidrio verde, un paño blanco ancho a la izquierda y otro de tono arena a la derecha. La copa de un árbol oculta parte del alzado y la entrada queda en sombra. La ubicación exacta de la puerta, su aviso y el tamaño del voladizo son aproximados.
+El [perímetro contiguo](https://www.openstreetmap.org/way/1001167147) y la [ficha de Stilo K47](https://valortotal.com.co/edificio/barranquilla/edificio-stilo-k47) permiten identificar el segundo edificio de la foto de la carrera 47. La ficha detalla apartamentos en cinco plantas. Se modelaron cinco niveles de vivienda sobre la base de acceso, dos tramos de balcón por nivel con vidrio verde, un paño blanco ancho a la izquierda y otro de tono arena a la derecha. La copa de un árbol oculta parte del alzado y la entrada queda en sombra. La ubicación exacta de la puerta, su aviso y el tamaño del voladizo son aproximados.
+
+### Contraste desde la avenida
+
+En la [foto de la carrera 47](https://lh5.googleusercontent.com/p/AF1QipP39AjuqOelU_s4t_VRI6L3Ke3li4ivLDQVRLpE=w640-k-no) de 640 × 480 píxeles las ramas impiden seguir todos los niveles. Los dos recortes se ajustaron por separado a la geometría de cada planta. Una cámara única dejaba un error de unos 18 píxeles y situaba a Stilo demasiado a la derecha. Se conservaron las posiciones, alturas y orientaciones del mapa.
+
+- [Bio Banús desde la 47](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-bio-banus&vista=balcones) muestra los antepechos acristalados sobre una base baja, los perfiles de las correderas, las perforaciones en las franjas claras y los marcos de dos niveles. Al ampliar el marco superior se aprecia un único antepecho macizo en el medio. Los pisos tras el árbol repiten el patrón de los visibles. Los seis moldes de los laterales permiten reutilizar las piezas.
+- [Stilo K47 desde la 47](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-stilo-k47&vista=balcones) muestra los cinco pares de balcones. A la izquierda hay dos ejes de ventanas y a la derecha una franja oscura de arriba abajo y un tercer eje de ventanas. Solo los huecos exteriores llevan un antepecho de tono arena. El centro de cada par de barandas se apoya en un montante claro. La entrada sigue siendo una interpretación.
+
+| Elemento | Centro del recorte | Semialtura | Campo vertical | Puntos | Error cuadrático medio en la imagen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bio Banús | 228, 113 | 106 px | 33,969° | 23 | 7,67 px |
+| Stilo K47 | 393, 298 | 90 px | 37,052° | 15 | 4,42 px |
+
+La prueba `node source/barranquilla/norte/prueba_balcones47.mjs` carga las dos torres y el relieve en ambas resoluciones del modelo. Comprueba que los rayos encuentran la pieza a menos de 35 cm de la marca, la proyección de los puntos de referencia y su encuadre en 4∶3, 390 × 844 y 16∶9. Los desvíos describen el ajuste a la foto, sin garantizar medidas de obra. No se verifican las oclusiones por el arbolado de las vías.
 
 ## Bijao
 

@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-duplex-53':1,
  'riomar-55-tramo-91-44':1,'riomar-56-tramo-91-123':1,'riomar-56-tramo-91-107':1,'riomar-56-tramo-91-91':1,'riomar-55-tramo-91-60':1,'riomar-55-tramo-91-72':1,'riomar-55-tramo-91-86':1,'riomar-55-tramo-91-102':1,'riomar-56-tramo-91-120':1,'riomar-94-tramo-56-53':1,'riomar-55-tramo-91-124':1,'riomar-53-tramo-bajo':1,'riomar-58-133':1,'riomar-57-paneles':1,'riomar-57-trinitaria':1,'riomar-58-227':1,'riomar-86-57-32':1,'riomar-57-232':1,'riomar-57-200':1,'riomar-57-ala-178':1,'riomar-57-bajo-178':1,'riomar-57-fondo-138':1,'riomar-58-181':1,'riomar-58-169':1,
  'riomar-clinica-53':1,
  'riomar-54-planta-91-67':1,'riomar-54-planta-91-79':1,'riomar-54-planta-91-95':1,'riomar-54-planta-91-113':1,'riomar-54-planta-91-124':1,'riomar-54-planta-91-108':1,'riomar-54-planta-91-94':1,'riomar-54-planta-91-76':1,'riomar-54-planta-91-46':1,'riomar-54-planta-91-28':1,'riomar-54-planta-54-11':1,'riomar-58-200':1,'riomar-58-234':1,'riomar-58-180':1,'riomar-58-entre':1,'riomar-58-126':1,'riomar-58-197':1,'riomar-58-anexo':1,'riomar-59-167':1,'riomar-59-151':1,'riomar-59-205':1,'riomar-86-esquina-59':1,
@@ -1345,13 +1346,13 @@ console.log('Cinco anexos de Buenavista · 20 vértices de cubierta y referencia
 
 {
  const q=red.norte.get('villa-bio-banus'),[X,Z]=q.ocultar[0]
- assert.deepEqual(q.perspectivas.map(t=>t.vista),['entrada','atrio','esquina'])
+ assert.deepEqual(q.perspectivas.map(t=>t.vista),['entrada','atrio','esquina','balcones','sala','corredera','hacia-49c','cocina','balcon-49c'])
  for(const fino of [false,true]){
   const d=tallerUrbano(Math.floor(X/256),Math.floor(Z/256),fino)
   q.dibujar(d)
   const g=d.terminar()
   g.updateMatrixWorld(true)
-  for(const {ojo:[x,h,z],rumbo,inclinacion,vista} of q.perspectivas){
+  for(const {ojo:[x,h,z],rumbo,inclinacion,vista} of q.perspectivas.slice(0,3)){
    const origen=new T.Vector3(x,cota(X,Z)+h,z)
    const r=new T.Vector3(Math.sin(rumbo),-Math.tan(inclinacion),-Math.cos(rumbo)).normalize()
    const impactos=new T.Raycaster(origen,r,.03,38).intersectObjects(g.children,false)
@@ -1363,7 +1364,7 @@ console.log('Cinco anexos de Buenavista · 20 vértices de cubierta y referencia
   }
  }
 }
-console.log('Bio Banús · tres encuadres y patio de luz en dos niveles de detalle')
+console.log('Bio Banús · tres encuadres de acceso y patio de luz en dos niveles de detalle')
 
 {
  let vertices=0

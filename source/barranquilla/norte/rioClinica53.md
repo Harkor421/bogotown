@@ -6,7 +6,7 @@
 
 La [página de la clínica](https://draangelicagnecco.co/laclinica/) muestra la [vista desde el andén](https://draangelicagnecco.co/wp-content/uploads/2025/10/IMG_6742-copia-1024x683.jpg). Su [ficha de contacto](https://draangelicagnecco.co/contacto/) permite situarla en la carrera 53 #91-150. La placa del Distrito en el juego queda en (−2496,6, −1396,8), a 5,8 m del frente de la [planta 682931720](https://www.openstreetmap.org/way/682931720). El centro del cuerpo está en (−2493,6, −1408,3).
 
-El marcador comercial de la clínica está desplazado hacia el siguiente predio. La [foto del edificio Soho 53](https://www.habitatpci.com/wp-content/uploads/2019/01/proyectos-soho-53-miniatura-001.jpg) corresponde al #91-132. Al otro lado, Mar del Plata tiene cuatro plantas y su dirección es sobre la 94. La coincidencia de la placa con el cuerpo de dos niveles, el segundo piso adelantado a la derecha y el retiro de unos cuatro metros hacia la izquierda de la foto favorece a 682931720.
+El marcador de la clínica se sitúa alrededor de (−2491, −1412), dentro de la misma planta. La [foto del edificio Soho 53](https://www.habitatpci.com/wp-content/uploads/2019/01/proyectos-soho-53-miniatura-001.jpg) corresponde al #91-132. Al otro lado, Mar del Plata tiene cuatro plantas y su dirección es sobre la 94. La coincidencia de la placa con el cuerpo de dos niveles, el segundo piso adelantado a la derecha y el retiro de unos cuatro metros hacia la izquierda de la foto favorece a 682931720.
 
 ## Qué se puede contrastar
 

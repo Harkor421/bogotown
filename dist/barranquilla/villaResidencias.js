@@ -1,5 +1,6 @@
 // Carrera 47 y calle 101B, Villa Santos. Cada alzado se orienta con el
 // borde de su propia planta. El eje local +Z mira hacia el andén.
+import {alaPiso3,vistasPiso3} from './villaSalaBanus.js'
 import {cota} from './terreno.js'
 const {cos,sin,atan2}=Math
 const marfil=0xf1eee4,piedra=0xcebda7,vidrio=0x4e6877,oscuro=0x263c48,
@@ -55,7 +56,8 @@ function patioBanus(d,b){
  const crema=0xe9dfc8,bisel=0xb99975,bronce=0x49372c,ceniza=0x645147
  // Vano continuo entre las dos alas, abierto al cielo.
  for(const s of [-1,1]){
-  b(9.27*s,23.625,-.85,13.34,51.25,16.39,piedra)
+  if(s>0)alaPiso3(d,b,piedra)
+  else b(9.27*s,23.625,-.85,13.34,51.25,16.39,piedra)
   b(9.27*s,49.54,-.58,13.6,.58,16.99,0xe3d9c6)
  }
  b(0,23.625,-5.151,5.21,51.25,7.788,piedra)
@@ -154,6 +156,17 @@ function terrazaBanus(d,b){
  }
 }
 
+// Dos recortes de la misma foto de la carrera 47. Ajustes independientes
+// para no desplazar las huellas al compensar la perspectiva de la avenida.
+function calle47(stilo){
+ const [x,z,a,u,h,v,dir,inclinacion,campo,encuadre]=stilo
+  ?[-3967.1,-1094.7,-.509,-9.643,1.655,43.634,.29996,-.21327,37.052,.302]
+  :[-3999,-1110.5,-.499,5.576,1.67,54.876,.01682,-.64302,33.969,.393]
+ return {vista:'balcones',nombre:stilo?'Balcones dobles hacia la 47':'Marcos del frente hacia la 47',
+  origen:[x,z],ojo:[x+u*cos(a)+v*sin(a),h,z-u*sin(a)+v*cos(a)],
+  rumbo:dir-a,inclinacion,campo,encuadre}
+}
+
 function vistasBanus(){
  const X=-3999,Z=-1110.5,A=-.499
  const punto=(u,v)=>[X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A)]
@@ -164,7 +177,8 @@ function vistasBanus(){
  return [
   toma('entrada','Acceso desde la carrera 47',-2.68,1.924,17.63,.124,6.719,-.254,57),
   toma('atrio','Patio de luz · distribución estimada',.89,2.579,5.267,-.296,.692,-1.114,74),
-  toma('esquina','Terraza · orientación estimada',-12.192,51.314,-5.287,-15.5,-8.45,.2,67)
+  toma('esquina','Terraza · orientación estimada',-12.192,51.314,-5.287,-15.5,-8.45,.2,67),
+  calle47(false),...vistasPiso3(punto)
  ]
 }
 
@@ -183,31 +197,53 @@ function banus(d){
   b(s*6.61,27.9,8.42,1.18,42.7,1.36,claro)
   b(s*11.81,27.9,8.12,.72,42.7,1.6,piedra)
   b(s*9.26,27.9,7.39,4.46,42.7,.2,0x927b65)
+  // Un balcón estrecho en cada lado y un hueco cuadrado por planta
+  // en el nervio central. Los perfiles siguen el ritmo de la foto de la 47.
   for(let i=0;i<14;i++){
    const y=6.55+i*3.05
-   cristal(s*14.23,y+1.52,9.081,1.36,1.99,2,i%5?oscuro:vidrio)
-   b(s*9.28,y+.021,8.29,4.39,.24,1.73,piedra)
-   b(s*9.28,y+.58,9.02,4.35,.94,.192,i%2?0xd2c4ab:0xbca78e)
-   b(s*9.28,y+1.11,9.02,4.44,.071,.091,bronce)
-   cristal(s*9.28,y+1.32,7.54,3.57,2.39,3,oscuro)
-   cristal(s*4.82,y+1.56,8,2.3,1.63,2)
-   if(d.detalle){
-    for(let k=0;k<3;k++)b(s*15.95,y+1.57,3.3-k*5.02,.104,1.87,1.56,vidrio)
-    for(let k=0;k<3;k++)b(s*(3.12+k*4.62),y+1.52,-9.06,3.1,1.71,.11,oscuro)
-    b(s*14.11,y,9.056,3.82,.047,.051,0x93775c)
-   }
+   d.planta('banus-costado-'+s+'-'+(s>0&&!i?'sala':i%3),0,y,0,0,1,c=>{
+    const paño=i%3===2?0x47586a:0x293647
+    c(s*14.18,1.57,9.08,1.308,1.936,.134,paño)
+    c(s*9.28,.084,8.29,4.39,.274,1.73,piedra)
+    c(s*9.28,.39,8.998,4.35,.484,.218,0xbba485)
+    c(s*9.28,1.183,9.026,4.422,.068,.095,bronce)
+    c(s*9.28,1.36,7.547,3.691,2.449,.102,paño)
+    c(s*4.757,1.586,8.056,2.331,1.711,.131,paño)
+    c(s*6.635,1.65,9.103,.376,.374,.048,0x6f5b44)
+    c(s*6.635,1.65,9.133,.246,.264,.031,0x463728)
+    if(!d.detalle)return
+    c(s*14.11,.024,9.063,3.82,.046,.051,0x957b64)
+    c(s*14.18,1.57,9.152,.047,1.949,.058,aluminio)
+    c(s*14.18,.582,9.154,1.43,.074,.174,aluminio)
+    c(s*4.757,1.586,8.137,.048,1.718,.049,aluminio)
+    c(s*4.757,.729,8.148,2.399,.074,.184,piedra)
+    // Corredera y antepecho que dejan ver el hueco desde la calle.
+    for(const h of [-1,1]){
+     c(s*9.28+h*.602,1.361,7.623,.056,2.437,.068,aluminio)
+     c(s*9.28+h*.705,.869,9.013,.032,.596,.045,oscuro)
+    }
+    if(i%3===1)c(s*9.61,1.342,7.634,1.742,2.372,.046,0x94775b)
+    for(let j=0;j<(s>0&&!i?1:3);j++)c(s*(3.12+4.62*j),1.52,-9.066,3.1,1.71,.106,oscuro)
+   })
+   d.cristalClaro(s*9.28,y+.879,9.004,4.318,.56,.041,0x68838e)
   }
+  if(d.detalle)for(let i=0;i<14;i++)for(let k=0;k<3;k++)
+   b(s*15.95,8.12+i*3.05,3.3-k*5.02,.104,1.87,1.56,vidrio)
  }
  for(let i=0;i<14;i++){
   const y=6.55+i*3.05
   cristal(0,y+1.42,8.01,6.11,1.78,4,i%3===0?oscuro:vidrio)
  }
- // Ventanas enmarcadas en grupos de dos plantas.
+ // Un marco y un paño lleno por par. El paño acristalado queda
+ // visible entre las dos vigas superiores y sobre el borde inferior.
  for(const i of [0,4,8,12]){
   const y=6.55+3.05*i
   for(const s of [-1,1])b(s*3.12,y+3.05,8.74,.53,6.47,1.62,marfil)
-  for(const h of [0,3.05,6.1])b(0,y+h+.13,8.74,6.67,.52,1.62,marfil)
-  for(const h of [.69,3.74])b(0,y+h,9.31,5.76,1.02,.29,marfil)
+  for(const h of [0,6.1])b(0,y+h+.13,8.74,6.67,.52,1.62,marfil)
+  b(0,y+3.132,8.531,5.764,.29,1.332,piedra)
+  b(0,y+3.613,9.203,5.762,.981,.227,marfil)
+  b(0,y+4.145,9.203,5.804,.082,.27,0xb6a688)
+  if(d.detalle)b(0,y+4.836,9.117,.086,1.473,.121,aluminio)
  }
  for(const s of [-1,1]){
   b(s*9.59,5.13,8.09,12.74,2.88,1.72,arcilla)
@@ -230,26 +266,39 @@ function banus(d){
 }
 
 function stilo(d){
- const {b,cristal,panel,jardin,baranda,escalera}=construir(d,-3967.1,-1094.7,-.509)
+ const {b,cristal,panel,jardin,escalera}=construir(d,-3967.1,-1094.7,-.509)
  b(0,8.75,-.79,15.42,21.5,22.54)
  b(0,1.11,11.22,15.43,5.54,1.85,0x985339)
- b(0,19.74,.11,15.72,.48,24.48)
+ b(0,19.74,.11,15.832,.48,24.48)
  b(-1.47,20.36,-3.62,4.65,1.56,5.37,0xd9c09d)
- for(const [u,w,t] of [[-4.67,6.19,marfil],[5.34,4.8,0xd2bda3]]){
-  b(u,11.68,11.24,w,15.65,1.65,t)
-  for(let i=0;i<5;i++){
-   const y=3.9+i*3.12
-   cristal(u,y+1.68,12.11,w*.58,1.38,3,i===3?vidrio:oscuro)
-   b(u,y+.875,12.17,w*.66,.21,.28,blanco)
-   if(d.detalle)b(u,y+.13,12.06,w,.054,.083,0xb2987d)
-  }
- }
- for(const u of [-1.54,3.02])b(u,11.71,11.34,.32,15.73,1.95,blanco)
+ // Foto de Bio Banús, extremo derecho. Tres ejes de ventanas
+ // y dos hojas de balcón separadas por un montante de altura completa.
+ b(-4.633,11.68,11.24,6.335,15.65,1.65,marfil)
+ b(5.686,11.68,11.24,4.412,15.65,1.65,0xe2dbcc)
+ b(3.261,11.687,11.628,.846,15.63,1.991,0x665748)
+ b(3.793,11.693,11.682,.249,15.631,1.923,blanco)
+ b(-1.54,11.71,11.34,.32,15.73,1.95,blanco)
+ b(.732,11.71,11.708,.202,15.73,1.261,blanco)
  for(let i=0;i<5;i++){
   const y=3.9+i*3.12
-  b(.74,y,11.39,4.83,.31,1.98)
-  cristal(.74,y+1.42,10.531,3.77,2.47,3,oscuro)
-  baranda(.74,y+.14,12.25,4.22,4,0x659ca0)
+  for(const [u,w] of [[-6.049,1.564],[-2.997,1.366],[5.632,1.593]]){
+   cristal(u,y+1.762,12.105,w,1.293,2,i===3?vidrio:oscuro)
+   b(u,y+1.075,12.181,w+.179,.134,.292,blanco)
+   if(u===-2.997)continue
+   b(u,y+.567,12.101,w+.177,.857,.151,0xb79b7f)
+   if(d.detalle){
+    for(let k=0;k<3;k++)b(u,y+.303+k*.231,12.194,w+.173,.025,.048,0x947b65)
+    b(u,y+2.587,12.226,w+.273,.091,.401,blanco)
+   }
+  }
+  b(-4.633,y+.067,12.075,6.335,.093,.081,0xb9ad9d)
+  b(.722,y,11.391,4.486,.311,1.98)
+  for(const u of [-.38,1.825]){
+   cristal(u,y+1.465,10.546,1.883,2.473,2,oscuro)
+   d.cristalClaro(u,y+.662,12.231,1.956,.998,.051,0x438487)
+   b(u,y+1.179,12.241,1.995,.067,.09,aluminio)
+   if(d.detalle)b(u,y+.678,12.258,.045,1.005,.049,aluminio)
+  }
   for(const s of [-1,1])for(let j=0;j<4;j++){
    b(s*7.716,y+1.74,6.87-j*4.88,.11,1.49,j%2?1.21:2.4,vidrio)
    if(d.detalle&&s===1)b((j-1.5)*3.72,y+1.74,-12.101,2.37,1.54,.12,oscuro)
@@ -318,9 +367,9 @@ function torre(id,n,dir,fuente,residenciaPropia,[u,v,angulo],[lado,distancia,ele
 }
 export const villaResidencias=[
  {...torre('bio-banus','Bio Banús','Carrera 47 #102-80',foto47,1001167148,
-  [-3999,-1110.5,-.499],[2,31,-.375],banus,'Portería y terraza según la galería. Patio de luz y orientación de la terraza aproximados.'),perspectivas:vistasBanus()},
- torre('stilo-k47','Stilo K47','Carrera 47 #102-58',foto47,1001167147,
-  [-3967.1,-1094.7,-.509],[-4,29,-.269],stilo,'Vista desde la carrera 47'),
+  [-3999,-1110.5,-.499],[2,31,-.375],banus,'Acceso, patio de luz y terraza según la galería. Sala y cocina del piso 3 según fotos del anuncio. Posición provisional de los interiores.'),perspectivas:vistasBanus()},
+ {...torre('stilo-k47','Stilo K47','Carrera 47 #102-58',foto47,1001167147,
+  [-3967.1,-1094.7,-.509],[-4,29,-.269],stilo,'Balcones de la 47 con nervio central. Puerta y rótulo aproximados.'),perspectivas:[calle47(true)]},
  torre('bijao','Bijao','Calle 101B #50-50',
   'https://www.waze.com/es/live-map/directions/bijao-edificio-calle-101-b-50-50-barranquilla?to=place.w.186908782.1868891213.15897185',
   1002707834,[-3608.8,-1348.3,-2.046],[1,21,-.197],bijao,'Acceso y jardinera')
