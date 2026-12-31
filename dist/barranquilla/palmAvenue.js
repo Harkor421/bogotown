@@ -58,6 +58,37 @@ function testeroHotel(d,b,x,inicio,alto,techo){
   for(const s of pares)b(x-.035,h,z+s*.389,.065,1.136,.747,vidrio[(k*3+(s<0?2:1))%7])
  }
 }
+// Desde la 99C asoman las alas de ladrillo y una pareja de surcos
+// oscuros. Se leen las bandas en altura. Los parteluces son aproximados.
+function bandaParque(d,j,i,x,y,z,l,vuelo=0){
+ d.planta('palm-57-'+j+'-'+i,x,y,z,0,1,g=>{
+  if(vuelo){
+   const fondo=vuelo-.061
+   g(0,2.739,-.085,l-.022,.222,.25,0x754636)
+   g(0,1.162,-fondo,l-.143,.112,.098,0x743c34)
+   if(!d.detalle)return
+   for(const s of pares){
+    g(s*(l*.5-.066),1.603,-fondo*.5,.143,3.046,fondo,0xae654d)
+    g(s*(l*.5-.129),1.587,-.203,.056,2.267,.061,pizarra)
+   }
+   g(0,1.811,-.118,l-.43,.039,.06,perfil)
+   return
+  }
+  const ext=j?.062:.029
+  g(0,.844,-.096,l-.313,.162,.262,canto)
+  g(0,2.219,-.059,l-.236,.143,.221,0xbe7654)
+  if(!d.detalle)return
+  const n=l>10?4:l>5.48?2:1
+  for(let k=0;k<n;k++){
+   const e=(k-(n-1)*.5)*l*(n===4?.237:.476)
+   const w=l*(n===4?.174:n===2?.353:.648)
+   g(e,2.091+ext,-.087,w+.031,.064,.104,0x674d42)
+   g(e,1.572,-.078,.068,1.118,.086,perfil)
+   for(const s of pares)g(e+s*(w*.5-.012),1.564,-.075,.053,1.131,.078,hierro)
+  }
+ })
+}
+
 function torre(d,p,j){
  const [X,Z,a,w,f]=p
  d.orientar(X,Z,a)
@@ -94,10 +125,12 @@ function torre(d,p,j){
    }
    for(let k=0;k<20;k++){
     const y=inicio+k*alto,t=(5*k+2*i+j+(r+1)*2)%7
+    if(r<0&&!hueco&&l>3.58)bandaParque(d,j,i,x,y,z,l)
     if(hueco){
      // La losa avanza dentro del retranqueo sin atravesar el machón.
      const vuelo=Math.min(1.48,retranqueo-.064),an=Math.min(1.929,l-.069)
      const lado=i===1?-1:1,u=x+lado*(l-an)*.5
+     if(r<0)bandaParque(d,j,i,x,y,z,l,vuelo)
      b(u,y+1.29,z+r*.028,an*.84,2.294,.104,vidrio[t])
      b(u,y+.057,z+r*(vuelo*.5),an,.179,vuelo,arena)
      b(u,y+.586,z+r*(vuelo-.068),an,.916,.128,coral)
@@ -196,7 +229,12 @@ export const palmAvenue=[{
   {vista:'desde-santillana',nombre:'Desde el costado de Santillana',origen:[-2845.2,-1787.2],
    ojo:[-2845.2,1.697,-1787.2],rumbo:-.636,inclinacion:-.329,campo:51.4,encuadre:.551},
   {vista:'torres',nombre:'Ambas torres',origen:torres[0].slice(0,2),
-  ojo:[-2916.46,36.29,-1760.38],rumbo:-.012,inclinacion:.034,campo:49,encuadre:.563}],
+  ojo:[-2916.7,36.29,-1749.55],rumbo:-.116,inclinacion:.034,campo:49,encuadre:.637},
+  {vista:'bandas',nombre:'Hacia las dos alas desde la 57',origen:torres[1].slice(0,2),
+   ojo:[-2996.827,59.07,-1956.03],rumbo:2.568,inclinacion:.247,campo:45.13,encuadre:.661},
+  {vista:'entrantes',nombre:'Vista desde la transversal',origen:[-2950.47,-1892.364],
+   ojo:[-2950.47,1.754,-1892.364],rumbo:2.918,inclinacion:-.691,campo:74,encuadre:.617}
+ ],
  residenciaPropia:670850177,ocultar:torres.map(([X,Z])=>[X,Z]),
  dibujar(d){
   for(const [j,p] of torres.entries())torre(d,p,j)

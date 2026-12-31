@@ -329,31 +329,111 @@ const portobelo=visita('portobelo','Portobelo','Calle 99 #58-99',696277616,pPor,
 // El centro de la tercera planta cae en el patio. El ancla queda en su puente.
 portobelo.ocultar[2]=[-2882,-2099]
 
-// Allegro. Núcleo de ladrillo a la vista, balcones corridos con
-// antepechos blancos y un vano alto de ventanas pequeñas en la medianera.
-function aleTorres(d,t){
- const {b,ventana,terraza,remate,alta}=obra(d,t)
- const H=58.47,w=t[3],f=t[4],l=t[5]
- b(0,H/2-1,f-l/2,w,H+2,l,0xb3674f)
- b(t[6],H/2-1,-l/2,w+2*t[6],H+2,2*f-l,cobre)
- b(-w*.38,H/2,f-.15,w*.24,H+1.93,1.03,ladrillo)
- b(.11*w,H/2,f-.42,.72*w,H,1.51,cal)
- for(const x of [-.259,-.105,.472])b(x*w,H/2,f+.76,.65,H+1.06,1.72,cal)
- for(let i=0;i<18;i++){
-  const y=3.52+i*3.04
-  ventana(-.38*w,y+1.54,f+.41,1.58,1.36,tono(i,0))
-  for(const [x,a] of [[-.18,.127],[.181,.536]]){
-   ventana(w*x,y+1.14,f+.35,w*a,2.34,tono(i,x<0?3:4))
-   terraza(w*x,y,f+.33,w*a,1.56,cal,0x688185)
-   b(w*x,y+.15,f+1.86,w*a,.53,.19,cal)
-  }
-  for(const s of lados){
-   ventana(s*(w*.2+t[6]*.42)+t[6],y+1.45,-f,11.17,1.61,tono(i,s))
-   b(s*w/2,y+1.4,f-4,.14,1.29,1.76,tono(i,s))
-   if(alta&&s===1)for(let j=0;j<4;j++)b((-1+j*4.63),y+1.37,f+.42,.126,2.46,.13,aluminio)
+// Las dos L de Allegro tienen los quiebres enfrentados. Las dos aristas
+// largas de una misma torre tampoco son perfectamente paralelas.
+const huellasAllegro={
+ 682888722:[[-20.7,-8.7],[-20,10.1],[20.7,8.7],[20.3,-0.3],[14.8,-0.1],[14.5,-10]],
+ 682888721:[[-20.1,-5.1],[-22.8,3.1],[16.3,15],[22.4,-2.2],[-10.4,-14.1],[-14.5,-4]]
+}
+function aleArista(d,t,i){
+ const p=huellasAllegro[t[2]],[u,v]=p[i],[w,h]=p[(i+1)%p.length]
+ const a=atan2(v-h,w-u),x=(u+w)*.5,z=(v+h)*.5
+ d.orientar(t[0],t[1],a)
+ return [x*cos(a)-z*sin(a),x*sin(a)+z*cos(a),Math.hypot(h-v,w-u),a]
+}
+
+// Ángulo interior en ladrillo de la foto de Templado. Cada cara de la
+// escuadra sigue su arista, incluidas las ranuras de la esquina corta.
+function aleQuiebre(d,t,s,i,H){
+ const [x,z,l]=aleArista(d,t,i)
+ const corto=l<6,capas=corto?2:1
+ d.caja(x,H*.5,z+.06,l,H+.11,.148,0,i===4?0xb0644d:0xb86b52)
+ d.caja(x,H+.135,z,l+.045,.29,.489,0,cobre)
+ if(i===(s===1?2:0))return
+ for(let j=0;j<18;j++){
+  const y=5.012+j*3.04
+  for(let k=0;k<capas;k++){
+   const u=x-s*(corto?(k?-1:1)*l*.279:i===4?l*.363:.061)
+   const an=i===4?1.046:corto?1.517:1.752,h=k||i===4?.566:1.31
+   d.caja(u,y,z+.149,an,h,.117,0,tono(j,k+i))
+   if(d.detalle)d.planta('allegro-ventana-'+an+'-'+h,u,y,z+.21,0,1,b=>{
+    b(0,.004,.008,.058,h+.003,.062,aluminio)
+    b(0,-h*.5-.041,-.025,an+.122,.081,.214,0x815749)
+   })
   }
  }
- remate(H,w,l,cal,0,f-l/2)
+}
+
+// Fondo de la aérea de la 99C. En los cuerpos de 35 m se distingue un
+// hueco central entre paños blancos y dos fajas laterales más cortas.
+function aleParque(d,t,s,H){
+ const [x,z,l]=aleArista(d,t,s===1?5:3)
+ const b=(u,y,v,w,h,f,c)=>d.caja(x+s*u,y,z+v,w,h,f,0,c)
+ b(0,H*.5,.043,l,H,.144,0xb3684d)
+ b(-1.694,30.97,.163,17.623,55.01,.192,0x968f87)
+ for(const u of [-11.067,7.628])b(u,31.068,.812,1.163,55.55,1.86,cal)
+ b(13.328,31.029,.572,.386,55.41,1.213,cal)
+ b(-16.472,31.046,.552,.491,55.21,1.223,cal)
+ b(-1.716,H+.128,.621,19.832,.367,2.34,cal)
+ b(-1.664,1.247,.042,17.774,4.09,.336,noche)
+ b(-1.664,3.273,.716,18.561,.251,1.799,gris)
+ for(let i=0;i<18;i++){
+  const y=3.52+i*3.04
+  b(-1.725,y+1.404,.278,17.455,2.622,.158,tono(i,2))
+  b(-1.722,y+.847,1.612,17.478,.896,.084,0x718b8d)
+  b(10.62,y+1.562,.128,4.496,1.861,.137,tono(i,1))
+  b(-13.978,y+1.53,.133,4.257,1.884,.137,tono(i,3))
+  b(7.641,y+1.48,1.749,.699,.454,.137,tono(i,5))
+  d.planta('allegro-parque-'+s,x,y,z,0,1,c=>{
+   const f=(u,y,v,w,h,l,r)=>c(s*u,y,v,w,h,l,r)
+   f(-1.72,.192,.842,17.759,.43,1.844,cal)
+   f(-1.721,1.311,1.625,17.521,.075,.127,aluminio)
+   f(-13.938,.286,.617,4.496,.568,1.274,cal)
+   f(10.619,.297,.603,5.046,.592,1.253,cal)
+   if(!d.detalle)return
+   for(let j=-5;j<=5;j++){
+    const u=-1.718+j*1.514
+    f(u,1.553,.389,.063,2.368,.071,aluminio)
+    f(u,.842,1.669,.041,.852,.063,noche)
+   }
+   for(const u of [-13.976,10.62]){
+    for(const k of lados)f(u+k*.727,1.543,.214,.067,1.976,.074,aluminio)
+    f(u,2.56,.149,4.581,.113,.331,estuco)
+   }
+   f(7.648,1.481,1.831,.039,.445,.056,aluminio)
+  })
+ }
+}
+
+function aleTorres(d,t){
+ const H=58.47,p=huellasAllegro[t[2]],s=t[2]===682888722?1:-1
+ d.orientar(t[0],t[1])
+ d.superficie(0,0,0,'Allegro · '+t[2],T=>{
+  const planta=new T.Shape()
+  p.forEach(([x,z],i)=>i?planta.lineTo(x,-z):planta.moveTo(x,-z))
+  planta.closePath()
+  const g=new T.ExtrudeGeometry(planta,{depth:H+2,bevelEnabled:false})
+  return {geometria:g.rotateX(-PI/2).translate(0,-2,0)}
+ },0xb36a54)
+ aleParque(d,t,s,H)
+ for(const i of [0,2,4,s===1?3:5])aleQuiebre(d,t,s,i,H)
+ const [m,f,w,a]=aleArista(d,t,1)
+ const {b,ventana,terraza,remate,alta}=obra(d,[t[0],t[1],a])
+ b(m-w*.38,H/2,f-.15,w*.24,H+1.93,1.03,ladrillo)
+ b(m+.11*w,H/2,f-.42,.72*w,H,1.51,cal)
+ for(const x of [-.259,-.105,.472])b(m+x*w,H/2,f+.76,.65,H+1.06,1.72,cal)
+ for(let i=0;i<18;i++){
+  const y=3.52+i*3.04
+  ventana(m-.38*w,y+1.54,f+.41,1.58,1.36,tono(i,0))
+  for(const [x,a] of [[-.18,.127],[.181,.536]]){
+   ventana(m+w*x,y+1.14,f+.35,w*a,2.34,tono(i,x<0?3:4))
+   terraza(m+w*x,y,f+.33,w*a,1.56,cal,0x688185)
+   b(m+w*x,y+.15,f+1.86,w*a,.53,.19,cal)
+  }
+  if(alta)for(let j=0;j<4;j++)b(m-1+j*4.63,y+1.37,f+.42,.126,2.46,.13,aluminio)
+ }
+ const l=s===1?9.031:8.444
+ remate(H,w,l,cal,m,f-l/2)
  b(0,H+1.22,-.98,8.59,2.46,6.76,ladrillo)
 }
 function aleAcceso(d,p){
@@ -370,7 +450,13 @@ function aleAcceso(d,p){
 }
 const allegro=visita('allegro','Edificio Allegro','Carrera 57 #99-196',1270139178,
  [-3010.2,-1957.6,-.5166],[-1,14.4,4,-6,-.392],
- [[-2992.4,-1982.7,.035,40.52,9.24,9.07,-2.79],[-2946.3,-1977.1,-.31,40.4,9.31,8.54,3.58]],aleTorres,aleAcceso)
+ [[-2992.4,-1982.7,682888722],[-2946.3,-1977.1,682888721]],aleTorres,aleAcceso)
+allegro.perspectivas=[
+ {vista:'parque',nombre:'Dos fachadas hacia la calle 99C',origen:allegro.ocultar[0],
+  ojo:[-3012.462,32.89,-2076.01],rumbo:2.789,inclinacion:.054,campo:53,encuadre:.669},
+ {vista:'angulo',nombre:'Quiebre del ladrillo',origen:allegro.ocultar[0],
+  ojo:[-2962,3.38,-2005.4],rumbo:-2.442,inclinacion:-.619,campo:71.5,encuadre:.478}
+]
 
 // Murano. Dos barras de la L tienen una arista en común en la cartografía.
 // Mantener el zócalo independiente de las tres torres.

@@ -24,11 +24,11 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Villa Santos | 57 | 151 | 202 | 7 | 14 | 33 | 0 | 365 |
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
 | Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 415 |
-| Buenavista | 6 | 180 | 13 | 0 | 0 | 0 | 0 | 5 |
-| Palmas Del Rio | 1 | 10 | 3 | 0 | 0 | 0 | 0 | 2 |
-| Total | 117 | 392 | 401 | 20 | 15 | 85 | 5 | 984 |
+| Buenavista | 6 | 178 | 15 | 0 | 0 | 0 | 0 | 5 |
+| Palmas Del Rio | 1 | 8 | 5 | 0 | 0 | 0 | 0 | 2 |
+| Total | 117 | 388 | 405 | 20 | 15 | 85 | 5 | 984 |
 
-930 huellas tienen alguna referencia visual del sitio o del conjunto, con 910 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1089 huellas con modelo.
+930 huellas tienen alguna referencia visual del sitio o del conjunto, con 911 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1089 huellas con modelo.
 
 [Revisar 1922 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -46,7 +46,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-alameda-casas | 0 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda-entrada | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alkosto | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| buena-allegro | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-allegro | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-balcones | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista-pabellon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -62,7 +62,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-la-castellana | 0 | 18 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-murano | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-palm-acceso | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| buena-palm-avenue | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-palm-avenue | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-palm-cancha | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | buena-palmetto | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-portobelo | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
