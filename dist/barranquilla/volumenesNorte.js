@@ -217,7 +217,7 @@ export const volumenesNorte={
  'riomar-forest-59':[[53.04,0xf5f4ef]],
  'villa-antilia':[[31.52,0xf1ead9,10]],
  'villa-montearagon':[[21.84,0xe9efec]],
- 'villa-palmagua':[[12.48,0xf5f4ef]],
+ 'villa-palmagua':[[12.48,0xf5f3ee]],
  'riomar-catalunya':[[12.48,0xf0ede6]],
  'villa-lanzerotti':[[28.08,0xdbcab3]],
  'villa-zaky':[[28.08,0xc48055]],

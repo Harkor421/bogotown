@@ -1,5 +1,6 @@
 // Villa Santos · © colaboradores de OpenStreetMap, ODbL.
 // Fuentes, discrepancias y límites de cada alzado en source/barranquilla/norte/villaFrentes.md.
+import {palmagua,vistasPalmagua} from './villaPalmagua.js'
 import {cota} from './terreno.js'
 const {sin,cos,atan2,PI}=Math
 const luz=0xfff2c4,metal=0x34393a,marco=0xe7ebe7,vidrio=0x586f78,oscuro=0x29363b,
@@ -362,77 +363,6 @@ function vistasMonte(){
  })
 }
 
-function palmagua(d,{caja:b,piso}){
- const H=12.48,claro=0x91b2ba
- b(.027,(H+3.3)/2,-.941,11.212,H-3.3,7.68,blanco)
- b(.044,1.131,-.846,11.12,4.239,7.712,blanco)
- b(2.245,(H+3.3)/2,3.793,6.627,H-3.3,1.985,blanco)
- b(-3.292,H-1.526,3.794,4.544,3.052,1.987,blanco)
- b(2.95,1.562,3.086,4.581,2.713,.209,oscuro)
- b(-3.071,1.734,3.075,4.327,2.539,.159,vidrio)
- b(.059,3.298,3.946,11.439,.272,2.226,blanco)
- for(let j=0;j<3;j++){
-  const y=3.3+j*3.06
-  for(const x of j<2?[3.396]:[-3.258,3.396]){
-   d.ventanaArco(x,y+1.67,4.831,2.273,1.897,.132,marco)
-   d.ventanaArco(x,y+1.674,4.911,2.102,1.78,.066,claro)
-   b(x,y+1.627,4.985,.062,1.71,.061,blanco)
-   for(const h of [1.156,1.689,2.142])b(x,y+h,4.995,2.101,.067,.046,blanco)
-  }
-  for(const s of [-1,1]){
-   d.ventanaArco(s*5.669,y+1.667,-1.776,1.988,1.864,.123,vidrio,PI/2)
-   b(s*5.749,y+1.623,-1.776,.082,1.718,.054,blanco)
-   b(s*5.748,y+1.7,-1.776,.081,.062,1.987,blanco)
-   b(s*3.22,y+1.543,-4.818,1.849,1.421,.146,claro)
-  }
-  // Los ojos de buey se forman con lamas cuya cuerda se acorta en los extremos.
-  for(let i=-4;i<=4;i++){
-   const w=.786*Math.sqrt(1-(i/4.29)**2)
-   b(.026,y+1.701+i*.084,4.833,w,.081,.101,0x485859)
-   if(d.detalle&&i%2===0)b(.026,y+1.733+i*.084,4.919,w,.034,.083,marco)
-  }
-  if(j===2)continue
-  b(-3.379,y+1.409,2.927,3.638,2.557,.104,vidrio)
-  b(-3.387,y+1.491,3.024,.067,2.612,.12,marco)
-  b(-3.348,y,4.024,4.665,.235,2.321,blanco)
-  for(const h of [.306,.602,.9,1.09]){
-   b(-3.361,y+h,5.064,4.622,.039,.049,marco)
-   b(-5.582,y+h,3.986,.051,.039,2.18,marco)
-  }
-  for(let k=0;k<5;k++)b(-5.596+1.12*k,y+.566,5.064,.054,1.069,.063,marco)
- }
- b(-3.349,9.414,4.024,4.679,.249,2.326,blanco)
- b(.004,H-.105,0,12.513,.21,10.766,marco)
- d.tejado(0,H,0,12.58,.97,10.822,0x919488)
- // El cerramiento sigue la Calle 110, separado del bloque por la entrada.
- // Se deja libre la franja exterior del andén.
- for(const [x,w] of [[-3.083,8.49],[2.134,1.358],[5.266,4.074]]){
-  const h=piso(x,9.1)
-  for(const alto of [.178,1.743,2.102])b(x,h+alto,9.183,w,.088,.105,blanco)
-  if(x<0)b(x,h+.91,9.11,w,1.62,.144,blanco)
-  const n=Math.ceil(w/(d.detalle?.222:.448))
-  for(let i=1;i<n;i++)b(x+w*(i/n-.5),h+1.116,9.188,.067,2.061,.067,blanco)
- }
- for(const x of [-7.216,1.306,3.031,7.296]){
-  const h=piso(x,9.16)
-  b(x,h+1.036,9.16,.345,2.561,.371,blanco)
-  b(x,h+2.299,9.16,.428,.093,.444,marco)
-  if(d.detalle)d.tejado(x,h+2.353,9.16,.459,.128,.464,laja)
- }
- d.adoquin(3.94,7.512,6.617,8.682,0xe0d6c6)
- for(const x of [-5.807,-2.601,.453]){
-  d.arbol(x,9.942,x<0?3.94:4.676,'palma')
-  if(d.detalle)for(const s of [-1,1])d.arbol(x+s*.29,9.899,2.773+s*.38,'palma')
- }
- if(!d.detalle)return
- for(let i=0;i<12;i++)b(2.974,.314+i*.207,3.212,4.506,.044,.072,metal)
- for(const x of [-4.14,-3.072,-2.004])b(x,1.716,3.188,.064,2.54,.086,blanco)
- for(let i=0;i<13;i++){
-  const x=-7.124+i*.617
-  b(x,piso(x,9.974)-.067,9.985,.624,.224,1.262,0x6b843c)
- }
-}
-
 const fotos='https://cl.theinformationspot.com/c/barranquilla/'
 function frente(id,n,dir,ruta,alcance,p,u,v,objetivo,elevacion,modelo,pisosJuego){
  const [x,z]=posicion(p,u,v),[X,Z]=posicion(p,0,objetivo)
@@ -454,7 +384,7 @@ export const villaFrentes=[
   'Balcones y ventanas · acceso estimado',
   monte,1.478,32.721,12.436,-.376,montearagon,7),alturaJuego:21.84,perspectivas:vistasMonte()},
  {...frente('palmagua','Conjunto Trifamiliar Palmagua','Calle 110 #49E-104','edificio-de-apartamentos/palmagua',
-   'Portón, balcones y ventanas en arco',
+   'Balcones de esquina, arcos, patio, mesa, dos portones y piscina en L. Dimensiones aproximadas.',
    [-4242.507,-1561.036,-2.014839],-4.46,19.76,4.64,-.21,palmagua,4),
-  residenciaPropia:707107805}
+  residenciaPropia:707107805,perspectivas:vistasPalmagua}
 ]
