@@ -1,0 +1,23 @@
+# Villa Santos · patios de la carrera 50 y curva de la 101
+
+Doce plantas de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright) en nueve destinos. Las placas se compararon con el [servicio de direcciones del Distrito](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105). Los puntos de 101-31 y 101-37 son coincidentes, así que se conserva una indicación aproximada de ese tramo. El punto del #101-43 cae junto al cuerpo de 751928675. No se atribuye una razón social por el solo hecho de que exista un directorio de empresas sobre la misma cuadra.
+
+| Huellas | Frente y visita | Pisos del cuerpo principal | Qué falta confirmar |
+| --- | --- | ---: | --- |
+| [677170744](https://www.openstreetmap.org/way/677170744) y [677170741](https://www.openstreetmap.org/way/677170741) | [Carrera 50 junto al #101-37](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-alta&vista=linea) | 2 | Frente de 4,8 m. La planta baja de atrás está separada por un patio angosto. Ubicación de los accesos pendiente. |
+| [677170745](https://www.openstreetmap.org/way/677170745) y [677170739](https://www.openstreetmap.org/way/677170739) | [Carrera 50 cerca del #101-31](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-media&vista=patios) | 2 | Dos niveles y un segundo volumen exento de una planta al fondo. Sin confirmación del lote ni de los alzados. |
+| [677170746](https://www.openstreetmap.org/way/677170746) y [677170740](https://www.openstreetmap.org/way/677170740) | [Carrera 50 entre las calles 101 y 101C](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-baja&vista=frente) | Sin dato | Bloque corto atrás. Se conserva la altura de juego al no tener conteo de pisos. Entrada por la 50 estimada. |
+| [751928674](https://www.openstreetmap.org/way/751928674) | [Carrera 50 junto a la hilera del #101-43](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-recorte&vista=acceso) | Sin dato | Contorno de seis lados y planta vecina paralela. Sin conteo de pisos ni fotografía. |
+| [751928675](https://www.openstreetmap.org/way/751928675) | [Carrera 50 #101-43 · probable](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-43&vista=dos) | Sin dato | La placa cae en la planta por el lado de la 50. Altura y fachada provisionales. |
+| [677170758](https://www.openstreetmap.org/way/677170758) | [Carrera 50 con calle 101](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-ochava&vista=doble) | 3 | Planta rectangular con 18,8 m sobre el costado largo. Vanos en ambos frentes estimados. |
+| [751585029](https://www.openstreetmap.org/way/751585029) | [Calle 101 junto al parque de Villa Santos](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-abanico&vista=arco) | Sin dato | Cuatro caras sobre el arco del frente y dos retornos cortos. Altura provisional y despiece estimado. |
+| [751585027](https://www.openstreetmap.org/way/751585027) | [Calle 100 hacia la carrera 50](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-100-junto-piacenza&vista=piacenza) | Sin dato | Planta de seis lados con un entrante en el fondo. Puertas y ventanas estimadas. Altura provisional. |
+| [751585024](https://www.openstreetmap.org/way/751585024) | [Calle 101 entre 49E y 50](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-101-49c-154&vista=puerta) | Sin dato | Planta de 6,4 × 6,4 m junto a la placa del distrito. Altura e ingreso por contrastar. |
+
+## Relaciones espaciales
+
+La primera fila tiene dos viviendas de dos pisos y una con altura sin registrar. Los tres volúmenes posteriores siguen la misma orientación y tienen frentes alineados con las de adelante. Se agrupan para la visita por proximidad y continuidad de los ejes. Se conservan los seis polígonos y su separación. No hay vía entre las dos filas. La asociación se debe contrastar con las parcelas o una toma de las cubiertas.
+
+[Patios desde arriba](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-media&vista=patios) · [paso estrecho](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-alta&vista=paso) · [costado junto a la 101](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-50-101-ochava&vista=costado)
+
+Los antejardines se recortan antes de la calzada y los vanos de las medianeras se omiten. En la 101 el frente curvo se divide en los cuatro segmentos existentes de la planta. Todas estas caras quedan a nivel de planta provisional. Falta fotografía atribuible a cada huella. Puertas, acabados, cubiertas, antepechos y árboles se han estimado y no se identifican como fotografías en el inventario.
