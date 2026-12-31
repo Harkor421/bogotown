@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'buena-central-park-occidente':1,'buena-central-park':1,'buena-central-park-puente':1,'buena-central-park-oriente':1,'palmas-vallarta':4,
  'buena-river-palms-1':1,'buena-river-palms-2':2,'buena-river-sur':1,'buena-river-transversal':1,'buena-river-oriental':1,
  'palmas-select':2,'palmas-bali':3,'palmas-largo':1,'palmas-interior':1,
  'riomar-nexo-87':1,'riomar-patio-618':1,'riomar-patio-620':1,'riomar-tras-pentium':1,'riomar-costado-313':1,'riomar-fondo-153':1,'riomar-estrecho-57':1,

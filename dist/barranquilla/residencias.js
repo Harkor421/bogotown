@@ -27,5 +27,19 @@ export function prepararResidencias(red,lista){
   destinos.set(id,{id,n,dir:placa||dir,x,z,a,contorno,tramo,aPie:true,elevacion,residencia:via,
    edificio:{x:(izq+der)*.5,z:(arriba+abajo)*.5,h:ajuste?32:18,ancho:Math.max(der-izq,abajo-arriba),nombre:n}})
  }
+ // El mapa abarca en un solo predio las dos direcciones, 64 #99-100
+ // y 65 #99-109. Repartir las visitas, sin crear una vía ni un muro interior.
+ const garden=destinos.get('residencia-696277613')
+ if(garden){
+  const p=Array.from(garden.contorno),corte=[-2760,-2234,-2690,-2218,-2660.5,-2207.98]
+  const arco=p.slice(8,16),id='residencia--6499100'
+  garden.contorno=Float32Array.from([...p.slice(0,10),...corte,...p.slice(16)])
+  garden.edificio={...garden.edificio,x:-2705,z:-2290,h:32,ancho:194}
+  const n='Central Park',x=-2773.46,z=-2158.88
+  const contorno=Float32Array.from([...arco,...corte.slice(4),...corte.slice(2,4),...corte.slice(0,2),...arco.slice(0,2)])
+  destinos.set(id,{id,n,dir:'Carrera 64 #99-100',x,z,a:.126,contorno,aPie:true,
+   tramo:red.cerca(x,z,1,18),elevacion:-.257,residencia:-6499100,
+   edificio:{x:-2770,z:-2192,h:32,ancho:185,nombre:n}})
+ }
  return destinos
 }

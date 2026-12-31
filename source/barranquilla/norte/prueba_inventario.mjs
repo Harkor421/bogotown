@@ -114,6 +114,21 @@ const river=casas.filter(q=>q.modelo.startsWith('buena-river-'))
 assert.deepEqual(river.map(q=>evidencia(q).nivel).sort(),['detalle','planta','planta','planta','proyecto','proyecto'])
 assert.ok(river.filter(q=>q.modelo.includes('palms')).every(q=>q.alto===28.04&&q.pisos===9))
 assert.equal(red.residencias.get('residencia-1155645879').n,'River Palms')
+for(const [lista,codigo,placa] of [[[1301849682,1301849683,1301849684,1301849685],-6499100,'Carrera 64 #99-100'],[[1301849681,679342346,1301849680,696277615],696277613,'Carrera 65 #99-109']]){
+ for(const id of lista){
+  const q=casas.find(x=>x.id.endsWith('_'+id))
+  assert.equal(red.sectores.en(q.x,q.z)?.residencia,codigo,id+' · recinto')
+  assert.equal(q.direccion,placa,id+' · dirección')
+  if(codigo<0)assert.equal(q.pisos,10)
+ }
+}
+assert.equal(red.sectores.en(-2772,-2159)?.residencia,undefined)
+assert.ok(red.solidosNorte(-2772,-2166,.23,0))
+const vallarta=casas.filter(q=>q.modelo==='palmas-vallarta')
+assert.equal(vallarta.length,4)
+assert.deepEqual(vallarta.map(q=>q.alto).sort(),[28.84,29.24,31.65,32.69])
+assert.ok(vallarta.every(q=>q.pisos===8))
+assert.equal(vallarta.filter(q=>admite({...q,ref:evidencia(q)},'fotos')).length,3)
 const claves=new Set()
 for(const q of casas){
  const indicio=indicios.get(q.id)

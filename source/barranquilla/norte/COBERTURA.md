@@ -8,8 +8,8 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Riomar | 358 | 358 | 0 | 0 |
 | Altos De Riomar | 612 | 612 | 0 | 0 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Palmas Del Rio | 36 | 22 | 14 | 0 |
-| Total | 2039 | 2025 | 14 | 0 |
+| Palmas Del Rio | 36 | 30 | 6 | 0 |
+| Total | 2039 | 2033 | 6 | 0 |
 
 El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 116 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
 
@@ -25,14 +25,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
 | Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 6 | 178 | 15 | 0 | 0 | 0 | 0 | 5 |
-| Palmas Del Rio | 1 | 8 | 6 | 0 | 0 | 0 | 2 | 5 |
-| Total | 117 | 388 | 406 | 20 | 15 | 85 | 7 | 987 |
+| Palmas Del Rio | 2 | 10 | 10 | 0 | 0 | 0 | 2 | 6 |
+| Total | 118 | 390 | 410 | 20 | 15 | 85 | 7 | 988 |
 
-931 huellas tienen alguna referencia visual del sitio o del conjunto, con 915 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1094 huellas con modelo.
+938 huellas tienen alguna referencia visual del sitio o del conjunto, con 917 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1095 huellas con modelo.
 
-[Revisar 1922 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1921 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1976 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1984 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -57,6 +57,10 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-castellana-anexo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-castellana-chaflan | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | buena-castellana-lindero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| buena-central-park | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-park-occidente | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-park-oriente | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-park-puente | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-constructor | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-homecenter | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-la-castellana | 0 | 18 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -87,6 +91,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | palmas-interior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | palmas-largo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | palmas-select | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| palmas-vallarta | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 1 |
 | plaza-del-parque | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-52-92-126 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-52-92-24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

@@ -243,6 +243,9 @@ export function prepararSectores(red,datos){
      }
      // El acceso de Bijao cruza la esquina en diagonal.
      if(osm===1002707834&&(m+3608.8)*-.889+(f+1348.3)*-.457>10.9)continue
+     // La reja y el basamento de Central Park tienen su propio borde.
+     // El límite privado sigue activo, sin el segundo paño a través del sótano.
+     if(osm===696277613&&m>-2790.5&&m< -2757&&Math.abs(f+2170.24-(m+2771.9)*.276)<1.4)continue
      const tramo=frentesDobles.get(osm)
      if(tramo){
       const eje=dx*cos(e.a)-dz*sin(e.a)
