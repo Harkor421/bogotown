@@ -21,14 +21,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 138 | 218 | 7 | 12 | 33 | 0 | 364 |
+| Villa Santos | 57 | 138 | 219 | 7 | 12 | 33 | 0 | 363 |
 | Riomar | 22 | 20 | 100 | 1 | 1 | 14 | 5 | 195 |
 | Altos De Riomar | 33 | 31 | 84 | 12 | 0 | 38 | 0 | 414 |
 | Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 10 | 16 | 0 | 0 | 0 | 2 | 6 |
-| Total | 121 | 375 | 434 | 20 | 13 | 85 | 7 | 984 |
+| Total | 121 | 375 | 435 | 20 | 13 | 85 | 7 | 983 |
 
-950 huellas tienen alguna referencia visual del sitio o del conjunto, con 934 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1089 huellas con modelo.
+951 huellas tienen alguna referencia visual del sitio o del conjunto, con 934 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1088 huellas con modelo.
 
 [Revisar 1918 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -1418,7 +1418,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-santoral | 0 | 0 | 39 | 0 | 0 | 5 | 0 | 0 |
 | villa-santos-110 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-sector-crisol | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
-| villa-silver-tower | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-silver-tower | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-skorpio | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-sofia-98b | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-soho-102 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

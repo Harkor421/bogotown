@@ -6,6 +6,7 @@ import * as T from '../../../dist/three.module.min.js'
 import {instalarTerreno,cota} from '../../../dist/barranquilla/terreno.js'
 import {contorno,leerHuellas,ocupa} from '../../../dist/barranquilla/huellas.js'
 import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
+import {villaTeresita} from '../../../dist/barranquilla/villaTeresita.js'
 import {villaDosFrentes} from '../../../dist/barranquilla/villaDosFrentes.js'
 import {villaVecinas100} from '../../../dist/barranquilla/villaVecinas100.js'
 import {villaBalaustres} from '../../../dist/barranquilla/villaBalaustres.js'
@@ -180,6 +181,32 @@ for(const detalle of [false,true]){
  assert.equal(primero(44,295,terraza),'villa-equus')
  assert.equal(primero(132,295,terraza),'villa-silver-tower')
  assert.equal(primero(165,295,terraza),'villa-alpha')
+ // Panorámica desde La Ría. Se simulan también los tres volúmenes
+ // delanteros. La baranda del fotógrafo no pertenece a esta escena.
+ const vista=new T.PerspectiveCamera(360/Math.PI*Math.atan(375/429.54762),4/3,.05,500)
+ vista.position.set(-4102.85538,97.96054,-1177.78706)
+ vista.rotation.set(-.13975072,-1.15565883,0,'YXZ')
+ vista.rotateZ(.03354619)
+ vista.updateMatrixWorld(true)
+ const delante=new T.Group()
+ for(const q of villaTeresita)for(const i of [-17,-16])for(const j of [-6,-5]){
+  const d=tallerUrbano(i,j,detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  g.name=q.id
+  delante.add(g)
+ }
+ delante.updateMatrixWorld(true)
+ let pruebas=0
+ for(const [i,j] of [[363,346],[367,351],[369,358],[365,365],[364,371],[365,378],[385,349],[386,363],[386,371],[386,378]]){
+  const ray=new T.Raycaster()
+  ray.setFromCamera(new T.Vector2(i/500-1,1-j/375),vista)
+  const golpe=ray.intersectObjects([calle,delante],true)[0]
+  assert.equal(golpe?.object.parent.name,'villa-silver-tower','Foto de La Ría '+i+' '+j)
+  assert.ok(golpe.distance>187&&golpe.distance<226)
+  pruebas++
+ }
+ console.log('Costado de la 49E desde La Ría',pruebas)
  // Las cámaras de los otros edificios se conservan, incluso si miran
  // hacia el cielo. Ninguna debe encontrar una de las nuevas mallas delante.
  for(const q of antiguas){

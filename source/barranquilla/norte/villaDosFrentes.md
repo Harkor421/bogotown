@@ -1,6 +1,6 @@
 # Villa Santos entre las calles 103 y 105, de la 49E a la 50
 
-Las doce plantas se registran con nivel **planta**. El lote de Silver Tower se sitúa por la dirección y la posición de un marcador. Faltan fotografías propias con el acceso claro. Los colores, vanos, puertas, placas de cubierta y ritmos de fachada son propuestas para las plantas disponibles. No se asigna a una vivienda la fotografía de otra. Las imágenes de la cuadra solo se usan para el contraste descrito más abajo.
+Once huellas quedan en nivel de planta. Silver Tower tiene una referencia parcial probable. El lote de Silver Tower se sitúa por la dirección y la posición de un marcador. Faltan fotografías propias con el acceso claro. Los colores, vanos, puertas, placas de cubierta y ritmos de fachada son propuestas para las plantas disponibles. No se asigna a una vivienda la fotografía de otra. Las imágenes de la cuadra solo se usan para el contraste descrito más abajo.
 
 ## Silver Tower
 
@@ -18,6 +18,14 @@ El [marcador de Silver Tower](https://www.google.com/maps/search/?api=1&query=Si
 El resultado aproximado (−3943,95 / −1310,20) queda a menos de 15 cm del contorno de [751936437](https://www.openstreetmap.org/way/751936437) en la cara de la 49E. El error de ajuste de las distancias redondeadas es inferior a medio metro. La precisión del marcador es desconocida y no se usó como posición de una puerta. Se representa una entrada estimada sobre la calle 104.
 
 El [registro empresarial para calle 104 49E 9](https://www.informacolombia.com/directorio-empresas/informacion-empresa/jc-son-sas) indica apartamento 1101. Es indicio de un piso once. Se ensayaron once niveles con una planta baja y diez plantas residenciales, con 33,64 m hasta la losa y 35,28 m hasta el casetón, en lugar de los 6 m provisionales de la huella. Falta comprobar si hay pisos adicionales y si la planta representa toda la torre. El directorio de [S. Dávila](https://sdavilagrupoasesores.com/clientes/galeria/bquilla) menciona el edificio pero no se pudo verificar su imagen. Una foto con el nombre o la placa permitiría revisar el acceso, las ventanas y el remate.
+
+### Costado probable de la 49E
+
+En la [vista desde La Ría](https://cdn2.infocasas.com.uy/repo/img/69cbd11281ee8_infocdn__2dd80556-ddb0-4c7d-aa9d-76ab73c17e24.jpeg) del [anuncio 193573151](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/193573151) se distingue una franja de balcones oscuros delante de unos paños claros. A su derecha hay una hilera de huecos más pequeños. La parte utilizable abarca aproximadamente las columnas 354 a 390 y filas 340 a 385 de la imagen de 1000 × 750. El anuncio puede redirigir al buscador. La foto enlazada es la referencia visual.
+
+Para la segunda manzana se ensayó una cámara diferente de la usada para los [patios del primer plano](villaCasas49D.md). Se ajustaron las posiciones aparentes de la iglesia, las torres vecinas de Santa Teresita y varias siluetas del fondo, entre ellas Equus, SOHO 102 y Danges. Se dejó fuera del ajuste el intervalo atribuido a Silver Tower. Con ojo aproximado en (−4102,855, 97,961, −1177,787), rumbo 1,15566, inclinación 0,13975, alabeo 0,03355 y focal de 429,55 px, la planta 751936437 se proyecta en las columnas 353 a 391. Diez visuales sobre la banda y los huecos llegan a la torre en las dos calidades, incluyendo en la prueba la geometría del primer plano. El pasamanos de la foto cruza los niveles bajos.
+
+El resultado es **probable**. La identificación depende de la cámara y de la correspondencia de los demás edificios. Con el encuadre que prioriza las cubiertas de las casas cercanas, la silueta se desplaza unas decenas de píxeles. Sigue pendiente una foto directa con placa. Las vistas [costado](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-silver-tower&vista=costado) y [baranda](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-silver-tower&vista=baranda) acercan el detalle. El despiece de los marcos, el vuelo de las losas y la repetición hasta el zócalo son estimados. Se mantiene la entrada provisional de la calle 104 y la altura previa.
 
 ## Ubicación de las otras plantas
 
@@ -41,6 +49,6 @@ Los grupos sirven para visitar ambos extremos de cada fila. Se mantienen las pla
 
 ## Prueba
 
-`node source/barranquilla/norte/prueba_villaDosFrentes.mjs` ensaya las 21 vistas en los dos niveles de detalle, con las plantas vecinas, las cámaras previas, el relieve y los corredores viales. La intersección dividida por la unión entre los muros y los contornos del juego, en una malla de 20 cm, va del 98,84 % al 99,90 %. La prueba incluye el ajuste del marcador y los siete rayos sobre las tres fotos de comparación. No simula el tráfico ni las copas adicionales del navegador.
+`node source/barranquilla/norte/prueba_villaDosFrentes.mjs` ensaya las 23 vistas en los dos niveles de detalle, con las plantas vecinas, las cámaras previas, el relieve y los corredores viales. La intersección dividida por la unión entre los muros y los contornos del juego, en una malla de 20 cm, va del 98,84 % al 99,90 %. La prueba incluye el ajuste del marcador y los siete rayos sobre las tres fotos originales y los diez de la segunda manzana desde La Ría. No simula el tráfico ni las copas adicionales del navegador.
 
 En la vista lejana la altura de Silver Tower se toma del cuerpo principal (33,559 m). La caseta de cubierta solo ocupa parte de la planta y llega a 35,28 m en la vista cercana. Ambas medidas son estimaciones del modelo.

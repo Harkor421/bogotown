@@ -85,7 +85,7 @@ function casa(d,p){
  else ala(-8.661,8.727,-6.041,6.067)
  if(n===437){
   // Planta de 10,44 × 14,16 m. El frente de la 104 mira a Caminos.
-  // Altura y caras provisionales, sin rotular una portería no comprobada.
+  // Altura y entrada provisionales, sin rotular una portería no comprobada.
   entrada(ingreso,1.609)
   vano(-3.461,1.766,f,1.972,1.86)
   vano(2.744,1.734,f,3.294,2.062)
@@ -113,11 +113,51 @@ function casa(d,p){
    caja(2.47,-1.321,f+.085,5.388,.159,.248,perla)
    if(d.detalle)caja(2.47,-1.389,f+.17,5.294,.061,.135,cemento)
    for(const t of [-3.296,-.352,3.178])ventana(-t,-f,1.848,PI)
-   for(const lado of [-1,1])for(const t of [-5.423,-2.686,.817,4.465])
+   for(const lado of [1])for(const t of [-5.423,-2.686,.817,4.465])
     ventana(lado*r,-t,t>2?2.746:1.274,lado*PI/2,.071)
   }
   for(let i=0;i<10;i++)d.planta('villa-silver-104',0,4.914+i*3.001,0,0,1,nivel)
-  for(const lado of [-1,1]){
+  // Costado probable desde La Ría. La banda oscura y los huecos
+  // estrechos se ven en la parte alta. La base queda detrás del pasamanos.
+  d.orientar(x,z,A-PI/2)
+  const marfil=0xf1efea,hielo=0xe7edf0,azul=0x435d6a
+  b(-6.433,18.447,r+.072,1.295,30.11,.164,marfil)
+  b(.144,18.447,r+.095,1.38,30.11,.218,hielo)
+  b(5.828,18.447,r+.091,2.503,30.11,.197,marfil)
+  for(let j=0;j<10;j++){
+   const piso=3.425+3.001*j
+   d.planta('silver-49e-'+(j%2),0,piso,r,0,1,c=>{
+    c(-3.324,.013,.517,4.942,.182,1.225,marfil)
+    c(-3.324,1.412,.041,4.691,2.566,.109,j%2?azul:0x50717b)
+    c(-3.324,1.445,.124,1.241,2.342,.054,0x81949b)
+    c(-3.324,.287,1.047,4.865,.401,.141,hielo)
+    c(-3.324,1.034,1.075,4.896,.065,.063,perla)
+    for(const t of [-1,1]){
+     c(-3.324+t*2.389,1.482,.547,.167,2.974,1.098,marfil)
+     c(-3.324+t*.79,.76,1.073,.047,.553,.061,cal)
+    }
+    if(!d.detalle)c(-3.324,.75,1.014,4.616,.539,.052,0x769196)
+    // Pilares medianeros y dos vanos bajo alero a la derecha.
+    c(-.6,1.503,.339,.468,3.004,.724,perla)
+    c(2.883,1.536,.08,3.596,1.69,.218,cemento)
+    c(2.884,1.537,.192,3.522,1.567,.042,cristal)
+    c(2.887,.721,.287,3.831,.169,.685,hielo)
+    c(2.887,2.356,.197,3.847,.11,.444,marfil)
+    c(2.718,1.485,.223,.393,1.703,.193,marfil)
+    if(!d.detalle)return
+    for(const t of [-1,1]){
+     c(-3.324+t*.615,1.392,.196,.041,2.496,.048,cemento)
+     c(2.894+t*.991,1.529,.23,.04,1.605,.061,perla)
+    }
+    c(-3.324,2.841,.344,4.59,.029,.611,0x6c7575)
+    c(2.884,1.256,.233,3.536,.039,.05,marfil)
+   })
+   if(d.detalle)d.cristalClaro(-3.324,piso+.735,r+1.018,4.637,.528,.016,0x8ab1b7)
+  }
+  b(-3.324,33.499,r+.448,5.041,.194,1.39,marfil)
+  b(2.623,33.544,r+.252,4.713,.157,.609,hielo)
+  {
+   const lado=1
    d.orientar(x,z,A+lado*PI/2)
    b(-lado*.834,18.506,r+.049,2.146,29.846,.128,piedra)
    friso(.037,3.323,14.113,r)
@@ -232,8 +272,10 @@ export const villaDosFrentes=[
   [-3.112,20.39,-.773,7.02,-.209],[
    ['esquina','Esquina de la 49E',-16.188,18.964,9.652,-2.311,2.661,15.564,81],
    ['calle','Frente hacia la 104',-.034,27.314,16.221,0,6.934,17.682,86],
+   ['costado','Balcones hacia La Ría',-36.014,-18.261,24.851,-5.22,-1.003,19.379,51],
+   ['baranda','Balcones de la esquina',-15.83,-6.828,15.834,-5.22,-3.28,18.862,62],
    ['torre','Desde la 49E',-30.12,3.07,17.74,-4.852,.785,17.491,77]
-  ],'Ubicación probable por dirección y marcador. Once niveles estimados por el apartamento 1101.'),
+  ],'Costado probable hacia La Ría. Posición y once niveles estimados por dirección, marcador y piso del anuncio.'),
  tramo('103-nueve','Planta baja junto a Equus','Calle 103 cerca del #49E-9',[9],
   [-1.855,14.687,-1.746,2.978,-.039],[
    ['costado','Entre la 49E y Equus',-8.835,10.122,6.549,-1.243,1.793,1.954,56]
