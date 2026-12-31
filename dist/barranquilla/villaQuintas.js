@@ -313,6 +313,17 @@ function casaPar(d,x,z,w,f,a,i){
  b(ejemplo?w*.25:0,7.166,-f*.142,ejemplo?w*.5-.056:w-.112,2.912,f*.728,cal)
  b(0,8.689,-f*.143,w+.142,.202,f*.795)
  d.tejado(0,8.782,-f*.143,w+.276,1.211,f*.809,barro,true)
+ // En las cuatro parejas identificables desde La Ría, la cubierta termina
+ // con cantos claros sobre los testeros y una franja continua al pie.
+ if(i===13||i===16||i===23||i===86){
+  for(const s of [-1,1]){
+   const u=s*(w*.5+.114),alto=8.782,c=-f*.143
+   b(0,alto-.072,c+s*f*.405,w+.214,.139,.072,yeso)
+   if(d.detalle)for(const k of [-1,1]){
+    d.viga(u,alto+.03,c+k*f*.404,u,alto+1.219,c,.063,cal)
+   }
+  }
+ }
  // Cuerpo central, balcones altos y alero del estacionamiento.
  b(s,4.458,v-.665,ancho,3.137,1.822,arcilla)
  b(ejemplo?m*.5:s,7.31,v-.868,ejemplo?m+.012:ancho+.024,2.715,.218,cal)
@@ -404,6 +415,45 @@ function paseo(d){
  }
 }
 
+// Pendientes y hastiales que se distinguen al fondo del balcón de La Ría.
+// Los índices corresponden a piezas de villaDos. Solo se ajusta el tejado
+// superior. En los pisos ocultos se conserva el tipo de casa anterior.
+const aleroContinuo=new Set([14,15,21,24,25,28,29,30,31,52,53,54,55,56,
+ 57,58,59,60,61,63,76,77,78,79,80,81,82,83,84,85])
+export function tejaQuintas(d,x,z,a,i,w,f,u,y,h,c){
+ if(!aleroContinuo.has(i)){
+  d.tejado(0,y,u,w,h,f,c)
+  return
+ }
+ // La hilera junto a los vasos presenta una cumbrera transversal.
+ // Tras ella, dos hastiales de fondo claro miran hacia la piscina.
+ const piscina=i>=52&&i<=56
+ const fondo=i===57||i===58
+ const ala=i>=76
+ if(fondo){
+  d.orientar(x,z,a+PI/2)
+  const anterior=w;w=f;f=anterior
+ }
+ const e=fondo?-u:0,v=fondo?0:u
+ const teja=piscina?0x9f4934:fondo?0xb45b40:ala?0xad5439:c
+ d.tejado(e,y,v,w,h,f,teja,true)
+ const lateral=w*.5-.094
+ // Frisos claros y canal bajo el faldón. Mantenerlos dentro del vuelo.
+ for(const s of [-1,1]){
+  const j=v+s*(f*.5-.029)
+  d.caja(e,y-.053,j,w-.028,.113,.088,0,cal)
+  if(fondo)d.tejado(e+lateral*s+s*.094,y-.012,v,.053,h-.012,f-.04,cal,true)
+  if(!d.detalle)continue
+  d.viga(e-lateral,y-.043,j+s*.05,e+lateral,y-.043,j+s*.05,.038,0xbba993)
+  const t=e+s*lateral
+  for(const k of [-1,1]){
+   d.viga(t,y+.044,v+k*(f*.5-.043),t,y+h+.018,v,.065,yeso)
+  }
+ }
+ if(d.detalle)d.viga(e-lateral,y+h-.025,v,e+lateral,y+h-.025,v,.097,teja)
+ if(fondo)d.orientar(x,z,a)
+}
+
 export function zonasQuintas(d){
  paseo(d)
  salonSocial(d)
@@ -433,6 +483,13 @@ export function verQuintas(piezas){
   toma('cancha','Arcos sobre la placa azul',cancha,-4.734,-7.643,1.949,.326,1.007,.256,58),
   toma('pares','Balcones de la calle interior',par,1.143,14.036,1.681,.134,3.24,4.158,56),
   toma('adoquin','Jardines y estacionamientos',par,-19.713,14.465,6.68,2.708,3.536,3.778,53),
-  ...vistasMuestra(piezas[13])
+  ...vistasMuestra(piezas[13]),
+  {vista:'hileras',nombre:'Tejados desde La Ría',origen:piezas[35].slice(0,2),
+   ojo:[-4110.793,99.601-cota(piezas[35][0],piezas[35][1]),-1181.995],
+   rumbo:-.39485,inclinacion:.45634,campo:50.2,encuadre:.689},
+  toma('hastiales','Hastiales junto a la piscina',piezas[55].slice(0,2).concat(.12),
+   -4.016,17.379,20.336,1.43,-2.874,8.493,48),
+  toma('medianeras','Hileras y medianeras de teja',piezas[80].slice(0,2).concat(.116),
+   -5.779,17.046,17.671,-.245,.092,7.041,55)
  ]
 }

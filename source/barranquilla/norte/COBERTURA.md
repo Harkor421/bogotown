@@ -8,10 +8,10 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Riomar | 358 | 358 | 0 | 0 |
 | Altos De Riomar | 612 | 612 | 0 | 0 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Palmas Del Rio | 36 | 30 | 6 | 0 |
-| Total | 2039 | 2033 | 6 | 0 |
+| Palmas Del Rio | 36 | 36 | 0 | 0 |
+| Total | 2039 | 2039 | 0 | 0 |
 
-El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 116 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
+El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 117 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
 
 0 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -21,18 +21,18 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 151 | 202 | 7 | 14 | 33 | 0 | 365 |
+| Villa Santos | 57 | 143 | 210 | 7 | 14 | 33 | 0 | 365 |
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
-| Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 415 |
+| Altos De Riomar | 32 | 31 | 84 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 6 | 178 | 15 | 0 | 0 | 0 | 0 | 5 |
-| Palmas Del Rio | 2 | 10 | 10 | 0 | 0 | 0 | 2 | 6 |
-| Total | 118 | 390 | 410 | 20 | 15 | 85 | 7 | 988 |
+| Palmas Del Rio | 2 | 12 | 14 | 0 | 0 | 0 | 2 | 6 |
+| Total | 119 | 384 | 421 | 20 | 15 | 85 | 7 | 988 |
 
-938 huellas tienen alguna referencia visual del sitio o del conjunto, con 917 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1095 huellas con modelo.
+944 huellas tienen alguna referencia visual del sitio o del conjunto, con 921 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1095 huellas con modelo.
 
-[Revisar 1921 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1920 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1984 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1990 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -57,9 +57,13 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-castellana-anexo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-castellana-chaflan | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | buena-castellana-lindero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| buena-central-garden | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-garden-1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-garden-3 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-garden-4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-central-park | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-central-park-occidente | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| buena-central-park-oriente | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-central-park-oriente | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-central-park-puente | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-constructor | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-homecenter | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -88,6 +92,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | ipanema | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | olimpica-villa-santos | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | palmas-bali | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 |
+| palmas-garden-pabellones | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | palmas-interior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | palmas-largo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | palmas-select | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -815,7 +820,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-oculo-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-oculo-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-olarte | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-orsomarso | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-orsomarso | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-pabellones-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-palma-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-palmarosa-58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -1376,7 +1381,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-plaza-99 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-pravia-102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-quiebre-48-110 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-quintas-bellavista | 1 | 90 | 2 | 0 | 0 | 0 | 0 | 0 |
+| villa-quintas-bellavista | 1 | 82 | 10 | 0 | 0 | 0 | 0 | 0 |
 | villa-quintas-centro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-quintas-norte | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-quintas-sur | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

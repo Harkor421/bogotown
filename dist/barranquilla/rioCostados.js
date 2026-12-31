@@ -130,12 +130,209 @@ function carmen(d){
  d.arbol(...pc(-5.342,17.715),6.36,'copa')
 }
 
+// La cámara de la foto de Orsomarso mira desde la acera opuesta. Las
+// caras en detalle se dibujan en la misma lámina que el rótulo del acceso.
+function listones(g){
+ g.fillStyle='#92533c';g.fillRect(0,0,1024,128)
+ const tierras=['#b85e3d','#af6147','#a85b40','#b0674a','#a45439','#ad5939','#b96147','#b36442']
+ for(let i=0;i<171;i++)for(let j=-1;j<=5;j++){
+  const k=(i*17+(j+3)*11+i*i*(j+3))%tierras.length,y=j*25+(i%2)*12.5
+  g.fillStyle=tierras[k]
+  g.fillRect(i*6+.35,y+.24,5.54,24.18)
+  g.fillStyle='#c3755241'
+  g.fillRect(i*6+.5,y+.44,.64,23.53)
+ }
+}
+function letrasOrsomarso(g){
+ g.font='bold 102px Georgia,serif'
+ g.textAlign='center';g.textBaseline='middle'
+ g.fillStyle='#57392a';g.fillText('ORSOMARSO',513,70,978)
+ g.fillStyle='#cba879';g.fillText('ORSOMARSO',512,64,978)
+}
+
+// Las hojas caen desde un nervio curvo. Se agrupan las seis copas
+// de esta foto en una malla de bajo coste para el nivel cercano.
+function plumas(T,palmas){
+ const p=[],rgb=[],idx=[],tono=new T.Color()
+ for(const [u,v,h,r] of palmas){
+  const y=(v>20?-.429:1.013)+h
+  for(let j=0;j<11;j++){
+   const a=j*2.399+u,c=cos(a),s=sin(a),l=.98+.46*sin(j*5.46+v)
+   const subida=.39+.236*sin(j*4+u),caida=.461+.301*cos(3*j)
+   for(let k=0;k<10;k++){
+    const t=(k+.5)*.1,x=u+r+l*t*c,z=v+l*t*s
+    const base=y+subida*sin(t*2.874)-caida*t*t
+    const f=.191*sin(t*2.7)+.034
+    for(const lado of [-1,1]){
+     tono.set([0x627845,0x426134,0x3d5a2d,0x738544][(k+j+(lado+1))%4])
+     const o=p.length/3
+     for(const [m,n] of [[-.067,0],[.084,0],[.226,.924],[.144,1]]){
+      p.push(x+c*m*l-s*n*f*lado,base-n*f*1.386+m*(subida*2.874*cos(t*2.874)-2*caida*t),z+s*m*l+c*n*f*lado)
+      rgb.push(tono.r,tono.g,tono.b)
+     }
+     idx.push(o,o+1,o+2,o,o+2,o+3)
+     for(let j=0;j<12;j++){
+      p.push(p[o*3+j]);rgb.push(rgb[o*3+j])
+     }
+     idx.push(o+4,o+6,o+5,o+4,o+7,o+6)
+    }
+   }
+  }
+ }
+ const geometria=new T.BufferGeometry()
+ geometria.setAttribute('position',new T.Float32BufferAttribute(p,3))
+ geometria.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ geometria.setIndex(idx)
+ geometria.computeVertexNormals()
+ return {geometria,coloresPropios:true}
+}
+
+function frenteOrsomarso(d,c){
+ const ladrillo=0xb36143,arcilla=0xa65239,coral=0xe1ceb2,piedra=0xbcae9d,
+  grafito=0x322f30,bronce=0x57403a,sombra=0x282827,verde=0x58703b
+ // El paño de ladrillo llega hasta detrás de los dos machones de coralina.
+ const z=12.823
+ c(0,7.902,12.776,13.192,14.25,.092,ladrillo)
+ for(let k=0;k<9;k++)
+  d.panel(0,1.5667+k*1.581,12.831,0,13.162,1.583,'riomar-orsomarso-arcilla',listones,true)
+ for(const [x,w] of [[1.152,2.227],[5.527,1.953]]){
+  d.caja(x,8.342,13.181,w,14.393,.79,0,coral,'lavado')
+  c(x,15.465,13.203,w+.166,.17,.923,0x948879)
+  c(x,15.565,13.205,w+.278,.065,1.007,0xb6aca2)
+  if(d.detalle){
+   for(let k=0;k<24;k++)c(x,1.504+k*.591,13.582,w,.009,.011,piedra)
+   for(const s of [-1,1])c(x+s*w*.169,8.337,13.584,.012,14.086,.013,piedra)
+  }
+ }
+ // La luz central sube un poco más que el ático de ladrillo de la izquierda.
+ c(-3.284,15.092,12.827,6.62,.133,.362,0x8c8174)
+ c(3.429,15.147,12.897,2.317,.121,.452,0x8c8174)
+ function ventana(x,b,w,h,curva,color){
+  const y=b+h/2
+  if(curva){
+   d.ventanaArco(x,y,z+.068,w+.116,h+.139,.134,arcilla)
+   d.ventanaArco(x,y,z+.115,w,h,.105,grafito)
+   d.ventanaArco(x,y,z+.162,w-.083,h-.082,.059,color)
+   c(x,b+h*.626,z+.213,w-.036,.045,.05,grafito)
+  }else{
+   c(x,y,z+.073,w+.113,h+.092,.133,bronce)
+   c(x,y,z+.151,w,h,.056,color)
+  }
+  c(x,b-.049,z+.14,w+.133,.089,.263,piedra)
+  if(!d.detalle)return
+  const n=w>1.6?3:2,r=curva ? .624 : 1
+  for(let j=1;j<n;j++)c(x+w*(j/n-.5),b+h*r*.5,z+.215,.042,h*r,.062,grafito)
+  if(b<3||curva&&n>2)d.perfiles(x,b+.391,z+.256,w,.779,.03,22,false,metal)
+ }
+ // Cinco hiladas, incluida la de la vivienda al lado de las escaleras.
+ for(let k=0;k<5;k++){
+  const y=1.975+2.612*k
+  ventana(-1.421,y,1.978,k===4?1.579:1.511,k===4,
+   [0x41433b,0x988373,0xb0a08f,0x484749,0x746760][k])
+  for(const x of [2.819,3.934])
+   ventana(x,y+.281,.846,k===4?1.021:1.176,k===4,
+    [0x3a3a3a,0x605356,0x525055,0x877f7b,0x97918c][k])
+  if(k===2||k===4){
+   for(const x of [-5.139,-4.073])ventana(x,y+.328,.663,.937,true,k===2?0x586561:0x706661)
+   c(-4.594,y+.194,13.028,1.937,.103,.29,0x877963)
+  }
+ }
+ // Balcones alternos. Las esquinas del frente se recortan en diagonal.
+ const tramos=[[-6.13,12.846,-5.318,14.006],[-5.318,14.006,-4.082,14.006],[-4.082,14.006,-3.269,12.846]]
+ for(const y of [3.759,8.928]){
+  c(-4.701,y+1.269,12.906,2.311,1.953,.116,sombra)
+  c(-4.701,y+1.186,12.994,2.129,1.746,.098,0x374345)
+  for(let j=0;j<3;j++)c(-4.701,y+2.204+.11*j,12.922,2.294-.267*j,.119,.23,bronce)
+  c(-4.701,y+.17,13.362,1.345,.391,1.298,coral)
+  for(const [x,v,u,r] of tramos){
+   const a=atan2(v-r,u-x),w=Math.hypot(u-x,r-v),t=(x+u)*.5,f=(v+r)*.5
+   c(t,y+.166,f,w+.037,.449,.136,coral,a)
+   for(const h of [.433,1.209])c(t,y+h,f,w+.035,.059,.06,metal,a)
+   const n=d.detalle?Math.round(w/.127):3
+   for(let j=0;j<n;j++)c(x+(u-x)*j/n,y+.82,v+(r-v)*j/n,.033,.81,.031,grafito,a)
+  }
+  for(const s of [-1,1]){
+   c(-4.701+s*.587,y+1.192,13.063,.052,1.716,.052,grafito)
+   c(-4.701+s*1.423,y+.821,12.846,.081,.868,.049,metal)
+   // Relleno escalonado de la losa detrás de la cara oblicua.
+   for(let j=0;j<6;j++)c(-4.701+s*(.689+.128*j),y+.146,13.319-.095*j,.139,.349,1.04-.182*j,coral)
+  }
+ }
+ // El acceso y el garaje están al extremo izquierdo, bajo el primer balcón.
+ c(-4.994,2.526,12.928,3.196,2.548,.185,sombra)
+ c(-4.89,2.418,13.051,1.834,2.161,.079,0x30312e)
+ c(-4.901,2.426,13.112,.068,2.157,.062,bronce)
+ c(-3.073,2.435,13.182,1.624,2.935,.632,ladrillo)
+ d.panel(-3.241,3.293,13.508,0,1.281,.211,'riomar-orsomarso-letras',letrasOrsomarso)
+ c(-4.984,3.708,13.554,3.133,.236,1.728,coral)
+ for(const t of [13.407,14.237]){
+  d.tronco(-6.277,2.448,t,.213,.192,2.123,coral)
+  for(const h of [1.451,3.531])d.tronco(-6.277,h,t,.287,.28,.114,piedra)
+ }
+ // El descanso y diez contrahuellas absorben la diferencia con la acera.
+ c(-4.543,.281,14.537,3.023,2.039,3.613,piedra)
+ for(let j=0;j<10;j++){
+  const v=16.533+.365*j,y=1.265-j*.163
+  c(-4.52,y-.53,v,2.938,1.053,.367,0xdac9b5)
+  c(-4.52,y-.022,v+.167,2.954,.056,.043,blanco)
+ }
+ c(-6.158,.344,16.242,.343,1.964,5.765,piedra)
+ c(-6.161,1.356,16.222,.492,.087,5.802,coral)
+ c(-6.163,.072,19.623,.353,1.457,1.363,piedra)
+ c(-7.374,.352,14.779,2.071,1.811,.473,grafito)
+ d.perfiles(-7.362,.292,15.038,2.045,1.844,.048,22,false,metal)
+ c(-7.38,1.362,14.394,2.19,.226,1.332,coral)
+ // Andén rojo, jardín alto y hileras de palmas del frente.
+ c(-4.52,-.518,21.708,3.144,.295,3.123,0xb36950)
+ c(.091,-.619,21.181,13.322,.317,1.209,0xbd7656)
+ c(1.872,.104,16.662,9.811,1.662,6.031,0xcfae98)
+ c(1.872,.949,19.686,9.912,.118,.191,coral)
+ c(1.862,.967,16.546,9.722,.091,5.961,verde)
+ if(d.detalle){
+  for(let j=0;j<8;j++)c(-4.52,-.365,20.227+j*.396,3.146,.009,.022,coral)
+  for(let j=0;j<8;j++)c(-6.039+j*.421,-.363,21.701,.017,.009,3.125,coral)
+  for(let j=0;j<11;j++){
+   const u=-2.581+.857*j
+   d.mata(u,1.018,14.063,.592+.056*sin(j),j*3.151,0x495828)
+   d.mata(u+.217,1.008,14.181,.419,j,0x718231)
+  }
+ }
+ // Señal visible en la franja verde. El texto de la placa es ilegible.
+ d.tronco(-1.188,.612,22.518,.027,.027,2.939,aluminio)
+ c(-1.188,1.443,22.518,.484,.181,.036,blanco,.911)
+ d.panel(-1.158,1.884,22.541,.911,.622,.622,'riomar-orsomarso-senal',g=>{
+  g.save();g.scale(8,1)
+  g.beginPath();g.arc(64,64,62,0,2*PI)
+  g.fillStyle='#f4f1e7';g.fill()
+  g.fillStyle='#1b2028';g.font='bold 85px sans-serif'
+  g.fillText('P',38,94)
+  g.beginPath();g.arc(64,64,53,0,2*PI)
+  g.moveTo(26,26);g.lineTo(102,102)
+  g.lineWidth=10;g.strokeStyle='#b42a28';g.stroke();g.restore()
+ })
+ // Palmeras propias de esta toma. Bases y alturas estimadas sobre el césped.
+ const palmas=[[-.783,16.214,5.131,-.556],[.05,16.718,4.491,-.389],
+    [2.378,16.614,5.488,.237],[4.18,17.218,4.819,-.61],[5.696,16.248,5.677,.283],[-1.077,22.285,3.415,-.217]]
+ if(d.detalle)d.superficie(0,0,0,'Orsomarso · seis palmas',T=>plumas(T,palmas))
+ for(const [u,v,h,r] of palmas){
+  const bajo=v>20?-.429:1.013
+  d.viga(u,bajo,v,u+r,bajo+h,v,.079,0x8b7b65)
+  if(d.detalle)continue
+  for(let j=0;j<5;j++){
+   const a=2*PI*j/5+r
+   const t=u+r+cos(a)*.81,m=v+sin(a)*.81
+   d.viga(u+r,bajo+h,v,t,bajo+h+.331,m,.064,j%2?verde:0x415c32)
+   d.viga(t,bajo+h+.331,m,t+cos(a)*.502,bajo+h-.714,m+sin(a)*.502,.11,j%2?0x4e682c:0x345730)
+  }
+ }
+}
+
 // Orsomarso. La cara larga del lado positivo de X se ve en segundo
 // plano detrás del acceso de Dinamarca. Este costado mira a la calle 94.
 const Xo=-2172.8,Zo=-1743.9,Ao=2.476,po=ubicar(Xo,Zo,Ao)
 function orsomarso(d){
  d.orientar(Xo,Zo,Ao)
- const {c,vano,jardin,andador}=fachada(d)
+ const {c,vano}=fachada(d)
  const arena=0xe4d4b8,ocre=0xb77750,losa=0xd4bfad,vidrio=0x534d4c
  // Retranqueo en el costado de la pila de balcones.
  c(-.741,6.949,.057,11.693,16.167,25.371,arena)
@@ -179,46 +376,18 @@ function orsomarso(d){
   vano(6.564,y+1.588,10.064,1.568,1.354,2,PI/2)
   for(let j=0;j<5;j++)vano(-6.626,y+1.577,-9.416+4.832*j,1.734,1.286,2,-PI/2)
   for(const x of [-4.383,-.438,3.834])vano(x,y+1.55,-12.659,2.044,1.268,2,PI)
-  for(const x of [-4.285,4.234])vano(x,y+1.493,12.773,2.695,1.528,3)
-  if(k)vano(-.041,y+1.921,12.777,1.278,1.096,2)
-  c(.003,y+2.955,12.749,13.195,.107,.124,losa)
  }
- // En la entrada de la 59 se conservan las proporciones del plano.
- // No se dispone de una vista frontal que confirme placas o logotipos.
- c(.017,1.361,12.844,2.637,2.584,.185,metal)
- for(const s of [-1,1]){
-  c(.016+s*.619,1.353,12.951,1.137,2.408,.075,0x5b696c)
-  c(.014+s*.123,1.286,13.029,.048,.537,.079,aluminio)
-  c(.025+s*1.588,1.436,12.983,.458,2.91,.614,losa)
- }
- d.cieloRaso(.04,2.787,13.454,3.828,.084,1.581,blanco)
- c(.042,2.907,13.462,3.898,.182,1.713,losa)
- for(const x of [-4.267,4.241]){
-  d.perfiles(x,1.496,12.899,2.668,1.479,.043,22,false,metal)
-  for(const y of [.748,2.214])c(x,y,12.913,2.702,.049,.056,metal)
- }
- // Los cinco niveles suman 15,60 m incluido el pretil.
+ frenteOrsomarso(d,c)
+ // El cuerpo crema se conserva en las caras sin toma frontal.
  c(.011,15.114,.066,13.556,.206,25.719,blanco)
  c(5.981,15.131,-8.689,1.969,.212,4.433,blanco)
- for(const s of [-1,1]){
-  c(.02,15.396,.066+12.658*s,13.238,.408,.154,arena)
-  c(6.553*s,15.396,.066,.15,.408,25.241,arena)
- }
- const t=[0xa49b88,0xb2a58f,0xb4a18d]
- andador(.019,14.221,2.659,2.526,.136,t)
- for(let i=0;i<3;i++)c(.02,-.282-i*.144,15.658+i*.376,2.749,.567,.379,losa)
- andador(.034,19.895,2.529,6.588,-.281,t)
- c(.029,-.627,23.408,2.54,.443,.441,0x998e79)
- for(const s of [-1,1]){
-  jardin(4.088*s,13.695,4.117,.248,1.192)
-  jardin(2.056*s,19.321,.782,.041,4.384)
-  for(const z of [16.24,18.329,20.376]){
-   d.mata(2.067*s,.112,z,.68,z*2.8,0x467136)
-   d.mata(2.263*s,.112,z,.536,z,0x628739)
-  }
- }
+ c(.02,15.396,-12.592,13.238,.408,.154,arena)
+ for(const s of [-1,1])c(6.553*s,15.396,-.313,.15,.408,24.459,arena)
  d.orientar()
- d.arbol(...po(-4.967,19.737),5.978,'palma')
+}
+const entrada=po(-4.19443,34.42)
+function macizo(u,v,w,f){
+ return [...po(u,v),...po(w,v),...po(w,f),...po(u,f)]
 }
 export const rioCostados=[
  {id:'riomar-carmen-adriana',n:'Edificio Carmen Adriana',dir:'Carrera 58 #94-79 · Altos de Riomar',
@@ -227,8 +396,12 @@ export const rioCostados=[
   alcance:'Reja de entrada y ventana nocturna. Se conservan los cinco niveles del mapa. Posición del acceso y otras caras estimadas.',
   fuente:'https://www.waze.com/es-419/live-map/directions?from=place.w.186908782.1868956750.15743040'},
  {id:'riomar-orsomarso',n:'Edificio Orsomarso',dir:'Carrera 59 #91-161 · Altos de Riomar',
-  ...toma(po,15.83,26.532,2.18,9.804,-.22),pisosJuego:5,alturaJuego:15.6,
+  ...toma(po,-4.738,30.341,-.462,12.853,-.314),pisosJuego:5,alturaJuego:15.6,
   ocultar:[[Xo,Zo]],dibujar:orsomarso,edificio:{x:Xo,z:Zo,h:15.6,ancho:13.3,encuadre:.576,nombre:'Edificio Orsomarso'},
-  alcance:'Costado probable al fondo de la vista de Dinamarca. Cinco pisos documentados. Entrada y frente de la carrera 59 estimados.',
-  fuente:'https://pisoreal.com/venta/colombia/barranquilla/e2e4d0e4-b549-4159-96d5-6c6daf06e453'}
+  solidos:[macizo(-6.327,12.84,-3.013,19.96),macizo(-3.013,12.84,6.784,19.77),macizo(-8.45,14.278,-6.331,15.061)],
+  alto:1.811,altosSolidos:[1.539,1.38,1.811],
+  perspectivas:[{vista:'frente',nombre:'Escalera y balcones de la carrera 59',origen:[Xo,Zo],
+   ojo:[entrada[0],1.001,entrada[1]],rumbo:.151773-Ao,inclinacion:-.20637,campo:52.961}],
+  alcance:'Nombre, acceso, balcones alternos, arcos y jardín de la carrera 59 según foto. Costado de la 94 probable. Muro posterior, profundidad de las terrazas y cubierta por verificar.',
+  fuente:'https://www-img-cc.s3.amazonaws.com/inmuebles/images/3556537/fc_176417162535_plana.jpeg'}
 ]

@@ -47,6 +47,8 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'palmas-garden-pabellones':2,
+ 'buena-central-garden-1':1,'buena-central-garden':1,'buena-central-garden-3':1,'buena-central-garden-4':1,
  'buena-central-park-occidente':1,'buena-central-park':1,'buena-central-park-puente':1,'buena-central-park-oriente':1,'palmas-vallarta':4,
  'buena-river-palms-1':1,'buena-river-palms-2':2,'buena-river-sur':1,'buena-river-transversal':1,'buena-river-oriental':1,
  'palmas-select':2,'palmas-bali':3,'palmas-largo':1,'palmas-interior':1,

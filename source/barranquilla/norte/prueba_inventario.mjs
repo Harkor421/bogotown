@@ -119,7 +119,7 @@ for(const [lista,codigo,placa] of [[[1301849682,1301849683,1301849684,1301849685
   const q=casas.find(x=>x.id.endsWith('_'+id))
   assert.equal(red.sectores.en(q.x,q.z)?.residencia,codigo,id+' · recinto')
   assert.equal(q.direccion,placa,id+' · dirección')
-  if(codigo<0)assert.equal(q.pisos,10)
+  assert.equal(q.pisos,10)
  }
 }
 assert.equal(red.sectores.en(-2772,-2159)?.residencia,undefined)
@@ -129,6 +129,16 @@ assert.equal(vallarta.length,4)
 assert.deepEqual(vallarta.map(q=>q.alto).sort(),[28.84,29.24,31.65,32.69])
 assert.ok(vallarta.every(q=>q.pisos===8))
 assert.equal(vallarta.filter(q=>admite({...q,ref:evidencia(q)},'fotos')).length,3)
+const patio65=red.norte.get('palmas-garden-pabellones')
+assert.ok(!red.solidosNorte(patio65.x,patio65.z,.48,0))
+for(const p of patio65.solidos){
+ const x=(p[0]+p[4])/2,z=(p[1]+p[5])/2
+ assert.ok(red.solidosNorte(x,z,.14,0))
+}
+const revisadas=casas.filter(q=>q.modelo==='villa-quintas-bellavista'&&evidencia(q).nivel==='detalle')
+assert.equal(revisadas.length,10)
+assert.deepEqual(revisadas.filter(q=>evidencia(q).nota.startsWith('Cubierta identificada')).map(q=>+q.id.split('_').pop()).sort(),[751946937,751946938,751946939,751946940,751946947,751946948,751946955,753677981])
+assert.equal(casas.filter(q=>q.barrio==='Palmas Del Rio'&&!q.modelo).length,0)
 const claves=new Set()
 for(const q of casas){
  const indicio=indicios.get(q.id)

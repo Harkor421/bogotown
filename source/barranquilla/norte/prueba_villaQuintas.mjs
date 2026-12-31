@@ -21,7 +21,77 @@ const {id,x,z,a,radio}=q
 assert.equal(id,'villa-quintas-bellavista')
 assert.equal(q.ocultar.length,93)
 assert.equal(new Set(q.ocultar.map(p=>p.join())).size,93)
-assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas')
+assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas,hileras,hastiales,medianeras')
+
+// Controles medidos en las dos tomas del balcón. Coordenadas en píxeles
+// desde la esquina superior izquierda. Los parámetros de la foto incluyen
+// alabeo. El visor lo suprime y baja la mirada en la vista «hileras».
+const listar=globalThis.process?.argv?.includes('--cobertura')
+const fuentes=["https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg","https://images.wasi.co/inmuebles/b355202020240820091747.jpeg"]
+const fotos=[
+ [1000,750,-4110.79253,99.60118,-1181.99538,-.096996,.048006,86.75167,.03239],
+ [555,416,-4110.00907,99.28413,-1181.22593,-.378555,-.160346,87.22789,.037602]
+]
+const referencias=[
+ [13,751946937,438,518,305,239],
+ [14,751946938,498,526,337,246],
+ [15,751946939,474,524,324,244],
+ [16,751946940,411,517,292,238],
+ [23,751946947,464,542,318,252],
+ [24,751946948,518,543,348,256],
+ [31,751946955,483,549,328,257],
+ [86,753677981,347,550,261,250]
+]
+
+// Lecturas RGB puntuales del centro de cada muestra. No se distribuyen
+// fotografías. La prueba de color no basta sin el contraste de geometría.
+const muestrasRGB=[
+ [167,117,104,209,162,140],
+ [169,105,83,207,157,142],
+ [117,71,44,167,113,88],
+ [162,88,67,202,152,141],
+ [131,65,53,180,124,115],
+ [184,112,88,139,92,70],
+ [144,87,68,211,145,119],
+ [151,103,85,190,157,151]
+]
+function verificarTejas(g){
+ const posiciones=new T.Matrix4()
+ const ojos=fotos.map(([w,h,x,y,z,a,b,c,r])=>{
+  const cam=new T.PerspectiveCamera(c,w/h,.01,220)
+  cam.position.set(x,y,z)
+  cam.rotation.set(b,-a,r,'YXZ')
+  cam.updateMatrixWorld()
+  return cam
+ })
+ let muestras=0
+ for(const [j,[i,osm,...puntos]] of referencias.entries()){
+  const [x,z]=q.ocultar[i]
+  assert.ok(q.medidasPorHuella[osm],String(osm))
+  const centros=[]
+  for(const [k,cam] of ojos.entries()){
+   const [w,h]=fotos[k],u=puntos[2*k],v=puntos[2*k+1],s=k?1:2
+   const [rojo,verde,azul]=muestrasRGB[j].slice(3*k)
+   assert.ok(rojo>74&&rojo>verde*1.17&&verde>azul*1.022&&rojo-azul>29,String(osm))
+   for(const [du,dv] of [[0,0],[s,0],[-s,0],[0,s],[0,-s]]){
+    const r=new T.Raycaster()
+    r.far=220
+    r.setFromCamera(new T.Vector2(2*(u+du)/w-1,1-2*(v+dv)/h),cam)
+    const hit=r.intersectObject(g,true)[0]
+    const prueba=JSON.stringify([osm,k,u+du,v+dv,hit?.object.name])
+    assert.ok(hit?.object.isInstancedMesh&&hit.object.name==='Cubiertas de dos aguas',prueba)
+    hit.object.getMatrixAt(hit.instanceId,posiciones)
+    const p=new T.Vector3().setFromMatrixPosition(posiciones)
+    assert.ok(Math.hypot(p.x-x,p.z-z)<1.47&&p.y-cota(x,z)>6,prueba)
+    if(!du&&!dv)centros.push(hit.point)
+    muestras++
+   }
+  }
+  assert.ok(centros[0].distanceTo(centros[1])<.66,String(osm))
+ }
+ assert.equal(muestras,80)
+}
+
 const ojo=new T.Vector3(x,cota(x,z)+1.65,z)
 let intermedio
 for(const detalle of [false,true]){
@@ -51,6 +121,7 @@ for(const detalle of [false,true]){
   }
  }
  g.updateMatrixWorld()
+ verificarTejas(g)
  assert.ok(n>0&&n<5500,id)
  if(!detalle)intermedio=n
  else{
@@ -70,7 +141,9 @@ for(const detalle of [false,true]){
   assert.ok(Math.hypot(u-v.origen[0],w-v.origen[1])<120,v.vista)
   assert.ok(Math.abs(v.inclinacion)<1.4&&v.campo>=30&&v.campo<=95,v.vista)
   const d=new T.Vector3(Math.sin(v.rumbo),-Math.tan(v.inclinacion),-Math.cos(v.rumbo)).normalize()
-  const hit=new T.Raycaster(o,d,.001,40).intersectObject(g,true)[0]
+  const hit=new T.Raycaster(o,d,.001,v.vista==='hileras'?160:40).intersectObject(g,true)[0]
+  if(v.vista==='hastiales'||v.vista==='medianeras')assert.equal(hit?.object.name,'Cubiertas de dos aguas')
+  if(v.vista==='hileras')assert.ok(hit&&hit.point.y>cota(hit.point.x,hit.point.z)+4)
   assert.ok(hit&&hit.distance>1,v.vista+' · cámara obstruida')
   if(detalle&&v.vista==='portico'){
    assert.equal(hit.object.name,'Cristal claro')
@@ -103,7 +176,7 @@ for(const detalle of [false,true]){
    dist.push(extremos(1,Math.min)-203,extremos(1,Math.max)-241,
     extremos(0,Math.max)-868,extremos(0,Math.min)-563)
    const rms=Math.sqrt(dist.reduce((s,r)=>s+r*r,0)/dist.length)
-   console.log('Desviación de los 14 controles de piscina',rms.toFixed(2),'px')
+   if(!listar)console.log('Desviación de los 14 controles de piscina',rms.toFixed(2),'px')
    assert.ok(rms<11&&Math.max(...dist.map(Math.abs))<32,'Se desplazó el borde de la piscina')
    // Puntos reservados de la curva y las diagonales, fuera del ajuste de cámara.
    const arcos=[[6,906,394],[7,951,389],[11,987,349],[13,951,330],
@@ -124,5 +197,10 @@ for(const detalle of [false,true]){
   const h=15-cupula?.distance
   assert.ok(i===35?h>4.62&&h<4.65:i===87?h>3.32&&h<3.34:h>9.55&&h<9.58,'Cubierta '+i+' a '+h)
  }
- console.log(id,detalle?'cercana':'media',n,'instancias y',q.perspectivas.length,'vistas')
+ if(!listar)console.log(id,detalle?'cercana':'media',n,'instancias y',q.perspectivas.length,'vistas')
+}
+
+if(listar){
+ const huellas=referencias.map(([indice,osm,u,v,x,y])=>({indice,osm,parte:'cubierta',a:[u,v],b:[x,y]}))
+ console.log(JSON.stringify({id,fuentes,huellas}))
 }

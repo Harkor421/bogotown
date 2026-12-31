@@ -1,6 +1,6 @@
 // Villa Santos. Las cotas de cada vivienda se toman por separado. Las
 // fotografías solo sirven de referencia, la geometría se instancia por celda.
-import {zonasQuintas,mejorarQuintas,verQuintas} from './villaQuintas.js'
+import {zonasQuintas,mejorarQuintas,verQuintas,tejaQuintas} from './villaQuintas.js'
 import {cota} from './terreno.js'
 const {sin,cos,sqrt,atan2}=Math
 const blanco=0xf3f1ea,gris=0xc4c0b5,azul=0x517da1,marino=0x263b4c,cristal=0x59727c,
@@ -642,7 +642,8 @@ function quintas(d){
   b(0,2,0,w,8,f,borde?0xe5ddd0:blanco)
   b(w*.192,4.59,v,w*.556,3.06,1.05,t)
   b(0,6.13,0,w+.23,.21,f+.61)
-  d.tejado(0,6.221,0,w+.32,altos.has(i) ? .57:Math.min(1.63,w*.235,f*.26),f+.69,teja)
+  if(altos.has(i))d.tejado(0,6.221,0,w+.32,.57,f+.69,teja)
+  else tejaQuintas(d,x,z,a,i,w+.32,f+.69,0,6.221,Math.min(1.63,w*.235,f*.26),teja)
   b(w*.192,4.63,v+.533,w*(borde ? .48:.238),1.34,.115,borde?marino:cristal)
   b(-w*.29,4.4,v,w*.282,2.35,.1,marino)
   b(-w*.265,3.32,v+.39,w*.45,.75,.66,marfil)
@@ -651,7 +652,7 @@ function quintas(d){
   if(altos.has(i)){
    b(0,7.35,-f*.108,w*.98,2.57,f*.7,marfil)
    b(0,8.72,-f*.108,w+.12,.21,f*.76)
-   d.tejado(0,8.812,-f*.108,w+.265,Math.min(1.23,w*.19),f*.79,teja)
+   tejaQuintas(d,x,z,a,i,w+.265,f*.79,-f*.108,8.812,Math.min(1.23,w*.19),teja)
    b(.03,7.45,f*.24,w*.51,1.34,.115,cristal)
   }
   if(!d.detalle)return

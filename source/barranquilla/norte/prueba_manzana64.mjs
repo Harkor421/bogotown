@@ -1,3 +1,4 @@
+import {palmasPatio} from '../../../dist/barranquilla/palmasPatio.js'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
@@ -6,6 +7,15 @@ import {instalarTerreno,cota} from '../../../dist/barranquilla/terreno.js'
 import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
 import {manzana64} from '../../../dist/barranquilla/manzana64.js'
 
+function lienzo(){
+ const c={width:256,height:256},grad={addColorStop(){}}
+ const g=new Proxy({canvas:c,createLinearGradient:()=>grad,createRadialGradient:()=>grad,
+  createPattern:()=>grad,measureText:t=>({width:String(t).length*10}),
+  createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)})},{get:(a,b)=>a[b]??(()=>{})})
+ c.getContext=()=>g
+ return c
+}
+globalThis.document={createElement:lienzo}
 const dir=new URL('../../../dist/barranquilla/datos/',import.meta.url)
 const leer=n=>JSON.parse(gunzipSync(readFileSync(new URL(n+'.bin',dir))))
 instalarTerreno(leer('terreno'))
@@ -67,7 +77,7 @@ function control(){
 }
 for(const detalle of [false,true]){
  const grupo=new T.Group()
- for(const q of manzana64){
+ for(const q of [...manzana64,...palmasPatio]){
   const {x,z,radio}=q
   for(let i=Math.floor((x-radio)/256);i<=Math.floor((x+radio)/256);i++)
   for(let j=Math.floor((z-radio)/256);j<=Math.floor((z+radio)/256);j++){
@@ -88,6 +98,32 @@ for(const detalle of [false,true]){
    const [x,y,z]=v.ojo
    const a=new T.Vector3(x,y+cota(...v.origen),z)
    const e=new T.Vector3(Math.sin(v.rumbo),-Math.tan(v.inclinacion),-Math.cos(v.rumbo)).normalize()
+   // Las vistas de balcón conservan el encuadre de la foto, con la
+   // línea central al horizonte. Se comprueban las esquinas y el centro del agua.
+   if(v.vista==='jardines'||v.vista==='piscinas'){
+    const cerca=v.vista==='piscinas'
+    const W=cerca?750:1000,H=cerca?1000:750
+    const cam=new T.PerspectiveCamera(v.campo,W/H,.025,300)
+    cam.position.copy(a)
+    cam.lookAt(a.clone().add(e))
+    cam.rotateZ(v.alabeo)
+    cam.updateMatrixWorld()
+    let error=0
+    for(const [u,w,x1,y1,x2,y2] of [[8.265,-5.0335,565,473,457,579],[8.265,5.0335,646,477,574,579],[-8.265,-5.0335,546,502,499,649],[-8.265,5.0335,622,510,648,649],[0,0,591,488,541,610]]){
+     const co=Math.cos(-.39342009),si=Math.sin(-.39342009)
+     const agua=new T.Vector3(-2697.9463+u*co+w*si,67.58,-2240.3494-u*si+w*co)
+     const pt=agua.clone().project(cam)
+     const dx=W*(pt.x+1)/2-(cerca?x2:x1),dy=H*(1-pt.y)/2-(cerca?y2:y1)
+     error+=dx*dx+dy*dy
+     const rayo=new T.Raycaster(a,agua.clone().sub(a).normalize(),.03,150)
+     const objeto=rayo.intersectObject(grupo,true)[0]
+     assert.ok(objeto&&Math.abs(objeto.point.y-agua.y)<.25,v.vista+' '+JSON.stringify([u,w,objeto?.point]))
+    }
+    const rms=Math.sqrt(error/5)
+    console.log('Esquinas de la piscina',v.vista,rms)
+    assert.ok(rms<12)
+    continue
+   }
    const r=new T.Raycaster(a,e,.02,150).intersectObject(grupo,true)[0]
    assert.ok(r&&r.distance>1,q.id+' / '+v.vista)
   }

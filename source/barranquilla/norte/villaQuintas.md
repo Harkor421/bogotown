@@ -67,25 +67,25 @@ En el enlace del juego se usa `lugar=villa-quintas-bellavista` con el parámetro
 | 10 | 751946934 | 2 | 7,287 | Entorno |
 | 11 | 751946935 | 2 | 7,807 | Entorno |
 | 12 | 751946936 | 2 | 7,138 | Entorno |
-| 13 | 751946937 | 3 | 9,993 | Par por tipología |
-| 14 | 751946938 | 2 | 7,755 | Entorno |
-| 15 | 751946939 | 2 | 7,625 | Entorno |
-| 16 | 751946940 | 3 | 9,993 | Par por tipología |
+| 13 | 751946937 | 3 | 9,993 | Par por tipología · cubierta A + B |
+| 14 | 751946938 | 2 | 7,755 | Entorno · cubierta A + B |
+| 15 | 751946939 | 2 | 7,625 | Entorno · cubierta A + B |
+| 16 | 751946940 | 3 | 9,993 | Par por tipología · cubierta A + B |
 | 17 | 751946941 | 2 | 7,235 | Entorno |
 | 18 | 751946942 | 3 | 10,042 | Entorno |
 | 19 | 751946943 | 2 | 7,851 | Entorno |
 | 20 | 751946944 | 3 | 10,042 | Entorno |
 | 21 | 751946945 | 2 | 7,232 | Entorno |
 | 22 | 751946946 | 3 | 9,993 | Par por tipología |
-| 23 | 751946947 | 3 | 9,993 | Par por tipología |
-| 24 | 751946948 | 2 | 7,349 | Entorno |
+| 23 | 751946947 | 3 | 9,993 | Par por tipología · cubierta A + B |
+| 24 | 751946948 | 2 | 7,349 | Entorno · cubierta A + B |
 | 25 | 751946949 | 2 | 7,391 | Entorno |
 | 26 | 751946950 | 2 | 7,209 | Entorno |
 | 27 | 751946951 | 3 | 9,993 | Par por tipología |
 | 28 | 751946952 | 2 | 7,255 | Entorno |
 | 29 | 751946953 | 2 | 7,495 | Entorno |
 | 30 | 751946954 | 2 | 7,232 | Entorno |
-| 31 | 751946955 | 3 | 10,042 | Entorno |
+| 31 | 751946955 | 3 | 10,042 | Entorno · cubierta A + B |
 | 32 | 751946956 | 3 | 9,993 | Par por tipología |
 | 33 | 753677980 | 3 | 9,993 | Par por tipología |
 | 34 | 753677982 | 2 | 7,851 | Entorno |
@@ -140,7 +140,7 @@ En el enlace del juego se usa `lugar=villa-quintas-bellavista` con el parámetro
 | 83 | 751946967 | 2 | 7,067 | Entorno |
 | 84 | 751946968 | 2 | 6,926 | Entorno |
 | 85 | 751946969 | 2 | 7,184 | Entorno |
-| 86 | 753677981 | 3 | 9,993 | Par por tipología |
+| 86 | 753677981 | 3 | 9,993 | Par por tipología · cubierta A + B |
 | 87 | 707252866 | 1 | 3,330 | Garita estimada |
 | 88 | 707252867 | 2 | 7,851 | Entorno |
 | 89 | 751899918 | 3 | 9,762 | Entorno |
@@ -150,8 +150,35 @@ En el enlace del juego se usa `lugar=villa-quintas-bellavista` con el parámetro
 
 ## Controles
 
-La prueba `node source/barranquilla/norte/prueba_villaQuintas.mjs` usa Three.js y el relieve del juego. Verifica 93 anclajes distintos, las alturas de las once piezas de fachada modificadas, el salón y la garita por rayo vertical, la visibilidad del rótulo de la portería y el del salón, las once cámaras y la vista original del patio. Cuenta 1552 instancias a media distancia y 4518 de cerca. Se comprobaron adicionalmente los vértices y cajas de las piezas modificadas con los anchos de 112 tramos viales próximos. Sin contar el piso de adoquín, las muestras no se acercaron a menos de 13 cm de la calzada.
+La prueba `node source/barranquilla/norte/prueba_villaQuintas.mjs` usa Three.js y el relieve del juego. Verifica 93 anclajes distintos, las alturas de las once piezas de fachada modificadas, el salón y la garita por rayo vertical, la visibilidad del rótulo de la portería y el del salón, las catorce cámaras y la vista original del patio. Cuenta 1624 instancias a media distancia y 4816 de cerca. En la revisión del salón y las primeras casas pareadas se comprobaron adicionalmente los vértices y cajas de las piezas modificadas con los anchos de 112 tramos viales próximos. Sin contar el piso de adoquín, las muestras no se acercaron a menos de 13 cm de la calzada.
 
 En la foto 15 de 1000 × 562, la vista `agua` deja una desviación cuadrática media de 7,41 px. Se proyectan diez puntos del interior del borde del vaso grande y las cuatro coordenadas extremas visibles del vaso circular. La primera versión daba 66,3 px al comparar diez vértices y cuatro radios en planta contra esos píxeles. Cambiaron el contorno, la cámara y la forma de medir los extremos en perspectiva. La esquina entre los dos vasos es la referencia más incierta. Siete comprobaciones adicionales siguen la escalera y la diagonal del frente. Son medidas de ajuste en la propia foto. La planta conserva el centro cartográfico como ancla y aproxima las dimensiones. La colisión, la lámina, el gres y las piezas perimetrales de ambos vasos usan el mismo contorno. Las vías y el terreno conservan su posición.
 
 Cartografía de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) y datos distritales de construcción incorporados en el proyecto.
+
+## Cruce de tomas desde La Ría
+
+La [toma A de 1000 × 750](https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg) pertenece a la [galería 191707653](https://www.fincaraiz.com.co/apartamento-en-venta-en-villa-santos-barranquilla/191707653). La [toma B de 555 × 416](https://images.wasi.co/inmuebles/b355202020240820091747.jpeg) corresponde al [anuncio 8005748 de Nicasia](https://inmobiliarianicasia.com/apartamento-venta-villa-santos-barranquilla/8005748). Ambas miran a Quintas y la iglesia desde un balcón de La Ría. El desplazamiento del encuadre deja ver algunas piezas que el pasamanos tapa en la otra fotografía. Son ángulos próximos cuyo ajuste depende de referencias comunes.
+
+La cancha, el contorno de ambos vasos y las juntas y esquinas de las hileras sirvieron de control. Para A se tomó como punto de partida la [orientación de Lemans](villaLemans.md). Para B se usaron además correspondencias de las torres del horizonte. Los ojos ajustados en coordenadas de juego se sitúan en (−4110,793, 99,601, −1181,995) y (−4110,009, 99,284, −1181,226). En los ejes locales de La Ría caen junto al extremo del balcón de x = −12,04 m. Son estimaciones de cámara. El error por la óptica y el terreno puede superar el ancho aparente de los cuerpos menores.
+
+Se distinguen faldones de teja rojiza encadenados y bordes claros, la hilera transversal de ventanas junto a la piscina, dos hastiales blancos detrás y los cambios de pendiente al fondo. Se ajustaron las cubiertas de los índices 14, 15, 21, 24, 25, 28–31, 52–61, 63 y 76–85. Se añadieron remates de testero a los cuatro pares de la tabla. En los demás tramos se prolonga el tipo de cubierta por continuidad de hilera. Se conservan los 93 centros y las alturas anteriores. Las fotos no determinan la división jurídica de las casas, su número ni las puertas ocultas. La vivienda de ejemplo sigue sin atribuirse a una unidad concreta.
+
+### Muestras de cubierta con apoyo en dos encuadres
+
+| Índice | Huella | A, columna y fila | B, columna y fila | Separación de los dos impactos en juego |
+| ---: | ---: | ---: | ---: | ---: |
+| 13 | 751946937 | 438, 518 | 305, 239 | 0,25 m |
+| 14 | 751946938 | 498, 526 | 337, 246 | 0,19 m |
+| 15 | 751946939 | 474, 524 | 324, 244 | 0,06 m |
+| 16 | 751946940 | 411, 517 | 292, 238 | 0,58 m |
+| 23 | 751946947 | 464, 542 | 318, 252 | 0,16 m |
+| 24 | 751946948 | 518, 543 | 348, 256 | 0,32 m |
+| 31 | 751946955 | 483, 549 | 328, 257 | 0,27 m |
+| 86 | 753677981 | 347, 550 | 261, 250 | 0,20 m |
+
+El alcance de estas ocho asociaciones es **detalle de cubierta**. Las demás piezas continúan con su clasificación previa. Los índices 5 y 6 quedan tapados por otras viviendas al lanzar los rayos. Las marcas de 29 y 30 en B quedan a menos de cuatro píxeles entre sí. En 77, la barra del balcón reduce la muestra útil en A. Estos casos se dejan sin identificación individual.
+
+Para localizar candidatos se muestrearon 49 posiciones interiores por tejado proyectado. Se descartaron recortes y zonas de pasamanos y se buscaron grupos de píxeles rojizos en ambas tomas. El color aislado también puede corresponder a ladrillo o a otro tejado. Para cada asociación retenida se registraron las dos coordenadas y las dos lecturas RGB. La prueba de geometría comprueba el primer impacto visible en ambas calidades en la coordenada central y a cada lado en horizontal y vertical, a dos píxeles en A y uno en B. En cada caso se exige que los cinco rayos alcancen la misma cubierta del modelo y que los dos impactos centrales disten menos de 0,66 m. Son 80 rayos por calidad. La separación mide la coherencia interna del modelo. Las fotografías carecen de precisión topográfica independiente.
+
+`node source/barranquilla/norte/prueba_villaQuintas.mjs --cobertura` genera en JSON el listado de estas huellas, las URL y las coordenadas después de verificar la geometría. Usa las muestras conservadas en la prueba y no vuelve a descargar las fotos. La [vista de las hileras](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-quintas-bellavista&vista=hileras) parte del ojo de A y baja la mirada para centrar las casas. [Hastiales](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-quintas-bellavista&vista=hastiales) y [medianeras](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-quintas-bellavista&vista=medianeras) muestran las pendientes a menor distancia.
