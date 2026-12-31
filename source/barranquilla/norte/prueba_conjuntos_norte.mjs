@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-59-ala-doble':1,'riomar-59-ala-corta':1,'riomar-58-techo-pardo':1,
  'riomar-estacion-bosques':1,
  'riomar-patio-114':1,'riomar-gris-58-72':1,'riomar-patio-84-este':1,'riomar-patio-84-centro':1,'riomar-patio-84-oeste':1,'riomar-paso-59-85':1,'riomar-quiebres-85':1,
  'riomar-esquina-clara-86':1,'riomar-umbrales-59':1,'riomar-galerias-86':1,'riomar-antejardin-206':1,'riomar-banda-86':1,'riomar-retiro-191':1,'riomar-patio-59b-86':1,'riomar-balcones-185':1,'riomar-ala-155':1,'riomar-recodo-173':1,'riomar-tejado-200':1,'riomar-ala-59-86':1,'riomar-franja-157':1,'riomar-franja-169':1,'riomar-cuerpo-173-sur':1,'riomar-cuerpo-173-medio':1,'riomar-cuerpo-173-norte':1,'riomar-59-29-85':1,'riomar-59b-casa-retiro':1,'riomar-59b-patio-corto':1,'riomar-59b-recorte':1,'riomar-59b-ala-patio':1,'riomar-59b-85-32':1,'riomar-59b-85-pareja':1,'riomar-59b-85-fondo':1,'riomar-59b-nueve':1,'riomar-59b-patio-sur':1,

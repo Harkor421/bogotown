@@ -1,4 +1,4 @@
-// La 59B en el cruce de la 85. Cada frente arranca en un vértice real.
+// Las carreras 58, 59 y 59B en torno a la calle 85. Cada frente arranca en un vértice real.
 // © colaboradores de OpenStreetMap. Contraste visual y límites en rioPatios85.md.
 import {destinoPlanta} from './plantasNorte.js'
 import {cota} from './terreno.js'
@@ -6,6 +6,101 @@ const {sin,cos,hypot,atan2}=Math
 const cal=0xf4f1e7,marfil=0xe2dac5,hueso=0xe0dfdc,arena=0xd6c6b3,crema=0xf0dec7,
  salmon=0xd9ad90,ocre=0xe7cb98,barro=0xa0583d,cedro=0x8c5030,negro=0x30383b,
  vidrio=0x547178,aluminio=0xbcbfba,musgo=0x456a3c,piedra=0xc0b39f
+
+// En el fotomontaje de L’Unique solo usamos el fondo fotografiado.
+// Para comparar el lado correcto se acerca la cámara por el mismo
+// segmento de observación. La cota de cada ojo se refiere al centro.
+const entorno='https://www.arquitecturayconcreto.com/_next/image?q=75&url=https%3A%2F%2Fimages.ctfassets.net%2Fih43ajwqz8od%2F5Yi1FoKnxFi0e7gEZpd1cH%2F329477e19b5254d2bae3cf6ad3065bec%2Frender-lunique-urbanismo.jpg&w=3840'
+function compararTecho(t,q,nombre,fraccion,campo){
+ const {x,z,h}=q,u=(-1700.417-x)*fraccion,v=(-1275.835-z)*fraccion
+ const y=(188.745-cota(x,z)-h)*fraccion
+ t.panorama=entorno
+ t.perspectivas.push({vista:'entorno',nombre,origen:[x,z],ojo:[x+u,y+h,z+v],
+  rumbo:atan2(-u,v),inclinacion:atan2(y,hypot(u,v)),campo})
+}
+
+function franja59({c,d}){
+ // La esquina del paño gris está cortada por el límite de la toma.
+ c(7.295,3.157,-12.332,14.396,.074,24.362,0x92939b)
+ for(const x of [.145,14.497])c(x,3.217,-12.342,.141,.204,24.456,cal)
+ c(7.294,3.194,-24.483,14.42,.151,.18,cal)
+ c(8.448,3.206,-4.473,11.925,.041,8.585,0x858995)
+ c(13.698,3.26,-3.594,1.387,.154,6.407,0xadacac)
+ if(d.detalle)for(let i=0;i<5;i++)c(3.623+2.147*i,3.234,-4.547,.039,.018,8.219,aluminio)
+}
+
+function clara59({c,d,m,r,w}){
+ // Solo se distingue con claridad una de las formas oscuras y redondeadas.
+ c(6.647,6.062,-7.41,12.993,.117,14.58,0xe2e0dc)
+ for(const x of [.15,w-.145])c(x,6.198,-7.412,.123,.238,14.618,cal)
+ c(6.577,6.162,-14.698,12.879,.138,.169,cal)
+ c(7.896,6.184,-3.573,3.214,.18,3.093,piedra)
+ d.tronco(m+7.898,6.881,r-3.572,1.246,1.19,1.253,0x464349)
+ d.tronco(m+7.898,7.526,r-3.572,1.247,1.249,.112,negro)
+ if(d.detalle){
+  d.tronco(m+7.898,7.608,r-3.572,.371,.371,.068,negro)
+  for(let j=0;j<3;j++)d.tronco(m+7.898,6.375+j*.357,r-3.572,1.261,1.261,.042,0x716c68)
+ }
+ c(3.051,6.359,-9.772,1.787,.539,1.545,aluminio)
+ c(3.051,6.659,-9.772,1.896,.089,1.66,cal)
+}
+
+function tira59({c,d,w}){
+ c(2.251,6.302,-4.521,4.05,.116,8.769,0xe0dfdb)
+ c(3.654,6.374,-4.516,.711,.051,8.677,0xbcbdc0)
+ for(const x of [.24,w-.047])c(x,6.439,-4.57,.137,.271,8.914,cal)
+ if(d.detalle)for(let i=0;i<4;i++)c(2.245,6.369,-1.433-2.061*i,3.727,.019,.051,0xbcb9af)
+}
+
+function galeria59({c,d,m,r}){
+ // El vano oscuro horizontal mira al jardín, en el lado largo de la 762.
+ // La salida se limita al espacio entre esta planta y la casa baja.
+ const arcilla=0xd59b77,alfeizar=0xf1d1ad
+ c(4.249,6.301,-8.284,8.328,.119,16.376,0x969da9)
+ c(6.748,6.39,-8.391,2.686,.052,16.188,0xc1c4cb)
+ c(4.084,6.393,-11.449,4.237,.057,6.227,0x878f9b)
+ for(const x of [.126,8.211]){
+  c(x,6.398,-8.342,.18,.302,16.442,alfeizar)
+  c(x,6.586,-8.342,.22,.074,16.442,cal)
+ }
+ c(4.209,6.415,-16.456,8.31,.261,.176,cal)
+ c(4.088,6.512,-10.242,2.052,.258,2.51,0xa8bcca)
+ c(4.076,6.654,-10.246,2.166,.051,2.657,0xc9d1d4)
+ if(d.detalle){
+  for(let j=0;j<11;j++)c(1.173+j*.508,6.441,-5.493,.033,.042,9.548,0xbcc3cb)
+  for(let j=0;j<4;j++)c(3.293+.523*j,6.703,-10.235,.051,.048,2.612,cal)
+ }
+ const hueco=(z,y,l,h)=>{
+  c(-.212,y,z,.264,h+.187,l+.163,negro)
+  c(-.352,y,z,.057,h,l,0x3c4141)
+  const n=d.detalle?Math.ceil(l/1.187):2
+  for(let j=1;j<n;j++)c(-.405,y,z+l*(j/n-.5),.064,h,.054,0x85766b)
+ }
+ c(-.087,2.813,-8.332,.327,6.913,16.445,arcilla)
+ c(-.719,3.266,-7.539,1.224,.227,14.662,alfeizar)
+ c(-.949,5.784,-7.403,1.893,.264,14.234,alfeizar)
+ c(-1.721,5.748,-7.41,.239,.49,14.253,arcilla)
+ c(-1.115,3.801,-7.417,.241,1.146,14.306,arcilla)
+ c(-1.127,4.387,-7.417,.282,.083,14.313,alfeizar)
+ for(const z of [-.373,-2.499,-9.164,-12.731,-14.44]){
+  c(-.774,4.574,z,1.465,2.487,.23,arcilla)
+  c(-.879,1.337,z,.263,3.752,.272,alfeizar)
+ }
+ for(const [z,w] of [[-1.46,1.655],[-5.88,5.776],[-10.956,2.86],[-13.559,1.073]]){
+  hueco(z,4.917,w,1.301)
+  hueco(z,1.63,w*.858,1.821)
+ }
+ c(1.214,4.867,-16.689,1.621,1.612,.188,0x5a4438)
+ c(1.233,4.869,-16.827,1.422,1.397,.127,0x333639)
+ // Límite interior bajo que rodea el patio arbolado visible en el extremo.
+ c(-3.961,.562,-.361,7.157,1.979,.155,0xe4cead)
+ c(-3.961,1.576,-.361,7.199,.095,.205,cal)
+ for(let j=0;j<11;j++){
+  const x=-3.159-j*.417
+  d.esfera(m+x,1.066+.114*sin(j*1.36),r-2.055,.805,.811,.979,j%3?0x6b773f:0x93a056)
+  if(d.detalle)d.mata(m+x,1.18,r-2.187,.97,j*1.66,0x9caa56)
+ }
+}
 
 function patio(q,clave,nombre,dir,alcance,calle,altura,decorar){
  const {x,z,h,frentePropio:j,p}=q
@@ -22,6 +117,14 @@ function patio(q,clave,nombre,dir,alcance,calle,altura,decorar){
  const D=hypot(U-x,V-z)
  cam.inclinacion=atan2(altura[1]-h*.885,D)
  cam.campo=49
+ const toma={
+  674911422:[franja59,'Borde junto a la calle 85',.241,47],
+  674911423:[clara59,'Remate circular y cubiertas del patio',.239,44],
+  675202761:[tira59,'Banda junto al techo gris',.159,45],
+  675202762:[galeria59,'Galería sobre el patio',.183,45],
+  696668454:[null,'Entre las copas y la celosía',.283,35]
+ }[q.osm]
+ if(toma)compararTecho(t,q,...toma.slice(1))
  return {...t,dibujar(d){
   t.dibujar(d)
   d.orientar(x,z,g)
@@ -75,6 +178,7 @@ function patio(q,clave,nombre,dir,alcance,calle,altura,decorar){
   c(w/2,-.166,.041,w,.847,.116,piedra)
   c(w/2,h-.115,.05,w+.024,.215,.188,cal)
   decorar({d,c,w,ventana,puerta,alero,persiana,reja,jardin,nivel})
+  if(toma?.[0])toma[0]({d,c,w,m,r})
   d.orientar()
  }}
 }
@@ -176,11 +280,11 @@ export const rioPatios85=[
  patio({osm:674911422,x:-1541.9,z:-1324,h:3.12,pisos:1,filas:1,t:arena,ancho:14.76,frentePropio:1,medianeras:[],
   p:[[-14.4,-0.5],[6.4,12.8],[14.4,0.4],[-6.4,-12.9]]},
   '59-29-85','Frente ancho de la calle 85','Calle 85 cerca de 59-29',
-  'El punto de nomenclatura del 59-29 cae en el extremo del frente más cercano a la calle. Una planta según el inventario. Acceso y cubierta estimados.',[14.1,1.22,0.5],[11,23,18],zocalo85),
+  'Un piso del mapa junto al indicio 59-29. Un paño gris en el borde de la vista aérea sugiere el tono. Acceso y fachada por verificar.',[14.1,1.22,0.5],[11,23,18],zocalo85),
  patio({osm:674911423,x:-1542,z:-1349.3,h:6,pisos:0,filas:2,t:crema,ancho:13.19,frentePropio:2,medianeras:[],
   p:[[-9.3,3.7],[2.5,9.6],[9.2,-3.7],[-2.6,-9.6]]},
   '59b-casa-retiro','Casa frente al retiro de la 59B','Carrera 59B cerca de 85-35',
-  'Volumen rectangular en el costado impar. Frente probable por la orientación y la placa próxima. Dos niveles estimados sin foto propia.',[16.7,-1.8,0.17],[-14,24,13],balcon85),
+  'En el recorte aéreo se ven una azotea clara y una pieza redonda oscura. Posición y forma aproximadas. Fachada y dos pisos estimados.',[16.7,-1.8,0.17],[-14,24,13],balcon85),
  patio({osm:675202755,x:-1520.5,z:-1400.6,h:3.33,pisos:0,filas:1,t:hueso,ancho:6.75,frentePropio:2,medianeras:[0,1],
   p:[[-4.2,0.7],[1.9,3.7],[4.1,-0.7],[-1.9,-3.8]]},
   '59b-patio-corto','Pieza baja detrás del 85-32','Interior de la cuadra de la 59B',
@@ -208,9 +312,82 @@ export const rioPatios85=[
  patio({osm:675202761,x:-1526.7,z:-1348.2,h:6.24,pisos:2,filas:2,t:arena,ancho:4.34,frentePropio:2,medianeras:[0],
   p:[[-4,3.1],[-0.1,5],[4,-3.1],[0.1,-5]]},
   '59b-nueve','Pieza angosta del costado impar','Carrera 59B cerca de 85-9',
-  'Frente de 4,34 m al lado de la entrada al patio. Dos pisos en la planta distrital, vanos y antejardín estimados.',[14.05,0.3,0.5],[-6,18,12],angosta),
- patio({osm:675202762,x:-1528.4,z:-1338.9,h:6.24,pisos:2,filas:2,t:salmon,ancho:8.63,frentePropio:1,medianeras:[2],
+  'Frente de 4,34 m y dos niveles del inventario. Franja clara en foto de grupo, sin límite claro con la 762. Vanos y entrada sin comprobar.',[14.05,0.3,0.5],[-6,18,12],angosta),
+ patio({osm:675202762,x:-1528.4,z:-1338.9,h:6.24,pisos:2,filas:2,t:salmon,ancho:8.63,frentePropio:1,medianeras:[0,2,3],
   p:[[-9.4,0.2],[5.5,7.6],[9.4,-0.1],[-5.5,-7.5]]},
   '59b-patio-sur','Cuerpo transversal entre las casas','Entre la carrera 59B y la calle 85',
-  'El cuerpo de dos pisos conserva su planta alargada y el retiro hacia la calle. El giro identifica un frente probable. Acceso y ritmo de fachada por verificar.',[15.58,-0.7,0.45],[8,23,13],terraza)
+  'Dos plantas, lateral salmón con huecos oscuros hacia el jardín y azotea de dos tonos según la vista aérea. Entrada y distribución pendientes.',[15.58,-0.7,0.45],[8,23,13],terraza)
+]
+
+// Las dos casas de la 59 quedan fuera de la foto y se guardan como planta.
+function dobleFondo({w,puerta,ventana,alero,c,reja,persiana,jardin,d}){
+ puerta(1.164,1.341)
+ ventana(3.158,1.742,1.885,1.639,true)
+ persiana(5.548,1.757,2.202,2.186,.173,cedro)
+ alero(w/2,3.183,w+.067,1.386,cal)
+ c(.417,1.22,1.164,.316,3.812,.31,marfil)
+ c(4.311,1.22,1.164,.316,3.812,.31,marfil)
+ ventana(2.019,4.651,3.241,2.612)
+ reja(2.063,3.337,3.557,1.222,negro)
+ ventana(5.465,4.691,2.41,1.462)
+ alero(2.247,6.006,4.35,1.569,arena)
+ c(4.231,4.666,.639,.334,3.046,1.333,marfil)
+ jardin(3.152,2.107,1.57)
+ if(d.detalle)for(let j=0;j<6;j++)c(4.667+j*.327,4.685,.384,.057,1.808,.166,ocre)
+ c(2.249,6.286,-1.762,3.678,.079,3.207,aluminio)
+ c(.351,6.291,-8.931,5.313,.079,10.07,0xc0b4a4)
+ c(-1.37,6.289,-17.972,11.319,.082,5.931,piedra)
+}
+function casaVecina({w,puerta,ventana,alero,c,jardin,nivel,d}){
+ alero(w/2,3.273,w+.115,1.17)
+ for(const x of [.327,6.259,9.15,16.853])c(x,1.191,.903,.318,4.015,.298,marfil)
+ ventana(2.863,1.951,4.741,1.784,true)
+ puerta(7.714,1.337)
+ ventana(13.192,1.883,5.526,1.642)
+ c(7.696,3.686,.557,3.299,5.08,.597,0xab8667)
+ ventana(2.979,4.665,4.86,1.606)
+ ventana(13.093,4.621,6.76,1.802)
+ c(7.721,4.658,.876,2.49,1.764,.117,negro)
+ c(7.729,4.637,.965,2.287,1.549,.085,vidrio)
+ for(let j=0;j<9;j++)c(6.531+.297*j,4.639,1.196,.086,1.991,.244,cedro)
+ alero(7.695,5.727,3.287,1.52,aluminio)
+ jardin(3.175,5.113,1.479)
+ jardin(13.187,6.486,1.58)
+ c(8.902,6.267,-8.972,14.527,.048,17.358,0xbab9b1)
+ if(d.detalle){
+  for(let j=0;j<6;j++)c(11.796+j*.727,6.298,-7.389,.038,.028,12.965,arena)
+  c(7.711,nivel(7.711)-.129,1.606,2.725,.492,2.376,piedra,'lavado')
+ }
+}
+function techoPardo({c,w,d,puerta,persiana,ventana,alero,jardin}){
+ // Solo el paño de cubierta aparece entre la arboleda y la celosía.
+ // Vanos y jardín se estiman con la planta de 15,65 por 8,5 metros.
+ c(7.846,6.056,-4.281,15.307,.101,8.143,0x676466)
+ c(3.778,6.128,-5.168,6.681,.049,5.624,0x726a66)
+ c(10.904,6.128,-3.729,7.497,.046,6.916,0x605f62)
+ for(const x of [.25,w-.104])c(x,6.169,-4.292,.199,.247,8.388,piedra)
+ if(d.detalle)for(let j=0;j<9;j++)c(1.277+j*1.599,6.159,-4.28,.028,.029,7.977,0x85817e)
+ puerta(6.687,1.187)
+ ventana(2.97,1.931,4.921,1.562,true)
+ persiana(11.969,1.679,6.451,2.586,.144,0x7d776f)
+ alero(8.17,3.132,14.727,1.364,piedra)
+ for(const x of [1.166,5.781,7.768,14.981])c(x,1.216,1.02,.312,3.718,.296,marfil)
+ for(let j=0;j<4;j++)ventana(2.244+j*3.738,4.514,2.969,1.477)
+ c(7.86,5.536,.345,14.732,.286,.776,cal)
+ jardin(3.399,3.987,1.621)
+ if(d.detalle)for(let j=0;j<5;j++)c(4.226+j*.296,4.467,.483,.06,1.923,.186,0x827362)
+}
+export const rioFondo85=[
+ patio({osm:674911862,x:-1612,z:-1336.6,h:6.24,pisos:2,filas:2,t:marfil,ancho:7.16,frentePropio:8,medianeras:[],
+  p:[[11.8,-6.6],[4.1,-10.7],[3.4,-9.3],[-1.8,-12.1],[-4.8,-6.4],[-.7,-4.2],[-6,5.7],[-3.7,7],[-5.4,10.1],[.9,13.5]]},
+  '59-ala-doble','Casa de fondo escalonado','Carrera 59 entre calles 85 y 86',
+  'Dos pisos según el mapa. Frente estrecho y ala posterior en planta. Sin foto atribuible, placa ni alzado comprobado.',[10.08,-1.476,.511],[-16.615,28.112,8.265],dobleFondo),
+ patio({osm:674911863,x:-1597.6,z:-1327.9,h:6.24,pisos:2,filas:2,t:hueso,ancho:17.26,frentePropio:5,medianeras:[],
+  p:[[3.6,11.9],[11.8,-4.1],[-2.4,-11.3],[-7.9,-.8],[-9,-1.4],[-11.8,4.1]]},
+  '59-ala-corta','Casa del costado corto','Carrera 59 entre calles 85 y 86',
+  'Planta con entrante lateral y dos pisos en los datos. Acceso, vanos y colores estimados. Falta foto desde la calle.',[12.224,2.165,.448],[10.632,24.914,10.213],casaVecina),
+ patio({osm:696668454,x:-1511.1,z:-1179.2,h:6,pisos:0,filas:2,t:0xe5dccb,ancho:15.65,frentePropio:0,medianeras:[],
+  p:[[-8.9,.4],[5.2,7.2],[9,-.4],[-5.1,-7.3]]},
+  '58-techo-pardo','Techo pardo de la carrera 58','Carrera 58 entre calles 84 y 85',
+  'Superficie oscura probable detrás del edificio de la celosía. La cubierta se ve en parte. Sin número de pisos ni foto de frente.',[9.833,-2.179,.392],[12.063,22.106,9.128],techoPardo)
 ]

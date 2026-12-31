@@ -114,28 +114,28 @@ Se midió en Three.js la altura del tejado de cada pieza sobre el terreno del ce
 | --- | --- | ---: | ---: |
 | 675053652 | Santoral | 2 | 7,748 |
 | 675053156 | Santoral | 1 | 3,770 |
-| 676321485 | Santoral | 2 | 7,169 |
+| 676321485 | Santoral | 2 | 7,882 |
 | 676321487 | Santoral | 2 | 7,169 |
 | 676321494 | Santoral | 3 | 10,169 |
 | 676321488 | Santoral | 3 | 10,169 |
 | 676321492 | Santoral | 3 | 10,169 |
 | 676321490 | Santoral | 3 | 10,169 |
 | 675053653 | Santoral | 2 | 7,748 |
-| 676321483 | Santoral | 2 | 7,169 |
-| 676321482 | Santoral | 2 | 7,169 |
-| 676321505 | Santoral | 3 | 10,169 |
-| 676321498 | Santoral | 3 | 10,169 |
+| 676321483 | Santoral | 2 | 7,820 |
+| 676321482 | Santoral | 2 | 7,760 |
+| 676321505 | Santoral | 3 | 10,628 |
+| 676321498 | Santoral | 3 | 10,755 |
 | 675053654 | Santoral | 2 | 7,748 |
 | 624138779 | Santoral | 3 | 10,169 |
-| 676321480 | Santoral | 2 | 7,169 |
-| 676321507 | Santoral | 3 | 10,169 |
-| 676321496 | Santoral | 3 | 10,169 |
+| 676321480 | Santoral | 2 | 7,710 |
+| 676321507 | Santoral | 3 | 10,574 |
+| 676321496 | Santoral | 3 | 10,692 |
 | 675053655 | Santoral | 2 | 7,748 |
-| 676321509 | Santoral | 3 | 10,169 |
-| 676321501 | Santoral | 3 | 10,169 |
+| 676321509 | Santoral | 3 | 10,521 |
+| 676321501 | Santoral | 3 | 10,650 |
 | 675053656 | Santoral | 2 | 7,748 |
-| 624138763 | Santoral | 3 | 10,169 |
-| 676321503 | Santoral | 3 | 10,169 |
+| 624138763 | Santoral | 3 | 10,479 |
+| 676321503 | Santoral | 3 | 10,612 |
 | 675053657 | Santoral | 2 | 7,748 |
 | 624138767 | Santoral | 1 | 4,596 |
 | 676312366 | Santoral | 2 | 7,169 |
@@ -197,3 +197,17 @@ En [Constructora Bolívar · mayo](https://cbolivarstoragedev.blob.core.windows.
 Se mantienen siete plantas y dos cubiertas a dos aguas, de 37,14 por 10,27 y 30,32 por 13,36 m en el modelo. Cada una tiene su cota común. Las alturas de la tabla se miden por encima del terreno en el centro de cada planta hasta la cota de cumbrera. Se excluye el remate de cerámica. El sombreado cercano varía con la dirección del sol y el perfil de la teja. El efecto se atenúa con la distancia.
 
 Con `?idioma=es&lugar=villa-santoral&vista=galeria-51b` se ven los huecos de la 374 y con `vista=solares` se pueden comparar los paneles. La prueba sigue ambos rayos centrales, comprueba los encuadres en vertical y horizontal y mide cada cubierta con tres o cuatro rayos. Al proyectar los tejados, las ventanas, las viseras y las piscinas sobre las tomas de 1000 × 667, el error cuadrático medio es de 4,86 px en mayo con diez marcas y 4,91 en agosto con once. Las cámaras son ajustes aproximados a estas mismas fotos. Una ventana puede ocupar solo diez píxeles, por lo que el ajuste no sirve para medir el detalle de las divisiones.
+
+## Ventanas y cubiertas del jardín de Santoral
+
+Se cruzaron la panorámica de GHL del apartado inicial y las vistas de obra de mayo y agosto. La panorámica se midió reescalada a 1000 × 500 sin recortar. El edificio del hotel oculta parte de la escena por la derecha. Sirve para situar hileras completas. Los límites y las alturas de cada casa se siguen basando en la planta y los niveles del juego.
+
+| Hileras | Evidencia | Qué se ajustó |
+| --- | --- | --- |
+| 676321485, 676321483, 676321482 y 676321480 | Banda de teja junto al acceso, con muro claro y huecos altos hacia el jardín, desde (90, 396) hasta (218, 371). Las copas y otros tejados tapan los bajos. | Cubierta de 29,57 por 12,01 m. Se mantienen los vanos de la [sala de esquina](villaSantoralCasa.md) y se añaden ventanales de vidrio, alféizares y perfiles al resto. La subdivisión de cada ventana y las puertas son aproximaciones. |
+| 676321498, 676321496, 676321501 y 676321503 | Fila delante del corredor, al otro lado del agua. Alero entre (149, 350) y (254, 326). Huecos de tono oscuro en pared clara. | Tejado de 35,91 por 13,53 m con remate continuo. Las aberturas altas alternan con soportes de estuco. El color, el tamaño y la posición de los marcos son estimados. |
+| 676321505, 676321507, 676321509 y 624138763 | Segunda línea de teja entre (137, 332) y (247, 315), tras la anterior. En mayo se corta la fila en el borde derecho del encuadre. | Caballete y faldones de 35,98 por 12,18 m en el juego. La imagen no deja comprobar las cuatro fachadas de acceso. |
+
+La prueba usa 19 marcas incluyendo la piscina y doce centros de cubierta de ambas urbanizaciones. El error cuadrático medio es de 8,51 px. El mayor queda en el extremo próximo al agua y ronda los 17 px. La resolución solo permite asignar rasgos del grupo. Un rayo en cada uno de los doce centros confirma qué cubierta le corresponde. El nivel alto de la casa de esquina se incorpora al tejado común, conservando las cuatro pruebas de cámara interior.
+
+El recorrido añade `vista=hilera-jardin` y `vista=patios-altos` en `lugar=villa-santoral`. Con todas las filas, el conjunto usa 685 instancias a media distancia y 2237 de cerca.

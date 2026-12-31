@@ -148,8 +148,7 @@ export function santoralMuestra(d,q){
  e(0,4.576,0,w,2.977,f)
  e(-1.71,3.008,0,3.919,.126,f,cal)
  e(1.984,3.008,1.476,3.361,.126,7.887,cal)
- e(0,6.051,0,w+.58,.241,f+.674)
- d.tejado(0,6.158,0,w+.683,1.011,f+.79,0xb45d40)
+ // La cubierta común y el alero se colocan con las casas vecinas en villasPatios.js.
  e(3.574,1.601,-1.818,.152,2.938,7.266)
  e(-3.575,2.741,4.387,.162,.272,2.127)
  e(-3.535,1.575,5.302,.139,2.836,.164)

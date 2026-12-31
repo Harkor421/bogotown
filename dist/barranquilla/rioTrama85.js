@@ -178,8 +178,33 @@ function celosia(d){
  // Cubierta delgada y equipo retirado de la cornisa.
  c(-.055,14.748,1.061,26.257,.326,36.706,basalto)
  c(-3.049,14.911,14.367,20.37,.196,10.255,plomo)
- c(-1.043,15.372,10.063,6.417,.94,7.368,0xd3a780)
- c(-1.105,15.928,10.175,6.514,.201,7.509,marfil)
+ // El fondo de la foto de L’Unique muestra una franja verde en L,
+ // un paño oscuro hacia la calle 85 y un techo que cambia de tono.
+ c(-.362,15.354,7.283,10.736,.857,13.286,blanco)
+ c(-.408,15.876,7.246,11.291,.208,13.687,marfil)
+ for(let j=0;j<7;j++){
+  const t=j/6
+  const tonos=[0xd4d2c7,0xd7d1c0,0xd6caae,0xd8c5ab,0xd7bc99,0xccab89,0xc7a17d]
+  c(-.408,16.011,7.252+(t-.5)*11.643,11.295,.083,1.948,tonos[j])
+ }
+ c(-5.777,15.393,4.532,.154,.763,6.934,0x414541)
+ c(-5.792,15.471,12.238,.164,.469,2.279,0x45433e)
+ for(const z of [1.201,2.82,4.437,6.054,7.673])
+  c(-5.885,15.394,z,.089,.764,.065,plomo)
+ c(-6.527,15.041,7.754,1.271,.227,15.491,0x697242)
+ c(.228,15.034,14.708,12.318,.211,1.512,0x656c43)
+ for(const [x,z,w,f] of [[-7.252,7.718,.139,15.857],[-.431,15.582,13.632,.14]])
+  c(x,15.047,z,w,.271,f,claro)
+ if(d.detalle){
+  for(let j=0;j<31;j++){
+   d.esfera(-6.55,15.192,.346+j*.478,.513,.234,.379,j%4?0x747d42:0x8a8d4f)
+   if(j<23)d.esfera(-5.821+j*.532,15.185,14.731,.367,.228,.503,j%3?0x808645:0x606a38)
+  }
+  for(let j=0;j<6;j++)c(-.446,16.067,2.406+j*1.939,11.168,.021,.036,0x968874)
+ }
+ // Se aprecia un segundo cajón claro detrás del cuerpo superior.
+ c(3.361,15.297,-3.068,3.851,.627,3.788,claro)
+ c(3.361,15.665,-3.068,3.928,.121,3.884,blanco)
  for(const x of [-12.887,12.73])c(x,14.979,.321,.148,.207,36.953,claro)
  acceso(-4.643,.401,16.656,4.513,12.689,plomo)
  luz(-9.389,1.829,16.681,3.967,2.763,cristal,1,5)
@@ -217,6 +242,7 @@ export const rioTrama85=[
   [-14.162,36.218,-3.089,19.052,-.296],[
    ['cruces','Celosía hacia la carrera 58',-13.822,37.884,11.756,-5.682,19.252,.146,49],
    ['galerias','Costado de la calle 85',-39.35,11.136,15.677,-11.732,2.348,.238,62],
-   ['esquina','Las dos caras desde el cruce',-34.657,44.674,22.576,-2.251,8.861,.289,56]
-  ],'Se distinguen los perfiles oblicuos, las losas oscuras y el paño blanco saliente. Altura, acceso, planta baja y fondo estimados. Identidad pendiente.')
+   ['esquina','Las dos caras desde el cruce',-34.657,44.674,22.576,-2.251,8.861,.289,56],
+   ['remate','Cubierta detrás de la celosía',-37.148,12.211,38.176,-.949,6.111,.561,41]
+  ],'Se distinguen la celosía, el paño blanco saliente y un remate con borde verde. Altura, accesos y uso de la azotea aproximados. Identidad pendiente.')
 ]

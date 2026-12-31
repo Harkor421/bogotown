@@ -206,3 +206,54 @@ assert.ok(plancha.vertexShader.includes('tejaN.y=step('))
 const iColor=plancha.fragmentShader.indexOf('float relieveT=')
 const iNormal=plancha.fragmentShader.indexOf('normal=normalize(normal+relieveT')
 assert.ok(iColor>0&&iNormal>iColor&&iNormal<plancha.fragmentShader.indexOf('#include <lights_lambert_fragment>'))
+
+// En la foto histórica de GHL se comprueban los grupos de cubiertas,
+// incluidos los dos extremos de cada alero y del caballete del fondo.
+revisar(camara(santoral,'hilera-jardin'),'Cerramientos y mobiliario')
+revisar(camara(santoral,'patios-altos'),'Cubiertas de dos aguas')
+{
+ const filas=[
+  [-4171.7,-1584.25,1.15895,6.197,1.591,[676321485,676321483,676321482,676321480]],
+  [-4198.775,-1617.05,1.1626,9.217,1.45,[676321498,676321496,676321501,676321503]],
+  [-4212.075,-1622.575,-2.0104,9.218,1.327,[676321505,676321507,676321509,624138763]]
+ ]
+ const centros={"624138763":[-4206.4,-1634.7],"676321480":[-4167.3,-1594.2],"676321482":[-4170.3,-1587.6],"676321483":[-4173.2,-1580.9],"676321485":[-4176,-1574.3],"676321496":[-4200.4,-1612.9],"676321498":[-4204.3,-1604.9],"676321501":[-4196.7,-1621],"676321503":[-4193.7,-1629.4],"676321505":[-4217.8,-1610.5],"676321507":[-4213.9,-1618.5],"676321509":[-4210.2,-1626.6]}
+ const alturas=santoral.medidasPorHuella
+ for(const [x,z,a,y,h,ids] of filas){
+  let primero
+  for(const id of ids){
+   const [u,v]=centros[id]
+   const Y=cota(x,z)+y+h
+   const r=new T.Raycaster(new T.Vector3(u,Y+4,v),abajo,.07,10).intersectObjects(tejados,false)[0]
+   assert.ok(r)
+   if(!primero)primero=r
+   assert.ok(primero.object===r.object&&primero.instanceId===r.instanceId)
+   assert.ok(Math.abs(r.distance-4)<.09)
+   assert.ok(Math.abs(alturas[id][0]+cota(u,v)-Y)<.001)
+  }
+ }
+ const muestras=[]
+ for(const [i,u,dy,v,U,V] of [[0,-14.49,0,6.006,90,396],[0,14.49,0,6.006,218,371],[1,-17.96,0,6.76,149,350],[1,17.96,0,6.76,254,326],[2,17.99,1.327,0,137,332],[2,-17.99,1.327,0,247,315]]){
+  const [x,z,a,h]=filas[i]
+  muestras.push([metrica(x,z,a,u,h+dy,v),U,V])
+ }
+ // Doce centros de cubierta ya documentados y el centro de piscina.
+ for(const [x,z,y,U,V] of [[-4148.1,-1557.4,7.748,96,424],[-4143.6,-1567,7.748,165,407],[-4139.1,-1576.9,7.748,218,395],[-4134.7,-1586.1,7.748,276,383],[-4130.3,-1595.8,7.748,329,369],[-4125.9,-1605.3,7.748,376,358],[-4131.4,-1549.8,7.998,100,452],[-4126.8,-1560.2,7.998,179,429],[-4122.2,-1570.7,7.998,247,412],[-4118.1,-1580.1,7.998,307,395],[-4113.8,-1589.4,7.998,366,381],[-4109.4,-1598.7,7.998,418,365]]){
+  muestras.push([new T.Vector3(x,cota(x,z)+y,z),U,V])
+ }
+ muestras.push([uno,261,357])
+ const c=new T.PerspectiveCamera(360/Math.PI*Math.atan(250/585.753),2,.03,440)
+ c.position.set(-4035.0653,87.42588,-1500.75692)
+ c.rotation.set(-.06798369,.4743989,-.08173394,'YXZ')
+ c.updateMatrixWorld()
+ let suma=0
+ for(const [pos,U,V] of muestras){
+  const p=pos.clone().project(c)
+  const dif=Math.hypot(500*(1+p.x)-U,250*(1-p.y)-V)
+  assert.ok(dif<20)
+  suma+=dif*dif
+ }
+ const rms=Math.sqrt(suma/muestras.length)
+ assert.ok(rms<9)
+ console.log('GHL',muestras.length,'marcas en 1000 × 500',rms.toFixed(2),'px RMS')
+}

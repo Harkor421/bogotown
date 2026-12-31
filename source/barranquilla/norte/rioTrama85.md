@@ -5,7 +5,7 @@ El [módulo](../../../dist/barranquilla/rioTrama85.js) sustituye dos plantas a a
 | Vista | Huella de OpenStreetMap | Centro de juego (x, z) | Planta aproximada | Altura estimada |
 |---|---|---|---|---|
 | [Hastial de la 85](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-hastial-85&vista=hastial) | [696669999](https://www.openstreetmap.org/way/696669999) | −1632,6 / −1188 | 19,6 × 10,5 m | 12,31 m hasta el alero y 14,50 m al caballete |
-| [Celosía de la 58](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-trama-58&vista=esquina) | [696668460](https://www.openstreetmap.org/way/696668460) | −1544,1 / −1213 | 26,2 × 38,4 m | 14,02 m en el cuerpo central y 16,03 m al remate sobre la terraza |
+| [Celosía de la 58](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-trama-58&vista=esquina) | [696668460](https://www.openstreetmap.org/way/696668460) | −1544,1 / −1213 | 26,2 × 38,4 m | 14,02 m en el cuerpo central y 16,08 m al remate sobre la terraza |
 
 Los contornos proceden de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). Ambos figuran sin número de pisos en el inventario de partida. Se estiman cuatro niveles en cada edificio según los huecos, las bandas horizontales, el ancho de las plantas y sus proporciones en la foto. Queda por confirmar el conteo en ambos casos.
 
@@ -33,6 +33,14 @@ Como comprobación se ajustó una cámara aproximada en el marco local de Casa G
 
 La referencia 84-214 de la [nomenclatura distrital](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105) aparece en (−1574,9 / −1220,8), próxima al cruce. La [Gaceta 334](https://es.scribd.com/document/854672254/gaceta-334) menciona una solicitud para el proyecto Dos Maderos en esa dirección y describe la suspensión del trámite. Esta referencia histórica no acredita su construcción. Se omitieron tanto ese nombre como los ocho pisos de la propuesta.
 
+## Segundo ángulo desde la calle 85
+
+La vista [Remate](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-trama-58&vista=remate) permite contrastar la 460 con el [entorno aéreo de L’Unique](https://www.arquitecturayconcreto.com/_next/image?q=75&url=https%3A%2F%2Fimages.ctfassets.net%2Fih43ajwqz8od%2F5Yi1FoKnxFi0e7gEZpd1cH%2F329477e19b5254d2bae3cf6ad3065bec%2Frender-lunique-urbanismo.jpg&w=3840) publicado por [Arquitectura y Concreto](https://www.arquitecturayconcreto.com/proyectos/caribe/lunique-apartamentos). El fondo de la imagen es fotográfico. La torre de proyecto superpuesta no se usa como control. La [ficha de los patios](rioPatios85.md) documenta la cámara del entorno y las plantas vecinas.
+
+A la derecha del cuadro de 1000 × 496 px, entre las columnas 624–793 y las filas 391–496, se reconoce la fachada gris con perfiles cruzados. Sobre la losa se ve un volumen de tonos claros a ocres en las columnas 675–742 y filas 394–425. Se han incorporado el borde verde en ele, la franja oscura inferior y una pieza gris menor en la parte de atrás. Se desconoce el uso de estas piezas.
+
+La planta del mapa, a unos 14,92 m de altura, se proyecta cerca de los píxeles (589, 437), (746, 469), (749, 414) y (609, 389). El contorno y el recorte de la imagen presentan diferencias de unos 20 a 45 px. La celosía identificada en DDES permite distinguir el edificio pese a ese margen. La zona oscura detrás de él solo se usa como indicio de sector para la 454. Se conservan el cuerpo de 14,02 m, los cuatro niveles estimados y el límite de 16,147 m de la cámara. El vértice superior del modelo detallado alcanza 16,08 m.
+
 ## Prueba aislada
 
-Se construyeron ambas geometrías en Three.js con el terreno del juego. Las dos vistas de calle y las seis adicionales alcanzan el edificio correspondiente antes de los volúmenes genéricos vecinos en los dos niveles de detalle. Los vértices de las instancias dejan al menos un metro hasta el borde de la calzada y no caen en otras plantas del inventario. Las vistas elevadas permiten comparar el lado del hastial y la esquina de la celosía aunque los bajos requieran otras fotos.
+Se construyeron ambas geometrías en Three.js con el terreno del juego. Las dos vistas de calle y las siete adicionales alcanzan el edificio correspondiente antes de los volúmenes genéricos vecinos en los dos niveles de detalle. Los vértices de las instancias dejan al menos un metro hasta el borde de la calzada y no caen en otras plantas del inventario. Las vistas elevadas permiten comparar el lado del hastial y la esquina de la celosía aunque los bajos requieran otras fotos.

@@ -5,10 +5,10 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
-| Riomar | 358 | 193 | 165 | 70 |
+| Riomar | 358 | 196 | 162 | 68 |
 | Altos De Riomar | 612 | 232 | 380 | 163 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1458 | 545 | 233 |
+| Total | 2003 | 1461 | 542 | 231 |
 
 145 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 151 | 176 | 7 | 14 | 57 | 0 | 367 |
-| Riomar | 22 | 13 | 90 | 1 | 0 | 2 | 5 | 60 |
+| Villa Santos | 57 | 151 | 187 | 7 | 14 | 46 | 0 | 367 |
+| Riomar | 22 | 13 | 91 | 1 | 0 | 6 | 5 | 58 |
 | Altos De Riomar | 26 | 31 | 69 | 9 | 0 | 39 | 0 | 58 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 111 | 377 | 346 | 17 | 14 | 98 | 5 | 490 |
+| Total | 111 | 377 | 358 | 17 | 14 | 91 | 5 | 488 |
 
-851 huellas tienen alguna referencia visual del sitio o del conjunto, con 775 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 607 huellas con modelo.
+863 huellas tienen alguna referencia visual del sitio o del conjunto, con 775 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 598 huellas con modelo.
 
 [Revisar 1892 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1417 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1420 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -90,7 +90,10 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-58-84-18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-58-84-38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-58-84-62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-59-29-85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-58-techo-pardo | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| riomar-59-29-85 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| riomar-59-ala-corta | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59-ala-doble | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59-junto-angolo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59b-156 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-157 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -100,10 +103,10 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-59b-85-fondo | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-59b-85-pareja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-59b-ala-patio | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-59b-casa-retiro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-59b-nueve | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59b-casa-retiro | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| riomar-59b-nueve | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-59b-patio-corto | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-59b-patio-sur | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-59b-patio-sur | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-59b-recorte | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-64c-131 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | riomar-64c-167 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
@@ -843,7 +846,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-salon-108 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-santa-lucia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-santoral | 0 | 0 | 16 | 0 | 0 | 28 | 0 | 0 |
+| villa-santoral | 0 | 0 | 27 | 0 | 0 | 17 | 0 | 0 |
 | villa-santos-110 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-sector-crisol | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
 | villa-silver-tower | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
