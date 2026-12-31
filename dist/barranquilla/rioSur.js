@@ -14,15 +14,15 @@ function herramientas(d){
  }
  // La carpintería de los costados es aproximada. Los frentes quedan
  // libres para las galerías retranqueadas y las ventanas en esquina.
- function costados(w,z,y){
-  for(const s of [-1,1])for(const p of [-9.37,-6.02,-.57,4.01,7.05]){
+ function costados(w,z,y,lados=[-1,1]){
+  for(const s of lados)for(const p of [-9.37,-6.02,-.57,4.01,7.05]){
    const l=p>0?1.94:1.48
    caja(s*(w+.027),y,p,.089,1.55,l,p<0?azul:cristal)
    if(!d.detalle)continue
    caja(s*(w+.086),y,p,.06,1.566,.057,humo)
    caja(s*(w+.072),y-.779,p,.16,.086,l+.16,arena)
   }
-  for(const s of [-1,1])caja(s*w*.54,y,z-.027,2.606,1.54,.106,cristal)
+  for(const s of lados)caja(s*w*.54,y,z-.027,2.606,1.54,.106,cristal)
  }
  function jardin(x,z,w,y){
   caja(x,y-.52,z,w,1.04,.645,arena)
@@ -146,6 +146,54 @@ function valleReal(d){
 
 // Bariloche. El remate es un arco de poca flecha sobre una cornisa recta.
 // Los calados de ambos balcones dejan pasar la luz entre las diagonales.
+// Los balcones que miran al hotel se ven desde dos extremos de la calle 94.
+// +Z es la calle, -X el patio de Med Suites. El frente de cada antepecho
+// sigue un arco rebajado con el pasamanos a la misma distancia del borde.
+function balconesHotel(d,caja,y,j){
+ const lateral=0x92948d,base=0xdedace
+ caja(-4.232,y+1.423,-.987,.084,3.012,24.317,lateral)
+ for(const [z,w] of [[-5.48,.683],[-3.04,1.637],[.927,.69],[5.613,1.084]]){
+  caja(-4.305,y+1.637,z,.073,w<1?1.48:.56,w,metal)
+  if(d.detalle)caja(-4.341,y+1.632,z,.037,w<1?1.48:.561,.026,humo)
+ }
+ for(const [z,w] of [[-7.919,2.016],[-1.255,2.34],[3.223,2.59],[8.178,2.154]]){
+  caja(-4.316,y+1.26,z,.128,2.621,w-.217,azul)
+  caja(-4.815,y-.076,z,1.242,.239,w,base)
+  caja(-4.631,y+.267,z-.486*w,.804,.59,.102,blanco)
+  const n=d.detalle?5:3,r=1.6*w,delta=2*Math.asin(.49*w/r)/n
+  for(let i=0;i<n;i++){
+   const a=(i+.5-n*.5)*delta
+   const x=-5.262-r*(cos(a)-cos(delta*n*.5)),v=z+r*sin(a),l=r*delta+.016
+   caja(x,y+.087,v,.116,.584,l,marfil,a)
+   caja(x+.02,y+1.063,v,.071,.039,l,humo,a)
+   if(d.detalle){
+    d.cristalClaro(x+.043,y+.694,v,.038,.662,l-.009,0x8aa1ae,a)
+    if(i%2===0)caja(x+.015,y+.707,v,.037,.69,.029,humo)
+   }
+  }
+  for(const s of [-1,1]){
+   caja(-4.791,y+.075,z+s*w*.49,1.036,.571,.081,marfil)
+   caja(-4.785,y+1.061,z+s*w*.49,1.058,.043,.04,humo)
+   d.cristalClaro(-4.786,y+.69,z+s*w*.49,1.031,.68,.04,0x889ca6)
+  }
+  if(j===3)caja(-4.82,y+2.853,z,1.279,.474,w,marfil)
+ }
+ // Hueco de servicio y caja de aire en el paño del fondo.
+ if(j===0||j===1){
+  caja(-4.631,y+.427,-5.478,.662,.604,.739,0xcac6bd)
+  d.redondo(-4.976,y+.427,-5.478,.041,.234,.227,0x83857e)
+ }
+ // En el testero trasero se distingue una baranda calada junto a la esquina.
+ caja(-3.104,y+1.467,-13.192,1.884,2.534,.078,azul)
+ caja(-3.128,y+.063,-13.578,2.227,.412,.853,marfil)
+ caja(-3.128,y+.902,-13.941,2.227,.142,.121,marfil)
+ for(const s of [-1,1])caja(-3.1+s*1.03,y+.596,-13.941,.164,.671,.124,marfil)
+ if(d.detalle)for(let k=0;k<7;k++){
+  const u=-4.056+k*.275
+  for(const s of [-1,1])d.viga(u,y+.535+s*.24,-13.939,u+.277,y+.535-s*.24,-13.939,.025,marfil)
+ }
+}
+
 function bariloche(d){
  d.orientar(-2704.7,-1101,-2.135)
  const {caja,ventana,costados,jardin}=herramientas(d)
@@ -156,7 +204,8 @@ function bariloche(d){
  caja(0,15.599,12.093,8.471,.391,2.313,blanco)
  for(let j=0;j<4;j++){
   const y=3.466+j*3
-  costados(4.21,-13.154,y+1.496)
+  costados(4.21,-13.154,y+1.496,[1])
+  balconesHotel(d,caja,y,j)
   ventana(0,y+1.781,13.011,.968,.338,2,metal)
   if(d.detalle)for(let k=0;k<5;k++){
    caja(0,y+.26+.606*k,12.998,4.042,.019,.038,gris)
@@ -225,7 +274,10 @@ export const rioSur=[
   fuente:galeria+'edificio-valle-real'},
  {id:'riomar-bariloche',n:'Edificio Bariloche',dir:'Calle 94 #51B-58 · Altos de Riomar',
   x:-2726.64,z:-1114.89,a:atan2(21.94,-13.89),elevacion:-.246,radio:113,
-  ocultar:[[-2704.7,-1101]],dibujar:bariloche,alcance:'Coronación, calados y entrada',
+  ocultar:[[-2704.7,-1101]],dibujar:bariloche,
+  perspectivas:[{vista:'balcones',nombre:'Costado desde Med Suites',origen:[-2699.5,-1118.1],
+   ojo:[-2680.254,7.01,-1111.962],rumbo:-1.870662,inclinacion:-.094,campo:54}],
+  alcance:'Coronación, calados, entrada y balcones hacia el patio de Med',
   edificio:{x:-2704.7,z:-1101,h:15.6,ancho:8.52,encuadre:.493,nombre:'Edificio Bariloche'},
   fuente:galeria+'edificio-bariloche'}
 ]

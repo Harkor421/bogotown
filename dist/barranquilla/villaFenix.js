@@ -1,5 +1,6 @@
 // Fénix, Villa Santos. Huella OSM 674131144. +Z local hacia la carrera 51.
 // Ver source/barranquilla/norte/villaFenix.md para fotos, ubicación y alcance.
+import {plantaFenix,fotosSalaFenix} from './villaSalaFenix.js'
 import {cota} from './terreno.js'
 const {sin,cos,atan2,PI}=Math
 const X=-3136.4,Z=-1124.9,A=atan2(7.9,-15.2),alto=53.04,planta=2.98,vestibulo=5.36
@@ -203,18 +204,42 @@ function plantas(d,b){
  }
  const H=16*planta,R=14*planta
  // El cuerpo de la derecha queda 3,2 m atrás y remata más abajo.
- b(-3.246,alto-H*.5,-.57,17.092,H,18.802,arcilla)
- b(8.601,vestibulo+R*.5,-1.984,6.602,R,15.411,oxido)
+ plantaFenix(d,b,vestibulo,alto,vestibulo+R,arcilla,oxido)
  for(const [x,w] of [[-9.807,3.932],[-5.011,.694],[-.644,2.762]])b(x,alto-H*.5,9.588,w,H,1.69,arcilla)
  b(1.567,alto-H*.5,9.592,1.672,H,1.686,blanco)
  b(10.645,vestibulo+R*.5,6.456,2.539,R,1.558,oxido)
  for(let i=0;i<16;i++){
   const y=vestibulo+i*planta
   vano(b,-10.868,y+1.562,10.433,1.697,1.467,i)
+  // Retorno estrecho de vidrio sobre el ladrillo y travesaño a media altura.
+  const iz=vidrio[i%7]
+  b(-11.844,y+1.562,10.14,.107,1.47,.843,iz)
+  b(-11.841,y+1.562,9.722,.177,1.539,.048,marco)
+  if(d.detalle){
+   b(-10.868,y+1.399,10.615,1.996,.048,.056,marco)
+   b(-11.906,y+1.399,10.142,.073,.048,.88,marco)
+  }
   vano(b,-.625,y+1.541,10.433,1.583,1.333,i+2)
-  b(3.835,y+1.513,9.332,2.911,2.961,1.087,blanco)
-  b(3.846,y+.328,10.093,2.926,1.093,.697,blanco)
-  vano(b,3.48,y+1.715,9.876,1.836,1.53,i+3)
+  // El paño blanco sigue por encima y debajo del vidrio. El hueco
+  // continúa al doblar la esquina, visible desde la alcoba.
+  b(3.851,y+.368,9.609,2.897,.982,1.651,blanco)
+  b(3.851,y+2.689,9.609,2.897,.384,1.651,blanco)
+  b(2.48,y+1.684,9.332,.161,1.658,1.093,blanco)
+  b(4.821,y+1.684,8.982,.962,1.658,.334,0xe7e6e1)
+  const c=vidrio[(i+3)%7]
+  if(i===4){
+   d.cristalClaro(3.476,y+1.684,9.872,1.852,1.621,.025,0x86aab0)
+   d.cristalClaro(4.408,y+1.684,9.505,.026,1.62,.747,0x86aab0)
+  }else{
+   b(3.481,y+1.684,9.872,1.851,1.621,.05,c)
+   b(4.408,y+1.684,9.505,.05,1.622,.747,c)
+  }
+  for(const u of [2.561,4.408])b(u,y+1.683,9.884,.048,1.653,.09,marco)
+  b(3.481,y+1.987,9.896,.043,1.029,.073,marco)
+  if(d.detalle)for(const h of [.887,1.472,2.45]){
+   b(3.482,y+h,9.895,1.901,.044,.091,marco)
+   b(4.411,y+h,9.509,.089,.044,.771,marco)
+  }
   balcon(b,-6.593,y,10.236,2.481,1,i)
   if(i<11)balcon(b,-3.339,y,10.236,2.641,3,i)
   else{
@@ -222,7 +247,7 @@ function plantas(d,b){
    vano(b,-3.339,y+1.518,10.422,1.095,1.453,i+2)
   }
   if(i<14){
-   balcon(b,7.354,y,7.125,4.063,4,i+2)
+   if(i!==4)balcon(b,7.354,y,7.125,4.063,4,i+2)
    vano(b,10.541,y+1.507,7.235,.401,1.523,i)
    for(const u of [-4.237,.109,3.15,7.573])vano(lateral,u,y+1.473,11.902,1.545,1.562,i+4)
   }else vano(lateral,-1.8,y+1.49,5.3,2.106,1.597,i)
@@ -286,10 +311,11 @@ export const villaFenix=[{
   foto('torre','Desde el pie de la escalera',-0.838646,0.774401,19.470641,0.052296,-0.720237,89,0.930011),
   foto('marquesina','Vestíbulo de la 51',2.060245,1.595648,21.782398,-0.261837,-0.128906,67.63301,0.893682),
   foto('porton','Costado del portón',-12.506943,1.762637,25.11128,0.595729,-0.634856,89,1.758147),
+  ...fotosSalaFenix(foto),
  ],
  id:'villa-fenix',n:'Edificio Fénix',dir:'Carrera 51 #96A-79',
  fuente:'https://cdn2.infocasas.com.uy/repo/img/696919c163256_infocdn__47fe3921-a056-4f57-a17d-10391595cfcb.jpeg',
- alcance:'Acceso, fachada y piscina · altura en metros y caras secundarias estimadas',
+ alcance:'Acceso, fachada, piscina y sala de muestra · piso del interior y caras secundarias estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.45,radio:118,ocultar:[[X,Z]],pisosJuego:17,alturaJuego:alto,
  edificio:{x:X,z:Z,h:alto,ancho:23.71,encuadre:.55,nombre:'Edificio Fénix'},
  dibujar(d){

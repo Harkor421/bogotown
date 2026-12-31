@@ -26,9 +26,19 @@ Se representaron cuatro bandas residenciales sobre un acceso elevado. El cruce l
 | Acceso publicado | [11.0100462, -74.8248424](https://www.google.com/maps/dir/?api=1&destination=11.0100462,-74.8248424), a aproximadamente 1 m del borde delantero |
 | Fotografías | [Galería con dirección](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-bariloche) · [Parte alta](https://lh5.googleusercontent.com/p/AF1QipPW2pX3D7xezEIFWetKAGdFKNQobvnK0kVCZPSG=w144-h144-k-no-p) · [Acceso](https://lh5.googleusercontent.com/p/AF1QipNpPZcA_YaydbigFZ_tI8q6NrW43-IHJN62r_vn=w144-h144-k-no-p) |
 
-La planta tiene 8,5 m de ancho y 26,4 m de fondo. Las fotos muestran un remate curvo sobre la cornisa, juntas horizontales en el paño central, vanos oscuros pequeños y balcones laterales con antepechos blancos en diagonal. En el acceso a la derecha hay un dintel blanco rotulado en tono rojizo y una palma al otro lado. El modelo reproduce esas dos vistas. La composición de las ventanas de los costados y la cara trasera se estimaron.
+La planta tiene 8,5 m de ancho y 26,4 m de fondo. Las fotos muestran un remate curvo sobre la cornisa, juntas horizontales en el paño central, vanos oscuros pequeños y balcones laterales con antepechos blancos en diagonal. En el acceso a la derecha hay un dintel blanco rotulado en tono rojizo y una palma al otro lado. El modelo reproduce esas dos vistas. La composición del costado opuesto al hotel sigue estimada.
 
-Las dos fotos son recortes de 144 px. Falta una imagen que incluya toda la fachada y permita contar los pisos entre la puerta y el último balcón. Se usaron cinco niveles provisionales, con 15,6 m a cubierta. El texto del rótulo usa el nombre de la ficha, sin reproducir la tipografía ni las letras pequeñas que no se alcanzan a distinguir.
+### Costado hacia Med Suites 94
+
+[Ver los balcones](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-bariloche&vista=balcones) · [Encuadre desde el patio de Med](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-med-94&vista=patio)
+
+Los dos recortes iniciales tienen 144 píxeles. Se contrastaron con tres tomas de [Med Suites 94](rioEje.md) en el número 51B-76.
+
+* [Foto oblicua desde la calle](https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/679561561.jpg?k=589f31381a76e1093ed594e69adf0a464d9752868532070ca4f99e6fe989a801&o=). A la derecha del tambor del hotel se distinguen el muro gris, el balcón curvo y los antepechos blancos del frente.
+* [Patio visto desde el fondo](https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/769908541.jpg?k=fbe8b65211b0904ff0771d2d5a022f97337fd29eb337ea590846b38d32c99554&o=). La tapia con borde de ladrillo deja ver cuatro hileras verticales de balcones redondeados con baranda de vidrio y pequeños huecos intermedios. El extremo de atrás muestra el antepecho calado blanco. La posición concuerda con la pieza de fondo largo que linda con el hotel.
+* [Vista opuesta](https://images.trvl-media.com/lodging/89000000/88500000/88498900/88498845/c997dc8c.jpg?impolicy=resizecrop&ra=fit&rw=297). La segunda vista permite seguir los balcones de la esquina trasera y su distancia aparente al quiosco. El primer piso queda detrás del muro.
+
+Se mantienen cinco niveles y 15,6 m a cubierta. La nueva perspectiva observa el costado desde un punto elevado sobre el patio. La perspectiva del hotel está a la altura aproximada de la cámara de la foto. Solo se contrastaron los detalles visibles. La curva, la profundidad de los vuelos, las partes de la planta baja tapadas por el muro y los vanos del fondo son estimaciones. El texto del rótulo usa el nombre de la ficha. Las letras pequeñas no se distinguen con claridad.
 
 ## Referencias pendientes de asignación
 
@@ -40,4 +50,4 @@ Las dos fotos son recortes de 144 px. Falta una imagen que incluya toda la facha
 
 ## Pruebas
 
-El inventario con el terreno activo asigna una única huella por destino. En las cámaras de llegada se verificaron la vía libre, la intersección de rayos con el frente y la visibilidad del rótulo de Bariloche. En ambos niveles de detalle se comprobaron las matrices y los colores de las instancias. El recuento intermedio y cercano fue de 350 y 1161 para Valle Real y de 146 y 582 para Bariloche. La prueba de volúmenes comprobó el color y la altura de las dos piezas a distancia.
+El inventario con el terreno activo asigna una única huella por destino. En las cámaras de llegada se verificaron la vía libre, la intersección de rayos con el frente y la visibilidad del rótulo de Bariloche. En ambos niveles de detalle se comprobaron las matrices y los colores de las instancias. El recuento intermedio y cercano fue de 350 y 1161 para Valle Real y de 410 y 1070 para Bariloche. La prueba `rioMedPatio.mjs` también comprueba el encuadre de tres balcones desde el hotel y el rayo de la visita lateral. La prueba de volúmenes comprobó el color y la altura de las dos piezas a distancia.
