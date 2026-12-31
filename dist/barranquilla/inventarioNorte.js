@@ -26,7 +26,7 @@ export function inventarioNorte(red,conPlano=false){
   const conjunto=conjuntos.find(q=>ocupa(q.contorno,b.x,b.z,0))
   const casas=modelo?.porBloque?.[b.osm]
   const hilera=casas&&modelo.edificio.nombre+' · Casas '+casas[0][0]+' a '+casas.at(-1)[0]
-  const nombre=b.antejardin?'Antejardín de la 59B':hilera||modelo?.n||b.ficha?.nombre||b.sucursal?.n||conjunto?.n||b.censo?.[1]||''
+  const nombre=b.antejardin?(b.osm===696668456?'Antejardín de la 59':'Antejardín de la 59B'):hilera||modelo?.n||b.ficha?.nombre||b.sucursal?.n||conjunto?.n||b.censo?.[1]||''
   const direccion=modelo?.dir||b.numeracion?.[2]||conjunto?.dir||b.censo?.[4]||''
   const p=b.huella&&b.frente!=null?frenteDe(b):null
   const c=red.norte.get(modelo?.vistasPorHuella?.[b.osm])||modelo||red.accesos?.get(claveVolumenNorte(b))||b.portalNorte||red.cerca(p?.x??b.x,p?.z??b.z,1,120)||p

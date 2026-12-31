@@ -146,7 +146,8 @@ export function lotes(m,lejos=false,silueta=false){
   const volumen=lejos&&m.volumenesNorte?.get(osm)
   const perfil=volumen?undefined:m.perfiles?.[osm]||m.cuerpos?.[osm]
   const ficha=m.fichas?.[osm],pisos=pisosCorregidos.get(osm)||ficha?.pisos||m.pisos?.[osm]||m.bajos?.[osm]||m.unidades?.[osm]||m.nucleo?.[osm]||perfil?.[0]||m.pisosMiramar?.[osm]||pisosDelConjunto(osm)||m.pisosMargen?.[osm]||m.pisosAltos?.[osm],local=esLocal(osm)
-  const h=osm===675003474?0:osm===674747724?8.934:volumen?volumen[0]:osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
+  const antejardin=osm===675003474||osm===696668456
+  const h=antejardin?0:osm===674747724?8.934:volumen?volumen[0]:osm===790712093?alturaMuseo:osm===olimpica93?10.65:osm===1089191676?13.4:local?alturaLocal(osm):alturaPlaza(osm)||alturaCentro(osm)||alturaRosario(osm)||edificioCentro(osm)?.[0]||alturaBarrioAbajo(osm)||alturaOtro(osm)||alturaHotel(osm)||alturaOficina(osm)||ficha?.altura||(pisos?pisos*3.12:d.getUint8(k+9)/1.5)
   if(lejos&&h<12&&d.getUint16(k+4,true)<210)continue
   const x=i*256+d.getUint16(k,true)*.1,z=j*256+d.getUint16(k+2,true)*.1,
     w=d.getUint16(k+4,true)*.098,l=d.getUint16(k+6,true)*.098,a=d.getUint8(k+8)*Math.PI/256
@@ -173,7 +174,7 @@ export function lotes(m,lejos=false,silueta=false){
    b.osm=osm;b.ficha=volumen?{...ficha,color:volumen[1]}:osm===olimpica93?{...ficha,nombre:'Superalmacén Olímpica 93'}:ficha;b.pisos=volumen?Math.round(volumen[0]/3.12):osm===790712093?6:pisos
    // El antejardín de la 59B conserva su planta para consultar la foto.
    // Los únicos obstáculos son la verja y la casa contigua de rioPortadas.
-   if(osm===675003474){b.antejardin=true;b.pisos=0}
+   if(antejardin){b.antejardin=true;b.pisos=0}
    if(perfil)b.retranqueos=plantasAltas(perfil,pisos,h)
    oficina(b)
    if(!silueta){

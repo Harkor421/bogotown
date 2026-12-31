@@ -72,6 +72,17 @@ for(const [id,n,conteo] of [['villa-santoral',44,[0,2,26,16]],['villa-castelo',2
  }
  assert.deepEqual(niveles,conteo)
 }
+{
+ const jardin=casas.find(q=>q.id==='osm_-6005_696668456')
+ assert.deepEqual([jardin.modelo,jardin.tipo,jardin.pisos,jardin.alto,jardin.nombre],['riomar-patio-114','antejardín',0,0,'Antejardín de la 59'])
+ const q=red.norte.get(jardin.modelo)
+ assert.equal(q.solidos.length,9)
+ assert.ok(!red.solidosNorte(-1404.3,-1243.9,.23,0))
+ for(const s of q.solidos){
+  const x=(s[0]+s[4])/2,z=(s[1]+s[5])/2
+  assert.ok(red.solidosNorte(x,z,.12,0),'Límite del patio de la 59')
+ }
+}
 const patio59=casas.find(q=>q.id==='osm_-7006_675003474')
 assert.deepEqual([patio59.modelo,patio59.tipo,patio59.pisos,patio59.alto],['riomar-59b-156','antejardín',0,0])
 const frente59=casas.find(q=>q.id==='osm_-7006_674747724')

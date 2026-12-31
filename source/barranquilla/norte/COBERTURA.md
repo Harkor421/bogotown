@@ -5,12 +5,12 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
-| Riomar | 358 | 186 | 172 | 73 |
+| Riomar | 358 | 193 | 165 | 70 |
 | Altos De Riomar | 612 | 231 | 381 | 163 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1450 | 553 | 236 |
+| Total | 2003 | 1457 | 546 | 233 |
 
-146 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+145 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 57 | 151 | 170 | 7 | 14 | 63 | 0 | 367 |
-| Riomar | 22 | 13 | 88 | 1 | 0 | 2 | 5 | 55 |
+| Riomar | 22 | 13 | 90 | 1 | 0 | 2 | 5 | 60 |
 | Altos De Riomar | 25 | 31 | 69 | 9 | 0 | 39 | 0 | 58 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 110 | 377 | 338 | 17 | 14 | 104 | 5 | 485 |
+| Total | 110 | 377 | 340 | 17 | 14 | 104 | 5 | 490 |
 
-842 huellas tienen alguna referencia visual del sitio o del conjunto, con 771 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 608 huellas con modelo.
+844 huellas tienen alguna referencia visual del sitio o del conjunto, con 773 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 613 huellas con modelo.
 
 [Revisar 1893 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1409 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1416 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -244,6 +244,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-geraldine-1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-geraldine-2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-golan | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-gris-58-72 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-gris-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-grove-ii | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-grove-iii | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -303,10 +304,15 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-palmetto | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | riomar-panos-103 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-par-57 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-paso-59-85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-114 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-42 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-59b-86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-64b | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| riomar-patio-84-centro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-84-este | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-84-oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-90 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-bajo-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patios-178 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -319,6 +325,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-portal-santillana | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-portarossa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-puerta-sol | 0 | 3 | 8 | 0 | 0 | 0 | 0 | 0 |
+| riomar-quiebres-85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-recodo-173 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-regines | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-retiro-191 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
