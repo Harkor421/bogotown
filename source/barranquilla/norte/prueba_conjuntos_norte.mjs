@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-101-balcon':1,'villa-esquina-50-101':1,'villa-retiro-50-101':1,'villa-101b-dos':1,'villa-101-50-49':1,'villa-blanca-96a-84':1,'villa-curva-96a-96':1,'villa-curva-48-fondo':1,'villa-curva-98-46':2,'villa-curva-98-patio':1,'villa-curva-98-90':1,'villa-curva-98-chaflan':2,'villa-curva-98-par':2,'villa-curva-98-49c':1,
  'riomar-arbebla':3,'villa-palacio-versalles':1,'villa-retiro-99-47':1,'villa-dos-casas-99':2,'villa-cuerpos-47-99':3,'villa-doble-47-99':3,
  'villa-retorno-blanco':1,'villa-retorno-83':1,'villa-retorno-centro':1,'villa-retorno-29':1,'villa-retorno-98':1,'villa-retorno-98-sur':1,'villa-retorno-49c':1,'villa-retorno-110':1,'villa-retorno-49c-98':1,'villa-retorno-98-80':1,'villa-96a-lateral':1,'villa-96a-antes-retorno':1,'villa-96a-doble-placa':1,'villa-96a-51':1,'villa-96a-entre-35-51':1,'villa-96a-35':1,'villa-96a-25':1,'villa-96a-15':1,
  'riomar-berlin-64':1,'riomar-cittanova':1,'riomar-patio-64':1,'villa-reja-48-77':1,'villa-retranqueo-48-93':2,'villa-fondo-48-109':2,'villa-retiro-48-28':2,'villa-escalon-48-44':1,'villa-dos-alas-48-60':1,'villa-frentes-48-78':2,'villa-oficina-48-94':1,'villa-quiebre-48-110':1,
@@ -2296,4 +2297,59 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
   assert.equal(h?.object.parent.name,id)
  }
  console.log('Retorno de la 49D · dos fachadas',puntos.length,'controles',rms,'px RMS')
+}
+
+// Foto frontal del anuncio 3912441. La dirección corresponde al anuncio
+// de la vivienda y la numeración de la 101, no a la sede de la agencia.
+{
+ const q=red.norte.get('villa-101-balcon')
+ const t=q.perspectivas.find(p=>p.vista==='toldo')
+ const cam=new T.PerspectiveCamera(t.campo,2,.04,165)
+ const [x,h,z]=t.ojo
+ cam.position.set(x,h+cota(...t.origen),z)
+ cam.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+ cam.updateMatrixWorld(true)
+ const a=Math.atan2(13.7,6.7)
+ const mundo=(u,y,v)=>new T.Vector3(-3594.1+u*Math.cos(a)+v*Math.sin(a),
+  cota(...t.origen)+y,-1301.2-u*Math.sin(a)+v*Math.cos(a))
+ const puntos=[
+  [5.004,.508,4.884,101,194],[6.729,.508,4.884,173,194],
+  [5.004,3.543,4.884,101,68],[6.729,3.543,4.884,173,68],
+  [4.532,5.77,1.361,118,29],[6.762,5.77,1.361,183,29],
+  [4.532,3.42,1.361,118,91],[6.762,3.42,1.361,183,91],
+  [5.003,3.219,.184,134,95],[6.291,3.219,.184,164,95],
+  [6.742,3.194,.177,180,95],[9.621,3.194,.177,255,95],
+  [9.976,3.194,.177,267,95],[12.861,3.194,.177,335,95],
+  [10.02,5.661,1.296,262,17],[12.876,5.661,1.296,345,17],
+  [10.239,4.211,.562,270,65],[12.664,4.211,.562,330,65]]
+ let error=0
+ for(const [u,y,v,i,j] of puntos){
+  const p=mundo(u,y,v).project(cam)
+  error+=((1+p.x)*200-i)**2+((1-p.y)*100-j)**2
+ }
+ const rms=Math.sqrt(error/puntos.length)
+ assert.ok(rms<9,rms)
+ for(let i=0;i<=50;i++){
+  const p=mundo(.12+14.99*i/50,0,4.884)
+  assert.ok(red.solidosNorte(p.x,p.z,.11,0))
+ }
+ for(const detalle of [false,true]){
+  const g=new T.Group()
+  for(const id of ['villa-101-balcon','villa-esquina-50-101','villa-101-50-49','villa-101-50-16']){
+   for(const i of [-15,-14])for(const j of [-6,-5]){
+    const d=tallerUrbano(i,j,detalle)
+    red.norte.get(id).dibujar(d)
+    const b=d.terminar()
+    b.name=id;g.add(b)
+   }
+  }
+  g.updateMatrixWorld(true)
+  for(const [u,v] of [[202,137],[115,134],[183,35],[301,51],[299,28]]){
+   const r=new T.Raycaster()
+   r.setFromCamera(new T.Vector2(u/200-1,1-v/100),cam)
+   const hit=r.intersectObject(g,true)[0]
+   assert.equal(hit?.object.parent.name,q.id)
+  }
+ }
+ console.log('Calle 101 · fachada, postes y toldo',puntos.length,'marcas',rms,'px RMS')
 }
