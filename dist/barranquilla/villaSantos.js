@@ -579,6 +579,23 @@ function peatona(d,t,x,z,y,camisa,piel,pelo,bolso){
  tubo(x-.184,y+1.395,z+.054,x+.288,y+.859,z+.148,.021,bolso)
  caja(x+.268,y+.852,z+.164,.24,.293,.14,bolso)
 }
+function marcaPlaza(g){
+ g.fillStyle='#f4efe4';g.fillRect(0,0,1024,128)
+ g.strokeStyle='#56555b';g.lineWidth=7
+ for(const y of [42,91]){
+  g.beginPath();g.moveTo(32,y)
+  g.bezierCurveTo(127,y-61,183,y+62,279,y)
+  g.bezierCurveTo(375,y-61,430,y+62,501,y);g.stroke()
+ }
+ g.fillStyle='#41424b';g.textAlign='end';g.textBaseline='middle'
+ g.font='bold 78px Georgia';g.fillText('AQUALINA',992,39,471)
+ g.font='bold 55px Georgia';g.fillText('PLAZA',992,98,276)
+}
+function continental(g){
+ g.fillStyle='#213963';g.fillRect(0,0,1024,128)
+ g.fillStyle='#f3f4ec';g.textAlign='center';g.textBaseline='middle'
+ g.font='bold 68px Arial';g.fillText('CONTINENTAL',520,69,915)
+}
 function aqualina(d){
  const t=taller(d,salon,9.1,.1)
  const {eje,muro,caja,ventana,puerta,letra,poste,techo,maceta}=t
@@ -593,68 +610,118 @@ function aqualina(d){
  }
  muro(-12.74,1.64,3.36,4.18,-6.41,-5.83,blanco)
  muro(-12.74,1.64,7.29,8.31,-6.43,-5.91,blanco)
- muro(3.61,18.12,-2.29,8.51,-21.88,-2.73,yeso)
+ muro(3.61,15.87,-2.29,8.51,-21.88,-2.73,yeso)
  muro(.038,4.02,-2.29,8.51,-4.83,-2.71,yeso)
  muro(.04,18.12,-1,.22,-3.42,-.09,piedra)
- muro(-.12,18.22,3.61,4.11,-3.44,.11,blanco)
+ muro(-.12,11.85,3.61,4.11,-3.44,.11,blanco)
+ muro(11.83,18.22,3.61,4.11,-3.44,-2.18,blanco)
+ muro(11.82,18.22,3.61,4.11,-.23,.11,blanco)
+ muro(16.64,18.22,3.61,4.11,-2.22,-.207,blanco)
  muro(-.12,18.22,7.46,8.97,-3.78,.092,crema)
  techo(-.12,18.24,8.96,9.11,-5.16,.13)
  techo(3.56,18.18,8.51,8.71,-21.96,-5)
  // Galería abierta, pilares blancos, antepechos de vidrio y pasamanos.
- for(const u of [.24,6.18,12.08,17.9])caja(u,3.92,-.41,.46,7.87,.77,blanco)
+ for(const u of [.24,6.18,12.08])caja(u,3.92,-.41,.46,7.87,.77,blanco)
  for(let j=0;j<3;j++){
   const l=.43+j*5.89
-  ventana(l,l+5.81,.26,3.29,-2.62,4,oleo)
-  puerta(l+2.92,-2.48,.22,2.15)
-  ventana(l,l+5.81,4.12,7.14,-2.62,4,cristales[(j+2)%6])
-  caja(l+2.89,3.32,-2.18,5.69,.46,1.15,[verde,0x277576,coral][j])
-  caja(l+2.89,7.09,-2.13,5.74,.49,1.23,0x2e4876)
+  const w=j===2?3.72:5.81
+  ventana(l,l+w,.26,3.29,-2.62,4,oleo)
+  if(j<2)puerta(l+w/2,-2.48,.22,2.15)
+  ventana(l,l+w,4.12,7.14,-2.62,4,cristales[(j+2)%6])
+  caja(l+w/2,3.32,-2.18,w,.46,1.15,[verde,0x277576,coral][j])
+  caja(l+w/2,7.09,-2.13,w,.49,1.23,0x213963)
   for(let k=0;k<4;k++)caja(l+(k+.5)*1.43,4.54,-.147,1.386,.82,.069,0x879e9f)
   caja(l+2.87,5,-.143,5.74,.071,.094,gris)
  }
- letra(5.12,8.22,.141,'AQUALINA PLAZA',6.61)
+ function placa(u,y,v,w,h,n,fn,origen=0){
+  d.panel(u,y-t.nivel(origen,0),v,0,w,h,n,fn)
+ }
+ placa(14.32,8.216,.123,6.805,1.167,'olas-plaza',marcaPlaza)
+ placa(13.84,7.093,-1.493,3.933,.417,'continental-plaza',continental)
  if(d.detalle){
   // Bajada lateral y jardinera del acceso.
   for(let j=0;j<6;j++)caja(-1.65,.13*j-.32,-1.16-j*.4,3.25,.86,.44,piedra)
   for(let j=0;j<=3;j++)poste(-3.21,-1.02-j*.77,.16*j,1.08,.036,plata)
   t.tubo(-3.21,1.1,-1.02,-3.21,1.58,-3.33,.043,plata)
   maceta(1.27,-.77,.24,.42,gris,coral)
-  maceta(16.73,-.93,.24,.42,gris,coral)
-  // El frente de la galería queda a 4 m de la vía interna.
-  moto(d,t,2.49,1.03,t.nivel(2.49,1.03),0x84322c)
-  moto(d,t,5.44,.99,t.nivel(5.44,.99),humo)
-  moto(d,t,9.47,1.13,t.nivel(9.47,1.13),coral)
+  maceta(10.73,-.93,.24,.42,gris,coral)
   peatona(d,t,12.94,.49,t.nivel(12.94,.49),0xe4a943,0xb36d48,negro,cafe)
   peatona(d,t,14.11,.65,t.nivel(14.11,.65),0x467e94,0x97583a,0x543828,arena)
  }
  eje(18.12,0,PI/2)
- muro(.41,21.82,-1.08,8.44,-.92,.045,yeso)
- for(let i=0;i<4;i++){
-  const l=1.09+i*5
-  ventana(l,l+4.43,.22,3.41,.103,3,oleo)
-  ventana(l,l+4.43,4.12,7.24,.103,3,azul)
+ // El vuelo continúa por la 106. Se ve el vidrio retrocedido detrás
+ // del antepecho y la banda azul da la vuelta a la esquina.
+ muro(2.73,21.9,-1.08,8.44,-2.57,-2.182,yeso)
+ muro(18.686,21.89,-1.09,8.73,-2.341,.083,blanco)
+ for(let i=0;i<3;i++){
+  const l=2.668+i*5.329
+  ventana(l,l+5.275,.22,3.41,-2.122,4,oleo)
+  ventana(l,l+5.275,4.12,7.24,-2.122,4,azul)
+  puerta(l+3.59,-1.939,.22,2.52)
+  caja(l+2.627,3.32,-1.982,5.292,.47,.593,i===2?coral:0x2c664a)
+  caja(l+2.627,7.09,-1.952,5.312,.49,.884,0x213963)
+  if(i!==2)placa(l+2.665,7.094,-1.473,4.126,.409,'continental-plaza',continental,18.12)
+  for(let k=0;k<4;k++)caja(i*6.13+(k+.5)*1.527,4.54,-.059,1.482,.841,.068,0x879e9f)
  }
- muro(.32,21.95,3.51,4.03,-.78,.32,blanco)
- muro(.26,21.95,7.42,8.87,-.78,.23,crema)
- letra(7.1,8.04,.27,'AQUALINA PLAZA',6.71)
+ for(const x of [3.64,9.087,14.407])caja(x,1.796,-1.711,.53,3.66,.712,blanco)
+ caja(9.167,5.013,-.064,18.303,.067,.108,plata)
+ muro(2.18,21.95,3.61,4.11,-2.871,.117,blanco)
+ muro(.12,2.19,3.61,4.11,-1.479,.117,blanco)
+ muro(.088,21.95,7.457,8.97,-3.353,.095,crema)
+ placa(3.581,8.212,.125,6.724,1.167,'olas-plaza',marcaPlaza,18.12)
+ if(d.detalle){
+  // Tramo de escalera que se ve detrás de la placa. Salva la altura de
+  // la primera losa, con la parte superior y la barandilla aproximadas.
+  for(let i=0;i<20;i++)caja(1.17,.26+i*.196,-.697-i*.282,1.786,.246,.297,piedra)
+  for(const x of [.272,2.066]){
+   t.tubo(x,1.278,-.675,x,5.02,-6.027,.042,plata)
+   for(let j=0;j<5;j++)poste(x,-.692-1.395*j,.276+.956*j,1.084,.041,plata)
+  }
+  for(const [u,v,color] of [[2.362,1.031,0x84322c],[5.352,.994,humo],[8.381,1.136,coral]])
+   moto(d,t,u,v,t.nivel(18.12+v,-u),color)
+  letra(2.09,3.872,.154,'50-102',1.533)
+  letra(5.893,3.327,-1.652,'Heel',2.048)
+  letra(11.969,3.33,-1.648,'Cruz Verde',2.789)
+ }
  eje(-12.63,-20.31,-PI/2)
  for(const y of [.18,4.27])ventana(.36,13.46,y,y+2.74,.01,8,humo)
- // El Ara contiguo se reconoce por el uso cartográfico y el color de la
- // cadena. La fachada de este local es una interpretación, ver VILLA.md.
- const a=taller(d,tienda,9,.1)
- a.muro(.48,20.97,-1.57,5.68,-29.76,-.19,yeso)
- a.techo(.38,21.11,5.59,5.93,-29.91,-.06)
+ // El hastial a la calle 106 aparece sobre el cerramiento en dos tomas.
+ // El escaparate hacia la 50 sigue siendo una interpretación de la planta.
+ const a=taller(d,tienda,9,.1),y=-a.nivel(0,0)
+ a.muro(.48,20.97,-1.57,4.69,-29.76,-.19,yeso)
  a.ventana(.79,20.66,.19,3.76,-.15,11,humo,marco)
  a.puerta(12.62,-.013,.18,3.22)
- a.muro(.47,21.13,3.54,4.98,-.36,.24,0xe86427)
+ a.muro(.47,21.13,3.54,4.72,-.36,.24,0xe86427)
  a.muro(.48,21.12,3.47,3.72,-.26,.32,0xf7ae21)
- a.letra(5.21,4.31,.27,'ara',2.51)
+ a.letra(5.21,4.23,.27,'ara',2.51)
+ d.tejado(10.692,4.637+y,-14.95,21.14,2.031,30.16,0x777d88,true)
+ d.tejado(.221,4.616+y,-14.95,.369,1.876,29.714,0xbc6146,true)
+ for(const s of [-1,1]){
+  const v=-14.95+s*14.93
+  a.tubo(-.01,6.646,-14.95,-.01,4.621,v,.246,0xafb0b7)
+  a.tubo(.237,6.71,-14.95,.237,4.66,v,.094,0xcbd3d8)
+  a.caja(10.762,4.681,v,21.177,.252,.23,plata)
+ }
  a.eje(.48,-29.74,-PI/2)
- a.muro(0,29.62,3.54,4.98,-.09,.132,0xe86427)
- a.muro(0,29.62,3.47,3.72,-.08,.192,0xf7ae21)
- a.letra(22.36,4.31,.19,'ara',2.53)
- a.ventana(17.5,29.21,.32,3.39,.01,6,azul)
+ const ladrillo=0xb95f42
+ a.muro(.035,29.61,-.84,4.651,.003,.459,ladrillo)
+ // Rejillas altas a ambos lados de un paño central color terracota.
+ for(const s of [-1,1])for(let i=0;i<6;i++){
+  const x=14.794+s*(3.604+i*1.828),alto=2.21-i*.226
+  a.caja(x,3.654+alto/2,.527,1.742,alto,.139,0x47505a)
+  if(d.detalle)for(let k=0;k<8;k++)
+   a.caja(x,3.663+(k+.5)*alto/8,.611,1.746,.045,.077,0x83868b)
+ }
+ for(let i=0;i<6;i++){
+  const x=2.618+i*4.885
+  a.caja(x,1.172,.544,4.533,2.813,.188,0x5c5152)
+  for(let k=0;k<5;k++)a.caja(x,.21+k*.567,.685,4.566,.118,.162,yeso)
+  for(let k=-4;k<=4;k++)a.caja(x+.502*k,1.26,.708,.123,2.617,.152,yeso)
+ }
+ for(let i=0;i<7;i++)a.caja(.153+i*4.886,1.03,.536,.434,3.764,.667,blanco)
+ a.caja(14.795,2.882,.63,29.73,.296,.467,ladrillo)
 }
+function desdeAcera([x,z],h){return {origen:[x,z],ojo:[x,h,z]}}
 export const villaSantos=[
  vista('gran-boulevard','Gran Boulevard','Calle 106 con carrera 51B',...punto(calle,52.3,31.66),punto(calle,73,1),-.18,gran,[],contornoGran),
  vista('ghl-barranquilla','GHL Hotel Barranquilla','Calle 106 #50-11',...punto(calle,-43.7,32.84),punto(calle,-19,8),-.459,hotel106,[[-4017.7,-1493.7]]),
@@ -662,5 +729,13 @@ export const villaSantos=[
   radio:220,perspectivas:[camaraSky('terraza','Piscina de Sky Collection',48.62,-70.843,45.357,45.006,-84.49,.14,68),
    camaraSky('azotea','Desde la carrera 50',-8.61,-118.38,69.417,37.34,-75.766,.457,49),
    camaraSky('piscina','Piscina y pérgola',74.72,-49.34,63.01,44.51,-80.99,.399,32)]},
- vista('aqualina-plaza','Aqualina Plaza','Carrera 51B con calle 106',...punto(salon,-5.66,9.73),punto(salon,9.73,0),-.175,aqualina,[[-3925.4,-1550.3],[-3914.2,-1540.9],[-3935.9,-1525.4]])
+ {...vista('aqualina-plaza','Aqualina Plaza','Carrera 51B con calle 106',...punto(salon,-5.66,9.73),punto(salon,9.73,0),-.175,aqualina,[[-3925.4,-1550.3],[-3914.2,-1540.9],[-3935.9,-1525.4]]),
+  radio:143,perspectivas:[
+   {vista:'cruce',nombre:'La 106 y Torres de Galicia',origen:punto(salon,9.1,.1),
+    ojo:[-3931.224,5.104,-1596.352],rumbo:2.884805,inclinacion:-.114,campo:47.9083,encuadre:.567},
+   {vista:'galeria',nombre:'Los locales de la 106',...desdeAcera(punto(salon,24.825,-1.59),1.68),
+    rumbo:2.68,inclinacion:-.275,campo:83,encuadre:.563},
+   {vista:'hastial',nombre:'El hastial de la 106',...desdeAcera(punto(tienda,-18.44,-21.77),1.75),
+    rumbo:PI/2-tienda.a+atan2(6.82,18.44),inclinacion:-.114,campo:43,encuadre:.486}
+  ]}
 ]

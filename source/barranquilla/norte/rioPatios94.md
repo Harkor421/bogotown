@@ -1,6 +1,6 @@
 # Altos de Riomar en torno a las calles 90 a 96 y las carreras 51B a 64C
 
-Se ajustan 83 volúmenes al contorno de la cartografía del juego. Todas las piezas de esta lista siguen pendientes de una foto que permita reconocer sus fachadas. Las ventanas, las protecciones solares, el color y los materiales son aproximados. Se omiten puertas y letreros. Las cámaras se calcularon desde el trazado vial. En siete casos se adelantaron hacia la planta para sortear una obstrucción o ajustar la altura sobre el relieve. Las vistas son de inspección y no indican un acceso público. El enlace a un panorama sirve para buscar y no se cuenta como una foto.
+Se ajustan 83 volúmenes al contorno de la cartografía del juego. Queda pendiente una foto propia del frente de estas piezas. En la esquina de la calle 90 se reconoció un testero en la foto del edificio contiguo. Las ventanas, las protecciones solares, el color y los materiales son aproximados. Se omiten puertas y letreros. Las cámaras se calcularon desde el trazado vial. En siete casos se adelantaron hacia la planta para sortear una obstrucción o ajustar la altura sobre el relieve. Las vistas son de inspección y no indican un acceso público. El enlace a un panorama sirve para buscar y no se cuenta como una foto.
 
 ## Cómo se separaron las casas
 
@@ -10,7 +10,7 @@ Las referencias de placa son indicios distritales por confirmar. El desplazamien
 
 | Planta | Visita y referencia | Ancho visible | Desplazamiento | Pisos | Altura |
 | --- | --- | ---: | --- | ---: | ---: |
-| [675016339](https://www.openstreetmap.org/way/675016339) | [Calle 90](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cl90-lote-675016339&vista=planta) | 13,52 | — | — | 6,00 |
+| [675016339](https://www.openstreetmap.org/way/675016339) | [Calle 90](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cl90-lote-675016339&vista=planta) | 13,52 | — | 4 estimados | 12,48 |
 | [675467266](https://www.openstreetmap.org/way/675467266) | [Calle 90](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cl90-lote-675467266&vista=planta) | 12,30 | — | — | 3,33 |
 | [674742667](https://www.openstreetmap.org/way/674742667) | [Calle 90B · 53-215](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cl90b-53-215&vista=planta) | 11,10 | -3,44 / 8,24 | 2 | 6,24 |
 | [Catastro 31629](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310) | [Calle 90B](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cl90b-lote-31629&vista=planta) | 4,72 | — | 1 | 3,12 |
@@ -93,6 +93,16 @@ Las referencias de placa son indicios distritales por confirmar. El desplazamien
 | [674264162](https://www.openstreetmap.org/way/674264162) | [Carrera 64B](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-kr64b-lote-674264162&vista=planta) | 4,98 | — | 2 | 6,24 |
 | [Catastro 33947](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310) | [Carrera 64C](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-kr64c-lote-33947&vista=planta) | 5,69 | — | 1 | 3,12 |
 | [Catastro 41352](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/310) | [Carrera 58](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-kr58-lote-41352&vista=planta) | 8,21 | — | 2 | 6,24 |
+
+## Lateral de 675016339 junto a Alhambra
+
+La [fotografía del garaje de Alhambra en agosto de 2020](https://www.saesas.gov.co/index.php/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a14565-905b-7049-ae10-b86522879544/2-WhatsApp-Image-2020-08-26-at-5-09-27-PM-4.jpeg?size=original) permite contrastar el testero del edificio contiguo. Se ven paños de color arena, dos huecos pareados, una franja verde bajo las aberturas, una bajante y vegetación en el vano superior. El portón, la palma y la enredadera a la izquierda corresponden al inmueble de la carrera 58 #90-48. Se modelaron en [Alhambra](rioBalcones.md). Aquí solo se ha detallado el paño que asoma a la derecha.
+
+En coordenadas de Alhambra, con Z positivo hacia la carrera 58, el testero de 13,52 m cubre aproximadamente de (10,25, 3,74) a (11,26, 17,23). La [vista del garaje](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-alhambra&vista=garaje) se sitúa en (7,71, 2,56, 20,72). Las visuales que pasan a la derecha de la plataforma del descanso llegan a esa pared a distancias de 10 a 15 m sin atravesar otra planta. La [vista lateral](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-cl90-lote-675016339&vista=lateral) gira desde ese mismo lugar.
+
+El mapa no declara pisos. El modelo inicial a 6 m terminaba antes de los vanos altos. Con el encuadre del portón se observan tres secciones en vertical por encima del muro y aberturas que proyectan alturas de unos 5 a 11,5 m. Se representan cuatro plantas a 12,48 m **como estimación**. La foto corta el edificio por arriba, oculta el pie y no muestra la entrada de la calle 90. No permite determinar el total de niveles, la cubierta, el nombre o el uso de la finca. La torre de balcones blancos detrás de este paño no forma parte de la misma huella.
+
+La [prueba conjunta](prueba_alhambra.mjs) comprueba ocho rayos a través del encuadre vertical de 750 por 1000, sus colores de pared y vano y el giro a la vista lateral en dos calidades. El control auxiliar de vértices no detectó cruces con plantas vecinas. El margen al borde de la calzada de la 90 fue superior a 3,55 m.
 
 ## Comprobaciones adicionales
 

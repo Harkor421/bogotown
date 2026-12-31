@@ -11,7 +11,7 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Palmas Del Rio | 36 | 36 | 0 | 0 |
 | Total | 2039 | 2039 | 0 | 0 |
 
-El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 119 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
+El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 123 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
 
 0 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -21,16 +21,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 138 | 219 | 7 | 12 | 33 | 0 | 363 |
+| Villa Santos | 61 | 135 | 218 | 7 | 12 | 33 | 0 | 363 |
 | Riomar | 22 | 20 | 100 | 1 | 1 | 14 | 5 | 195 |
-| Altos De Riomar | 33 | 31 | 84 | 12 | 0 | 38 | 0 | 414 |
+| Altos De Riomar | 33 | 31 | 85 | 12 | 0 | 38 | 0 | 413 |
 | Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 10 | 16 | 0 | 0 | 0 | 2 | 6 |
-| Total | 121 | 375 | 435 | 20 | 13 | 85 | 7 | 983 |
+| Total | 125 | 372 | 435 | 20 | 13 | 85 | 7 | 982 |
 
-951 huellas tienen alguna referencia visual del sitio o del conjunto, con 943 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1088 huellas con modelo.
+952 huellas tienen alguna referencia visual del sitio o del conjunto, con 935 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1087 huellas con modelo.
 
-[Revisar 1918 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1914 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 1994 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -40,7 +40,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 
 | Código | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| aqualina-plaza | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| aqualina-plaza | 1 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda-anexo | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda-casas | 0 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -362,7 +362,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-cl90-58-28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-cl90-58-46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-cl90-lote-674744516 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-cl90-lote-675016339 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-cl90-lote-675016339 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-cl90-lote-675027248 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-cl90-lote-675027249 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-cl90-lote-675181312 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -1321,7 +1321,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-frentes-48-78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | villa-fundanat | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-gala | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-galicia | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| villa-galicia | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-gaviotas-49c | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-genesis | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-gran-logia | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |

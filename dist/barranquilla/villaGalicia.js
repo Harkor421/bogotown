@@ -1,17 +1,19 @@
 // Torres de Galicia, calle 105. Ver norte/villaGalicia.md.
 // Eje X de fachada hacia la carrera 50. Cada bloque toma su propia cota.
 const A=-2.01,cs=Math.cos(A),sn=Math.sin(A)
-const arena=0xead4ab,cal=0xf0eadc,gris=0xaeb9c2,teja=0xbb6046
+const arena=0xf0d9ad,cal=0xf0eadc,gris=0xb1b8be,teja=0xa8523c
 const perfil=0xece9df,sombra=0x302d2a,tierra=0x584039,piedra=0xd0c5b2
-const vidrio=0x30444f,hoja=0x456237,ocre=0xd6b987
+const vidrio=0x30444f,hoja=0x456237
 const tramos=[
  // Planta, eje de la hendidura, ancho, medianera posterior, frente, fondo del hueco.
- [[-3889.1,-1479.2],-1.18,19.55,-4.78,4.46,-.61,gris],
+ [[-3889.1,-1479.2],-1.18,19.55,-4.78,4.46,-.61,0x9e4b36],
  [[-3908.2,-1449.4],-1.21,22.46,-6.02,5.84,-2.37,teja],
- [[-3872.3,-1514.9],.09,21.98,-6.37,5.39,3.72,gris]
+ [[-3872.3,-1514.9],.09,21.98,-6.37,5.39,3.72,0xb2553b]
 ]
 const punto=([x,z],u,v)=>[x+u*cs+v*sn,z-u*sn+v*cs]
-const alto=25.86,base=3.68,paso=3.12
+// Once franjas altas sobre el portal en el alzado de la 51B.
+// Los pies de las otras dos torres quedan detrás de la galería comercial.
+const bandas=11,base=3.68,paso=3.12,alto=38.34
 
 function placa(g){
  g.fillStyle='#e9e1d1';g.fillRect(0,0,1024,128)
@@ -20,46 +22,61 @@ function placa(g){
  g.fillStyle='#847a6a';g.fillText('TORRES DE GALICIA',511,64,990)
 }
 
-// Una logia retraída por ala. Repetimos la losa, el parapeto, la corredera
-// y las ventanas. La profundidad del centro cambia varios metros entre plantas.
-function nivel(c,cerca,t,j){
- const [,e,w,atras,z,f,color]=t,b=w/2,brisa=j===1
+// El testero del lado de la 51B alterna una pareja de ventanas con
+// una suelta. Se reutilizan los dos tipos de piso por separado.
+function nivel(c,cerca,t,j,par){
+ const [,e,w,atras,z,f,color]=t,b=w/2
  c(0,.103,(atras+f)/2,w+.13,.212,f-atras+.14,cal)
- // Paño central de ventanas oscuras con antepecho curvado visto sobre la entrada.
+ // Franja curva entre las dos alas. En el bloque ancho da al frente,
+ // en los otros dos se ve desde la calle al mirar dentro del retranqueo.
  c(e,1.759,f+.051,4.37,2.41,.13,0x28343c)
  for(let k=-2;k<=2;k++){
   const v=f+.29-k*k*.064
-  c(e+k*.884,1.026,v,.902,1.949,.287,brisa?gris:arena)
-  c(e+k*.884,3.005,v,.905,.253,.303,brisa?gris:cal)
+  c(e+k*.884,1.014,v,.902,1.948,.287,j===2?gris:cal)
+  c(e+k*.884,3.005,v,.905,.253,.303,cal)
   if(cerca)c(e+k*.875,2.455,f+.138,.035,.912,.042,sombra)
  }
  for(const s of [-1,1]){
-  const coste=e+s*2.302,largo=b-s*coste,u=coste+s*largo/2
-  c(u,1.527,(f+z)/2-1.176,largo,3.125,z-f-.444,cal)
-  c(u,.117,z-.63,largo+.075,.24,1.862,perfil)
-  c(coste+s*.512,1.57,(z+f+.16)*.5,1.056,3.144,z-f+.505,color)
-  c(s*(b-.328),1.577,z-.633,.652,3.135,1.645,color)
-  c(u,2.965,z-.68,largo,.239,1.618,cal)
-  const centro=coste+s*(largo+.384)*.5,an=largo-1.694
-  c(centro,1.537,z-1.356,an,2.496,.107,vidrio)
-  c(centro,.401,z+.18,an+.054,.567,.217,perfil)
-  c(centro,1.239,z+.191,an+.03,.087,.135,perfil)
-  for(const n of [-1,0,1]){
-   c(centro+n*an*.253,1.519,z-1.271,.059,2.481,.062,perfil)
-   c(centro+n*an*.353,.935,z+.195,.051,.583,.082,perfil)
+  const borde=e+s*2.302,largo=b-s*borde,u=borde+s*largo/2
+  const centro=borde+s*(largo-.877)*.5,an=Math.min(2.894,largo-2.37)
+  const anchoClaro=j===2?1.727:1.349
+  // Pilastras continuas de ladrillo, franja clara a cada lado y
+  // balcón de poco vuelo con montantes oscuros y borde blanco.
+  c(u,1.54,(z+f)/2-.776,largo,3.152,z-f+.079,color)
+  c(borde+s*.636,1.56,(f+z)*.5,1.274,paso,z-f+.26,color)
+  c(s*(b-anchoClaro/2),1.56,z-.85,anchoClaro,paso,1.747,arena)
+  for(const lado of [-1,1]){
+   const inicio=lado<0?borde:centro+s*an*.5,fin=lado>0?s*(b-anchoClaro):centro-s*an*.5
+   c((inicio+fin)/2,1.56,z-.339,Math.abs(fin-inicio),paso,.847,color)
+  }
+  c(centro,.266,z-.338,an+.026,.534,.844,color)
+  c(centro,2.848,z-.337,an+.028,.544,.842,color)
+  c(centro,1.543,z-.482,an+.025,2.16,.108,vidrio)
+  c(centro,.543,z-.048,an+.263,.178,.978,perfil)
+  c(centro,1.243,z+.234,an+.05,.081,.082,sombra)
+  for(const k of [-1,0,1]){
+   c(centro+k*.329*an,1.559,z-.402,.061,2.031,.095,perfil)
+   c(centro+k*.499*an,.914,z+.231,.054,.671,.061,sombra)
   }
   if(cerca){
-   c(centro,.912,z+.182,an,.461,.048,j===1?0x738594:0x566a70)
-   c(centro,1.179,z+.224,an,.05,.091,0xbfbfb6)
-   c(centro+s*an*.286,1.537,z-1.23,an*.199,2.275,.044,0x938d7f)
-   c(centro+s*an*.356,1.539,z-1.197,.084,2.27,.039,0xcdc2b2)
-   c(centro,.233,z+.302,an,.039,.05,0xb7a792)
+   c(centro+s*an*.242,1.537,z-.344,an*.336,1.93,.041,par?0x968577:0x6d7476)
+   c(centro+s*an*.394,1.539,z-.314,.079,1.951,.041,0xcdc2b2)
+   c(centro,.97,z+.234,an,.043,.065,sombra)
+   for(const k of [-1,1])c(centro+k*.25*an,.91,z+.232,.037,.65,.042,sombra)
   }
-  // Costados y posterior de lectura secundaria.
-  for(const v of [atras+1.844,z-3.319]){
-   c(s*(b+.032),1.729,v,.081,1.448,1.69,vidrio)
-   c(s*(b+.111),1.007,v,.201,.09,1.87,cal)
-   if(cerca)c(s*(b+.096),1.701,v,.074,1.427,.055,perfil)
+  // Las vistas desde La Ría muestran el retorno de la cara amarilla
+  // hacia la 50 y una banda clara saliente con pequeños vanos.
+  c(s*(b+.046),1.56,(atras+z)*.5,.172,paso,z-atras,arena)
+  c(s*(b+.174),1.56,z-1.171,.43,paso,2.42,j===1?cal:0xdecbb1)
+  const vanos=[[z-1.152,1.157,.422],[atras+1.716,1.223,.168]]
+  if(par)vanos.push([atras+3.316,1.222,.168],[z-4.671,.58,.168])
+  else vanos.push([z-4.651,.541,.168])
+  for(const [v,l,x] of vanos){
+   c(s*(b+x),1.744,v,.096,l<.66?.662:1.206,l,vidrio)
+   if(cerca){
+    c(s*(b+x+.069),l<.66?1.387:1.113,v,.172,.096,l+.164,cal)
+    if(l>.66)c(s*(b+x+.058),1.753,v,.05,1.194,.051,perfil)
+   }
   }
   for(const k of [.214,.642]){
    c(s*b*k,1.623,atras-.059,2.542,1.687,.096,0x34454c)
@@ -74,14 +91,14 @@ function torre(d,t,j){
  d.orientar(...origen,A)
  const b=(u,y,v,a,h,l,c)=>d.caja(u,y,v,a,h,l,0,c)
  b(0,alto*.5-1,(atras+f)/2-.07,w,alto+2,f-atras-.14,cal)
- for(let i=0;i<7;i++){
+ for(let i=0;i<bandas;i++){
   const y=base+i*paso
-  d.planta('villa-galicia-'+j,0,y,0,0,1,emitir=>nivel(emitir,d.detalle,t,j))
+  d.planta('villa-galicia-'+j+'-'+(i%2),0,y,0,0,1,emitir=>nivel(emitir,d.detalle,t,j,i%2===0))
   if(!d.detalle)continue
   if((i+2*j)%3===0){
-   const x=e+((i+j)%2===0?-4.793:5.16)
-   b(x,y+.715,z-.325,.889,.382,.399,0x934f3c)
-   for(let k=-1;k<=1;k++)d.mata(x+k*.272,y+.846,z-.325,.736-k*.103,i+2*k,hoja)
+   const s=(i+j)%2===0?-1:1,x=e+s*(2.302+(w/2-s*e-3.179)*.5)
+   b(x,y+.817,z+.064,.889,.382,.399,0x934f3c)
+   for(let k=-1;k<=1;k++)d.mata(x+k*.272,y+.99,z+.064,.736-k*.103,i+2*k,hoja)
   }
  }
  for(const s of [-1,1]){
@@ -90,12 +107,14 @@ function torre(d,t,j){
   b(u,1.771,z-.32,l-.775,2.817,.128,vidrio)
   for(let n=-2;n<=2;n++)b(u+n*(l-.788)/4,1.749,z-.23,.083,2.911,.112,perfil)
   if(d.detalle)d.verja(u,1.674,z-.094,l-.704,2.793,.08,0,perfil)
-  b(u,25.676,(z+f)*.5,l+.135,.366,z-f+.692,cal)
-  b(u,25.922,z+.176,l,.321,.16,color)
+  b(u,alto-.184,(z+f)*.5,l+.135,.366,z-f+.692,cal)
+  b(u,alto+.062,z+.176,l,.321,.16,color)
  }
- b(0,25.917,atras+.061,w,.312,.149,piedra)
- b(e,26.421,atras+1.701,4.538,1.637,2.808,arena)
- b(e,27.267,atras+1.703,4.697,.143,2.994,cal)
+ b(0,alto+.057,atras+.061,w,.312,.149,piedra)
+ const nucleo=j===1?e+3.15:e,h=j===0?1.82:2.791
+ b(nucleo,alto+h/2-.075,atras+2.169,4.648,h+.15,3.671,j===1?cal:arena)
+ b(nucleo,alto+h+.056,atras+2.169,4.846,.123,3.846,cal)
+ if(j===1)b(nucleo,alto+1.095,atras+4.031,.723,.643,.084,vidrio)
  // Vestíbulo alineado con el quiebre frontal. Franjas de sombra bajo el voladizo.
  b(e,1.485,f+.012,4.442,3.881,.28,sombra)
  d.bajoMarquesina(e,1.67,z-.472,4.537,3.896,.138,vidrio)
@@ -147,12 +166,12 @@ function vista(j,n){
  return {id:ids[j],n,x,z,a:Math.atan2(u-x,z-v),elevacion:j===1?-.389:-.317,
   dir:'Calle 105 #50-58 · Villa Santos',radio:131,
   fuente:'https://www.waze.com/es-419/live-map/directions/torres-de-galicia-calle-105-50-58-barranquilla?to=place.w.186908782.1868825677.15608603',
-  alcance:'Acceso, celosía y balcones según la galería del conjunto. Distribución y acabado por bloque estimados.'}
+  alcance:'Frente desde la 106 y costados desde La Ría. Altura estimada por franjas y perspectiva. Distribución interior y pies de dos torres ocultos.'}
 }
 export const villaGalicia=[{
  // Dos plantas en U tienen el centro fuera del polígono. Anclar en el cuerpo posterior.
  ...vista(0,'Torres de Galicia'),ocultar:tramos.map(t=>punto(t[0],0,t[3]+1.538)),
- pisosJuego:8,alturaJuego:alto,
+ pisosJuego:bandas+1,alturaJuego:alto,
  vistasPorHuella:{678023889:ids[1],751951944:ids[2]},
  dibujar(d){tramos.forEach((t,i)=>torre(d,t,i));d.orientar()}
 },vista(1,'Torres de Galicia · hacia la 50'),vista(2,'Torres de Galicia · hacia la 51B')]

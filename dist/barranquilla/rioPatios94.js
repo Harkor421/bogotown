@@ -5,7 +5,7 @@ import {piezaVial} from './rioPlantaVial.js'
 // Origen, clave de visita, vía, referencia, centro, alto, pisos, tono,
 // puntos relativos, cara visible, medianeras, observador, objetivo, vuelo y barrio opcional.
 const piezas=[
- ["o675016339","riomar-cl90-lote-675016339","Calle 90","",-1997.1,-1504.2,6,0,14334890,[[7.5,14.4],[15.9,3.8],[-7.5,-14.5],[-15.9,-3.9]],0,[],[-1976.138,-1488.574],[-1985.4,-1495.1],[-1983.717,44.863,-1494.771]],
+ ["o675016339","riomar-cl90-lote-675016339","Calle 90","",-1997.1,-1504.2,12.48,4,0xd3b595,[[7.5,14.4],[15.9,3.8],[-7.5,-14.5],[-15.9,-3.9]],0,[2],[-1976.138,-1488.574],[-1985.4,-1495.1],[-1983.717,44.863,-1494.771]],
  ["o675467266","riomar-cl90-lote-675467266","Calle 90","",-2177,-1281.9,3.33,0,15855334,[[-0.2,-6.1],[-0.2,-4.3],[-3.2,-4.4],[-3.2,0.3],[-4.5,0.3],[-4.5,3.8],[-3.1,3.8],[-3.1,6.1],[4.5,6.2],[4.6,-6.1]],8,[],[-2145.909,-1262.131],[-2172.45,-1281.85],[-2170.85,23.815,-1277.331]],
  ["o674742667","riomar-cl90b-53-215","Calle 90B","53-215",-2159.4,-1475,6.24,2,14334890,[[6,-2.8],[-0.2,-6.6],[-6.1,2.7],[0.1,6.6]],3,[],[-2143.544,-1463.167],[-2156.35,-1473.1],[-2154.129,24.635,-1470.912]],
  ["c31629","riomar-cl90b-lote-31629","Calle 90B","",-2213,-1359.9,3.12,1,14142649,[[-0.6,-3.2],[-3.4,0.6],[0.6,3.3],[3.3,-0.5]],0,[],[-2226.482,-1370.106],[-2215,-1361.2],[-2215.728,14.725,-1362.016]],
@@ -90,4 +90,68 @@ const piezas=[
  ["c41352","riomar-kr58-lote-41352","Carrera 58","",-2002.6,-1555.3,6.24,2,15787475,[[2.4,3.8],[1.6,0.8],[4.1,-1.9],[-0.7,-5.8],[-5.1,-0.3],[0.5,5.7]],4,[],[-2029.219,-1526.229],[-2004.9,-1552.6],[-2006.56,22.887,-1551.005]]
 ]
 
-export const rioPatios94=piezas.map(piezaVial)
+// Testero visible desde el garaje de Alhambra. El frente principal de la
+// calle 90, el remate y los niveles completos siguen siendo estimados.
+function vecinoAlhambra(datos){
+ const q=piezaVial(datos),base=q.dibujar
+ const [x,z]=[q.edificio.x,q.edificio.z]
+ const a=Math.atan2(-10.6,-8.4),C=Math.cos(a),S=Math.sin(a)
+ const P=(u,v)=>[-7.5+u*C+v*S,-14.5-u*S+v*C]
+ q.n=q.edificio.nombre='Edificio junto al garaje de Alhambra'
+ q.fuente='https://www.saesas.gov.co/index.php/files/6698c191-a148-476d-960c-2ad3374e5cc8/01a14565-905b-7049-ae10-b86522879544/2-WhatsApp-Image-2020-08-26-at-5-09-27-PM-4.jpeg?size=original'
+ q.alcance='Paño de color arena, doble vano y jardinera del testero vistos desde el portón vecino. Se estiman cuatro niveles. No se ven el remate ni el frente a la calle 90.'
+ q.perspectivas.push({
+  vista:'lateral',nombre:'Testero junto al portón de Alhambra',
+  origen:[-2009.6,-1528.4],ojo:[-2017.978555,2.56,-1507.941204],
+  rumbo:1.025704,inclinacion:-.427781,campo:45
+ })
+ q.dibujar=d=>{
+  base(d)
+  d.orientar(x,z,0)
+  const arena=0xd3b595,cal=0xe7ceb4,verde=0x23443e,barro=0xa58062,interior=0x463832
+  const b=(u,y,v,w,h,l,t)=>d.caja(P(u,v)[0],y,P(u,v)[1],w,h,l,a,t)
+  b(6.762,5.64,.045,13.496,13.59,.149,arena)
+  b(6.758,12.418,.143,13.539,.148,.396,cal)
+  // El eje de los huecos cambia al lado de la bajante. Los derrames
+  // claros dejan ver una banda verde en la base del vano doble.
+  function vano(u,y,w,h,doble=false,cinta=false){
+   b(u,y,.164,w,h,.066,interior)
+   b(u,y,.203,w-.079,h-.079,.031,0x4a443c)
+   b(u,y-h*.5,.258,w+.144,.077,.207,barro)
+   b(u,y+h*.5,.276,w+.123,.069,.326,cal)
+   for(const t of [-1,1])b(u+t*w*.5,y,.233,.086,h,.168,arena)
+   if(doble)b(u+.017,y,.253,.101,h,.212,arena)
+   if(cinta){
+    b(u,y-h*.5-.173,.236,w+.127,.273,.222,verde)
+    b(u,y-h*.5-.347,.241,w+.154,.075,.231,cal)
+    if(doble)b(u+.017,y-h*.5-.191,.329,.136,.358,.184,arena)
+   }
+  }
+  for(const [y,w] of [[7.047,1.62],[9.018,1.691],[11.149,1.747]])vano(4.529,y,w,1.346,false,true)
+  vano(7.084,5.135,1.77,1.342,true)
+  vano(7.146,7.372,1.839,1.542,true,true)
+  vano(7.477,9.296,1.039,1.301)
+  vano(6.216,9.467,.878,.463)
+  const [u,v]=P(7.842,.274)
+  d.tronco(u,6.352,v,.038,.044,12.067,cal)
+  // Juntas del revestimiento en sentido horizontal, con interrupciones
+  // entre huecos. Más allá de la zona de la foto solo se prolonga el tono.
+  if(d.detalle){
+   for(const h of [4.105,6.016,7.957,10.069,12.033]){
+    b(1.548,h,.126,3.05,.023,.027,barro)
+    b(5.561,h,.126,.291,.023,.027,barro)
+    b(10.82,h,.126,5.226,.023,.027,barro)
+   }
+   for(const t of [2.992,5.46,8.278,11.726])b(t,6.093,.129,.018,12.11,.032,barro)
+  }
+  for(let j=0;j<8;j++){
+   const [x,z]=P(3.743+.211*j,.432)
+   d.esfera(x,10.719+.087*Math.cos(j*4),z,.223,.237,.222,j%2?0x597438:0x6d8342)
+   if(d.detalle)d.mata(x,10.676,z,.492,j*.889,0x65863d)
+  }
+  d.orientar()
+ }
+ return q
+}
+
+export const rioPatios94=piezas.map(p=>p[0]==='o675016339'?vecinoAlhambra(p):piezaVial(p))

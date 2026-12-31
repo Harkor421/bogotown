@@ -203,8 +203,16 @@ function salaAlhambra(d){
    b(x,18.163,z,.157,.028,.151,metal)
    b(x,18.147,z,.104,.021,.102,0xf6ebdb)
   }
-  for(let i=0;i<12;i++)b(-6.137+.917*i,Y+.002,2.153,.007,.005,9.972,0xbda993)
-  for(let i=0;i<11;i++)b(-1.374,Y+.003,-2.137+.91*i,12.85,.006,.006,0xc7b5a4)
+  // El suelo pulido toma el vano izquierdo en el plano X mínimo y el
+  // derecho en Z mínimo. Girar un cuarto de vuelta sitúa los marcos en
+  // esos dos bordes sin variar la cota de referencia de Alhambra.
+  const u=-2.275,v=-.139,W=9.774,F=10.938
+  d.orientar(-2009.6,-1528.4,-.744927+eje+PI/2)
+  d.superficie(1.5*sn-2.8*cs+u,Y+.004,-1.5*cs-2.8*sn+v,'Alhambra · suelo del estar',T=>({
+   geometria:new T.PlaneGeometry(W,F).rotateX(-PI/2),
+   vanosEsquina:[[W,F],[-7.185-v,.031,-.085-v,2.538],[-1.835-u,.029,1.766-u,2.138]]
+  }))
+  d.orientar(-2009.6,-1528.4,-.744927)
  }
  b(-7.741,16.932,7.223,1.167,2.873,.186,cal)
  b(-7.574,16.946,4.675,.195,2.834,5.138,cal)

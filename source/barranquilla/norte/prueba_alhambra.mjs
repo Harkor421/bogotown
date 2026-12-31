@@ -18,7 +18,7 @@ const frentes=[
  rioPatios86.find(q=>q.id==='riomar-kr58-90-35'),
  rioPatios86.find(q=>q.id==='riomar-kr58-lote-674744519')
 ]
-const [casa,torre]=frentes
+const [casa,torre,vecino]=frentes
 assert.equal(casa.solidos.length,5)
 assert.ok(casa.solidos.every((p,i)=>p.length===8&&casa.altosSolidos[i]>2))
 const sala=casa.perspectivas.find(v=>v.vista==='sala')
@@ -96,5 +96,61 @@ for(const detalle of [false,true]){
    assert.ok(Math.abs(p.distance-dist)<.22,[v.vista,u,y,p.distance].join(' '))
   }
  }
- console.log(detalle?'Cerca':'Media',total,'instancias. Alhambra y Vitra 57, 24 rayos de referencia.')
+ // Al otro lado de la rampa el testero arena con antepechos verdes solo
+ // se ve a la derecha del encuadre. El vano, el derrame y el zócalo no
+ // deben quedar tapados por la jardinera ni por las paredes del garaje.
+ const lateral=vecino.perspectivas.find(v=>v.vista==='lateral')
+ assert.ok(lateral.ojo.every((x,j)=>x===garaje.ojo[j]))
+ assert.ok(lateral.origen.every((x,j)=>x===garaje.origen[j]))
+ assert.ok(Math.hypot(lateral.ojo[0]-vecino.x,lateral.ojo[2]-vecino.z)<vecino.radio)
+ assert.equal(rayo(lateral,375,500,750,1000).intersectObject(g,true)[0]?.object.parent.name,vecino.id)
+ for(const [u,y,dist,tono] of [
+  [613,85,14.83,0x23443e],[618,171,14.47,0x4a443c],[619,225,13.56,0xe7ceb4],
+  [637,315,12.41,0x23443e],[671,277,10.84,0xd3b595],[711,261,10.42,0xd3b595],
+  [686,58,11.86,0x4a443c],[701,359,10.18,0x4a443c]
+ ]){
+  const p=rayo(garaje,u,y,750,1000).intersectObject(g,true)[0]
+  assert.equal(p?.object.parent.name,vecino.id)
+  assert.ok(Math.abs(p.distance-dist)<.23)
+  const color=new T.Color()
+  p.object.getColorAt(p.instanceId,color)
+  assert.equal(color.getHex(),tono)
+ }
+ const suelo=g.getObjectByName('Alhambra · suelo del estar')
+ assert.equal(!!suelo,detalle)
+ if(suelo){
+  const p=rayo(sala,480,607,1000,750).intersectObject(g,true)[0]
+  assert.equal(suelo,p.object)
+  const Y=cota(...sala.origen)+15.534
+  assert.ok(Math.abs(Y-p.point.y)<.001)
+  const atributo=n=>suelo.geometry.getAttribute(n),tam=atributo('tamPiso')
+  // Hacer rebotar un rayo del ojo a cada vano real. La prueba falla si
+  // se rota el piso sin intercambiar a su vez las dimensiones o las luces.
+  const ojo=rayo(sala,500,375,1000,750).ray.origin
+  const eje=.81-.744927
+  for(const [lado,u,v] of [['puertaX',-2.704,7.162],['puertaZ',-5.608,.916]]){
+   const marco=atributo(lado),enX=lado==='puertaX'
+   const hueco=ojo.clone().set(ojo.x+Math.cos(eje)*u+Math.sin(eje)*v,Y+.857,
+    ojo.z-Math.sin(eje)*u+Math.cos(eje)*v)
+   const virtual=hueco.clone()
+   virtual.y=2*Y-hueco.y
+   const espejo=new T.Raycaster(ojo,virtual.sub(ojo).normalize(),.001,32)
+   const r=espejo.intersectObject(g,true)[0]
+   assert.equal(r.object,suelo)
+   const giro=espejo.ray.direction.clone()
+   giro.y*=-1
+   const hasta=r.point.distanceTo(hueco)
+   const fin=r.point.clone().addScaledVector(giro,hasta)
+   assert.ok(fin.distanceTo(hueco)<.001)
+   const local=suelo.worldToLocal(fin)
+   const borde=enX?local.x:local.z,alto=enX?tam.getX(0):tam.getY(0)
+   assert.ok(Math.abs(borde+alto*.5)<.001)
+   const medio=enX?local.z:local.x
+   assert.ok(marco.getX(0)<medio&&medio<marco.getZ(0))
+   assert.ok(marco.getY(0)<local.y&&local.y<marco.getW(0))
+   const reflejo=new T.Raycaster(r.point,giro,.01,hasta+.02)
+   assert.equal(reflejo.intersectObject(g,true).length,0)
+  }
+ }
+ console.log(detalle?'Cerca':'Media',total,'instancias de Alhambra y Vitra. Con el vecino de la rampa, 32 rayos de referencia.')
 }
