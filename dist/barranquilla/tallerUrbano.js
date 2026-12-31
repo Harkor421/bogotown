@@ -117,7 +117,7 @@ function arco(){
  return new T.ExtrudeGeometry(s,{depth:1,curveSegments:9,bevelEnabled:false}).translate(0,0,-.5)
 }
 const teja=new T.MeshLambertMaterial({flatShading:true})
-teja.customProgramCacheKey=()=>'teja-curva-v2'
+teja.customProgramCacheKey=()=>'teja-curva-v3'
 teja.onBeforeCompile=s=>{
  const vars='varying vec3 tejaP; varying vec3 tejaN;\n'
  s.vertexShader=vars+s.vertexShader.replace('#include <project_vertex>',`
@@ -125,19 +125,31 @@ teja.onBeforeCompile=s=>{
   tejaP=(instanceMatrix*vec4(transformed,1.)).xyz-instanceMatrix[3].xyz;
   tejaN=mat3(instanceMatrix)*vec3(normal.x,0.,normal.z);
   tejaN/=max(.00001,length(tejaN));
+  tejaN.y=step(.025,normal.y);
  `)
  s.fragmentShader=vars+s.fragmentShader.replace('#include <color_fragment>',`
   #include <color_fragment>
   vec2 tc=vec2(dot(tejaP.xz,vec2(tejaN.z,-tejaN.x))/.184,dot(tejaP.xz,tejaN.xz)/.364);
-  float detalleT=1.-smoothstep(.23,.93,max(fwidth(tc.x),fwidth(tc.y)));
+  float detalleT=tejaN.y*(1.-smoothstep(.23,.91,max(fwidth(tc.x),fwidth(tc.y))));
+  float relieveT=tejaN.y*(1.-smoothstep(.12,.58,max(fwidth(tc.x),fwidth(tc.y))));
   float polvo=fract(sin(dot(floor(tc),vec2(127.1,311.7)))*43758.5453);
-  float lomo=cos(tc.x*6.28318-.69);
+  float faseT=tc.x*6.283185-.69;
+  float lomo=cos(faseT);
   float junta=smoothstep(.0,.117,fract(tc.y));
   float tramo=dot(tejaP.xz,vec2(tejaN.z,-tejaN.x));
   float mancha=sin(tramo*1.3+sin(tc.y*.47))*sin(tc.y*.35+tramo*.49);
-  float contraste=(.90+.21*polvo+.13*lomo)*(.76+.24*junta);
-  diffuseColor.rgb*=mix(1.,contraste,detalleT)*(.994+.061*mancha);
-  diffuseColor.gb*=1.+.039*mancha;
+  float contraste=(.90+.21*polvo+.081*lomo)*(.73+.27*junta);
+  diffuseColor.rgb*=mix(1.,contraste,detalleT)*(1.+.061*mancha*tejaN.y);
+  diffuseColor.gb*=1.+.039*mancha*tejaN.y+(polvo-.5)*detalleT*vec2(.11,.16);
+ `).replace('#include <normal_fragment_begin>',`
+  #include <normal_fragment_begin>
+  // La curvatura responde al sol del juego. Las caras inferiores y
+  // los hastiales conservan su normal plana, igual que a distancia.
+  vec3 transversalT=mat3(viewMatrix)*vec3(tejaN.z,0.,-tejaN.x);
+  vec3 aleroT=cross(normal,transversalT);
+  float labioT=smoothstep(.0,.048,fract(tc.y))*(1.-smoothstep(.048,.129,fract(tc.y)));
+  vec3 curvaT=.376*sin(faseT)*transversalT+.185*labioT*aleroT;
+  normal=normalize(normal+relieveT*curvaT);
  `)
 }
 // El aparejo y el desgaste se mantienen a escala real al variar el ancho

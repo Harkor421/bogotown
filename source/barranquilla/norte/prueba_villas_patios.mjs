@@ -104,7 +104,7 @@ for(const m of placas){
   vertices++
  }
 }
-assert.equal(vertices,384)
+assert.equal(vertices,424)
 const [santoral,castelo]=villasPatios
 const camara=(q,nombre)=>q.perspectivas.find(t=>t.vista===nombre)
 function revisar(vista,destino,objetivos=[]){
@@ -143,3 +143,66 @@ centro(uno,816,145)
 centro(dos,798,133)
 centro(tres,474,128)
 console.log('Vértices de paneles',vertices,'Márgenes de los andenes',pisos.map(margen))
+
+// Las referencias de obra muestran estas dos hileras detrás de la vía.
+// Las marcas en píxeles describen el conjunto en cada foto de 1000 × 667.
+const sur=camara(santoral,'galeria-51b')
+const metrica=(x,z,a,u,y,v)=>new T.Vector3(
+ x+Math.cos(a)*u+Math.sin(a)*v,cota(x,z)+y,z-Math.sin(a)*u+Math.cos(a)*v)
+const frente=(u,y,v)=>metrica(-4173.95,-1659.55,3.05569,u,y,v)
+const fondo=(u,y,v)=>metrica(-4170.367,-1644.033,-.0859,u,y,v)
+const ventanal=(u,y,v)=>metrica(-4178.5,-1659.9,3.05569,u,y,v)
+revisar(sur,'Cerramientos y mobiliario',[-2.31,1.633].map(u=>ventanal(u,4.513,4.752)))
+const placa=(u,v)=>frente(u,7.453-2*1.235*Math.abs(v)/10.274+.076,v)
+revisar(camara(santoral,'solares'),'Villa Santos · paneles solares',
+ [placa(-13.592,1.911),placa(-4.639,-2.314)])
+for(const [pos,casas] of [[frente,[-13.698,-4.572,4.563,13.707]],[fondo,[-9.971,-.03,10.001]]]){
+ let primero
+ for(const u of casas){
+  const r=new T.Raycaster(pos(u,15,0),abajo,.01,9).intersectObjects(tejados,false)[0]
+  assert.ok(r)
+  if(!primero)primero=r
+  assert.ok(primero.object===r.object&&primero.instanceId===r.instanceId)
+  assert.ok(Math.abs(r.distance-(pos===frente?7.547:7.593))<.002)
+ }
+}
+const marcas=[
+ [frente(-18.36,6.218,5.137),744,188,727,210],
+ [frente(18.36,6.218,5.137),897,218,863,233],
+ [fondo(-14.94,6.218,6.68),871,171,835,196],
+ [fondo(14.94,6.218,6.68),755,150,743,180],
+ [placa(-13.592,1.911),null,null,745,199],
+ [placa(-4.639,-2.314),798,182,770,204],
+ [ventanal(-1.964,4.513,4.752),831,209,800,225],
+ [metrica(-4187.6,-1660.8,3.05569,2.11,4.513,4.752),879,222,846,236],
+ [metrica(-4187.6,-1660.8,3.05569,.043,2.779,5.915),873,230,838,243],
+ [uno,816,145,784,174],[dos,798,133,769,165]
+]
+function comprobarMes(indice,x,y,z,a,t,f){
+ const c=new T.PerspectiveCamera(360/Math.PI*Math.atan(333.5/f),1000/667,.05,520)
+ c.position.set(x,y,z)
+ c.rotation.set(-t,-a,0,'YXZ')
+ c.updateMatrixWorld()
+ let suma=0,n=0
+ for(const marca of marcas){
+  const [p]=marca,i=indice*2+1
+  if(marca[i]===null)continue
+  const v=p.clone().project(c)
+  const error=Math.hypot((1+v.x)*500-marca[i],(1-v.y)*333.5-marca[i+1])
+  assert.ok(error<12)
+  suma+=error*error
+  n++
+ }
+ const rms=Math.sqrt(suma/n)
+ assert.ok(rms<7)
+ console.log('Santoral',indice?'agosto':'mayo',n,'controles',rms.toFixed(2),'px RMS')
+}
+comprobarMes(0,-4158.617,148.082,-1852.201,2.77075,.679195,739.266)
+comprobarMes(1,-4161.915,143.8095,-1867.5324,2.760796,.615921,681.605)
+
+const plancha={...T.ShaderLib.lambert}
+tejados[0].material.onBeforeCompile(plancha)
+assert.ok(plancha.vertexShader.includes('tejaN.y=step('))
+const iColor=plancha.fragmentShader.indexOf('float relieveT=')
+const iNormal=plancha.fragmentShader.indexOf('normal=normalize(normal+relieveT')
+assert.ok(iColor>0&&iNormal>iColor&&iNormal<plancha.fragmentShader.indexOf('#include <lights_lambert_fragment>'))

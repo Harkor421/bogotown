@@ -85,7 +85,13 @@ const garita=evidencia({id:'osm_-17007_675053156',modelo:'villa-santoral'})
 assert.equal(garita.nivel,'detalle')
 assert.ok(admite({ref:garita},'fotos'))
 assert.equal(evidencia({id:'osm_-17007_675053652',modelo:'villa-santoral'}).nivel,'detalle')
-assert.equal(evidencia({id:'osm_-17007_676312371',modelo:'villa-santoral'}).nivel,'sector')
+assert.equal(evidencia({id:'osm_-17007_675053158',modelo:'villa-santoral'}).nivel,'sector')
+for(const id of [676312369,676312370,676312371,676312372,676312373,676312374,676312375]){
+ const ref=evidencia({id:'osm_-17007_'+id,modelo:'villa-santoral'})
+ assert.equal(ref.nivel,'detalle')
+ assert.ok(ref.fotos.length===3&&ref.fotos[0][0].includes('mayo'))
+}
+assert.equal(modelos['riomar-estacion-bosques'].fotos.length,2)
 assert.ok(evidencia({id:'osm_-7006_675205030',modelo:'riomar-edificio-85'}).nota.includes('confirmar'))
 
 assert.ok(modelos['riomar-lalique'].ficha.endsWith('carrera-56-82-104'))

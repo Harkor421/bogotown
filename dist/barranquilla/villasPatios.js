@@ -469,7 +469,8 @@ const paneles=new Map([
  [676311624,[.26,2.632,4.24,3.54,4,2]],
  [676311636,[-.88,3.162,6.91,4.857,6,3]],
  [676311641,[-.47,2.836,4.57,4.08,4,2]],
- [676312373,[-.067,-2.256,6.693,2.414,6,1]],
+ [676312372,[-13.592,1.911,5.849,3.289,5,2]],
+ [676312373,[-4.639,-2.314,6.693,2.414,6,1]],
  [676312376,[.295,2.464,4.765,3.481,4,2]]
 ])
 
@@ -663,6 +664,73 @@ function testero51B(d,b,w,f){
   b(u-.824,1.348,v,.067,2.443,.068,0x70807c)
 }
 
+// Los dos corredores son paralelos. Las fotos de mayo y agosto muestran
+// una línea de alero continua en cada uno. Se mantiene la junta entre
+// casas bajo la misma cumbrera, con cota independiente de la pendiente.
+const hileraExterior=[-4173.95,-1659.55,3.05569,37.14,10.274,1.235]
+const hileraInterior=[-4170.367,-1644.033,-.0859,30.318,13.36,1.189]
+const techoSur=id=>id>=676312372&&id<=676312375
+const techoDentro=id=>id>=676312369&&id<=676312371
+function galeriasSantoral(d,techos){
+ for(const fila of [hileraExterior,hileraInterior]){
+  const [x,z,a,w,l,h]=fila,b=base(d,x,z,a)
+  const exterior=fila===hileraExterior,y=6.218
+  b(0,5.971,0,w-.595,.336,l-.79,0xe6d8c3)
+  b(0,y-.102,0,w-.026,.238,l-.053,0xf6f0e6)
+  d.tejado(0,y,0,w,h,l,exterior?0xc97454:0xc2664b,true)
+  if(!d.detalle)continue
+  d.viga(-w/2,y+h,0,w/2,y+h,0,.069,0xaa5036)
+  for(const s of [-1,1]){
+   b(0,6.067,s*(l*.5-.035),w,.129,.117,0xe8decb)
+   d.viga(s*w/2,y,-l/2,s*w/2,y+h,0,.064,0xc36649)
+   d.viga(s*w/2,y,l/2,s*w/2,y+h,0,.064,0xc36649)
+  }
+  if(exterior)for(const id of [676312372,676312373])techos.push({x,z,a,y,l,h,id})
+ }
+}
+
+// Hacia la carrera se ven vanos horizontales oscuros y viseras de teja
+// separados por paños claros. Las divisiones dentro de cada ventana,
+// las hojas bajo el voladizo y la profundidad de la galería se estiman.
+function galeria51B(d,b,w,f,id){
+ const i=id-676312372,v=f*.5
+ const estuco=[0xf2e7d7,0xe6ddcc,0xe6ded2,0xf3f0e8][i]
+ const marco=0x463933,ocre=0xc67152,luz=0xebe5dc
+ // Retiro bajo la planta alta en lugar de un frente macizo.
+ b(0,.481,-.612,w-.024,4.872,f-1.224,estuco)
+ b(0,4.451,-.017,w-.024,3.082,f-.034,estuco)
+ b(0,2.886,v-.525,w-.061,.229,1.643,luz)
+ const u=[.63,-.44,.32,.043][i],ancho=i===3?5.82:4.954
+ for(const k of [-1,1]){
+  b(k*(w*.5-.186),1.034,v-.133,.329,3.739,.419,estuco)
+  const x=k*2.037+(i===1?-.186:.073),an=k===1?2.417:2.884
+  b(x,4.513,v-.012,an,1.243,.128,0x40575b)
+  if(!d.detalle)continue
+  b(x,3.856,v+.042,an+.176,.113,.224,luz)
+  b(x,5.179,v+.04,an+.128,.114,.186,0xe0d6c4)
+  d.perfiles(x,4.514,v+.065,an-.024,1.229,.044,3,false,marco)
+  b(x,4.789,v+.063,an,.042,.051,marco)
+  b(k*(w/2-.183),.134,v-.134,.388,.511,.494,0xd1b59e)
+ }
+ b(u,1.347,v-1.204,ancho,2.725,.112,i===3?0x34312c:0x584f45)
+ b(u,2.709,v+.204,ancho+.238,.145,1.932,luz)
+ d.tejado(u,2.779,v+.215,ancho+.289,.431,2.076,ocre)
+ if(!d.detalle)return
+ for(const k of [-1,1]){
+  b(u+k*(ancho/2-.102),1.13,v+.697,.209,3.14,.21,luz)
+  b(k*1.921,4.502,-v,2.215,1.245,.119,vidrio)
+ }
+ b(u,2.673,v+1.128,ancho+.267,.153,.146,0xab553a)
+ b(u,.006,v-.058,ancho+.522,.19,2.392,0xcbbba6)
+ const paso=u+(u>0?-1:1)*(ancho/2+.657)
+ b(paso,1.102,v-1.211,1.097,2.273,.173,madera)
+ b(paso+.352,1.095,v-1.078,.053,.605,.086,metal)
+ if(i!==3){
+  d.perfiles(u,1.385,v-1.129,ancho-.134,2.596,.054,8,true,0x73645a)
+  b(u,1.338,v-1.117,.073,2.667,.064,marco)
+ }
+}
+
 function casa(d,[x,z,a,w,f,p,id],s,techos){
  if(id===676321485)return santoralMuestra(d,[x,z,a,w,f])
  const i=s?vistaPatio.indexOf(id):vistaFrente.indexOf(id)
@@ -675,6 +743,7 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
   f-=retiro
  }
  const b=base(d,x,z,a)
+ if(techoSur(id))return galeria51B(d,b,w,f,id)
  if(!p)return garita(d,b,w,f,s)
  if(id===624138786)return anexoCastelo(d,b)
  const v=f*.5,alto=3*p,tercero=p===3
@@ -689,7 +758,7 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
   // Última pieza antes del giro. La foto solo deja leer la cubierta.
   b(0,6.036,0,w+.054,.179,f+.624,cal)
   d.tejado(0,6.121,0,w+.094,1.877,f+.733,0xc96f51,true)
- }else if(!hilera51B.has(id)){
+ }else if(!hilera51B.has(id)&&!techoDentro(id)){
   const dos=hotel||paneles.has(id)
   d.tejado(0,alto+.158,0,w+(dos?0.126:0.683),p===1?1.438:1.011,f+.79,hotel?0xc26848:faldon,dos)
   b(0,alto+.051,0,w+.58,.241,f+.674)
@@ -820,11 +889,11 @@ const medidasPatios={
  675053655:[7.748,crema,2], 676321509:[10.169,blanco,3], 676321501:[10.169,blanco,3],
  675053656:[7.748,crema,2], 624138763:[10.169,blanco,3], 676321503:[10.169,blanco,3],
  675053657:[7.748,0xe8deca,2], 624138767:[4.596,crema,1], 676312366:[7.169,crema,2],
- 624138777:[10.169,blanco,3], 624138765:[10.169,blanco,3], 676312371:[7.169,crema,2],
- 676312370:[7.169,crema,2], 675053155:[7.169,crema,2], 676312368:[7.169,crema,2],
- 676312369:[7.169,0xe8deca,2], 675053158:[7.169,crema,2], 676312375:[7.169,crema,2],
- 676312378:[7.169,crema,2], 676312374:[7.169,crema,2], 676312373:[7.169,0xe8deca,2],
- 676312377:[7.169,0xe8deca,2], 676312372:[7.169,crema,2], 675053159:[7.169,crema,2],
+ 624138777:[10.169,blanco,3], 624138765:[10.169,blanco,3], 676312371:[7.336,crema,2],
+ 676312370:[7.407,crema,2], 675053155:[7.169,crema,2], 676312368:[7.169,crema,2],
+ 676312369:[7.481,0xe8deca,2], 675053158:[7.169,crema,2], 676312375:[7.309,0xf3f0e8,2],
+ 676312378:[7.169,crema,2], 676312374:[7.409,0xe6ded2,2], 676312373:[7.494,0xe6ddcc,2],
+ 676312377:[7.169,0xe8deca,2], 676312372:[7.58,0xf2e7d7,2], 675053159:[7.169,crema,2],
  676312376:[7.169,crema,2], 624138775:[10.169,blanco,3], 707107811:[3.77,crema,1],
  624138783:[8.004,cal,2], 676311798:[10.169,blanco,3], 676311799:[10.169,blanco,3],
  676311641:[8.004,cal,2], 676311624:[10.169,blanco,3], 676311640:[8.003,cal,2],
@@ -852,6 +921,10 @@ function destino(s){
     ojo:[-4159.9,12.43,-1609.8],rumbo:-.925,inclinacion:.864,campo:61,encuadre:.455},
    {vista:'cubiertas',nombre:'Las dos hileras',origen:[-4140,-1576.9],
     ojo:[-4061.5,31.38,-1545.7],rumbo:-1.07,inclinacion:.393,campo:49},
+   {vista:'galeria-51b',nombre:'Ventanales hacia la 51B',origen:[-4178.5,-1659.9],
+    ojo:[-4173.528,8.917,-1682.915],rumbo:-2.81268,inclinacion:.225802,campo:39,encuadre:.488},
+   {vista:'solares',nombre:'Paneles de las dos hileras',origen:[-4173.95,-1659.55],
+    ojo:[-4160.19,36.91,-1696.2],rumbo:-3.140085,inclinacion:.693474,campo:46,encuadre:.562},
    ...vistasSantoral(santoral[2])
   ]:[
    {vista:'arcos',nombre:'Miradores de arco',origen:[-4118.1,-1580.1],
@@ -871,6 +944,7 @@ function destino(s){
    if(s){portadaSantoral(d);piscinaSantoral(d)}
    else{entradaCastelo(d);jardinCastelo(d);piscinaCastelo(d);cubierta51B(d)}
    const techos=[]
+   if(s)galeriasSantoral(d,techos)
    for(const p of piezas)casa(d,p,s,techos)
    dibujarPaneles(d,techos)
   }
