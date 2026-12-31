@@ -18,7 +18,7 @@ const plantas=[
  [-1396.8,-1139,-.429515,2,6.24,1.434,24.724,
   [[-4.785,4.657,-12.799,12.751]]]
 ]
-const tonos=[0xeae4d7,0xddd4c7,0xf3f2ed,0xe8dcc3,0xf0ece5,0xe7dcca]
+const tonos=[0xeae4d7,0xeeeae2,0xf3f2ed,0xe8dcc3,0xf0ece5,0xe7dcca]
 const blanco=0xf2efe9,ocre=0xc5a588,ceniza=0x99958e,metal=0x3d3a37,
  humo=0x38484f,teca=0x8a5a41
 const punto=([x,z,A],u,v)=>[x+u*cos(A)+v*sin(A),z-u*sin(A)+v*cos(A)]
@@ -88,6 +88,86 @@ function vistaCerco(){
  const [x,z]=punto(plantas[2],19.7925,31.988)
  return {vista:'jardin',nombre:'Jardín de la esquina · referencia de 2015',origen:plantas[2].slice(0,2),
   ojo:[x,2.5634,z],rumbo:-.42833-plantas[2][2],inclinacion:-.036,campo:42}
+}
+
+
+// La esquina que devuelve hacia Plaza 59 se ve en la foto de Colliers.
+// El peto de la cubierta queda por encima de los dos niveles estimados.
+const referenciaAla='https://listingsprod.blob.core.windows.net/ourlistings-col/ad245f80-7812-4c20-ab53-63269595cb20/b1285633-2ef4-4fdb-9ef2-c124bc801a3e-w'
+const plantaAla=plantas[1],accesoAla=toma(1,'lamas','Remate desde el patio de Plaza 59',
+ 11.4,24.23,1.717,2.951,4.601,5.941,34.1)
+const medianera=([x,z,l,f])=>[[x-l/2,z-f/2],[x+l/2,z-f/2],[x+l/2,z+f/2],[x-l/2,z+f/2]].flatMap(
+ ([u,v])=>punto([-1337.8812,-1144.9985,.897],u,v))
+const cierreAla=[[-14.1,-8.751,.207,7.393],[-14.1,-3.051,.148,4.011]]
+function azoteaAla(d,b){
+ const cal=0xf4f3ee,marfil=0xe4e0d5,gris=0x7e817f
+ b(2.336,5.622,4.257,7.162,.548,.699,cal)
+ b(2.328,5.959,4.194,7.017,.129,.78,marfil)
+ b(-.742,5.637,6.246,.813,.589,4.717,cal)
+ b(-.476,4.673,6.089,.051,1.396,3.601,humo)
+ b(-.252,3.947,6.012,.451,.276,4.178,cal)
+ b(-.401,4.657,7.791,.366,2.217,.516,cal)
+ b(.388,5.636,5.155,1.732,.567,2.449,cal)
+ // Remate curvo a la izquierda, detrás de la verja del predio.
+ d.tronco(-.408,5.149,8.118,.617,.611,2.232,cal)
+ d.tronco(-.407,6.284,8.114,.661,.667,.112,cal)
+ b(-1.666,5.915,7.928,2.331,.669,.664,cal)
+ b(-1.541,5.794,7.937,2.137,.282,.451,marfil)
+ // Par de celosías sobre la cubierta del ala corta. No se prolonga el
+ // nivel superior a la profundidad completa de la pieza.
+ b(3.597,6.489,3.918,1.883,.99,.661,cal)
+ for(const x of [3.123,3.993]){
+  b(x,6.405,4.263,.777,.702,.043,humo)
+  for(let j=0;j<6;j++)b(x,6.103+j*.127,4.31,.781,.057,.107,cal)
+ }
+ b(3.598,6.927,4.109,1.932,.12,.554,marfil)
+ b(4.174,6.522,3.657,.677,.957,.453,marfil)
+ // Franja de huecos en sombra y losa en abanico. El radio se estima
+ // en la foto oblicua, sin mover los bordes cartográficos del suelo.
+ const U=4.234,V=2.542
+ for(let j=0;j<8;j++){
+  const a=(j+.5)*Math.PI/16
+  const curva=(y,r,l,h,f,c)=>d.caja(U+r*sin(a),y,V+r*cos(a),l,h,f,a,c)
+  curva(6.921,1.404,.518,.398,1.891,cal)
+  curva(6.404,1.404,.409,.661,1.054,j===5||j===6?humo:marfil)
+  if(d.detalle)curva(6.115,1.585,.417,.114,.772,cal)
+ }
+ b(5.397,6.267,2.692,1.471,.527,2.571,marfil)
+ b(4.093,6.917,3.087,.741,.404,1.249,cal)
+ b(5.657,6.042,1.858,.808,.129,1.414,cal)
+ b(5.894,5.066,1.551,.491,1.955,5.167,marfil)
+ b(5.313,5.158,4.393,2.884,1.759,.347,cal)
+ b(.724,4.538,4.43,3.061,1.641,.081,0x50585b)
+ b(2.367,4.009,4.604,6.914,.253,1.211,cal)
+ b(2.568,4.196,5.218,6.437,.271,.148,cal)
+ b(2.548,4.156,4.939,6.392,.209,.435,0x5a4436)
+ b(2.661,3.869,4.601,6.342,.051,1.097,gris)
+ if(d.detalle){
+  for(let j=0;j<6;j++)b(-.425,4.211+j*.183,6.164,.086,.057,3.153,gris)
+  for(const u of [1.04,2.697,4.731]){
+   d.esfera(u,4.599,4.916,.856,.557,.657,0x4d6944)
+   for(let k=0;k<6;k++)d.mata(u+.325*cos(k),4.364,5.053+.334*sin(k),.815+.31*cos(k),k,0x64814a)
+  }
+ }
+}
+
+function tabiqueAla(d){
+ d.orientar(-1337.8812,-1144.9985,.897)
+ const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ const cal=0xf1f0e8,pilar=0xbdbbb5,fondo=0xaaa9a5
+ b(-14.1,2.045,-8.752,.194,4.197,7.382,fondo)
+ b(-14.029,4.061,-8.759,.399,.344,7.463,cal)
+ b(-14.033,2.064,-5.67,.422,4.386,1.142,pilar)
+ b(-14.044,1.06,-3.031,.225,2.217,4.114,cal)
+ for(const y of [2.174,3.077])b(-14.066,y,-3.051,.098,.076,4.013,metal)
+ if(d.detalle){
+  for(let j=0;j<26;j++)b(-14.062,2.719,-1.132-j*.152,.043,1.128,.044,metal)
+  b(-14.105,.638,-4.117,.531,1.158,2.214,pilar)
+  b(-13.812,3.179,-5.399,.043,.924,.618,blanco)
+  for(let j=0;j<7;j++)b(-13.779,3.427-j*.096,-5.399,.022,.036,.504,ceniza)
+  b(-13.797,3.784,-5.395,.057,.183,.194,0x638795)
+  b(-13.794,1.733,-5.395,.053,.338,.318,0x228954)
+ }
 }
 
 function pintar(d,i){
@@ -174,8 +254,9 @@ function pintar(d,i){
   // deducen de la forma del contorno. La segunda pieza es más corta.
   puerta(g,f,1.726)
   ventana(-3.287,4.419,7.715,3.366,1.376)
+  ventana(2.367,1.502,4.077,4.484,1.647,humo,5)
+  ventana(2.249,4.786,4.077,3.899,1.37,humo,5)
   for(const y of [1.502,4.338]){
-   ventana(2.367,y,4.077,4.484,1.647,humo,5)
    lateralCorto(y,-5.685,-7.517)
    lateralCorto(y,-5.685,5.483)
   }
@@ -190,6 +271,8 @@ function pintar(d,i){
   for(const u of [-4.713,-1.967])b(u,3.701,10.94,1.739,1.121,.291,blanco)
   b(-5.725,1.512,9.685,.113,3.328,2.954,0xb5a79c)
   jardin(3.676,5.721,2.739,false)
+  azoteaAla(d,b)
+  tabiqueAla(d)
  }else if(i===2){
   // La placa 84-18 se proyecta en el último tercio, cerca del codo.
   puerta(g,f,1.84)
@@ -267,9 +350,10 @@ function destino(i,id,n,dir,osm,alcance,extra=[]){
    ...extra
   ],
   edificio:{x:X,z:Z,h,ancho,nombre:n,encuadre:.532},
-  fuente:i===0?'https://barranquilla.gov.co/documento/res_0035-2011/?version=1#page=2':
+  fuente:i===1?referenciaAla:i===0?'https://barranquilla.gov.co/documento/res_0035-2011/?version=1#page=2':
    i===2?'https://www.elheraldo.co/barranquilla/2015/05/01/fotos-asi-quedaron-las-obras-de-canalizacion-en-arroyo-de-la-calle-84-con-carrera-58-193614/?openSidebar=true':
    'https://www.openstreetmap.org/way/'+osm,
+  ...(i===1?{solidos:cierreAla.map(medianera),alto:4.26,altosSolidos:[4.26,3.22]}:{}),
   ...(i===2?{solidos:cerco.map(p=>p.contorno),altosSolidos:cerco.map(p=>p.porton?2.16:2.25)}:{}),
   alcance:alcance+' Distribución de vanos, entrada y acabados estimados.',
   dibujar(d){pintar(d,i)}}
@@ -278,7 +362,8 @@ export const rioPalmarosa=[
  destino(0,'palmarosa-58','Edificio Palmarosa','Carrera 58 #82-40',697240951,
   'Identificación probable por placa y ubicación. Dos niveles provisionales, sin foto propia.'),
  destino(1,'ala-84-58','Planta en T junto a la 84','Calle 84 entre carreras 58 y 59',697242598,
-  'Contorno de dos brazos desiguales. Altura, uso y orientación del acceso pendientes.',[
+  'Remate redondeado y lamas vistos desde Plaza 59. Atribución por proyección de la T. Alturas, uso y cara frontal sin confirmar.',[
+   accesoAla,
    toma(1,'ala','Cuerpo transversal',5.837,14.471,4.761,1.415,4.077,3.55,61)
   ]),
  destino(2,'58-84-18','Esquina de la 58 con la 84','Carrera 58 cerca de #84-18',697242599,

@@ -21,14 +21,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 144 | 211 | 7 | 12 | 33 | 0 | 365 |
-| Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
+| Villa Santos | 57 | 140 | 215 | 7 | 12 | 33 | 0 | 365 |
+| Riomar | 22 | 20 | 99 | 1 | 1 | 14 | 5 | 196 |
 | Altos De Riomar | 32 | 31 | 84 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 12 | 14 | 0 | 0 | 0 | 2 | 6 |
-| Total | 120 | 383 | 423 | 20 | 13 | 85 | 7 | 988 |
+| Total | 120 | 379 | 428 | 20 | 13 | 85 | 7 | 987 |
 
-946 huellas tienen alguna referencia visual del sitio o del conjunto, con 927 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1093 huellas con modelo.
+947 huellas tienen alguna referencia visual del sitio o del conjunto, con 927 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1092 huellas con modelo.
 
 [Revisar 1919 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -245,7 +245,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-ala-59-86 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ala-61 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ala-84 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| riomar-ala-84-58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-ala-84-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ala-clara-59b | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ala-estrecha-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-ala-patio-55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -1381,7 +1381,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-plaza-99 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-pravia-102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-quiebre-48-110 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| villa-quintas-bellavista | 1 | 82 | 10 | 0 | 0 | 0 | 0 | 0 |
+| villa-quintas-bellavista | 1 | 78 | 14 | 0 | 0 | 0 | 0 | 0 |
 | villa-quintas-centro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-quintas-norte | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-quintas-sur | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

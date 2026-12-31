@@ -376,6 +376,69 @@ function casaPar(d,x,z,w,f,a,i){
 
 // Viviendas y anexos cuya correspondencia individual no está probada.
 // Mantienen la medida de planta y la altura del inventario.
+// Cinco contornos de 751913415 a 419. La línea de ventanas de la
+// panorámica A pasa por tres cotas de cornisa. La separación entre
+// vanos no equivale necesariamente a una división entre viviendas.
+function filaPiscina(d,x,z,w,f,a,i){
+ const b=local(d,[x,z,a]),v=f*.5,alto=i>=54
+ const cristal=0x303839,teja=0x995239,tabique=0xb67551
+ // Limitar los paños al punto medio de los solapes de las plantas.
+ const [u,l]=[[.085,3.224],[.02,3.668],[-.008,4.773],[.027,4.708],[-.149,4.97]][i-52]
+ const alero=alto?8.462:6.168,retiro=i===53?2.259:i===52?1.347:-.498
+ const frente=v-retiro
+ const cima=alto?8.812+Math.min(1.23,w*.19):6.221+w*.235
+ const longitudinal=f-retiro
+ b(u,.511,0,l,5.032,f,yeso)
+ b(u,(3+alero)*.5,-retiro*.5,l,alero-3,longitudinal,cal)
+ b(u,alero-.061,-retiro*.5,l+.012,.174,longitudinal+.334,yeso)
+ d.tejado(u,alero+.036,-retiro*.5,l+.022,cima-alero-.036,longitudinal+.414,teja,true)
+ function ventana(s,y,t,m,h,n){
+  b(s,y,t+.027,m+.214,h+.173,.119,yeso)
+  b(s,y,t+.102,m,h,.068,cristal)
+  b(s,y-h*.5-.049,t+.125,m+.311,.081,.231,cal)
+  if(!d.detalle)return
+  d.perfiles(s,y,t+.159,m,h,.034,n,false,yeso)
+  b(s,y+.099,t+.162,m,.048,.038,yeso)
+ }
+ // Las ventanas corridas están separadas por paños que avanzan por
+ // delante del muro claro. Bajo los voladizos se estima la carpintería.
+ if(i===56||i===55){
+  ventana(i===56?-.881:.232,7.205,frente,3.001,1.426,5)
+ }else if(i===54){
+  ventana(-.181,7.681,frente-.012,3.81,.633,5)
+ }else{
+  ventana(u,4.882,frente,l-.457,1.434,i===52?3:5)
+  b(u,3.022,v-retiro*.5,l,.176,retiro+.294,yeso)
+  d.tejado(u,3.094,v-retiro*.5,l,.534,retiro+.351,teja,true)
+ }
+ if(alto){
+  if(i!==54)ventana(i===56?-.881:.232,4.351,frente,2.748,1.28,5)
+  if(i!==55){
+   const m=i===54?3.348:1.429,s=i===54?0:1.437
+   b(s,4.746,frente+.144,m,4.106,.339,tabique)
+   b(s,6.83,frente+.188,m+.084,.156,.494,yeso)
+   d.tejado(s,6.899,frente+.143,m+.087,.496,.868,barro,true)
+   ventana(s,4.241,frente+.322,m*.62,1.129,3)
+  }
+ }
+ // Estas puertas no se distinguen en la foto. Se conserva el ritmo
+ // del piso bajo anterior y el espacio para las jardineras.
+ b(-l*.23,1.45,v+.04,.94,2.37,.14,0x734731)
+ ventana(l*.205,1.65,v,l*.382,1.56,3)
+ b(u,.045,v+.48,l,.56,1.13,barro)
+ if(!d.detalle)return
+ b(-l*.24,.003,v+1.21,1.47,.33,.37,barro)
+ b(-l*.409,1.58,v+.36,.17,2.76,.17)
+ b(u,alero-.047,frente+.231,l+.041,.097,.131,gris)
+ b(u,cima-.049,-retiro*.5,l,.085,.161,teja)
+ for(const j of [-1,1])for(const k of [-1,1])d.viga(u+j*l*.5,cima+.013,-retiro*.5,
+  u+j*l*.5,alero+.061,k>0?frente+.156:-v-.169,.049,yeso)
+ if(i%2===0){
+  d.esfera(l*.23,.52,v+.97,l*.21,.33,.28,i%4?0x44682d:0x56783e)
+  if(i%4===0)d.arbol(l*.33,v+1.19,3.28,'palma')
+ }
+}
+
 function ajuste(d,w,v,i){
  if(!d.detalle)return
  const b=(x,y,z,l,h,f,c)=>d.caja(x,y,z,l,h,f,0,c)
@@ -418,16 +481,14 @@ function paseo(d){
 // Pendientes y hastiales que se distinguen al fondo del balcón de La Ría.
 // Los índices corresponden a piezas de villaDos. Solo se ajusta el tejado
 // superior. En los pisos ocultos se conserva el tipo de casa anterior.
-const aleroContinuo=new Set([14,15,21,24,25,28,29,30,31,52,53,54,55,56,
+const aleroContinuo=new Set([14,15,21,24,25,28,29,30,31,
  57,58,59,60,61,63,76,77,78,79,80,81,82,83,84,85])
 export function tejaQuintas(d,x,z,a,i,w,f,u,y,h,c){
  if(!aleroContinuo.has(i)){
   d.tejado(0,y,u,w,h,f,c)
   return
  }
- // La hilera junto a los vasos presenta una cumbrera transversal.
- // Tras ella, dos hastiales de fondo claro miran hacia la piscina.
- const piscina=i>=52&&i<=56
+ // Tras la hilera junto a los vasos, dos hastiales de fondo claro miran hacia la piscina.
  const fondo=i===57||i===58
  const ala=i>=76
  if(fondo){
@@ -435,7 +496,7 @@ export function tejaQuintas(d,x,z,a,i,w,f,u,y,h,c){
   const anterior=w;w=f;f=anterior
  }
  const e=fondo?-u:0,v=fondo?0:u
- const teja=piscina?0x9f4934:fondo?0xb45b40:ala?0xad5439:c
+ const teja=fondo?0xb45b40:ala?0xad5439:c
  d.tejado(e,y,v,w,h,f,teja,true)
  const lateral=w*.5-.094
  // Frisos claros y canal bajo el faldón. Mantenerlos dentro del vuelo.
@@ -464,6 +525,7 @@ export function zonasQuintas(d){
 
 export function mejorarQuintas(d,x,z,w,f,a,i){
  if(i===35)return true
+ if(i>=52&&i<=56){filaPiscina(d,x,z,w,f,a,i);return true}
  const hecho=casaPar(d,x,z,w,f,a,i)
  if(!hecho&&i!==87){
   d.orientar(x,z,a)
@@ -490,6 +552,8 @@ export function verQuintas(piezas){
   toma('hastiales','Hastiales junto a la piscina',piezas[55].slice(0,2).concat(.12),
    -4.016,17.379,20.336,1.43,-2.874,8.493,48),
   toma('medianeras','Hileras y medianeras de teja',piezas[80].slice(0,2).concat(.116),
-   -5.779,17.046,17.671,-.245,.092,7.041,55)
+   -5.779,17.046,17.671,-.245,.092,7.041,55),
+  toma('ventanales','Ventanas de la hilera junto a la piscina',piezas[55].slice(0,2).concat(.12),
+   2.951,18.229,10.635,3.381,4.014,5.014,56)
  ]
 }

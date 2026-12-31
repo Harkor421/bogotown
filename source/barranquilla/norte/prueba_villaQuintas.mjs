@@ -21,7 +21,7 @@ const {id,x,z,a,radio}=q
 assert.equal(id,'villa-quintas-bellavista')
 assert.equal(q.ocultar.length,93)
 assert.equal(new Set(q.ocultar.map(p=>p.join())).size,93)
-assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas,hileras,hastiales,medianeras')
+assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas,hileras,hastiales,medianeras,ventanales')
 
 // Controles medidos en las dos tomas del balcón. Coordenadas en píxeles
 // desde la esquina superior izquierda. Los parámetros de la foto incluyen
@@ -54,6 +54,14 @@ const muestrasRGB=[
  [184,112,88,139,92,70],
  [144,87,68,211,145,119],
  [151,103,85,190,157,151]
+]
+// Foto A. B queda tapada por el balcón a esta altura. Los puntos de
+// fachada no entran en la serie anterior de cubiertas con dos encuadres.
+const ventanales=[
+ [53,751913416,493,689,502,712,0x303839],
+ [54,751913417,465,677,460,718,0xb67551],
+ [55,751913418,431,682,430,710,0x303839],
+ [56,751913419,400,679,391,709,0x303839]
 ]
 function verificarTejas(g){
  const posiciones=new T.Matrix4()
@@ -90,6 +98,30 @@ function verificarTejas(g){
   assert.ok(centros[0].distanceTo(centros[1])<.66,String(osm))
  }
  assert.equal(muestras,80)
+ const color=new T.Color()
+ for(const [indice,osm,u,v,U,V,tono] of ventanales){
+  const [x,z]=q.ocultar[indice]
+  const [w,h]=fotos[0]
+  for(const [a,b,c] of [[u,v,0x995239],[U,V,tono]])for(const [du,dv] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){
+   const i=a+du,j=b+dv
+   const r=new T.Raycaster()
+   r.setFromCamera(new T.Vector2(2*i/w-1,1-2*j/h),ojos[0])
+   const hit=r.intersectObject(g,true)[0]
+   const clave=JSON.stringify([osm,i,j])
+   assert.ok(hit?.object.isInstancedMesh,clave)
+   hit.object.getColorAt(hit.instanceId,color)
+   assert.equal(color.getHex(),c,clave)
+   hit.object.getMatrixAt(hit.instanceId,posiciones)
+   const p=new T.Vector3().setFromMatrixPosition(posiciones)
+   // La fachada se adelanta varios metros respecto del centro.
+   // Comparar por separado la distancia perpendicular y la lateral.
+   const lateral=(p.x-x)*Math.cos(.12)-(p.z-z)*Math.sin(.12)
+   const frente=(p.x-x)*Math.sin(.12)+(p.z-z)*Math.cos(.12)
+   assert.ok(Math.abs(lateral)<1&&Math.abs(frente)<5,clave)
+   if(b===v)assert.equal(hit.object.name,'Cubiertas de dos aguas',clave)
+   else assert.ok(frente>1.6&&p.y-cota(x,z)>4,clave)
+  }
+ }
 }
 
 const ojo=new T.Vector3(x,cota(x,z)+1.65,z)
@@ -202,5 +234,7 @@ for(const detalle of [false,true]){
 
 if(listar){
  const huellas=referencias.map(([indice,osm,u,v,x,y])=>({indice,osm,parte:'cubierta',a:[u,v],b:[x,y]}))
- console.log(JSON.stringify({id,fuentes,huellas}))
+ const fila=ventanales.map(([indice,osm,u,v,x,y])=>({indice,osm,cubierta:[u,v],
+  fachada:[x,y],parte:indice===54?'saliente probable':'ventanal probable',fuente:'A'}))
+ console.log(JSON.stringify({id,fuentes,huellas,fila}))
 }

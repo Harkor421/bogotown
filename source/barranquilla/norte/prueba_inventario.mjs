@@ -139,7 +139,8 @@ for(const p of patio65.solidos){
  assert.ok(red.solidosNorte(x,z,.14,0))
 }
 const revisadas=casas.filter(q=>q.modelo==='villa-quintas-bellavista'&&evidencia(q).nivel==='detalle')
-assert.equal(revisadas.length,10)
+assert.equal(revisadas.length,14)
+assert.deepEqual(revisadas.filter(q=>evidencia(q).nota.includes('hilera frente a la piscina')).map(q=>+q.id.split('_').pop()).sort(),[751913416,751913417,751913418,751913419])
 assert.deepEqual(revisadas.filter(q=>evidencia(q).nota.startsWith('Cubierta identificada')).map(q=>+q.id.split('_').pop()).sort(),[751946937,751946938,751946939,751946940,751946947,751946948,751946955,753677981])
 assert.equal(casas.filter(q=>q.barrio==='Palmas Del Rio'&&!q.modelo).length,0)
 const fila49=casas.filter(q=>q.modelo==='villa-hilera-49c')

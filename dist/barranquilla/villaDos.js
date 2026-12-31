@@ -635,16 +635,13 @@ function quintas(d){
    b(0,3.18,0,w+.36,.3,f+.48,terracota)
    return
   }
-  // La hilera junto a la piscina mira hacia la calle privada.
-  // Ventanas corridas hacia el frente y aleros claros bajo la teja.
-  const borde=i>=52&&i<=56
   const teja=tejasQuintas[i%4]
-  b(0,2,0,w,8,f,borde?0xe5ddd0:blanco)
+  b(0,2,0,w,8,f,blanco)
   b(w*.192,4.59,v,w*.556,3.06,1.05,t)
   b(0,6.13,0,w+.23,.21,f+.61)
   if(altos.has(i))d.tejado(0,6.221,0,w+.32,.57,f+.69,teja)
   else tejaQuintas(d,x,z,a,i,w+.32,f+.69,0,6.221,Math.min(1.63,w*.235,f*.26),teja)
-  b(w*.192,4.63,v+.533,w*(borde ? .48:.238),1.34,.115,borde?marino:cristal)
+  b(w*.192,4.63,v+.533,w*.238,1.34,.115,cristal)
   b(-w*.29,4.4,v,w*.282,2.35,.1,marino)
   b(-w*.265,3.32,v+.39,w*.45,.75,.66,marfil)
   b(-w*.23,1.45,v+.04,.94,2.37,.14,0x734731)
@@ -656,14 +653,7 @@ function quintas(d){
    b(.03,7.45,f*.24,w*.51,1.34,.115,cristal)
   }
   if(!d.detalle)return
-  if(borde){
-   d.perfiles(w*.192,4.63,v+.617,w*.48,1.36,.065,5,false,blanco)
-   b(w*.192,4.68,v+.637,w*.48,.067,.073)
-   b(-w*.37,4.391,v+.039,w*.045,2.36,.113)
-   b(-w*.225,4.391,v+.039,w*.042,2.36,.113)
-   b(w*.192,5.39,v+.644,w*.49,.184,.215)
-   if(altos.has(i))d.perfiles(.03,7.45,f*.24+.086,w*.51,1.38,.073,5,false,blanco)
-  }else b(w*.192,4.63,v+.617,.06,1.35,.045)
+  b(w*.192,4.63,v+.617,.06,1.35,.045)
   b(w*.204,1.65,v+.13,.072,1.59,.068)
   b(w*.204,1.65,v+.13,w*.421,.072,.07)
   b(-w*.26,3.44,v+.732,w*.437,.082,.036,antracita)
@@ -672,12 +662,9 @@ function quintas(d){
   b(-w*.43,1.58,v+.53,.17,2.76,.17)
   b(w*.192,6.068,v+.388,w*.602,.18,.79)
   // Faldones y canalones del saliente.
-  if(borde)d.tejado(w*.192,6.21,v+.284,w*.614,.72,1.15,teja)
-  else{
-   for(let k=0;k<4;k++)b(w*.192,6.245+k*.15,v+.26,w*(.57-k*.14),.167,1.11,t)
-   for(const s of [-1,1])
-    d.viga(w*.192,6.88,v+.854,w*(.192+.302*s),6.158,v+.854,.095,terracota)
-  }
+  for(let k=0;k<4;k++)b(w*.192,6.245+k*.15,v+.26,w*(.57-k*.14),.167,1.11,t)
+  for(const s of [-1,1])
+   d.viga(w*.192,6.88,v+.854,w*(.192+.302*s),6.158,v+.854,.095,terracota)
   if(i%2===0){
    d.esfera(w*.23,.52,v+.97,w*.21,.33,.28,i%4?0x44682d:0x56783e)
    if(i%4===0)d.arbol(w*.33,v+1.19,3.28,'palma')

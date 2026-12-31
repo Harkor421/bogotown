@@ -131,6 +131,61 @@ for(const detalle of [false,true]){
   if(!altura)assert.ok(!golpe)
   else assert.ok(golpe&&Math.abs(golpe.point.y-y-altura)<.006,'altura '+[X,Z,altura])
  }
+
+ // Patio de Plaza 59. La posición de la cámara y el ángulo proceden
+ // de la galería, sin utilizar la cornisa vecina para estimar el ojo.
+ {
+  const p=rioPalmarosa[1],foto=p.perspectivas.find(v=>v.vista==='lamas')
+  const [x,y,z]=foto.ojo,o=new T.Vector3(x,cota(...foto.origen)+y,z)
+  const g=-.35361-.897
+  const dir=new T.Vector3(Math.sin(g),-Math.tan(.056911),-Math.cos(g)).normalize()
+  const der=dir.clone().cross(new T.Vector3(0,1,0)).normalize(),arriba=der.clone().cross(dir)
+  const X=-1337.8812,Z=-1144.9985
+  const local59=(u,h,v)=>new T.Vector3(X+Math.cos(.897)*u+Math.sin(.897)*v,
+    cota(X,Z)+h,Z-Math.sin(.897)*u+Math.cos(.897)*v)
+  function proyectar(q){
+   const a=q.clone().sub(o),k=674.969/a.dot(dir)
+   return [512+k*a.dot(der),384-k*a.dot(arriba)]
+  }
+  let mayor=0
+  for(const [x,h,z,u,v] of [
+    [-13.69,.41,-12.81,449,403],[-13.69,3.99,-11.02,403,260],[-13.69,8,-11.025,403,116],
+    [-13.69,9.21,-12.81,450,61],[-8.693,.41,-12.81,662,418],[-8.693,3.99,-11.02,657,258],
+    [-8.693,7.46,-12.81,669,116],[-3.45,3.99,-11.02,940,237],
+    [-3.45,7.46,-12.81,944,88],[-3.45,.41,-12.81,921,429],[-2.69,3.54,-12.57,1002,285]
+  ]){
+   const [i,j]=proyectar(local59(x,h,z))
+   mayor=Math.max(mayor,Math.hypot(u-i,v-j))
+  }
+  assert.ok(mayor<36,mayor)
+  // El cuerpo vecino se proyecta a la izquierda de las rejillas y por
+  // detrás de la T. Se considera también su planta baja completa.
+  const lado=plantas.get(697242599)
+  let derecha=-Infinity
+  for(let k=0;k<lado.length;k+=2)for(const h of [0,9.36]){
+   const [x,z]=centros[2]
+   derecha=Math.max(derecha,proyectar(new T.Vector3(lado[k],cota(x,z)+h,lado[k+1]))[0])
+  }
+  assert.ok(derecha<265,derecha)
+  const [u,v]=centros[1],a=-p.a
+  const localT=(x,h,z)=>new T.Vector3(u+Math.cos(a)*x+Math.sin(a)*z,
+    cota(u,v)+h,v-Math.sin(a)*x+Math.cos(a)*z)
+  let ajuste=0
+  for(const [x,h,z,u,v] of [
+     [3.123,6.357,4.31,304,195],[3.993,6.357,4.31,331,195],
+     [5.466,7.12,4.072,371,166],[-.407,6.312,8.114,91,155],
+     [-.417,5.021,6.911,156,236]
+  ]){
+   const q=localT(x,h,z),[i,j]=proyectar(q)
+   const impacto=new T.Raycaster(o,q.clone().sub(o).normalize(),.05,52).intersectObject(calle,true)[0]
+   assert.ok(impacto&&impacto.point.distanceTo(q)<.64,'Lamas o alero ocultos en '+[u,v])
+   ajuste=Math.max(ajuste,Math.hypot(i-u,j-v))
+  }
+  assert.ok(ajuste<25,ajuste)
+  assert.equal(p.solidos.length,2)
+  assert.ok(!p.solidos.some(t=>ocupa(t,x,z,1.21)))
+  console.log('Patio y lamas',mayor.toFixed(2),ajuste.toFixed(2),derecha.toFixed(2))
+ }
  // Fotos 1, 3 y 5 de El Heraldo (1 de mayo de 2015). Las columnas
  // se refieren a originales de 760 × 390. Se contrasta la arista alta
  // del zócalo, no el corte del canal ni la ropa de los operarios.
