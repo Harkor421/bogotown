@@ -59,12 +59,11 @@ function pabellonBrizo(d){
  b(1.362,2.341,-11.947,30.773,6.978,5.953,frio)
  b(1.352,5.724,-11.963,30.902,.208,6.157,cal)
  b(1.358,5.853,-11.983,30.343,.095,5.496,0xa3a8a4)
- for(const [x,w] of [[-13.006,2.029],[14.374,4.742]]){
+ for(const [x,w] of [[-13.006,2.029]]){
   b(x,2.222,-7.313,w,6.629,3.442,cal)
   b(x,5.666,-7.41,w+.012,.313,3.825,cal)
   b(x,2.956,-5.548,w,.091,.138,acero)
  }
- lamas(14.32,1.695,-5.514,4.202,2.353,17,0x596264)
  lamas(-12.99,1.361,-5.499,1.608,2.8,17,0x626a65)
  for(const k of lado){
   const {b,vidrio}=cara(d,k<0?-14.027:16.751,-10.297,k*PI/2)
@@ -82,25 +81,26 @@ function pabellonBrizo(d){
  }
  // El borde superior del muro frontal recibe un reflector. Los bancos
  // fotografiados tienen un vaciado curvo bajo una losa de piedra.
- b(0,5.071,-4.511,21.411,.092,.197,frio)
- for(const x of [-6.271,1.284,7.412]){
-  b(x,5.202,-4.403,.389,.279,.133,sombra)
-  b(x,5.186,-4.331,.316,.185,.04,luz)
+ d.orientar(...punto(brizo,10.964,0),brizo[2])
+ b(1.298,4.812,-4.511,9.454,.092,.197,frio)
+ for(const x of [-3.234,1.284,5.412]){
+  b(x,4.976,-4.403,.389,.279,.133,sombra)
+  b(x,4.953,-4.331,.316,.185,.04,luz)
  }
- b(-4.783,3.053,-4.571,1.293,5.912,.132,0xc58758)
+
  seto(d,-7.394,-2.692,4.381)
  seto(d,8.787,-2.434,2.521)
  d.adoquin(2.758,-1.049,5.96,2.44,0xc5beb0)
  if(d.detalle){
-  for(let i=0;i<53;i++)b(-4.783,.159+.109*i,-4.494,1.286,.009,.036,0xa36649)
-  for(const x of [3.54,5.91]){
+
+  for(const x of [3.54,5.46]){
    for(let j=0;j<12;j++){
     const puntoArco=a=>[x+.726*cos(a),.186+.403*sin(a),-2.371]
     d.viga(...puntoArco(j*PI/12),...puntoArco((j+1)*PI/12),.037,0xb2a596)
    }
    b(x,.643,-2.397,1.697,.12,.097,0xd1c8b9)
   }
-  for(let j=0;j<8;j++)b(4.735+.593*(j-3.5),1.625,-3.912,.035,1.297,.089,0x253435)
+  for(let j=0;j<8;j++)b(5.127+.593*(j-3.5),1.834,-3.789,.035,1.663,.089,0x253435)
   for(const s of lado)for(let j=0;j<22;j++){
    const u=s*(8.443+j*.165)
    d.esfera(u,.109,-1.529+.127*cos(j*6.87),.12,.076,.113,j%3?0xe5e6dc:0xc3b3a1)
@@ -366,7 +366,7 @@ function pabellonAlameda(d){
 export const buenaEste=[
  {id:'buena-brizo-pabellon',n:'Brizo · Caseta y acceso',dir:'Calle 99 #58-46',
   fuente:'https://images.trvl-media.com/lodging/35000000/34760000/34758300/34758245/2b89a128.jpg?impolicy=resizecrop&ra=fill&rh=575&rw=575',
-  alcance:'Foto de la entrada',...vista(brizo,-8.08,5.12,-5.03,-4.58,-.101,16,5.99),
+  alcance:'Acceso y ventanal desde la calle 99. El fondo del pabellón es estimado.',...vista(brizo,13.94,6.591,15.25,-3.92,-.072,16,5.99),
   ocultar:[[-2723.7,-1968.5]],dibujar:pabellonBrizo},
  {id:'buena-bonavista-pabellon',n:'Altos de Bonavista · Escalinata',dir:'Calle 99 #58-112',
   fuente:'https://cdn2.infocasas.com.uy/repo/img/6827858db3071_infocdn__365222320231109024150jpeg.jpeg',

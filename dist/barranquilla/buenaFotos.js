@@ -267,7 +267,7 @@ function palAcceso(d,p){
 }
 const pPal=[-2886,-1902.9,-.42902941]
 const palmetto=visita('palmetto','Palmetto Towers','Carrera 57 #99-60',521570725,
- pPal,[-4.46,14.52,-2.45,-2.03,-.181],
+ pPal,[-4.46,14.52,-6.12,-2.03,-.132],
  [[-2892.4,-1955.8,-.47,-1],[-2839.5,-1928,-.47,1]],palTorres,palAcceso,
  [rect(pPal,0,-3.78,20.4,3.88),rect(pPal,-7.08,-1.12,6.16,1.58),rect(pPal,7.42,-1.21,5.49,1.27)])
 portales[521570725]={x:pPal[0],z:pPal[1],ancho:20.68}
@@ -477,6 +477,20 @@ function balconBrizo(d,b,y){
 function briTorres(d,t){
  const {b,ventana,terraza,remate,alta}=obra(d,t)
  const H=50.17
+ // Dos testeros se ven completos desde la otra acera de la calle 99.
+ // Se conserva la ranura vertical entre las alas. En el extremo junto
+ // a la reja la segunda hoja de arcilla sobresale de la primera.
+ const ciego=s=>t[2]>PI&&s===-1||t[2]===2.84&&s===1
+ for(const s of lados)if(ciego(s)){
+  b(14.832,24.815,s*6.737,1.921,51.648,7.62,0xce8058)
+  b(16.395,24.815,s*4.836,2.179,51.65,3.879,0xbb6f4c)
+  b(15.71,24.883,s*8.593,.326,51.43,3.823,0xd1845e)
+  if(alta){
+   b(15.875,25.107,s*6.913,.072,50.864,.141,0xa05e43)
+   b(15.901,25.107,s*10.44,.13,50.87,.193,0xe49b72)
+   for(let j=0;j<15;j++)b(15.876,4.41+3.04*j,s*8.611,.017,.028,3.501,0xbc7856)
+  }
+ }
  b(2.5,H/2-1,0,11,H+2,8.1,gris)
  for(const s of lados){
   b(0,H/2-1,s*6.72,30.51,H+2,7.61,cal)
@@ -493,6 +507,7 @@ function briTorres(d,t){
    const y=4.42+i*3.04
    for(const r of lados){
     ventana(r*12.94,y+1.46,s*10.56,2.54,1.57,tono(i,r+s),i<5)
+    if(r===1&&ciego(s))continue
     b(15.291*r,y+1.47,s*6.593,.144,1.57,3.55,tono(i+1,s+r))
     if(alta){
      b(15.385*r,y+1.46,s*6.62,.067,1.551,.068,aluminio)
@@ -527,63 +542,144 @@ function briTorres(d,t){
   remate(H,30.5,7.61,cal,0,s*6.72)
  }
 }
+// La segunda vista enseña un tercer óculo detrás de las palmas.
+// La perforación atraviesa toda la losa, incluida la cara inferior.
+// Las tapas extruidas son horizontales y no reciben acabado de muro.
+const huecosBrizo=[-5.819,.323,6.465]
+const radioBrizo=2.396
+function marquesinaBrizo(d,b){
+ const r=radioBrizo
+ d.superficie(0,6.198,0,'Brizo · tres lucernarios',T=>{
+  const s=new T.Shape()
+  s.moveTo(-14.67,-2.061);s.lineTo(11.52,-2.061)
+  s.lineTo(11.52,4.503);s.lineTo(-14.67,4.503);s.closePath()
+  for(const x of huecosBrizo){
+   const h=new T.Path()
+   h.absarc(x,0.835,r,0,2*PI,true)
+   s.holes.push(h)
+  }
+  const geometria=new T.ExtrudeGeometry(s,{depth:.613,curveSegments:d.detalle?24:12,bevelEnabled:false}).rotateX(-PI/2)
+  return {geometria}
+ },0xe6e0d6)
+ for(const x of huecosBrizo){
+  for(let i=-4;i<=4;i++){
+   const z=i*.515,h=Math.sqrt(r*r-z*z)
+   b(x,6.469,-0.835+z,h*2+.014,.159,.094,0x625446)
+  }
+  if(!d.detalle)continue
+  for(let i=0;i<36;i++){
+   const a=(i+.5)*PI/18
+   b(x+r*cos(a),6.199,-0.835+r*sin(a),.428,.081,.104,0x847d70,PI/2-a)
+  }
+ }
+ // Canto ancho a la derecha sobre tres apoyos redondos, de frente
+ // al carril, y pantalla de arcilla en el lado de las palmeras.
+ b(10.928,4.563,1.48,1.195,4.123,1.157,0xe5dfd4)
+ b(11.366,4.594,-1.738,.307,3.976,5.284,0xe8e1d5)
+ b(10.923,2.771,-1.205,1.196,.417,6.444,0xddd4c8)
+ for(const z of [1.662,.879,.096]){
+  d.tronco(10.947,1.311,z,.178,.178,2.774,0xd6d3c9)
+  b(10.953,2.451,z,.573,.297,.61,0xd7d3cb)
+ }
+ for(const x of [-13.796,-13.04,-12.284])d.tronco(x,3.11,1.512,.154,.154,6.392,0xe1dbcd)
+ b(-5.87,2.857,-5.184,4.554,6.743,2.511,0xc07551)
+ b(-3.754,2.937,-4.866,.384,6.596,1.835,0xbd704c)
+ if(d.detalle){
+  b(-3.504,2.255,-4.313,.141,4.582,.268,0x342522)
+  b(10.931,5.657,2.074,1.173,.027,.027,0xbfbab1)
+  for(const z of [-2.537,-1.72,-.903,-.086])b(11.532,4.245,z,.025,3.147,.017,0xb2a992)
+  for(const u of [-8.991,-2.763,3.391,9.739]){
+   b(u,6.166,-1.015,.244,.042,.244,0x9a9084)
+   b(u,6.141,-1.014,.193,.028,.19,0xffefd1)
+  }
+ }
+}
+function andenesBrizo(d,p){
+ // Coordenadas de la portería en el sistema de la planta 682830838.
+ const {b,alta}=obra(d,p)
+ const suelo=.698
+ b(23.777,suelo+1.31,5.216,1.677,2.613,.22,0x6b594c)
+ b(23.761,suelo+1.304,5.339,1.499,2.447,.076,0xbabbb3)
+ b(23.76,suelo+2.694,5.225,1.826,.157,.316,0x735444)
+ if(alta)for(let i=0;i<4;i++)d.perfiles(23.784,suelo+.393+.602*i,5.409,1.443,.526,.047,8,true,0x8d8d87)
+ for(let j=0;j<6;j++){
+  const u=26.881+4.404*j,h=suelo+.147*j
+  b(u,h-.12,5.008,4.411,1.293,.32,0xa0917e)
+  b(u,h+.54,5.004,4.421,.078,.394,0xd4c9b4)
+  b(u,h+1.49,4.969,4.379,1.899,.06,0x524c44)
+  if(alta){
+   d.perfiles(u,h+1.493,5.107,4.376,1.889,.157,22,false,0xe3dacb)
+   b(u-2.142,h+1.508,5.103,.129,1.99,.131,0x8b7b6b)
+  }else for(let k=-4;k<=4;k++)b(u+k*.49,h+1.49,5.08,.126,1.869,.174,0xd0cabc)
+ }
+ // El césped termina antes del borde de la calzada 13623.
+ for(let j=0;j<6;j++){
+  const x=25.34+4.416*j,h=suelo+.148*j
+  b(x,h-.326,7.166+.131*j,4.437,.62,3.797+.262*j,0x657243)
+  if(alta){
+   b(x,h+.011,9.095+.262*j,4.426,.104,.149,0xc7c1b0)
+   if(j===2||j===5)d.arbol(x,7.529,6.041+(j%3)*.326)
+  }
+ }
+ if(!alta)return
+ for(let j=0;j<8;j++){
+  const u=12.581+j*1.031
+  b(u,.603+.029*j,5.898,.552,.037,1.084,0xe2dfcb,-.194)
+ }
+}
 function briAcceso(d,p){
- const {b,placa,lobby,jardin,alta}=obra(d,p)
- b(0,2.54,-7,24,6.38,4.04,0xe6e8e6)
- b(0,1.05,-4.94,22.13,3.51,.16,noche)
- lobby(8.9,0,-4.78,2.83)
- b(-4.8,2.81,-4.7,1.24,6.28,.21,cobre)
- b(0,4.04,-4.85,21.3,1.97,.79,cal)
- // El nombre de la fachada lleva una sola z. La ficha cartográfica usa «Brizzo».
- placa('BRIZO',0,3.93,-4.392,2.96)
- placa('CALLE 99 No. 58-46',0,3.44,-4.392,2.68)
- for(const s of lados){
-  const x=.27*s
-  d.viga(x-.32,4.53,-4.35,x+.32,4.81,-4.35,.082,s<0?0x509777:0x00858f)
+ const [X,Z]=punto(p,10.964,0)
+ const {b,placa,lobby,alta}=obra(d,[X,Z,p[2]])
+ // La planta escuadrada de la caseta se queda donde estaba. Se desplaza
+ // el eje del letrero con respecto a ella por el cruce de las dos fotos.
+ b(-8.821,2.149,-7.01,29.547,6.299,4.038,0xe1dcd4)
+ b(-1.294,1.002,-4.957,13.714,3.435,.177,noche)
+ lobby(8.94,0,-4.781,2.824,-.117)
+ b(1.298,3.764,-4.86,9.446,2.005,.79,cal)
+ b(1.299,3.297,-4.454,9.437,.014,.036,0xb5b0a8)
+ placa('BRIZO',0,3.813,-4.392,1.819)
+ placa('CALLE 99 No. 58-46',0,3.12,-4.392,2.68)
+ for(const i of [-1,1]){
+  const c=i<0?0x609852:0x0e7179,x=i*.182
+  for(let j=-5;j<5;j++){
+   const t=k=>[x+.129*k,4.333+.219*sin(k*.501),-4.362+.017*i]
+   d.viga(...t(j),...t(j+1),.067,c)
+  }
  }
- b(4.75,.26,-3.79,5.16,1.39,1.21,arena)
- b(4.74,1.66,-4.04,5.13,1.45,.21,0x2c505b)
- // Isla ajardinada, lector y reflector junto al carril fotografiado.
- b(-3.117,.039,1.667,1.459,.403,4.126,estuco)
- b(-3.081,.258,1.636,1.337,.26,3.968,0x738443)
- b(-2.987,.729,3.294,.179,1.472,.192,0x1f2a2a)
+ b(5.119,.257,-3.79,5.213,1.39,1.217,0xb9ac99)
+ b(5.129,1.839,-4.068,5.169,1.785,.292,0x324646)
+ b(5.123,2.838,-3.851,5.344,.31,.72,0xbeb9ac)
+ for(const y of [1.01,2.68])b(5.128,y,-3.793,5.24,.071,.229,gris)
+ d.cristalClaro(5.127,1.842,-3.851,5.09,1.609,.061,0x62867f)
+ // Jardín de la separación de carriles, pivote de lectura y reflector.
+ b(6.706,.134,4.502,1.349,.474,4.437,estuco)
+ b(6.703,.316,4.474,1.194,.193,4.338,0x738443)
+ b(6.836,.764,5.997,.173,1.527,.181,0x1f2a2a)
  if(alta){
-  b(-2.973,1.299,3.428,.232,.333,.113,0x343b39)
-  b(-2.981,1.328,3.495,.161,.143,.047,aluminio)
-  b(-2.624,.451,3.366,.229,.219,.18,basalto)
-  b(-2.619,.469,3.476,.189,.143,.056,cal)
-  for(let j=0;j<9;j++){
-   for(const s of lados)d.esfera(-3.102+s*.348,.379+.043*cos(j*1.32),.031+j*.356,.367,.274,.346,
-    j%3?0x9cac45:0xa3ad5b)
+  b(6.839,1.297,6.109,.224,.334,.115,0x343b39)
+  b(6.848,1.316,6.175,.158,.148,.032,aluminio)
+  b(7.146,.494,6.019,.273,.179,.23,basalto)
+  b(7.151,.565,6.111,.213,.137,.056,cal)
+  for(let j=0;j<11;j++)for(const s of lados)d.esfera(6.701+s*.306,.46+.043*cos(j*1.32),2.613+j*.354,.359,.277,.324,
+   j%3?0x9cac45:0xa3ad5b)
+  for(const x of [3.54,5.46]){
+
+   b(x,.65,-2.66,1.902,.15,.55,estuco)
+   for(const s of lados)b(x+.81*s,.31,-2.66,.199,.75,.526,gris)
   }
-  for(const x of [3.54,5.91]){
-   b(x,.65,-2.66,1.67,.15,.55,estuco)
-   for(const s of lados)b(x+.67*s,.31,-2.66,.12,.75,.52,gris)
-  }
-  for(const s of lados){
-   for(let i=0;i<3;i++)d.arbol(s*(10.55+i),-1.31-.67*(i%2),6.36+i*.61,'palma')
-   for(let i=0;i<11;i++)b(s*5.5,.23+i*.14,-3.46,5.52,.058,.09,0x684734)
+  d.perfiles(-1.177,.781,-4.121,6.014,1.162,.089,8,true,0x654635)
+  for(let j=0;j<4;j++)d.perfiles(-9.213,.709+1.306*j,-4.121,1.792,1.142,.105,8,true,0xab9885)
+ }
+ for(let j=0;j<3;j++){
+  const x=-12.751+j*2.872,z=3.093+.42*j
+  b(x,-.124,z,2.881,.442,4.416,0x596839)
+  if(alta){
+   d.arbol(x,z,6.888+1.36*cos(2.642*j),'palma')
+   for(let k=0;k<5;k++)d.esfera(x-.941+.453*k,.376,z+1.98,.51,.239,.399,0x92a340)
   }
  }
- for(const r of lados){
-  b(r*10.36,2.67,-.72,.41,6.74,.49,cal)
-  b(0,5.72,-3.66+r*2.57,21.31,.62,1.56,cal)
-  jardin(12.94*r,-2.84,4.26,8.03)
- }
- for(let j=-1;j<2;j++)b(9.26*j,5.72,-3.66,2.78,.61,3.61,cal)
- for(const s of lados){
-  const x=s*4.63
-  for(let i=0;i<20;i++){
-   const a=i*PI*.1
-   b(x+2.97*cos(a),5.68,-3.66+1.74*sin(a),.99,.57,.17,0xa0a5a3,atan2(1.74*cos(a),2.97*sin(a)))
-  }
-  for(let i=-8;i<=8;i++){
-   const h=1.73*Math.sqrt(1-(i*.35/2.97)**2)
-   b(x+i*.35,5.71,-3.66,.093,.18,h*2,basalto)
-   for(const r of lados)b(x+i*.35,5.72,-3.66+r*(1.78+h)/2,.356,.56,1.8-h,cal)
-  }
-  if(alta)for(let i=0;i<3;i++)b(x+i-.97,.77,-4.18,.29,1.67,.29,gris)
- }
+ marquesinaBrizo(d,b)
+ andenesBrizo(d,p)
 }
 // La manzana comparte el contorno OSM con Altos de Bonavista.
 // La caseta larga 682830838 corresponde al acceso 58-46. La caseta
@@ -594,9 +690,9 @@ const pBri=[-2732.4544,-1974.1821,4.2705]
 portales[677562758]={x:-2718.3526,z:-2001.07,ancho:89.12}
 // El cuello de 682830845 queda al lado opuesto de los otros dos.
 // Se invierte el alzado con el núcleo y las logias, sin mover su centro.
-const brizzo=visita('brizzo','Brizo','Calle 99 #58-46',677562758,pBri,[5,24,0,-5,-.093],
+const brizzo=visita('brizzo','Brizo','Calle 99 #58-46',677562758,pBri,[15.621,23.919,10.962,-4.4,-.084],
  [[-2699.7,-1921.2,2.7],[-2650.8,-1950.5,2.84],[-2732.7,-1936.8,2.7+PI]],briTorres,briAcceso,
- [rect(pBri,0,-6.97,23.76,4.14)])
+ [rect(pBri,1.355,-7.014,29.265,4.121)])
 
 const [bx,bz]=punto([-2732.7,-1936.8,2.7+PI],-5.948,-10.844)
 brizzo.perspectivas=[
@@ -605,6 +701,23 @@ brizzo.perspectivas=[
 ]
 
 instalarPlazoleta(brizzo)
+for(const [x,z,w,l,h] of [
+ [21.953,5.197,1.787,.268,2.758],[37.911,5.043,26.478,.307,2.569],
+ [21.897,.721,.516,2.213,2.788],[17.67,4.502,1.349,4.437,.5],
+ [15.699,-3.299,5.236,2.311,2.991],[5.094,-5.184,4.554,2.511,5.716]
+]){
+ brizzo.solidos.push(rect(pBri,x,z,w,l))
+ brizzo.altosSolidos.push(h)
+}
+function vistaBrizo(vista,nombre,u,h,v,a,inclinacion,campo){
+ const [x,z]=punto(pBri,u,v)
+ return {vista,nombre,origen:pBri.slice(0,2),ojo:[x,h,z],rumbo:a-pBri[2],inclinacion,campo}
+}
+brizzo.perspectivas.push(
+ vistaBrizo('calle-99','Brizo desde la otra acera',37.661965,3.066835,27.14594,-.544463,.037970,64.00866),
+ vistaBrizo('lucernarios','Tres lucernarios y caseta',22.789,1.768,11.764,-.79104,-.272392,70.019),
+ vistaBrizo('reja','Reja y testero de ladrillo',30.29,2.583,12.844,-.285,-.279,64))
+
 
 // La rampa del patio termina en la esquina que deja libre la torre.
 // La foto enseña el cerramiento lateral y el pasillo hasta el núcleo
