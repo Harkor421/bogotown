@@ -24,7 +24,7 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
 | Total | 110 | 377 | 328 | 17 | 14 | 108 | 5 | 464 |
 
-832 huellas tienen alguna referencia visual del sitio o del conjunto, con 753 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 591 huellas con modelo.
+832 huellas tienen alguna referencia visual del sitio o del conjunto, con 757 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 591 huellas con modelo.
 
 [Revisar 1893 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 

@@ -42,50 +42,136 @@ function taller(d,p){
 const altos=[[-2790.5,-1513.3,-.344],[-2786.4,-1524,PI-.344]]
 // Cuatro salientes por ala, calculados desde los vértices del contorno.
 // Las fachadas se miran en sentidos opuestos, con un corredor entre ellas.
+// Cada molde reúne la losa y las tres series de vanos. A distancia
+// se conserva el contorno blanco del balcón con menos perfiles.
+const nivelesAltos=8,pasoAltos=2.68,aleroAltos=3.06+nivelesAltos*pasoAltos
+function balconesAltos(d,k,j,w){
+ const y=3.06+k*pasoAltos
+ d.planta('altos53-'+(j?'patio':'calle')+'-'+k%2,0,y,0,0,w/21,b=>{
+  if(j){
+   // En el reverso los huecos quedan separados por franjas claras.
+   // La toma oblicua no permite contar barrotes ni ver el antepecho.
+   for(const s of pares){
+    for(const x of [2.009,8.205]){
+     const u=s*x
+     b(u,1.19,4.017,2.347,1.558,.136,0xb8b6a8)
+     b(u,1.212,4.103,2.177,1.364,.086,vidrios[(k%2)+1])
+     if(d.detalle){
+      b(u,1.211,4.167,.055,1.37,.038,cal)
+      b(u,.484,4.148,2.506,.121,.265,cal)
+     }
+    }
+    b(s*5.538,1.401,4.057,1.073,1.863,.156,0x51514c)
+    b(s*5.538,.581,4.173,1.361,.469,.127,cal)
+    b(s*4.73,1.178,-4.171,6.449,1.367,.098,vidrios[(k%2)+1])
+   }
+   return
+  }
+  for(const [x,l,n] of [[-7.81,3.99,3],[0,8.65,6],[7.81,3.99,3]]){
+   const color=vidrios[k%2+Number(x===0)]
+   b(x,1.204,4.014,l+.084,2.071,.104,acero)
+   b(x,1.201,4.088,l-.02,1.982,.087,color)
+   b(x,0,4.357,l+.147,.169,.956,cal)
+   b(x,.939,4.776,l+.126,.103,.104,cal)
+   if(!d.detalle){b(x,.449,4.751,l,.849,.072,acero);continue}
+   for(let i=1;i<n;i++)b(x+l*(i/n-.5),1.208,4.161,.048,1.974,.052,cal)
+   {
+    const m=3*n
+    for(let i=0;i<=m;i++){
+     const u=x+l*(i/m-.5)
+     b(u,.406,4.768,.052,.737,.071,cal)
+     if(i<m){
+      const a=l/m
+      // Dos escalones forman el arranque del arco de cada barrote.
+      b(u,.78,4.768,a*.36,.132,.072,cal)
+      b(u,.868,4.768,a*.69,.094,.072,cal)
+     }
+    }
+   }
+  }
+  for(const s of pares)b(s*4.73,1.178,-4.171,6.449,1.367,.098,vidrios[k%2])
+ })
+}
+function cercaAltos(d){
+ const p=altos[0]
+ // El eje de acceso inventariado queda libre entre los dos postigos.
+ for(let i=0;i<13;i++){
+  const x=-51.16+i*7.748
+  d.orientar(...mundo(p,x,6.83+x*.0058),p[2])
+  d.planta('altos53-cerca',0,0,0,0,1,b=>{
+   b(0,.024,0,7.746,1.143,.184,0xb7a36c)
+   b(0,.618,0,7.759,.087,.259,cal)
+   b(0,1.789,0,7.757,.083,.122,cal)
+   for(const u of [-3.874,0]){
+    b(u,.834,0,.301,2.357,.292,cal)
+    b(u,2.037,0,.389,.102,.387,cal)
+   }
+   if(d.detalle)for(let k=0;k<39;k++)b((k-19)*.197,1.281,0,.043,1.352,.051,0xdedfd7)
+  })
+ }
+ // Caseta clara bajo dos cubiertas superpuestas y ventilación romboidal.
+ d.orientar(...mundo(p,47.401,6.145),p[2])
+ const b=(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)
+ b(0,.073,0,3.628,1.689,1.774,crema)
+ b(0,2.326,0,3.682,.208,1.893,crema)
+ b(0,1.566,0,3.391,1.316,1.56,sombra)
+ for(const s of pares)for(const t of pares)b(1.696*s,1.573,.762*t,.258,1.435,.272,crema)
+ d.tejado(0,2.421,.067,4.216,.612,2.233,0xa45342)
+ if(!d.detalle)return
+ for(const s of pares)b(s*1.474,3.047,-.64,.061,1.098,.068,cal)
+ b(0,3.553,-.623,3.197,.092,.986,0x494038)
+ function celosia(x,z,w,s){
+  const h=1.33
+  for(let i=-h;i<w;i+=.238)for(const k of pares){
+   const a=Math.max(0,-i),b=Math.min(h,w-i)
+   if(b-a<.024)continue
+   const u=i+a-w/2,v=i+b-w/2
+   d.viga(x+(s?0:u),1.566+k*(a-h/2),z+(s?u:0),
+    x+(s?0:v),1.566+k*(b-h/2),z+(s?v:0),.038,cal)
+  }
+ }
+ celosia(0,.846,3.232,false)
+ celosia(1.753,0,1.478,true)
+}
+function vistaAltos(vista,nombre,j,x,h,z,u,y,v,campo,encuadre){
+ const p=altos[j],[X,Z]=mundo(p,x,z),[U,V]=mundo(p,u,v)
+ return {vista,nombre,origen:p.slice(0,2),ojo:[X,h,Z],rumbo:atan2(U-X,Z-V),
+  inclinacion:atan2(h-y,Math.hypot(U-X,V-Z)),campo,encuadre}
+}
 function parque(d){
  const huecos=[[-38.27,20.90],[-13.03,21.78],[13.29,20.69],[40,21.03]]
  for(const [j,p] of altos.entries()){
   const {b,alta,gradas}=taller(d,p)
-  const marfil=0xf1eed9,maiz=0xd9bb78,azul=0x1947a5
+  const marfil=0xf1eed9,maiz=j?0xcdb36c:0xd9bb78,azul=0x1947a5
   for(const [i,[u,w]] of huecos.entries()){
    // El terreno baja casi cinco metros. Cada crujía tiene su propia
    // cota y la medianera absorbe el salto entre secciones.
    const x=j?-u:u
-   const {b,vidrio,jardin}=taller(d,[...mundo(p,x,0),p[2]])
+   const {b,jardin}=taller(d,[...mundo(p,x,0),p[2]])
    const l=[-52.12,-25.88,.44,26.52][i],r=[-25.88,.44,26.52,52.12][i]
    const m=((l+r)*.5-u)*(j?-1:1)
-   b(m,6.77,-1.48,r-l,16.84,5.35,crema)
-   b(m,15.32,-1.48,r-l,.27,5.82,cal)
-   b(0,6.73,2.52,w,16.82,2.86,marfil)
-   b(0,15.32,2.57,w+.33,.28,3.07,cal)
-   b(0,1.27,3.96,w-.32,3.55,.16,azul)
-   if(alta){
+   const ala=r-l,H=aleroAltos
+   b(m,(H-3.816)/2,-1.48,ala,H+3.816,5.35,crema)
+   b(m,H,-1.48,ala,.27,5.82,cal)
+   b(0,(H-3.816)/2,2.52,w,H+3.816,2.86,marfil)
+   b(0,H,2.57,w+.33,.28,3.07,cal)
+   d.tejado(m,H+.129,0,ala+.037,1.386,8.901,j?0x993f39:0x87483f,true)
+   // Amarillo en el testero y el plano retranqueado del núcleo.
+   const lateral=(j?-1:1)*(r-u-2.489)
+   b(lateral,H*.5,2.067,4.083,H,1.74,maiz)
+   if(j){
+    b(lateral,H+2.068,-.176,3.718,3.946,3.526,cal)
+    b(lateral,H+4.067,-.176,3.899,.14,3.793,cal)
+    if(i===3)b(m-ala*.5,H*.5,-1.544,.181,H,5.265,maiz)
+   }
+   b(0,1.27,3.96,w-.32,3.55,.16,j?0x6a604f:azul)
+   if(alta&&!j){
     for(let y=.23;y<3;y+=.25)b(0,y,4.049,w-.36,.012,.025,0x32609f)
     for(let t=-w*.5+.54;t<w*.5;t+=.54)b(t,1.5,4.044,.017,3,.026,0x3868b5)
    }
-   for(const s of [-.48,0,.48])b(s*w,1.41,4.06,.43,3.37,.4,0x5ca8b8)
-   for(const s of pares)b(s*w*.233,9.08,4,.81,12.18,.26,maiz)
-   for(let k=0;k<4;k++){
-    const y=3.06+k*3
-    for(const [t,r] of [[-.372,.19],[0,.412],[.372,.19]]){
-     const X=t*w,W=w*r
-     vidrio(X,y+1.34,4.013,W,2.23,t?3:6,i+k)
-     b(X,y,4.35,W+.21,.185,.96,cal)
-     b(X,y+1.04,4.78,W+.13,.098,.103,cal)
-     if(!alta){b(X,y+.48,4.745,W,.86,.06,acero);continue}
-     const n=Math.ceil(W/((k>1||j) ? .6 : .415))
-     for(let l=0;l<=n;l++){
-      const h=X+W*(l/n-.5)
-      b(h,y+.44,4.78,.061,.79,.063,cal)
-      if(k>1||j)b(h,y+.89,4.78,.059,.24,.067,cal)
-      else if(l<n)for(const a of pares){
-       const m=h+W/(2*n)
-       d.viga(m+a*W/(2*n),y+.774,4.78,m,y+1.02,4.78,.031,cal)
-      }
-     }
-    }
-    for(const s of pares)b(s*w*.225,y+1.34,-4.168,w*.307,1.44,.102,vidrios[(i+k)%6])
-   }
+   for(const s of [-.48,0,.48])b(s*w,1.41,4.06,.43,3.37,.4,j?cal:0x5ca8b8)
+   for(const s of pares)b(s*w*.233,(H+3)/2,4,.81,H-3,.26,maiz)
+   for(let k=0;k<nivelesAltos;k++)balconesAltos(d,k,j,w)
    if(!j){
     jardin(0,5.45,w-2.92)
     for(const s of pares)d.arbol(s*6.4,5.23,7.43+.6*sin(i+s),'palma')
@@ -107,6 +193,7 @@ function parque(d){
    gradas(0,3.78,3.44,.51,4,0xb5a699)
   }
  }
+ cercaAltos(d)
  d.orientar()
 }
 
@@ -612,6 +699,12 @@ export const buenaDos=[
  {id:'buena-altos-parque',n:'Altos del Parque',dir:'Carrera 53 · Altos del Parque',
   fuente:'https://cf.bstatic.com/xdata/images/hotel/max1024x768/768629670.jpg?k=a2e9e56c01c1c3fcb6c548fc48d521e0bc8e6e6c58e2f7806fad3b40b0f0b9c1&o=',
   residenciaPropia:683340793,...camara(altos[0],60.5,22,52.4,3.63,-.213),
+  perspectivas:[
+   vistaAltos('balcones','Balcones de la carrera 53',0,54.39,.524,15.967,38,9.67,4.1,69,.792),
+   vistaAltos('cubiertas','Ala posterior y cubiertas',1,-82,51.6,83,-11.8,13.96,1.714,43,.804),
+   vistaAltos('caseta','Celosía y caseta',0,51.401,.505,14.736,47.055,.393,6.486,46,.61)
+  ],
+  alcance:'Acceso, balcones y caseta por fotos de calle. Reverso y cubierta por vista aérea de 2016. Alturas y pasos interiores estimados.',
   ocultar:altos.map(([x,z])=>[x,z]),dibujar:parque},
  {id:'buena-atlantis',n:'Atlantis Suites',dir:'Carrera 52 #94-318',fuente:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/8b/13/ce/atlantis-suites.jpg?h=-1&s=1&w=700',
   perspectivas:[{vista:'escalera',nombre:'Escalera de Atlantis Suites',origen:torre.slice(0,2),

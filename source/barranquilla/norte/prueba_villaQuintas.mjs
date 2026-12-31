@@ -21,7 +21,7 @@ const {id,x,z,a,radio}=q
 assert.equal(id,'villa-quintas-bellavista')
 assert.equal(q.ocultar.length,93)
 assert.equal(new Set(q.ocultar.map(p=>p.join())).size,93)
-assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin')
+assert.equal(q.perspectivas.map(v=>v.vista).join(','),'portico,meson,galeria,agua,parque,cancha,pares,adoquin,sala-quintas,balcon-quintas,cocina-quintas')
 const ojo=new T.Vector3(x,cota(x,z)+1.65,z)
 let intermedio
 for(const detalle of [false,true]){
@@ -85,20 +85,31 @@ for(const detalle of [false,true]){
    cam.position.copy(o)
    cam.lookAt(o.clone().add(d))
    cam.updateMatrixWorld(true)
-   // Contorno simplificado del vaso. La galería de U4451930 es de 1000 × 562.
-   // Los extremos de la elipse infantil se aproximan por sus radios en planta.
-   const bordes=[[-4.35,-5.7,879,534],[-4.16,-4.08,818,404],[-4.638,-3.316,1000,365],
-    [-4.498,-3.782,983,384],[-3.87,-2.36,760,292],[3.65,5.9,319,182],[-.15,6,578,180],
-    [-.55,1.6,517,228],[-1.45,-.3,651,260],[-3.65,-1.1,749,289],[-2.78,3.86,714,203],
-    [-2.78,.54,717,241],[-4.44,2.2,868,220],[-1.12,2.2,563,220]]
-   let error=0
-   for(const [a,b,i,j] of bordes){
-    const p=new T.Vector3(v.origen[0]+a,cota(...v.origen)+.221,v.origen[1]+b).project(cam)
-    error+=(500+500*p.x-i)**2+(281-281*p.y-j)**2
-   }
-   const rms=Math.sqrt(error/bordes.length)
-   console.log('Desviación de los 14 puntos de piscina',rms.toFixed(1),'px')
-   assert.ok(rms<68,'No coincide la vista aproximada de los vasos')
+   // Mismos diez puntos y cuatro extremos visibles que en la foto 15.
+   // Se miden los vértices del colisionador que también usa el dibujo.
+   const [mayor,menor]=patioQuintas[0].solidos.map(m=>{
+    const pts=[]
+    for(let k=0;k<m.length;k+=2){
+     const p=new T.Vector3(m[k],cota(...v.origen)+.221,m[k+1]).project(cam)
+     pts.push([500+500*p.x,281-281*p.y])
+    }
+    return pts
+   })
+   const bordes=[[4,879,534],[5,818,404],[10,1000,365],[8,983,384],[18,760,292],
+    [1,319,182],[0,578,180],[21,517,228],[20,651,260],[19,749,289]]
+   const dist=bordes.map(([k,x,y])=>Math.hypot(mayor[k][0]-x,mayor[k][1]-y))
+   const extremos=(k,f)=>f(...menor.map(p=>p[k]))
+   // Los extremos de una elipse en perspectiva no son los radios en planta.
+   dist.push(extremos(1,Math.min)-203,extremos(1,Math.max)-241,
+    extremos(0,Math.max)-868,extremos(0,Math.min)-563)
+   const rms=Math.sqrt(dist.reduce((s,r)=>s+r*r,0)/dist.length)
+   console.log('Desviación de los 14 controles de piscina',rms.toFixed(2),'px')
+   assert.ok(rms<11&&Math.max(...dist.map(Math.abs))<32,'Se desplazó el borde de la piscina')
+   // Puntos reservados de la curva y las diagonales, fuera del ajuste de cámara.
+   const arcos=[[6,906,394],[7,951,389],[11,987,349],[13,951,330],
+    [15,880,308],[17,810,297],[3,0,470]]
+   const curva=arcos.map(([k,x,y])=>Math.hypot(mayor[k][0]-x,mayor[k][1]-y))
+   assert.ok(Math.max(...curva)<24,'Se perdió la curvatura de la escalinata')
   }
  }
  const p=patioQuintas[0]

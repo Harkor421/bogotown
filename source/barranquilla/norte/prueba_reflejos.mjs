@@ -245,3 +245,33 @@ for(const detalle of [true,false]){
  }
  console.log('Trivento · balcones y piedra partida',sillas.length,'respaldos')
 }
+
+// Las aristas de los paños coinciden en ambos triángulos incluso en las
+// esquinas de la 49C que se apartan de una planta rectangular.
+for(const clave of ['villa-49c-velero','villa-49c-quiebres','villa-47-fondo-84']){
+ const q=red.norte.get(clave),[x,z]=q.ocultar[0]
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(Math.floor(x/256),Math.floor(z/256),detalle)
+  q.dibujar(d)
+  const g=d.terminar()
+  const m=g.children.find(o=>o.geometry?.type==='ExtrudeGeometry')
+  assert.ok(m,clave)
+  const {panoQV:a,position:p,normal:n}=m.geometry.attributes
+  if(!detalle){assert.ok(!a);continue}
+  assert.equal(a.count,p.count)
+  assert.equal(m.material.defines.CONTORNO_QV,1)
+  assert.ok(a.array.every(Number.isFinite))
+  m.updateMatrixWorld(true)
+  for(let i=0;i<a.count;i++){
+   if(Math.abs(n.getY(i))>.99)continue
+   const t=new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld)
+   assert.ok(Math.abs(cota(t.x,t.z)-a.getW(i)-m.position.y)<.002)
+   assert.ok(Math.abs(Math.abs(a.getX(i))-.5*a.getY(i))<.002)
+  }
+  const shader={...T.ShaderLib.lambert,uniforms:{}}
+  m.material.onBeforeCompile(shader)
+  assert.ok(shader.fragmentShader.includes('float pieQV'))
+  assert.ok(shader.vertexShader.includes('attribute vec4 panoQV'))
+ }
+}
+console.log('Paños con desnivel y acabados cercanos',3)

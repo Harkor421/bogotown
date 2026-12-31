@@ -1,5 +1,6 @@
 // Quintas de Bellavista. Fotos 1 a 15 de FazWaz U4451930.
 // El trazado manda sobre la posición de cada frente. Ver villaQuintas.md.
+import {casaDeMuestra,vistasMuestra} from './villaQuintasCasa.js'
 import {cota} from './terreno.js'
 const {sin,cos,atan2,PI,hypot}=Math
 const cal=0xf7f4e9,yeso=0xeceae6,gris=0x929591,bronce=0x37393d,negro=0x272933,
@@ -221,11 +222,16 @@ function infantil(d){
  b(1.139,.462,7.64,.111,.69,.112,caoba)
  d.viga(.527,.412,7.554,1.901,1.012,7.554,.077,azul)
  d.viga(.826,.553,7.554,1.409,.779,7.554,.084,oro)
- // Dos arcos de acero en la escalera del vaso, lado de la 106.
- for(const s of [2.849,3.358]){
-  d.viga(s,.19,5.543,s,.857,5.599,.028,gris)
-  d.viga(s,.857,5.599,s,.877,5.946,.028,gris)
-  d.viga(s,.877,5.946,s,.211,6.12,.028,gris)
+ // Pares de pasamanos de acero cromado en el borde largo del vaso.
+ for(const s of [3.593,4.095]){
+  const x=3.56+(s-3.59)*.025
+  const p=[[x-.19,.209],[x-.19,.526],[x-.168,.609],[x-.128,.668],[x-.078,.697],
+   [x+.014,.71],[x+.132,.708],[x+.203,.675],[x+.236,.597],[x+.236,.229]]
+  for(let j=1;j<p.length;j++){
+   const [u,y]=p[j-1],[v,h]=p[j]
+   d.viga(u,y,s,v,h,s,.025,0xc8cbca)
+  }
+  d.tronco(x+.236,.238,s,.057,.048,.032,gris)
  }
 }
 
@@ -297,21 +303,26 @@ function casaPar(d,x,z,w,f,a,i){
  if(!par&&i!==50&&i!==51)return false
  const b=local(d,[x,z,a]),v=f*.5,ancho=par?w*.48:w*.51,s=par?0:w*(i===51?-.213:.213)
  const m=ancho*.5,frente=v+.253,r=retiros[i]
- b(0,.521,0,w,5.013,f,yeso)
+ const ejemplo=i===13
+ if(ejemplo){
+  b(0,-.971,0,w,1.981,f,yeso)
+  b(w*.25,.521,0,w*.5,5.013,f,yeso)
+  casaDeMuestra(d)
+ }else b(0,.521,0,w,5.013,f,yeso)
  b(0,4.397,-.842,w,2.786,f-1.667,cal)
- b(0,7.166,-f*.142,w-.112,2.912,f*.728,cal)
+ b(ejemplo?w*.25:0,7.166,-f*.142,ejemplo?w*.5-.056:w-.112,2.912,f*.728,cal)
  b(0,8.689,-f*.143,w+.142,.202,f*.795)
  d.tejado(0,8.782,-f*.143,w+.276,1.211,f*.809,barro,true)
  // Cuerpo central, balcones altos y alero del estacionamiento.
  b(s,4.458,v-.665,ancho,3.137,1.822,arcilla)
- b(s,7.31,v-.868,ancho+.024,2.715,.218,cal)
+ b(ejemplo?m*.5:s,7.31,v-.868,ejemplo?m+.012:ancho+.024,2.715,.218,cal)
  b(s,6.219,v+.089,ancho+.014,.425,.336,arcilla)
  b(s,6.973,v+.188,ancho+.092,.095,.202,gris)
  b(s,8.692,v-.466,ancho+.339,.176,1.881)
  d.tejado(s,8.774,v-.463,ancho+.362,.635,1.971,barro)
  b(s,2.708,v+.214,ancho+.04,.141,.982)
  d.tejado(s,2.776,v+.291,ancho+.071,.583,1.088,barro)
- b(s,1.484,v+.07,ancho,.933*2.711,.157,0xb77a54)
+ b(ejemplo?m*.5:s,1.484,v+.07,ejemplo?m:ancho,.933*2.711,.157,0xb77a54)
  if(d.detalle)d.planta('quintas-ladrillo',s,4.458,frente,0,ancho,juntas)
  const lados=par?[-1,1]:[i===51?1:-1]
  if(d.detalle)for(const x of [-1,0,1]){
@@ -320,22 +331,23 @@ function casaPar(d,x,z,w,f,a,i){
  for(const lado of lados){
   const ax=s+lado*m*.651,ala=lado<0?(s-m-w/2)*.5:(s+m+w/2)*.5
   const l=lado<0?s-m+w/2:w/2-s-m
-  b(ax,1.36,v+.194,1.092,2.476,.104,0xdbc3ad)
+  const abrir=ejemplo&&lado<0
+  if(!abrir)b(ax,1.36,v+.194,1.092,2.476,.104,0xdbc3ad)
   arqueada(d,b,ax,4.501,frente+.041,Math.min(1.449,m*.74),1.387)
-  arqueada(d,b,s+lado*m*.487,7.375,v-.747,m*.735,1.873)
+  if(!abrir)arqueada(d,b,s+lado*m*.487,7.375,v-.747,m*.735,1.873)
   ventilacion(d,b,s+lado*m*.163,frente)
   if(d.detalle){
    for(let j=0;j<7;j++)d.balaustre(s+lado*m*(.114+j*.128),6.398,v+.203,.098,.527,gris)
-   b(ax-lado*.348,1.23,v+.262,.036,.39,.047,bronce)
+   if(!abrir)b(ax-lado*.348,1.23,v+.262,.036,.39,.047,bronce)
   }
   b(ala,2.927,v-.228,l,.151,.876)
   d.tejado(ala,3.002,v-.669,l,.885,1.894,barro,true)
-  b(ala,1.652,v+.042,l*.709,1.796,.104,vidrio)
+  if(!abrir)b(ala,1.652,v+.042,l*.709,1.796,.104,vidrio)
   arqueada(d,b,ala,4.931,v-1.628,l*.643,.937)
   b(ala,.078,v+.724,l-.142,.23,1.448,0x728452)
   if(d.detalle){
-   d.perfiles(ala,1.669,v+.127,l*.712,1.792,.038,3,false,cal)
-   b(ala,1.598,v+.13,l*.719,.031,.038)
+   if(!abrir)d.perfiles(ala,1.669,v+.127,l*.712,1.792,.038,3,false,cal)
+   if(!abrir)b(ala,1.598,v+.13,l*.719,.031,.038)
    b(ala,.784,v+.144,l*.795,.095,.257,gris)
    b(ala,.121,v+1.438,l-.03,.404,.102)
    d.mata(ala,.189,v+.824,.72,.137,0x537237)
@@ -416,10 +428,11 @@ export function verQuintas(piezas){
   toma('portico','Entrada al salón social',salon,.813,11.903,1.849,-.308,3.82,2.038,46),
   toma('meson','Mesón y salida a la piscina',salon,2.124,1.221,2.066,-3.076,-1.088,1.978,62),
   toma('galeria','Ventanas y carpintería',salon,-1.413,2.209,2.017,3.676,-.744,2.071,58),
-  toma('agua','Vasos y fachada frente a la piscina',agua,-3.627,-8.645,1.687,-1.728,-1.906,.217,38.08),
+  toma('agua','Vasos y fachada frente a la piscina',agua,-3.348741,-9.312208,1.879046,-1.203543,-1.690061,0.221,31.664831),
   toma('parque','Puente y túnel de colores',agua,-4.234,6.998,1.839,-1.138,9.022,1.349,64),
   toma('cancha','Arcos sobre la placa azul',cancha,-4.734,-7.643,1.949,.326,1.007,.256,58),
   toma('pares','Balcones de la calle interior',par,1.143,14.036,1.681,.134,3.24,4.158,56),
-  toma('adoquin','Jardines y estacionamientos',par,-19.713,14.465,6.68,2.708,3.536,3.778,53)
+  toma('adoquin','Jardines y estacionamientos',par,-19.713,14.465,6.68,2.708,3.536,3.778,53),
+  ...vistasMuestra(piezas[13])
  ]
 }

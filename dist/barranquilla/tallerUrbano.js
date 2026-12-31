@@ -10,7 +10,50 @@ const material=new T.MeshLambertMaterial({flatShading:true})
 const arcillaExterior=acabadoArcilla(new T.MeshLambertMaterial({color:0xb8553c}))
 const granitoExpuesto=acabadoGranito(new T.MeshLambertMaterial({color:0xd9d6c9}))
 const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
+const pulidoReticula=acabadoPulido(new T.MeshLambertMaterial({color:0xe3dfd2}),false,true)
 const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),true)
+// Los paños de planta irregular tienen una arista por cada lado de la
+// extrusión. Guardar el largo real y el apoyo de sus dos esquinas. Así
+// el zócalo sigue el desnivel del andén sin repetir una textura por triángulo.
+function vestirContorno(g,x,y,z,c,s){
+ const opciones=g.parameters?.options
+ if(g.type!=='ExtrudeGeometry'||opciones?.bevelEnabled!==false||
+   !(opciones.depth>2.25)||(opciones.steps??1)!==1||g.index)return false
+ const {position:p,normal:n}=g.attributes
+ if(!p.count||p.count%3||!n||p.count>1800)return false
+ g.computeBoundingBox()
+ const {min:l,max:r}=g.boundingBox,w=r.x-l.x,f=r.z-l.z,h=r.y-l.y
+ if(Math.abs(h-opciones.depth)>.003||min(w,f)<2.2)return false
+ const a=new Float32Array(p.count*4),apoyos=new Map()
+ for(let i=0;i<p.count;i+=3){
+  const nx=n.getX(i),nz=n.getZ(i),ny=n.getY(i)
+  if(Math.abs(ny)>.999){
+   for(let j=i;j<i+3;j++){
+    a[4*j]=(l.x+r.x)*.5;a[4*j+1]=(l.z+r.z)*.5
+    a[4*j+2]=w;a[4*j+3]=f
+   }
+   continue
+  }
+  if(Math.abs(ny)>.001||nx*nx+nz*nz<.999)return false
+  let iz=Infinity,de=-Infinity
+  for(let j=i;j<i+3;j++){
+   const u=p.getX(j)*nz-p.getZ(j)*nx
+   iz=min(iz,u);de=max(de,u)
+  }
+  if(de-iz<.001)return false
+  for(let j=i;j<i+3;j++){
+   const u=p.getX(j),v=p.getZ(j),id=u+','+v
+   if(!apoyos.has(id))apoyos.set(id,cota(x+c*u+s*v,z-s*u+c*v)-y)
+   a[j*4]=u*nz-v*nx-(iz+de)*.5
+   a[j*4+1]=de-iz;a[j*4+2]=r.y;a[j*4+3]=apoyos.get(id)
+  }
+ }
+ g.setAttribute('panoQV',new T.BufferAttribute(a,4))
+ return true
+}
+const contornoCerca=acabadoLocal(new T.MeshLambertMaterial({flatShading:true,vertexColors:true}))
+contornoCerca.defines={CONTORNO_QV:1}
+contornoCerca.customProgramCacheKey=()=>'estuco-contorno-1'
 const macizo=new T.MeshLambertMaterial({flatShading:true,vertexColors:true})
 // Setos recortados del separador. Se comparte el material e iluminan las
 // hojas hacia la copa, con variación por planta de la misma especie.
@@ -625,11 +668,11 @@ export function tallerUrbano(i,j,detalle){
   // Se asigna por vértice para compartir el material entre torres.
   let base=arcilla?arcillaExterior:granito?granitoExpuesto:coloresPropios?macizo:material
   if(!map&&tono!=null){
-   const color=new T.Color(tono),n=geometria.attributes.position.count
-   const rgb=new Float32Array(3*n)
-   for(let i=0;i<n;i++)color.toArray(rgb,3*i)
+   const color=new T.Color(tono),cantidad=geometria.attributes.position.count
+   const rgb=new Float32Array(3*cantidad)
+   for(let i=0;i<cantidad;i++)color.toArray(rgb,3*i)
    geometria.setAttribute('color',new T.BufferAttribute(rgb,3))
-   base=macizo
+   base=detalle&&!vanosEsquina&&vestirContorno(geometria,m,(fija??cota(m,n))+y,n,C,S)?contornoCerca:macizo
   }
   if(vanosEsquina&&detalle){
    const n=geometria.attributes.position.count
@@ -641,7 +684,7 @@ export function tallerUrbano(i,j,detalle){
    atributo('tamPiso',vanosEsquina[0])
    atributo('puertaX',vanosEsquina[1])
    atributo('puertaZ',vanosEsquina[2])
-   base=terrazo?pulidoTerrazo:pulido
+   base=vanosEsquina[3]==='reticula'?pulidoReticula:terrazo?pulidoTerrazo:pulido
   }
   const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):base)
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A

@@ -511,45 +511,68 @@ const piezas=[
  [-4094.2,-1217.3,5.3,6.1,-1.57],[-4093.8,-1222.2,4.1,6.8,-1.57],[-4093.8,-1229.2,5.6,7,-1.57],
 ]
 const altos=new Set([0,7,13,16,18,20,22,23,27,31,32,33,39,44,45,46,47,54,55,56,58,62,66,75,86,89,90,91])
-// Piscina 1244655641. La lámina usa los ejes X y Z del mapa, en metros.
-// El vaso infantil circular y la escalera se distinguen en la vista alta.
+// Planta local de los dos vasos. Ancla OSM 1244655641 y contorno interior
+// ajustado a la foto 15 de U4451930. El giro del lienzo lleva (x,z) a (z,-x).
+const grande=[[-.267,6.124],[3.59,4.84],[3.414,-2.18],[-.272,-6.05],[-3.786,-5.677],[-3.615,-4.206],
+ [-3.988,-4.017],[-4.304,-3.775],[-4.481,-3.619],[-4.6,-3.415],[-4.635,-3.19],[-4.628,-2.89],
+ [-4.581,-2.651],[-4.491,-2.402],[-4.335,-2.16],[-4.106,-1.868],[-3.866,-1.721],[-3.626,-1.621],
+ [-3.262,-1.552],[-3.134,-.292],[-2.272,-.418],[-.608,1.106]]
+const chico=Array.from({length:56},(_,i)=>{
+ const a=-i*Math.PI/28
+ return [-2.647+1.698*cos(a),2.267+1.698*sin(a)]
+})
+const vasos=[grande,chico]
+const cerrarVaso=(g,m)=>{
+ g.moveTo(...m[0])
+ for(let i=1;i<m.length;i++)g.lineTo(...m[i])
+ g.closePath()
+}
+
 function terrazaQuintas(g,w,h){
  g.save()
  g.scale(w/15,h/9.7)
  g.translate(7.5,4.85)
  g.rotate(-Math.PI/2)
- g.fillStyle='#965538'
+ g.fillStyle='#915e49'
  g.fillRect(-4.85,-7.5,9.7,15)
- g.beginPath()
- for(let n=-20;n<=20;n++){
-  const l=n*.394
-  g.moveTo(l,-7.5);g.lineTo(l,7.5)
-  g.moveTo(-4.85,l);g.lineTo(4.85,l)
+ // Tabletas de gres, juntas lavadas y cambio de tono al pie de la baranda.
+ const tonos=['#ad7c61','#ae7b5f','#b47e60','#b18166','#a47156','#ab7c63']
+ for(let j=-18;j<18;j++)for(let i=-12;i<12;i++){
+  g.fillStyle=tonos[(i*i+j*j+Math.abs(j*17+i*23))%tonos.length]
+  g.fillRect(.457*i,.457*j,.442,.442)
  }
- g.strokeStyle='#b77b5d';g.lineWidth=.022;g.stroke()
+ const sombra=g.createLinearGradient(-4.71,0,-3.82,0)
+ sombra.addColorStop(0,'rgba(35,36,40,.57)')
+ sombra.addColorStop(1,'rgba(35,36,40,0)')
+ g.fillStyle=sombra;g.fillRect(-4.85,-7.5,1.12,15)
  g.beginPath()
- g.moveTo(-.15,6)
- g.lineTo(3.65,5.9);g.lineTo(3.55,-2.5)
- g.lineTo(-1.35,-6);g.lineTo(-4.35,-5.7)
- g.lineTo(-4.16,-4.08)
- g.bezierCurveTo(-4.9,-3.77,-4.7,-2.38,-3.87,-2.36)
- g.lineTo(-3.65,-1.1);g.lineTo(-1.45,-.3)
- g.lineTo(-.55,1.6);g.closePath()
- g.moveTo(-1.12,2.2);g.arc(-2.78,2.2,1.66,0,Math.PI*2);g.closePath()
- g.strokeStyle='#fcf5e6';g.lineWidth=.49;g.stroke()
+ for(const m of vasos)cerrarVaso(g,m)
+ g.strokeStyle='rgba(68,53,48,.43)';g.lineWidth=.536;g.stroke()
+ g.strokeStyle='#e8e0cb';g.lineWidth=.461;g.stroke()
  g.clip()
- const degradado=g.createLinearGradient(-4.7,1.6,3.65,2.7)
- degradado.addColorStop(0,'#77dce5')
- degradado.addColorStop(1,'#1caaca')
- g.fillStyle=degradado;g.fillRect(-4.85,-7.5,9.7,15)
- g.strokeStyle='#2c8b9e';g.lineWidth=.123;g.stroke()
+ const agua=g.createLinearGradient(-3.95,2.3,1.57,-3.1)
+ agua.addColorStop(0,'#6dc5dd')
+ agua.addColorStop(.31,'#1994b9')
+ agua.addColorStop(1,'#137ba5')
+ g.fillStyle=agua;g.fillRect(-4.85,-7.5,9.7,15)
+ g.strokeStyle='#1e688d';g.lineWidth=.148;g.stroke()
+ g.strokeStyle='#70c4d1';g.lineWidth=.034;g.stroke()
  g.beginPath()
- for(let n=-40;n<=40;n++){
-  const l=n*.16
-  g.moveTo(l,-6);g.lineTo(l,6)
+ for(let n=-41;n<=41;n++){
+  const l=n*.157
+  g.moveTo(l,-6.1);g.lineTo(l,6.21)
   g.moveTo(-4.85,l);g.lineTo(4.85,l)
  }
- g.lineWidth=.013;g.strokeStyle='rgba(235,255,255,.4)';g.stroke()
+ g.lineWidth=.012;g.strokeStyle='rgba(235,255,255,.29)';g.stroke()
+ // Tres peldaños redondeados sumergidos. El recorte conserva la junta blanca.
+ for(let j=0;j<3;j++){
+  g.beginPath()
+  g.moveTo(-3.64+j*.186,-4.37)
+  g.quadraticCurveTo(-3.47+j*.17,-2.87,-3.25+j*.163,-1.45)
+  g.lineTo(-4.91,-1.45);g.lineTo(-4.91,-4.37);g.closePath()
+  g.fillStyle='rgba(95,197,211,.24)';g.fill()
+  g.strokeStyle='#245b7b';g.lineWidth=.034;g.stroke()
+ }
  g.restore()
 }
 
@@ -562,19 +585,19 @@ function recreoQuintas(d){
  else{
   b(1.76,.215,-1.91,8.42,.061,3.88,0x2dabc4)
   d.caja(-3.1,.222,.52,6.39,.078,3.82,-.56,0x3ebace)
-  d.tronco(2.2,.216,2.78,1.66,1.66,.081,0x78d9df)
+  d.tronco(2.267,.216,2.647,1.698,1.698,.081,0x78d9df)
  }
- // Borde de los dos vasos. Se aprecia un canto blanco sobre el solado.
+ // El eje de cada albardilla va por fuera de la línea mojada.
  if(d.detalle){
-  const borde=(x,z,u,v)=>{
-   const w=Math.hypot(u-x,v-z)
-   d.caja((z+v)*.5,.244,-(x+u)*.5,w+.037,.061,.214,Math.atan2(u-x,v-z),0xfaf3e0)
+  for(const m of vasos)for(let i=0;i<m.length;i++){
+   const [x,z]=m[i],[u,v]=m[(i+1)%m.length],dx=u-x,dz=v-z,w=Math.hypot(dx,dz)
+   const k=.106/w,a=Math.atan2(dx,dz)
+   const n=m===chico?1:Math.max(1,Math.round(w/.468))
+   for(let j=0;j<n;j++){
+    const t=(j+.5)/n,c=[0xefe8d9,0xeeeade,0xeae5d4,0xf3eddc][(i+j)%4]
+    d.caja(z+t*dz+k*dx,.229,-x-t*dx+k*dz,w/n+(n===1?.024:-.006),.029,.212,a,c)
+   }
   }
-  const m=[[-.15,6],[3.65,5.9],[3.55,-2.5],[-1.35,-6],[-4.35,-5.7],[-4.16,-4.08],
-   [-4.498,-3.782],[-4.638,-3.316],[-4.539,-2.897],[-4.342,-2.552],[-3.87,-2.36],[-3.65,-1.1],[-1.45,-.3],[-.55,1.6]]
-  for(let i=0;i<m.length;i++)borde(...m[i],...m[(i+1)%m.length])
-  const circulo=i=>[-2.78+1.66*Math.cos(i*Math.PI/16),2.2+1.66*Math.sin(i*Math.PI/16)]
-  for(let i=0;i<32;i++)borde(...circulo(i),...circulo(i+1))
  }
  // La cancha azul y la marca roja asoman entre los árboles de la 106.
  const cancha=base(d,-4095.1,-1283,-.28).b
@@ -1052,16 +1075,11 @@ export const villaDos=[
   [-4089,-1264,-.207],[-4058,-1262],[[-4048.7,-1265.1]],teresita)
 ]
 
-// El polígono principal conserva el trazado de OSM 1244655641.
-// El vaso infantil se aproxima con el círculo visible en la fotografía.
-const infantil=Array.from({length:24},(_,j)=>{
- const a=j*Math.PI/12
- return [-4104.23+1.66*Math.cos(a),-1246.8+1.66*Math.sin(a)]
-}).flat()
+// El colisionador sigue los mismos vértices del borde interior.
 export const patioQuintas=[{
  id:'villa-quintas-piscina',n:'Quintas de Bellavista · Piscinas y terraza',dir:'Carrera 49D #106-17 · Patio',
  x:-4101.24,z:-1238.84,a:Math.atan2(.381,10.16),elevacion:.148,alto:.82,
- solidos:[[-4101.6,-1243,-4097.8,-1243.1,-4097.9,-1251.5,-4102.8,-1255,-4105.8,-1254.7,-4105.1,-1250.1,-4102.9,-1249.3,-4102,-1247.4],infantil],
+ solidos:vasos.map(m=>m.flatMap(([x,z])=>[-4101.45+x,-1249+z])),
  fuente:'https://cdn2.infocasas.com.uy/repo/img/673e77a1c90f2_infocdn__eis11fliv3sdegtfrzbyyhdqre4kmyzbimkiwdzujpg.jpg',
- alcance:'Vaso grande según cartografía y cubierta del pabellón según foto · vaso infantil estimado'
+ alcance:'Piscina de OSM 1244655641 con los dos bordes ajustados a la foto 15 de U4451930'
 }]

@@ -113,6 +113,25 @@ for(const [k,q] of buenaDos.entries()){
    assert.ok(vecino&&Math.abs(hit.distance-vecino.distance)<.055,id+' · vista de '+t.vista)
   }
  }
+ if(id==='buena-altos-parque'){
+  assert.deepEqual(q.perspectivas.map(t=>t.vista),['balcones','cubiertas','caseta'])
+  const tramos={balcones:[21,24],cubiertas:[109,112],caseta:[8,10]}
+  for(const t of q.perspectivas){
+   const [X,Y,Z]=t.ojo,base=cota(...t.origen)+Y
+   if(t.vista!=='cubiertas')assert.ok(base-cota(X,Z)>1.5&&base-cota(X,Z)<1.8)
+   const dir=new T.Vector3(sin(t.rumbo),-Math.tan(t.inclinacion),-cos(t.rumbo)).normalize()
+   const [minimo,maximo]=tramos[t.vista]
+   const hit=new T.Raycaster(new T.Vector3(X,base,Z),dir,.08,maximo).intersectObject(grupo,true)[0]
+   assert.ok(hit&&hit.distance>minimo,id+' · '+t.vista)
+  }
+  let plantas=0,cubiertas=0
+  grupo.traverse(o=>{
+   if(o.name==='Pisos de vivienda')plantas+=o.count
+   if(o.name==='Cubiertas de dos aguas')cubiertas+=o.count
+  })
+  assert.equal(plantas,8*8+13) // 64 pisos modulares y 13 tramos de cerramiento
+  assert.equal(cubiertas,8)
+ }
  const esquina=q.perspectivas?.find(v=>v.vista==='52b')
  let lateral
  if(esquina){

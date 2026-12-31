@@ -6,9 +6,10 @@ export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 // Piso pulido para una esquina con dos vanos ortogonales. El rectángulo
 // de cada abertura se describe en metros en la pared -X o -Z. Se calcula
 // el cruce de la vista reflejada con el primer muro, sin cámara auxiliar.
-export function acabadoPulido(material,terrazo=false){
+export function acabadoPulido(material,terrazo=false,reticula=false){
+ if(reticula)material.defines={...material.defines,QV_RETICULA:1}
  if(terrazo)material.defines={...material.defines,QV_TERRAZO:1}
- material.customProgramCacheKey=()=>terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
+ material.customProgramCacheKey=()=>reticula?'pulido-reticula-qv-1':terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
  material.onBeforeCompile=s=>{
   s.uniforms.diaPulido=dia
   s.uniforms.tardePulido=tarde
@@ -28,6 +29,11 @@ export function acabadoPulido(material,terrazo=false){
    vec3 desde=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;
    dirPulido=vec3(dot(desde,modelMatrix[0].xyz),-desde.y,dot(desde,modelMatrix[2].xyz));
    pisoUV=position.xz;
+   #ifdef QV_RETICULA
+    // La ventana está en la pared de Z positiva de la casa.
+    pisoUV=-pisoUV;
+    dirPulido.xz=-dirPulido.xz;
+   #endif
    bordePiso=tamPiso*.5;
    vanoIzq=puertaX;
    vanoDer=puertaZ;
@@ -48,6 +54,22 @@ export function acabadoPulido(material,terrazo=false){
    float perfilP=smoothstep(.022-blandoP,.022+blandoP,abs(muestra.x-centroP));
    float bandaP=izquierda?1.08:1.226;
    perfilP*=smoothstep(.025-blandoP,.025+blandoP,abs(muestra.y-bandaP));
+   #ifdef QV_RETICULA
+    // En la casa de Quintas, puertaX guarda columnas, filas, altura y paso
+    // de la baranda. Solo entra luz desde el frente, nunca por la medianera.
+    vec2 moduloP=(vanoDer.zw-vanoDer.xy)/max(vec2(1.),vanoIzq.xy);
+    vec2 faseP=abs(fract((muestra-vanoDer.xy)/moduloP+.5)-.5)*moduloP;
+    vec2 pliegueP=min(vec2(.061),.011+.39*fwidth(muestra)+.004*distanciaPiso);
+    vec2 vidrioP=smoothstep(vec2(.014)-pliegueP,vec2(.014)+pliegueP,faseP);
+    claroP=izquierda?0.:claroP;
+    perfilP=vidrioP.x*vidrioP.y;
+    // El antepecho y el pasamanos interrumpen el reflejo bajo del balcón.
+    float balaP=abs(fract((muestra.x-vanoDer.x)/max(vanoIzq.w,.01)+.5)-.5)*vanoIzq.w;
+    float libreP=smoothstep(.015-pliegueP.x,.053+pliegueP.x,balaP);
+    float pasoP=smoothstep(vanoIzq.z-.024-blandoP,vanoIzq.z+.024+blandoP,muestra.y);
+    perfilP*=mix(1.,mix(libreP,1.,pasoP),step(.1,vanoIzq.z));
+    perfilP*=smoothstep(.045-blandoP,.045+blandoP,abs(muestra.y-vanoIzq.z));
+   #endif
    // Juntas finas y variación discreta del tono de baldosa.
    vec2 anchoP=max(fwidth(inicioPiso),vec2(.0002));
    vec2 juntaP=abs(fract(inicioPiso/.596+.5)-.5)*.596;
@@ -79,6 +101,10 @@ export function acabadoPulido(material,terrazo=false){
    #endif
    vec3 luzP=mix(vec3(.63,.81,1.),vec3(1.,.665,.403),clamp(tardePulido,0.,1.));
    float brilloP=.085+.218*pow(1.-abs(rPiso.y),3.);
+   #ifdef QV_RETICULA
+    brilloP=.35+.39*pow(1.-abs(rPiso.y),2.);
+    luzP=mix(vec3(.93,.97,1.),vec3(1.,.77,.55),clamp(tardePulido,0.,1.));
+   #endif
    float abiertoP=claroP*(.19+.81*perfilP)*(.67+.33*smoothstep(.52,1.76,muestra.y));
    outgoingLight=outgoingLight*desgasteP*aoP+
     luzP*diaPulido*(.019+brilloP*abiertoP)*aoP*juntasP;
@@ -192,6 +218,9 @@ export function acabadoLocal(material,soloVidrio=false){
   s.uniforms.ocasoNorte=tarde
   const varian='varying vec3 frentePos; varying vec3 frenteNormal; varying vec3 frenteLocal; varying vec4 claseYPatio; varying vec3 tamCara; varying vec3 localNormal;\n#define frenteClase claseYPatio.x\n'
   s.vertexShader=`
+   #ifdef CONTORNO_QV
+    attribute vec4 panoQV;
+   #endif
    #ifdef PLANTA_QV
     attribute vec3 medidasQV;
     attribute vec2 vueloQV;
@@ -246,10 +275,23 @@ export function acabadoLocal(material,soloVidrio=false){
      else if(gravillaQV>.1)frenteClase=6.;
     #endif
    #endif
+   #ifdef CONTORNO_QV
+    frenteClase=0.;
+    if(abs(normal.y)<.5){
+     float altoQV=max(.01,panoQV.z-panoQV.w);
+     tamCara=vec3(panoQV.y,altoQV,.01);
+     frenteLocal=vec3(panoQV.x,position.y-panoQV.w-.5*altoQV,0.);
+     localNormal=vec3(0.,0.,1.);
+     claseYPatio.z=position.y-panoQV.w;
+    }else{
+     tamCara=vec3(panoQV.z,.126,panoQV.w);
+     frenteLocal.xz=position.xz-panoQV.xy;
+    }
+   #endif
    frentePos=(modelMatrix*pf).xyz;
    frenteNormal=normalize(mat3(modelMatrix)*nf);
    claseYPatio.y=0.;
-   #ifdef USE_INSTANCING
+   #if defined(USE_INSTANCING) || defined(CONTORNO_QV)
     if(frenteClase!=1.&&tamCara.y>.19&&max(tamCara.x,tamCara.z)>.38)
      claseYPatio.y=obstruccionQV(frentePos,frenteNormal);
    #endif
@@ -529,6 +571,16 @@ export function acabadoLocal(material,soloVidrio=false){
      float gotera=(1.-smoothstep(0.,.28+surco*.91,.5*tamF.y-locF.y))*surco;
      float zocalo=1.-smoothstep(.0,.33,locF.y+tamF.y*.5);
      outgoingLight*=1.+cerca*(ruidoF*.092+(marcas-.5)*.032)-tieneF*nitido*(.072*gotera+.119*zocalo);
+     #ifdef CONTORNO_QV
+      // El pie se oscurece con la altura sobre el terreno y la luz rasante.
+      float sueloQV=max(0.,claseYPatio.z);
+      float franjaQV=1.-smoothstep(.018,.325+.084*marcas,sueloQV);
+      float polvoQV=1.-smoothstep(.051,.64+.067*semitono,sueloQV);
+      float rozaduraQV=(.13*franjaQV+.06*polvoQV)*nitido;
+      outgoingLight*=1.-vec3(.86,.96,1.)*rozaduraQV;
+      float pieQV=(1.-smoothstep(.012,.142+anchoF,sueloQV))*nitido;
+      outgoingLight*=1.-pieQV*(.234-.112*luzDirectaF);
+     #endif
      // La junta proyecta sombra bajo un vierteaguas, mientras el canto
      // orientado a la luz conserva un pequeño filete brillante.
      vec2 ladoF=sign(locF);
