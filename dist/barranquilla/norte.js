@@ -467,7 +467,7 @@ export function prepararNorte(red,lotes){
  const visuales=new Map()
  for(const r of red.residencias.values()){
   const e=r.puerta
-  if(!e||r.accesoPropio||!['Villa Santos','Riomar','Altos De Riomar','Buenavista'].includes(red.barrio(e.x,e.z)))continue
+  if(!e||r.accesoPropio||!['Villa Santos','Riomar','Altos De Riomar','Buenavista','Palmas Del Rio'].includes(red.barrio(e.x,e.z)))continue
   const l=hypot(r.x-e.x,r.z-e.z)
   if(l<1||l>68)continue
   const linea={x:r.x,z:r.z,dx:(e.x-r.x)/l,dz:(e.z-r.z)/l,l,ancho:Math.min(2.81,e.ancho*.48)}

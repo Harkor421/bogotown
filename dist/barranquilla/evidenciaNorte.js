@@ -2,6 +2,9 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "buena-portobelo":{"nivel":"conjunto","fuente":"norte/buenaFotos","nota":"Tres torres de 16 pisos con balcones dobles, núcleo en contraste y escaleras bajo una marquesina blanca. La galería documenta el conjunto.","fotos":[["Obycon","https://obycon.com/portfolio/portobelo/"]]},
+ "buena-allegro":{"nivel":"conjunto","fuente":"norte/buenaFotos","nota":"Dos torres con núcleo de ladrillo, franjas verticales y vidrio entre losas blancas. El zócalo es una aproximación.","fotos":[["Templado","https://www.templadosa.com/portfolio_item/allegro/"]]},
+ "buena-murano":{"nivel":"conjunto","fuente":"norte/buenaFotos","nota":"Tres cuerpos sobre dos plantas de mapa, con placas ocres y borde claro. Vista de obra. Los acabados terminados son aproximados.","fotos":[["Talento Inmobiliario","https://talentoinmobiliario.com/project/murano-etapa-2/"]]},
  "riomar-nexo-87":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Unión ciega por el oeste y paso estrecho al otro lado. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
  "riomar-patio-618":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Frente de 14,8 metros. Sin placa propia. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},
  "riomar-patio-620":{"nivel":"planta","fuente":"norte/rioFondos87","nota":"Rectángulo detrás del 86-125. No se ha verificado el uso. La huella es independiente. Fachadas, cubierta y acceso pendientes de contraste fotográfico.","fotos":[]},

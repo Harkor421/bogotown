@@ -121,7 +121,10 @@ assert.equal(casas.find(q=>q.id==='osm_-13005_683777932')?.modelo,'villa-vecina-
 console.log('Puntos cercanos de Catastro pendientes de confirmar',indicios.size)
 for(const barrio of zonas){
  const grupo=casas.filter(q=>q.barrio===barrio)
- assert.ok(grupo.length>150,barrio)
+ if(barrio==='Palmas Del Rio'){
+  assert.equal(grupo.length,36,barrio)
+  assert.equal(grupo.filter(q=>['buena-palmetto','buena-portobelo','buena-murano','buena-allegro'].includes(q.modelo)).length,9)
+ }else assert.ok(grupo.length>150,barrio)
  console.log(barrio,grupo.length,'con nombre asociado',grupo.filter(q=>q.nombre).length,'con modelo del norte',grupo.filter(q=>q.modelo).length)
 }
 for(const q of casas){

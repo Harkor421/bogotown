@@ -8,7 +8,10 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Riomar | 358 | 358 | 0 | 0 |
 | Altos De Riomar | 612 | 612 | 0 | 0 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 2003 | 0 | 0 |
+| Palmas Del Rio | 36 | 9 | 27 | 0 |
+| Total | 2039 | 2012 | 27 | 0 |
+
+El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 116 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
 
 0 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -22,11 +25,12 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
 | Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 6 | 180 | 13 | 0 | 0 | 0 | 0 | 5 |
-| Total | 116 | 382 | 398 | 20 | 15 | 85 | 5 | 982 |
+| Palmas Del Rio | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Total | 116 | 391 | 398 | 20 | 15 | 85 | 5 | 982 |
 
-916 huellas tienen alguna referencia visual del sitio o del conjunto, con 902 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1087 huellas con modelo.
+925 huellas tienen alguna referencia visual del sitio o del conjunto, con 908 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1087 huellas con modelo.
 
-[Revisar 1887 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1923 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 1963 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -42,6 +46,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-alameda-casas | 0 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alameda-entrada | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alkosto | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-allegro | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-balcones | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista-pabellon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -55,9 +60,12 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-constructor | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-homecenter | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-la-castellana | 0 | 18 | 2 | 0 | 0 | 0 | 0 | 0 |
+| buena-murano | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-palm-acceso | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | buena-palm-avenue | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-palm-cancha | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| buena-palmetto | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-portobelo | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-raquetas | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-reserva | 0 | 49 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-santillana | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |

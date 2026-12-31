@@ -24,6 +24,8 @@ export function informe(casas,zonas,red,indicios){
   const m=n(r,q=>q.modelo)
   fila(b,r.length,m,r.length-m,n(r,q=>vanosInventario.has(q.id)))
  }
+ const inicial=fichas.filter(q=>q.barrio!=='Palmas Del Rio')
+ resumen.push('','El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva '+inicial.length+' huellas, '+n(inicial,q=>q.modelo)+' con modelo y '+n(inicial,q=>q.ref?.nivel==='frente')+' con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.')
  resumen.push('',indicios.size+' huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.')
  const inicio=t=>resumen.push('','| '+t+' | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |','| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
  resumen.push('','## Qué muestran las imágenes','',

@@ -6,7 +6,7 @@ import {lotes} from './geografia.js'
 import {codigo,frenteDe} from './visita.js'
 import {ocupa} from './huellas.js'
 import {coordenadas,enlacePanorama} from './callejero.js'
-export const zonas=['Villa Santos','Riomar','Altos De Riomar','Buenavista']
+export const zonas=['Villa Santos','Riomar','Altos De Riomar','Buenavista','Palmas Del Rio']
 export function inventarioNorte(red,conPlano=false){
  const poligonos=red.base.pot.filter(q=>zonas.includes(q[0]))
  const sector=indiceBarrios(poligonos)
