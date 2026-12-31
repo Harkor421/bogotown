@@ -1,3 +1,4 @@
+import {reflejarSala} from './reflejoSala.js'
 import {medirAleros,medirJambas} from './aleros.js'
 // Instancias por celda y una única lámina de texto para todos los letreros cercanos.
 import {brilloPavimento,acabadoArcilla,acabadoGranito,acabadoPulido,acabadoTransparente,acabadoLocal,acabadoPiscina,acabadoMarquesina} from './vidrios.js'
@@ -13,6 +14,7 @@ const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
 const pulidoCorredera=acabadoPulido(new T.MeshLambertMaterial({color:0xe3ded3}),false,'corredera')
 const pulidoDoble=acabadoPulido(new T.MeshLambertMaterial({color:0xd6c8b0}),false,'doble')
 const pulidoReticula=acabadoPulido(new T.MeshLambertMaterial({color:0xe3dfd2}),false,true)
+const pulidoSala=reflejarSala(acabadoPulido(new T.MeshLambertMaterial({color:0xdad7d0})))
 const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),true)
 // Los paños de planta irregular tienen una arista por cada lado de la
 // extrusión. Guardar el largo real y el apoyo de sus dos esquinas. Así
@@ -481,7 +483,7 @@ formas.push(new T.SphereGeometry(1,12,8),almohadon(),formas[0])
 
 // Los paños de fachada comparten una lámina por manzana. La función de
 // pintura recibe un lienzo de 1024 × 128 px, independiente de la escala real.
-function frentes(filas,grupo){
+function frentes(filas,grupo,interior=false){
  if(!filas.length)return
  const ids=[...new Map(filas.map(q=>[q[6],q[7]])).entries()]
  const c=document.createElement('canvas')
@@ -501,8 +503,9 @@ function frentes(filas,grupo){
  const geo=new T.BufferGeometry()
  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx)
  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4
- const m=new T.Mesh(geo,new T.MeshBasicMaterial({map,alphaTest:.43}))
- m.name='Paños de fachada';m.userData.rotulos=true;grupo.add(m)
+ if(interior)geo.computeVertexNormals()
+ const m=new T.Mesh(geo,interior?new T.MeshLambertMaterial({map}):new T.MeshBasicMaterial({map,alphaTest:.43}))
+ m.name=interior?'Cuadros de interior':'Paños de fachada';m.userData.rotulos=true;grupo.add(m)
 }
 function rotulos(filas,grupo){
  if(!filas.length)return
@@ -531,7 +534,7 @@ function rotulos(filas,grupo){
 }
 // +Z mira al visitante. En las porterías se fija la cota en el centro del vano.
 export function tallerUrbano(i,j,detalle){
- const autos=new Map(),grupo=new T.Group(),filas=[],panos=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
+ const autos=new Map(),grupo=new T.Group(),filas=[],panos=[],cuadros=[],listas=formas.map(()=>[]),mat=new T.Matrix4()
  grupo.userData.vegetacion=[]
  grupo.name='Espacio público y límites residenciales'
  const q=new T.Quaternion(),u=new T.Vector3(),v=new T.Vector3(),dir=new T.Vector3()
@@ -611,9 +614,9 @@ export function tallerUrbano(i,j,detalle){
   q.setFromUnitVectors(arriba,dir.normalize())
   listas[2].push(mat.compose(u.set(px,(y+b)*.5,pz),q,v.set(r,h,r)).clone(),c)
  }
- function panel(x,y,z,a,w,h,id,pintar){
+ function panel(x,y,z,a,w,h,id,pintar,interior=false){
   const m=X+C*x+S*z,n=Z-S*x+C*z
-  if(detalle&&pertenece(m,n))panos.push([m,(fija??cota(m,n))+y,n,A+a,w,h,id,pintar])
+  if(detalle&&pertenece(m,n))(interior?cuadros:panos).push([m,(fija??cota(m,n))+y,n,A+a,w,h,id,pintar])
  }
  function aviso(x,z,a,t,altura,ancho){
   if(!detalle)return
@@ -721,7 +724,7 @@ export function tallerUrbano(i,j,detalle){
    atributo('tamPiso',vanosEsquina[0])
    atributo('puertaX',vanosEsquina[1])
    atributo('puertaZ',vanosEsquina[2])
-   base=vanosEsquina[3]==='corredera'?pulidoCorredera:vanosEsquina[3]==='doble'?pulidoDoble:vanosEsquina[3]==='reticula'?pulidoReticula:terrazo?pulidoTerrazo:pulido
+   base=vanosEsquina[3]==='sala59b'?pulidoSala:vanosEsquina[3]==='corredera'?pulidoCorredera:vanosEsquina[3]==='doble'?pulidoDoble:vanosEsquina[3]==='reticula'?pulidoReticula:terrazo?pulidoTerrazo:pulido
   }
   const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):base)
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A
@@ -781,7 +784,7 @@ export function tallerUrbano(i,j,detalle){
    o.name=['Cerramientos y mobiliario','Copas y esculturas','Tubos y barandas','Rebajes','Troncos','Tejados','Arcos rebajados','Adoquines','Balaustrada curva','Balcón a distancia','Retículas de ventana'][k]||(k===28?'Adoquín trenzado':k===26?'Piezas lisas':k===27?'Cojines':k===25?'Baldosas de patio':k===24?'Flores de trinitaria':k===23?'Balaustres de piedra':k===22?'Cubiertas de dos aguas':k===21?'Cristal claro':k===20?'Pared bajo marquesina':k===19?'Cielo raso con luminarias':k===17?'Hojas de antejardín':k===18?'Dinteles de arco':'Perfiles de fachada')
    grupo.add(o)
   }
-  rotulos(filas,grupo);frentes(panos,grupo)
+  rotulos(filas,grupo);frentes(panos,grupo);frentes(cuadros,grupo,true)
   return grupo
  }
  return {superficie,caja,cristalClaro,bajoMarquesina,cieloRaso,adoquin,tejado,balcon,balaustre,perfiles,cuadricula,ventanaArco,esfera,redondo,cojin,mata,racimo,planta,dintel,verja,viga,tronco,estacionado,losa,panel,aviso,banca,farol,arbol,orientar,terminar,detalle}

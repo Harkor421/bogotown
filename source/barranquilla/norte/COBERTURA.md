@@ -5,10 +5,10 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
-| Riomar | 358 | 340 | 18 | 4 |
-| Altos De Riomar | 612 | 407 | 205 | 87 |
+| Riomar | 358 | 341 | 17 | 3 |
+| Altos De Riomar | 612 | 408 | 204 | 86 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1780 | 223 | 91 |
+| Total | 2003 | 1782 | 221 | 89 |
 
 35 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 57 | 151 | 202 | 7 | 14 | 34 | 0 | 364 |
-| Riomar | 22 | 17 | 97 | 1 | 1 | 14 | 5 | 183 |
-| Altos De Riomar | 29 | 31 | 85 | 11 | 0 | 38 | 0 | 213 |
+| Riomar | 22 | 17 | 97 | 1 | 1 | 14 | 5 | 184 |
+| Altos De Riomar | 29 | 31 | 85 | 12 | 0 | 38 | 0 | 213 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 114 | 381 | 395 | 19 | 15 | 86 | 5 | 765 |
+| Total | 114 | 381 | 395 | 20 | 15 | 86 | 5 | 766 |
 
-909 huellas tienen alguna referencia visual del sitio o del conjunto, con 889 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 871 huellas con modelo.
+910 huellas tienen alguna referencia visual del sitio o del conjunto, con 890 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 872 huellas con modelo.
 
 [Revisar 1889 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1740 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1742 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -250,6 +250,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-biffi-34 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-biffi-36 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-biffi-37 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-cubierto | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-biffi-quiosco-1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-biffi-quiosco-2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-biffi-quiosco-3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -399,6 +400,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-ibiza-87 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-inurbanas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-jardin-57 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-jardin-59b | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-juegos-bosques | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-k58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-karen | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |

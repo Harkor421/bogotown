@@ -2,6 +2,8 @@
 // Un frente compartido no acredita las casas individuales ni las caras ocultas.
 // Las fichas de procedencia están en source/barranquilla/{norte,miramar}.
 export const modelos={
+ "riomar-jardin-59b":{"nivel":"interior","fuente":"norte/rioSala59B","nota":"Sala blanca junto a un jardín en la galería de una vivienda anunciada en la 59B. Asociación probable. Orientación de la sala, paneles, altura y frente estimados.","fotos":[["Sala y jardín lateral","https://pictures.domus.la/inmobiliaria_460/8289_1_1780696141.jpg"]],"ficha":"https://finanzal.com/detalle/inmuebles/8289"},
+ "riomar-biffi-cubierto":{"nivel":"planta","fuente":"norte/rioBiffiCancha","nota":"Una planta junto al parqueadero. Posible coliseo por su tamaño y posición. Pendientes la imagen exterior, la altura y el acceso exacto.","fotos":[]},
  "riomar-cl91a-lote-674166750":{"nivel":"planta","fuente":"norte/rioPatios64","nota":"Planta de OpenStreetMap. Niveles según el mapa. Fachadas, cubierta y acceso pendientes de foto.","fotos":[]},
  "riomar-cl91a-64c-68":{"nivel":"planta","fuente":"norte/rioPatios64","nota":"Planta de OpenStreetMap. Niveles según el mapa. Placa próxima por comprobar. Fachadas, cubierta y acceso pendientes de foto.","fotos":[]},
  "riomar-cl91a-64c-84":{"nivel":"planta","fuente":"norte/rioPatios64","nota":"Planta de OpenStreetMap. Niveles según el mapa. Placa próxima por comprobar. Fachadas, cubierta y acceso pendientes de foto.","fotos":[]},
