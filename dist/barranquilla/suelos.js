@@ -1,3 +1,4 @@
+import {pintarCanchaVilla} from './parqueVillaSantos.js'
 // Usos del suelo, piscinas y superficies deportivas de OpenStreetMap.
 // Se trazan en la textura del suelo, sin mallas ni llamadas de dibujo adicionales.
 export function indiceSuelos(registros){
@@ -24,6 +25,7 @@ export function pintarSuelos(g,zonas,detalle,encima,trazar){
  if(!zonas)return
  for(const {osm,tipo,p,ejes} of zonas){
   if((tipo>=8)!==encima)continue
+  if(osm===680648928){pintarCanchaVilla(g);continue}
   g.fillStyle=color[tipo];g.beginPath();trazar(g,p);g.fill()
   if(tipo===9){
    if(detalle&&osm===967883204){

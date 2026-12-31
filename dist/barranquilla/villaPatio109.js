@@ -110,7 +110,8 @@ function patio(d,b){
 
 function casa(d){
  d.orientar(X,Z,A)
- const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+ const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t,
+  t===haya||t===roble||t===cobre||t===0x736358||t===0x67584b||t===0x817264?'chapa':undefined)
  const vano=(x,y,z,w,h)=>{
   b(x,y,z,w,h,.094,oscuro)
   b(x,y,z+.057,w-.115,h-.121,.044,vidrio)

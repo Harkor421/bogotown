@@ -1,3 +1,4 @@
+import {crearParqueVilla,vistasVilla,dibujarVillaSantos,barreraVilla,pintarJuegosVilla} from './parqueVillaSantos.js'
 import {pintarRaquetas} from './buenaMas.js'
 import {dentroPlaza} from './plazaParque.js'
 // El plano de un parque, la geometría de sus objetos y la ruta al acceso
@@ -10,7 +11,7 @@ import {paraAuto} from './restricciones.js'
 import {tr} from '../idioma.js'
 
 const {floor,min,max,hypot,cos,sin,atan2,ceil,PI}=Math
-const nombres=new Map([[97854569,'venezuela'],[101010097,'sagrado-corazon'],[113970711,'electrificadora'],[211551633,'bosques-del-norte'],[227412930,'santander'],[341281657,'fundadores'],[374224418,'washington'],[405245832,'la-castellana'],[561419756,'suri-salcedo'],[1056494561,'miramar']])
+const nombres=new Map([[680648928,'villa-santos'],[97854569,'venezuela'],[101010097,'sagrado-corazon'],[113970711,'electrificadora'],[211551633,'bosques-del-norte'],[227412930,'santander'],[341281657,'fundadores'],[374224418,'washington'],[405245832,'la-castellana'],[561419756,'suri-salcedo'],[1056494561,'miramar']])
 const clave=(x,z)=>floor(x/256)*1000+floor(z/256)
 const metros=p=>Float32Array.from(p,t=>t*.1)
 function agregar(m,k,v){let a=m.get(k);if(!a)m.set(k,a=[]);a.push(v)}
@@ -253,12 +254,15 @@ export function prepararSectores(red,datos){
   }
  }
  for(const q of red.residencias.values())indice(mapa,q,q.contorno,0)
- for(const [osm,n,p,inicio,acceso,objetos,sendas,area] of datos.parques){
+ const cancha=red.suelos?.get(-15005)?.some(t=>t.osm===680648928)
+ const lista=cancha&&!datos.parques.some(t=>t[0]===680648928)?[...datos.parques,crearParqueVilla()]:datos.parques
+ for(const [osm,n,p,inicio,acceso,objetos,sendas,area] of lista){
   const contorno=metros(p),[x,z,X,Z]=llegadasParque[osm]||inicio,id='parque-'+(nombres.get(osm)||osm)
   const r=caja(contorno),calle=red.cerca(acceso[0],acceso[1],1,250)||red.cerca(x,z,1,1400)||red.cerca(x,z,1,3000)
   const q={id,n:n||tr('Parque')+' · '+red.barrio(x,z),parque:osm,contorno,objetos,senderos:sendas.map(metros),
    x,z,a:atan2(X-x,z-Z),aPie:true,elevacion:-.035,area,propio:parquesPropios.includes(osm),calle,
    edificio:{x:(r.x+r.X)*.5,z:(r.z+r.Z)*.5,h:12,ancho:max(r.X-r.x,r.Z-r.z),nombre:n||tr('Parque')}}
+  if(osm===680648928){q.propio=true;q.perspectivas=vistasVilla();q.radio=160}
   q.dir=red.barrio(x,z)+' · '+area.toLocaleString('es-CO')+' m²'
   if(n&&area>370&&!q.propio){
    const e=proyectar(contorno,...acceso)
@@ -275,7 +279,10 @@ export function prepararSectores(red,datos){
   const d=tallerUrbano(i,j,detalle)
   for(const s of muros.get(k)||[])muro(d,s)
   for(const q of barrios.get(k)||[])if(!q.accesoPropio)garita(d,q)
-  if(detalle)for(const q of zonas.get(k)||[])equipar(d,q)
+  for(const q of zonas.get(k)||[]){
+   if(q.parque===680648928)dibujarVillaSantos(d)
+   else if(detalle)equipar(d,q)
+  }
   if(frentes)for(const q of frentes){d.orientar();q.dibujar(d)}
   return d.terminar()
  }
@@ -286,6 +293,7 @@ export function prepararSectores(red,datos){
  function bloqueo(x,z,r,y=0,tipo){
   if(red.solidosNorte?.(x,z,r,y))return true
   if(tipo&&tipo!=='pie'&&y<5.1&&dentroPlaza(x,z))return true
+  if(cancha&&barreraVilla(x,z,r,y))return true
   if(y>3.1)return false
   const k=clave(x,z),bordes=limites.get(k)
   if(bordes)for(const b of bordes)if(y<b.h&&distancia(x,z,b.x,b.z,b.X,b.Z)<(r+.11)**2)return true
@@ -309,6 +317,7 @@ export function prepararSectores(red,datos){
     g.strokeStyle='#cfb285';g.lineWidth=2.72;g.stroke()
     g.strokeStyle='#ead2ab';g.lineWidth=2.23;g.stroke()
    }
+   if(q.parque===680648928)pintarJuegosVilla(g)
    if(q.parque===405245846)pintarRaquetas(g,q.objetos)
    g.restore()
   }

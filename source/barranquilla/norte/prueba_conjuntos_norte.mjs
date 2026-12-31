@@ -2357,3 +2357,99 @@ import {vasoEncanto} from '../../../dist/barranquilla/rioAnexosEncanto.js'
  }
  console.log('Calle 101 · fachada, postes y toldo',puntos.length,'marcas',rms,'px RMS')
 }
+
+// Cámara de la cancha en coordenadas del recorte de Like Barranquilla.
+// La altura y la planta de la sala son estimaciones a partir de una foto.
+import {puntoVilla,dibujarVillaSantos} from '../../../dist/barranquilla/parqueVillaSantos.js'
+{
+ const cancha=red.parques.get('parque-villa-santos')
+ assert.equal(cancha?.parque,680648928)
+ assert.equal(cancha.perspectivas.length,4)
+ const [x,z]=puntoVilla(0,0)
+ const nivel=cota(x,z)
+ for(let i=-14.9;i<=15;i+=1.49)for(let j=-9;j<=9;j+=1.5){
+  assert.ok(Math.abs(cota(...puntoVilla(i,j))-nivel)<.001,'Piso de la cancha')
+ }
+ const bloqueado=(u,v,tipo='pie')=>red.sectores.bloqueo(...puntoVilla(u,v),.22,0,tipo)
+ assert(bloqueado(0,0,'auto')&&!bloqueado(0,0))
+ assert(!bloqueado(0,27,'auto')&&!bloqueado(-41.4,12.95)&&bloqueado(-44,12.95))
+ for(const s of [-1,1]){
+  assert(bloqueado(s*14.99,0)&&bloqueado(s*13.05,1.5))
+  assert(!bloqueado(s*13.05,0))
+ }
+ function camara(t,w,h){
+  const c=new T.PerspectiveCamera(Math.max(t.campo,360/Math.PI*Math.atan(t.encuadre*h/w)),w/h,.04,230)
+  const [x,y,z]=t.ojo
+  c.position.set(x,cota(...t.origen)+y,z)
+  c.rotation.set(-t.inclinacion,-t.rumbo,0,'YXZ')
+  c.updateMatrixWorld(true)
+  return c
+ }
+ function comparar(c,w,h,anclas,xyz){
+  let suma=0
+  for(const [x,y,z,X,Z] of anclas){
+   const p=xyz(x,y,z).project(c)
+   assert(p.z<1&&p.z>0)
+   suma+=((p.x+1)*w*.5-X)**2+((1-p.y)*h*.5-Z)**2
+  }
+  return Math.sqrt(suma/anclas.length)
+ }
+ const marcas=[[-14.99,3.1,8.58,330,334],[-14.99,3.1,5.72,230,345],
+  [-14.99,3.1,2.86,148,357],[-14.99,3.1,0,80,365],
+  [13.05,0,-1.5,674,467],[13.05,0,1.5,735,469],
+  [13.05,2.04,-1.5,674,426],[13.05,2.04,1.5,735,426],
+  [11.4,3.76,0,690,386],[-11.4,3.76,0,235,348],
+  [-13.05,0,1.5,214,505],[-13.05,2.04,1.5,217,409]]
+ const foto=camara(cancha.perspectivas[0],1000,667)
+ const rms=comparar(foto,1000,667,marcas,(u,y,v)=>{
+  const [a,b]=puntoVilla(u,v)
+  return new T.Vector3(a,nivel+y,b)
+ })
+ assert.ok(rms<12,'Proyección de la cancha '+rms)
+ const teresita=red.norte.get('villa-49d-teresita')
+ const salon=camara(teresita.perspectivas.find(t=>t.vista==='sala'),400,200)
+ const puntos=[[1.1,.48724,0,13,188],[1.1,2.20868,0,18,47],[-1.1,.48724,0,155,150],
+  [-1.1,2.20868,0,155,71],[-1.67441,.13,0,168,166],[-1.67441,2.62587,0,169,57],
+  [-1.67441,.13,-3.38395,349,201],[-1.67441,2.62587,-3.38395,350,20],[.491,2.20868,0,62,55],[-.26,.48724,0,106,161]]
+ const a=Math.atan2(7.2,3.1),base=cota(-3698.55,-1158.9)
+ const err=comparar(salon,400,200,puntos,(x,y,z)=>new T.Vector3(-3698.55+x*Math.cos(a)+z*Math.sin(a),base+y,-1158.9-x*Math.sin(a)+z*Math.cos(a)))
+ assert.ok(err<5,'Proyección del ventanal '+err)
+ for(const detalle of [false,true]){
+  const d=tallerUrbano(-15,-5,detalle)
+  dibujarVillaSantos(d)
+  const parque=d.terminar()
+  parque.updateMatrixWorld(true)
+  const contar=nombre=>parque.children.filter(e=>e.name===nombre).length
+  assert.equal(contar('Tobogán de canal'),3)
+  assert.equal(contar('Eslabones de la malla'),detalle?7:0)
+  assert.equal(contar('Aro del tablero'),detalle?2:0)
+  for(const o of parque.children)assert(o.geometry.attributes.position.array.every(Number.isFinite))
+  const g=new T.Group()
+  for(const id of [teresita.id,'villa-49d-teresita-lado']){
+   const d=tallerUrbano(-15,-5,detalle)
+   red.norte.get(id).dibujar(d)
+   const grupo=d.terminar()
+   grupo.name=id;g.add(grupo)
+  }
+  g.updateMatrixWorld(true)
+  for(const [u,v] of [[215,93],[309,80],[119,164],[31,94],[67,113]]){
+   const ray=new T.Raycaster()
+   ray.setFromCamera(new T.Vector2(u/200-1,1-v/100),salon)
+   const hits=ray.intersectObject(g,true)
+   if(u<125&&v<150)assert(hits.some(h=>h.object.parent.name==='villa-49d-teresita-lado'),'Vano sin vista al otro lado')
+   else assert.equal(hits[0]?.object.parent.name,teresita.id)
+  }
+ }
+ for(const [id,i,j,n] of [[teresita.id,-15,-5,1],['villa-patio-109',-17,-6,17]]){
+  const d=tallerUrbano(i,j,true)
+  red.norte.get(id).dibujar(d)
+  const o=d.terminar().children.find(m=>m.geometry.attributes.gravillaQV)
+  const chapa=o.geometry.attributes.gravillaQV.array.filter(x=>x===41)
+  assert.ok(chapa.length>=n)
+  const shader={...T.ShaderLib.lambert,uniforms:{}}
+  o.material.onBeforeCompile(shader)
+  assert.ok(shader.vertexShader.includes('if(gravillaQV>.1)frenteClase=6.;'))
+  assert.ok(shader.fragmentShader.includes('float anchoHoja='))
+ }
+ console.log('Cancha de Villa Santos',marcas.length,rms,'· sala sobre la 49D',puntos.length,err)
+}

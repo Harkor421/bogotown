@@ -243,6 +243,7 @@ export function acabadoLocal(material,soloVidrio=false){
     #ifdef GRAVILLA_QV
      if(gravillaQV>.5)frenteClase=4.;
      else if(gravillaQV>.24)frenteClase=5.;
+     else if(gravillaQV>.1)frenteClase=6.;
     #endif
    #endif
    frentePos=(modelMatrix*pf).xyz;
@@ -293,7 +294,7 @@ export function acabadoLocal(material,soloVidrio=false){
    vec2 pasoLosaQV=fwidth(frenteLocal.xz);
    float pxLosaQV=max(pasoLosaQV.x,pasoLosaQV.y);
    #ifdef GRAVILLA_QV
-   if(frenteClase>4.5&&pared.y>.985&&pxLosaQV<.104){
+   if(frenteClase>4.5&&frenteClase<5.5&&pared.y>.985&&pxLosaQV<.104){
     // Piedra partida del solario. El origen común conserva las juntas
     // entre sólidos adyacentes, incluso sobre las piezas de los peldaños.
     vec2 metroQV=frentePos.xz;
@@ -464,6 +465,24 @@ export function acabadoLocal(material,soloVidrio=false){
       patronQV*=mix(vec3(1.),piedraQV,chipQV*cercaQV);
      }
      outgoingLight*=patronQV;
+    }else if(frenteClase>5.5){
+     // Chapa de veta vertical. La zona de corte cambia al pasar de una
+     // hoja a la siguiente. Las tres escalas se filtran según la huella.
+     float vetaU=locF.x+.5*tamF.x;
+     float vetaV=locF.y+.5*tamF.y;
+     float anchoHoja=max(.09,tamF.x/max(1.,floor(tamF.x/.188+.5)));
+     float hoja=floor(vetaU/anchoHoja);
+     float tonoH=semillaFrente(vec2(hoja,floor(tamF.x*14.)));
+     float fibra=vetaU+tonoH*.3+.0041*sin(vetaV*3.62+tonoH*5.7)
+                    +.009*sin(vetaV*1.81+vetaU*6.7)+.0016*cos(vetaV*8.38+vetaU*31.1);
+     float lineaH=.072*sin(144.*fibra+1.31*sin(73.*fibra));
+     lineaH+=.058*cos(437.*fibra-.87*sin(232.*fibra))*(1.-smoothstep(.003,.012,anchoF));
+     lineaH+=.039*sin(1030.*fibra+sin(vetaV*5.71))*(1.-smoothstep(.001,.006,anchoF));
+     float junta=abs(fract(vetaU/anchoHoja)-.5)*anchoHoja;
+     float bordeH=.092*smoothstep(.5*anchoHoja-.0015-anchoF,.5*anchoHoja+anchoF,junta);
+     float oscurecer=.13*(1.-smoothstep(0.,.112,vetaV));
+     outgoingLight*=1.-oscurecer+nitido*(.19*(tonoH-.5)-bordeH)
+                       +(lineaH+.028*ruidoF)*(1.-smoothstep(.011,.035,anchoF));
     }else if(frenteClase>4.5){
      outgoingLight*=.959;
     }else if(frenteClase>2.5){

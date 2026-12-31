@@ -1,0 +1,21 @@
+# Villa Santos · parque y conjunto de la 49D
+
+## Espacio público
+
+[Abrir la cancha](../../../dist/barranquilla/index.html?idioma=es&lugar=parque-villa-santos&vista=cancha) · [tablero](../../../dist/barranquilla/index.html?idioma=es&lugar=parque-villa-santos&vista=tablero) · [juegos](../../../dist/barranquilla/index.html?idioma=es&lugar=parque-villa-santos&vista=juegos) · [patios hacia la 49D](../../../dist/barranquilla/index.html?idioma=es&lugar=parque-villa-santos&vista=barrio)
+
+El centro y el giro de la [cancha 680648928](https://www.openstreetmap.org/way/680648928) proceden de [OpenStreetMap y sus colaboradores](https://www.openstreetmap.org/copyright). El juego ya dibujaba líneas genéricas en el polígono de 29,8 × 18 m. Se conservan sus ejes. Solo se representa la franja próxima a la 101 entre las carreras 49D y 49E. Los 5.431 m² son del recorte del juego. La [ampliación del parque](https://www.elheraldo.co/barranquilla/2016/11/28/este-miercoles-inauguran-ii-etapa-del-parque-de-villa-santos-306421/) cubre una zona mayor.
+
+La [fotografía de la cancha en Like Barranquilla](https://likebarranquilla.com/wp-content/uploads/2021/04/Parque-Villa-Santos-11-scaled.jpg) muestra pintura azul y roja, base en concreto, malla de rombos y postes azules transversales, arcos blancos con tablero integrado, banca con respaldo parcial y caneca. Se estiman a partir de la imagen el lado de observación, los senderos, los árboles, las barandas, la cota y los retiros. El terreno se nivela dentro del rectángulo, sin extender la corrección hasta el eje de las carreras. Malla y arcos se prueban a pie, con un paso libre de costado. La cámara tiene un error cuadrático medio de 9,28 píxeles en doce marcas del recorte de 1000 × 667. Las torres lejanas de la foto no quedaron identificadas.
+
+La [fotografía de los juegos de El Heraldo](https://www.elheraldo.co/resizer/v2/LXXDEADJOVC6ZLCETLVZV3NLUI.jpg?auth=71ced7462ae573e2da5ed904c970b39068d322fc4d8db14ee4b24399628aa7f1&height=675&quality=70&smart=true&width=1200) muestra dos torres unidas por un tubo azul, toboganes, columpios, subibaja y círculos de color en el piso. Su ubicación dentro de la franja y su orientación son aproximadas. No hay mediciones de obra ni confirmación de que los equipos sigan en ese estado.
+
+## Villa Teresita · registro interior de la dirección
+
+[Abrir la sala](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-teresita&vista=sala) · [ver el paso](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49d-teresita&vista=paso)
+
+El [anuncio con la placa](https://co.inmuebles.eu.org/propiedad/10639-casa-en-arriendo-villa-santos-barranquilla) vincula la carrera 49D #101-53 con la [oferta 3432858 de SOE en Ciencuadras](https://www.ciencuadras.com/inmueble/casa-en-arriendo-en-villa-santos-barranquilla-3432858). La [vista del salón hacia el paso](https://images.ciencuadras.com/eyJidWNrZXQiOiJjaWVuY3VhZHJhcy1wcm9kLWltYWdlcy1jYyIsImtleSI6ImlubXVlYmxlcy9pbWFnZXMvMzQzMjg1OC9lZmNjY18xNzU0MTY5MTU3OTRfcGxhbmEuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjIwMCwiZml0IjoiY292ZXIifX19) permite ajustar la altura del antepecho, el marco con dos divisiones, los travesaños laterales, la toma eléctrica, el remate superior y la pared de veta vertical. Las imágenes se usan como referencias sin descargar fotografías durante el juego.
+
+La dirección identifica el conjunto. La posición en [751924488](https://www.openstreetmap.org/way/751924488) es una hipótesis de implantación. Se practica un vano en el lado orientado al paso y se conserva la planta de seis vértices. En la foto se distingue un carro blanco delante de un acceso cubierto. El garaje que se propone sobre [751924490](https://www.openstreetmap.org/way/751924490) y el lugar de estacionamiento son interpretaciones de esa vista. El segundo cuerpo se conserva en la categoría de planta provisional. El fondo [751924487](https://www.openstreetmap.org/way/751924487) tampoco se identifica en la imagen.
+
+La comparación del marco y el paño de madera con diez marcas en 400 × 200 arroja 4,30 píxeles de error cuadrático medio. La medida describe el ajuste de esa cámara. No determina qué casa de la unidad aparece en el aviso. Las pruebas de proyección y paso libre están en [prueba_conjuntos_norte.mjs](prueba_conjuntos_norte.mjs).

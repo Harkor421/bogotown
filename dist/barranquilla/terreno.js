@@ -1,3 +1,4 @@
+import {nivelarVillaSantos} from './parqueVillaSantos.js'
 import {nivelarEncanto} from './rioEncantoPatio.js'
 import {nivelarSantillana} from './santillanaSuelo.js'
 import {nivelarCujavante} from './pistaVillaTerreno.js'
@@ -21,6 +22,7 @@ export function instalarTerreno(d){
  if(d.x< -2840&&d.z< -1810&&d.x+d.ancho*32> -2778&&d.z+d.filas*32> -1758)prepararTerrazas(nivelarSantillana(cota))
  if(d.x< -2216&&d.z< -1348&&d.x+d.ancho*32> -2296&&d.z+d.filas*32> -1454)prepararTerrazas(nivelarEncanto(cota))
  if(d.x< -3546&&d.z< -1248&&d.x+d.ancho*32> -3396&&d.z+d.filas*32> -1102)prepararTerrazas(nivelarCujavante(cota))
+ if(d.x< -3744&&d.z< -1240&&d.x+d.ancho*32> -3642&&d.z+d.filas*32> -1156)prepararTerrazas(nivelarVillaSantos(cota))
 }
 export const hayTerreno=()=>!!datos
 export function limitesTerreno(){

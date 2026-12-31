@@ -1,3 +1,4 @@
+import {abrirSala,dibujarSala,garaje} from './salaTeresita.js'
 // Villa Santos. Plantas y alturas de © colaboradores de OpenStreetMap.
 // Fotos desde Sunset 100 en villaTejas101.md. El resto se registra en villaEntreCarreras.md.
 import {fila101} from './villaTejas101.js'
@@ -22,7 +23,8 @@ function peatonal(d,q,l){
  const cal=0xf0ede5,metal=0x4f5454,azul=0x536e76
  d.orientar(q.x,q.z,a)
  const umbral=cota(q.x+u*C+v*S,q.z-u*S+v*C)-cota(q.x,q.z)+.093
- b(0,-.305,.022,w,1.45,.111,0xb8ab9e)
+ if(q.garaje)b(2.69,-.305,.022,w-5.38,1.45,.111,0xb8ab9e)
+ else b(0,-.305,.022,w,1.45,.111,0xb8ab9e)
  b(0,umbral+1.169,.058,1.558,2.409,.136,metal)
  b(0,umbral+1.177,.131,1.314,2.248,.043,azul)
  b(0,umbral+2.451,.097,1.914,.139,.255,cal)
@@ -44,16 +46,18 @@ function peatonal(d,q,l){
  const cuenta=w>14?5:w>7?3:1
  for(let j=0;j<cuenta;j++){
   const x=w*((j+.5)/cuenta-.5),an=w>7?1.84:1.491
-  if(j!==(cuenta-1)/2)vano(x,1.684,an)
+  if(j!==(cuenta-1)/2&&!(q.garaje&&j===0))vano(x,1.684,an)
   if(q.filas>1)vano(x,4.56,an)
  }
  d.orientar()
 }
 
 function frente(id,n,dir,fuente,nota,q,calle,mira,alta,l,s){
- const base=destinoPlanta(q,'villa-'+id,n,dir,fuente,nota+'. Acceso y vanos estimados, sin foto exterior.',calle,mira,alta)
+ const base=destinoPlanta(q,'villa-'+id,n,dir,fuente,nota+(q.garaje?'. Garaje provisional según una vista desde la sala.':'. Acceso y vanos estimados, sin foto exterior.'),calle,mira,alta)
  return {...base,pisosJuego:q.sinConteo?0:q.filas,dibujar(d){
   base.dibujar(d)
+  if(q.sala)dibujarSala(d,q)
+  if(q.garaje)garaje(d,q)
   if(!s)peatonal(d,q,l)
   else entrada(d,q,l,s)
   if(q.ala!=null)entrada(d,{...q,frentePropio:q.ala},5.962,-s)
@@ -188,7 +192,7 @@ export const villaEntreCarreras=[
   [-3669.652,-1120.078],[-3681.75,-1120.4],[-3670.232,20.849,-1115.677],5.98,0),
  frente('49d-teresita','Villa Teresita · frente probable','Carrera 49D #101-53',teresita,
   'Dos niveles con marcador de Villa Teresita. Linderos del conjunto por verificar',
-  {x:-3703.3,z:-1157.7,h:6.24,filas:2,ancho:9.047,t:0xe9e2d4,frentePropio:4,
+  {x:-3703.3,z:-1157.7,h:6.24,filas:2,ancho:9.047,t:0xe9e2d4,frentePropio:4,sala:true,corte:3,medianeras:[3],
    p:[[-7.1,3.4],[-1.1,5.9],[0.9,1.4],[3.2,2.4],[6.3,-4.8],[-2,-8.4]]},
   [-3695.338,-1170.112],[-3700.677,-1164.095],[-3698.605,21.196,-1173.016],2.687,1),
  frente('49d-teresita-fondo','Patio interior junto a Villa Teresita','Carrera 49D cerca del #101-53','https://www.openstreetmap.org/way/751924487',
@@ -198,10 +202,12 @@ export const villaEntreCarreras=[
   [-3690.754,-1168.011],[-3703.4,-1143.6],[-3684.713,23.135,-1165.402],1.07,0),
  frente('49d-teresita-lado','Costado largo junto al patio','Carrera 49D cerca del #101-53','https://www.openstreetmap.org/way/751924490',
   'Dos plantas en un cuerpo escalonado. Relación con Villa Teresita por confirmar',
-  {x:-3691.6,z:-1149.3,h:6.24,filas:2,ancho:20.62,t:0xead9c9,frentePropio:4,
+  {x:-3691.6,z:-1149.3,h:6.24,filas:2,ancho:20.62,t:0xead9c9,frentePropio:4,garaje:true,corte:4,
    p:[[5.2,-6.2],[4.6,-4.9],[-0.1,-7.1],[0.5,-8.5],[-2,-9.7],[-10.9,8.9],[-4.4,12],[-2.9,8.9],[1.4,10.9],[8.8,-4.5]]},
   [-3692.244,-1168.694],[-3698.05,-1149.7],[-3698.18,23.135,-1171.534],1.07,0)
 ]
+
+abrirSala(villaEntreCarreras.find(q=>q.id==='villa-49d-teresita'))
 
 function hilera(id,nombre,x,z,rumbo,inclinacion,campo){
  villaEntreCarreras.find(q=>q.id===id).perspectivas.push({

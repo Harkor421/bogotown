@@ -18,13 +18,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 56 | 154 | 156 | 4 | 14 | 69 | 0 | 246 |
+| Villa Santos | 56 | 154 | 156 | 5 | 14 | 69 | 0 | 245 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
 | Altos De Riomar | 25 | 31 | 66 | 8 | 0 | 39 | 0 | 48 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 109 | 380 | 310 | 13 | 14 | 108 | 5 | 330 |
+| Total | 109 | 380 | 310 | 14 | 14 | 108 | 5 | 329 |
 
-812 huellas tienen alguna referencia visual del sitio o del conjunto, con 688 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 457 huellas con modelo.
+813 huellas tienen alguna referencia visual del sitio o del conjunto, con 689 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 456 huellas con modelo.
 
 [Revisar 1894 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -442,7 +442,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49d-patio-u | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-retranqueo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-tejas | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| villa-49d-teresita | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-teresita | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-49d-teresita-fondo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-teresita-lado | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-vertientes | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
