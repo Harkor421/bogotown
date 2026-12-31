@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-50-franja-59':1,'riomar-ventanales-91':1,'riomar-esquina-59-91':1,
  'villa-101-balcon':1,'villa-esquina-50-101':1,'villa-retiro-50-101':1,'villa-101b-dos':1,'villa-101-50-49':1,'villa-blanca-96a-84':1,'villa-curva-96a-96':1,'villa-curva-48-fondo':1,'villa-curva-98-46':2,'villa-curva-98-patio':1,'villa-curva-98-90':1,'villa-curva-98-chaflan':2,'villa-curva-98-par':2,'villa-curva-98-49c':1,
  'riomar-arbebla':3,'villa-palacio-versalles':1,'villa-retiro-99-47':1,'villa-dos-casas-99':2,'villa-cuerpos-47-99':3,'villa-doble-47-99':3,
  'villa-retorno-blanco':1,'villa-retorno-83':1,'villa-retorno-centro':1,'villa-retorno-29':1,'villa-retorno-98':1,'villa-retorno-98-sur':1,'villa-retorno-49c':1,'villa-retorno-110':1,'villa-retorno-49c-98':1,'villa-retorno-98-80':1,'villa-96a-lateral':1,'villa-96a-antes-retorno':1,'villa-96a-doble-placa':1,'villa-96a-51':1,'villa-96a-entre-35-51':1,'villa-96a-35':1,'villa-96a-25':1,'villa-96a-15':1,

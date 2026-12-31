@@ -317,19 +317,114 @@ function forest(d,p){
  }
 }
 
+// Dos rombos en los ventanales de la planta alta, tres en la sala baja.
+// Los brazos de la cruz pequeña se ven desde ambas caras de la reja.
+function reja74(d,b,u,y,v,w,h,n,arco=true){
+ const cal=0xf4f4ef
+ const z=v+.036,div=n*8,dx=w/div
+ for(let j=0;j<=div;j++){
+  const x=dx*(j-div*.5),alto=h-(arco?.195*(2*x/w)**2:0)
+  b(u+x,y+(alto-h)/2,v,.023,alto,.024,cal)
+ }
+ const cy=y+.052
+ for(const Y of [cy-.195,cy+.195])b(u,Y,v+.012,w,.022,.021,cal)
+ if(!d.detalle)return
+ for(let j=0;j<n;j++){
+  const x=u+(j+.5-n/2)*8*dx
+  for(const s of [-1,1])for(const k of [-1,1]){
+   d.viga(x,cy+k*.286,z,x+s*2.035*dx,cy,z,.022,cal)
+   d.viga(x+s*dx,cy,z,x,cy+k*.127,z,.021,cal)
+  }
+ }
+}
+
+// El armario, la ventana lateral y la posición de los focos se ajustan a
+// la quinta imagen de la serie. El rincón tras la cámara se cierra por estima.
+function alcoba74(d,b,cal,tiza,marco){
+ const frente=7.18,gris=0xada99e
+ // Caja de la casa, recortada para dejar la habitación libre.
+ b(0,1.247,-1.23,15.47,4.174,13.34,cal)
+ b(0,4.762,-3.75,15.47,2.864,8.3,cal)
+ b(-2.565,4.762,2.919,10.34,2.864,5.042,cal)
+ b(-.747,4.926,6.37,6.705,3.184,3.328,tiza)
+ b(3.73,4.939,7.581,.788,3.158,.906,tiza)
+ b(5.814,1.152,6.161,3.888,4.372,2.129,cal)
+ b(5.087,3.239,3.745,4.949,.201,6.694,0xe2ded4)
+ b(5.087,6.111,3.745,4.949,.154,6.694,cal)
+ b(3.357,6.276,5.931,1.536,.48,2.482,tiza)
+ b(2.991,4.865,7.577,.778,3.097,.911,tiza)
+ // Hueco con arco rebajado hacia la carrera 50.
+ const u=5.45,y=4.88,w=2.14,h=1.45
+ b(7.136,4.765,frente,1.232,2.83,.18,cal)
+ b(3.498,4.765,frente,1.764,2.83,.18,cal)
+ b(u,3.737,frente,w,.836,.18,cal)
+ b(u,5.925,frente,w,.517,.18,cal)
+ d.dintel(u,5.542,frente,w,.275,.214,0,cal)
+ d.cristalClaro(u,4.806,7.171,2.135,1.296,.013,0x8ca4a5)
+ b(u,4.782,7.144,.068,1.285,.042,tiza)
+ b(u,5.4,7.147,w,.053,.092,tiza)
+ for(const s of [-1,1])b(u+s*1.144,4.778,7.293,.149,1.501,.222,tiza)
+ reja74(d,b,u,y,7.295,w,h,2)
+ for(let j=0;j<14;j++){
+  const a=(j/14-.5)*w,c=a+w/14,H=x=>5.615-.202*(2*x/w)**2
+  d.viga(u+a,H(a),7.331,u+c,H(c),7.331,.095,tiza)
+ }
+ // Ventana de costado. El armario deja libre el hueco sobre el gabinete.
+ b(7.65,4.754,1.664,.2,2.866,2.53,cal)
+ b(7.65,4.754,5.859,.2,2.866,2.47,cal)
+ b(7.65,3.8,3.777,.2,.934,1.698,cal)
+ b(7.65,5.828,3.777,.2,.721,1.698,cal)
+ d.cristalClaro(7.65,4.864,3.777,.016,1.206,1.7,0xbac3c7)
+ b(7.65,4.864,3.777,.102,1.21,.068,tiza)
+ b(7.665,4.239,3.777,.328,.083,1.84,tiza)
+ for(let j=0;j<10;j++)b(7.781,4.865,3.015+.168*j,.029,1.209,.026,tiza)
+ for(const Y of [4.708,5.021])b(7.781,Y,3.777,.029,.024,1.696,tiza)
+ if(!d.detalle)return
+ for(const z of [3.354,4.202])for(const s of [-1,1])for(const l of [-1,1])
+  d.viga(7.794,4.865+l*.252,z,7.794,4.865,z+s*.258,.022,tiza)
+ b(5.093,3.412,7.074,4.94,.143,.043,gris)
+ b(7.528,3.412,3.75,.044,.143,6.692,gris)
+ b(5.093,6.001,7.038,4.94,.087,.117,tiza)
+ b(5.093,5.935,7.065,4.94,.05,.067,marco)
+ for(const x of [4.98,6.75])for(const z of [3.95,5.743]){
+  d.tronco(x,6.032,z,.092,.103,.022,gris)
+  d.tronco(x,6.019,z,.068,.068,.016,0x777268)
+ }
+ // Una matriz común por tablilla conserva la separación de cada persiana.
+ function guardarropa(v,w,alto,repisas){
+  const altoY=3.36+alto/2
+  b(7.505,altoY,v,.077,alto,w,0x8e897f)
+  for(const s of [-1,1])b(7.248,altoY,v+s*(w/2-.02),.516,alto,.045,cal)
+  for(const Y of repisas)b(7.241,3.36+Y,v,.548,.046,w,marco)
+  for(const s of [-1,1]){
+   const angulo=s>0?.21:-.174
+   const z=v+s*(w*.5-.094)
+   const l=Math.min(.472,w*.49)
+   b(6.986-l*.5,altoY,z,l,alto-.04,.051,cal,angulo)
+   if(alto>1.5)d.planta('villa-74-lamas-'+s,6.986-l*.5,altoY,z,angulo,1,tabla=>{
+    for(let j=0;j<33;j++)tabla(0,.042+j*.037,s*.033,.401,.024,.024,0xd3d0c9)
+   })
+  }
+ }
+ guardarropa(3.777,1.631,.753,[.063,.39,.75])
+ guardarropa(5.441,1.349,2.583,[.069,.583,.858,1.357,1.892,2.57])
+ guardarropa(6.603,.968,2.583,[.069,2.017,2.57])
+ b(7.202,4.075,5.442,.511,.182,1.243,0xdad5cb)
+ for(const z of [5.133,5.75])b(6.931,4.075,z,.061,.181,.605,cal)
+ d.adoquin(5.084,3.731,4.925,6.641,0xd9d6cd,3.351,true)
+}
+
 // Frente de la casa de la 50. Ver villaCincuenta.md para la atribución.
 function vecina74(d,p){
- const {b,altura,ventana,jardin,escalera}=piezas(d,p)
+ const {b,altura,ventana,escalera}=piezas(d,p)
  const cal=0xeeeae4,tiza=0xfffefa,marco=0xe1ded7,oscuro=0x384251
- const forja=0xf5f5f4,cedro=0x673b2a
+ const forja=0xf5f5f4,gris=0xc2b8ac
  const piso=.77
  // El frente ocupa parte del lote de 18 m. El remate se escalona en el
  // costado visible desde la escalera. La cornisa se interrumpe en el vano.
  // Garaje al lado de Baskonia, vano central y sala a la derecha.
- b(0,2.69,-1.23,15.47,7.06,13.34,cal)
+ alcoba74(d,b,cal,tiza,marco)
  b(-4.66,2.49,5.929,6.153,7.28,2.436,cal)
- b(.012,2.64,6.37,8.221,7.756,3.328,tiza)
- b(5.82,2.56,6.161,3.876,7.24,2.129,cal)
  function cornisa(u,y,v,w,l){
   b(u,y-.03,v,w+.08,.095,l+.08,marco)
   b(u,y+.067,v,w+.19,.098,l+.19,cal)
@@ -349,30 +444,17 @@ function vecina74(d,p){
   d.ventanaArco(u,y,v+.194,w,h,.076,oscuro)
   b(u,y-h*.5-.065,v+.196,w+.38,.146,.37,tiza)
   b(u,y,v+.253,.072,h,.057,forja)
+  reja74(d,b,u,y,v+.231,w,h,2)
   if(!d.detalle)return
   const borde=x=>y+h*(.5-.159*(2*x/w)**2)
-  const k=Math.round(w/.135)
-  for(let j=1;j<k;j++){
-   const x=(j/k-.5)*w,Y=borde(x)
-   b(u+x,(Y+y-h*.5)*.5,v+.266,.022,Y-y+h*.5,.023,forja)
-  }
-  // Rombos de forja, divididos al centro para no cruzar el parteluz.
-  for(const lado of [-1,1]){
-   const centro=u+lado*w*.25
-   for(const dir of [-1,1]){
-    d.viga(centro,y-.456*h,v+.28,centro+dir*w*.194,y-.029*h,v+.28,.018,forja)
-    d.viga(centro,y+.35*h,v+.28,centro+dir*w*.194,y-.029*h,v+.28,.018,forja)
-   }
-  }
   for(let j=0;j<14;j++){
    const a=(j/14-.5)*w,c=a+w/14
    d.viga(u+a,borde(a),v+.231,u+c,borde(c),v+.231,.049,tiza)
   }
  }
  arco(-2.749,4.796,8.045,2.253,1.393)
- arco(5.524,4.721,7.259,2.198,1.357)
  for(const s of [-1,1])for(const z of [-5.675,-2.42,1.46])for(const y of [2.08,4.78])
-  ventana(s*7.749,y,z,1.42,1.35,s*PI/2)
+  if(y<3||s<0||z<0)ventana(s*7.749,y,z,1.42,1.35,s*PI/2)
  for(const u of [-5.88,-2.45,1.876,5.28])for(const y of [2.09,4.75])ventana(u,y,-7.926,2.31,1.54,PI)
  // Balcón curvo con balaústres torneados, puerta de dos hojas y cubierta
  // cilíndrica. Se proyecta desde la franja central, frente al jardín.
@@ -391,6 +473,8 @@ function vecina74(d,p){
   trozo(1.586,6.683,.152,.547,tiza)
   trozo(1.526,5.481,.077,1.526,marco)
   trozo(1.566,3.309,.231,1.566,tiza)
+  trozo(1.306,3.096,.211,1.306,cal)
+  if(d.detalle)for(let k=0;k<3;k++)trozo(1.345+.069*k,3.046+.062*k,.042,.139,marco)
   trozo(1.571,3.421,.12,.172,marco)
   trozo(1.573,4.004,.111,.198,tiza)
   if(j%2===0||!d.detalle){
@@ -408,29 +492,73 @@ function vecina74(d,p){
   d.viga(ox+.269*cos(a),oy+.269*sin(a),8.117,ox+.269*cos(l),oy+.269*sin(l),8.117,.053,forja)
   d.viga(ox,oy,8.125,ox+.246*cos(a),oy+.246*sin(a),8.125,.025,forja)
  }
- // Toldo azul sobre el parqueadero y los paños protegidos por rejas.
- b(-4.065,1.684,7.211,6.946,2.546,.103,0x3b3936)
- b(-2.36,1.686,8.078,3.51,2.549,.106,0x343739)
- b(-4.068,3.066,8.736,7.179,.181,3.292,0x28487b)
- b(-4.068,2.961,10.376,7.183,.213,.11,0x1f406d)
- for(const x of [-7.54,-.573])b(x,1.581,9.84,.245,3.265,.244,tiza)
- for(let i=0;i<2;i++){
-  const x=-5.721+3.353*i,v=i?8.167:7.281
-  ventana(x,1.943,v,2.641,1.247)
-  if(d.detalle)for(let j=0;j<12;j++)b(x+(j-5.5)*.217,1.949,v+.182,.022,1.364,.04,forja)
+ // Toma frontal del 74. En esta fecha el alero amarillo termina antes
+ // del balcón y la puerta queda en el eje del voladizo.
+ b(-4.623,1.107,7.613,6.182,3.991,1.029,cal)
+ b(-2.714,1.107,7.227,2.818,4.46,1.649,tiza)
+ b(-4.497,3.089,8.914,6.37,.135,1.846,0xe5b424)
+ b(-4.497,2.996,9.846,6.37,.14,.078,0xf5c331)
+ for(let j=0;j<3;j++)b(-4.497,3.056-j*.046,9.46+.187*j,6.374,.055,.21,j===1?0xe3a92b:0xf9d154)
+ b(-3.622,2.02,8.149,2.299,1.079,.052,0xc7a03b)
+ b(-2.016,1.675,8.172,.701,1.824,.115,0x4a3635)
+ b(-2.016,2.105,8.234,.677,.908,.041,0xd3ac33)
+ b(-2.016,1.246,8.233,.673,.717,.041,0x7b3d36)
+ escalera(-2.02,8.271,1.121,piso,2,.27)
+ d.panel(-3.622,2.02,8.182,0,2.29,1.068,'villa-74-comercio',g=>{
+  g.fillStyle='#b69133';g.fillRect(0,0,1024,128)
+  g.fillStyle='#342428';g.beginPath();g.moveTo(0,0);g.lineTo(1024,0);g.lineTo(632,64);g.lineTo(0,88);g.fill()
+  g.fillStyle='#dbb647';g.font='italic 800 62px sans-serif';g.fillText('R',292,62)
+  g.font='600 29px sans-serif';g.fillText('MARKET',384,58)
+  g.fillStyle='#9a3022';g.fillRect(367,88,352,24)
+ })
+ // El vestíbulo se retranquea entre las hojas giradas hacia dentro.
+ b(.061,.132,6.758,3.84,1.273,2.786,gris)
+ b(.086,1.833,5.476,2.438,2.328,.089,0x544e4c)
+ b(.075,3.167,6.794,2.832,.399,2.493,tiza)
+ b(1.606,1.448,6.378,.875,3.777,3.311,cal)
+ const negro=0x25262d
+ for(const k of [-1,1]){
+  b(.095+1.142*k,1.866,8.061,.206,2.206,.156,negro)
+  const a=-k*(k<0?.214:1.048)
+  const x=.095+k*(1.018-.512*cos(a)),v=8.05+k*.512*sin(a)
+  b(x,1.806,v,1.014,2.123,.091,negro,a)
+  for(const s of [-1,1]){
+   const u=x+s*.207*cos(a)+.048*sin(a),z=v-s*.207*sin(a)+.048*cos(a)
+   b(u,1.826,z,.373,1.888,.022,0x9f6e46,a)
+   b(u-.066*k*cos(a)+.015*sin(a),2.336,z+.066*k*sin(a)+.015*cos(a),.067,.833,.016,negro,a)
+  }
  }
- b(1.706,1.935,8.143,1.702,2.361,.157,cedro)
- ventana(1.706,1.963,8.218,1.346,1.942)
- for(const [u,v,w] of [[3.392,8.064,1.306],[5.402,7.262,2.37]]){
-  ventana(u,1.965,v,w,1.887)
-  if(d.detalle)for(let j=0;j<12;j++)b(u+(j-5.5)*w/12,1.966,v+.186,.021,1.911,.032,forja)
+ d.dintel(.095,2.902,8.036,2.167,.216,.18,0,negro)
+ b(-1.345,2.663,8.153,.505,.2,.041,0x353238)
+ d.panel(-1.345,2.663,8.182,0,.488,.178,'villa-74-placa',g=>{
+  g.fillStyle='#eee9dc';g.fillRect(0,0,1024,128)
+  g.fillStyle='#262124';g.font='bold 100px serif';g.textAlign='center'
+  g.fillText('96A-74',512,101)
+ })
+ // El ventanal bajo queda al pie del óculo, al otro lado de la puerta.
+ b(3.066,1.341,6.379,2.085,4.038,3.311,tiza)
+ b(5.914,1.339,7.627,3.868,4.028,.822,cal)
+ d.ventanaArco(3.974,2.037,8.081,3.024,1.431,.134,0x3f5d62)
+ b(3.974,1.256,8.159,3.329,.143,.378,tiza)
+ reja74(d,b,3.974,2.037,8.191,3.024,1.431,3)
+ b(4.776,3.145,8.397,5.917,.571,.814,tiza)
+ for(const [x,z,h] of [[.102,9.035,2.991],[2.749,8.486,2.851],[5.438,8.486,2.851],[-2.381,9.029,2.996],[-5.438,9.029,2.996]]){
+  d.tronco(x,h,z,.079,.122,.052,0x90877a)
+  d.esfera(x,h-.019,z,.08,.063,.08,0xffedd6)
  }
- b(1.71,.059,9.426,2.092,1.42,2.831,cemento)
- escalera(1.71,10.817,2.08,piso,3,.32)
- d.adoquin(1.71,13.012,2.078,2.579,0xd2b6a2)
- d.adoquin(-4.006,10.887,7.207,6.379,0xcab097)
+ for(let j=0;j<3;j++){
+  const v=8.674+j*.976,y=piso-j*.167,w=2.521+j*.097
+  b(.114,y-.437,v,w,.874,.976,0xe7e1d7)
+  b(.114,y-.016,v,w-.281,.048,.763,0xa39f99)
+  d.adoquin(.114,v,w-.371,.68,0xd4cac1,y+.013,true)
+ }
+ // Murete claro de la jardinera y pavimento del parqueadero.
+ b(4.681,.241,9.831,6.173,.761,3.15,0x998562)
+ for(const z of [8.311,11.29])b(4.682,.479,z,6.092,.893,.151,tiza)
+ for(const x of [1.583,7.693])b(x,.477,9.825,.179,.893,3.148,tiza)
+ d.adoquin(.114,12.764,2.72,3.291,0xd2b6a2)
+ d.adoquin(-4.634,11.103,6.911,5.939,0xb68368,undefined,true)
  d.adoquin(-3.781,14.657,6.248,1.635,0xc78d74)
- jardin(5.298,9.743,3.988,.93,1.173,0xd6d1c3)
  b(-8.126,.97,9.273,.229,3.472,7.42,cal)
  for(const [u,v,h] of [[-7.619,11.893,5.448],[-6.673,11.245,4.267],[5.133,11.168,5.175],[7.381,11.229,4.732]])d.arbol(u,v,h,'palma')
  // Travesaños y puertas de la verja, en el mismo orden de la foto.
@@ -450,20 +578,20 @@ function vecina74(d,p){
   }
   b(u-w*.5,base+1.027,v,.097,2.526,.106,forja)
  }
- for(const [x,w] of [[-7.539,1.173],[-5.563,2.779],[-2.789,2.767],[-.441,1.933]])verja(x,w,true)
- for(const x of [4.035,6.429])verja(x,2.391)
- for(const x of [.571,2.824,7.708]){
+ for(const [x,w] of [[-7.539,1.173],[-5.546,2.793],[-2.722,2.816]])verja(x,w,true)
+ for(const x of [2.958,6.142])verja(x,3.172)
+ for(const x of [-1.302,1.382,7.708]){
   const h=altura(x,12.87)
   b(x,h+.976,12.877,.234,3.348,.321,tiza)
   for(let j=0;j<3;j++)b(x,h+2.625+j*.081,12.877,.267+j*.054,.091,.355+j*.047,marco)
  }
  for(let j=0;j<8;j++){
-  const x=.61+j*.313
+  const x=-1.287+j*.38
   const h=2.915+.411*(1-((j-3.5)/3.5)**2)
-  d.viga(x,h,11.132,x,h,12.928,.022,forja)
+  d.viga(x,h,12.648,x,h,12.928,.022,forja)
   if(j){
    const antes=2.915+.411*(1-((j-4.5)/3.5)**2)
-   for(const v of [11.132,12.928])d.viga(x-.313,antes,v,x,h,v,.033,forja)
+   for(const v of [12.648,12.928])d.viga(x-.38,antes,v,x,h,v,.033,forja)
   }
  }
 }
@@ -541,10 +669,14 @@ export const villaCincuenta=[
   [4.27,21.69],[2.71,8.15],-.061,'Balcón derecho y cerramiento · ala opuesta y acceso estimados',
   'https://cdn2.infocasas.com.uy/repo/img/69cbdcc60839e_infocdn__107560-1-1774642665-17jpg.jpg',(d,p)=>vecinaFenix(d,piezas(d,p))),alturaJuego:6.24},
  {...vista('villa-vecina-74','Casa junto a Baskonia','Carrera 50 #96A-74',[-3145.1,-1093,-.491],2,
-  [-.96,24.96],[.763,9.341],-.073,'Frente atribuido por las ventanas y los edificios vecinos · fecha del estado actual pendiente',
-  'https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/QJ4KQXMFX5AYRDTX3UUZMLZ6SY.jpg',vecina74),alturaJuego:6.72,
+  [1.08,24.96],[.109,9.341],-.073,'Frente con placa del 74 · alcoba de esquina de ubicación probable',
+  'https://cdn2.infocasas.com.uy/repo/img/6a67e8e9cd9a9_infocdn__qnwxk224bkrdg58uhpfqwkb1ebx050lkmuedrwcmjpg.jpg',vecina74),alturaJuego:6.72,
   perspectivas:[{vista:'archivo',nombre:'Desde la acera de la carrera 50',origen:[-3145.1,-1093],
-   ojo:[-3160.098,3.24445,-1070.537],rumbo:.652269,inclinacion:-.005061,campo:45.127,encuadre:.736}]},
+   ojo:[-3160.098,3.24445,-1070.537],rumbo:.652269,inclinacion:-.005061,campo:45.127,encuadre:.736},
+   {vista:'placa-74',nombre:'Puerta central y local del 74',origen:[-3145.1,-1093],
+    ojo:[-3151.207,1.98,-1082.023],rumbo:.515,inclinacion:-.277,campo:91.32,encuadre:1.265},
+   {vista:'alcoba-74',nombre:'Alcoba de la esquina · ubicación probable',origen:[-3145.1,-1093],
+    ojo:[-3143.557,5.053,-1088.824],rumbo:2.632,inclinacion:.085,campo:84.738,encuadre:1.199}]},
  {...vista('villa-baskonia','Baskonia Lofts','Carrera 50 #96A-92',[-3158.4,-1100.6,-.506],10,
   [-6.18,25.41],[.38,9.4],-.249,'Foto del acceso y frente de la torre · altura estimada',
   '2021/10/Edificio-Baskonia-Lofts-1-560x385.jpg',ajustarBaskonia),
