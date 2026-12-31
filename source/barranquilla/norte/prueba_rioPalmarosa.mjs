@@ -121,7 +121,7 @@ for(const detalle of [false,true]){
  // Solidez y cota del cuerpo principal, el ala de la T y las
  // dos profundidades de la planta en L. No debe cerrarse el codo.
  for(const [i,u,v,altura] of [[0,0,0,6],[1,0,0,6],[1,-3.1,-8.5,6],
-   [1,3.56,9.237,0],[2,9.4,4.431,9.36],[2,3.19,-4.62,9.36],
+   [1,3.56,9.237,0],[1,-3.1,9.11,3.15],[2,11.83,5.315,3.104],[2,9.4,4.431,9.36],[2,3.19,-4.62,9.36],
    [2,10.964,-4.377,0],[3,0,0,6],[3,0,10.287,5.92],[4,0,0,6.24],[5,0,0,6.24]]){
   const q=rioPalmarosa[i],[x,z]=centros[i],y=cota(x,z),A=-q.a
   const X=x+u*Math.cos(A)+v*Math.sin(A),Z=z-u*Math.sin(A)+v*Math.cos(A)
@@ -131,5 +131,60 @@ for(const detalle of [false,true]){
   if(!altura)assert.ok(!golpe)
   else assert.ok(golpe&&Math.abs(golpe.point.y-y-altura)<.006,'altura '+[X,Z,altura])
  }
+ // Fotos 1, 3 y 5 de El Heraldo (1 de mayo de 2015). Las columnas
+ // se refieren a originales de 760 × 390. Se contrasta la arista alta
+ // del zócalo, no el corte del canal ni la ropa de los operarios.
+ const esquina=rioPalmarosa[2],vista=esquina.perspectivas.find(v=>v.vista==='jardin')
+ const [x,z]=esquina.ocultar[0],A=-esquina.a
+ const local=(u,h,v)=>new T.Vector3(x+u*Math.cos(A)+v*Math.sin(A),cota(x,z)+h,z-u*Math.sin(A)+v*Math.cos(A))
+ const fotos=[
+  [19.9098,2.9119,32.5822,-.07724,.26824,597.693,294,[[28,96],[100,92],[200,85],[260,83],[368,75],[432,68]]],
+  [19.7925,2.5634,31.988,-.42833,.23006,585.609,510,[[80,95],[180,100],[313,104],[400,103],[480,101],[598,97],[656,92]]],
+  [24.6141,2.3922,27.2317,-.7152,.19914,640.247,527,[[122,106],[245,112],[350,115],[475,112],[594,109],[700,108]]]
+ ]
+ assert.equal(esquina.solidos.length,18)
+ assert.equal(esquina.altosSolidos.length,esquina.solidos.length)
+ const bordes=[[-1601.5,-1200,-1367.9,-1093,3],[-1390.7,-1074.4,-1367.9,-1093,6.7],[-1367.9,-1093,-1330.5,-1132.1,6.7]]
+ for(const p of esquina.solidos){
+  assert.ok(!ocupa(p,esquina.x,esquina.z,.6))
+  for(let j=0;j<8;j+=2){
+   const v=new T.Vector3(p[j],0,p[j+1])
+   for(const [a,b,c,d,r] of bordes){
+    const e=new T.Line3(new T.Vector3(a,0,b),new T.Vector3(c,0,d))
+    assert.ok(v.distanceTo(e.closestPointToPoint(v,true,new T.Vector3()))>r+3.8)
+   }
+  }
+ }
+ let cuadrado=0,muestras=0
+ for(const [u,h,v,g,t,f,col,alzado] of fotos){
+  const o=local(u,h,v),dir=new T.Vector3(Math.sin(g-A),-Math.tan(t),-Math.cos(g-A)).normalize()
+  const cam=new T.PerspectiveCamera(Math.atan(195/f)*360/Math.PI,760/390,.025,87)
+  cam.position.copy(o)
+  cam.lookAt(o.clone().add(dir))
+  cam.updateMatrixWorld(true)
+  if(col===510){
+   assert.ok(o.distanceTo(new T.Vector3(vista.ojo[0],vista.ojo[1]+cota(...vista.origen),vista.ojo[2]))<.01)
+   assert.ok(Math.abs(vista.rumbo-g+A)<.001)
+  }
+  const poste=local(14.797,1.33,8.973).project(cam)
+  assert.ok(Math.abs((poste.x+1)*380-col)<4)
+  for(const [columna,fila] of alzado){
+   const origen=new T.Vector3(columna/380-1,1-(fila+7)/195,.5).unproject(cam)
+   const golpe=new T.Raycaster(o,origen.sub(o).normalize(),.02,72).intersectObject(calle,true)[0]
+   assert.ok(golpe&&golpe.object.isInstancedMesh)
+   golpe.object.getMatrixAt(golpe.instanceId,mat)
+   const c=new T.Color()
+   golpe.object.getColorAt(golpe.instanceId,c)
+   assert.equal(c.getHex(),0xf5f4ed)
+   const borde=golpe.point.clone()
+   borde.y=mat.elements[13]+mat.elements[5]*.5
+   const dif=(1-borde.project(cam).y)*195-fila
+   assert.ok(Math.abs(dif)<6,'perfil '+[col,columna,dif])
+   cuadrado+=dif*dif
+   muestras++
+  }
+ }
+ assert.ok(Math.sqrt(cuadrado/muestras)<3.6)
+ console.log('Perfiles de la reja',muestras,'muestras',Math.sqrt(cuadrado/muestras).toFixed(2),'px RMS')
  console.log(detalle?'Cercanía':'Distancia media',previos.join(' / '),visitas,'vistas')
 }

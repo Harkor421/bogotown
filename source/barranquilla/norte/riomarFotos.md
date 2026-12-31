@@ -12,7 +12,7 @@ Siete vistas de peatón y 28 piezas de la cartografía local. Las referencias fo
 | Colegio Biffi La Salle · Calle 85 #53-71 | Alero bajo, placa en dos partes con estrella dorada, jardineras de ladrillo, paños de vidrio y banderas. Se incluyeron dos pabellones del costado de la calle 85. | [Detalle de la entrada](https://www.linkedin.com/posts/fabi%C3%A1n-eugenio-gast%C3%B3n-garc%C3%ADa-04b6a330_gracias-colegio-biffi-la-salle-activity-7313320651979681793-RNJM) · [Patio fotografiado por El Heraldo](https://www.elheraldo.co/tags/colegio-biffi-la-salle/) · [Dirección del colegio](https://biffilasalle.edu.co/component/contact/contact/1) |
 | El Encanto · Carrera 53 #90B-42 | Dos filas de apartamentos, balcones curvos, ventanales de arco, remates con toldos verdes y acceso con columnas. | [Acceso y fachadas](https://cdn2.infocasas.com.uy/repo/img/67577ca4730a9_infocdn__413-2-104163136jpg.jpg) · [Acceso de un bloque](https://www-img-cc.s3.amazonaws.com/inmuebles/images/3162393/abe175579181241_plana.jpeg) · [Ventanal del bloque 6](https://saesas.gov.co/index.php/files/9ecd299c-d0ec-458a-8857-337fd7fe7358/9ecd2eb3-47d3-4d76-ac8d-a4141132c250/12-IMG-0660.jpeg?size=original) |
 | Hotel Boutique M · Carrera 52 #92-111 | Vidriera vertical de doble altura con perfilería negra, garaje de lamas oscuras, escalones, volúmenes blancos y placa 92111. | [Escalera y placa](https://co.hoteles.com/ho1426421952/hotel-boutique-m-by-deco-barranquilla-colombia/) · [Fachada y ventanal nocturno](https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891) |
-| Hotel Casa Nico · Carrera 52 #92-99 | Puerta a la izquierda y dos portones blancos a la derecha, balcones a dos alturas, barandas de vidrio, cielo raso en madera y placa vertical. | [Fachada y entrada](https://www.booking.com/hotel/co/casa-nico.en-gb.html) · [Vista general](https://www.expedia.com/Barranquilla-Hotels-Hotel-Casa-Nico.h37172025.Hotel-Information) · [Placa](https://www.waze.com/live-map/directions/co/atlantico/barranquilla/hotel-casa-nico?to=place.ChIJm2gulCEt9I4RXZFEOuFz0Hk) |
+| Hotel Casa Nico · Carrera 52 #92-99 | Puerta a la izquierda y dos portones blancos a la derecha, balcones a dos alturas, barandas de vidrio, cielo raso en madera y número sobre los portones. | [Fachada y entrada](https://www.booking.com/hotel/co/casa-nico.en-gb.html) · [Vista general](https://www.expedia.com/Barranquilla-Hotels-Hotel-Casa-Nico.h37172025.Hotel-Information) · [Placa](https://www.waze.com/live-map/directions/co/atlantico/barranquilla/hotel-casa-nico?to=place.ChIJm2gulCEt9I4RXZFEOuFz0Hk) |
 
 ## Límites y cartografía
 
@@ -30,8 +30,34 @@ La [galería de Financar](https://www.fincaraiz.com.co/apartamento-en-arriendo-e
 
 Las veinte huellas de las dos filas son partes de edificios. Se interpretan seis niveles con una altura principal de 18,12 m y algunos cuerpos sobre la terraza. Los tramos angostos se interpretan como accesos. El pabellón 675467258 se conserva a un nivel y se estima en 4,10 m. Se mantienen las colisiones y la escala horizontal del mapa. La distribución de los bloques, la numeración de las entradas, los testeros, los patios posteriores y la altura son aproximados. Las otras tres piezas del conjunto siguen pendientes de identificación. La distribución de viviendas por piso no se puede deducir de los contornos.
 
+## Las casas adosadas a los dos hoteles de la carrera 52
+
+Las dos plantas de [OpenStreetMap](https://www.openstreetmap.org/copyright) cubren cuatro frentes. La correspondencia de las dos viviendas se considera probable por posición. No se deduce que dependan del mismo negocio ni se añaden plantas a la cuenta.
+
+### Casa Nico y la vecina de los arcos
+
+[Puerta sobre las gradas](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-casa-nico&vista=escalones) · [Dos arcos y reja](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-casa-nico&vista=arcos)
+
+El [primer plano de Casa Nico](https://hotelesenbarranquilla.com/casa-nico/) y la [vista de 1000 × 750 de la galería](https://cf.bstatic.com/xdata/images/hotel/max1024x768/190503301.jpg?hp=1&k=02f6617e8a1e9627ce547602aba21c387df7e457e5162f07a77baeee7b11a2db&o=) muestran una puerta de vidrio con placa negra, los escalones separados por una franja oscura, la rampa derecha, un balcón con dos sillas y el 92-99 sobre los garajes. La [foto de Hoteles.com](https://images.trvl-media.com/lodging/38000000/37180000/37172100/37172025/6d2649c6.jpg?impolicy=resizecrop&ra=fit&rw=297) muestra otra versión con el número vertical a la izquierda. Se reprodujo la primera disposición y se conserva la segunda como referencia de la casa contigua.
+
+La [huella 683749150](https://www.openstreetmap.org/way/683749150) ocupa de −2642,2 a −2624,9 m sobre su frente. La numeración distrital sitúa los puntos 92-99 y 92-87 en −2637,7 y −2627 m, respectivamente. Al mirar hacia la entrada del hotel se ven a mano izquierda dos ventanas con arcos, una ventana rectangular sobre ladrillo, alero de teja y reja negra. Se representan en ese extremo de la planta, con el cuerpo superior más retirado. No se trasladan a [683749149](https://www.openstreetmap.org/way/683749149), cuyo borde más próximo está en −2618,9 m. El resto del frente, incluyendo la planta baja de la casa detrás de las matas, está estimado.
+
+### Boutique M y la vivienda de teja
+
+[Llegada al 92-111](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-boutique-m&vista=puerta) · [Ventana lateral y tejas](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-boutique-m&vista=teja)
+
+La [galería del hotel](https://hotelesbarranquilla.co/hotel-boutique-m), la [toma de 768 × 512](https://q-xx.bstatic.com/xdata/images/hotel/max1024x768/269961636.jpg?k=a3279773839b1045f2128b51b1d7ff818fa3ab7a8df0dbe494f46d38b116bbe0&o=) y el [recorte de la entrada](https://images.trvl-media.com/lodging/45000000/44550000/44544500/44544436/476c7da6.jpg?impolicy=resizecrop&ra=fit&rw=297) muestran los tiradores descentrados en la hoja derecha, las bandas esmeriladas, el paño sobre el número 92111, los focos en las contrahuellas, una rampa y la jardinera elevada. En el borde derecho hay un segundo frente con reja cuadriculada, muro salmón, dos aleros de teja y un pequeño tanque azul.
+
+El lado corto hacia la calle de [683749151](https://www.openstreetmap.org/way/683749151) va de −2647,5 a −2663,9 m. La placa 92-111 queda junto al primer extremo y 92-121 cerca de la vivienda, en −2658 m. La posición del tejado se ajustó a la parte visible. No se confirma el número propio de la casa ni se ve su acceso completo. La altura del hotel permanece en 11,63 m en el cuerpo alto.
+
+El reflejo de la puerta recoge una fachada clara con alero. En la aproximación de espejo plano, el extremo de la cubierta de [712390333](https://www.openstreetmap.org/way/712390333) frente al hotel proyecta cerca de (407, 223) píxeles a 6,24 m de altura. El alero de la foto está a unos 158 píxeles del borde superior en esa zona. La diferencia impide usar esa vista como prueba de la fachada de enfrente.
+
+### Comprobación de las vistas
+
+`node source/barranquilla/norte/rioHoteles52.mjs` comprueba seis cámaras en dos niveles de detalle. Proyecta doce puntos de Casa Nico y diez de Boutique M sobre sus respectivas referencias con una tolerancia de 16 píxeles. Se trata del ajuste sobre el mismo encuadre, sin garantía métrica en profundidad. Las dos plantas suman 348 instancias próximas y 67 intermedias.
+
 ## Prueba
 
 Ejecutar `node source/barranquilla/norte/riomarFotos.mjs` desde la raíz. La prueba monta las capas binarias, comprueba las 28 huellas y sus sustituciones, evalúa la posición de la cámara en el barrio y la vía, y comprueba el espacio de llegada con un radio de 1,2 m. Compara tres rayos de la cámara en el modelo aislado y en el sector completo para cada vista. Verifica además que las demás huellas urbanas queden fuera del recorrido de esos rayos.
 
-El resultado de referencia para los siete destinos es de 3.953 instancias cercanas y 1.279 lejanas, sin contar los paños del atlas ni los árboles detallados compartidos. Estos conteos evalúan el coste geométrico y no predicen la tasa de fotogramas de un teléfono. La prueba de Node utiliza un lienzo simulado.
+La prueba conserva el límite de 4.300 instancias cercanas y 1.300 intermedias entre los siete destinos. Estos conteos evalúan el coste geométrico y no predicen la tasa de fotogramas de un teléfono. La prueba de Node utiliza un lienzo simulado.

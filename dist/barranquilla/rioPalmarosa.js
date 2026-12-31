@@ -1,6 +1,6 @@
-// Carrera 58 entre las calles 82 y 85. Los seis modelos siguen en nivel
-// planta. Contornos © colaboradores de OpenStreetMap, ODbL. Contraste
-// con nomenclatura y referencias visuales en norte/rioPalmarosa.md.
+// Carrera 58 entre las calles 82 y 85. La reja y parte del jardín de la
+// esquina se reconocen en vistas de 2015. Contornos © colaboradores
+// de OpenStreetMap, ODbL. Ver norte/rioPalmarosa.md para referencias.
 const {sin,cos,atan2}=Math
 // Centro, giro, número de plantas, altura, eje de entrada, andén,
 // piezas en coordenadas izquierda, derecha, fondo y frente.
@@ -18,10 +18,78 @@ const plantas=[
  [-1396.8,-1139,-.429515,2,6.24,1.434,24.724,
   [[-4.785,4.657,-12.799,12.751]]]
 ]
-const tonos=[0xeae4d7,0xddd4c7,0xe9e4da,0xe8dcc3,0xf0ece5,0xe7dcca]
+const tonos=[0xeae4d7,0xddd4c7,0xf3f2ed,0xe8dcc3,0xf0ece5,0xe7dcca]
 const blanco=0xf2efe9,ocre=0xc5a588,ceniza=0x99958e,metal=0x3d3a37,
  humo=0x38484f,teca=0x8a5a41
 const punto=([x,z,A],u,v)=>[x+u*cos(A)+v*sin(A),z-u*sin(A)+v*cos(A)]
+// Mayo de 2015. Se reconocen el retorno curvo y los dos paños que
+// cierran el jardín. Los apoyos siguen el trazado, no la zanja de la foto.
+const aCurva=1.22524
+function giro(t){
+ return [7.954+5.653*sin(t*aCurva),10.504+5.653*cos(t*aCurva)]
+}
+const [codo,vuelta]=giro(1),pilares=[]
+for(let i=0;i<=5;i++)pilares.push([-4.112+12.066*i/5,16.157])
+for(let i=1;i<=4;i++)pilares.push(giro(i/4))
+for(let i=1;i<=8;i++){
+ const v=vuelta+(-8.461-vuelta)*i/8
+ pilares.push([codo+.36*(vuelta-v),v])
+}
+const cerco=[]
+function tramo(a,b,porton=false){
+ const [u,v]=a,[x,z]=b,w=Math.hypot(x-u,z-v)
+ const g=atan2(v-z,x-u),r=porton?.086:.16,t=r*sin(g),k=r*cos(g)
+ const contorno=[[u-t,v-k],[u+t,v+k],[x+t,z+k],[x-t,z-k]].flatMap(([x,z])=>punto(plantas[2],x,z))
+ cerco.push({u:(u+x)/2,v:(v+z)/2,g,w,porton,contorno})
+}
+tramo([-13.06,16.157],pilares[0],true)
+for(let i=1;i<pilares.length;i++)tramo(pilares[i-1],pilares[i])
+
+function esquina(d){
+ const hierro=0x292b2c,yeso=0xf5f4ed
+ for(const {u,v,g,w,porton} of cerco){
+  const y=.41+.025*(v-16)
+  const b=(a,h,f,c)=>d.caja(u,y+a,v,w+.061,h,f,g,c)
+  if(porton){
+   b(.334,.958,.119,hierro)
+   b(2.058,.092,.118,hierro)
+   b(.933,.078,.093,hierro)
+   for(let i=0;i<3;i++){
+    const x=u+(i-1)*w/3
+    d.verja(x,y+1.435,v,w/3,1.487,.037,g,hierro)
+    d.caja(x+w/6,y+1.042,v,.096,2.256,.129,g,hierro)
+   }
+  }else{
+   b(.178,1.1,.316,yeso)
+   b(.859,.043,.063,hierro)
+   b(1.986,.051,.072,hierro)
+   d.verja(u,y+1.482,v,w,1.531,.031,g,hierro)
+   const x=u-w*.5*cos(g),z=v+w*.5*sin(g)
+   d.caja(x,y+1.479,z,.068,1.597,.093,g,hierro)
+  }
+ }
+ const [x,z]=pilares.at(-1)
+ d.caja(x,1.263,z,.136,2.61,.136,aCurva,hierro)
+ // Jardín recogido tras el muro. Las palmas no crecen sobre la acera.
+ for(const [x,z,h] of [[5.82,13.27,8.44],[9.72,11.96,6.08],[11.42,12.33,6.78],[13.49,9.17,5.45]])d.arbol(x,z,h,'palma')
+ for(const [x,z,r,h] of [[-.28,13.81,1.08,1.63],[1.87,14.12,1.41,1.4],
+   [4.95,12.08,1.38,1.17],[9.98,12.917,1.27,.91],[13.6,7.163,.81,.965],[14.33,4.98,1.176,.83]]){
+  d.esfera(x,h,z,r,h*.758,r*.69,x<5?0x526d35:0x466339)
+  if(d.detalle){
+   d.mata(x+.211,h*.551,z+r*.67,.925,x,0x648041)
+   d.mata(x-.383,h*.548,z+r*.75,.81,x+.81,0x728b47)
+  }
+ }
+ // Poste común a las tres imágenes. No se replica el cartel provisional.
+ d.tronco(14.797,3.787,8.973,.135,.087,7.447,0xa29a87)
+}
+
+function vistaCerco(){
+ const [x,z]=punto(plantas[2],19.7925,31.988)
+ return {vista:'jardin',nombre:'Jardín de la esquina · referencia de 2015',origen:plantas[2].slice(0,2),
+  ojo:[x,2.5634,z],rumbo:-.42833-plantas[2][2],inclinacion:-.036,campo:42}
+}
+
 function pintar(d,i){
  const [x,z,A,n,h,g,,piezas]=plantas[i],f=piezas[0][3]
  const tono=tonos[i],piedra=i%2?ocre:blanco
@@ -33,7 +101,17 @@ function pintar(d,i){
   b(u,alto-.106,v,w,.092,L,piedra)
   b(u,alto-.032,v,w-.018,.064,L-.018,0xbdb6ab)
  }
- for(const p of piezas)bloque(p)
+ if(i===2){
+  // El paño blanco elevado acaba antes del jardín en la foto de la 84.
+  // La altura del retorno es tentativa. Se conserva el contorno al suelo.
+  bloque([-13.461,10.152,.929,8.234])
+  bloque([10.152,13.414,.929,8.234],3.104)
+  bloque(piezas[1])
+ }else if(i===1){
+  bloque([-5.685,-.913,-11.458,7.715])
+  bloque([-5.685,-.913,7.715,11.439],3.15)
+  bloque(piezas[1])
+ }else for(const p of piezas)bloque(p)
  function ventana(u,y,v,w,alto,vidrio=0x60737b,k=3){
   b(u,y,v+.026,w,alto,.106,metal)
   b(u,y,v+.092,w-.102,alto-.114,.045,vidrio)
@@ -95,32 +173,50 @@ function pintar(d,i){
   // El eje de la T se orienta a la 84. Ni el acceso ni el uso se
   // deducen de la forma del contorno. La segunda pieza es más corta.
   puerta(g,f,1.726)
-  ventana(-3.287,4.419,f,3.366,1.376)
+  ventana(-3.287,4.419,7.715,3.366,1.376)
   for(const y of [1.502,4.338]){
    ventana(2.367,y,4.077,4.484,1.647,humo,5)
    lateralCorto(y,-5.685,-7.517)
-   lateralCorto(y,-5.685,6.583)
+   lateralCorto(y,-5.685,5.483)
   }
   function lateralCorto(y,u,v){
    b(u-.044,y,v,.163,1.238,2.782,metal)
    b(u-.13,y,v,.043,1.128,2.654,humo)
   }
-  b(-3.334,2.698,f+.241,2.826,.161,.697,piedra)
+  // Al fondo del jardín se insinúa un alero crema. Su relación
+  // con esta pieza es probable. No se asigna el faldón verde.
+  b(-3.31,3.204,f+.432,5.273,.196,1.126,0xe7d6bb)
+  b(-3.31,3.334,f+.917,5.338,.111,.217,blanco)
+  for(const u of [-4.713,-1.967])b(u,3.701,10.94,1.739,1.121,.291,blanco)
+  b(-5.725,1.512,9.685,.113,3.328,2.954,0xb5a79c)
   jardin(3.676,5.721,2.739,false)
  }else if(i===2){
   // La placa 84-18 se proyecta en el último tercio, cerca del codo.
   puerta(g,f,1.84)
   b(g,2.776,f+.53,3.106,.201,1.395,piedra)
-  porton(-9.465,f,6.279,ceniza)
+  porton(-9.465,f,6.279,0x513b2c)
   for(const u of [-3.398,2.036,11.165])ventana(u,1.682,f,u>9?2.84:4.377,1.523)
+  // Celosías claras y delantal sobre el portón, detrás de la reja.
+  b(-9.467,2.953,f+.835,7.409,.364,1.933,blanco)
+  b(-9.467,3.23,f+.397,7.179,.232,1.168,blanco)
   for(const y of [4.623,7.73]){
-   for(const u of [-10.494,-5.158,.298,5.651,10.492])
-    ventana(u,y,f,u>10?4.104:4.694,1.767,humo,5)
-   b(-.035,y-.992,f+.159,26.845,.129,.421,piedra)
+   for(const u of [-10.53,-5.021,.739,5.791])ventana(u,y,f,u>4?3.252:4.341,1.733,humo,5)
+   b(-1.664,y-.992,f+.159,23.515,.129,.421,blanco)
+   if(d.detalle){
+    for(const u of [-12.174,-8.829,-6.604]){
+     const v=f+.271
+     d.perfiles(u,y,v,.881,1.683,.086,8,true,blanco)
+     for(const t of [-1,1])b(u+t*.461,y,v,.042,1.731,.133,blanco)
+    }
+   }
   }
-  lateral(13.414,4.617,4.61)
+  // Paño claro hacia la calle 84 detrás de las palmas.
+  b(10.183,6.174,4.581,.127,6.14,7.23,blanco)
+  b(13.45,1.304,4.581,.124,3.747,7.229,blanco)
+  b(11.826,3.221,8.171,3.365,.256,.286,blanco)
+  b(13.392,3.215,4.598,.254,.273,7.4,blanco)
   lateral(7.309,-3.714,4.818)
-  jardin(1.856,10.725,4.171,true)
+  esquina(d)
  }else if(i===3){
   // La última crujía sigue el borde oblicuo de 13,20 m sobre la 59.
   d.orientar(x,z,2.76954)
@@ -162,9 +258,9 @@ function toma(i,vista,nombre,u,v,y,tu,tv,ty,campo=57){
 function destino(i,id,n,dir,osm,alcance,extra=[]){
  const o=plantas[i],[X,Z,A,pisos,h,u,v,piezas]=o,[x,z]=punto(o,u,v)
  const f=i===3?10.886:piezas[0][3],ancho=i===1?11.46:piezas[0][1]-piezas[0][0]
- const y=i===3?.89:i===1?1.785:2.013
+ const y=i===2?3.243:i===3?.89:i===1?1.785:2.013
  return {id:'riomar-'+id,n,dir:dir+' · Riomar',x,z,a:-A,radio:133,
-  elevacion:i===3?-.095:-.045,alturaJuego:h,pisosJuego:pisos,ocultar:[[X,Z]],
+  elevacion:i===2?-.361:i===3?-.095:-.045,alturaJuego:h,pisosJuego:pisos,ocultar:[[X,Z]],
   perspectivas:[
    toma(i,'acera','Desde el andén',u,v,y,u,f,1.733,58),
    toma(i,'planta','Planta y retiro',0,v,h+18.33,0,.711,h-.845,66),
@@ -172,7 +268,9 @@ function destino(i,id,n,dir,osm,alcance,extra=[]){
   ],
   edificio:{x:X,z:Z,h,ancho,nombre:n,encuadre:.532},
   fuente:i===0?'https://barranquilla.gov.co/documento/res_0035-2011/?version=1#page=2':
+   i===2?'https://www.elheraldo.co/barranquilla/2015/05/01/fotos-asi-quedaron-las-obras-de-canalizacion-en-arroyo-de-la-calle-84-con-carrera-58-193614/?openSidebar=true':
    'https://www.openstreetmap.org/way/'+osm,
+  ...(i===2?{solidos:cerco.map(p=>p.contorno),altosSolidos:cerco.map(p=>p.porton?2.16:2.25)}:{}),
   alcance:alcance+' Distribución de vanos, entrada y acabados estimados.',
   dibujar(d){pintar(d,i)}}
 }
@@ -184,8 +282,9 @@ export const rioPalmarosa=[
    toma(1,'ala','Cuerpo transversal',5.837,14.471,4.761,1.415,4.077,3.55,61)
   ]),
  destino(2,'58-84-18','Esquina de la 58 con la 84','Carrera 58 cerca de #84-18',697242599,
-  'Planta en L de tres pisos. La vista aérea no distingue el frente.',[
-   toma(2,'retorno','Costado de la calle 84',17.825,-3.235,3.981,7.309,-3.715,3.637,62)
+  'Reja curva, zócalo blanco y palmas según fotos de 2015. El alzado de tres pisos y el estado actual siguen por contrastar.',[
+   toma(2,'retorno','Costado de la calle 84',17.825,-3.235,3.981,7.309,-3.715,3.637,62),
+   vistaCerco()
   ]),
  destino(3,'59-junto-angolo','Costado de la 59 junto a L’Angolo','Carrera 59 entre calles 82 y 84',1417001795,
   'Dos niveles provisionales. Planta junto al ala del hotel. Relación entre edificios sin confirmar.'),

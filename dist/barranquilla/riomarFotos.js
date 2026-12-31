@@ -156,15 +156,37 @@ function espiritu(d){
 // las fotografías son los identificadores visibles desde la calle.
 function boutique(d){
   const {c,cuerpo,paño,jardin,placa,escalera}=predio(d,-2652.52,-1134.75,2.974)
-  cuerpo(3.17,-8.39,16.48,6.36,15.81,hueso)
+  const negro=0x252628
+  cuerpo(.012,-8.39,10.014,6.36,15.81,hueso)
   cuerpo(.1,-6.52,9.87,11.63,12.02,marfil)
   c(-2.43,7.49,.14,4.827,7.87,1.314,cal)
   c(1.893,9.61,.077,4.443,3.86,1.158,marfil)
   c(-2.507,1.714,-.44,4.66,3.706,.366,grafito)
-  for(let i=0;i<27;i++)c(-2.51,.078+i*.13,-.223,4.61,.044,.077,0x7f7771)
-  paño(2.533,4.528,-.328,3.42,6.956,3,0x46687a,grafito,4)
+  for(let i=0;i<3;i++)d.perfiles(-2.51,.591+i*1.087,-.223,4.652,.999,.077,8,true,0x646761)
+  // En el paño de entrada se ven tres divisiones verticales y la hoja
+  // de la derecha tiene dos tiradores entre las bandas esmeriladas.
+  d.planta('boutique-m-puerta',0,0,0,0,1,b=>{
+    b(2.56,4.54,-.324,3.393,6.953,.127,0x475d6c)
+    b(2.56,1.716,-.253,3.29,1.147,.037,0x829294)
+    b(.242,2.238,.042,1.232,2.847,.791,cal)
+    b(.288,3.463,.486,1.045,1.042,.14,0x536069)
+    b(4.434,2.237,.467,.171,.317,.065,negro)
+    b(3.158,2.099,-.188,.38,.164,.047,negro)
+    if(!d.detalle)return
+    for(let i=0;i<=3;i++)b(.86+i*1.136,4.54,-.162,.061,7.036,.047,negro)
+    for(const h of [1.145,3.595,4.837,6.051,7.266]){
+      b(2.562,h,-.167,3.471,.077,.065,negro)
+    }
+    for(const s of lados){
+      b(.288+s*.533,3.463,.582,.041,1.099,.073,negro)
+      b(.288,3.463+s*.532,.582,1.112,.046,.079,negro)
+      b(3.158+s*.151,2.071,-.106,.034,.853,.059,cal)
+      b(2.56,2.442+s*.135,-.194,3.343,.16,.042,0x869292)
+    }
+    b(1.176,3.365,-.183,.439,.222,.057,0xe8c827)
+    b(4.441,2.264,.511,.019,.164,.014,niebla)
+  })
   for(const s of lados){
-    c(2.533+s*.15,2.27,-.166,.036,1.021,.078,niebla)
     c(2.533+s*1.933,4.384,-.123,.41,8.44,1.11,cal)
   }
   c(2.44,8.029,.62,4.76,.32,2.37,cal)
@@ -175,54 +197,199 @@ function boutique(d){
   c(.013,6.644,1.069,.89,5.43,.697,niebla)
   c(.101,7.066,1.436,.405,.689,.049,grafito)
   c(3.069,11.04,1.148,3.463,.204,1.768,marfil)
-  c(.244,2.411,-.017,1.13,2.378,.876,marfil)
-  placa(.255,2.649,.448,1.001,.353,'92111','black','800 119px sans-serif')
-  for(let i=0;i<5;i++)c(-4.18+i,3.53,.201,.194,.037,.223,luz)
-  escalera(2.488,-.15,3.77,7,1.14,.386,0xb38863)
-  jardin(-.04,1.722,1.265,gris,.718)
-  jardin(4.993,1.35,1.172,gris,1.27)
-  d.esfera(-.1,1.279,1.688,.672,.692,.597,0x4c7141)
-  for(let i=0;i<3;i++)paño(8.217,1.68+i*1.887,-.438,4.73,1.01,4,sombra,marfil)
+  placa(.364,2.613,.468,1.044,.338,'92111','black','800 119px sans-serif')
+  if(d.detalle)for(let i=0;i<5;i++)c(-4.18+i,3.53,.201,.194,.037,.223,luz)
+  escalera(2.456,-.151,4.044,7,1.14,.386,0xaf8163)
+  jardin(-.131,1.722,1.385,gris,.718)
+  jardin(5.038,1.355,1.109,gris,1.279)
+  d.esfera(-.1,1.413,1.789,.764,1.083,.659,0x4c7141)
+  if(d.detalle){
+    for(let i=0;i<7;i++)for(const s of lados){
+      const x=2.456+1.072*s,y=1.055-.163*i,z=.258+.386*i
+      d.redondo(x,y,z,.056,.056,.023,negro)
+      d.redondo(x,y,z+.017,.025,.025,.023,luz)
+    }
+    for(let i=0;i<7;i++)d.racimo(-.107+.622*cos(i*2.367),.914+.236*i,2.201,.443,i,0xd83d65)
+    d.planta('boutique-m-zocalo',0,0,0,0,1,b=>{
+      b(5.02,.639,1.331,.997,1.609,2.901,0x545354)
+      for(let i=0;i<8;i++){
+        b(5.029,.393+.142*i,2.791,1.019,.113,.068,i%2?0x65686a:0x787678)
+        b(4.496,.393+.142*i,1.341,.083,.115,2.883,i%2?0x7a7b7a:0x636467)
+      }
+      b(2.456,1.044,-.308,4.043,.19,.442,arena)
+    })
+    for(const h of [1.455,1.663,1.856,2.046])d.viga(4.966,h,1.762,8.628,h+.817,.009,.022,niebla)
+    for(let i=0;i<=4;i++){
+      d.tronco(4.966+.916*i,1.717+.204*i,1.762-.439*i,.021,.021,.696,niebla)
+      d.mata(5.314+.241*i,1.408,1.61-i*.26,.52+.114*cos(i),i,0x733f36)
+    }
+    for(let i=0;i<4;i++){
+      c(3.172+i*.444,.317,3.522,.042,.597,.047,nogal)
+      d.mata(3.172+i*.444,.058,3.736,.436+i*.117,i,0x4c7a43)
+    }
+    c(3.834,.554,3.513,1.487,.111,.027,0x95563d)
+  }
+  // Casa de teja vista por detrás de la rampa en la foto del 92-111.
+  // La última franja de su extremo derecho queda fuera de la foto.
+  d.planta('boutique-m-vecina',0,0,0,0,1,b=>{
+    b(8.194,1.006,-8.39,6.416,4.556,15.81,marfil)
+    b(8.194,4.764,-10.656,6.416,3.102,11.269,0xf4d8c5)
+    b(8.176,6.286,-10.427,6.534,.132,11.673,0x9b573d)
+    b(8.203,4.955,-4.87,2.316,1.193,.252,0x3c2522)
+    b(10.335,4.955,-4.886,1.418,1.022,.205,0x63362e)
+    b(8.301,3.456,-2.799,6.511,.151,5.229,0xb66642)
+    b(8.203,5.542,-4.782,2.509,.087,.155,nogal)
+    if(!d.detalle)return
+    for(let i=0;i<27;i++){
+      const x=5.061+i*.238
+      b(x,6.375,-4.651,.133,.061,.528,0xa75834)
+      if(i%2===1)b(x,6.122,-4.78,.08,.121,.536,0x643e25)
+      b(x,3.562,-.391,.116,.084,.459,0x944e26)
+    }
+  })
+  d.tronco(9.226,6.491,-6.391,.303,.296,.343,0x226bae)
+  d.verja(8.203,4.947,-4.689,2.276,1.161,.031,0,0xba8b70)
+  d.perfiles(8.203,4.947,-4.664,2.295,1.162,.029,8,true,0x9f816a)
+  d.perfiles(10.347,4.944,-4.735,1.344,1.011,.033,5,false,arena)
+  paño(8.217,1.948,-.42,4.659,1.552,4,sombra,marfil)
   jardin(8.222,.889,4.114,arena,.491)
   d.arbol(10.41,1.961,5.857,'copa')
-  c(8.21,6.31,-8.41,6.49,.38,16.012,0x9b573d)
   d.orientar()
 }
+
+// Dos frentes en la planta 683749150. El adosado de los arcos queda a
+// la izquierda del hotel al mirar desde la carrera, en la misma huella.
 function nico(d){
-  const {c,cuerpo,paño,jardin,placa,escalera}=predio(d,-2636.72,-1133.51,-3.126)
-  cuerpo(-3.206,-7.684,17.29,6.31,14.91,hueso)
-  cuerpo(-.18,-7.321,9.63,7.86,13.471,marfil)
-  paño(-2.292,1.941,-.161,2.31,2.483,2,0x507480,niebla)
-  c(-3.938,1.924,-.164,1.023,3.877,.187,nogal)
-  for(let i=0;i<3;i++)placa(-3.939,2.731-i*.376,-.044,.86,.428,['92','—','99'][i],'#152328','900 112px sans-serif')
-  for(const u of [1.309,3.892]){
-    c(u,1.267,-.173,2.256,2.633,.168,0xd9dede)
-    if(d.detalle)for(let i=0;i<11;i++)c(u,.2+i*.217,-.068,2.256,.024,.05,0xb6c2c1)
-  }
-  for(const [u,w,tope] of [[-2.482,4.333,7.89],[1.959,4.168,7.012]]){
-    const h=tope-3.623
-    paño(u,3.93+h*.44,-.151,w-.58,h-.93,3,u>0?turquesa:sombra,niebla)
-    c(u,tope,.681,w+.21,.19,2.398,nogal)
-    c(u,3.594,.649,w+.074,.41,2.31,0xbf8265)
-    c(u,4.26,1.681,w,.989,.063,0x8ababc)
-    if(d.detalle){
-      c(u,4.762,1.682,w,.054,.083,niebla)
-      for(let i=-2;i<=2;i++)c(u+i*w*.231,4.243,1.729,.038,1.012,.052,gris)
-      for(let i=0;i<13;i++)c(u+w*(i/13-.461),tope-.101,.865,.196,.01,1.686,0x9e6344)
+  const {c,cuerpo,paño,jardin,placa}=predio(d,-2636.72,-1133.51,-3.126)
+  const madera=0x915e49,caramelo=0xc68970,negro=0x242228
+  cuerpo(.102,-7.684,10.614,6.31,14.91,hueso)
+  cuerpo(-2.403,-7.323,4.542,7.86,13.467,marfil)
+  // La caja de vidrio de la derecha se retira respecto al balcón.
+  d.planta('nico-52-porche',0,0,0,0,1,b=>{
+    b(-2.409,1.801,-.208,4.519,3.67,.124,madera)
+    b(-2.399,3.319,.754,4.307,.542,1.927,madera)
+    b(-.07,3.573,.731,.488,7.325,2.122,marfil)
+    b(-4.584,3.585,.656,.333,7.35,2.126,marfil)
+    b(-2.402,3.847,.741,4.374,.491,2.251,caramelo)
+    b(-2.377,7.673,.675,4.527,.496,2.321,madera)
+    b(-2.388,7.458,.709,3.956,.142,1.91,cal)
+    for(const x of [-4.371,-.389])b(x,5.739,.816,.193,3.611,2.065,madera)
+    b(-2.446,4.932,1.766,3.876,.056,.067,niebla)
+    b(2.121,6.586,-.511,4.141,.527,.741,hueso)
+    b(1.986,6.65,.226,3.715,.246,1.371,madera)
+    b(1.944,3.441,.181,3.583,.419,1.66,caramelo)
+    b(4.686,3.554,.061,1.531,.253,1.196,marfil)
+    if(!d.detalle)return
+    b(-3.94,2.51,-.112,.914,1.371,.085,negro)
+    b(-2.3,.821,.065,1.149,.038,.433,grafito)
+    b(-2.486,1.961,.043,.043,.711,.061,niebla)
+    for(const x of [-3.244,-1.549]){
+      b(x,4.151,.849,.588,.111,.615,negro)
+      b(x,4.359,.578,.588,.401,.076,negro)
+      for(const s of lados)b(x+s*.236,4.036,.903,.052,.245,.051,gris)
     }
-    for(const s of lados)c(u+s*w*.494,h*.5+3.56,.679,.212,h+.19,2.27,marfil)
+    for(let i=0;i<20;i++)b(-4.384+.211*i,3.034,.757,.004,.018,1.755,nogal)
+    for(const u of [1.62,4.388]){
+      b(u,2.043,-.124,2.568,1.437,.043,cal)
+      for(let i=0;i<6;i++)b(u,.387+.383*i,-.07,2.508,.027,.048,0xb6c2c1)
+    }
+    b(2.056,6.746,.926,.161,.154,.072,grafito)
+    b(2.056,6.746,.973,.114,.085,.023,luz)
+    b(4.631,4.134,.625,1.605,.039,.048,niebla)
+    for(const x of [3.945,5.366])b(x,3.904,.616,.031,.481,.039,grafito)
+  })
+  paño(-2.319,1.927,-.093,2.168,2.262,3,0x506166,gris)
+  d.panel(-3.94,2.51,-.056,0,.814,1.1,'nico-casa',g=>{
+    g.strokeStyle='#ece4cf';g.lineWidth=14
+    g.beginPath();g.moveTo(191,56);g.lineTo(512,13);g.lineTo(835,56)
+    g.moveTo(306,43);g.lineTo(306,75);g.lineTo(707,75);g.lineTo(707,42);g.stroke()
+    g.textAlign='center';g.fillStyle='#f3e9db';g.font='bold 26px sans-serif'
+    g.save();g.scale(5,1);g.fillText('CASA NICO',102.4,113,192);g.restore()
+  })
+  for(const u of [1.621,4.247])c(u,1.209,-.173,2.421,2.819,.143,0xd9dede)
+  placa(1.589,2.924,-.062,.413,.117,'92-99','#152328','800 94px sans-serif')
+  placa(4.316,3.086,-.036,1.814,.416,'92-99','#152328','900 108px sans-serif')
+  paño(-2.457,5.282,-.154,1.962,2.722,2,0x466067,niebla)
+  d.cristalClaro(-2.422,4.508,1.711,3.796,.822,.056,0xa2b7b4)
+  paño(2.014,5.027,-.117,3.597,2.877,2,0x99c7ce,niebla,2)
+  d.cristalClaro(4.623,3.879,.612,1.557,.507,.033,0xb8dcdf)
+  // Tramos separados por sombra, pasamanos derecho y rampa lateral.
+  d.planta('nico-52-gradas',0,0,0,0,1,b=>{
+    b(-2.32,.244,.591,1.366,.931,1.433,grafito)
+    b(-2.399,.737,.707,4.024,.138,1.843,gris)
+    for(let j=0;j<4;j++){
+      const y=.637-.123*j
+      b(-2.416,.5*y-.144,1.926+j*.631,1.216,y+.194,.634,grafito)
+      b(-2.416,y,1.933+j*.631,1.777+.109*j,.118,.683,gris)
+      if(d.detalle)b(-2.416,y+.026,2.278+j*.631,1.777+.109*j,.054,.045,niebla)
+    }
+    if(d.detalle)for(let j=0;j<18;j++){
+      b(-.79,.728-j*.022,1.688+.172*j,1.149,.132,.182,gris)
+    }
+  })
+  if(d.detalle){
+    d.tronco(-2.383,3.019,1.423,.112,.112,.038,cal)
+    for(const h of [.11,.362,.617,.884])d.viga(-.967,.814+h,.401,-.967,.346+h,4.542,.018,niebla)
+    for(let i=0;i<4;i++)d.tronco(-.967,1.129-.141*i,.411+i*1.378,.022,.022,.931,niebla)
   }
-  c(4.53,3.23,.044,1.503,6.661,1.46,marfil)
-  c(-8.37,6.373,-7.478,7.046,.221,15.287,0xae583a)
-  for(let j=0;j<2;j++)paño(-8.39,1.81+3.11*j,-.131,4.891,1.633,6,sombra,nogal)
-  escalera(-2.567,-.1,3.344,5,.824,.486,gris)
-  for(const u of [-.743,-4.432])d.viga(u,1.633,.011,u,.89,2.577,.036,gris)
-  jardin(.022,2.578,1.48,0xb7745c,.382)
-  d.esfera(0,.835,2.442,.747,.745,.681,0x628b3e)
+  jardin(.321,3.987,1.661,gris,.436)
+  d.esfera(.193,.992,3.996,.811,.669,.799,0x78a547)
+  // Dos ventanas arqueadas con reja y un hueco rectangular sobre ladrillo.
+  d.planta('nico-52-casa-teja',0,0,0,0,1,b=>{
+    b(-8.391,1.024,-7.702,6.744,4.254,14.923,hueso)
+    b(-8.385,4.557,-10.007,6.773,3.058,10.207,marfil)
+    b(-8.375,6.076,-9.964,6.935,.196,10.9,0xb45f3c)
+    b(-7.777,3.883,-4.734,1.837,1.324,.356,0xb75b41)
+    b(-7.777,5.077,-4.782,1.673,1.17,.299,0x3b2e35)
+    if(!d.detalle)return
+    for(let i=0;i<27;i++){
+      const x=-11.767+i*.263
+      b(x,6.189,-4.667,.116,.069,.694,0x99472c)
+      if(i%2===1)b(x,5.916,-4.69,.077,.113,.671,0x654331)
+    }
+    for(let j=0;j<11;j++)b(-7.777,3.312+.112*j,-4.55,1.839,.012,.024,arena)
+    for(let j=0;j<7;j++)b(-7.787,4.587+.17*j,-4.578,1.699,.027,.128,negro)
+  })
+  for(const u of [-11.241,-10.03]){
+    d.ventanaArco(u,4.819,-4.814,.886,1.392,.217,0x3d3439)
+    d.perfiles(u,4.803,-4.684,.762,1.202,.051,5,false,negro)
+    d.perfiles(u,4.869,-4.667,.846,.909,.035,8,true,negro)
+  }
+  d.perfiles(-7.777,5.086,-4.57,1.624,1.199,.058,5,false,negro)
+  paño(-8.366,1.748,-.218,4.939,1.696,6,sombra,nogal)
+  if(d.detalle){
+    for(let j=0;j<3;j++){
+      const z=1.423+2.338*j
+      d.verja(-4.971,1.779,z,2.297,1.571,.051,PI/2,negro)
+      c(-4.971,2.369,z,.067,.062,2.365,negro)
+      for(let i=0;i<22;i++)d.tronco(-4.971,2.621,z-1.149+.10938*i,.031,.006,.146,laton)
+      d.esfera(-4.639,.506,z,.513,.664,1.352,0x577534)
+      d.mata(-4.612,.086,z,1.446,3+j,0x789640)
+      c(-4.976,1.311,z-1.133,.136,2.723,.137,gris)
+    }
+    c(-4.971,2.844,3.187,.19,.352,.196,grafito)
+    c(-4.967,2.875,3.196,.199,.278,.207,luz)
+  }
   jardin(-8.381,1.669,4.481,arena,.378)
   d.arbol(-6.79,2.91,6.87,'palma')
   d.orientar()
 }
+
+// Encuadres de las dos fachadas, expresados en el marco de cada puerta.
+function ojos52(x,z,a,tomas){
+  return tomas.map(([vista,nombre,u,y,v,r,b,campo])=>({
+    vista,nombre,origen:[x,z],ojo:[x+cos(a)*u+sin(a)*v,y,z-sin(a)*u+cos(a)*v],
+    rumbo:atan2(sin(r-a),cos(r-a)),inclinacion:-b,campo
+  }))
+}
+const ojosNico=ojos52(-2636.72,-1133.51,-3.126,[
+  ['escalones','Placa y gradas de Casa Nico',-2.302,1.47,8.079,.04,.211,61.92],
+  ['arcos','Casa de los arcos contigua al hotel',-8.418,1.845,8.872,-.027,.182,43]
+])
+const ojosBoutique=ojos52(-2652.52,-1134.75,2.974,[
+  ['puerta','Escalera y puerta de Boutique M',2.417,1.595,6.479,-.037,.0525,60.736],
+  ['teja','Tejado al costado del hotel',8.142,1.82,8.538,.035,.164,42]
+])
 
 // En Plaza 59 el local de la esquina vuelve sobre la cara perpendicular.
 // Los cristales terminan detrás de la perfilería y las sillas de la terraza.
@@ -579,6 +746,6 @@ export const riomarFotos=[
   vista('amaria','Amaría Repostería','Calle 94 #53-44 · Altos de Riomar',amaria,[[-2499.9,-1429.7]],-2509.69,-1448.64,-2503.76,-1441.94,-.168,'https://amaria-reposteria.wheree.com/'),
   vista('biffi','Colegio Biffi La Salle','Calle 85 #53-71 · Riomar',biffi,[[-1834,-977],[-1815.9,-1000.8]],-1788.73,-954.1,-1808.06,-966.21,-.032,'https://www.elheraldo.co/tags/colegio-biffi-la-salle/'),
   {...vista('encanto','El Encanto','Carrera 53 #90B-42 · Altos de Riomar',encanto,[[-2311.6,-1320.05],...patios.map(p=>p.slice(0,2))],-2326.1,-1304.98,-2323.08,-1316.08,-.237,'https://cdn2.infocasas.com.uy/repo/img/67577ca4730a9_infocdn__413-2-104163136jpg.jpg'),residenciaPropia:845263051,radio:250,perspectivas:vistasEncanto},
-  vista('boutique-m','Hotel Boutique M','Carrera 52 #92-111 · Altos de Riomar',boutique,[[-2657,-1127.3]],-2649.1,-1151.54,-2652.5,-1134.75,-.208,'https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891'),
-  vista('casa-nico','Hotel Casa Nico','Carrera 52 #92-99 · Altos de Riomar',nico,[[-2633.4,-1125.9]],-2634.66,-1151.76,-2636.72,-1133.51,-.118,'https://www.booking.com/hotel/co/casa-nico.en-gb.html')
+  {...vista('boutique-m','Hotel Boutique M','Carrera 52 #92-111 · Altos de Riomar',boutique,[[-2657,-1127.3]],-2649.1,-1151.54,-2652.5,-1134.75,-.208,'https://destinia.com/es/hoteles/america-del-sur/colombia/atlantico/barranquilla/boutique-m/ho-747891'),perspectivas:ojosBoutique},
+  {...vista('casa-nico','Hotel Casa Nico','Carrera 52 #92-99 · Altos de Riomar',nico,[[-2633.4,-1125.9]],-2634.66,-1151.76,-2636.72,-1133.51,-.118,'https://www.booking.com/hotel/co/casa-nico.en-gb.html'),perspectivas:ojosNico}
 ]

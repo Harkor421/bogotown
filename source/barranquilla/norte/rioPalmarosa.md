@@ -1,6 +1,6 @@
 # Carrera 58 y calle 84, con el entorno de American Golf
 
-El [modelo](../../../dist/barranquilla/rioPalmarosa.js) distingue seis plantas. **Faltan fotos individuales de las seis fachadas.** El registro distrital aporta un nombre, el de Palmarosa. En tres plantas se conoce la cantidad de niveles. Los demás pisos, los cristales, los detalles de carpintería, los antejardines y el reparto de puertas y ventanas son provisionales. No se agregaron rótulos comerciales.
+El [modelo](../../../dist/barranquilla/rioPalmarosa.js) distingue seis plantas. **Se documenta parte del jardín y del frente de la esquina par de la 58 con la 84. Las otras cinco plantas siguen pendientes de foto individual.** El registro distrital aporta un nombre, el de Palmarosa. En tres plantas se conoce la cantidad de niveles. Los demás pisos, los cristales, los detalles de carpintería, los antejardines restantes y el reparto de puertas y ventanas son provisionales. No se agregaron rótulos comerciales.
 
 ## Registro por edificio
 
@@ -33,6 +33,30 @@ Se proyectaron las placas de [nomenclatura del Distrito](https://miciudad.barran
 
 Se mantiene [Saint Honoré](rioCarrera58.md) en la acera impar. El marcador del 84-23 aparece cerca de la esquina par pero la numeración indica la otra acera.
 
+## Esquina del lado par de la 58
+
+[Ver el jardín en el juego](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-58-84-18&vista=jardin)
+
+La [galería de El Heraldo del 1 de mayo de 2015](https://www.elheraldo.co/barranquilla/2015/05/01/fotos-asi-quedaron-las-obras-de-canalizacion-en-arroyo-de-la-calle-84-con-carrera-58-193614/?openSidebar=true) permite recuperar parte del cerramiento del 599. La [crónica del día siguiente](https://www.elheraldo.co/local/2015/05/02/socavacion-en-canalizacion-de-la-calle-84-genera-alerta-a-vecinos-193660/) ubica la excavación al pie de una vivienda en ese cruce. Las imágenes se consultan en origen. La malla no contiene las fotos ni la obra provisional.
+
+El [primer cierre de la fase 3](https://barranquilla.gov.co/transito/se-inicia-fase-3-de-la-calle-84-cierres-a-partir-del-lunes-9-de-marzo-de-2015) incluyó el tramo entre las carreras 58 y 59 desde el 9 de marzo pero dejó abiertos los dos cruces. [El cierre del cruce de la 58](https://barranquilla.gov.co/transito/por-continuacion-de-la-obra-de-la-calle-84-cierre-de-vias-a-partir-del-miercoles-22-de-abril) vino el 22 de abril. En la primera foto, el cajón ya hecho se extiende hacia el tramo anterior, pendiente abajo hacia la 59 en el relieve del juego. En la [vista lateral de la carrera 58](https://www.elheraldo.co/resizer/v2/ZXFA3CQEFFAN3HGAVVSUMJEPMI.jpg?auth=e081d05cd6a417e57638a36ad39f8f996470ad62ab48dadbbc6bc3d057fe99ad&height=390&quality=70&smart=true&width=760) se aprecia la subida a la 85 y el portón negro junto al jardín. El giro de la verja, la cuesta y el lado del canal permiten distinguir la esquina par de la acera de Saint Honoré.
+
+En la planta **697242599** se recuperan el zócalo blanco curvo, la reja oscura de barrotes, el portón, parte del paño blanco con celosías y la vegetación tras la reja. Se modela un pequeño retiro en los dos niveles superiores hacia la calle 84 para dejar la esquina baja en la vista del jardín. Se respeta la L de la planta al suelo. El radio de curva, los tres cuerpos de la reja, las ventanas altas, la profundidad del retiro y las alturas son aproximaciones. La numeración se basa en la placa distrital. Falta una foto reciente que permita comprobar qué se conserva.
+
+En la planta **697242598**, el extremo del brazo largo se proyecta junto al alero crema y dos remates blancos al fondo. La prueba de perspectiva sitúa ese extremo aproximadamente en las columnas 369–376 y 591–598 de las dos primeras vistas de la tabla. Los remates se ven en las columnas 337–379 y 556–600. El ángulo rasante, el follaje y la cercanía de las dos casas no permiten una atribución inequívoca. Se deja el alero como indicio, con el piso superior retirado, sin contar foto individual para esta planta. El faldón verde visible por encima del jardín podría corresponder a cualquiera de los dos cuerpos. No se reprodujo.
+
+### Ajuste de la perspectiva
+
+Se tomó como origen la cota en (−1377,7, −1123,2), con giro de −0,417243 rad. Los ejes locales son los del modelo de la esquina. Los rumbos de la tabla son relativos a esos ejes y la inclinación positiva mira hacia abajo. La cámara del jardín conserva el ojo y el rumbo de la segunda fila y levanta la vista hasta la vivienda.
+
+| Original de 760 × 390 | Ojo local (u, altura, v) | Rumbo e inclinación en radianes | Focal en píxeles |
+| --- | --- | --- | ---: |
+| [Canal hacia la 59](https://www.elheraldo.co/resizer/v2/2RD6SSMIPNFHTFARL3Q6VAUND4.jpg?auth=2991a3d5ec4c7ad677715f0fdbc81300a44012c4e8d97641defc76c2dcc47351&height=390&quality=70&smart=true&width=760) | 19,9098 / 2,9119 / 32,5822 | −0,07724 / 0,26824 | 597,693 |
+| [Retorno del jardín](https://www.elheraldo.co/resizer/v2/JKSGXGLMANC47MENRECRXOQBVY.jpg?auth=fd701883e46bd0d734c6965ed5aa625875a672bbf6b1e1a0886147026415f336&height=390&quality=70&smart=true&width=760) | 19,7925 / 2,5634 / 31,9880 | −0,42833 / 0,23006 | 585,609 |
+| [Costado de la 84](https://www.elheraldo.co/resizer/v2/GWW2A2XEOZDPFJQLSAP3QGNI24.jpg?auth=443312da714ab22e96f52a7d5032fb575617cadfd7d1bc838347d72bea011f00&height=390&quality=70&smart=true&width=760) | 24,6141 / 2,3922 / 27,2317 | −0,71520 / 0,19914 | 640,247 |
+
+El ajuste usa el perfil de la base blanca, el poste común a los tres encuadres y elementos de la excavación. Las 19 muestras del borde superior del zócalo dieron **1,91 px de error cuadrático medio vertical** en los tres encuadres juntos. Es una medida de concordancia con las imágenes utilizadas en el ajuste. La altura de los demás pisos y el deslinde entre parcelas siguen sin comprobar.
+
 ## Contraste fotográfico y límites
 
 - La [vista desde un apartamento](https://www.vivesco.co/wp-content/uploads/2025/10/1000366584.jpg) en la [galería de L’Angolo 59](https://www.vivesco.co/langolo-59-elegancia-y-exclusividad-en-cada-rincon/) muestra un cuerpo gris con balcones y balaustres blancos. El [patio del hotel](https://synergy.booking-channel.com/api/hotels/1379/medias/376) presenta los mismos materiales, el quiebre de las esquinas y el perfil escalonado de esos balcones. La ventana circular del cuerpo gris no se ha reproducido en el volumen vecino.
@@ -41,4 +65,4 @@ Se mantiene [Saint Honoré](rioCarrera58.md) en la acera impar. El marcador del 
 
 ## Comprobaciones
 
-La [prueba en Three.js](prueba_rioPalmarosa.mjs) usa las plantas de los sectores 7 y 8, el relieve del juego, las placas, los niveles registrados y los modelos de alrededor. Se comprueban los huecos de la T y la L con rayos verticales. Los 20 encuadres alcanzan su propia planta en ambas calidades. Se obtuvieron 23, 23, 50, 26, 29 y 25 instancias a media distancia y 58, 45, 124, 49, 76 y 60 de cerca. Los vértices revisados no entran en las plantas vecinas. Al comparar por separado con los ejes y anchos de calzada, el margen más pequeño fue de 5,74 m.
+La [prueba en Three.js](prueba_rioPalmarosa.mjs) usa las plantas de los sectores 7 y 8, el relieve del juego, las placas, los niveles registrados y los modelos de alrededor. Se comprueban los huecos de la T y la L con rayos verticales. Los 21 encuadres alcanzan su propia planta en ambas calidades. Se obtuvieron 23, 30, 139, 26, 29 y 25 instancias a media distancia y 58, 52, 227, 49, 76 y 60 de cerca. Los vértices revisados no entran en las plantas vecinas. Al comparar por separado con los ejes y anchos de calzada, el margen más pequeño del nuevo jardín superó los 3,9 m. También se verifican los 18 tramos de colisión de la verja, las dos profundidades de los retiros y el perfil de la base blanca en ambas calidades.

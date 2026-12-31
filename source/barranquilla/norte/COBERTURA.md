@@ -6,11 +6,11 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
 | Riomar | 358 | 341 | 17 | 3 |
-| Altos De Riomar | 612 | 408 | 204 | 86 |
+| Altos De Riomar | 612 | 479 | 133 | 47 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1782 | 221 | 89 |
+| Total | 2003 | 1853 | 150 | 50 |
 
-35 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+19 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 151 | 202 | 7 | 14 | 34 | 0 | 364 |
-| Riomar | 22 | 17 | 97 | 1 | 1 | 14 | 5 | 184 |
-| Altos De Riomar | 29 | 31 | 85 | 12 | 0 | 38 | 0 | 213 |
+| Villa Santos | 57 | 151 | 202 | 7 | 14 | 33 | 0 | 365 |
+| Riomar | 22 | 17 | 98 | 1 | 1 | 14 | 5 | 183 |
+| Altos De Riomar | 29 | 31 | 85 | 12 | 0 | 38 | 0 | 284 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 114 | 381 | 395 | 20 | 15 | 86 | 5 | 766 |
+| Total | 114 | 381 | 396 | 20 | 15 | 85 | 5 | 837 |
 
-910 huellas tienen alguna referencia visual del sitio o del conjunto, con 890 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 872 huellas con modelo.
+911 huellas tienen alguna referencia visual del sitio o del conjunto, con 895 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 942 huellas con modelo.
 
 [Revisar 1889 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1742 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1813 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -148,7 +148,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-58-200 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-58-227 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | riomar-58-234 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| riomar-58-84-18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-58-84-18 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-58-84-38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-58-84-62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-58-anexo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -482,9 +482,18 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-kr58-86-53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-86-80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-90-35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-90-88 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-91-144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-91-59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-24097 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-24471 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674612045 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674612046 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674612048 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674644006 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674644010 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674644013 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-674644015 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-674645869 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-674645873 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-674645875 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -494,7 +503,20 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-kr58-lote-674745617 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-674745619 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-674745624 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675009978 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675009987 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675016340 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675016342 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675016344 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-675026339 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675043619 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675043622 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675043623 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675043628 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675043632 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675173068 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675173072 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr58-lote-675173078 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr58-lote-675452128 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-82-16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-85-185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -502,12 +524,61 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-kr59-86-173 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-86-29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-86-43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-90-65 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-90-81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-91-101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-91-140 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-91-42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-91-85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-94-62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-40678 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674608753 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674608754 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674608768 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674608770 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674608771 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674610332 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674612034 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674612035 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674612036 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674612052 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674612053 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674724389 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674724390 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-674724398 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-lote-674745616 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-lote-674911853 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-lote-674912675 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-lote-675005952 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-675009989 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-675009992 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-675043616 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-675173074 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59-lote-675173076 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59-lote-675205032 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59b-85-172 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-90-64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-91-106 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-91-116 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-91-178 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-91-85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-94-70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-24091 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-25101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674283104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674308873 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674393511 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674512110 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674512112 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674608762 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674608763 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674610333 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674610334 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674610335 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674643104 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674720632 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674724387 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-kr59b-lote-674724395 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr59b-lote-674747720 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr64-85-115 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-kr64-85-127 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -1124,7 +1195,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-patio-109 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-patio-47-96a | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
 | villa-peniel | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
-| villa-petropolis | 0 | 0 | 4 | 0 | 0 | 10 | 0 | 0 |
+| villa-petropolis | 0 | 0 | 4 | 0 | 0 | 9 | 0 | 1 |
 | villa-piacenza | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-piamonti | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-pista-blanca | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
