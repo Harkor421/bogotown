@@ -1,3 +1,4 @@
+import {escenasJuegos51,bloqueaJuegos51,dibujarJuegos51,pintarJuegos51,nivelarJuegos51} from './juegos51B.js'
 // Parque Villa Santos, franja junto a la 51B. Véase norte/cancha51B.md.
 // La capa base conserva el cuadrilátero de juego, sin identificador de OSM.
 // Esta clave es local y se usa únicamente en la lista de parques.
@@ -14,7 +15,7 @@ export function hayCancha51B(red){
   abs((p[0]+p[4])*.5-X)<.1&&abs((p[1]+p[5])*.5-Z)<.1)
 }
 export function crearCancha51B(){
- const borde=[[-26,-19.25],[-17.8,-18.3],[23,-9.85],[23,15],[0,18],[-17,22],[-26,22]]
+ const borde=[[-26,-19.25],[-17.8,-18.3],[23,-9.85],[57,-2.6],[58,31.8],[49,28.79],[42.1,28.57],[34,33.1],[23,31],[23,15],[0,18],[-17,22],[-26,22]]
  const area=Math.round(abs(borde.reduce((s,[x,z],i)=>{
   const [u,v]=borde[(i+1)%borde.length]
   return s+x*v-z*u
@@ -32,7 +33,8 @@ export function vistasCancha51B(){
  return [
   vista('balcones','Cancha y Balcones del Parque',-21.31244,17.03691,1.77449,.849574,-.12201,46.9471,.65107),
   vista('canasta','Bajo la canasta',5.54,2.36,1.62,1.216,-.185,57,.727),
-  vista('banca','Jardín junto al sendero',-18.8,18.71,1.57,.86783,.19425,51,.78)
+  vista('banca','Jardín junto al sendero',-18.8,18.71,1.57,.86783,.19425,51,.78),
+  ...escenasJuegos51()
  ]
 }
 export function nivelarCancha51B(cota){
@@ -47,7 +49,7 @@ export function nivelarCancha51B(cota){
   const t=min(1,max(0,(v+18.14-.17*u-.029*min(0,u))/4.4))
   if(t>0&&abs(h)>dh)nodos.push([x,z,Math.round(1000*(nivel+h+t*(Math.sign(h)*dh-h)))])
  }
- return nodos
+ return nodos.concat(nivelarJuegos51(cota))
 }
 export function pintarCancha51B(g){
  g.save()
@@ -58,9 +60,11 @@ export function pintarCancha51B(g){
  g.scale(30.28/29.8,16.44/18)
  pintarPistaMultiple(g)
  g.restore()
+ pintarJuegos51(g)
 }
 const trasera=u=>-15+.2*(u+18)
 export function barrera51B(x,z,r,y){
+ if(bloqueaJuegos51(x,z,r,y))return true
  if(abs(X-x)>26+r||abs(Z-z)>20+r||y>3.14)return false
  const [u,v]=plano(x,z),a=abs(u)
  if(y<3.12&&abs(a-14.95)<r+.142&&abs(v)<r+8.21)return true
@@ -149,4 +153,5 @@ export function dibujarCancha51B(d){
  talud(d)
  sendero(d)
  d.orientar()
+ dibujarJuegos51(d)
 }

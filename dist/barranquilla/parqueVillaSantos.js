@@ -104,7 +104,7 @@ export function barreraVilla(x,z,r,y){
 
 // Tejido diagonal con recorte en los cuatro bordes. Una geometría por
 // cerramiento evita crear un material o una instancia por cada alambre.
-function rombos(d,x,z,w,h,base,horizontal=false){
+export function rombosVilla(d,x,z,w,h,base,horizontal=false){
  if(!d.detalle)return
  d.superficie(x,base,z,'Eslabones de la malla',T=>{
   const vertices=[],indices=[],paso=h>2?.157:.124
@@ -133,7 +133,7 @@ export function porticoVilla(d,s,eje=14.99,poste=13.05,tablero=11.4,paso=2.86){
  d.caja(x,.105,0,.27,.43,2*l+.04,0,piedra,'lavado')
  for(let i=-3;i<=3;i++)d.viga(x,.23,i*paso,x,3.12,i*paso,.061,azul)
  for(const y of [.335,1.71,3.1])d.viga(x,y,-l,x,y,l,.043,azul)
- rombos(d,x,0,2*l,2.75,.335)
+ rombosVilla(d,x,0,2*l,2.75,.335)
  for(const t of [-1,1]){
   const v=1.5*t
   d.viga(g,0,v,g,2.04,v,.045,hueso)
@@ -176,7 +176,7 @@ function zonaInfantil(d){
   }
   d.viga(x-l/2,.95,z-f/2,x+l/2,.95,z+f/2,.032,azul)
   d.caja(x,.073,z,l+.13,.26,f+.13,0,piedra)
-  rombos(d,x,z,w,.73,.2,hor)
+  rombosVilla(d,x,z,w,.73,.2,hor)
  }
  for(const t of [-1,1]){
   reja(t*10.8,0,16.7,false)

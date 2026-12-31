@@ -24,7 +24,7 @@ delete globalThis.BAQ_DATOS
 import {inventarioNorte,zonas} from '../../../dist/barranquilla/inventarioNorte.js'
 import {writeFileSync} from 'node:fs'
 import {indiciosNorte} from '../../../dist/barranquilla/indiciosNorte.js'
-import {admite,csvInventario} from '../../../dist/barranquilla/evidenciaNorte.js'
+import {admite,csvInventario,evidencia} from '../../../dist/barranquilla/evidenciaNorte.js'
 // El ojo se guarda en el orden X, altura local, Z. Un intercambio de
 // las últimas dos coordenadas deja al visitante mirando fuera de la ciudad.
 const tomas=new Set()
@@ -104,6 +104,12 @@ for(const [nombre,altura] of [['ghl-collection',43.59],['ghl-barranquilla',42.48
  assert.equal(hotel.alto,altura)
 }
 assert.ok(tomas.has('villa-santoral / piscina')&&tomas.has('villa-santoral / cubiertas')&&tomas.has('villa-castelo / arcos'))
+const selectBali=casas.filter(q=>q.modelo.startsWith('palmas-')&&['select','bali','interior','largo'].includes(q.modelo.slice(7)))
+assert.equal(selectBali.length,7)
+for(const [id,alto,pisos,nivel] of [[682888723,61.31,18,'frente'],[674921339,61.31,18,'detalle'],[674921345,49.92,16,'detalle'],[674921342,49.92,16,'detalle'],[674921343,49.92,16,'conjunto'],[683336619,16,0,'planta'],[674921341,3.33,0,'planta']]){
+ const q=selectBali.find(t=>t.id.endsWith('_'+id))
+ assert.deepEqual([q.alto,q.pisos,evidencia(q).nivel],[alto,pisos,nivel])
+}
 const claves=new Set()
 for(const q of casas){
  const indicio=indicios.get(q.id)

@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'palmas-select':2,'palmas-bali':3,'palmas-largo':1,'palmas-interior':1,
  'riomar-nexo-87':1,'riomar-patio-618':1,'riomar-patio-620':1,'riomar-tras-pentium':1,'riomar-costado-313':1,'riomar-fondo-153':1,'riomar-estrecho-57':1,
  'riomar-patio-675179509':1,'riomar-patio-675179505':1,'riomar-patio-675179493':1,'riomar-patio-675179504':1,'riomar-patio-675179501':1,'riomar-patio-675179499':1,'riomar-patio-675179507':1,'riomar-patio-675179491':1,'riomar-patio-675009980':1,'riomar-patio-675009982':1,'riomar-patio-675009985':1,'riomar-patio-675173073':1,'riomar-patio-683749149':1,'riomar-patio-674419854':1,'riomar-patio-674098223':1,'riomar-patio-675028701':1,'riomar-patio-675028703':1,'riomar-patio-675028704':1,'riomar-patio-675043633':1,'riomar-patio-674166755':1,'riomar-patio-675016343':1,'riomar-patio-675016345':1,'riomar-patio-675016346':1,'riomar-patio-674724394':1,'riomar-patio-674724388':1,'riomar-patio-674724391':1,'riomar-patio-675631318':1,'riomar-patio-675009976':1,'riomar-patio-675173077':1,'riomar-patio-674264166':1,'riomar-patio-674675056':1,'riomar-patio-674675058':1,'riomar-patio-674675061':1,'riomar-patio-674393496':1,'riomar-patio-674393498':1,'riomar-patio-675467269':1,
  'riomar-florones':1,'riomar-biffi-oblicuo':1,'riomar-biffi-retorno':1,'riomar-biffi-gradas':1,'riomar-biffi-oeste':1,'riomar-biffi-este':1,'riomar-biffi-rojo':1,'riomar-biffi-anexo':1,
