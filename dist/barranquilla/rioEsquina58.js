@@ -8,7 +8,7 @@ const tiza=0xf1f0eb,perfil=0x353639,marfil=0xdedacf,gris=0x797f82,
  vidrio=0x4c656a,piedra=0xb6aa93,cedro=0x805132,aluminio=0xb9bbbc,ocre=0xc7966e
 const patio='https://inmuebles.mlsbarranquilla.com/listing/Barranquilla-AT/CARRERA-58-85-216/23wu4?locale=es_CO'
 
-function vivienda(q,id,n,dir,nota,calle,planta,detalle){
+export function viviendaDeRiomar(q,id,n,dir,nota,calle,planta,detalle){
  const {x,z,p,h,frentePropio:j}=q
  const [a,b]=p[j],[k,l]=p[(j+1)%p.length]
  const w=hypot(k-a,l-b),g=atan2(b-l,k-a),C=cos(g),S=sin(g)
@@ -18,7 +18,7 @@ function vivienda(q,id,n,dir,nota,calle,planta,detalle){
  const llegada=punto(salida,zAcera)
  const [X,Z]=punto(frente,.106)
  const [U,V]=punto(planta[0],planta[2])
- const fuente=detalle===costado?patio:'https://www.openstreetmap.org/way/'+q.osm
+ const fuente=detalle===costado?patio:q.fuente||'https://www.openstreetmap.org/way/'+q.osm
  const t=destinoPlanta({...q,ancho:w},'riomar-'+id,n,dir+' · Riomar',fuente,nota,
   llegada,[X,Z],[U,planta[1],V])
  t.pisosJuego=q.pisos
@@ -30,6 +30,22 @@ function vivienda(q,id,n,dir,nota,calle,planta,detalle){
   const [o,s]=[-1765.5458,-1353.5465],[a,b]=punto(-3.21,-18.531)
   t.perspectivas.push({vista:'costado',nombre:'Sobre el muro vecino',origen:[-1773.8,-1341.4],
    ojo:[o,1.565,s],rumbo:atan2(a-o,s-b),inclinacion:-.203,campo:34})
+ }
+ if(q.interior){
+  t.ocultar=[punto(...q.interior)]
+  // La planta en L de la 57 tiene su centro del inventario fuera del contorno.
+  const [i,j]=t.ocultar[0],v=t.perspectivas[0]
+  v.rumbo=atan2(i-U,V-j)
+  v.inclinacion=atan2(planta[1]-t.alturaJuego*.865,hypot(U-i,V-j))
+ }
+ if(q.vuelo){
+  // Misma línea visual del dron a menor distancia, sin atravesar la torre.
+  // Los últimos seis valores son la mira local, fracción, campo y número de foto.
+  const [D,E,F,u,y,v,f,campo,foto]=q.vuelo
+  const [i,j]=punto(u,v),dx=(D-i)*f,dz=(E-j)*f,dy=(F-cota(x,z)-y)*f
+  t.perspectivas.push({vista:'vuelo',nombre:'Desde Arte 57 · toma '+foto,
+   ojo:[i+dx,dy+y,j+dz],origen:[x,z],rumbo:atan2(-dx,dz),
+   inclinacion:atan2(dy,hypot(dx,dz)),campo})
  }
  return {...t,dibujar(d){
   t.dibujar(d)
@@ -81,7 +97,7 @@ function vivienda(q,id,n,dir,nota,calle,planta,detalle){
   }
   c(w*.5,-.128,.013,w,.813,.107,piedra)
   c(w*.5,h-.076,.014,w+.044,.174,.181,tiza)
-  detalle({d,c,w,m,r,puerta,alero,ventana:vidrioFrente,jardin,persiana,suelo})
+  detalle({d,c,w,m,r,punto,puerta,alero,ventana:vidrioFrente,jardin,persiana,suelo})
   d.orientar()
  }}
 }
@@ -173,7 +189,7 @@ function palmeras({d,c,w,m,r,puerta,alero,ventana,jardin,persiana}){
  }
 }
 
-function crujia({d,c,m,r,puerta,ventana,jardin,alero}){
+function crujia({d,c,m,r,punto,puerta,ventana,jardin,alero}){
  puerta(12.354,2.262)
  for(const x of [2.593,7.636]){
   ventana(x,1.597,3.901,1.964,0x4b514a)
@@ -183,9 +199,31 @@ function crujia({d,c,m,r,puerta,ventana,jardin,alero}){
  c(17.622,1.527,.062,4.36,3.135,.208,marfil)
  alero(7.639,3.138,14.986,2.034,0xb68468)
  for(const x of [.425,5.271,10.035,14.792])c(x,1.39,1.756,.254,3.382,.241,tiza)
- d.tejado(m+4.862,6.248,r-18.093,9.287,1.231,25.591,0xb97652)
- d.tejado(m+14.821,6.248,r-12.417,10.328,1.049,23.375,0xc38366)
+ // El vuelo de Arte 57 muestra el costado de paños blancos y el remate plano.
+ c(10.11,6.248,-12.206,20.52,.167,24.618,tiza)
+ c(5.101,6.25,-27.562,9.641,.166,7.192,tiza)
+ c(10.09,6.317,-12.212,19.832,.054,23.923,0xd6d7d4)
+ c(5.113,6.312,-27.64,9.036,.06,6.476,0xdadbd8)
+ c(.211,4.658,-22.533,.537,3.171,16.929,tiza)
+ for(const z of [-25.081,-26.838,-28.595]){
+  c(-.076,4.763,z,.135,1.082,.949,0xb6b6b3)
+  c(-.155,4.75,z,.058,.943,.844,0x7b8986)
+  if(d.detalle)c(-.199,4.763,z,.041,.95,.062,tiza)
+ }
+ // Galería sombreada en el extremo. Se estima dónde comienza el voladizo.
+ c(-.044,4.581,-20.244,.293,2.824,6.538,0x465152)
+ c(-.513,6.103,-20.274,3.289,.322,8.779,tiza)
+ c(-1.744,4.631,-17.431,.175,2.957,.183,perfil)
+ c(-.716,3.202,-20.283,2.451,.159,8.263,marfil)
+ c(.363,4.512,-16.021,.502,3.149,.436,tiza)
+ for(const z of [-3.767,-7.715,-11.663]){
+  c(.029,1.576,z,.128,1.529,2.464,vidrio)
+  c(.028,4.592,z,.128,1.418,2.467,vidrio)
+ }
+ for(const x of [1.817,4.989,8.16])c(x,6.552,-24.079,.873,.426,1.218,marfil)
  if(d.detalle)for(let k=0;k<6;k++)d.adoquin(m+12.476,r+1.115+k*.958,2.814,.92,piedra)
+ d.orientar()
+ for(const [a,b,h] of [[-2.823,-28.836,8.718],[-2.303,-30.322,8.003]])d.arbol(...punto(a,b),h,'palma')
 }
 
 function anexo({c,w,alero,puerta,ventana}){
@@ -247,57 +285,58 @@ function esquina({c,d,m,r,w,puerta,ventana,jardin,alero}){
 }
 
 export const rioEsquina58=[
- vivienda({osm:674912679,x:-1759.1,z:-1328.3,h:6,filas:2,pisos:0,frentePropio:6,t:0xf1eee6,medianeras:[3],
+ viviendaDeRiomar({osm:674912679,x:-1759.1,z:-1328.3,h:6,filas:2,pisos:0,frentePropio:6,t:0xf1eee6,medianeras:[3],
   p:[[6.2,4],[4.8,2.8],[10.6,-4],[0.8,-12.2],[-8.7,-1],[-6.4,0.9],[-9.7,4.8],[-0.9,12.3]]},
   '58-200','Casa del patio vecino','Carrera 58 cerca de 85-200',
   'Desde la piscina contigua asoman un muro alto blanco y su alero. Asociación probable por el costado. Frente y altura estimados.',
   [3.664,4.771,16.74,2.219],[-14.75,21,6],costado),
- vivienda({osm:674912677,x:-1790.5,z:-1357.7,h:6.24,filas:2,pisos:2,frentePropio:16,t:0xe8ded1,
+ viviendaDeRiomar({osm:674912677,x:-1790.5,z:-1357.7,h:6.24,filas:2,pisos:2,frentePropio:16,t:0xe8ded1,
   p:[[16.4,-0.5],[9.8,-6],[17.5,-15.2],[6.6,-24.3],[0.6,-17.2],[-0.7,-18.2],[-8.1,-9.4],[-7.4,-8.8],[-9.5,-6.3],[-7.3,-4.5],[-10.2,-1.1],[-7.6,1.1],[-10.1,4.1],[-12.7,1.9],[-17.8,8],[-8.1,16],[-11.5,20.1],[-5.2,25.3]]},
   '58-234','Esquina de los retiros','Carrera 58 con calle 86',
   'Contorno escalonado de dos pisos. Placas próximas en ambas calles, sin separación de predios confirmada. Frentes estimados.',
   [-4.814,2.737,8.152,2.182],[-30,35,6],doble),
- vivienda({osm:674912680,x:-1742.7,z:-1310.7,h:6,filas:2,pisos:0,frentePropio:2,t:0xe8e5da,
+ viviendaDeRiomar({osm:674912680,x:-1742.7,z:-1310.7,h:6,filas:2,pisos:0,frentePropio:2,t:0xe8e5da,
   p:[[16.8,-2.9],[-0.9,-16.9],[-16.7,2.9],[1,16.9]]},
   '58-180','Casa del frente ancho','Carrera 58 cerca de 85-180',
   'Planta ancha de 22,6 m. Una placa cae frente al tramo izquierdo y otra más allá del testero derecho. Frente y altura estimados.',
   [4.718,8.923,11.452,2.581],[-13.2,27,9],ancha),
- vivienda({osm:674912681,x:-1721.7,z:-1294.3,h:6.24,filas:2,pisos:2,frentePropio:3,t:0xe3dace,
+ viviendaDeRiomar({osm:674912681,x:-1721.7,z:-1294.3,h:6.24,filas:2,pisos:2,frentePropio:3,t:0xe3dace,
   p:[[-2.8,12.3],[11.2,-6],[2.8,-12.4],[-11.2,6]]},
   '58-entre','Casa de la terraza angosta','Carrera 58 entre 85-162 y 85-126',
   'Dos plantas en la huella. La vista frontal del dron de Arte 57 muestra tejados entre copas, sin una asignación inequívoca.',
   [2.619,4.53,10.972,2.175],[21,24,11],angosta),
- vivienda({osm:674912682,x:-1706.4,z:-1289.2,h:6.24,filas:2,pisos:2,frentePropio:2,t:0xe9e6de,
+ viviendaDeRiomar({osm:674912682,x:-1706.4,z:-1289.2,h:6.24,filas:2,pisos:2,frentePropio:2,t:0xe9e6de,
   p:[[12.5,-8.4],[4.4,-14.4],[-12.6,8.3],[-4.5,14.3]]},
   '58-126','Casa detrás de las palmeras','Carrera 58 cerca de 85-126',
   'Dos plantas, primer cuerpo angosto junto al frente turquesa. Se estima el tejado según el sector, la copa oculta la fachada.',
   [7.827,4.301,12.266,2.415],[-10,22,12],palmeras),
- vivienda({osm:674912671,x:-1797.9,z:-1284.4,h:6.24,filas:2,pisos:2,frentePropio:3,t:0xdcc9ba,
+ viviendaDeRiomar({osm:674912671,x:-1797.9,z:-1284.4,h:6.24,filas:2,pisos:2,frentePropio:3,t:0xecebe6,medianeras:[2],
+  fuente:'https://ddes.co/proyecto-arte57/',vuelo:[-1727.96,-1135.218,98.038,-.115,5.381,-25.137,.22,32,3],
   p:[[-5.3,7.2],[-9.5,12.3],[-2.2,18.3],[17.6,-5.6],[2.1,-18.2],[-13.4,0.5]]},
   '58-197','Casa de la crujía larga','Carrera 58 cerca de 85-197',
-  'Dos pisos en el plano. El brazo de mayor fondo llega a 31 metros. El cuerpo junto a la calle tiene otra huella. Accesos estimados.',
+  'Dos niveles. Remate blanco, alero y costado probable en tres tomas del dron. El paño de calle y los accesos siguen estimados.',
   [9.473,10.927,9.625,2.188],[-11,32,13],crujia),
- vivienda({osm:675452136,x:-1792.1,z:-1304.7,h:3.33,filas:1,pisos:0,frentePropio:2,t:0xf2e9d9,
+ viviendaDeRiomar({osm:675452136,x:-1792.1,z:-1304.7,h:3.33,filas:1,pisos:0,frentePropio:2,t:0xf2e9d9,
   p:[[-4,0.6],[0.3,4],[4,-0.5],[-0.2,-4]]},
   '58-anexo','Cuerpo bajo de la carrera 58','Carrera 58 cerca de 85-197',
   'Pieza de planta casi cuadrada junto al andén. Uso y relación con el inmueble posterior sin precisar. Alzado provisional.',
   [3.443,2.478,5.687,1.546],[11,12,6.387],anexo),
- vivienda({osm:674912674,x:-1723.8,z:-1345.8,h:6.24,filas:2,pisos:2,frentePropio:1,t:0xe6e1d7,
+ viviendaDeRiomar({osm:674912674,x:-1723.8,z:-1345.8,h:6.24,filas:2,pisos:2,frentePropio:1,t:0xe6e1d7,
   p:[[-3.5,15.1],[12.4,-9.3],[3.5,-15],[-12.3,9.4]]},
   '59-167','Casa estrecha de la carrera 59','Carrera 59 cerca de 85-167',
   'Dos niveles, frente de 10,6 metros y fondo de 29. Se conserva la alineación, sin foto de las aberturas.',
   [5.823,4.264,9.94,2.561],[-8,23,14],estrecha),
- vivienda({osm:674912673,x:-1714.8,z:-1328.2,h:6,filas:2,pisos:0,frentePropio:1,t:0xf0eae1,
+ viviendaDeRiomar({osm:674912673,x:-1714.8,z:-1328.2,h:6,filas:2,pisos:0,frentePropio:1,t:0xf0eae1,
   p:[[-1.3,12.1],[11.3,-4.8],[1.2,-12.2],[-11.4,4.7]]},
   '59-151','Casa del retiro profundo','Carrera 59 cerca de 85-151',
   'Huella retirada 25 metros del eje vial. Altura y distribución del frente por comprobar.',
   [6.73,7.626,21.742,2.77],[24,21,12],profunda),
- vivienda({osm:674912676,x:-1757.8,z:-1368.4,h:6,filas:2,pisos:0,frentePropio:1,t:0xefece5,
+ viviendaDeRiomar({osm:674912676,x:-1757.8,z:-1368.4,h:6,filas:2,pisos:0,frentePropio:1,t:0xefece5,
   p:[[-3.7,13.4],[12.1,-7],[3.8,-13.4],[-12.1,7]]},
   '59-205','Casa junto a los patios','Carrera 59 cerca de 85-205',
   'Planta de 10,5 metros de frente al otro lado de los patios de la 58. Altura y alzado estimados.',
   [2.806,4.447,15.973,2.71],[21,23,14],patios),
- vivienda({osm:675005949,x:-1795.7,z:-1422.6,h:6.24,filas:2,pisos:2,frentePropio:2,t:0xeee8de,
+ viviendaDeRiomar({osm:675005949,x:-1795.7,z:-1422.6,h:6.24,filas:2,pisos:2,frentePropio:2,t:0xeee8de,
   p:[[-0.8,-10.2],[-9.7,0.1],[0.7,10.1],[9.1,1.5]]},
   '86-esquina-59','Esquina de la calle 86','Calle 86 con carrera 59',
   'Dos pisos en planta. La placa 86-17 de la carrera 59 queda fuera del contorno. Los accesos y acabados se estiman.',

@@ -89,6 +89,6 @@ for(const detalle of [false,true]){
    vistas++
   }
  }
- assert.equal(vistas,25)
+ assert.equal(vistas,26)
  console.log(detalle?'Cerca':'Media',total,'instancias',vistas,'vistas de las carreras 58 y 59')
 }
