@@ -7,10 +7,11 @@ export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 // de cada abertura se describe en metros en la pared -X o -Z. Se calcula
 // el cruce de la vista reflejada con el primer muro, sin cámara auxiliar.
 export function acabadoPulido(material,terrazo=false,reticula=false){
- if(reticula==='doble')material.defines={...material.defines,QV_DOBLE:1}
+ if(reticula==='corredera')material.defines={...material.defines,QV_CORREDERA:1}
+ else if(reticula==='doble')material.defines={...material.defines,QV_DOBLE:1}
  else if(reticula)material.defines={...material.defines,QV_RETICULA:1}
  if(terrazo)material.defines={...material.defines,QV_TERRAZO:1}
- material.customProgramCacheKey=()=>reticula==='doble'?'pulido-doble-qv-1':reticula?'pulido-reticula-qv-1':terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
+ material.customProgramCacheKey=()=>reticula==='corredera'?'pulido-corredera-qv-1':reticula==='doble'?'pulido-doble-qv-1':reticula?'pulido-reticula-qv-1':terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
  material.onBeforeCompile=s=>{
   s.uniforms.diaPulido=dia
   s.uniforms.tardePulido=tarde
@@ -137,6 +138,41 @@ export function acabadoPulido(material,terrazo=false,reticula=false){
    #ifdef QV_DOBLE
     brilloP=.252+.421*pow(1.-abs(rPiso.y),2.);
     luzP=mix(vec3(.854,.932,1.),vec3(1.,.801,.668),clamp(tardePulido,0.,1.));
+   #endif
+   #ifdef QV_CORREDERA
+    // Prolongar el rayo hasta el perfil del balcón. El eje del paño
+    // exterior no coincide con el parteluz de la hoja corredera.
+    float avanceB=.938/max(.0003,-rPiso.z);
+    vec2 balconB=muestra+avanceB*rPiso.xy;
+    vec2 pasoB=min(balconB-vec2(vanoDer.x,.205),vec2(vanoDer.z,2.69)-balconB);
+    float libreB=smoothstep(-blandoP,blandoP,min(pasoB.x,pasoB.y));
+    float pasamanosB=smoothstep(.022-blandoP,.022+blandoP,abs(balconB.y-1.125));
+    float marcoB=min(abs(muestra.x-vanoIzq.x),abs(muestra.x-vanoIzq.y));
+    float pliegueB=1.-smoothstep(.46-blandoP,.46+blandoP,abs(muestra.x-vanoIzq.z));
+    float cortinaB=pliegueB*(.813+.054*cos(123.*muestra.x)*(1.-smoothstep(.014,.05,blandoP)));
+    perfilP=smoothstep(.026-blandoP,.026+blandoP,marcoB)*(1.-cortinaB)*pasamanosB;
+    claroP*=izquierda||rPiso.z>=0.?0.:libreB;
+    float rasanteB=1.-min(1.,abs(rPiso.y));
+    brilloP=.278+.435*rasanteB*rasanteB;
+    luzP=mix(vec3(.79,.924,1.),vec3(1.,.752,.506),clamp(tardePulido,0.,1.));
+    luzP*=mix(vec3(.63,.764,.828),vec3(1.),smoothstep(.982,1.213,balconB.y));
+    luzP=mix(luzP,vec3(.98,.764,.556),pliegueB*.86);
+    // Sombra de contacto de la barra y de los dos lados del vano.
+    vec2 islaB=max(abs(inicioPiso-vec2(3.077,4.632))-vec2(1.4615,.3925),vec2(0.));
+    float retiroB=min(inicioPiso.x,4.548-inicioPiso.x);
+    float paredB=mix(1.,.724+.276*smoothstep(.0,.37,abs(retiroB)),1.-smoothstep(2.24,2.49,inicioPiso.y));
+    aoP*=paredB*(1.-.37*exp(-9.*length(islaB)));
+    // Las hojas solo iluminan el pavimento que queda delante de la barra.
+    claroP*=1.-smoothstep(4.19,4.26,inicioPiso.y)*smoothstep(1.54,1.63,inicioPiso.x);
+    vec2 manchaB=inicioPiso+2.701*rPiso.xz/max(.04,rPiso.y);
+    float radioB=.054+min(.13,.46*length(fwidth(manchaB)));
+    vec2 uB=manchaB-vec2(2.868,1.213);
+    vec2 vB=manchaB-vec2(4.835,3.125);
+    vec2 wB=manchaB-vec2(3.107,2.772);
+    vec2 aB=manchaB-vec2(1.936,2.319);
+    float focosB=min(min(dot(uB,uB),dot(vB,vB)),min(dot(wB,wB),dot(aB,aB)));
+    float luzB=.59*exp(-focosB/(radioB*radioB));
+    outgoingLight+=vec3(1.,.926,.794)*luzB;
    #endif
    float abiertoP=claroP*(.19+.81*perfilP)*(.67+.33*smoothstep(.52,1.76,muestra.y));
    outgoingLight=outgoingLight*desgasteP*aoP+

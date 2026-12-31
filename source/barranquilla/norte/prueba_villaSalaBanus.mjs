@@ -110,6 +110,41 @@ for(const corto of [true,false]){
   g.add(o)
  }
  g.updateMatrixWorld(true)
+ const piso=g.getObjectByName('Sala de Bio Banús · porcelanato')
+ assert.equal(!!piso,corto)
+ if(piso){
+  const sh={...T.ShaderLib.lambert,uniforms:{}}
+  piso.material.onBeforeCompile(sh)
+  assert.equal(piso.material.defines.QV_CORREDERA,1)
+  assert.equal(piso.material.defines.QV_RETICULA,undefined)
+  assert.ok(sh.fragmentShader.includes('float pasamanosB'))
+  assert.ok(sh.fragmentShader.includes('vec2 islaB'))
+  assert.ok(sh.vertexShader.includes('vanoIzq=puertaX'))
+  const {tamPiso,puertaX,puertaZ}=piso.geometry.attributes
+  for(let i=0;i<4;i++){
+   assert.ok(Math.abs(tamPiso.getX(i)-5.854)<1e-5)
+   assert.ok(Math.abs(puertaX.getX(i)+2.927-1.762)<1e-5)
+   assert.ok(Math.abs(puertaX.getY(i)+2.927-2.911)<1e-5)
+   assert.ok(Math.abs(puertaZ.getX(i)+2.927-.554)<1e-5)
+  }
+  // Desde ambos encuadres las imágenes virtuales de los dos marcos,
+  // de la baranda y de la luz caen en el plano del piso. Cada rayo
+  // reflejado debe volver a pasar por el punto físico a menos de 1 mm.
+  const pisoY=lugar(0,.012,0).y
+  for(const [u,h,v] of [[.5061,1.0094,4.3313],[3.5797,1.1124,4.0306]]){
+   const ojo=lugar(u,h,v)
+   for(const [x,y,z] of [[1.762,.39,0],[2.911,.39,0],[2.27,1.137,-.938],[2.868,2.713,1.213]]){
+    const real=lugar(x,y,z)
+    const virtual=real.clone()
+    virtual.y=2*pisoY-real.y
+    const r=new Raycaster(ojo,virtual.sub(ojo).normalize())
+    const cruce=r.intersectObject(piso)[0]
+    assert.ok(cruce)
+    const ray=new T.Ray(cruce.point,r.ray.direction.clone().reflect(new Vector3(0,1,0)))
+    assert.ok(ray.distanceToPoint(real)<.001)
+   }
+  }
+ }
  for(const t of bio.perspectivas){
   const camara=(a=16/9)=>{
    const campo=Math.max(t.campo+12*Math.max(0,1-a),Math.min(105,360/Math.PI*Math.atan((t.encuadre||0)/a)))
@@ -126,6 +161,20 @@ for(const corto of [true,false]){
    return r.intersectObject(g,true)
   }
   const opaco=r=>r.find(t=>!t.object.material.transparent)
+  if(corto){
+   const focos={
+    sala:[[2.868,1.213,320,20],[4.835,3.125,414,160],[2.912,5.489,636,167],[.957,5.659,817,138]],
+    cocina:[[.957,5.659,653,116]],corredera:[[1.936,2.319,470,26],[.815,1.79,421,109]],
+    'hacia-49c':[[3.107,2.772,615,43]]
+   }
+   for(const [u,v,i,j] of focos[t.vista]||[]){
+    const punto=lugar(u,2.711,v),p=punto.clone().project(foto)
+    const err=Math.hypot((1+p.x)*500-i,(1-p.y)*281.25-j)
+    assert.ok(err<18,t.vista+' · foco '+i+' · '+err)
+    const r=opaco(ver(p.x,p.y))
+    assert.ok(r&&r.point.distanceTo(punto)<.04,t.vista+' · punto de techo '+i)
+   }
+  }
   const cent=opaco(ver(0,0))
   assert.equal(cent?.object.parent.name,t.vista==='balcon-49c'?casa.id:bio.id)
   assert.ok(cent.distance>1,t.vista)

@@ -474,9 +474,44 @@ function balconBrizo(d,b,y){
  for(const r of lados)b(x+r*.061,y+.97,z,.019,.076,.024,noche)
 }
 
+// Desde la 98 la hoja exterior del lado izquierdo retrocede 2,6 m.
+// Los dos tramos no tienen la misma profundidad. En el costado opuesto
+// la hoja interior se adelanta, como ocurre en el frente de la 99.
+function testero98(b,alta){
+ const arcilla=0xcd7953,rojo=0xba6949,canto=0xe6d8c2
+ b(-12.633,24.31,-8.57,.334,52.62,3.873,rojo)
+ b(-12.69,24.48,-10.403,.234,52.96,.266,canto)
+ b(-14.111,24.31,-4.575,3.298,52.62,3.998,arcilla)
+ b(-15.488,24.31,8.83,.604,52.62,3.38,rojo)
+ b(-16.118,24.31,5.014,2.144,52.62,4.212,arcilla)
+ // Ranuras verticales en las vueltas de ladrillo, con tramos
+ // oscuros entre los cantos cortos de los forjados.
+ b(-14.218,25.11,-6.596,2.774,49.66,.063,0x473a34)
+ b(-16.448,25.11,7.137,1.29,49.66,.097,0x483931)
+ b(-4.827,27.52,0,3.706,46.6,5.6,0x81796f)
+ for(const s of lados)b(-10.416,25.048,s*2.914,9.728,49.92,.129,0x9e9181)
+ // Ocho travesaños visibles en la ranura. Los dos de abajo quedan
+ // a una planta, los siguientes cada dos plantas.
+ for(const i of [0,1,3,5,7,9,11,13])b(-7.912,5.73+3.04*i,0,.576,.436,5.94,0xd0c7b6)
+ for(let i=0;i<15;i++){
+  const y=4.42+3.04*i
+  b(-14.199,y,-6.658,2.802,.436,.086,canto)
+  b(-16.462,y,7.197,1.327,.448,.074,canto)
+  for(const s of lados){
+   b(-12.02,y+2.09,s*2.84,1.98,.432,.089,0x454441)
+   if(!alta)continue
+   b(-9.399,y+2.09,s*2.84,1.92,.432,.089,0x534e48)
+   b(-7.445,y+2.09,s*2.84,.94,.432,.089,0x4c473f)
+  }
+  if(!alta)continue
+  b(-14.383,y+1.427,-6.663,.091,2.631,.133,aluminio)
+  b(-16.373,y+1.428,7.191,.084,2.653,.127,aluminio)
+ }
+}
 function briTorres(d,t){
  const {b,ventana,terraza,remate,alta}=obra(d,t)
- const H=50.17
+ const H=50.17,calle98=t[2]<PI
+ if(calle98)testero98(b,alta)
  // Dos testeros se ven completos desde la otra acera de la calle 99.
  // Se conserva la ranura vertical entre las alas. En el extremo junto
  // a la reja la segunda hoja de arcilla sobresale de la primera.
@@ -493,12 +528,14 @@ function briTorres(d,t){
  }
  b(2.5,H/2-1,0,11,H+2,8.1,gris)
  for(const s of lados){
-  b(0,H/2-1,s*6.72,30.51,H+2,7.61,cal)
+  const corte=calle98&&s===-1?2.621:0
+  b(corte*.5,H/2-1,s*6.72,30.51-corte,H+2,7.61,cal)
   b(-9.05,H/2,s*10.64,2.4,H+1.09,.69,cobre)
   b(10.74,H/2,s*10.58,1.81,H+.62,.46,0xce7853)
   // En la plaza se ven piezas de ladrillo que giran sobre los extremos
   // de las alas. Entre ambas queda el paño de ventanas apaisadas.
   for(const j of lados){
+   if(calle98&&j===-1)continue
    b(j*15.359,H*.5,s*9.464,.686,H+.341,2.093,cobre)
    b(j*15.381,H*.5,s*3.864,.791,H+.347,1.776,0xca805b)
    if(alta)b(j*15.357,2.429,s*6.674,.323,3.854,3.337,agua)
@@ -506,7 +543,9 @@ function briTorres(d,t){
   for(let i=0;i<15;i++){
    const y=4.42+i*3.04
    for(const r of lados){
-    ventana(r*12.94,y+1.46,s*10.56,2.54,1.57,tono(i,r+s),i<5)
+    if(r===-1&&corte)ventana(-11.467,y+1.46,s*10.56,1.751,1.57,tono(i,r+s),i<5)
+    else ventana(r*12.94,y+1.46,s*10.56,2.54,1.57,tono(i,r+s),i<5)
+    if(r===-1&&calle98)continue
     if(r===1&&ciego(s))continue
     b(15.291*r,y+1.47,s*6.593,.144,1.57,3.55,tono(i+1,s+r))
     if(alta){
@@ -536,10 +575,10 @@ function briTorres(d,t){
    }
   }
   // La visera de planta baja recorre el zócalo acristalado de la plaza.
-  b(.092,3.928,s*11.416,28.484,.196,1.994,estuco)
-  b(.036,2.081,s*10.569,25.634,2.995,.124,0x3d5f64)
-  if(alta)for(let k=-9;k<=9;k++)b(k*1.398,2.074,s*10.684,.079,3.062,.162,aluminio)
-  remate(H,30.5,7.61,cal,0,s*6.72)
+  b(.092+corte*.5,3.928,s*11.416,28.484-corte,.196,1.994,estuco)
+  b(.036+corte*.5,2.081,s*10.569,25.634-corte,2.995,.124,0x3d5f64)
+  if(alta)for(let k=corte?-7:-9;k<=9;k++)b(k*1.398,2.074,s*10.684,.079,3.062,.162,aluminio)
+  remate(H,30.5-corte,7.61,cal,corte*.5,s*6.72)
  }
 }
 // La segunda vista enseña un tercer óculo detrás de las palmas.
@@ -716,7 +755,10 @@ function vistaBrizo(vista,nombre,u,h,v,a,inclinacion,campo){
 brizzo.perspectivas.push(
  vistaBrizo('calle-99','Brizo desde la otra acera',37.661965,3.066835,27.14594,-.544463,.037970,64.00866),
  vistaBrizo('lucernarios','Tres lucernarios y caseta',22.789,1.768,11.764,-.79104,-.272392,70.019),
- vistaBrizo('reja','Reja y testero de ladrillo',30.29,2.583,12.844,-.285,-.279,64))
+ vistaBrizo('reja','Reja y testero de ladrillo',30.29,2.583,12.844,-.285,-.279,64),
+ {vista:'calle-98',nombre:'Testeros de Brizo desde la calle 98',
+  origen:[-2605.852091,-1919.894282],ojo:[-2605.852091,1.6616923,-1919.894282],
+  rumbo:-1.261,inclinacion:-.323125,campo:69.936178})
 
 
 // La rampa del patio termina en la esquina que deja libre la torre.

@@ -115,3 +115,21 @@ La cubierta tiene tres aberturas circulares con lamas. La de la izquierda aparec
 | [Lucernarios](../../../dist/barranquilla/index.html?idioma=es&lugar=buena-brizzo&vista=lucernarios) | 640 × 960 | 16 | 10,77 px |
 
 Los errores se miden sobre los puntos utilizados para ajustar la cámara. Las posiciones no son un levantamiento topográfico. La [vista de la reja](../../../dist/barranquilla/index.html?idioma=es&lugar=buena-brizzo&vista=reja) es un acercamiento adicional sin medición fotográfica. Los tres ángulos se prueban con la caseta, Brizo y Altos de Bonavista en dos niveles de detalle. En Palmetto se ajustó la dirección de llegada para encuadrar el acceso y la torre izquierda a la vez.
+
+## Brizo visto desde la calle 98
+
+[Encuadre en el juego](../../../dist/barranquilla/index.html?idioma=es&lugar=buena-brizzo&vista=calle-98) · [Fotografía vertical de referencia](https://lh5.googleusercontent.com/p/AF1QipP8q7t5Us9j3RAlCUQWdGZpXROfTRRx_fAlsbaZ=w1080-k-no) · [Galería de procedencia](https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-altos-de-bonavista)
+
+La galería está catalogada como Altos de Bonavista. La atribución a Brizo procede de la comparación de la imagen con las plantas y la perspectiva desde la acera opuesta. La ficha de [Buenavista en ValorTotal](https://valortotal.com.co/barrio/barranquilla/buenavista) registra el edificio como Brizzo en la calle 99 #58-46. El encuadre muestra el extremo de la manzana opuesto a esa dirección.
+
+| Huella | Identificación en la foto | Alcance |
+| --- | --- | --- |
+| [682830843](https://www.openstreetmap.org/way/682830843) | Torre izquierda, con dos planos de arcilla a cada lado de la ranura y balcones que se alejan hacia la derecha. | Testero parcial. La silueta superior permite ubicar los cuatro paños. |
+| [682830844](https://www.openstreetmap.org/way/682830844) | Torre derecha, más próxima y girada unos 8° respecto a la primera. En el espacio central se ven ocho travesaños y vanos horizontales en la pared interior. | Testero parcial. Los remates que salen del encuadre se estiman con la otra torre. |
+| [682830845](https://www.openstreetmap.org/way/682830845) | Segundo cuerpo de balcones detrás de la torre izquierda. El borde superior baja hasta aproximadamente (329, 480) en la imagen. | Control de profundidad. Conserva su modelo anterior. |
+
+En planta, la hoja izquierda del extremo de la 98 retrocede unos 2,5 a 2,6 m en ambos bloques. El modelo recoge ese escalón, las franjas de sombra entre paños de ladrillo, el saliente de la otra hoja y la ranura abierta con travesaños. Se acortan el vuelo, el vidrio, la ventana extrema y el remate solo en la esquina que retrocede. La profundidad de los pliegues, el espesor y las alturas de los travesaños son aproximados. El cerramiento de la foto oculta la base y no permite datar las obras. Quedan pendientes los acabados inferiores y los paños que no se ven. Se conservan las caras de la 99, la portería y las alturas de las torres.
+
+El punto de vista se estima en (−2605,85, −1919,89) del juego, a 10,19 m del eje de la calle 98 y 1,66 m por encima del terreno. La focal equivalente en el fotograma de 750 × 1000 es 715 píxeles. [brizo98.mjs](brizo98.mjs) comprueba la proyección y visibilidad de 20 puntos de ajuste, con error cuadrático medio de 8,87 píxeles. La prueba también corta cada testero con rayos para comprobar sus cuatro profundidades y los vacíos entre travesaños. Con detalle medio y cercano se verifican los mismos puntos. La desviación medida corresponde a este encuadre y no representa una precisión topográfica.
+
+Ocho rayos fuera de los puntos de ajuste comprueban el orden de las torres y los edificios vecinos en el modelo. La franja clara del extremo izquierdo coincide en dirección con Toledo y la abertura del centro lleva al brazo de Murano de la [huella 707048364](https://www.openstreetmap.org/way/707048364). La cubierta de Murano se proyecta unos 45 a 60 píxeles más abajo de lo observado. Su identificación en esta fotografía es probable y queda pendiente de otra vista. Se mantienen las alturas y fachadas previas del fondo.

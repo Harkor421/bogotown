@@ -36,8 +36,14 @@ export function alaPiso3(d,b,piedra){
  const paño=(u,h,v,w,l,t)=>{if(d.detalle)d.cristalClaro(x+u,y+h,z+v,w,l,.014,t)}
  // Dos puertas visibles al fondo del pasillo. No se reconstruyen
  // dormitorios ni la distribución de las habitaciones que quedan fuera.
+ // Los dos ejes de ventana y el centro de la cortina se dan desde
+ // el centro de la losa. La baranda está 93,8 cm detrás de las hojas.
+ if(d.detalle)d.superficie(x+2.927,y+.012,z+3.474,'Sala de Bio Banús · porcelanato',T=>({
+  geometria:new T.PlaneGeometry(5.854,6.948).rotateX(-Math.PI*.5),
+  vanosEsquina:[[5.854,6.948],[-1.165,-.016,.388,0],[-2.373,.087,1.057,2.633],'corredera']
+ }))
  d.planta('banus-sala-3',x,y,z,0,1,a=>{
-  a(2.927,.006,3.474,5.854,.012,6.95,caliza)
+  if(!d.detalle)a(2.927,.006,3.474,5.854,.012,6.95,caliza)
   a(2.927,altura-.012,3.474,5.854,.024,6.95,blanco)
   a(.018,1.367,2.407,.036,2.734,4.843,blanco)
   a(.199,1.367,4.802,.433,2.734,.054,blanco)
@@ -60,8 +66,6 @@ export function alaPiso3(d,b,piedra){
   if(!d.detalle)return
   for(const [u,h,v,w] of [[0,.075,2.417,4.778],[4.543,.075,1.464,2.892],[.398,.075,5.808,2.019]])
    a(u+.038*(u===0?1:-.2),h,v,.024,.127,w,0xbfb7a6)
-  for(let i=1;i<=9;i++)a(i*.608,.012,3.473,.003,.004,6.817,0xaba495)
-  for(let j=1;j<=11;j++)a(2.913,.012,j*.608,5.737,.004,.003,0xaba495)
   for(const [v,h,u] of [[1.236,1.097,0],[1.044,1.097,0],[1.245,.293,0],[1.056,.293,0],
     [2.998,.293,0],[.289,.296,0],[2.416,.294,4.548],[2.291,.294,4.548]]){
    a(u||.037,h,v,.021,.077,.125,gris)
@@ -135,7 +139,10 @@ function cocina(d,c,vara){
    2.123,1.184+.112*Math.sin(q),4.738+.11*Math.cos(q),.013,acero)
  }
  // Luz de dos curvas suspendida frente a la barra.
- for(const v of [1.441,3.563])c(2.27,2.712,v,.148,.019,.14,0xfff9df)
+ for(const [u,v] of [[2.868,1.213],[4.835,3.125],[2.912,5.489],[0.957,5.659],[3.107,2.772],[1.936,2.319],[0.815,1.79]]){
+  d.tronco(x+u,y+2.719,z+v,.079,.075,.014,0xcac9be)
+  d.tronco(x+u,y+2.711,z+v,.06,.061,.007,0xfff9df)
+ }
  c(.835,2.715,3.192,.173,.021,.124,acero)
  const aro=t=>[.835+.361*Math.cos(t),2.092+.094*Math.sin(2*t),3.192+.259*Math.sin(2*t)]
  for(let j=0;j<32;j++){
