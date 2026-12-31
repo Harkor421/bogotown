@@ -775,9 +775,8 @@ function vista100(vista,nombre,u,v,h,U,V,inclinacion,campo,encuadre){
 // una cámara más cerrada para reconocer el orden de cada galería.
 function vistaAlameda48(vista,nombre,x,z,y,encuadre){
  const origen=[-3619.9,-1016.9],ojo=[-3629.318,35.289,-1029.928]
- const h=cota(...origen)+ojo[1]-cota(x,z)-y
  return {vista,nombre,origen,ojo,rumbo:atan2(x-ojo[0],ojo[2]-z),
-  inclinacion:atan2(h,Math.hypot(x-ojo[0],z-ojo[2])),campo:34,encuadre}
+  get inclinacion(){return atan2(cota(...origen)+ojo[1]-cota(x,z)-y,Math.hypot(x-ojo[0],z-ojo[2]))},campo:34,encuadre}
 }
 const vistas100=[
  vista100('piscina','Piscinas y salón social',10.024,5.915,3.328,-.221,-2.717,-.07,62,.831),

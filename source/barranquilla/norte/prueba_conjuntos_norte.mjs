@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-arbebla':3,'villa-palacio-versalles':1,'villa-retiro-99-47':1,'villa-dos-casas-99':2,'villa-cuerpos-47-99':3,'villa-doble-47-99':3,
  'villa-retorno-blanco':1,'villa-retorno-83':1,'villa-retorno-centro':1,'villa-retorno-29':1,'villa-retorno-98':1,'villa-retorno-98-sur':1,'villa-retorno-49c':1,'villa-retorno-110':1,'villa-retorno-49c-98':1,'villa-retorno-98-80':1,'villa-96a-lateral':1,'villa-96a-antes-retorno':1,'villa-96a-doble-placa':1,'villa-96a-51':1,'villa-96a-entre-35-51':1,'villa-96a-35':1,'villa-96a-25':1,'villa-96a-15':1,
  'riomar-berlin-64':1,'riomar-cittanova':1,'riomar-patio-64':1,'villa-reja-48-77':1,'villa-retranqueo-48-93':2,'villa-fondo-48-109':2,'villa-retiro-48-28':2,'villa-escalon-48-44':1,'villa-dos-alas-48-60':1,'villa-frentes-48-78':2,'villa-oficina-48-94':1,'villa-quiebre-48-110':1,
  'villa-48-panos':1,'villa-100-cubierta':1,'villa-sector-crisol':6,

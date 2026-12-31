@@ -572,6 +572,54 @@ function azoteaForest(d){
 
 // Forest 59. Los dos extremos del edificio avanzan más que el centro.
 // Se mantienen en planta los tres retranqueos de la cara posterior.
+// La terraza de Arbebla muestra las dos franjas blancas del reverso,
+// una con las ventanas escalonadas y la otra con cuatro paños en línea.
+function espaldaForest(c,cerca){
+ const p=pasoF,trigo=0xaf5d47,marco=0xcdcdc3,tiza=0xf2f1e7
+ const ax=x=>x>8.819?-11.927:x< -8.885?-10.713:-9.234
+ function ventana(x,w,h,n=1,y=1.736,t=0x475e6a){
+  const z=ax(x)-.117
+  c(x,y,z,w,h,.129,t)
+  if(!cerca)return
+  for(let j=1;j<n;j++)c(x+w*(j/n-.5),y,z-.082,.052,h,.051,marco)
+  if(w>1.345)c(x,y+.189,z-.083,w,.049,.048,marco)
+  c(x,y-.5*h-.044,z-.079,w+.066,.092,.172,marco)
+ }
+ for(const [x,w,t] of [[-12.804,7.745,tiza],[-7.266,3.267,tiza],
+  [-.717,9.822,trigo],[6.489,4.566,tiza],[11.472,5.342,tiza]]){
+  c(x,p*.5,ax(x)-.023,w,p,.157,t)
+ }
+ // Se mantienen los dos retornos en planta a ambos lados del eje.
+ c(8.866,p*.5,-10.645,.169,p,2.891,tiza)
+ c(-8.917,p*.5,-9.985,.179,p,1.567,tiza)
+ for(const [x,w] of [[-12.766,7.814],[-7.165,3.495],[6.511,4.641],[11.501,5.452]]){
+  c(x,.374,ax(x)-.211,w,.749,.384,blanco)
+  c(x,p-.203,ax(x)-.194,w,.409,.349,tiza)
+ }
+ // El extremo junto al balcón y la franja estrecha de servicio.
+ ventana(17.324,2.933,1.248,3)
+ ventana(14.946,.992,.957,2)
+ ventana(13.119,1.936,1.623,2)
+ ventana(11.098,.596,.546,1,2.022,0x31464c)
+ ventana(9.784,1.534,1.639,2)
+ ventana(7.264,1.677,1.626,2)
+ ventana(5.087,1.548,1.963,1)
+ ventana(3.434,.697,1.197)
+ ventana(-5.004,.786,1.064)
+ ventana(-7.082,2.864,1.598,2)
+ ventana(-10.269,1.953,1.608,2)
+ ventana(-12.776,1.973,1.598,2)
+ ventana(-15.374,2.075,1.838,1)
+ ventana(-18.117,.439,.398,1,2.041,0x694535)
+ if(cerca){
+  for(const [x,w] of [[-12.816,7.736],[-7.266,3.16],[6.489,4.566],[11.472,5.311]]){
+   c(x,1.073,ax(x)-.361,w,.064,.095,marco)
+   c(x,.812,ax(x)-.349,w,.172,.089,0xd4dfde)
+  }
+  for(const x of [-11.474,-14.053,10.832,11.392,6.017])c(x,1.742,ax(x)-.242,.149,2.042,.197,tiza)
+ }
+}
+
 function forest59(d){
  d.orientar(XF,ZF,AF)
  const {caja,vidrio,seto}=taller(d)
@@ -622,12 +670,7 @@ function forest59(d){
    caja(x,y+1.731,z,.12,1.246,1.371,humo)
    if(d.detalle)caja(x+(x>0?.083:-.083),y+1.724,z,.052,1.26,.05,inox)
   }
-  for(const [x,w,z] of [[-15.179,11.671,-10.696],[-.076,16.711,-9.234],[16.366,14.685,-11.919]]){
-   for(const s of [-1,1]){
-    caja(x+s*w*.258,y+1.649,z,w*.33,1.423,.121,azul)
-    if(d.detalle)caja(x+s*w*.258,y+1.649,z-.09,.056,1.427,.074,inox)
-   }
-  }
+  d.planta('forest-reverso',0,y,0,0,1,c=>espaldaForest(c,d.detalle))
  }
  // Acceso iluminado de la foto nocturna. El nombre queda en el muro
  // blanco que flanquea las puertas y las dos rejillas de ventilación.
@@ -709,7 +752,7 @@ export const rioVillas=[
   fuente:'https://saesas.gov.co/transparencia-y-acceso-a-la-informacion-publica/5-tramites-y-servicios/arriendos/arrendamientos/casa-040-42714'},
  {id:'riomar-forest-59',n:'Edificio Forest 59',dir:'Calle 90 #58-51 · Altos de Riomar',
   x:-1962.02,z:-1515.64,a:atan2(-5.83,5.45),elevacion:-.269,radio:163,
-  ocultar:[[-1971.2,-1537.1]],dibujar:forest59,alcance:'Acceso, balcón lateral, piscina y parrilla. Piso de la toma y ubicación sobre la cubierta estimados.',
+  ocultar:[[-1971.2,-1537.1]],dibujar:forest59,alcance:'Acceso, balcón lateral, piscina, parrilla y reverso desde Arbebla. Piso de la toma y ubicación sobre la cubierta estimados.',
   perspectivas:fotosForest,
   edificio:{x:-1971.2,z:-1537.1,h:53.04,ancho:48.3,encuadre:.618,nombre:'Edificio Forest 59'},
   fuente:'https://construiza.com/gal_forest/index.html'}

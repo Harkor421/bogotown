@@ -6,7 +6,42 @@ const aluminio=0xb6b4aa,vidrio=0x263848,bronce=0x3b2a20,piedra=0xcdad82
 // La franja acristalada se retranquea entre dos costillas de ladrillo.
 // Desde Forest 59 se ven barandales solo en los extremos de la fachada.
 const base=4.47,paso=3.092,alto=55.752
-function piso(c,cerca,cerrado){
+// Las plantas inferiores se diferencian por el vano adicional junto a
+// las logias. Alineación de este costado según la terraza de Arbebla.
+function costado91(c,cerca,bajo,cerrado){
+ const arcilla=0xc08a62,perfil=0xc6b69e
+ for(const [x,z,l] of [[-8.307,-6.036,10.113],[-8.784,4.731,11.392]]){
+  c(x,paso*.5,z,.101,paso,l,arcilla)
+ }
+ function hueco(z,w,h,n,t,y=1.673){
+  const x=z<0?-8.395:-8.873
+  c(x,y,z,.131,h,w,t)
+  if(!cerca)return
+  for(let j=1;j<n;j++)c(x-.081,y,z+w*(j/n-.5),.054,h,.046,perfil)
+  c(x-.074,y-h*.5-.042,z,.185,.085,w+.121,arena)
+  c(x-.09,y+h*.18,z,.052,.044,w,aluminio)
+ }
+ hueco(-9.41,2.286,1.523,3,0x4b5356)
+ hueco(-5.916,1.274,1.579,2,0x6c7779)
+ hueco(-2.374,2.164,1.873,3,0x3f5157)
+ hueco(2.214,1.337,1.849,2,0x35444c)
+ hueco(4.554,1.082,1.917,2,0x413935)
+ hueco(5.429,.458,.526,1,0x3c382f,2.417)
+ if(bajo)hueco(6.881,2.019,1.676,3,0x4e6373)
+ if(cerrado)hueco(9.787,1.168,1.677,2,0x56676c)
+ else{
+  // El lateral del balcón queda abierto sobre un peto de arcilla.
+  c(-8.918,1.572,9.581,.134,1.679,1.725,0x43352f)
+  c(-8.981,.511,10.564,.178,.836,3.133,arcilla)
+  c(-8.975,.953,10.574,.199,.082,3.164,arena)
+  c(-8.988,1.245,10.541,.111,.058,3.175,aluminio)
+  if(cerca){
+   c(-8.999,1.124,10.569,.062,.28,3.139,0x52696d)
+   c(-8.948,2.587,9.585,.202,.118,1.818,hueso)
+  }
+ }
+}
+function piso(c,cerca,cerrado,bajo){
  const marco=0xaba8a0,oscuro=0x483730,formato=0x6a858b
  const mitad=paso*.5
  // Frentes enrasados y dos laterales escalonados. Los vanos no se repiten
@@ -57,11 +92,12 @@ function piso(c,cerca,cerrado){
     c(x,3.051,11.157,w,.078,1.695,0xc1a489)
    }
   }
-  // Costado visible a la derecha, con vanos estrechos junto a la esquina.
+  // La cara izquierda se distingue al mirar desde Arbebla.
   const ancho=s>0?9.061:8.78
   c(s*(ancho-1.05),mitad,3.165,2.106,paso,8.16,ladrillo)
   c(s*7.755,mitad,-5.777,1.077,paso,10.663,ladrillo)
-  for(const [z,w] of [[9.632,1.623],[5.922,1.992],[2.985,1.656],[.948,.968],[-2.62,1.865],[-6.226,2.472],[-9.232,1.44]]){
+  if(iz)costado91(c,cerca,bajo,cerrado)
+  else for(const [z,w] of [[9.632,1.623],[5.922,1.992],[2.985,1.656],[.948,.968],[-2.62,1.865],[-6.226,2.472],[-9.232,1.44]]){
    const l=z<0?8.3:ancho
    c(s*(l+.024),1.569,z,.108,1.546,w,0x4a5860)
    if(cerca){
@@ -133,7 +169,7 @@ export const rioTurkana=[{
  x,z,a:Math.atan2(u-x,z-v),elevacion:-.285,radio:121,ocultar:[[X,Z]],
  pisosJuego:17,alturaJuego:alto,
  fuente:'https://barranquilla.gov.co/espaciopublico/personeria-juridica-propiedad-horizontal',
- alcance:'Acceso de piedra, puerta, marquesina y jardín en cinco fotos. Banda vidriada, logias y paños de ladrillo según la toma desde Forest 59. Altura y reverso estimados.',
+ alcance:'Acceso de piedra, puerta, marquesina y jardín en cinco fotos. Banda vidriada, logias y paños de ladrillo según la toma desde Forest 59. Paños laterales desde Arbebla. Altura y reverso estimados.',
  dibujar(d){
   d.orientar(X,Z,A)
   const c=(u,y,v,w,h,l,t)=>d.caja(u,y,v,w,h,l,0,t)
@@ -141,7 +177,7 @@ export const rioTurkana=[{
   c(0,3.104,6.604,17.245,5.65,3.077,ladrillo)
   for(let i=0;i<16;i++){
    const y=base+i*paso
-   d.planta(i>=13?'turkana-cierre':'turkana-galeria',0,y,0,0,1,emitir=>piso(emitir,d.detalle,i>=13))
+   d.planta(i>=13?'turkana-cierre':i<9?'turkana-inferior':'turkana-galeria',0,y,0,0,1,emitir=>piso(emitir,d.detalle,i>=13,i<9))
    if(d.detalle&&i%3===1){
     const x=(i%2||i>=13?1:-1)*7.126
     c(x,y+.38,11.162,.872,.382,.524,0x78624b)

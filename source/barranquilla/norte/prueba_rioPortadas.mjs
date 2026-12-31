@@ -52,7 +52,10 @@ for(const detalle of [false,true]){
    }
   }
   assert.ok(n>previos[indice]&&n<900)
-  assert.ok(Math.abs(maxY-cota(...q.ocultar[0])-q.alturaJuego)<.18)
+  // Altos del Golán conserva 15,60 m de cuerpo. La foto de Arbebla
+  // distingue el volumen técnico sobre el tejado de cuatro aguas.
+  const alto=indice===1?20.383:q.alturaJuego
+  assert.ok(Math.abs(maxY-cota(...q.ocultar[0])-alto)<.18)
   previos[indice]=n
   for(const p of predios)assert.ok(!ocupa(p,q.x,q.z,.67))
   const eye=new T.Vector3(q.x,cota(q.x,q.z)+1.65,q.z)
@@ -60,6 +63,13 @@ for(const detalle of [false,true]){
   const hit=new T.Raycaster(eye,dir,.03,95).intersectObject(g,true)[0]
   assert.ok(hit&&hit.distance>19&&hit.distance<24)
   if(indice){
+   if(indice===1){
+    const t=q.perspectivas[0],[x,h,z]=t.ojo
+    assert.equal(t.vista,'arbebla')
+    const dir=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
+    const hit=new T.Raycaster(new T.Vector3(x,h+cota(...t.origen),z),dir,.1,80).intersectObject(g,true)[0]
+    assert.ok(hit&&hit.distance>33&&hit.distance<53)
+   }
    if(indice===2){
     const t=q.perspectivas[0],[x,h,z]=t.ojo
     const d=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()

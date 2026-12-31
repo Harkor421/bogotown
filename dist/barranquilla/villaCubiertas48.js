@@ -10,9 +10,8 @@ const foto='https://imnobi.com/propiedades/venta/apartamento/barranquilla/aparta
 const blanco=0xf2f0ea,gris=0xbab9b2,metal=0x948e83,oscuro=0x354248
 
 export function terraza48(x,z,y,nombre,encuadre=.334){
- const h=cota(...origen)+ojo[1]-cota(x,z)-y
  return {vista:'terraza-48',nombre,origen,ojo,rumbo:atan2(x-ojo[0],ojo[2]-z),
-  inclinacion:atan2(h,hypot(x-ojo[0],z-ojo[2])),campo:30,encuadre}
+  get inclinacion(){return atan2(cota(...origen)+ojo[1]-cota(x,z)-y,Math.hypot(x-ojo[0],z-ojo[2]))},campo:30,encuadre}
 }
 
 // Malla única. El eje largo de las placas sigue la inclinación del

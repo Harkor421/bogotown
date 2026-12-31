@@ -1,5 +1,5 @@
 // Casa de la carrera 59B y última planta sobre la 59 antes de la calle 91.
-// El frente de la casa sigue fotografías de 2019. Golán conserva nivel planta.
+// El frente de la casa sigue fotografías de 2019. El testero de Golán se ve desde Arbebla.
 // Véase norte/rioPortadas.md.
 const {cos,sin,PI,atan2}=Math
 const casa=[-1619.8,-1454.1,-.69949524],golan=[-2029,-1614.8,2.18438864]
@@ -148,19 +148,61 @@ function frente(d){
 }
 
 function bloque(d){
- // Altos del Golán. El anuncio confirma cinco plantas, aún falta el
- // alzado. Vanos y acceso estimados, sin placa, locales ni publicidad.
+ // Altos del Golán. El costado a +X da a la calle 91. La vista desde
+ // Arbebla permite separar las ventanas de los vanos de servicio.
  d.orientar(...golan)
  const b=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
  b(0,.961,0,24.06,4.291,15.442,piedra)
  b(0,9.316,0,24.056,12.568,15.44,0xe7dfd0)
  b(0,15.604,0,24.189,.134,15.572,arena)
- b(0,15.689,0,23.719,.104,15.063,0x9f9c91)
+ // Cubierta baja a cuatro aguas, quiebre en torno al volumen técnico.
+ d.tejado(7.753,15.655,.049,9.602,1.364,16.142,0xd5cabe)
+ d.tejado(-4.766,15.649,.024,15.479,1.183,15.881,0xccc2b3)
+ b(1.547,17.921,-3.045,5.63,4.762,5.713,perla)
+ b(1.551,20.299,-3.043,5.726,.167,5.832,0x898377)
+ b(4.419,18.156,-3.969,.176,.488,1.191,0x383739)
+ b(4.461,18.489,-3.928,.184,.084,1.371,piedra)
+ b(12.027,9.283,-.026,.146,12.535,15.497,cal)
+ b(0,9.271,-7.765,24.135,12.516,.154,perla)
+ // Paño claro, vano remetido de dos hojas y un vuelo hacia la esquina.
+ for(const z of [-.433,2.753]){
+  b(12.223,9.326,z,.428,12.643,.231,arena)
+ }
+ b(12.269,15.432,1.164,.411,.284,3.564,piedra)
+ for(let i=0;i<5;i++){
+  const y=1.613+i*3.12
+  b(12.138,y,1.169,.141,1.977,2.947,vidrio)
+  b(12.252,y,1.172,.224,2.134,.158,cal)
+  b(12.231,y-1.084,1.172,.349,.226,3.118,piedra)
+  b(12.164,y,-6.996,.171,1.567,1.192,hierro)
+  b(12.127,y,-4.528,.119,1.806,.839,0x957d6d)
+  for(const z of [-5.628,-6.25])b(12.154,y+.327,z,.121,.519,.349,hierro)
+  if(i>0){
+   b(12.151,y,6.463,.132,2.228,2.216,vidrio)
+   b(12.669,y-1.271,6.483,1.426,.179,2.719,piedra)
+   b(13.333,y-.934,6.491,.102,.681,2.713,0x849291)
+   b(13.331,y-.557,6.493,.129,.063,2.733,hierro)
+  }
+  if(d.detalle){
+   for(const z of [-.103,2.363])b(12.228,y,z,.051,1.934,.067,cal)
+   b(12.271,y,-7.159,.071,1.473,.068,perla)
+   for(let k=0;k<7;k++)b(12.235,y-.742+k*.243,-4.52,.064,.058,.845,perla)
+   b(12.199,y-.513,-5.733,.269,.496,.731,arena)
+   b(12.352,y-.517,-5.71,.047,.347,.519,vidrio)
+  }
+  for(const [x,w] of [[10.987,1.229],[6.179,1.723],[1.842,.889],[-2.506,1.79],[-7.136,1.619],[-10.538,1.41]]){
+   b(x,y,-7.909,w,1.511,.216,vidrio)
+   if(d.detalle){
+    b(x,y,-8.048,.064,1.552,.073,perla)
+    b(x,y-.782,-8.04,w+.211,.125,.173,piedra)
+   }
+  }
+ }
  for(let j=0;j<5;j++){
   const y=1.617+j*3.12
   for(const s of [-1,1]){
    for(const x of [-10.238,-6.942,-3.562,0,3.562,6.942,10.238]){
-    if(j===0&&s>0&&(x===0||x< -6))continue
+    if(s<0||(!j&&(x===0||x< -6)))continue
     const w=x===0?1.38:2.048
     b(x,y,s*7.739,w,1.47,.159,vidrio)
     if(!d.detalle)continue
@@ -168,7 +210,7 @@ function bloque(d){
     b(x-.272,y,s*7.85,.054,1.493,.085,perla)
     b(x,y+.76,s*7.822,w+.149,.079,.181,marfil)
    }
-   for(const z of [-5.377,-1.685,1.685,5.377]){
+   if(s<0)for(const z of [-5.377,-1.685,1.685,5.377]){
     b(s*12.074,y,z,.144,1.418,1.953,vidrio)
     if(d.detalle)b(s*12.146,y-.756,z,.197,.126,2.102,marfil)
    }
@@ -249,7 +291,9 @@ export const rioPortadas=[
   edificio:{x:golan[0],z:golan[1],h:15.6,ancho:24.12,encuadre:.52,nombre:'Altos del Golán'},
   ocultar:[golan.slice(0,2)],dibujar:bloque,
   fuente:'https://www.fincaraiz.com.co/apartamento-en-venta-en-altos-de-riomar-barranquilla/193607417',
-  alcance:'Cinco pisos documentados en la última planta de la cuadra. Atribución por dirección y altura. Acceso, colores y vanos estimados, sin foto de fachada.'},
+  perspectivas:[{vista:'arbebla',nombre:'Costado de la calle 91',origen:[-2080.3,-1634.9],
+   ojo:[-2074.0553,13.969,-1640.4086],rumbo:2.069,inclinacion:-.021,campo:30.5}],
+  alcance:'Cinco pisos. Testero, cubierta y costado observados desde Arbebla. Repetición inferior y acceso estimados.'},
  {id:'riomar-esquina-64c-94',n:'Edificio en la esquina de la 64C',dir:'Carrera 64C con calle 94 · Altos de Riomar',
   x:e,z:f,a:-esquina[2],elevacion:-.32,radio:128,alturaJuego:15.6,pisosJuego:5,
   edificio:{x:esquina[0],z:esquina[1],h:15.6,ancho:21.58,encuadre:.54,nombre:'Esquina de la 64C'},

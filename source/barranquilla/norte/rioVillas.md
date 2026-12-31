@@ -55,7 +55,13 @@ Se emplearon coordenadas locales con origen (−1971,2 y −1537,1), giro 0,994 
 
 La mayor distancia entre los puntos empleados y su proyección fue de 5,5 px en la piscina, 8,8 px en el balcón y 7,2 px en la parrilla, redondeando hacia arriba. Son controles del ajuste de composición. No acreditan las dimensiones reales. En una pantalla con otra proporción entrará más entorno en el encuadre. La vista de calle es aproximada.
 
-La altura de la cámara del balcón, 32,59 m, se eligió por la posición relativa de los edificios de enfrente. Sigue pendiente el piso del anuncio y si todos los niveles comparten el mismo recorte. También quedan por medir la posición exacta de la piscina, la disposición relativa de la parrilla y los accesos de la cubierta, las caras traseras y los remates. Los colores y la luz cambian con la hora del juego.
+La altura de la cámara del balcón, 32,59 m, se eligió por la posición relativa de los edificios de enfrente. Sigue pendiente el piso del anuncio y si todos los niveles comparten el mismo recorte. También quedan por medir la posición exacta de la piscina, la disposición relativa de la parrilla y los accesos de la cubierta, las zonas ocultas del reverso y los remates. Los colores y la luz cambian con la hora del juego.
+
+### Forest 59 desde la terraza de Arbebla
+
+La [fotografía del dúplex de la carrera 59 #91-11](https://q-xx.bstatic.com/xdata/images/hotel/max750/550777814.jpg?k=602322dcfd03859f7d689d8f213e2623bc442773ec837fcf8db1892c45b7979f&o=) muestra el reverso de la torre al fondo a la derecha. En la [vista de comparación](../../../dist/barranquilla/index.html?idioma=es&lugar=riomar-arbebla&vista=terraza) se reproducen las dos bandas blancas sobre los paños de ladrillo. La primera tiene un escalonamiento lateral junto a una ventana pequeña. La segunda conserva cuatro paños grandes a la misma altura. Se distinguen aberturas en pareja en el extremo cercano a la 59, junto a las logias en sombra, y una fila de huecos de servicio más pequeños al otro extremo. La franja se prolongó a los niveles fuera del encuadre. Su profundidad y las particiones del vidrio son estimaciones. Se conservan los retranqueos de la planta y el frente de la calle 90.
+
+La [prueba de la terraza](prueba_rioArbebla.mjs) contrasta seis ventanas y su visibilidad desde la ubicación documentada en [Arbebla](rioArbebla.md). El error cuadrático medio de estas marcas es de 6,21 píxeles en los dos niveles de detalle sobre la referencia de 750 píxeles de ancho. Estos resultados corresponden al ajuste de una sola cámara. No se usaron para calcular el número de plantas.
 
 ## Pendientes que se conservaron separados
 
