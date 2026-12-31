@@ -7,9 +7,10 @@ export function luzVidrios(d,t){dia.value=d;tarde.value=t}
 // de cada abertura se describe en metros en la pared -X o -Z. Se calcula
 // el cruce de la vista reflejada con el primer muro, sin cámara auxiliar.
 export function acabadoPulido(material,terrazo=false,reticula=false){
- if(reticula)material.defines={...material.defines,QV_RETICULA:1}
+ if(reticula==='doble')material.defines={...material.defines,QV_DOBLE:1}
+ else if(reticula)material.defines={...material.defines,QV_RETICULA:1}
  if(terrazo)material.defines={...material.defines,QV_TERRAZO:1}
- material.customProgramCacheKey=()=>reticula?'pulido-reticula-qv-1':terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
+ material.customProgramCacheKey=()=>reticula==='doble'?'pulido-doble-qv-1':reticula?'pulido-reticula-qv-1':terrazo?'pulido-terrazo-qv-1':'pulido-esquina-qv-1'
  material.onBeforeCompile=s=>{
   s.uniforms.diaPulido=dia
   s.uniforms.tardePulido=tarde
@@ -47,6 +48,13 @@ export function acabadoPulido(material,terrazo=false,reticula=false){
    vec3 golpe=vec3(pisoUV.x,0.,pisoUV.y)+distanciaPiso*rPiso;
    vec2 muestra=vec2(izquierda?golpe.z:golpe.x,golpe.y);
    vec4 vanoP=izquierda?vanoIzq:vanoDer;
+   #ifdef QV_DOBLE
+    // Dos ventanas de 60 cm, separadas por 44 cm de pared, más la lateral.
+    if(izquierda){
+     if(muestra.x<.5*(vanoIzq.x+vanoIzq.z))vanoP.z=vanoP.x+.598;
+     else vanoP.x=vanoP.z-.604;
+    }
+   #endif
    vec2 limitesP=min(muestra-vanoP.xy,vanoP.zw-muestra);
    float blandoP=.019+.017*distanciaPiso+.43*min(.1,length(fwidth(muestra)));
    float claroP=smoothstep(-blandoP,blandoP,min(limitesP.x,limitesP.y));
@@ -70,15 +78,36 @@ export function acabadoPulido(material,terrazo=false,reticula=false){
     perfilP*=mix(1.,mix(libreP,1.,pasoP),step(.1,vanoIzq.z));
     perfilP*=smoothstep(.045-blandoP,.045+blandoP,abs(muestra.y-vanoIzq.z));
    #endif
+   #ifdef QV_DOBLE
+    // Los seis vidrios y la separación entre ventanas se reflejan en la piedra.
+    float pasoDoble=min(.049,.006+.006*distanciaPiso+.286*length(fwidth(muestra)));
+    float travesanoDoble=min(abs(muestra.y-1.13),abs(muestra.y-1.55));
+    perfilP=smoothstep(.016-pasoDoble,.016+pasoDoble,min(abs(muestra.x-centroP),travesanoDoble));
+   #endif
    // Juntas finas y variación discreta del tono de baldosa.
    vec2 anchoP=max(fwidth(inicioPiso),vec2(.0002));
-   vec2 juntaP=abs(fract(inicioPiso/.596+.5)-.5)*.596;
+   #ifdef QV_DOBLE
+    vec2 moduloPiso=vec2(.604,.311);
+    float filaDoble=floor(inicioPiso.y/moduloPiso.y);
+    vec2 colocacionP=inicioPiso+vec2(.302*mod(filaDoble,2.),0.);
+    vec2 juntaP=abs(fract(colocacionP/moduloPiso+.5)-.5)*moduloPiso;
+   #else
+    vec2 juntaP=abs(fract(inicioPiso/.596+.5)-.5)*.596;
+   #endif
    vec2 lienzoP=smoothstep(vec2(.001)-anchoP*.72,vec2(.002)+anchoP*.72,juntaP);
    float celdaP=fract(dot(floor(inicioPiso/.596),vec2(.7149,.5983)));
    float juntasP=mix(1.,lienzoP.x*lienzoP.y,1.-smoothstep(.006,.054,length(anchoP)));
    vec2 cantoP=bordePiso-abs(pisoUV);
    float aoP=1.-.41*exp(-8.*max(0.,min(cantoP.x,cantoP.y)));
    float desgasteP=.95+.045*celdaP-.21*(1.-juntasP);
+   #ifdef QV_DOBLE
+    vec2 numeroP=floor(colocacionP/moduloPiso);
+    float tonoDoble=fract(dot(numeroP,vec2(.431,.629))+.169*numeroP.x*numeroP.y);
+    vec2 posDoble=colocacionP+vec2(16.21,36.719)*tonoDoble;
+    float surcoDoble=dot(posDoble,vec2(18.4,36.6))+.84*sin(posDoble.x*18.4)+.18*sin(posDoble.y*67.);
+    float venaDoble=smoothstep(.82,.998,sin(surcoDoble+.54*sin(posDoble.x*41.)));
+    desgasteP=(.807+.245*tonoDoble-.047*venaDoble*(1.-smoothstep(.003,.042,length(anchoP))))*(.922+.078*juntasP);
+   #endif
    // Fragmentos de piedra de varios milímetros y pérdida de contraste
    // al reducirse su tamaño aparente por debajo de un píxel.
    #ifdef QV_TERRAZO
@@ -104,6 +133,10 @@ export function acabadoPulido(material,terrazo=false,reticula=false){
    #ifdef QV_RETICULA
     brilloP=.35+.39*pow(1.-abs(rPiso.y),2.);
     luzP=mix(vec3(.93,.97,1.),vec3(1.,.77,.55),clamp(tardePulido,0.,1.));
+   #endif
+   #ifdef QV_DOBLE
+    brilloP=.252+.421*pow(1.-abs(rPiso.y),2.);
+    luzP=mix(vec3(.854,.932,1.),vec3(1.,.801,.668),clamp(tardePulido,0.,1.));
    #endif
    float abiertoP=claroP*(.19+.81*perfilP)*(.67+.33*smoothstep(.52,1.76,muestra.y));
    outgoingLight=outgoingLight*desgasteP*aoP+

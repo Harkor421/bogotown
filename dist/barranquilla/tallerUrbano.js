@@ -10,6 +10,7 @@ const material=new T.MeshLambertMaterial({flatShading:true})
 const arcillaExterior=acabadoArcilla(new T.MeshLambertMaterial({color:0xb8553c}))
 const granitoExpuesto=acabadoGranito(new T.MeshLambertMaterial({color:0xd9d6c9}))
 const pulido=acabadoPulido(new T.MeshLambertMaterial({color:0xd9ceba}))
+const pulidoDoble=acabadoPulido(new T.MeshLambertMaterial({color:0xd6c8b0}),false,'doble')
 const pulidoReticula=acabadoPulido(new T.MeshLambertMaterial({color:0xe3dfd2}),false,true)
 const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),true)
 // Los paños de planta irregular tienen una arista por cada lado de la
@@ -684,7 +685,7 @@ export function tallerUrbano(i,j,detalle){
    atributo('tamPiso',vanosEsquina[0])
    atributo('puertaX',vanosEsquina[1])
    atributo('puertaZ',vanosEsquina[2])
-   base=vanosEsquina[3]==='reticula'?pulidoReticula:terrazo?pulidoTerrazo:pulido
+   base=vanosEsquina[3]==='doble'?pulidoDoble:vanosEsquina[3]==='reticula'?pulidoReticula:terrazo?pulidoTerrazo:pulido
   }
   const p=new T.Mesh(geometria,map?new T.MeshLambertMaterial({map}):base)
   p.position.set(m,(fija??cota(m,n))+y,n);p.rotation.y=A

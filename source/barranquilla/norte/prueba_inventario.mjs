@@ -57,6 +57,21 @@ const plantas=inventarioNorte(red,true)
 const indicios=indiciosNorte(red,plantas)
 const casas=plantas.map(({huella,...q})=>q)
 // No heredar las plantas del edificio en el antejardín de la 59B.
+for(const [id,n,conteo] of [['villa-santoral',44,[0,2,26,16]],['villa-castelo',27,[0,2,8,17]]]){
+ const grupo=casas.filter(q=>q.modelo===id),q=red.norte.get(id)
+ assert.equal(grupo.length,n)
+ assert.equal(Object.keys(q.medidasPorHuella).length,n)
+ const niveles=[0,0,0,0]
+ for(const b of grupo){
+  const osm=b.id.split('_').pop()
+  const m=q.medidasPorHuella[osm]
+  assert.ok(m&&m[0]>3&&m[0]<11.3,osm)
+  assert.equal(b.alto,+m[0].toFixed(2))
+  assert.equal(b.pisos,m[2])
+  niveles[b.pisos]++
+ }
+ assert.deepEqual(niveles,conteo)
+}
 const patio59=casas.find(q=>q.id==='osm_-7006_675003474')
 assert.deepEqual([patio59.modelo,patio59.tipo,patio59.pisos,patio59.alto],['riomar-59b-156','antejardín',0,0])
 const frente59=casas.find(q=>q.id==='osm_-7006_674747724')

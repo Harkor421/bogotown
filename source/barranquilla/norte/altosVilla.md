@@ -53,4 +53,10 @@ Se conservan los 18 puntos de sustitución de la prueba anterior. Al revisar la 
 
 Las cámaras `esquina` y `bulevar` muestran el acceso lateral desde la calle y los aleros interiores desde Bio Banús. El inventario emplea tres plantas y 9,92 m de altura típica hasta cumbrera para las piezas del modelo. Los tejados varían entre unos 9,83 y 10,15 m. Las cifras describen el dibujo del conjunto. No se han medido las casas por separado.
 
-La prueba `node source/barranquilla/norte/altosInterior.mjs` controla las dos resoluciones, los ocho encuadres del ramal y el espacio inmediato de cada cámara. Las vistas de sala y de patio deben encontrar primero un cristal en vez de un muro ciego. Se comprobaron también los cuatro rayos de la galería 1001167143 desde Bio Banús y la ausencia de vértices de las instancias dentro de otras plantas de OpenStreetMap próximas.
+La prueba `node source/barranquilla/norte/altosInterior.mjs` controla las dos resoluciones, los nueve encuadres del ramal y el espacio inmediato de cada cámara. Las vistas de sala y de patio deben encontrar primero un cristal en vez de un muro ciego. Se comprobaron también los cuatro rayos de la galería 1001167143 desde Bio Banús y la ausencia de vértices de las instancias dentro de otras plantas de OpenStreetMap próximas.
+
+## Comparación frontal de la casa 4
+
+La toma `foto-4` usa el formato 840 × 630 de la foto 2 de Financar. La cara del portón queda 1,25 m detrás del borde del comedor. La franja inferior del mirador vecino, el arco de la escalera, el farol y la jardinera se ajustaron por separado. La altura del ojo es de 1,78 m sobre el origen de la hilera. Se conservó la cámara anterior `casa-4` para ver el frente a mayor distancia.
+
+La comprobación en Three.js devuelve una desviación cuadrática media de 11,59 px en 32 controles de la misma foto. Treinta de los 32 rayos encuentran el plano esperado con una tolerancia de 19 cm. En la esquina de la repisa de la sala y el extremo del mirador se cruzan primero las molduras salientes. El encuadre ayuda a comparar el alzado. La foto no permite localizar el ramal concreto ni medir su profundidad.

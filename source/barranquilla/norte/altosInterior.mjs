@@ -28,7 +28,7 @@ assert.equal(q.residenciaPropia,1001167144)
 // Intervalos de la primera intersección con la escena, en metros.
 // El garaje y los ventanales deben quedar visibles desde la vía de servicio.
 const rayos={
- 'casa-4':[5.7,6.5],mirador:[5,5.7],escalera:[1.1,1.6],sala:[4.5,4.9],
+ 'foto-4':[2.3,4.1],'casa-4':[5.7,6.5],mirador:[5,5.7],escalera:[1.1,1.6],sala:[4.86,4.95],
  patio:[3.9,4.4],gradas:[1.9,2.6],comedor:[6.5,7.2],garajes:[5.3,5.8]
 }
 for(const detalle of [true,false]){
@@ -53,6 +53,58 @@ for(const detalle of [true,false]){
   const rumbo=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
   const hit=new T.Raycaster(o,rumbo,.01,15).intersectObject(g,true)[0]
   assert.ok(hit&&hit.distance>min&&hit.distance<max,id)
+  if(id==='foto-4'){
+   const a=-2.08619,[X,Z]=t.origen
+   const cam=new T.PerspectiveCamera(t.campo,840/630,.02,48)
+   cam.position.copy(o);cam.lookAt(o.clone().add(rumbo));cam.updateMatrixWorld()
+   // Orden x, z, y y punto en píxeles de la toma 2 de Financar.
+   const controles=[
+    [-2.901,1.499,2.285,462,371],
+    [-0.3027,1.499,2.285,697,365],
+    [-2.901,1.499,0.128,462,572],
+    [-2.3646,1.579,2.022,505,395],
+    [-1.5627,1.579,2.022,567,395],
+    [-0.7608,1.579,2.022,639,395],
+    [-2.3646,1.559,1.505,506,439],
+    [-1.5627,1.559,1.505,572,441],
+    [-0.7608,1.559,1.505,647,445],
+    [-2.3646,1.559,0.356,519,552],
+    [-1.5627,1.559,0.356,589,566],
+    [-0.7608,1.559,0.356,675,578],
+    [-3.115,2.75,2.48,417,338],
+    [-0.081,2.75,2.48,830,304],
+    [-2.6028,2.765,3.615,455,232],
+    [-0.4452,2.765,3.615,686,187],
+    [-2.6028,2.765,4.801,455,153],
+    [-0.4452,2.765,4.801,665,80],
+    [-3.772,2.879,1.302,332,447],
+    [-3.772,2.88,3.43,348,254],
+    [-3.273,3.042,3,385,281],
+    [-6.297,2.86,1.96,171,390],
+    [-4.6296,2.86,1.96,262,390],
+    [-6.297,2.86,3.51,192,285],
+    [-4.6296,2.86,3.51,282,265],
+    [-6.676,3.236,0.569,75,508],
+    [-3.068,3.236,0.569,398,588],
+    [-5.531,2.767,6.71,289,101],
+    [-9.346,2.904,2.51,30,356],
+    [-7.088,2.904,2.51,144,355],
+    [-9.346,2.904,3.974,74,270],
+    [-7.088,2.904,3.974,159,272]
+   ]
+   let err=0,visibles=0
+   for(const [u,v,y,i,j] of controles){
+    const p=new T.Vector3(X+u*Math.cos(a)+v*Math.sin(a),cota(X,Z)+y,Z-u*Math.sin(a)+v*Math.cos(a))
+    const imagen=p.clone().project(cam)
+    err+=(420+420*imagen.x-i)**2+(315-315*imagen.y-j)**2
+    const dir=p.clone().sub(o),l=dir.length()
+    const hit=new T.Raycaster(o,dir.normalize(),.012,l+.29).intersectObject(g,true)[0]
+    if(hit&&Math.abs(hit.distance-l)<.19)visibles++
+   }
+   const error=Math.sqrt(err/controles.length)
+   console.log('Cámara casa 4',error.toFixed(2),'px',visibles,'controles')
+   assert.ok(error<13&&visibles>=30)
+  }
   if(id==='sala'||id==='patio')assert.equal(hit.object.name,'Cristal claro')
   // Dejar libre el entorno inmediato, incluso en el descansillo.
   for(let j=0;j<3;j++)for(const lado of [-1,1]){
@@ -61,4 +113,4 @@ for(const detalle of [true,false]){
   }
  }
 }
-console.log('Altos de Villa Santos · 8 perspectivas de la hilera interior')
+console.log('Altos de Villa Santos · 9 perspectivas de la hilera interior')

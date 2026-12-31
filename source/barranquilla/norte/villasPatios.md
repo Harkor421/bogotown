@@ -63,6 +63,10 @@ En la [primera vista de mayo](https://cbolivarstoragedev.blob.core.windows.net/f
 
 Las fotografías documentan la silueta y los contrastes visibles. No se usan como texturas. La pieza pequeña es un anexo en el inventario, sin asignarle número de casa.
 
+## Casa de esquina junto a la entrada de Santoral
+
+La [ficha de la casa de ejemplo](villaSantoralCasa.md) compara cuatro ángulos de un salón de la carrera 50 #107-110. La posición de la garita desde la ventana frontal y del cerramiento desde la lateral son compatibles con 676321485. La ubicación continúa como hipótesis. La nueva variante conserva el acceso exterior documentado en Waze y se aplica a una sola casa.
+
 ## Fotografías identificadas dentro de los conjuntos
 
 En los dos anuncios se identifica el conjunto, pero no el número de la casa. Las tomas se hicieron desde dentro de las viviendas. Sirven para reconstruir algunos vanos y puertas de viviendas semejantes. La asignación a una hilera sigue siendo una aproximación. Las fuentes de las porterías se distinguen en sus propias fichas.
@@ -91,13 +95,91 @@ La ficha 675053156 agrupa la evidencia de la entrada. Los dos ejes de acceso est
 
 En la prueba JavaScript cada uno de los 71 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
 
-La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral, 553 y 1428 para Castelo. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
+La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral en la primera versión. Con la casa de ejemplo son 680 y 2234, y en Castelo son 564 y 1468 al incluir la corrección del testero junto a la 51B. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
 
 La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las tres superficies de agua en dos planos de textura, la posición de las cámaras y el ajuste de los 384 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
 
 ## Recorrido para comparar
 
 - Desde Santoral, «Piscina y jardines» muestra el vaso cartografiado y el pequeño, al otro lado del andén y «Las dos hileras» permite comparar la sucesión de cubiertas con la toma de GHL.
-- En Villa Castelo, `?idioma=es&lugar=villa-castelo&vista=patio` muestra la piscina común. Con `vista=anexo` se ven el testero y el techo bajo junto a la piscina. Con `vista=tejados` se ven los paneles al otro lado del jardín.
+- En Villa Castelo, `?idioma=es&lugar=villa-castelo&vista=patio` muestra la piscina común. Con `vista=anexo` se ven el testero y el techo bajo junto a la piscina. Con `vista=tejados` se ven los paneles al otro lado del jardín. La [comparación de los dos testeros](villaCastelo51B.md) sitúa el de `vista=testero-51b` al otro lado de la piscina, bajo el tejado largo.
 - Desde Villa Castelo, «Miradores de arco» acerca la cámara a los marcos turquesa. Se estimaron los accesos de las casas, ocultos en la panorámica.
 - La revisión mostró que las dos torres hoteleras usaban los ocho metros de la base del mapa en la lejanía. Se registran 43,59 m del cuerpo de GHL Collection y 42,48 m del de GHL Hotel. El remate de cada hotel tiene más altura. Son medidas de los modelos cercanos, con el número de franjas del horizonte ajustado a la proporción del edificio.
+
+## Alturas para el horizonte
+
+Se midió en Three.js la altura del tejado de cada pieza sobre el terreno del centro de su huella. Se excluyeron las palmas del anexo y los pequeños tapajuntas. La caseta de acceso de cada conjunto se cuenta como una planta. Las alturas corresponden a los modelos. Las cubiertas vistas en foto no permiten identificar por sí solas los pisos ni cada unidad privada.
+
+| Huella | Conjunto | Pisos de juego | Altura en m |
+| --- | --- | ---: | ---: |
+| 675053652 | Santoral | 2 | 7,748 |
+| 675053156 | Santoral | 1 | 3,770 |
+| 676321485 | Santoral | 2 | 7,169 |
+| 676321487 | Santoral | 2 | 7,169 |
+| 676321494 | Santoral | 3 | 10,169 |
+| 676321488 | Santoral | 3 | 10,169 |
+| 676321492 | Santoral | 3 | 10,169 |
+| 676321490 | Santoral | 3 | 10,169 |
+| 675053653 | Santoral | 2 | 7,748 |
+| 676321483 | Santoral | 2 | 7,169 |
+| 676321482 | Santoral | 2 | 7,169 |
+| 676321505 | Santoral | 3 | 10,169 |
+| 676321498 | Santoral | 3 | 10,169 |
+| 675053654 | Santoral | 2 | 7,748 |
+| 624138779 | Santoral | 3 | 10,169 |
+| 676321480 | Santoral | 2 | 7,169 |
+| 676321507 | Santoral | 3 | 10,169 |
+| 676321496 | Santoral | 3 | 10,169 |
+| 675053655 | Santoral | 2 | 7,748 |
+| 676321509 | Santoral | 3 | 10,169 |
+| 676321501 | Santoral | 3 | 10,169 |
+| 675053656 | Santoral | 2 | 7,748 |
+| 624138763 | Santoral | 3 | 10,169 |
+| 676321503 | Santoral | 3 | 10,169 |
+| 675053657 | Santoral | 2 | 7,748 |
+| 624138767 | Santoral | 1 | 4,596 |
+| 676312366 | Santoral | 2 | 7,169 |
+| 624138777 | Santoral | 3 | 10,169 |
+| 624138765 | Santoral | 3 | 10,169 |
+| 676312371 | Santoral | 2 | 7,169 |
+| 676312370 | Santoral | 2 | 7,169 |
+| 675053155 | Santoral | 2 | 7,169 |
+| 676312368 | Santoral | 2 | 7,169 |
+| 676312369 | Santoral | 2 | 7,169 |
+| 675053158 | Santoral | 2 | 7,169 |
+| 676312375 | Santoral | 2 | 7,169 |
+| 676312378 | Santoral | 2 | 7,169 |
+| 676312374 | Santoral | 2 | 7,169 |
+| 676312373 | Santoral | 2 | 7,169 |
+| 676312377 | Santoral | 2 | 7,169 |
+| 676312372 | Santoral | 2 | 7,169 |
+| 675053159 | Santoral | 2 | 7,169 |
+| 676312376 | Santoral | 2 | 7,169 |
+| 624138775 | Santoral | 3 | 10,169 |
+| 707107811 | Castelo | 1 | 3,770 |
+| 624138783 | Castelo | 2 | 8,004 |
+| 676311798 | Castelo | 3 | 10,169 |
+| 676311799 | Castelo | 3 | 10,169 |
+| 676311641 | Castelo | 2 | 8,004 |
+| 676311624 | Castelo | 3 | 10,169 |
+| 676311640 | Castelo | 2 | 8,003 |
+| 676311625 | Castelo | 3 | 10,169 |
+| 676311639 | Castelo | 2 | 8,002 |
+| 676311626 | Castelo | 3 | 10,169 |
+| 676311627 | Castelo | 3 | 10,169 |
+| 676311638 | Castelo | 2 | 8,002 |
+| 676311628 | Castelo | 3 | 10,169 |
+| 676311637 | Castelo | 2 | 8,005 |
+| 676311629 | Castelo | 3 | 10,169 |
+| 676311636 | Castelo | 2 | 8,009 |
+| 676311630 | Castelo | 3 | 10,169 |
+| 676311635 | Castelo | 2 | 7,998 |
+| 676311631 | Castelo | 3 | 10,169 |
+| 676311632 | Castelo | 3 | 10,169 |
+| 676311642 | Castelo | 3 | 11,105 |
+| 676311633 | Castelo | 3 | 10,169 |
+| 676311643 | Castelo | 3 | 11,105 |
+| 676311644 | Castelo | 3 | 11,105 |
+| 676311634 | Castelo | 3 | 10,169 |
+| 624138781 | Castelo | 3 | 11,105 |
+| 624138786 | Castelo | 1 | 4,132 |

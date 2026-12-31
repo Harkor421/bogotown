@@ -18,13 +18,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 151 | 164 | 7 | 14 | 69 | 0 | 367 |
+| Villa Santos | 57 | 151 | 170 | 7 | 14 | 63 | 0 | 367 |
 | Riomar | 22 | 13 | 88 | 1 | 0 | 2 | 5 | 55 |
 | Altos De Riomar | 25 | 31 | 69 | 9 | 0 | 39 | 0 | 58 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 110 | 377 | 332 | 17 | 14 | 110 | 5 | 485 |
+| Total | 110 | 377 | 338 | 17 | 14 | 104 | 5 | 485 |
 
-836 huellas tienen alguna referencia visual del sitio o del conjunto, con 767 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 614 huellas con modelo.
+842 huellas tienen alguna referencia visual del sitio o del conjunto, con 771 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 608 huellas con modelo.
 
 [Revisar 1893 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -682,7 +682,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-casas-frente-fenix | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | villa-cassandra | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-castellana-99 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| villa-castelo | 0 | 0 | 21 | 0 | 0 | 6 | 0 | 0 |
+| villa-castelo | 0 | 0 | 26 | 0 | 0 | 1 | 0 | 0 |
 | villa-castilla-cubiertas | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-castilla-vieja | 0 | 0 | 3 | 0 | 0 | 9 | 0 | 1 |
 | villa-cheveronni | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -835,7 +835,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-salon-108 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | villa-santa-lucia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-santa-teresita | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-santoral | 0 | 0 | 9 | 0 | 0 | 35 | 0 | 0 |
+| villa-santoral | 0 | 0 | 10 | 0 | 0 | 34 | 0 | 0 |
 | villa-santos-110 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-sector-crisol | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 6 |
 | villa-silver-tower | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
