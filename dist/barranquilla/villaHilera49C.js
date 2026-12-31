@@ -46,11 +46,19 @@ function casa(d,{s,i,x,z,ancho:w,fondo:l,centro}){
  const b=caja(d,dy),tono=i%3===0?ladrillo:i%3===1?0xb45a40:0xaf5036
  b(0,1.983,-.423,w-.012,8.042,l-.848,tono)
  b(0,5.993,-.453,w-.015,.147,l-.793,estuco)
- b(0,6.121,-l*.186,w-.036,.159,l*.608,cemento)
+ if(i!==6)b(0,6.121,-l*.186,w-.036,.159,l*.608,cemento)
  b(0,4.523,t-.448,w-.021,2.917,.846,tono)
  b(0,3.093,t-.42,w-.031,.223,.946,cal)
  b(0,5.997,t-1.931,w-.022,.219,4.191,cal)
- d.tejado(0,6.083+dy,t-1.976,w-.013,.871,4.176,arcilla)
+ if(i===6){
+  // El dron muestra el remate hacia la 48. El segundo faldón,
+  // salmón, queda en la alineación de la otra hilera.
+  d.tejado(0,6.083+dy,0,w-.013,.871,l+.333,s>0?0xb88565:0xb56249,true)
+  if(s>0){
+   d.tejado(-w*.5+.012,6.047+dy,0,.054,.85,l,0xc07849,true)
+   b(0,6.006,-t-.071,w-.01,.169,.269,cal)
+  }
+ }else d.tejado(0,6.083+dy,t-1.976,w-.013,.871,4.176,arcilla)
  // La planta alta deja la entrada bajo cubierta. Las demás puertas
  // siguen el patrón del frente. No se asignan números sin fotografía.
  const vano=w*.249*s,puerta=-w*.227*s
@@ -75,11 +83,24 @@ function casa(d,{s,i,x,z,ancho:w,fondo:l,centro}){
  }
  d.orientar(...centro,a+PI)
  const tras=caja(d,dy)
- for(const y of [2.176,4.623])for(const j of [-1,1])ventana(d,tras,j*w*.222,y,t+.017,w*.248,1.096,2)
+ if(i===6&&s>0){
+  // A la derecha de la torre asoma la franja de ventanas en sombra.
+  tras(0,4.557,t+.013,w-.015,2.719,.109,estuco)
+  for(let j=-1;j<=1;j++)ventana(d,tras,j*w*.308,4.664,t+.073,w*.282,1.211,2)
+  tras(0,3.878,t+.162,w-.028,.165,.376,cal)
+  for(const j of [-1,1])ventana(d,tras,j*w*.222,2.176,t+.017,w*.248,1.096,2)
+ }else for(const y of [2.176,4.623])for(const j of [-1,1])ventana(d,tras,j*w*.222,y,t+.017,w*.248,1.096,2)
  if(i!==0&&i!==6)return
  const borde=i===0?1:-1
  d.orientar(...punto(x,z+borde*w*.5),i===0?A:A+PI)
  const y=cota(...punto(x-s*t,z))-cota(...punto(x,z+borde*w*.5)),lat=caja(d,y)
+ if(i===6)for(const j of [-1,1])d.viga(0,y+6.932,.058,j*(t+.181),y+6.061,.058,.111,estuco)
+ if(i===6&&s>0){
+  lat(0,2.058,.018,l-.028,8.013,.059,0xc07849)
+  lat(-.81,5.337,.06,.982,.207,.091,marco)
+  if(d.detalle)for(let j=-1;j<=1;j++)lat(-.81+j*.231,5.339,.112,.041,.217,.047,0xc07849)
+  return
+ }
  // Las esquinas de la 49C llevan el par de ventanas superiores.
  for(const j of [-1,1]){
   ventana(d,lat,j*2.83,4.532,.019,2.183,1.502,2)
@@ -196,11 +217,16 @@ function dibujar(d){
 }
 
 const [x,z]=punto(-1.912,28.38),[u,v]=punto(1.992,7.83)
+const [fr,zr]=punto(20.811,-62.736)
 export const villaHilera49C=[{
  id:'villa-hilera-49c',...recinto,n:'Conjunto Residencial Villa Santos',dir:'Carrera 49C #99-85',
- x,z,a:atan2(u-x,z-v),elevacion:-.074,radio:132,alturaJuego:6.96,pisosJuego:2,
+ x,z,a:atan2(u-x,z-v),elevacion:-.074,radio:161,alturaJuego:6.96,pisosJuego:2,
  edificio:{x:X,z:Z,h:6.96,ancho:31.42,encuadre:.52,nombre:'Conjunto Residencial Villa Santos'},
+ perspectivas:[{vista:'fondo-48',nombre:'Testero sobre la carrera 48',origen:[fr,zr],
+   ojo:[fr,8.428,zr],rumbo:-A+PI+.672,inclinacion:.241,campo:49,encuadre:.77},
+  {vista:'dron-48',nombre:'Tejados junto a Sunset 100',origen:[-3690.773,-978.865],
+   ojo:[-3690.773,22.996,-978.865],rumbo:1.8261,inclinacion:.065,campo:30,encuadre:.42}],
  ocultar:casas.map(p=>p.centro),dibujar,
  fuente:'https://www.waze.com/es-419/live-map/directions/co/atlantico/barranquilla/conjunto-residencial-villa-santos?to=place.ChIJb7aBH_ot9I4Rxg58_N52uOI',
- alcance:'Portería y dos hileras. La fachada exterior se basa en la descripción de las fotos. Las puertas de las casas son aproximadas.'
+ alcance:'Testero y cubiertas junto a la carrera 48. Portería por descripción. Puertas del pasaje estimadas.'
 }]

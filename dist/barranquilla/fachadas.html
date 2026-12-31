@@ -28,6 +28,12 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:cro
 #evidencia{font-size:14px;line-height:1.45}
 #evidencia summary{cursor:pointer;color:var(--a);font-weight:700;min-height:23px}
 #evidencia p{margin:5px 0;color:var(--d)}
+#distrito{padding:6px 0;border-top:1px solid var(--b);font-size:13px}
+#distrito summary{color:var(--a);cursor:pointer;font-weight:650}
+#distrito p{color:var(--d);margin:7px 0;line-height:1.48}
+#distrito button{padding:8px 12px;font-weight:600}
+#distrito button:disabled{opacity:.64;cursor:progress}
+#coincidencias a{display:block;padding:7px 0}
 #fotos{display:flex;flex-wrap:wrap;gap:4px 16px}
 #fotos a{padding:5px 0}
 #csv{font-size:12px;padding:8px 12px;border-radius:18px;margin-left:auto}
@@ -101,6 +107,13 @@ footer{padding-top:13px;color:var(--d);font-size:12px;border-top:1px solid var(-
 <details id="evidencia" hidden>
 <summary id="alcance"></summary><p id="nota"></p>
 <div id="fotos"></div>
+</details>
+<details id="distrito" hidden>
+<summary>Buscar fotos del Distrito</summary>
+<p>Consulta ofertas cercanas a esta construcción en el <a target="_blank" rel="noopener noreferrer" href="https://geopendata.barranquilla.gov.co/arcgis/rest/services/Catastro/Ofetas_GE/MapServer">catálogo distrital ↗</a>. La cercanía es una pista y requiere comprobar el edificio.</p>
+<button id="consultaFotos" type="button">Consultar alrededor</button>
+<p id="estadoFotos" role="status"></p>
+<div id="coincidencias"></div>
 </details>
 <div class="linea" id="casas" aria-label="Otras vistas del conjunto" hidden></div>
 <div class="linea"><a id="jugar" href="./index.html?idioma=es&amp;lugar=villa-alameda-towers">Jugar aquí</a>

@@ -21,14 +21,14 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 143 | 210 | 7 | 14 | 33 | 0 | 365 |
+| Villa Santos | 57 | 144 | 211 | 7 | 12 | 33 | 0 | 365 |
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
 | Altos De Riomar | 32 | 31 | 84 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 6 | 178 | 15 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 12 | 14 | 0 | 0 | 0 | 2 | 6 |
-| Total | 119 | 384 | 421 | 20 | 15 | 85 | 7 | 988 |
+| Total | 119 | 385 | 422 | 20 | 13 | 85 | 7 | 988 |
 
-944 huellas tienen alguna referencia visual del sitio o del conjunto, con 921 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1095 huellas con modelo.
+946 huellas tienen alguna referencia visual del sitio o del conjunto, con 921 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1093 huellas con modelo.
 
 [Revisar 1920 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -1325,7 +1325,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-gaviotas-49c | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-genesis | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-gran-logia | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-hilera-49c | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 |
+| villa-hilera-49c | 0 | 1 | 1 | 0 | 12 | 0 | 0 | 0 |
 | villa-home-designers | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-huesca | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-ingenieria-105 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |

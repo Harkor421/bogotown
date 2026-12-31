@@ -1,0 +1,12 @@
+# Fotografías cercanas a una huella
+
+El [visor de fachadas](../../../dist/barranquilla/fachadas.html?filtro=sinFoto) incluye una consulta opcional al [servicio distrital de ofertas](https://geopendata.barranquilla.gov.co/arcgis/rest/services/Catastro/Ofetas_GE/MapServer). En la ficha de una construcción, abrir **Buscar fotos del Distrito** y pulsar **Consultar alrededor**. El visor envía el rectángulo de la construcción, sin pedir ubicación al dispositivo. El juego no carga este módulo.
+
+1. La [capa de ofertas](https://geopendata.barranquilla.gov.co/arcgis/rest/services/Catastro/Ofetas_GE/MapServer/0) aporta puntos en coordenadas WGS84. Se pide el identificador numérico y la geometría. No se solicitan nombres, teléfonos, precios, direcciones ni notas.
+2. Se compara cada punto con el contorno real de las construcciones de todo el inventario, incluidos los barrios ocultos por el filtro. Se admiten puntos en la planta y a nueve metros del borde. Si otra construcción queda más de medio metro más cerca se descarta la coincidencia. Una diferencia menor a dos metros se señala como ambigua.
+3. La relación 1 de la capa 0 lleva a la [tabla de fotos](https://geopendata.barranquilla.gov.co/arcgis/rest/services/Catastro/Ofetas_GE/MapServer/1). Se consultan hasta quince puntos y los índices de adjuntos de las seis filas más próximas. El resultado avisa si hay más datos. Solo se admiten enlaces de imagen del mismo servicio construidos con identificadores numéricos.
+4. La respuesta entregada por el visor es temporal. El cambio de selección cancela la búsqueda previa. Ningún resultado modifica la ficha, el archivo CSV, el modelo ni el informe de cobertura. Los enlaces abren la fuente original cuando se eligen expresamente.
+
+Una oferta puede corresponder a un apartamento, a un local, a un edificio vecino o a una foto de interior. Para subir de categoría se comprueban por separado el domicilio, la orientación y partes visibles de la obra. Los fallos de conexión se muestran como tales. El visor tampoco puede recuperar imágenes si el servidor no autoriza consultas desde el navegador.
+
+La prueba con datos sintéticos se ejecuta con `node source/barranquilla/norte/prueba_fotosDistrito.mjs`. Comprueba la selección espacial, metadatos mínimos, filtro de adjuntos, enlaces y rechazo de errores del servicio. El esquema REST y la relación figuran en el catálogo del Distrito. La prueba local no certifica la disponibilidad actual de los adjuntos.

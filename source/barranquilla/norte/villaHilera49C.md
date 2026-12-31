@@ -20,8 +20,27 @@ La numeración de la 49C sitúa el 99-85 entre el 99-17 y el 99-121. La prolonga
 | 4 | 751540765 | 751540772 | Huellas y patrón del conjunto |
 | 5 | 751540764 | 751540773 | Huellas y patrón del conjunto |
 | 6 | 751540763 | 751540774 | Huellas y patrón del conjunto |
-| Fondo | 751540762 | 751540775 | Huellas y patrón del conjunto |
+| Fondo | 751540762 | 751540775 | Faldón probable a la izquierda, testero y ventanas de la casa derecha en la toma de dron |
 
 El número de posición solo ordena las parejas en el modelo. Falta una foto de cada puerta hacia el pasaje. La altura de las casas interiores, los vanos, el pavimento y los límites del jardín son estimaciones. El desnivel entre las dos aceras se conserva mediante cotas individuales.
 
 El portón queda corrido para el recorrido a pie. El paseo central y dos líneas paralelas para las cámaras están dentro del mismo pasaje. Su identificación local es `-4999085`. La vía interna carece de segmento de calle en el mapa del juego. No se introduce tráfico de paso ni se altera la circulación de la carrera 49C. El cerramiento trasero queda antes de la carrera 48. La plataforma de Sunset 100 está fuera del recinto.
+
+## Extremo de la carrera 48
+
+En la [fotografía de 360 Agencia Inmobiliaria](https://www.360agenciainmobiliaria.com/inmuebles/gal1_20210217200230.jpg) del [anuncio de Sunset 100](https://www.360agenciainmobiliaria.com/propiedad/venta-apartamento-sunset-100-barranquilla--313) se ve detrás de la torre derecha el final de las dos filas. La [copia de la agencia](https://360luxuryrealestateagency.com/upload/properties/gal1_20210217200230.jpg) corresponde a la misma toma. Se usó el original de 1920 × 1080, sin incluir sus píxeles en el juego. Las coordenadas de imagen se cuentan desde la esquina superior izquierda.
+
+| Planta de OpenStreetMap | Región de la fotografía | Alcance |
+| --- | --- | --- |
+| [751540775](https://www.openstreetmap.org/way/751540775) | x 1541 a 1656, y 462 a 503 | Detalle exterior. Hacia la 48 asoma un testero de tono terracota con una pequeña ranura y un remate a dos aguas. Hacia la torre se distingue una banda clara con ventanales oscuros bajo una cubierta parda. El número de divisiones de vidrio, la ranura y la inclinación de la cubierta se aproximan. |
+| [751540762](https://www.openstreetmap.org/way/751540762) | x 1590 a 1660, y 438 a 449 | Detalle probable. La segunda cubierta salmón queda más alta en la imagen. Se mantiene la lógica anterior en los muros de esta casa porque los árboles, la otra cubierta y la torre tapan la parte baja. |
+
+La [vista cercana desde la 48](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-hilera-49c&vista=fondo-48) muestra el ángulo de la casa y las dos pendientes. La [vista del dron](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-hilera-49c&vista=dron-48) amplía la zona de interés. El encuadre del juego mira más a la derecha que la toma original y conserva los píxeles cuadrados. La altura de las dos casas se mantiene en 6,96 m sobre sus umbrales. El resto de las viviendas y la portería conservan la referencia indirecta. Desde aquí no se ven puertas del pasaje.
+
+## Verificación de la perspectiva
+
+El ajuste se apoya en 17 puntos de [Sunset 100](villa48Norte.md) y la piscina, además de los bordes aproximados de los dos tejados. La estimación del ojo del dron es (−3690,773 / 95,574 / −978,865) en coordenadas absolutas del juego. La prueba mantiene un pequeño giro de la cámara sobre su eje y una escala vertical de 0,829 para ajustar las proporciones de las torres. La escala compensa diferencias entre la foto y el modelo y no mide la óptica original.
+
+El error cuadrático medio de las distancias a los 17 puntos de Sunset es de 28,35 px. Esta incertidumbre supera la separación vertical de las dos cubiertas. El orden de las hileras, la posición junto a la calle, el borde de la torre y los tonos ayudan a diferenciarlas, aunque queda pendiente una toma de la fila del fondo desde el lado opuesto.
+
+La [prueba de las dos calidades](prueba_villaHileraDron.mjs) dibuja también las torres que ocultan el resto del conjunto. En cada calidad traza nueve rayos hacia los detalles del extremo y cuatro de control sobre Sunset. Se comprueban el primer elemento alcanzado, la posición y el material. Estas muestras se eligieron para verificar el encaje, sin constituir una segunda observación. El comando `node source/barranquilla/norte/prueba_villaHileraDron.mjs --cobertura` imprime la fuente, el error y las muestras por ID. El conjunto suma 956 instancias en calidad media y 2508 de cerca.

@@ -1,3 +1,4 @@
+import {fotosDistrito} from './fotosDistrito.js'
 import {indiciosNorte} from './indiciosNorte.js'
 import {evidencia,etiquetaFoto,admite,accesoInventario,otrasVistas,csvInventario} from './evidenciaNorte.js'
 import {vanosInventario} from './vanosInventario.js'
@@ -94,7 +95,50 @@ async function iniciar(){
   if(actual)pieza(actual,true)
   $('zona').textContent=etiqueta(barrio||'Norte')+' · '+miles(filas.length)
  }
+ let peticion=null
+ const buscar=$('consultaFotos'),estado=$('estadoFotos'),coincidencias=$('coincidencias')
+ function detener(){
+  peticion?.abort()
+  peticion=null
+  buscar.disabled=false
+  estado.textContent=''
+  coincidencias.replaceChildren()
+ }
+ $('distrito').addEventListener('toggle',()=>{if(!$('distrito').open)detener()})
+ buscar.addEventListener('click',async()=>{
+  if(!actual||buscar.disabled)return
+  detener()
+  const seleccion=actual,control=new AbortController()
+  peticion=control
+  buscar.disabled=true
+  estado.textContent='Buscando imágenes cerca de la huella…'
+  const plazo=setTimeout(()=>control.abort(),18000)
+  try{
+   const {fotos,parcial}=await fotosDistrito(seleccion,todos,control.signal)
+   if(peticion!==control||seleccion!==actual)return
+   estado.textContent=(parcial?'Consulta parcial. ':'')+(fotos.length?
+    'Fotos por comprobar. Las distancias corresponden a la oferta y al borde de la construcción.':
+    'Sin imágenes cercanas en los registros consultados.')
+   for(const [i,r] of fotos.entries()){
+    const a=document.createElement('a')
+    a.href=r.url
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    a.textContent='Foto '+(i+1)+' · '+(r.d<.05?'Dentro de la huella':r.d.toLocaleString('es-CO',{maximumFractionDigits:1})+' m')+
+      (r.compartida?' · Varias construcciones próximas':'')+' ↗'
+    coincidencias.append(a)
+   }
+  }catch{
+   if(peticion===control)estado.textContent='No se pudo consultar el servicio del Distrito. Puedes reintentar o abrir Street View.'
+  }finally{
+   clearTimeout(plazo)
+   if(peticion===control){peticion=null;buscar.disabled=false}
+  }
+ })
  function elegir(q,centrar=false){
+  detener()
+  $('distrito').hidden=!q
+  $('distrito').open=false
   actual=q
   const panel=$('evidencia'),fotos=$('fotos')
   panel.hidden=!q?.ref

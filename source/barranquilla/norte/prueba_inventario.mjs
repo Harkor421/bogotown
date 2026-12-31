@@ -142,6 +142,10 @@ const revisadas=casas.filter(q=>q.modelo==='villa-quintas-bellavista'&&evidencia
 assert.equal(revisadas.length,10)
 assert.deepEqual(revisadas.filter(q=>evidencia(q).nota.startsWith('Cubierta identificada')).map(q=>+q.id.split('_').pop()).sort(),[751946937,751946938,751946939,751946940,751946947,751946948,751946955,753677981])
 assert.equal(casas.filter(q=>q.barrio==='Palmas Del Rio'&&!q.modelo).length,0)
+const fila49=casas.filter(q=>q.modelo==='villa-hilera-49c')
+assert.equal(fila49.length,14)
+assert.deepEqual([751540775,751540762].map(n=>evidencia(fila49.find(q=>q.id.endsWith('_'+n))).nivel),['detalle','conjunto'])
+assert.equal(fila49.filter(q=>evidencia(q).nivel==='indirecta').length,12)
 const claves=new Set()
 for(const q of casas){
  const indicio=indicios.get(q.id)
