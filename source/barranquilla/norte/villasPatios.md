@@ -95,9 +95,9 @@ La ficha 675053156 agrupa la evidencia de la entrada. Los dos ejes de acceso est
 
 En la prueba JavaScript cada uno de los 71 puntos de sustitución cae dentro de una única planta con el identificador esperado. Se recorrieron los dos niveles de detalle, incluidos los rótulos, con una implementación de prueba del taller. Se comprobaron las dimensiones positivas, las coordenadas finitas, la restauración del sistema de coordenadas y que los centros de las instancias quedan dentro de los 186 m de radio.
 
-La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral en la primera versión. Con la casa de ejemplo son 680 y 2234, y en Castelo son 564 y 1468 al incluir la corrección del testero junto a la 51B. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
+La prueba aislada de las variantes usa el terreno del juego, las mallas de Three.js y las cámaras de los dos destinos. Se registraron 592 y 2069 instancias para Santoral en la primera versión. Con la casa de ejemplo son 680 y 2234, y en Castelo son 612 y 1628 al incluir la corrección del testero junto a la 51B. En ambos accesos resultaron visibles los rótulos y la fachada. Se revisaron proyecciones oblicuas de las hileras, el detalle de los arcos desde el jardín y la separación respecto de las vías privadas en los nuevos volúmenes.
 
-La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las tres superficies de agua en dos planos de textura, la posición de las cámaras y el ajuste de los 424 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
+La [prueba de piscinas y cubiertas](prueba_villas_patios.mjs) se ejecuta con `node source/barranquilla/norte/prueba_villas_patios.mjs`. Comprueba las cuatro superficies de agua en tres planos de textura, la posición de las cámaras y el ajuste de los 424 vértices de los paneles a 7,6 cm de los faldones. En los bordes muestreados de los dos andenes quedaron 1,07 y 3,12 m hasta las calzadas en los andenes comunes y 10,20 m en el patio de la 50. La prueba de proyección usa 390 × 844 y 16∶9 para las zonas de agua. No mide los cuadros por segundo en un teléfono.
 
 ## Recorrido para comparar
 
@@ -211,3 +211,7 @@ Se cruzaron la panorámica de GHL del apartado inicial y las vistas de obra de m
 La prueba usa 19 marcas incluyendo la piscina y doce centros de cubierta de ambas urbanizaciones. El error cuadrático medio es de 8,51 px. El mayor queda en el extremo próximo al agua y ronda los 17 px. La resolución solo permite asignar rasgos del grupo. Un rayo en cada uno de los doce centros confirma qué cubierta le corresponde. El nivel alto de la casa de esquina se incorpora al tejado común, conservando las cuatro pruebas de cámara interior.
 
 El recorrido añade `vista=hilera-jardin` y `vista=patios-altos` en `lugar=villa-santoral`. Con todas las filas, el conjunto usa 685 instancias a media distancia y 2237 de cerca.
+
+## Patio junto a la carrera 50
+
+El [patio del extremo de Villa Castelo](villaCastelo50.md) añade una galería en L, un balcón de vidrio y una vista de la ventana de la hilera opuesta. Las torres visibles desde dos lados permiten una ubicación probable. No se ha confirmado el número de casa, la relación entre las dos plantas vecinas ni su equivalencia con otros anuncios. La portería sigue sin foto confirmada.

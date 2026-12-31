@@ -11,14 +11,14 @@ instalarTerreno(leer('terreno'))
 const g=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(o,k)=>o[k]??(()=>{})})
 globalThis.document={createElement:()=>({getContext:()=>g})}
 
-// Las dos terrazas respetan las calles interiores, incluso donde el
+// Las tres terrazas respetan las calles interiores, incluso donde el
 // juego restringe la circulación a residentes.
 const calles=[]
 for(let i=0;i<leer('base').n;i++){
  for(const [,w,,,p] of leer('vias'+i)){
   for(let j=0;j<p.length-2;j+=2){
    const x=p[j]/10,z=p[j+1]/10,u=p[j+2]/10,v=p[j+3]/10
-   if(Math.min(x,u)>-4030||Math.max(x,u)<-4220||Math.min(z,v)>-1580||Math.max(z,v)<-1690)continue
+   if(Math.min(x,u)>-4030||Math.max(x,u)<-4220||Math.min(z,v)>-1500||Math.max(z,v)<-1690)continue
    if(x!==u||z!==v)calles.push([x,z,u-x,v-z,w/20])
   }
  }
@@ -91,7 +91,7 @@ for(const [i,q] of villasPatios.entries()){
   console.log(q.id,detalle?'cerca':'intermedio',n)
  }
 }
-assert.equal(pisos.length,2)
+assert.equal(pisos.length,3)
 assert.equal(placas.length,3)
 const abajo=new T.Vector3(0,-1,0),vertice=new T.Vector3()
 let vertices=0
@@ -124,11 +124,17 @@ function revisar(vista,destino,objetivos=[]){
   }
  }
 }
-const uno=new T.Vector3(-4170.65,pisos[0].position.y,-1617.65)
-const dos=new T.Vector3(-4165.211,pisos[0].position.y,-1611.201)
-const tres=new T.Vector3(-4070.7,pisos[1].position.y,-1647.35)
+function nivel(x,z){
+ const piso=pisos.find(m=>Math.hypot(m.position.x-x,m.position.z-z)<3)
+ assert.ok(piso,'Vaso no localizado')
+ return piso.position.y
+}
+const uno=new T.Vector3(-4170.65,nivel(-4170.65,-1617.65),-1617.65)
+const dos=new T.Vector3(-4165.211,uno.y,-1611.201)
+const tres=new T.Vector3(-4070.7,nivel(-4070.7,-1647.35),-1647.35)
 revisar(camara(santoral,'piscina'),'Piso de galería',[uno,dos])
 revisar(camara(castelo,'patio'),'Piso de galería',[tres])
+revisar(camara(castelo,'paso-50'),'Piso de galería')
 revisar(camara(castelo,'tejados'),'Villa Santos · paneles solares')
 revisar(camara(castelo,'anexo'),'Tejados')
 // Aproximación de la cámara del avance de mayo a 1000 × 667.

@@ -1,3 +1,4 @@
+import {patioCastelo50,balconCastelo50,vistasCastelo50} from './villaCastelo50.js'
 import {santoralMuestra,reversoGarita,vistasSantoral} from './villaSantoralCasa.js'
 import {cota} from './terreno.js'
 // Villa Santos. El trazado y las alturas varían de una fila a otra.
@@ -384,7 +385,13 @@ function frenteCastelo(d,b,w,v,i,x,z,a){
  }else{
   // Cuerpos blancos de menor vuelo, con un hueco estrecho junto al paño ancho.
   b(u,4.435,v+.315,l,2.877,.792,cal)
-  ventanaPatio(d,b,u,4.588,v+.714,.831,1.472,0x44575e)
+  if(i===0){
+   // Ventana estrecha de la fila opuesta al balcón de la esquina.
+   d.ventanaArco(u,4.526,v+.731,.998,1.779,.132,cal)
+   d.ventanaArco(u,4.471,v+.814,.801,1.536,.11,0x577d86)
+   b(u,4.617,v+.887,.805,.059,.071,cal)
+   b(u,3.672,v+.871,.963,.087,.122,cal)
+  }else ventanaPatio(d,b,u,4.588,v+.714,.831,1.472,0x44575e)
   d.tejado(u,2.967,v+.527,l+.388,.491,1.422,terracotas[i])
   d.tejado(u,5.854,v+.414,l+.398,.532,1.552,terracotas[i])
  }
@@ -418,7 +425,7 @@ function jardinCastelo(d){
 }
 
 // El vaso común de Castelo es la planta 624138788 en suelos.bin.
-// La piscina privada que aparece en una ficha de vivienda no se sitúa.
+// El patio de la 50 tiene otras referencias y un vaso propio en villaCastelo50.js.
 function piscinaCastelo(d){
  if(!d.detalle)return
  const b=base(d,-4070.7,-1647.35,-.454)
@@ -832,7 +839,8 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
  if(entrada)dorsoSantoral(d,b,w,v,i)
  const colorGaraje=tercero?sombra:s?0xf1efdf:0xd7d4cd
  // La crujía sobre el garaje alterna un balcón y un mirador.
- if(arco){
+ if(id===676311798)balconCastelo50(d,b,v)
+ else if(arco){
   frenteCastelo(d,b,w,v,i,x,z,a)
   if(patio)patioCastelo(d,b,w,v)
  }else{
@@ -870,6 +878,7 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
  if(id===676311634)testeroCastelo(d,b,w)
  if(calle){
   for(const k of [-1,1])for(let j=0;j<p;j++){
+   if(id===676311798&&j===0&&k>0)continue
    const u=k*w*.5,h=1.536+j*3
    b(u,h,-f*.129,.124,1.409,2.365,vidrio)
    b(u,h,f*.229,.124,1.278,1.633,vidrio)
@@ -892,9 +901,10 @@ function casa(d,[x,z,a,w,f,p,id],s,techos){
   }
  }
  if(!d.detalle)return
- if(!patio&&!entrada)for(let j=0;j<p;j++)
+ const fachadaPatio=id===676311798||id===676311799
+ if(!patio&&!entrada)for(let j=fachadaPatio?1:0;j<p;j++)
   b(0,1.491+j*3,-v,w*.284,1.337,.126,vidrio)
- if(arco)return
+ if(arco||id===676311798)return
  const vuelo=tercero?.638:.763
  for(const j of [-1,0,1])
   b(aparca+j*.078*w,4.527,v+vuelo,.038,1.384,.049,metal)
@@ -971,7 +981,7 @@ function destino(s){
   dir:s?'Carrera 50 #107-110':'Carrera 50 #107-40',
   residenciaPropia:s?666393505:1159069170,
   x:s?-4172.06:-4126.71,z:s?-1545.75:-1524.27,a:s?.841:.768,
-  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50, hileras, paneles y piscina. Entrada e interior de una casa de ejemplo con ubicación probable.':'Arcos, paneles, testero de la 51B y anexo junto a la piscina · portería estimada',
+  elevacion:s?-.037:-.085,radio:186,alcance:s?'Portones y placa de la 50, hileras, paneles y piscina. Entrada e interior de una casa de ejemplo con ubicación probable.':'Arcos, paneles, testero de la 51B y piscinas · patio particular probable en la 50 y portería estimada',
   fuente:s?'https://www.waze.com/es-419/live-map/directions/villas-de-santoral-carrera-50-107-110-barranquilla?to=place.w.186908782.1868825677.12318533':
    'https://co.linkedin.com/company/ghl-collection-hotel-barranquilla',
   perspectivas:s?[
@@ -997,6 +1007,7 @@ function destino(s){
     ojo:[-4063.20,22.6,-1667.19],rumbo:2.9580,inclinacion:0.5717,campo:41,encuadre:0.48},
    {vista:'testero-51b',nombre:'Costado de la 51B',origen:[-4097.3,-1649.9],
     ojo:[-4104.102,13.801,-1674.038],rumbo:2.81033,inclinacion:.39665,campo:32,encuadre:.451},
+   ...vistasCastelo50,
    {vista:'tejados',nombre:'Tejados de la 51B',origen:[-4087.9,-1575.5],
     ojo:[-4123.5,32.91,-1612.65],rumbo:2.373,inclinacion:.463,campo:48,encuadre:.603}
   ],
@@ -1004,7 +1015,7 @@ function destino(s){
   ocultar:piezas.map(([x,z])=>[x,z]),
   dibujar(d){
    if(s){portadaSantoral(d);piscinaSantoral(d)}
-   else{entradaCastelo(d);jardinCastelo(d);piscinaCastelo(d);cubierta51B(d)}
+   else{entradaCastelo(d);jardinCastelo(d);piscinaCastelo(d);cubierta51B(d);patioCastelo50(d)}
    const techos=[]
    if(s){galeriasSantoral(d,techos);tejadosJardin(d)}
    for(const p of piezas)casa(d,p,s,techos)

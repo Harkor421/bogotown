@@ -35,6 +35,6 @@ Las dos ventanas del frente están separadas por una franja de muro de 44 cm. En
 
 `node source/barranquilla/norte/prueba_villaSantoralCasa.mjs` comprueba 44 centros de Santoral, la visibilidad de la puerta y los dos ventanales desde la calle, los 83 controles de las cuatro cámaras y 15 rayos por encuadre para detectar muros delante del ojo. A 16 cm de tolerancia de profundidad, 77 de 83 puntos atraviesan las comprobaciones en detalle y 81 de 83 a media distancia. El zócalo y las jambas adelantan la intersección respecto de las esquinas teóricas restantes.
 
-La [prueba de las terrazas](prueba_villas_patios.mjs) comprueba las tres superficies de agua de Santoral y Castelo en sus dos losas y 424 vértices de paneles. Las instancias de Santoral pasan a 685 a media distancia y 2237 de cerca. Las de Villa Castelo pasan a 564 y 1468.
+La [prueba de las terrazas](prueba_villas_patios.mjs) comprueba las cuatro superficies de agua de Santoral y Castelo en tres losas y 424 vértices de paneles. Las instancias de Santoral pasan a 685 a media distancia y 2237 de cerca. Las de Villa Castelo pasan a 612 y 1628.
 
 Cartografía de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), datos distritales y [estudio de las hileras del conjunto](villasPatios.md).
