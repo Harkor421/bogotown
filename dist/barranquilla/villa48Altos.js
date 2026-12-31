@@ -1,3 +1,4 @@
+import {terraza48} from './villaCubiertas48.js'
 import {cota} from './terreno.js'
 import {accesoBoreal} from './accesoBoreal.js'
 // Carrera 48 entre las calles 100 y 102. Ver norte/villa48Altos.md.
@@ -146,8 +147,54 @@ function balaustrada(d){
 
 // 751892511. En el frente de la 48 se ven cuatro pisos de balcones
 // sobre el jardín. Los apartamentos se numeran del primero al quinto.
+// Frente a las tejas de Santa Lucía. La foto de la terraza
+// distingue las bandas superiores. Las filas bajas siguen ocultas.
+function testeroBoreal(d,b,techo,paso){
+ const yeso=0xf4f3ee,bruma=0xc7c7bf,perfil=0xb3b4b0
+ for(let j=0;j<4;j++){
+  const y=techo-(j+.572)*paso
+  d.planta('boreal-fondo-'+(j),8.243,y,0,Math.PI/2,1,c=>{
+   for(const [x,w,p] of [[-8.427,4.345,3],[-4.089,1.933,2],[-1.821,.669,1],[.736,1.448,1],[3.129,1.923,2],[6.732,3.339,4],[9.931,1.309,1]]){
+    const r=j===0&&(x< -2||x===3.129)?.823:1
+    const t=x>6&&j===2?0x526167:x===.736?0x2c343e:0x282828
+    c(x,.015,.048,w+.151,1.375*r,.164,bruma)
+    c(x,0,.116,w,1.237*r,.135,t)
+    if(!d.detalle)continue
+    c(x,-.68*r,.221,w+.151,.081,.265,yeso)
+    for(let k=1;k<p;k++)c(x-w*.5+w*k/p,.037,.232,.056,1.306*r,.056,perfil)
+    if(j===0&&x>6)c(x,.192,.232,w,.046,.065,perfil)
+   }
+  })
+  // Cuatro grupos de vanos más estrechos en la cara posterior.
+  d.planta('boreal-patio',0,y,-12.389,Math.PI,1,c=>{
+   for(const [x,w,h] of [[-6.288,1.199,1.217],[-3.469,.844,1.316],[-.981,1.343,1.119],[2.991,1.181,1.071],[5.428,.664,1.144]]){
+    c(x,0,.068,w,h,.151,0x565956)
+    if(!d.detalle)continue
+    c(x,0,.181,.048,h,.037,perfil)
+    c(x,-h*.515,.151,w+.148,.094,.299,bruma)
+   }
+  })
+ }
+ b(8.264,1.488,-.084,.14,1.425,7.451,0x626465)
+ for(const v of [-3.716,-1.301,1.268,3.684])b(8.376,1.518,v,.315,1.603,.258,yeso)
+ b(8.273,techo-5.436,10.159,.287,10.772,.244,yeso)
+ b(8.316,techo-5.431,6.026,.33,10.818,.219,yeso)
+ // Peto, cuatro postes y plataforma clara con un cuerpo alto
+ // y otro más bajo en el fondo. Se desconoce su uso.
+ b(1.232,techo+.162,.414,7.937,.277,4.594,0x888980)
+ for(const u of [-.343,4.309])for(const v of [-1.245,2.29])
+  b(u,techo+1.513,v,.243,2.919,.264,yeso)
+ b(1.982,techo+2.948,.521,5.224,.228,4.274,yeso)
+ b(1.872,techo+3.949,.537,4.707,1.949,3.839,bruma)
+ b(1.872,techo+4.981,.544,4.894,.164,4.011,yeso)
+ b(1.72,techo+5.19,.593,2.493,.312,1.771,yeso)
+ b(-2.33,techo+1.121,-3.738,4.476,2.064,2.783,0xd9d9d4)
+ b(-2.331,techo+2.214,-3.742,4.636,.217,2.971,yeso)
+ b(.986,techo+1.074,.383,.041,1.347,2.821,0x544f49)
+}
+
 function boreal(d){
- const {b,ventanas}=volumen(d,-3714.1,-1026.6,-.442)
+ const {b}=volumen(d,-3714.1,-1026.6,-.442)
  const blanco=0xf0ede5,ladrillo=0xc77552,acero=0x9a9588,negro=0x363330,
   oscuro=0x3f302b,cristal=0x5b4c47,verde=0x5f8833,losa=3.534,paso=2.763,
   techo=losa+4*paso,ancho=16.438
@@ -289,10 +336,7 @@ function boreal(d){
  for(const u of [-13.13,-8.464])b(u,.842,9.792,.277,3.673,.331,ladrillo)
  b(-10.787,2.695,9.754,4.964,.263,.449,ladrillo)
  b(-13.395,.887,11.076,.319,3.678,2.991,ladrillo)
- // Sólo se conocen las ventanas de la izquierda. Los demás lados
- // y la cubierta, salvo los filetes de la azotea, son estimaciones.
- ventanas(8.197,10.966,0,-23.19,6,5,paso,2.506)
- ventanas(8.186,-12.326,-16.378,0,4,5,paso,2.536)
+ testeroBoreal(d,b,techo,paso)
  b(0,techo-.025,-.688,ancho,.172,23.456,cal)
  b(0,techo+.08,-.653,16.17,.058,23.169,0xb9b5ac)
  for(const s of [-1,1]){
@@ -316,10 +360,10 @@ export const villa48Altos=[
    ojo:[-3810.53,2.1,-1032.857],rumbo:-.998,inclinacion:-.602,campo:81.25,encuadre:.647}]},
  {id:'villa-boreal',n:'Edificio Boreal',dir:'Carrera 48 #100-56',
   fuente:'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
-  alcance:'Dos fotografías del frente y del costado izquierdo · cubierta y fondo estimados',
-  x:-3739.07,z:-1009.15,a:Math.atan2(18.93,7.03),elevacion:-.317,radio:96,
+  alcance:'Frente y costados. Terraza técnica y ventanas del fondo desde Sunset. Pisos bajos parcialmente ocultos.',
+  x:-3739.07,z:-1009.15,a:Math.atan2(18.93,7.03),elevacion:-.317,radio:127,
   alturaJuego:15.622,pisosJuego:5,ocultar:[[-3714.1,-1026.6]],dibujar:boreal,
-  perspectivas:[{vista:'costado',nombre:'Rampa y costado del Boreal',origen:[-3714.1,-1026.6],
+  perspectivas:[terraza48(-3714.1,-1026.6,12.412,'Azotea del Boreal'),{vista:'costado',nombre:'Rampa y costado del Boreal',origen:[-3714.1,-1026.6],
    ojo:[-3739.41,0.674,-1010.154],rumbo:1.079,inclinacion:-0.134,campo:46.21,encuadre:.762},
    {vista:'verja',nombre:'Entrada del Boreal',origen:[-3714.1,-1026.6],
    ojo:[-3730.141,1.503,-1006.595],rumbo:.8116,inclinacion:-.2753,campo:61.54,encuadre:.744}]}

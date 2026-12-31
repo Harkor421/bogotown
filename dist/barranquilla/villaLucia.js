@@ -1,5 +1,6 @@
+import {terraza48,paneles} from './villaCubiertas48.js'
 // Carrera 48 #100-34 · ver norte/villaLucia.md. Las fotos alcanzan
-// el lindero tras la reja del Boreal, el zócalo y el segundo árbol.
+// el lindero tras el Boreal y las cubiertas de teja desde Sunset 100.
 // Planta de © colaboradores de OpenStreetMap, ODbL.
 
 const X=-3693,Z=-1016.9,A=-.442,C=Math.cos(A),S=Math.sin(A)
@@ -74,18 +75,34 @@ function lindero(d,b){
  b(12.771,3.026,2.041,.245,.095,27.114,cal)
 }
 
-// Cuerpos provisionales. Se conserva la L de la planta 751892509
-// y los seis metros de altura del mapa, sin contar casas ni pisos.
+// Las dos alas se ajustan a la L de la planta 751892509. El corte
+// entre la teja roja y la naranja se aproxima desde la terraza.
 function casas(d,b){
  const grisAzul=0x59686a
  function ala(u,v,w,f,y,c){
   b(u,y-3.518,v,w,6.824,f,c)
   b(u,y-.134,v,w+.134,.149,f+.144,cal)
-  b(u,y-.082,v,w-.229,.136,f-.273,gris)
+  b(u,y-.082,v,w-.229,.136,f-.273,0xc68a62)
   b(u,y-.08,v+f*.5,w,.16,.106,c)
  }
  ala(-3.738,.026,13.977,21.653,5.703,marfil)
  ala(6.962,-4.245,7.414,13.385,6.337,0xeee9e1)
+ d.tejado(-3.738,5.682,6.531,14.437,1.606,9.284,0xae5034)
+ d.tejado(-3.738,5.685,-4.227,14.456,1.749,13.746,0xde7441)
+ d.tejado(6.962,6.319,-4.245,7.912,1.446,13.888,0xda753b)
+ // El paño oscuro ocupa el faldón posterior, cuya pendiente es
+ // la altura a la cumbrera dividida por la mitad del fondo.
+ paneles(d,-2.047,6.497,-8.323,4.816,4.205,1.749/6.873,3,4)
+ b(-4.676,6.991,2.206,1.106,2.112,1.441,marfil)
+ b(-4.676,8.089,2.206,1.194,.184,1.561,sombra)
+ b(-4.676,8.249,2.206,.832,.177,.919,pizarra)
+ b(-3.763,5.613,11.073,14.389,.188,.253,0x994529)
+ b(-3.728,5.609,-11.017,14.421,.179,.197,0xbf5833)
+ if(d.detalle){
+  b(-3.726,7.448,-4.228,4.922,.119,.191,0xf09863)
+  b(-3.746,7.302,6.512,4.99,.11,.211,0xbb6941)
+  b(6.967,7.769,-4.213,.176,.094,4.819,0xe28d59)
+ }
  const vano=(u,v,y,h,w,a)=>{
   const pieza=(t,r,k,l,f,c)=>d.caja(u+t*Math.sin(a),r,v+t*Math.cos(a),k,l,f,a,c)
   pieza(.037,y,w+.146,h+.151,.12,sombra)
@@ -128,13 +145,13 @@ const [x,z]=mundo(-6,25.265),[tx,tz]=mundo(-24,25.265)
 export const villaLucia=[{
  id:'villa-santa-lucia',n:'Villas de Santa Lucía',dir:'Carrera 48 #100-34',
  fuente:'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
- alcance:'Lindero junto al Boreal y segundo árbol de la acera. Casas y portón estimados.',
- x,z,a:.745,elevacion:-.104,radio:97,alturaJuego:6,
- perspectivas:[{vista:'lindero',nombre:'Hacia la calle 100',origen:[tx,tz],
+ alcance:'Tejas de dos tonos y paneles desde la calle 100. Lindero y árbol junto al Boreal. Puertas y portón estimados.',
+ x,z,a:.745,elevacion:-.104,radio:97,alturaJuego:8.338,
+ perspectivas:[terraza48(X,Z,6.285,'Tejas y paños oscuros'),{vista:'lindero',nombre:'Hacia la calle 100',origen:[tx,tz],
   ojo:[tx,1.716,tz],rumbo:1.524,inclinacion:-.101,campo:36,encuadre:.636}],
  solidos:[rect(-14.72,15.455,12.885,15.821),rect(-14.56,1.666,-14.327,15.538),
   rect(12.642,-11.475,12.886,15.687),rect(-7.992,16.576,-7.617,16.894),
   rect(-10.734,-10.912,3.263,10.874),rect(3.263,-10.945,10.671,2.454)],
- altosSolidos:[2.347,3.31,2.246,3.57,6,6],alto:6,
+ altosSolidos:[2.347,3.31,2.246,3.57,7.434,7.765],alto:8.338,
  ocultar:[[X,Z]],dibujar:lucia
 }]

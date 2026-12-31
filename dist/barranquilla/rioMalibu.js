@@ -153,7 +153,8 @@ export function terrazaTrivento(d){
  b(-4.511,5.928,10.836,23.178,.115,.367,piedra)
  b(7.019,5.188,17.128,.343,1.647,13.243,leche)
  b(7.106,5.976,17.171,.433,.114,13.188,piedra)
- const piso=(a,u,c,f,y=4.687)=>bloque(a,u,c,f,y,piedra,4.446)
+ const enlosar=(x,u,z,v,h,m,base)=>d.caja((x+u)/2,(h+base)/2,(z+v)/2,u-x,h-base,v-z,0,m,'lajas')
+ const piso=(a,u,c,f,y=4.687)=>enlosar(a,u,c,f,y,piedra,4.446)
  piso(-15.986,7.074,10.975,11.832)
  piso(-15.985,-6.429,11.823,15.626)
  piso(-12.312,-6.429,15.623,18.914)
@@ -203,12 +204,12 @@ export function terrazaTrivento(d){
   const h=4.688+.164*(i+1)
   bloque(1.448,2.543,23.775+i*.302,24.087+i*.302,h,grano,4.672)
   const iz=-3.386+.198*i
-  bloque(iz,1.512,26.381+i*.389,26.779+i*.389,h,piedra,4.67)
+  enlosar(iz,1.512,26.381+i*.389,26.779+i*.389,h,piedra,4.67)
   b((iz+1.51)/2,h+.008,26.376+i*.389,1.53-iz,.042,.054,leche)
  }
  bloque(2.55,7.384,23.811,30.402,6.009,piedra,4.667)
  bloque(1.514,2.556,26.201,30.402,6.009,piedra,4.667)
- bloque(-1.932,1.555,29.482,30.415,6.015,grano,4.677)
+ enlosar(-1.932,1.555,29.482,30.415,6.015,grano,4.677)
  for(const x of [-1.684,1.173]){
   v(x,6.004,30.341,x,6.903,30.341,.041,metal)
   v(x,6.903,30.341,x,5.636,26.674,.041,metal)

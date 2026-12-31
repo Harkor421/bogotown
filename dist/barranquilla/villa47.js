@@ -2,6 +2,7 @@
 // adaptadas del levantamiento carrera48. Nombres e identificadores OSM.
 // Ver source/barranquilla/norte/villa47.md y, para el balcón de Maxxis,
 // source/barranquilla/norte/villaVecinos.md.
+import {terraza48} from './villaCubiertas48.js'
 import {cota} from './terreno.js'
 const {sin,cos,atan2,min,max}=Math
 const H=28.08,arena=0xdbcab3,miel=0xc48055,rojo=0xad593f,marfil=0xf2ebdc,
@@ -352,14 +353,68 @@ function costadoLanzerotti(d,b){
  b(-8.269,2.294,8.084,.091,1.647,1.323,vidrio)
  b(-8.289,3.247,3.208,.087,.311,.713,oscuro)
 }
+// Techo de ladrillo y costados que se recortan detrás del Boreal
+// desde Sunset 100. La fila de servicio inferior sigue estimada.
+function lateralLan(d,b){
+ const teja=0xb66749,profundo=0x4c4040,claro=0xbe7955
+ b(8.226,14.278,-.594,.154,29.002,23.264,teja)
+ b(.036,14.092,-12.164,16.517,28.944,.218,0xb87052)
+ b(.029,28.194,-12.317,16.546,.21,.286,0x95543f)
+ b(8.297,28.273,-.527,.236,.289,23.542,0xa5614b)
+ b(8.339,25.721,-11.397,.127,5.573,.716,0xad6049)
+ for(let j=0;j<8;j++){
+  const y=4.089+3*j
+  const alto=j>=6
+  d.planta('lanzerotti-hacia-boreal-'+(alto?j:j%2),8.287,y,0,Math.PI*.5,1,c=>{
+   const paños=alto?[[j===7?-5.229:-4.212,2.683],[.911,3.404],[4.638,3.612],[8.718,1.423]]:
+    [[-7.731,3.482],[-3.978,2.212],[.081,3.627],[4.074,4.144],[8.562,1.506]]
+   for(const [x,w] of paños){
+    const t=j%2?profundo:0x554949
+    c(x,1.582,.082,w+.219,1.437,.148,0x945540)
+    c(x,1.582,.165,w,1.294,.086,t)
+    if(!d.detalle)continue
+    if(w>2.5)c(x,1.556,.214,.062,1.302,.088,0x795849)
+    c(x,.929,.25,w+.14,.087,.224,0x974f34)
+   }
+   if(!alto){
+    c(.694,.242,.337,10.228,.221,.767,claro)
+    c(.618,.615,.601,10.164,.684,.233,teja)
+    c(-1.904,1.548,.277,.296,2.93,.467,teja)
+    c(.676,1.201,.617,10.137,.067,.088,0x68635f)
+   }
+   if(d.detalle)for(let k=1;k<18;k++){
+    c(10.741,.166*k,.114,1.326,.011,.026,0x914631)
+    c(-9.786,.166*k,.115,1.389,.011,.026,0x914631)
+   }
+  })
+  d.planta('lanzerotti-trasera-'+(alto?'sobre':'bajo'),0,y,-12.26,Math.PI,1,c=>{
+   for(const [x,w,h] of [[-5.712,1.274,.887],[-3.231,1.155,1.019],[-.422,1.127,1.145],[2.054,1.336,.977],[5.166,1.449,1.307]]){
+    c(x,1.612,.117,w,h,.139,alto?0x655149:0x64544b)
+    if(d.detalle){
+     c(x,1.608,.207,.055,h,.043,0x87604f)
+     c(x,1.586-.5*h,.181,w+.092,.083,.127,claro)
+    }
+   }
+  })
+ }
+ b(8.306,28.38,-.711,.19,.481,23.164,teja)
+ b(.231,27.847,-11.977,16.357,1.36,.716,teja)
+ b(1.323,29.074,3.493,6.643,2.262,6.208,teja)
+ b(1.416,30.172,3.476,6.859,.188,6.352,claro)
+ b(1.718,31.423,4.232,2.236,2.522,2.092,0xa15b41)
+ b(1.718,32.731,4.232,2.436,.118,2.211,claro)
+ b(2.529,29.582,-3.289,3.96,.235,6.937,0xc9c5b7)
+ for(const u of [.729,4.329])for(const v of [-6.331,-.194])b(u,28.88,v,.256,1.418,.243,claro)
+}
+
 function lanzerotti(d){
  const {b,vano,placa,piso,jardin,escalera}=herramientas(d,lan)
  const beige=0xb49b7c,arcilla=0xbc7344,piedraClara=0xe9ddc3
  b(0,H/2-1,-.64,16.42,H+2,23.03,arena)
  b(0,H/2-1,11.42,3.88,H+2,1.54,beige)
- b(0,H+.112,-.06,16.62,.24,24.38,marfil)
- b(-2.47,H+1.13,-3.29,6.11,2.1,6.43,beige)
- b(-2.47,H+2.27,-3.29,6.51,.19,6.89,arena)
+ b(0,H+.112,-.06,16.62,.24,24.38,0x9c765f)
+ b(-2.47,H+1.13,-3.29,6.11,2.1,6.43,0xb77052)
+ b(-2.47,H+2.27,-3.29,6.51,.19,6.89,0xbd7951)
  for(const s of [-1,1]){
   b(s*6.91,15.94,11.41,2.62,24.26,1.56,s>0?arcilla:arena)
   b(s*3.78,H+.43,12.09,3.79,.89,.21,marfil)
@@ -381,17 +436,14 @@ function lanzerotti(d){
    b(u,y+.034,11.58,w,.219,1.62,marfil)
    b(u,y+.619,12.257,w,.923,.092,0x547480)
    b(u,y+1.105,12.265,w+.05,.058,.097,marco)
-   b(s*4.16,y+1.59,-12.196,3.21,1.74,.08,oscuro)
-   for(let k=0;k<4;k++){
-    if(s>0)b(s*8.241,y+1.58,8.09-k*5.89,.09,1.53,2.17,vidrio)
-    if(!d.detalle)continue
-    if(s>0)b(s*8.307,y+1.58,8.09-k*5.89,.055,1.56,.047,marco)
+   if(d.detalle)for(let k=0;k<4;k++){
     b(u+w*(k/3-.5)*.934,y+.619,12.32,.053,.946,.069,marco)
    }
   }
  }
  for(let i=0;i<8;i++)vano(0,5.69+3*i,12.222,2.85,1.82,3,i%2?vidrio:oscuro)
  costadoLanzerotti(d,b)
+ lateralLan(d,b)
  const y=piso(0,12)+.49
  vano(0,y+1.29,12.218,2.96,2.52,3,oscuro)
  b(0,y+2.964,12.84,6.57,.664,2.01,marfil)
@@ -482,8 +534,8 @@ export const villa47=[
    ojo:[-3843.95,2.308,-1096.493],rumbo:-2.896,inclinacion:-.402,campo:38,encuadre:.537}]},
  {...vista('lanzerotti','Lanzerotti','100-78',
   'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
-  'Escaleras y esquina junto a Boreal, costado de ladrillo hacia Lanzerotti 2 · pisos altos estimados',[lan],1.88,24.54,-.29,lanzerotti),
-  perspectivas:[{vista:'costado',nombre:'Costado desde Lanzerotti 2',origen:[-3756.64046,-1031.85038],
+  'Escalera y costados hacia Boreal y Lanzerotti 2. Terraza y ladrillo desde Sunset, filas bajas estimadas.',[lan],1.88,24.54,-.29,lanzerotti),
+  radio:127,perspectivas:[terraza48(lan.x,lan.z,25.386,'Remate desde Sunset'),{vista:'costado',nombre:'Costado desde Lanzerotti 2',origen:[-3756.64046,-1031.85038],
    ojo:[-3749.877,5.926,-1038.775],rumbo:2.481,inclinacion:.182,campo:84.33,encuadre:.788}]},
  {...vista('maxxis','Edificio Maxxis','99-121',
   'https://cdn2.infocasas.com.uy/repo/img/6a7f6dfb670b0_infocdn__d67e37fc-a319-48dc-aa97-ce9e97e06bbe.jpeg',

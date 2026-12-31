@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-48-panos':1,'villa-100-cubierta':1,'villa-sector-crisol':6,
  'riomar-malibu-plaza':1,'riomar-malibu-ala':1,'villa-fila-98-47':3,'villa-frentes-47-98':3,'villa-retiro-98-47':1,'villa-dintel-96a':1,'villa-entrante-47':1,'villa-patio-47-96a':5,
  'villa-49c-100-castillete':1,'villa-101-panos':1,'villa-101-remate':1,
  'villa-46-bloque-largo':1,'villa-46-retiro':1,'villa-47-tres-plantas':1,'villa-47-pareja':1,'villa-46-pareja':1,'villa-47-medianera':1,'villa-46-medianera':1,'villa-foscari':1,'villa-98-sur-1':1,'villa-98-sur-2':1,'villa-98-sur-3':1,'villa-jardin-47-98':1,'villa-costado-98-47':1,'villa-fila-48-oeste':4,'villa-fila-48-este':4,
@@ -957,11 +958,16 @@ for(const [id,destino] of red.norte){
   const lado=otra.terminar()
   lado.updateMatrixWorld()
   const r=[]
+  assert.deepEqual(q.perspectivas.map(t=>t.vista),['terraza-48','costado','verja'])
   for(const t of q.perspectivas){
    const [x,y,z]=t.ojo
    const ojo=new T.Vector3(x,y+cota(...t.origen),z)
    const dir=new T.Vector3(Math.sin(t.rumbo),-Math.tan(t.inclinacion),-Math.cos(t.rumbo)).normalize()
-   const hit=new T.Raycaster(ojo,dir,.05,60).intersectObjects([...g.children,...lado.children],false)[0]
+   const hit=new T.Raycaster(ojo,dir,.05,110).intersectObjects([...g.children,...lado.children],false)[0]
+   if(t.vista==='terraza-48'){
+    assert.ok(hit&&Math.abs(hit.distance-81.825)<.1,t.vista)
+    continue
+   }
    assert.ok(hit&&hit.distance>14&&hit.distance<19,t.vista)
    r.push(hit.distance.toFixed(2))
   }

@@ -122,6 +122,65 @@ function trivento(d){
 
 // El lado de la piscina se ve en la galería 7653 de Posada Gónima.
 // Esta primera crujía del frente norte tiene balcones blancos y vidrio azulado.
+// Curvatura, calado y abertura inferior del espaldar según la foto 4.
+// El asiento y las patas se mantienen en los lotes del resto de la torre.
+function sillasTrivento(d,y){
+ const grafito=0x514841
+ for(const [x,z,a] of [[-9.413,11.039,-2.415],[-10.329,11.137,2.088]]){
+  const punto=(u,h,v)=>[x+cos(a)*u+sin(a)*v,y+h,z-sin(a)*u+cos(a)*v]
+  const tubo=(p,q,r)=>d.viga(...punto(...p),...punto(...q),r,grafito)
+  d.cojin(x,y+.397,z,.241,.026,.221,grafito,a)
+  for(const i of [-1,1]){
+   for(const j of [-1,1]){
+    tubo([.23*i,.004,.209*j],[.183*i,.392,.159*j],.022)
+    tubo([.217*i,.014,.203*j],[.174*i,.332,.16*j],.015)
+   }
+   const brazo=[[.188,.384,-.168],[.222,.576,-.132],[.227,.584,.052],
+    [.225,.564,.106],[.216,.535,.144],[.187,.381,.164]]
+   for(let k=1;k<brazo.length;k++){
+    const m=([u,h,v])=>[u*i,h,v]
+    tubo(m(brazo[k-1]),m(brazo[k]),.017)
+   }
+  }
+  d.superficie(x,y,z,'Trivento · respaldo calado',T=>{
+   const p=new T.Shape()
+   p.moveTo(-.172,.393)
+   p.lineTo(-.216,.579)
+   p.quadraticCurveTo(-.214,.83,-.13,.84)
+   p.quadraticCurveTo(0,.858,.13,.84)
+   p.quadraticCurveTo(.214,.83,.216,.579)
+   p.lineTo(.172,.393)
+   p.lineTo(.137,.393)
+   p.bezierCurveTo(.108,.596,-.108,.596,-.137,.393)
+   p.closePath()
+   for(let j=0;j<8;j++)for(let i=-5;i<=5;i++){
+    const u=(i+.5*(j%2))*.033,h=.566+.032*j
+    if(Math.abs(u)>.178-.013*Math.max(0,j-4))continue
+    const o=new T.Path()
+    o.absarc(u,h,.0082,0,2*PI,false)
+    p.holes.push(o)
+   }
+   const geometria=new T.ExtrudeGeometry(p,{depth:.017,bevelEnabled:false,curveSegments:4})
+   const pts=geometria.attributes.position
+   for(let j=0;j<pts.count;j++){
+    const u=pts.getX(j),h=pts.getY(j)
+    pts.setZ(j,pts.getZ(j)-.218-.136*(h-.4)+.32*u*u)
+   }
+   geometria.rotateY(a)
+   geometria.computeVertexNormals()
+   return {geometria}
+  },grafito)
+ }
+ const x=-9.848,z=11.093,t=0x313638
+ for(const h of [.16,.493])d.tronco(x,y+h,z,.183,.182,.027,t)
+ for(let j=0;j<3;j++){
+  const a=2*PI*j/3
+  d.tronco(x+.161*sin(a),y+.253,z+.161*cos(a),.014,.014,.501,t)
+ }
+ d.tronco(x,y+.548,z,.056,.048,.084,0xe1e2d5)
+ for(let i=0;i<8;i++)d.mata(x,y+.583,z,.065+.028*sin(i*2.71),i*.79,0x739565)
+}
+
 function balconesTrivento(d){
  const {c,vano}=piezas(d)
  d.orientar(-1969.8,-1767,PI-.027)
@@ -154,18 +213,7 @@ function balconesTrivento(d){
  c(-10.646,38.827,10.523,4.638,.29,2.094,nieve)
  if(!d.detalle)return
  const y=8.512
- // Mesa redonda, macetas y dos sillas de la toma desde el comedor.
- for(const [x,s] of [[-10.358,-1],[-9.245,1]]){
-  c(x,y+.427,11.094,.484,.076,.457,0x60554b)
-  for(const i of [-1,1]){
-   for(const k of [-1,1])d.viga(x+i*.223,y,11.094+k*.217,x+i*.174,y+.423,11.094+k*.148,.029,gris)
-   d.viga(x+s*.183,y+.446,11.094+i*.171,x+s*.286,y+.853,11.112+i*.216,.028,gris)
-  }
-  c(x+s*.254,y+.732,11.093,.086,.261,.434,0x574c41)
- }
- d.tronco(-9.811,y+.592,11.112,.232,.228,.052,acero)
- d.tronco(-9.811,y+.296,11.112,.052,.051,.594,acero)
- d.tronco(-9.811,y+.671,11.112,.066,.062,.114,cal)
+ sillasTrivento(d,y)
  for(const [x,h] of [[-11.251,.827],[-8.755,.429]]){
   d.tronco(x,y+.177,10.597,.204,.17,.355,gris)
   for(let j=0;j<10;j++)d.mata(x+.095*sin(j*7.9),y+.338,10.597+.096*cos(j*7.9),h+.14*cos(j*2.01),j*1.57,j%3?0x497733:0x77a03b)

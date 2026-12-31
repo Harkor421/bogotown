@@ -218,3 +218,30 @@ import {tallerUrbano} from '../../../dist/barranquilla/tallerUrbano.js'
   console.log('Laura Patricia · paños de grano expuesto',a.array.filter(n=>n).length)
  }
 }
+
+// La piedra de la terraza y los asientos calados son detalles de cercanía.
+// Los dieciocho paños comparten las matrices de los demás cerramientos.
+for(const detalle of [true,false]){
+ const d=tallerUrbano(-8,-7,detalle)
+ red.norte.get('riomar-trivento').dibujar(d)
+ const g=d.terminar(),m=g.getObjectByName('Cerramientos y mobiliario')
+ const a=m.geometry.attributes.gravillaQV
+ const sillas=g.children.filter(q=>q.name==='Trivento · respaldo calado')
+ if(!detalle){assert.ok(!a);assert.equal(sillas.length,0);continue}
+ assert.equal(a.array.filter(b=>b===98).length,18)
+ assert.equal(a.array.filter(b=>b===255).length,0)
+ const shader={...T.ShaderLib.lambert,uniforms:{}}
+ m.material.onBeforeCompile(shader)
+ assert.ok(shader.vertexShader.includes('if(gravillaQV>.24)frenteClase=5.;'))
+ assert.ok(shader.fragmentShader.includes('vec2 metroQV=frentePos.xz;'))
+ assert.equal(sillas.length,2)
+ for(const p of sillas){
+  const geo=p.geometry
+  geo.computeBoundingBox()
+  const t=geo.boundingBox.getSize(new T.Vector3())
+  assert.ok(t.y>.44&&t.y<.47&&t.x<.58&&t.z<.58)
+  assert.ok(geo.attributes.position.array.every(Number.isFinite))
+  assert.ok(geo.attributes.normal.array.every(Number.isFinite))
+ }
+ console.log('Trivento · balcones y piedra partida',sillas.length,'respaldos')
+}

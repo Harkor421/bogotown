@@ -29,7 +29,7 @@ La [toma más frontal](https://cdn2.infocasas.com.uy/repo/img/68dc5457882ed_info
 
 ### Alcance y cámaras
 
-En [la ficha del 100-56](https://valortotal.com.co/edificio/barranquilla/carrera-48-100-56) constan seis pisos totales y trece apartamentos numerados del 1 al 5. La rampa y los trece parqueaderos sugieren un nivel inferior de estacionamiento. Se distinguen cinco plantas sobre rasante en las fotos, con cuatro filas de balcones sobre el acceso. El modelo representa esas cinco, con unos 15,62 m hasta el pasamanos de la azotea. La rampa conserva la pendiente del terreno y termina en el portón cerrado. Quedan por confirmar la cota del garaje, la planta posterior, el costado opuesto y el interior.
+En [la ficha del 100-56](https://valortotal.com.co/edificio/barranquilla/carrera-48-100-56) constan seis pisos totales y trece apartamentos numerados del 1 al 5. La rampa y los trece parqueaderos sugieren un nivel inferior de estacionamiento. Se distinguen cinco plantas sobre rasante en las fotos, con cuatro filas de balcones sobre el acceso. El modelo representa esas cinco, con unos 15,62 m hasta el pasamanos de la azotea. La rampa conserva la pendiente del terreno y termina en el portón cerrado. Quedan por confirmar la cota del garaje, la distribución de la planta posterior y el interior.
 
 - [Ventanales del costado y rampa](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-boreal&vista=costado). Incluye la escalera de [Lanzerotti](villa47.md) al borde izquierdo.
 - [Verja y balcones](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-boreal&vista=verja). Repite el segundo punto de vista con el mismo acabado del modelo.
@@ -37,6 +37,10 @@ En [la ficha del 100-56](https://valortotal.com.co/edificio/barranquilla/carrera
 Se compararon ambas tomas con proyecciones de la geometría sobre el relieve del juego. El escalonamiento del antejardín y la pendiente relativa con Lanzerotti son aproximados. La alineación de los tramos rectos y de las franjas de ventanas limita la incertidumbre. La posición exacta de la cámara de los anuncios es desconocida.
 
 Se descartaron anuncios de un [Boreal de oficinas en Boston](https://www.fincaraiz.com.co/oficina-en-arriendo-en-boston-barranquilla/193535140) sobre la carrera 43.
+
+### Terraza del Boreal
+
+La [tercera foto de referencia](villaCubiertas48.md) distingue la azotea del Boreal por encima de Villas de Santa Lucía y debajo de los pisos altos de Lanzerotti. [Desde Sunset 100](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-boreal&vista=terraza-48) se ven paños blancos, varias hileras de ventanas oscuras con anchos desiguales y los huecos estrechos de la cara posterior. La plataforma superior descansa sobre cuatro postes y hay otro cuerpo bajo detrás. Se estiman 5,35 m hasta el remate sobre la losa, sin atribuirle un piso habitable. La parte baja queda oculta y las filas de vanos se prolongan por aproximación. Tras este ajuste se contaron 396 y 590 instancias. La rampa y el frente a la carrera 48 se mantienen.
 
 ## Dos cruces de direcciones que se conservan aparte
 

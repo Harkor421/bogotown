@@ -185,7 +185,7 @@ export function acabadoTransparente(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-10'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-11'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -242,6 +242,7 @@ export function acabadoLocal(material,soloVidrio=false){
     frenteClase=pano?1.:(madera?3.:(ladrillo?2.:0.));
     #ifdef GRAVILLA_QV
      if(gravillaQV>.5)frenteClase=4.;
+     else if(gravillaQV>.24)frenteClase=5.;
     #endif
    #endif
    frentePos=(modelMatrix*pf).xyz;
@@ -291,6 +292,44 @@ export function acabadoLocal(material,soloVidrio=false){
    // la huella de píxel antes de bifurcar, incluso en cantos oblicuos.
    vec2 pasoLosaQV=fwidth(frenteLocal.xz);
    float pxLosaQV=max(pasoLosaQV.x,pasoLosaQV.y);
+   #ifdef GRAVILLA_QV
+   if(frenteClase>4.5&&pared.y>.985&&pxLosaQV<.104){
+    // Piedra partida del solario. El origen común conserva las juntas
+    // entre sólidos adyacentes, incluso sobre las piezas de los peldaños.
+    vec2 metroQV=frentePos.xz;
+    vec2 pQV=metroQV*6.22;
+    vec2 baseQV=floor(pQV);
+    vec2 relQV=fract(pQV);
+    float primeroQV=8.,segundoQV=8.,tonoQV=.5,tono2QV=.5;
+    vec2 biselQV=vec2(0.);
+    for(int j=-1;j<=1;j++){
+     for(int i=-1;i<=1;i++){
+      vec2 celQV=vec2(float(i),float(j));
+      vec2 kQV=baseQV+celQV;
+      vec2 puntoQV=vec2(semillaFrente(kQV),semillaFrente(kQV+vec2(43.,17.)));
+      vec2 haciaQV=celQV+.5+.712*(puntoQV-.5)-relQV;
+      float r2QV=dot(haciaQV,haciaQV);
+      if(r2QV<primeroQV){
+       segundoQV=primeroQV;
+       primeroQV=r2QV;
+       biselQV=haciaQV;
+       tonoQV=semillaFrente(kQV+vec2(75.,42.));
+       tono2QV=semillaFrente(kQV.yx+vec2(171.,38.));
+      }else segundoQV=min(segundoQV,r2QV);
+     }
+    }
+    float pixelQV=max(.001,pxLosaQV);
+    float bordeQV=.081*(segundoQV-primeroQV);
+    float juntaQV=(1.-smoothstep(.001,.005+.62*pixelQV,bordeQV))*min(1.,.013/pixelQV);
+    float brilloQV=dot(biselQV,qvSol.xz)*.23*solNorte*(1.-smoothstep(.004,.022,bordeQV));
+    float brilloPoroQV=semillaFrente(floor(metroQV*143.))-.5;
+    vec3 piedraQV=mix(vec3(.61,.566,.559),vec3(1.142,1.124,1.098),tonoQV);
+    piedraQV.gb*=1.+vec2(.128,.204)*(tono2QV-.5);
+    piedraQV*=1.+brilloQV+brilloPoroQV*.25*(1.-smoothstep(.003,.019,pixelQV));
+    vec3 colorQV=mix(piedraQV,vec3(1.119,1.191,1.25),juntaQV);
+    outgoingLight*=mix(vec3(.888,.863,.856),colorQV,1.-smoothstep(.036,.104,pixelQV));
+   }else
+   #endif
    if(pared.y>.985&&min(tamCara.x,tamCara.z)>1.03&&tamCara.y>.048&&pxLosaQV<.61){
     vec3 tintaLosaQV=diffuseColor.rgb;
     bool neutraQV=tintaLosaQV.r>tintaLosaQV.g*.88&&tintaLosaQV.b<tintaLosaQV.r*1.23;
@@ -400,7 +439,7 @@ export function acabadoLocal(material,soloVidrio=false){
      ahumado*=1.-(.29*baseV+.41*bordeV*nitido)*queda;
      ahumado+=vec3(.037,.069,.064)*brilloV*nitido*queda*solV;
      outgoingLight=mix(vidrio,ahumado,baranda);
-    }else if(frenteClase>3.5){
+    }else if(frenteClase>3.5&&frenteClase<4.5){
      // Mármol triturado en cemento. Trabajar en el eje local reduce la
      // pérdida de precisión al dibujar fragmentos de menos de un cm.
      vec2 gravaQV=locF*116.;
@@ -425,6 +464,8 @@ export function acabadoLocal(material,soloVidrio=false){
       patronQV*=mix(vec3(1.),piedraQV,chipQV*cercaQV);
      }
      outgoingLight*=patronQV;
+    }else if(frenteClase>4.5){
+     outgoingLight*=.959;
     }else if(frenteClase>2.5){
      float veteado=locF.x+.007*sin(locF.y*5.63)+.004*sin(locF.y*1.12+locF.x*9.07);
      float juntaM=abs(fract((locF.y+.5*tamF.y)*5.57)-.5);

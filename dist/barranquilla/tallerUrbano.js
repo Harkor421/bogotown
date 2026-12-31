@@ -293,7 +293,7 @@ const bajoAlero=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
 bajoAlero.defines={ALEROS_QV:1}
 const gravilla=acabadoLocal(new T.MeshLambertMaterial({flatShading:true}))
 gravilla.defines={ALEROS_QV:1,GRAVILLA_QV:1}
-gravilla.customProgramCacheKey=()=>'granito-lavado-1'
+gravilla.customProgramCacheKey=()=>'granito-lavado-2'
 const plantaCerca=acabadoLocal(new T.MeshLambertMaterial({vertexColors:true,flatShading:true}))
 plantaCerca.defines={PLANTA_QV:1}
 plantaCerca.customProgramCacheKey=()=>'planta-qv-2'
@@ -468,11 +468,12 @@ export function tallerUrbano(i,j,detalle){
  }
  // Las caras con granito lavado siguen en la tanda de cajas. El
  // atributo se reserva únicamente para celdas cercanas que lo usan.
- const lavados=[]
+ const lavados=[],lajas=[]
  function caja(x,y,z,w,h,f,a,c,acabado){
   const n=listas[0].length
   anotar(0,x,y,z,w,h,f,a,c)
   if(detalle&&acabado==='lavado'&&listas[0].length>n)lavados.push(n/2)
+  if(detalle&&acabado==='lajas'&&listas[0].length>n)lajas.push(n/2)
  }
  function tejado(x,y,z,w,h,l,c,doble=false){
   if(doble){anotar(22,x,y,z,w,h,l,0,c);return}
@@ -678,10 +679,11 @@ export function tallerUrbano(i,j,detalle){
    const a=listas[k];if(!a.length)continue
    const vuelos=k===0&&detalle&&medirAleros(a,listas[19])
    const geo=vuelos?formas[k].clone():formas[k]
-   const granular=vuelos&&lavados.length>0
+   const granular=vuelos&&(lavados.length>0||lajas.length>0)
    if(granular){
     const zona=new Uint8Array(a.length/2)
     for(const n of lavados)zona[n]=255
+    for(const n of lajas)zona[n]=98
     geo.setAttribute('gravillaQV',new T.InstancedBufferAttribute(zona,1,true))
    }
    if(vuelos){

@@ -1,6 +1,6 @@
 # Villas de Santa Lucía · carrera 48 #100-34
 
-La [vista del lindero](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-santa-lucia&vista=lindero) sigue la acera de Villa Santos hacia la calle 100, desde el [edificio Boreal](villa48Altos.md). El alcance de la evidencia fotográfica es **detalle**. Se ve la transición entre el zócalo terracota del 100-56 y el siguiente cerramiento de base clara, con un segundo árbol de copa baja. Faltan fotos directas de las casas.
+La [vista del lindero](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-santa-lucia&vista=lindero) sigue la acera de Villa Santos hacia la calle 100, desde el [edificio Boreal](villa48Altos.md). El alcance de la evidencia fotográfica es **detalle**. Se ve la transición entre el zócalo terracota del 100-56 y el siguiente cerramiento de base clara, con un segundo árbol de copa baja. La [toma de la terraza de Sunset 100](villaCubiertas48.md) añade una referencia aérea de las cubiertas. Quedan por verificar las entradas de las casas.
 
 ## Ubicación del conjunto
 
@@ -17,11 +17,15 @@ El eje local paralelo a la carrera 48 tiene giro de −0,442 radianes. Se situó
 
 ## Interpretación y límites
 
-Las ramas de la horquilla, la copa extendida y el encuentro con la base clara se modelaron en relieve. La longitud de la tapia, sus escalones siguiendo la pendiente, el patrón de la reja y la ubicación de la entrada son aproximados. Detrás se conserva el retranqueo de 8,4 m de la planta, con dos cuerpos provisionales a distintas cotas. Las caras, ventanas, jardín y cubierta quedan estimados. La altura de juego se mantiene en 6 m, sin registro de plantas ni subdivisión verificada en unidades. Se desconoce el número de viviendas y su disposición. La mención de una casa 4 no permite asignar números al modelo.
+Las ramas de la horquilla, la copa extendida y el encuentro con la base clara se modelaron en relieve. La longitud de la tapia, sus escalones siguiendo la pendiente, el patrón de la reja y la ubicación de la entrada son aproximados. Detrás se conserva el retranqueo de 8,4 m de la planta, con dos cuerpos provisionales a distintas cotas. Las caras, ventanas y jardín quedan estimados. La altura alcanza unos 8,34 m en el pequeño remate. No se ha verificado el número de plantas ni la subdivisión en unidades. Se desconoce el número de viviendas y su disposición. La mención de una casa 4 no permite asignar números al modelo.
+
+## Costado junto a la calle 100
+
+En la [vista de la cubierta](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-santa-lucia&vista=terraza-48) se distinguen la teja roja hacia el árbol de la 48 y el techo naranja que vuelve hacia la calle 100. Sobre el faldón posterior aparece un rectángulo de paños oscuros, con divisiones compatibles con paneles solares. No se conocen el número de módulos, la pendiente ni la función del pequeño remate entre cubiertas. Se conservan la planta en L y los límites del antejardín. La fotografía es la [octava de la galería de Imnobi](https://wsrv.nl/?output=webp&q=80&url=cdn2.infocasas.com.uy%2Frepo%2Fimg%2F6a972e2f28b24_infocdn__gr-venta-de-apartamento-pent-hous-1785377005-4262-5572jpeg.jpeg&w=3840&we=).
 
 ## Prueba aislada
 
-- En Three.js y el taller de geometría, con relieve real del juego y lienzo simulado, se contaron 246 instancias en detalle intermedio y 381 en próximo. El punto de sustitución afecta sólo a `osm_-15004_751892509`.
+- En Three.js y el taller de geometría, con relieve real del juego y lienzo simulado, se contaron 254 instancias en detalle intermedio y 392 en próximo. El punto de sustitución afecta sólo a `osm_-15004_751892509`.
 - La cámara de calle está a 1,35 m del borde de calzada. La de `lindero` queda a 1,49 m. Su rayo central llega a la copa del segundo árbol a 19,24 m. Los dos rayos de las vistas del Boreal siguen alcanzando su propio modelo.
 - Los seis sólidos dejan al menos 1 m hasta el borde de la vía. Se verificaron 8007 vértices hasta 2,01 m sobre el terreno, con un margen mínimo de 0,53 m a la calzada y sin invadir otras plantas. La prueba no incluye tráfico, personas ni el follaje generado por el juego para el primer árbol.
 

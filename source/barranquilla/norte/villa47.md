@@ -35,7 +35,11 @@ La [galería del apartamento en Lanzerotti 2](https://imnobi.com/propiedades/ven
 
 En la [cámara de costado](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-lanzerotti&vista=costado) de 768 × 576, la ranura de baño más baja cae aproximadamente en (225, 311) y la primera baranda de lamas en (438, 225). En la foto se leen alrededor de (206, 283) y (401, 207). Las distancias, el paso entre niveles, la profundidad de los vanos, la galería del fondo y su prolongación hacia la cubierta se estiman. La posición y la escala de los dos edificios proceden de sus respectivas plantas. No se trasladó la torre para ajustar la foto.
 
-En la comprobación aislada se registraron 219 y 533 instancias. El eje de la cámara llega al costado a 8,19 m. Los vértices revisados dejan más de 6 m hasta el borde de la calzada y no intersecan otra planta del inventario. El texto de la entrada sigue visible desde la calle.
+Antes del contraste desde Sunset se registraron 219 y 533 instancias. El eje de la cámara llega al costado a 8,19 m. Los vértices revisados dejan más de 6 m hasta el borde de la calzada y no intersecan otra planta del inventario. El texto de la entrada sigue visible desde la calle.
+
+#### Lanzerotti desde Sunset 100
+
+En la [nueva vista de la terraza](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-lanzerotti&vista=terraza-48) se puede cotejar el paño de ladrillo que sobresale detrás de la azotea del Boreal. La [imagen y el encaje con las plantas contiguas](villaCubiertas48.md) muestran dos filas superiores de huecos distintos, bandas de ventanas oscuras, pequeñas aberturas posteriores y varios cuerpos sobre cubierta. Se conservan los nueve niveles y 28,08 m del cuerpo principal. El remate superior, de unos 4,7 m adicionales, y la profundidad de los balcones son estimaciones. La repetición hacia la base bajo el borde del Boreal sigue sin referencia. Las otras dos vistas y la escalera se conservan. La revisión deja 203 y 485 instancias.
 
 ### Maxxis
 
