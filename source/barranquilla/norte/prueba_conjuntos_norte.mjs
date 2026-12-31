@@ -46,6 +46,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'villa-v98-anexo':1,'villa-v98-curva-oeste':1,'villa-v98-curva-doble':1,'villa-v98-curva-retiro':1,'villa-v98-curva-patio':1,'villa-v98-curva-este':1,'villa-v98-locales':1,'villa-v98-98a-49d':1,'villa-v98-98a-ala':1,'villa-v98-98-50':1,'villa-v98-98a-entrante':1,'villa-v98-98-medianera':1,'villa-v98-98-saliente':1,'villa-v98-98-77':1,'villa-v98-mussa':1,'villa-v98-98-115':1,'villa-v98-98a-49e':1,'villa-v98-98a-doble':1,'villa-v98-98-opuesta':1,'villa-v98-50-117':1,'villa-banda-110':1,'villa-corta-49e':1,'villa-inicio-109':2,'villa-junto-lemans':1,'villa-tres-109':3,'villa-despues-lemans':1,'villa-antes-duplex':1,'villa-tres-108':3,'villa-recodo-107':3,
  'villa-patio-109':1,'riomar-rochelle':1,'riomar-rosa-59b':1,'riomar-bandas-59b':1,'riomar-frente-59b-69':1,
  'riomar-curva-59':1,'riomar-escuadra-91':1,'riomar-fondo-58':1,'riomar-anexo-58':1,'villa-rossini':1,'villa-bahia-conchy':1,'villa-49e-profunda':1,'villa-101c-38':1,'villa-101c-49e-patio':1,'villa-101c-85':1,'villa-101c-45':1,'villa-101c-esquina-49e':1,'villa-49e-medianera':1,'villa-50-101c-24':1,'villa-101c-50-7':1,'villa-50-101-75':1,'villa-50-101-59':1,'villa-49e-central':1,'villa-101-49e-21':1,'villa-49e-101-8':1,'villa-50-l-101':1,'villa-terraza-108':1,'villa-teja-109':2,'villa-retorno-109':1,
  'villa-50-franja-59':1,'riomar-ventanales-91':1,'riomar-esquina-59-91':1,
