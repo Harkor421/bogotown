@@ -11,7 +11,7 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Palmas Del Rio | 36 | 36 | 0 | 0 |
 | Total | 2039 | 2039 | 0 | 0 |
 
-El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 117 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
+El perímetro inicial de Villa Santos, Riomar, Altos de Riomar y Buenavista conserva 2003 huellas, 2003 con modelo y 118 con vista frontal documentada. Palmas del Río se contabiliza aparte porque prolonga el recorrido de Buenavista fuera del límite de esos cuatro barrios.
 
 0 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -24,13 +24,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Villa Santos | 57 | 144 | 211 | 7 | 12 | 33 | 0 | 365 |
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 197 |
 | Altos De Riomar | 32 | 31 | 84 | 12 | 0 | 38 | 0 | 415 |
-| Buenavista | 6 | 178 | 15 | 0 | 0 | 0 | 0 | 5 |
+| Buenavista | 7 | 176 | 16 | 0 | 0 | 0 | 0 | 5 |
 | Palmas Del Rio | 2 | 12 | 14 | 0 | 0 | 0 | 2 | 6 |
-| Total | 119 | 385 | 422 | 20 | 13 | 85 | 7 | 988 |
+| Total | 120 | 383 | 423 | 20 | 13 | 85 | 7 | 988 |
 
-946 huellas tienen alguna referencia visual del sitio o del conjunto, con 926 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1093 huellas con modelo.
+946 huellas tienen alguna referencia visual del sitio o del conjunto, con 927 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1093 huellas con modelo.
 
-[Revisar 1920 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
+[Revisar 1919 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
 1991 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
@@ -47,7 +47,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | buena-alameda-entrada | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-alkosto | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-allegro | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| buena-balcones | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| buena-balcones | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista-pabellon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | buena-bonavista-salon | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |

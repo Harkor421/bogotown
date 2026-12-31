@@ -111,38 +111,150 @@ function visita(id,n,dir,residenciaPropia,p,cam,torres,edificio,porteria,solidos
   }}
 }
 
-// Dos prismas de ladrillo sobre ejes oblicuos. La barra vertical de
-// ventanas de las escaleras baja hasta el acceso acristalado.
+// Balcones del Parque. Ajuste conjunto de las dos fachadas y del patio en
+// source/barranquilla/norte/balconesParque.md. El paño visto al fondo
+// corresponde al testero +x y a la cara −z de la segunda torre.
+const balUno=[-3142.7,-1544.8,-1.818,5.94],balDos=[-3133.8,-1607.4,-2.447,6.42]
+const balCota=1.48,barroBal=0x9a4b38
 function balTorres(d,t){
- const {b,ventana,terraza,remate,alta}=obra(d,t)
- const h=3.04,H=20*h+3.67,f=t[3]
- b(0,H/2-1,0,38.34,H+2,f*2,ladrillo)
- b(0,H/2,-.41,4.16,H+3.47,f*2+.94,cobre)
- b(0,H/2,f+.38,2.33,H+1,.89,0x486c71)
- b(0,H/2,f+.855,.11,H+1,.093,cal)
+ const {b,ventana,remate,alta}=obra(d,t)
+ const uno=t===balUno,H=64.47,f=t[3],z=f-1.3
+ const crema=0xe2bb8a,alba=0xb95f46,barro=0x984934
+ b(0,H/2-1,-.65,38.34,H+2,f+z,ladrillo)
+ b(.44,H/2,-.75,4.02,H+3.47,f+z+.23,cobre)
+ // Los rellanos tienen huecos de dos alturas con un retorno de ladrillo claro.
+ b(.44,H/2,z+.165,3.59,H+.64,.51,crema)
  for(const s of lados){
-  b(s*1.33,H/2,f+.46,.53,H+2.5,.97,0xce825d)
-  b(s*12.24,H/2,f+.34,1.38,H+.88,.88,0x9e4839)
-  b(s*18.87,H/2,f+.59,.61,H+.48,1.23,ladrillo)
-  b(s*16.62,H/2,-f-.24,.83,H+.65,.72,ladrillo)
+  b(.44+s*1.81,H/2,z+.305,.15,H+.85,.46,alba)
+  b(s*12.43,H/2,-f-.26,.72,H+1.05,.68,barro)
+  b(s*4.77,H/2,-f-.28,.79,H+.85,.74,barro)
+  b(s*19.28,H/2,2.69,.61,H+.69,1.59,barro)
  }
- for(let i=0;i<20;i++){
-  const y=3.67+i*h
-  b(0,y,f+.848,2.31,.48,.102,estuco)
+ // Veinte bandas de vivienda por encima del basamento. El nivel inferior
+ // se levanta sobre el jardín en el cuerpo con el vestíbulo acristalado.
+ const n=20,h=(H-(uno?6.71:3.67))/n
+ for(let i=0;i<n;i++){
+  const y=H-(n-i)*h
+  ventana(.44,y+1.48,z+.421,2.15,2.64,tono(i,3))
+  b(.44,y+1.52,z+.487,2.19,.12,.084,estuco)
+  if(alta)d.perfiles(.44,y+1.48,z+.486,2.14,2.63,.057,3,false,aluminio)
   for(const s of lados){
-   ventana(s*4.14,y+1.42,f,2.39,1.55,tono(i,s),i<6)
-   ventana(s*8.38,y+1.48,f,3.36,1.88,tono(i+2,s),i<6)
-   ventana(s*15.94,y+1.2,f,5.41,2.42,tono(i+3,s))
-   terraza(s*15.8,y,f,5.53,1.34,arena,0x8b806e)
-   ventana(s*10.45,y+1.48,-f,9.36,1.72,tono(i,s+4))
-   if(alta){
-    ventana(s*3.55,y+1.41,-f,2.23,1.53,tono(i+1,s))
-    b(s*19.18,y+1.46,-.53,.12,1.32,1.43,tono(i,s))
-    b(s*7.29,y+.59,f+.05,7.99,.12,.177,cobre)
+   // Voladizo con peto lleno, remate de metal y puerta en sombra.
+   const x=.42+s*8.62,ancha=s<0?-5.15:5.45
+   ventana(x,y+1.29,z,3.13,2.49,tono(i+1,s),i<5)
+   b(x,y,z+.63,3.35,.19,1.45,arena)
+   b(x,y+.493,z+1.288,3.32,1.02,.155,crema)
+   b(x,y+1.15,z+1.288,3.34,.094,.142,noche)
+   ventana((s<0?-2.346:2.976),y+1.46,z,1.09,1.25,tono(i,s))
+   ventana(ancha,y+1.46,z,2.21,1.67,tono(i,s+3))
+   ventana(.44+s*15.28,y+1.46,z,1.24,1.65,tono(i+4,s))
+   // Testero con dos hileras, una tercera retranqueada y un machón ciego.
+   b(s*19.179,y+1.47,-.37,.119,1.58,1.49,tono(i+1,s))
+   b(s*19.179,y+1.47,4.13,.119,1.61,1.16,tono(i+2,s))
+   b(s*19.607,y+1.47,2.69,.089,1.54,1.18,tono(i+3,s))
+   ventana(s*15.82,y+1.42,-f,3.62,1.28,tono(i+4,s))
+   ventana(s*8.56,y+1.47,-f,5.62,1.77,tono(i+1,s))
+   ventana(s*3.33,y+1.42,-f,1.06,1.35,tono(i+3,s))
+   if(!alta)continue
+   d.perfiles(ancha,y+1.46,z+.063,2.19,1.66,.045,3,false,aluminio)
+   b(ancha,y+1.13,z+.069,2.22,.057,.056,aluminio)
+   d.perfiles(s*8.56,y+1.47,-f-.06,5.61,1.76,.05,5,false,aluminio)
+   b(s*19.228,y+1.35,-.37,.074,.081,1.5,aluminio)
+   b(s*19.652,y+1.35,2.69,.047,.081,1.17,aluminio)
+   for(const k of lados){
+    b(x+k*1.582,y+.48,z+.638,.132,1.02,1.29,crema)
+    b(x+k*1.582,y+1.123,z+.638,.087,.088,1.29,noche)
    }
   }
  }
  remate(H,38.34,2*f,0xa34e40)
+ if(uno)balVestibulo(d,b)
+}
+
+function balVestibulo(d,b){
+ const suelo=balCota,rojo=0xad573f,acero=0xcad0c8,hoja=0x4c712d
+ // Basamento en L, con el lateral acristalado visto desde el sendero.
+ b(-7.35,.42,10.15,23.7,2.09,11.5,rojo)
+ b(11.85,.41,8.0,14.7,2.12,7.2,rojo)
+ b(15.978,.454,11.612,5.87,.433,.071,0x1e2220)
+ b(15.978,.71,11.641,5.92,.08,.122,barroBal)
+ b(-.103,5.511,7.533,8.631,.619,6.084,rojo)
+ b(-.052,4.761,7.294,8.091,.895,5.593,barroBal)
+ for(const x of [-4.09,3.947])b(x,3.296,7.533,x<0?.79:.529,4.79,6.084,rojo)
+ b(.005,4.321,10.146,7.358,.092,.193,acero)
+ b(-.167,2.82,5.012,7.49,3.4,.23,0x53675b)
+ b(-.13,1.44,7.47,7.39,.166,5.85,0xb2b59f)
+ for(let j=0;j<4;j++){
+  const u=[-2.376,-.5,.566,2.366][j],w=[2.61,1.084,.99,2.593][j]
+  d.cristalClaro(u,2.89,10.146,w,2.76,.045,0x4d796e)
+ }
+ for(const x of [-.116,.239])d.tronco(x,2.6,10.25,.032,.032,.974,acero)
+ // Patio bajo el vuelo a la izquierda. La cubierta metálica continúa en
+ // dirección a la segunda torre, hasta donde la deja ver el muro.
+ b(-11.66,1.873,11.59,14.68,.952,.21,rojo)
+ b(-4.196,1.91,12.795,.206,1.018,5.123,rojo)
+ b(-11.67,1.901,15.212,14.76,1.005,.211,rojo)
+ b(-18.94,1.902,13.402,.221,.994,3.883,rojo)
+ b(-11.72,3.439,9.218,14.84,.167,2.8,gris)
+ b(-11.72,3.342,9.219,14.83,.069,2.8,noche)
+ for(let k=0;k<4;k++)b(-5.185-k*4.31,2.382,9.844,.107,1.9,.108,gris)
+ for(const x of [-16,-10,-6])b(x,2.411,4.69,2.47,1.93,.178,0x385559)
+ for(let i=0;i<6;i++){
+  const u=5.73+i*2.43
+  d.cristalClaro(u,2.178,11.512,2.405,1.436,.049,0x62827d)
+  b(u-1.212,2.167,11.514,.063,1.456,.051,0x364944)
+ }
+ b(11.85,2.91,11.514,14.71,.069,.079,0x2e4644)
+ // El ángulo que aparece en la primera imagen queda despejado. En el otro
+ // extremo la franja de césped sigue la curva del sendero del jardín.
+ b(.092,1.686,15.792,8.694,.461,.246,rojo)
+ b(4.327,1.705,13.692,.311,.468,4.307,rojo)
+ for(let i=0;i<10;i++)d.esfera(-3.61+i*.82,1.977,15.73,.56,.318,.411,hoja)
+ for(let i=0;i<11;i++)d.esfera(-18.167+i*1.224,2.089,11.128,.868,.37,.48,hoja)
+ for(const [x,z,h] of [[8.67,12.48,2.31],[9.72,12.529,2.69],[10.62,12.312,2.27]]){
+  d.tronco(x,h*.46,z,.097,.081,h*.92,0x987950)
+  for(let i=0;i<6;i++)d.racimo(x,h*.82,z,.86,i*PI/3,hoja)
+ }
+ balSenda(d,b)
+ if(!d.detalle)return
+ // Junta del piso claro y la curva de gravilla delante del acceso.
+ d.adoquin(-11.502,13.413,14.26,3.421,0xcfc1aa,suelo+.01)
+ d.caja(.079,1.474,13.173,8.307,.049,5.333,0,0xaa9278,'lavado')
+ for(let k=-2;k<=2;k++)for(let j=0;j<3;j++){
+  const x=k*1.36-.09,z=11.131+j*1.31
+  if((j===0&&Math.abs(k)===2)||(j===2&&k===2))continue
+  b(x,1.493,z,1.346,.046,1.296,0xdcd7ca)
+ }
+ for(let i=0;i<24;i++){
+  const x=.792+i*.761,z=i<5?15.58:11.026
+  d.mata(x,suelo,z,.589+.171*cos(i),i,hoja)
+ }
+ b(-.2,2.857,5.423,5.824,2.792,.112,0x664b32)
+ for(let j=0;j<32;j++)b(-2.944+j*.178,2.859,5.51,.104,2.74,.12,0x8d6843)
+ for(const x of [-1.067,1.067]){
+  b(x,2.873,10.168,.029,2.775,.057,0x384b47)
+  for(const h of [2.167,3.043])b(x<0?-.116:.239,h,10.213,.055,.053,.087,acero)
+ }
+ d.panel(2.18,2.774,10.191,0,1.858,.526,'balcones-vidrio',g=>{
+  g.font='italic 59px Georgia';g.textAlign='center';g.fillStyle='#e2ece5'
+  g.fillText('Balcones',402,58,644)
+  g.fillText('del Parque',606,118,765)
+ })
+}
+function balSenda(d,b){
+ const n=18
+ for(let j=0;j<n;j++){
+  const t=j/n,r=(j+1)/n
+  const x=23-29*t,z=14.588+4.992*t-.752*sin(t*2*PI)
+  const x1=23-29*r,z1=14.588+4.992*r-.752*sin(r*2*PI)
+  const a=atan2(z1-z,x-x1),w=Math.hypot(x1-x,z1-z)
+  b((x+x1)/2,.034,(z+z1)/2,w+.051,.073,1.41,0xd6d0bc,a)
+  for(const s of lados){
+   const u=(x+x1)/2+s*.87*sin(a),v=(z+z1)/2+s*.87*cos(a)
+   b(u,.026,v,w+.082,.126,.112,arena,a)
+   if(d.detalle)for(const k of lados)d.esfera(u+k*.414,.201,v-k*.414*sin(a),.54,.26,.258,s<0?0x6f8735:0x456b32)
+  }
+ }
 }
 function balAcceso(d,p){
  const {b,lobby,jardin,placa,alta}=obra(d,p)
@@ -161,8 +273,22 @@ function balAcceso(d,p){
  }
 }
 const balcones=visita('balcones','Balcones del Parque','Calle 99A #52-160',683336617,
- [-3164.8,-1572.9,-1.539],[0,13.4,6.24,-5,-.373],
- [[-3142.7,-1544.8,-1.818,5.94],[-3133.8,-1607.4,-2.447,6.42]],balTorres,balAcceso)
+ [-3164.8,-1572.9,-1.539],[0,13.4,6.24,-5,-.345],[balUno,balDos],balTorres,balAcceso)
+balcones.solidos.push(
+ rect(balUno,-7.35,10.15,23.7,11.5),rect(balUno,11.85,8,14.7,7.2),
+ rect(balUno,-.103,7.533,8.631,6.084))
+balcones.alto=5.83
+balcones.altosSolidos=[5,2.41,2.95,5.83]
+function vistaBal(vista,nombre,u,h,v,a,inclinacion,f){
+ const [x,z]=punto(balUno,u,v)
+ return {vista,nombre,origen:balUno.slice(0,2),ojo:[x,h,z],rumbo:a-balUno[2],inclinacion,
+  campo:360/PI*Math.atan(208/f),encuadre:277.5/f}
+}
+balcones.perspectivas=[
+ vistaBal('vestibulo','Vestíbulo de ladrillo',3.4702,balCota+1.7485,15.3689,-.82384,-.320065,206.4876),
+ vistaBal('sendero','Jardín y testero',22.0681,1.9705,14.6021,-1.45167,-.24444,272.8654),
+ vistaBal('cristal','Puertas de vidrio',1.084,balCota+1.65,15.103,0,.012,284)
+]
 
 // Palmetto. El retranqueo frente al retorno de la carrera 57 identifica
 // la portería. Las dos torres están giradas unos 2,3 grados respecto a ella.
