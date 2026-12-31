@@ -224,7 +224,10 @@ function acceso(d,e,i,n,numero){
 // Las líneas quedan por dentro de las parcelas. Algunos vértices del
 // contorno OSM rozan la vía en los giros de las carreras 49D y 49E.
 const cercas=[
- [[[-9.23,-.11],[-9.45,-4.32],[-12.89,-4.38],[-12.49,-48.31],[9.22,-49.63],[9.235,-.11]]],
+ // El tramo de la 49E se cierra. Los dos portales miran a la 98A.
+ [[[43.034,-.418],[52.693,-.418],[51.997,-22.674],[7.527,-23.164],
+   [7.987,-19.604],[1.29,-19.062],[3.578,-.418],[4.014,-.418]],
+  [[9.641,-.418],[18.062,-.418]],[[24.288,-.418],[36.812,-.418]]],
  [[[-9.23,-.11],[-20.814,-.086],[-28.162,-2.941],[-33.11,-8.71],[-42.7,-27.19]],
   [[9.235,-.11],[33.71,-.078],[32.183,-23.47]]],
  // Extremos del frente fotografiado, en las coordenadas de ejeSofia.
@@ -274,6 +277,105 @@ function visita(id,n,dir,fuente,alcance,residenciaPropia,plantas,edificio,entrad
  }
 }
 
+// INVIAS enumera los garajes del bloque A en la calle 98A #49E-17 y
+// los del B en el #49E-37. La asignación por orden y los alzados de
+// ambas entradas son estimaciones, véase alamedaCasas.md.
+const ejeBahamas=[-3316.8,-1084.2,atan2(48.4,22.2)]
+const desdeBahamas=(u,v)=>punto(ejeBahamas,u,v)
+const pasos=[[22.96,'A','49E-17'],[41.71,'B','49E-37']]
+function puertasBahamas(d){
+ const p=desdeBahamas
+ const porton=(u,w,a,b)=>{
+  const x=w/2
+  d.orientar(...p(u,-.418),ejeBahamas[2])
+  const caja=(x,y,z,w,h,f,t)=>d.caja(x,y,z,w,h,f,0,t)
+  for(const k of [-1,1]){
+   caja(k*(x+.084),.984,0,.253,2.991,.353,arena)
+   caja(k*(x+.084),2.497,.012,.324,.091,.417,cal)
+   caja(k*w*.25,1.086,-.014,w*.5,.094,.073,verde)
+   for(const y of [.155,2.048])caja(k*w*.25,y,-.011,w*.5,.127,.096,verde)
+   if(d.detalle)d.verja(k*w*.25,1.106,0,w*.496,1.853,.123,0,metal)
+   else caja(k*w*.25,1.14,-.066,w*.5,1.846,.064,verde)
+  }
+  caja(0,1.096,.027,.062,1.981,.076,metal)
+  if(!a){
+   d.adoquin(0,-4.318,w-.032,12.36,0xa99d89)
+   return
+  }
+  caja(0,2.462,-.223,w+.745,.142,1.018,cal)
+  caja(.256,1.11,.065,.037,.377,.048,piedra)
+  caja(-3.097,.88,-.028,3.542,2.493,.265,marfil)
+  caja(-3.084,1.391,.116,3.341,1.138,.116,verde)
+  d.panel(-3.084,1.428,.181,0,3.172,.947,'bahamas-'+a,g=>{
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f9efdc'
+   g.font='700 106px Georgia, serif';g.fillText('BAHAMAS',512,68,918)
+   g.font='600 78px system-ui';g.fillText('BLOQUE '+a+'   '+b,512,190,951)
+  })
+  d.adoquin(0,-.627,1.693,4.703,0xc9b59b,undefined,true)
+  caja(-3.104,.141,.215,3.568,.578,.448,piedra)
+  for(let i=0;i<8;i++){
+   d.mata(-4.552+.414*i,.413,.225,.507+.086*cos(7*i),i*.423,i%2?0x578044:0x456934)
+   if(d.detalle)d.racimo(-4.552+.414*i,.814,.225,.124,i*.89,0xd3a454)
+  }
+ }
+ // Portal de coches en el espacio sin bloques del extremo de la 49E.
+ porton(6.854,4.974)
+ for(const [u,a,b] of pasos)porton(u,2.206,a,b)
+ const {b,hueco}=alzado(d,[...p(11.184,-1.953),ejeBahamas[2]])
+ b(0,1.02,0,2.88,3.14,2.937,arena)
+ b(0,2.618,0,3.246,.173,3.267,cal)
+ hueco(0,1.56,1.474,2.147,1.273,oscuro,3)
+ b(-1.461,1.558,.113,.079,1.271,1.723,oscuro)
+ d.orientar()
+ for(const t of tramosBahamas)cerrar(d,t,0)
+ // Los puestos siguen la pendiente. Se desconoce el orden de los garajes.
+ for(let i=0;i<13;i++){
+  const u=16.82+2.639*i
+  d.orientar(...p(u,-20.22),ejeBahamas[2])
+  d.adoquin(0,0,2.631,4.724,0xb0aba0)
+  b(0,.163,-1.692,1.433,.174,.216,piedra)
+  if(d.detalle){
+   const y=v=>cota(...p(u-1.321,v))-cota(...p(u,-20.22))+.081
+   d.viga(-1.321,y(-22.516),-2.296,-1.321,y(-17.882),2.338,.028,cal)
+   const carro={1:0xa0bec7,6:0x65727b,9:0x973d2a}[i]
+   if(carro)d.estacionado(0,.174,0,carro,undefined,true)
+  }
+ }
+ d.orientar()
+ d.arbol(...p(3.981,-10.014),6.19,'palma')
+ d.arbol(...p(11.475,-6.61),5.887,'arbol')
+}
+const tramosBahamas=tramos(ejeBahamas,0)
+function unidadBahamas(){
+ const p=desdeBahamas,a=ejeBahamas[2],visita=u=>p(u-2.633,8.298)
+ const [x,z]=visita(41.71)
+ const vista=(vista,nombre,u,v,h,f,t,H,campo)=>{
+  const [x,z]=p(u,v),[X,Z]=p(f,t)
+  return {vista,nombre,origen:[x,z],ojo:[x,h,z],campo,rumbo:atan2(X-x,z-Z),
+   inclinacion:atan2(h-H+cota(x,z)-cota(X,Z),hypot(x-X,z-Z))}
+ }
+ return {
+  id:'villa-bahamas',n:'Unidad Residencial Bahamas',dir:'Calle 98A #49E-17 y #49E-37',
+  fuente:'https://valorizacion.invias.gov.co/pdf/barranquilla_exentos.pdf#page=140',
+  alcance:'Dos bloques y trece garajes registrados. Portones, alzados y estacionamiento estimados.',
+  residenciaPropia:814815362,x,z,a:-a,elevacion:-.124,radio:116,
+  ocultar:bahamas.map(([x,z])=>[x,z]),
+  perspectivas:[
+   vista('bloque-a','Calle 98A · bloque A',20.141,7.88,1.65,20.141,-.41,2.377,49),
+   vista('dos-bloques','Dos accesos desde la calle 98A',4.091,9.133,3.91,25.912,-.695,4.581,56),
+   vista('patio','Patio de estacionamiento estimado',9.71,-16.97,5.5,28.779,-18.054,3.188,53)
+  ],
+  solidos:[...tramosBahamas.map(t=>t.limite),
+   [[9.749,-.378],[12.639,-.378],[12.639,-3.456],[9.749,-3.456]].flatMap(v=>p(...v)),
+   ...[[4.014,9.641],[18.062,24.288],[36.812,43.034]].map(([i,j])=>
+    [...p(i,-.602),...p(j,-.602),...p(j,-.234),...p(i,-.234)])],alto:2.67,
+  dibujar(d){
+   for(const [i,p] of bahamas.entries())bloqueBahamas(d,p,i)
+   puertasBahamas(d)
+  }
+ }
+}
+
 const costadosSofia=tramos(ejeSofia,2)
 export const alamedaCasas=[
  visita('alcatraces','Los Alcatraces','Calle 98A #49D-25',
@@ -286,9 +388,5 @@ export const alamedaCasas=[
    villaSofia.dibujar(d)
    for(const t of costadosSofia)cerrar(d,t,2)
   }},
- visita('bahamas','Unidad Residencial Bahamas','Acceso estimado por Carrera 49E',
-  'https://www.openstreetmap.org/way/814815362',
-  'Plantas del conjunto · Fachadas estimadas',814815362,bahamas,bloqueBahamas,
-  [-3324.726,-1091.42,-.441],[-1.32,10.076],[0,'BAHAMAS',''],
-  [[-3329.017,-1106.52,7.039],[-3324.4,-1119.78,5.718,1]])
+ unidadBahamas()
 ]
