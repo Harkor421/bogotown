@@ -30,7 +30,7 @@ function casa(q,id,n,dir,fuente,nota,calle,arriba,l,s,arte,vistas){
  return t
 }
 
-function vano({caja:b,d},x,y,w,h,tono=agua){
+export function vano({caja:b,d},x,y,w,h,tono=agua){
  b(x,y,.049,w+.168,h+.126,.132,marfil)
  b(x,y,.126,w,h,.053,tono)
  b(x,y-h/2-.042,.179,w+.28,.081,.284,losa)
@@ -40,7 +40,7 @@ function vano({caja:b,d},x,y,w,h,tono=agua){
  }
 }
 
-function alero(k,q,l,s,h){
+export function alero(k,q,l,s,h){
  const {d,u,v,caja:b,barra}=k,w=q.ancho,H=q.h,alto=q.filas>1
  const x=s>0?w*.225:w*.775,r=s>0?w*.675:w*.325
  const largo=w*.567,base=h(x,.3)+.129,t=h(r,1.12)

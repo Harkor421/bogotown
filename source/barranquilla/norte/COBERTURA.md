@@ -4,13 +4,13 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
-| Villa Santos | 829 | 753 | 76 | 67 |
+| Villa Santos | 829 | 780 | 49 | 46 |
 | Riomar | 358 | 149 | 209 | 86 |
-| Altos De Riomar | 612 | 225 | 387 | 169 |
+| Altos De Riomar | 612 | 226 | 386 | 168 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1331 | 672 | 322 |
+| Total | 2003 | 1359 | 644 | 300 |
 
-177 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
+169 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
 ## Qué muestran las imágenes
 
@@ -18,17 +18,17 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 56 | 154 | 158 | 6 | 14 | 69 | 0 | 296 |
+| Villa Santos | 56 | 154 | 158 | 6 | 14 | 69 | 0 | 323 |
 | Riomar | 22 | 13 | 77 | 1 | 0 | 0 | 5 | 31 |
-| Altos De Riomar | 25 | 31 | 69 | 8 | 0 | 39 | 0 | 53 |
+| Altos De Riomar | 25 | 31 | 69 | 9 | 0 | 39 | 0 | 53 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 109 | 380 | 315 | 15 | 14 | 108 | 5 | 385 |
+| Total | 109 | 380 | 315 | 16 | 14 | 108 | 5 | 412 |
 
-819 huellas tienen alguna referencia visual del sitio o del conjunto, con 728 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 512 huellas con modelo.
+820 huellas tienen alguna referencia visual del sitio o del conjunto, con 731 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 539 huellas con modelo.
 
 [Revisar 1894 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1290 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1318 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -322,6 +322,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-torre-64b | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-torre-parque-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trama-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-tres-soles | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | riomar-trinitaria-64 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-trivento | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-turin | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -424,8 +425,12 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-47-pareja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-47-tres-plantas | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-48-balaustres | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-48-corredor | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-48-crisol-este | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-48-crisol-oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-48-gemelas | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-48-panos | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-48-pieza-interior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-100-55 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-100-castillete | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-101-64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -435,6 +440,11 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49c-148 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-96a-29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-96a-47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-96a-65 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-96a-83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-96a-baja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-99-interior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-altafulla | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-angosto | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -445,6 +455,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49c-curva | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-frente-14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-frente-86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49c-junto-fundanat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-losa | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49c-lote-24535 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49c-rasante | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -453,11 +464,18 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-49d-101-87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-102-15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-85 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| villa-49d-98-81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-98a-101 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-49d-98a-95 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-49d-98a-ancha | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-98a-pareja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-49d-98a-retiro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-celosia | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-contigua | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-entrantes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-escalon | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-fondo | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-49d-gala-costado | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-49d-gemela | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-hastial | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-49d-patio | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -537,6 +555,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-96a-retiro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-96a-teja-clara | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-96a-terraza | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| villa-96a-ventana | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-98-anden | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-98-corta | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-98-sur-1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -545,6 +564,13 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-98b-anexo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-98b-bloques | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-99-107 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| villa-99-49c-10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-99-49c-baja | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-99-49d-108 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-99-49d-12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-99-49d-60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-99-49d-90 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| villa-99-49d-media | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | villa-99-arcos-piedra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-alameda-100 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-alameda-towers | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
