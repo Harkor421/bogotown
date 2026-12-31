@@ -126,60 +126,99 @@ function fondoZaky(d,b){
  }
 }
 
+// La foto de la 48 encuadra el testero, el voladizo y el descansillo.
+// Ajuste oblicuo y límites en villaZaky.md. H sigue atado a la silueta.
+function vistaZaky(vista,nombre,u,y,v,a,inclinacion,campo,encuadre){
+ const {x,z}=zak,C=cos(zak.a),S=sin(zak.a)
+ return {vista,nombre,origen:[x,z],ojo:[x+C*u+S*v,y,z-S*u+C*v],rumbo:a-zak.a,inclinacion,campo,encuadre}
+}
 function zaky(d){
- const {b,vano,placa,jardin,escalera}=herramientas(d,zak)
- const ocre=0xdec18b,oro=0xe0bb54
+ const {b,vano,placa,escalera,piso}=herramientas(d,zak)
+ const ocre=0xe6c78d,oro=0xe0bb54,arcilla=0xd08d56,h=5.225,fila=(H-h)/8
+ // Del lado izquierdo el vuelo es de 3,50 m. Las dos ventanas
+ // pequeñas del testero quedan retrasadas unos 70 cm del canto.
  b(1.76,H/2-1,-.68,13.75,H+2,18.15,miel)
- b(-6.97,H/2+2.04,6.74,3.8,H-4.08,3.49,miel)
- b(0,2.58,8.61,12.4,2.94,.73,miel)
- b(0,16.07,8.52,9.8,24,.24,ocre)
- b(0,16.08,9.21,1.42,24,1.55,ocre)
+ b(-6.9725,(H+h)*.5,6.61,3.875,H-h,3.4,arcilla)
+ b(0,(H+h)*.5,8.46,9.8,H-h,.24,ocre)
+ b(.0395,(H+h)*.5,9.21,1.429,H-h,1.58,ocre)
  for(const s of [-1,1]){
-  b(6.9*s,16.08,9.15,4.02,24,1.68,miel)
+  b(6.434*s,(H+h)*.5,9.15,4.952,H-h,1.70,arcilla)
   for(let i=0;i<8;i++){
-   const y=4.08+i*3
-   vano(s*6.89,y+1.64,10.024,2.2,1.52,2,i%3?vidrio:oscuro)
-   vano(s*2.78,y+1.21,8.67,3.67,2.34,3,oscuro)
-   b(s*2.8,y+.045,9.29,4.29,.19,1.44,marfil)
-   b(s*2.8,y+.492,9.89,4.29,.86,.22,ocre)
-   b(s*2.8,y+.97,9.89,4.31,.061,.24,piedra)
+   const y=h+i*fila
+   vano(s*5.5725,y+1.997,10.026,2.053,1.503,2,i%3?vidrio:oscuro)
+   const u=s>0?2.354:-2.317,w=s>0?3.202:3.286
+   vano(u,y+1.237,8.632,w-.08,2.286,3,oscuro)
+   b(u,y+.075,9.235,w+.02,.15,1.53,marfil)
+   b(u,y+.533,9.893,w+.014,.828,.207,ocre)
+   b(u,y+1.009,9.887,w+.027,.093,.23,piedra)
+   b(u,y+fila-.329,9.918,w+.007,.357,.161,ocre)
    if(d.detalle){
-    b(s*2.8,y+1.14,9.91,4.22,.055,.052,metal)
-    for(const k of [-1,0,1])b(s*2.8+k*1.81,y+1.028,9.91,.037,.21,.042,metal)
-    b(s*6.89,y+1.38,10.096,2.2,.045,.056,marco)
-    b(s*8.92,y+1.94,7.21,.09,.47,1.13,oscuro)
-    b(s*8.972,y+1.94,7.21,.05,.47,.041,marco)
+    b(u,y+1.197,9.89,w,.039,.04,metal)
+    for(const k of [-1,0,1])b(u+k*(w*.5-.05),y+1.11,9.89,.026,.17,.032,metal)
+    b(s*5.5725,y+1.744,10.093,2.054,.045,.056,marco)
+    b(s*5.5725,y+1.199,10.075,2.131,.075,.17,arcilla)
+    const lateral=s*8.922
+    b(lateral,y+2.578,9.022,.081,.38,.567,oscuro)
+    b(s*8.969,y+2.578,9.022,.047,.39,.041,marco)
     for(let k=0;k<3;k++)b(s===1?8.66:-5.15,y+1.62,2.33-k*4.76,.089,1.45,1.76,vidrio)
-    vano(s*.31,y+1.74,10.014,.45,.92,1,oscuro)
+    vano(s*.314+.043,y+1.117,10.014,.434,.89,1,oscuro)
    }
   }
  }
  fondoZaky(d,b)
- // La placa se apoya en el frente de piedra por debajo del pasamanos.
- b(.29,3.96,9.35,17.32,.32,1.44,marfil)
- b(-.04,.541,10.18,11.09,2.01,3.17,0xa49577)
- b(-.04,1.55,10.18,11.18,.16,3.26,marfil)
- b(-.16,2.72,9.064,7.83,2.19,.24,0x7c4329)
- vano(-.14,2.704,9.218,2.19,2.12,2,oscuro)
- for(const s of [-1,1]){
-  vano(2.86*s,2.81,9.218,2.22,1.87,3,oscuro)
-  b(s*4.31,2.69,9.41,.68,2.32,1.13,miel)
+ // El descansillo recorre la puerta y vuelve al muro junto a la caseta.
+ const base=1.94,izq=-4.945,inicio=-.455,fin=1.907,borde=11.058
+ const w=fin-izq
+ d.cieloRaso(0,h-.035,8.26,17.815,.068,3.465,0xf4e7cc)
+ b(-.971,2.915,8.29,13.918,4.53,1.181,miel)
+ b(-.43,4.689,9.144,10.213,.977,.59,0x57372a)
+ b(-2.656,3.09,8.997,3.105,2.31,.225,0x7a4329)
+ vano(-2.669,2.994,9.144,2.075,2.10,2,oscuro)
+ vano(1.58,3.014,9.192,3.464,1.879,3,oscuro)
+ for(const x of [-4.693,-.672,3.918])b(x,3.139,9.283,.521,2.534,.781,miel)
+ b(-1.519,1.81,9.985,w,.26,2.146,marfil)
+ d.caja(-2.777,.465,10.121,4.593,2.413,1.782,0,0xc2ac8d,'lajas')
+ placa(-2.693,1.018,11.032,2.813,'Z A K Y','#4e402d')
+ escalera((inicio+fin)/2,borde,fin-inicio,base,7)
+ b(-6.63,1.579,8.906,3.816,4.749,1.219,arcilla)
+ vano(-7.185,3.308,9.563,1.926,1.794,2,oscuro)
+ b(-7.185,4.483,9.622,2.067,.479,.231,0x57372a)
+ b(-6.62,1.079,9.565,2.554,.571,.089,0x492c23)
+ for(const x of [-8.454,-5.961])b(x,2.582,9.447,.348,5.214,.358,arcilla)
+ b(-7.059,.003,11.178,3.781,1.207,1.236,arcilla)
+ b(-7.059,.617,11.178,3.812,.053,1.266,0xe1ae79)
+ for(const [i,x] of [-8.379,-7.076,-5.806].entries()){
+  d.mata(x,.628,11.203,i===1?.915:.796,i*2.31,i===1?0x5c842d:0x678431)
+  d.racimo(x,.662,11.205,.793,i*.69,0x3b5a1f)
  }
- placa(-1.06,1.069,11.783,3.1,'Z A K Y','#3b332d')
- escalera(4.03,11.84,2.92,1.63,6)
- jardin(-6.62,11.64,3.29,miel)
- b(-6.93,1.31,8.17,3.98,5.1,1.94,miel)
- b(6.76,1.54,8.54,3.57,4.55,.4,marfil)
- b(6.76,1.9,8.83,3.14,2.93,.22,metal)
+ // Persianas de acceso y barandal de la rampa lateral.
+ b(6.906,2.448,8.65,3.96,5.414,.435,marfil)
+ b(6.884,2.59,8.90,3.704,3.596,.128,metal)
+ b(5.301,.563,10.092,6.036,1.527,1.958,miel)
+ for(let i=0;i<6;i++)d.mata(2.79+i,1.29,10.16,.56+.12*sin(i),i*1.6,0x61843d)
  if(d.detalle){
-  for(let i=0;i<12;i++)b(6.76,.59+i*.232,8.969,3.16,.092,.09,marco)
-  for(let i=0;i<6;i++)b(-1.55,1.69+i*.172,11.71,8.13,.042,.046,marco)
-  for(let i=0;i<=6;i++)b(-5.56+i*1.34,2.087,11.69,.05,.97,.059,marco)
-  for(let i=0;i<2;i++)for(let j=0;j<8;j++)b(-8.3+.365*j,1.64+i*.213,9.146,.229,.119,.043,metal)
-  for(const x of [2.61,5.45]){
-   d.viga(x,2.54,11.74,x,1.44,13.78,.038,marco)
-   b(x,.981,13.72,.052,.95,.05,marco)
+  for(let i=0;i<14;i++)b(6.89,.958+i*.261,9.02,3.678,.081,.135,marco)
+  for(let i=0;i<3;i++)for(let j=0;j<11;j++){
+   b(-7.769+j*.229+.082*(i%2),.895+i*.164,9.641,.185,.112,.102,0x241515)
+   b(-7.769+j*.229+.082*(i%2),.842+i*.164,9.671,.19,.024,.081,miel)
   }
+  for(let j=0;j<6;j++){
+   const y=2.037+.157*j
+   b((izq+inicio)*.5,y,borde,inicio-izq,.031,.031,marco)
+   b(izq,y,10.043,.031,.031,2.03,marco)
+  }
+  for(let k=0;k<=4;k++)b(izq+(inicio-izq)*k/4,2.377,borde,.052,.901,.05,marco)
+  b(izq,2.377,9.981,.049,.899,.049,marco)
+  for(const x of [inicio,fin]){
+   const finR=piso(x,borde+2.24)
+   d.viga(x,2.821,borde,x,finR+.887,borde+2.24,.037,marco)
+   b(x,finR+.449,borde+2.24,.045,.91,.045,marco)
+  }
+  for(const x of [-8.11,-4.56,.127,4.64]){
+   b(x,5.116,9.069,.233,.099,.198,0x574835)
+   b(x,5.055,9.076,.162,.03,.13,0xffedb7)
+  }
+  for(let i=0;i<19;i++)d.mata(-8.93+.199*i,piso(-8.93+.199*i,12.091),12.091,.488+.059*sin(i),i,0x623128)
  }
  // Piscina y mampara amarilla visibles en la galería de la azotea.
  b(1.76,H+.074,-.68,13.83,.16,18.22,piedra)
@@ -188,6 +227,32 @@ function zaky(d){
  b(4.82,H+2.73,-5.68,6.48,.2,7.14,marfil)
  b(-1.86,H+.31,1.88,5.38,.44,8.47,marfil)
  b(-1.86,H+.547,1.88,4.85,.05,7.97,0x459399)
+ d.losa(-1.86,H+.584,1.88,4.85,7.97,(g,w,h)=>{
+  const fondo=g.createLinearGradient(0,0,w,h)
+  fondo.addColorStop(0,'#1c7b86')
+  fondo.addColorStop(.71,'#56b6bd')
+  fondo.addColorStop(1,'#8ad5cd')
+  g.fillStyle=fondo
+  g.fillRect(0,0,w,h)
+  g.fillStyle='rgba(225,255,254,.21)'
+  for(let i=0;i<=41;i++)g.fillRect(w*i/41,0,2.3,h)
+  for(let j=0;j<=67;j++)g.fillRect(0,h*j/67,w,.86)
+  g.strokeStyle='rgba(21,75,90,.38)'
+  g.lineWidth=3
+  g.strokeRect(12,4,w-24,h-8)
+ },true)
+ for(const s of [-1,1]){
+  b(-1.86+2.564*s,H+.556,1.88,.262,.068,8.47,marfil)
+  b(-1.86,H+.556,1.88+4.111*s,4.872,.068,.24,marfil)
+ }
+ for(let j=0;j<3;j++){
+  b(-1.865,H+.257+.106*j,6.906-j*.299,2.44,.186,.314,0xf4e3bf)
+ }
+ b(4.801,H+1.326,-2.189,5.389,2.251,.127,oscuro)
+ if(d.detalle){
+  for(let j=0;j<=4;j++)b(2.11+1.348*j,H+1.334,-2.092,.062,2.264,.084,marco)
+  for(let j=0;j<8;j++)b(4.432,H+.177,-1.985+j*1.453,7.873,.016,.013,0x93816d)
+ }
  b(0,H+.395,9.84,17.83,.48,.22,oro)
  b(0,H+.994,9.84,17.83,.75,.09,0x8cadb7)
  for(let i=-4;i<=4;i++)b(i*2.2,H+.95,9.84,.091,.92,.14,marfil)
@@ -531,7 +596,10 @@ export const villa47=[
   'https://cl.theinformationspot.com/c/barranquilla/edificio-de-apartamentos/edificio-zaky',
   'Acceso, balcones y azotea. Parte posterior desde Villa Valentina, pisos bajos y medidas estimados.',[zak],-2.07,25.34,-.214,zaky),
   perspectivas:[{vista:'posterior',nombre:'Trasera desde la carrera 49C',origen:[-3840.5,-1082.7],
-   ojo:[-3843.95,2.308,-1096.493],rumbo:-2.896,inclinacion:-.402,campo:38,encuadre:.537}]},
+   ojo:[-3843.95,2.308,-1096.493],rumbo:-2.896,inclinacion:-.402,campo:38,encuadre:.537},
+   vistaZaky('voladizo','Desde la jardinera de la 48',-14.250815,1.192383,16.227645,1.189386,-.351426,360/Math.PI*Math.atan(240/434.647234),320/434.647234),
+   vistaZaky('acceso','Ventanilla y puerta de madera',1.631,1.738,17.884,-.483,-.138,43,.786),
+   vistaZaky('azotea','Piscina de la azotea',-4.246,29.834,8.91,.343,.249,59,.688)]},
  {...vista('lanzerotti','Lanzerotti','100-78',
   'https://cdn2.infocasas.com.uy/repo/img/698cdc5a4c832_infocdn__79a62732-1582-4994-a8da-d46c5801e25e-c2b0de3053687d574c41e9184967840b.jpeg',
   'Escalera y costados hacia Boreal y Lanzerotti 2. Terraza y ladrillo desde Sunset, filas bajas estimadas.',[lan],1.88,24.54,-.29,lanzerotti),

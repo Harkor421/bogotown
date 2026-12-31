@@ -25,7 +25,7 @@ function piezas(d){
 
 function marbella(d){
  const {c,ala,vano}=piezas(d)
- const X=-1874.1,Z=-1770.7,A=.7588,H=10.44
+ const X=-1874.1,Z=-1770.7,A=.7588,H=13.33
  d.orientar(X,Z,A)
  // El frente se quiebra a catorce metros del centro. La calle no es paralela.
  ala(-29.34,-14.18,-3.24,11.73,H,0xe4c98d)
@@ -39,36 +39,82 @@ function marbella(d){
   c(x,H-.172,z+.073,w,.273,.211,0xc5d0ce)
   c(x,.297,z+.137,w,1.738,.288,0xccae7a)
  }
- for(const [x,w,z] of [[-21.76,14.9,11.73],[-6.98,14.25,9.86],[7.57,14.5,9.86],[22.23,14.54,9.86]]){
-  for(const s of [-1,1]){
-   // Ventana profunda protegida por barrotes verticales al borde de la losa.
-   const u=x+s*w*.281,f=s>0?3.45:3.93
-   for(const p of [-1,1])c(u+p*(f*.5+.434),5.706,z+.205,.87,9.179,.5,claro)
-   for(let j=0;j<3;j++){
-    const b=1.146+j*3.012
-    vano(u,b+1.466,z+.044,f,2.14,4,(j+s)%2?humo:0x53626c,acero)
-    c(u,b+.215,z+.217,f,.431,.534,piedra)
-    c(u,b+1.215,z+.444,f,.064,.083,0x5a5c54)
-    c(u,b+2.814,z+.194,f,.447,.498,claro)
-    if(d.detalle){
-     c(u,b+.467,z+.445,f,.047,.067,sombra)
-     d.perfiles(u,b+.843,z+.451,f,.751,.037,22,false,0x434649)
-    }
+ // La hilera de la derecha se ve oblicuamente en la foto de DVP.
+ // Las tres ventanas completas y la cuarta baranda sirven de escala.
+ // En el extremo opuesto se prolonga solo la familia de vanos de la SAE.
+ function mirador(u,z,piso,w=2.603){
+  const y=.97+piso*3.12
+  c(u,y+1.317,z+.028,w,2.633,.113,0x505051)
+  c(u,y-.086,z+.248,w+.105,.158,.51,piedra)
+  c(u,y+.829,z+.135,w,.182,.263,0xe6dfd2)
+  c(u,y+.773,z+.395,w,.063,.079,acero)
+  if(!d.detalle)return
+  d.perfiles(u,y+.36,z+.386,w,.767,.052,22,false,acero)
+  d.perfiles(u,y+1.761,z+.121,w,1.563,.049,3,false,0xb3aba1)
+  if(piso<2)d.perfiles(u,y+1.808,z+.258,w,1.616,.034,22,false,0x656765)
+  c(u,y+.971,z+.259,w+.032,.097,.515,hueso)
+  for(const k of [-1,1])c(u+k*(w/2-.031),y+1.324,z+.223,.088,2.664,.489,claro)
+ }
+ for(const [x,z] of [[-25.27,11.73],[-17.926,11.73],[-10.72,9.86],[-3.644,9.86],[16.62,9.86]]){
+  for(let j=0;j<4;j++)mirador(x,z,j)
+  c(x,.592,z+.178,5.907,.361,.332,0x574d42)
+ }
+ // Entrantes claros de cada costado del paso alto.
+ for(const [u,z] of [[-22.06,11.73],[-7.461,9.86],[1.052,9.86],[9.472,9.86]]){
+  const alto=u>0?1:0
+  for(let j=alto;j<4;j++){
+   const y=3.12*j+.811
+   c(u,y+.475,z+.321,3.553,.996,.616,piedra)
+   c(u,y+.536,z+.645,3.132,.729,.046,0xcac7bf)
+   c(u,y+1.811,z+.15,3.186,1.505,.151,sombra)
+   c(u,y+1.003,z+.442,3.283,.146,.957,marfil)
+   if(d.detalle){
+    d.perfiles(u,y+1.763,z+.761,3.023,1.477,.05,22,false,0x999b9b)
+    d.perfiles(u,y+1.802,z+.259,3.079,1.528,.065,3,false,acero)
    }
+   for(const k of [-1,1])c(u+k*1.603,y+1.747,z+.351,.205,1.492,.773,claro)
   }
-  c(x,5.709,z+.207,2.579,9.169,.528,0xe4c483)
-  if(d.detalle)for(let j=0;j<3;j++){
-   if(j===0&&x===7.57)continue
-   const b=1.16+3.012*j
-   vano(x,b+1.602,z+.51,1.498,1.621,2,0x46525d)
-   c(x,b+.64,z+.546,1.93,.217,.37,claro)
+  if(u>0){
+   c(u,2.343,z+.124,2.864,1.419,.129,humo)
+   if(d.detalle)d.perfiles(u,2.373,z+.216,2.878,1.443,.043,3,false,marfil)
   }
  }
- // La vista oblicua desde la esquina prolonga el ritmo de los huecos.
- for(let j=0;j<3;j++)for(const s of [-1,1]){
+ for(const x of [4.784,6.663]){
+  for(let j=1;j<=3;j++){
+   const y=3.12*j+1.197
+   c(x,y+.198,10.01,1.175,.391,.184,0x535350)
+   if(d.detalle)d.perfiles(x,y+.213,10.154,1.165,.429,.053,5,false,acero)
+  }
+ }
+ for(const [x,w] of [[-13.803,.53],[-5.42,.53],[2.913,.55],[12.11,.589]]){
+  c(x,6.561,10.018,w,13.191,.491,0xe0c288)
+ }
+ // Abertura estrecha, pared de servicio y zócalo de parqueaderos.
+ c(21.376,7.832,9.921,2.688,10.754,.131,0x483e31)
+ for(const k of [-1,1])c(21.376+k*1.419,7.827,10.062,.197,10.855,.433,0xceb88d)
+ for(let j=0;j<4;j++){
+  const y=1.515+3.12*j
+  if(j){
+   c(21.003,y-1.363,10.076,1.911,.119,.367,0xb6a076)
+   c(21.04,y-.524,10.161,1.93,.067,.076,acero)
+   if(d.detalle)d.perfiles(21.04,y-.903,10.14,1.856,.755,.055,22,false,acero)
+   c(28.932,y-.067,9.958,1.342,.756,.169,marfil)
+   c(28.932,y-.077,10.068,1.217,.567,.109,sombra)
+   if(d.detalle)d.perfiles(28.932,y-.08,10.15,1.264,.574,.056,5,false,acero)
+  }
+ }
+ c(24.036,.488,9.948,7.495,2.542,.152,0x2c2b28)
+ c(24.041,.363,10.134,1.034,2.798,.338,0xa99f8a)
+ c(24.633,2.091,10.281,8.786,.663,.899,0xbca777)
+ for(const x of [21.977,26.013]){
+  c(x,.507,10.113,2.849,2.217,.064,sombra)
+  if(d.detalle)d.perfiles(x,.521,10.189,2.821,2.243,.067,22,false,0x84817b)
+ }
+ // La vista oblicua de la SAE da el testero opuesto.
+ for(let j=0;j<4;j++)for(const s of [-1,1]){
   const x=s>0?29.706:-29.401
   for(const z of [1.9,6.52]){
-   const y=2.771+j*3.012
+   const y=1.938+j*3.12
    d.caja(x,y,z,2.057,1.544,.134,PI/2,humo)
    if(!d.detalle)continue
    for(const i of [-1,0,1])c(x+s*.082,y,z+1.014*i,.041,1.64,.048,marfil)
@@ -77,22 +123,36 @@ function marbella(d){
  }
  // Jardín aterrazado y placa en el tramo en que se abre el retiro.
  const tierra=0x9a8154
- for(const [x,z,w,f,t] of [[-6.49,12.11,13.35,3.396,.63],[3.04,13.43,5.635,6.021,.305],[13.13,13.53,7.03,6.236,.102],[22.86,13.406,12.366,5.994,-.117]]){
+ for(const [x,z,w,f,t] of [[-6.49,12.11,13.35,3.396,.63],[2.219,13.43,4.011,6.021,.305],[13.13,13.53,7.03,6.236,.102],[17.848,13.426,2.093,6.022,-.162]]){
   c(x,t-.602,z,w,1.194,f,tierra)
   c(x,t,z,w,.073,f,0x91934f)
   c(x,t-.386,z+f*.5,w,.978,.213,0xb79360)
   c(x,t+.12,z+f*.5,w+.045,.087,.263,0xd9be8f)
  }
- for(const [x,z,y,w] of [[-8,12.86,.64,4.5],[1.9,13.93,.329,3.134],[13.1,13.57,.135,5.97],[22.99,14.33,-.072,7.35]]){
+ for(const [x,z,y,w] of [[-8,12.86,.64,4.5],[1.9,13.93,.329,3.051],[13.1,13.57,.135,5.97],[18.122,14.33,-.172,1.17]]){
   for(let k=0;k<(d.detalle?14:3);k++){
    const u=x+w*(k/(d.detalle?13:2)-.5)
    d.esfera(u,y+.216+.094*sin(k),z+.179*cos(k),d.detalle ? .921 : 1.86,.66+.172*cos(4*k),.689,k%3?0x5b7932:0x849547)
   }
  }
- for(let i=0;i<8;i++)c(7.757,1.096-.187*i,13.154+.166*i,3.706,.213,5.44+.328*i,0xd0b990)
- c(7.77,2.297,10.576,2.778,2.439,.125,0x344044)
- if(d.detalle)for(const x of [6.42,7.77,9.12])c(x,2.3,10.671,.06,2.406,.065,acero)
- d.adoquin(7.752,17.758,3.718,1.066,0xb7a993)
+ // En la foto de A Construir se lee 64-41 en el canto del dintel.
+ for(let i=0;i<7;i++)c(6.111,.871-.179*i,13.184+.19*i,3.263,.215,5.421+.357*i,0xd0b990)
+ c(6.075,2.123,10.106,2.765,2.368,.21,0x33322f)
+ if(d.detalle)d.perfiles(6.075,2.118,10.287,2.747,2.312,.063,22,false,0x747679)
+ for(const x of [4.449,7.687]){
+  c(x,1.653,10.939,.507,3.272,1.898,claro)
+  c(x,.632,14.262,.227,.856,4.799,piedra)
+ }
+ c(6.047,3.178,11.737,4.073,.572,3.639,claro)
+ c(6.047,3.469,11.665,4.117,.086,3.832,0xaba89d)
+ c(6.792,2.875,12.714,.284,.066,.244,0xffedd9)
+ d.panel(6.043,3.181,13.568,0,1.017,.291,'marbella-placa',g=>{
+  g.textAlign='center'
+  g.fillStyle='#393836'
+  g.font='bold 113px sans-serif'
+  g.fillText('64-41',512,112,986)
+ })
+ d.adoquin(6.111,17.481,3.281,1.266,0xb7a993)
  c(12.704,.756,15.659,4.98,1.487,.391,0xf3ead2)
  d.panel(12.704,.797,15.876,0,4.461,.781,'marbella-91',g=>{
   g.textAlign='center';g.fillStyle='#443d36';g.font='bold 61px sans-serif'
@@ -100,7 +160,7 @@ function marbella(d){
   g.font='bold 67px sans-serif';g.fillText('M A R B E L L A',512,119,773)
  })
  d.orientar()
- for(const [u,v,h] of [[-10.49,12.35,5.33],[.32,14.69,5.93],[17.28,15.45,6.14],[25.14,14.48,7.53]]){
+ for(const [u,v,h] of [[-10.49,12.35,5.33],[.32,14.69,5.93],[17.79,15.45,5.32],[28.942,14.279,7.12]]){
   d.arbol(X+u*cos(A)+v*sin(A),Z-u*sin(A)+v*cos(A),h,'arbol')
  }
 }
@@ -180,12 +240,23 @@ function trebol(d){
  d.orientar()
 }
 
+function tomaMarbella(vista,nombre,x,y,z,a,inclinacion,h,f){
+ const A=.7588
+ return {vista,nombre,origen:[-1874.1,-1770.7],
+  ojo:[-1874.1+x*cos(A)+z*sin(A),y,-1770.7-x*sin(A)+z*cos(A)],
+  rumbo:a-A,inclinacion,campo:360/PI*Math.atan(h/(2*f))}
+}
+
 export const rioVecinas58=[
- {id:'riomar-marbella-91',alturaJuego:10.44,pisosJuego:3,n:'Unidad Residencial Marbella',dir:'Calle 91 #64-31 · Altos de Riomar',
+ {id:'riomar-marbella-91',alturaJuego:13.33,pisosJuego:4,n:'Unidad Residencial Marbella',dir:'Calle 91 #64-41 · Altos de Riomar',
   x:-1849.495,z:-1763.62,a:-.831,elevacion:-.104,radio:146,
   alto:1.88,solidos:[[-1856.048,-1766.506,-1852.434,-1769.933,-1852.166,-1769.65,-1855.78,-1766.223]],
-  ocultar:[[-1874.1,-1770.7]],dibujar:marbella,alcance:'Vista oblicua desde El Trébol. Rótulo en el jardín y ventanas con baranda. Altura y número de módulos estimados',
-  edificio:{x:-1874.1,z:-1770.7,h:10.44,ancho:58.99,encuadre:.487,nombre:'Unidad Residencial Marbella'},fuente},
+  ocultar:[[-1874.1,-1770.7]],dibujar:marbella,
+  perspectivas:[
+   tomaMarbella('obra','Cuarta baranda',-.153,14.775,42.577,.7676,.5054,600,740.298),
+   tomaMarbella('placa','Dintel de la 91',5.083,2.113,22.932,.10216,-.11297,480,416)
+  ],alcance:'Placa 64-41, paños escalonados, jardín y rejas en tres fotos. Cuarta fila parcial. Altura, extremo occidental y fondo estimados.',
+  edificio:{x:-1874.1,z:-1770.7,h:13.33,ancho:58.99,encuadre:.487,nombre:'Unidad Residencial Marbella'},fuente},
  {id:'riomar-trebol-91',pisosJuego:4,n:'Edificio El Trébol',dir:'Calle 91 #64-58 · Frente a Altos de Riomar',
   x:-1855.783,z:-1758.548,a:2.339,elevacion:-.166,radio:144,
   // La base de la portería cae al lado de la planta registrada. Se bloquea solo ese rectángulo adicional.

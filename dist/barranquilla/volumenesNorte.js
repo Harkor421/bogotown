@@ -174,6 +174,7 @@ export const volumenesNorte={
  'villa-tikay':[[29.4565,0xc97957,9]],
  'riomar-torre-parque-64':[[31.08,0xe6e5da,9]],
  'riomar-casa-grande-57':[[22.56,0x895e4e,6]],
+ 'riomar-marbella-91':[[13.33,0xe8d4a6,4]],
  'riomar-trebol-91':[[12.48,0xefdcb1]],
  'riomar-montpellier':[[12.48,0xb65653]],
  'riomar-par-57':[[68.43,0xba7153]],
