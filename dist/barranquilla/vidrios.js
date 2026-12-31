@@ -244,7 +244,7 @@ export function acabadoTransparente(material){
 }
 
 export function acabadoLocal(material,soloVidrio=false){
- material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-7':'frente-urbano-11'
+ material.customProgramCacheKey=()=>soloVidrio?'panos-buenavista-8':'frente-urbano-12'
  material.onBeforeCompile=s=>{
   uniformesReflejos(s.uniforms)
   s.uniforms.solNorte=dia
@@ -491,10 +491,20 @@ export function acabadoLocal(material,soloVidrio=false){
      float interior=0.;
      if(qvZona.w>.5 && vivienda>.1 && tieneF>.5 && anchoF<.09 && tamF.x<7.){
       interior=vivienda*(1.-smoothstep(.027,.09,anchoF))*smoothstep(.30,.69,frente);
-      vec3 sala=habitacionQV(puntoV,luzV,direccion/max(.19,frente),habitacion,solNorte);
+      // Una corredera de varias hojas da a un solo recinto. Los perfiles
+      // físicos y su reflejo se mantienen en el plano exterior del cristal.
+      float cuartos=1.+step(4.78,tamF.x);
+      vec2 vanoSala=vec2(tamF.x/cuartos,tamF.y);
+      vec2 uvSala=locF/vanoSala+vec2(cuartos*.5,.5);
+      float moduloSala=clamp(floor(uvSala.x),0.,cuartos-1.);
+      uvSala.x-=moduloSala;
+      float semillaSala=semillaFrente(floor(perfil-locF+.5)+vec2(moduloSala*3.7,0.));
+      float hojasSala=max(1.,floor(vanoSala.x/1.55+.5));
+      vec3 sala=habitacionQV(uvSala,vanoSala,direccion/max(.19,frente),semillaSala,solNorte,
+       pared,hojasSala,anchoF,(1.-.88*sombraV)*(1.-.73*patioF));
       vidrio=mix(vidrio,sala*.72+outgoingLight*.11+reflejado*factor*filtroV*solV,interior);
      }
-     vidrio+=vec3(.065,.068,.062)*persiana*(.21+.79*solNorte)*queda;
+     vidrio+=vec3(.065,.068,.062)*persiana*(.21+.79*solNorte)*queda*(1.-interior);
      float encendida=step(.71,semillaFrente(floor(perfil*vec2(.26,.3))));
      vidrio+=vec3(.78,.402,.164)*encendida*(1.-interior)*(1.-solNorte)*(.32+panel*.33);
      vidrio*=1.-.34*division*queda;

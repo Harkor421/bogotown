@@ -6,7 +6,7 @@ const X=-3346.4,Z=-997.45,A=-2.81,C=cos(A),S=sin(A)
 const punto=(u,v)=>[X+u*C+v*S,Z-u*S+v*C]
 const ocultar=[[-3357.4,-1000.3],[-3345,-1001],[-3333.9,-1008.9],[-3357.8,-987.6]]
 const arena=0xe5ded0,crema=0xece7dd,marfil=0xf3f0e9,blanco=0xf0f2ee,
- azul=0x33465b,piedra=0xb1a598,tierra=0x946d57,cafe=0x674c40,metal=0xa9b5bf,
+ piedra=0xb1a598,tierra=0x946d57,cafe=0x674c40,metal=0xa9b5bf,
  cristal=0x73919e,vidrio=0x475964,sombra=0x2e3e49,verde=0x486954
 const inicio=5.86,paso=3.09,H=inicio+8*paso
 // Tramos del frente de los pisos altos de izquierda a derecha.
@@ -64,25 +64,35 @@ function podio(d,c){
 function paño(d,L,R,tipo){
  const {b,w}=tramo(d,L,R),h=H-inicio
  if(tipo==='banda'){
-  b(0,(H+inicio)/2,-1.98,w+.045,h,5.126,azul)
-  b(0,H+.16,-1.704,w+.112,.334,4.98,azul)
-  if(d.detalle)for(let j=0;j<26;j++)b(.36*sin(j*.38),inicio+.47+j*.948,.614,.18,.95,.074,verde)
+  // En la foto de la obra terminada el paño es beige y tiene
+  // dos pequeños huecos por piso. El jardín pertenece al render.
+  b(0,(H+inicio)*.5,-1.98,w+.045,h,5.126,0xc0a687)
+  b(0,H+.421,-1.704,w+.112,.881,4.98,0xbca891)
+  for(let i=0;i<8;i++){
+   const y=inicio+paso*i+2.037
+   for(const s of [-1,1]){
+    b(s*.187,y,.627,.279,.447,.123,sombra)
+    if(d.detalle)b(s*.187,y-.231,.69,.328,.056,.151,piedra)
+   }
+  }
   return
  }
  const terraza=tipo==='balcon'
  if(R===curva[8]){
   // El muro del último balcón llega al quiebre sin atravesar el retorno.
   b(0,(H+inicio)*.5,-1.554,w+.068,h,1.408,0x9a9188)
- }else b(0,(H+inicio)/2,-(terraza?3.36:2.52),w+.072,h,5.02,terraza?0x9a9188:arena)
- b(0,H+.16,-1.703,w+.096,.334,4.98,azul)
+ }else b(0,(H+inicio)/2,-(terraza?3.36:2.52),w+.072,h,5.02,terraza?0xa38d7d:0xcbac8e)
+ b(0,H+.432,-1.703,w+.096,.896,5.04,0xb29a83)
+ b(0,H+.907,-1.703,w+.157,.083,5.094,crema)
  for(let j=0;j<8;j++){
   const y=inicio+j*paso
   const an=w-(terraza ? .692 : .981),z=terraza?-.805:.048
   b(.012,y+1.503,z,an,terraza?2.492:1.754,.093,j%4===1?vidrio:sombra)
   if(terraza){
-   b(0,y,-.017,w+.094,.225,2.02,marfil)
+   b(0,y,-.017,w+.094,.242,2.02,marfil)
+   b(0,y+.431,.856,w+.043,.808,.165,0xf1f0e8)
    b(-w*.5+.113,y+1.513,.057,.219,paso,1.91,crema)
-   b(0,y+.608,.883,w-.135,.961,.059,cristal,true)
+   b(0,y+.927,.883,w-.135,.368,.059,cristal,true)
    b(0,y+1.109,.889,w-.052,.062,.076,metal)
   }
   if(!d.detalle)continue
@@ -91,9 +101,29 @@ function paño(d,L,R,tipo){
    b(0,y-.116,-.063,w-.26,.044,1.713,tierra)
   }else b(0,y+.612,.111,an+.246,.097,.23,crema)
   for(let i=-1;i<=1;i++)b(i*an*.451,y+1.5,z+.064,.051,terraza?2.52:1.767,.062,metal)
+  if(!terraza)b(.012,y+1.505,z+.076,.052,1.772,.06,metal)
+ }
+}
+// El patio de Sunset View permite distinguir un testero plano con
+// grupos de huecos. Se abre hacia atrás, dentro del contorno del podio.
+function lateral98A(d){
+ const {b,w}=tramo(d,[-17.553,-11.471],[-13.331,10.42])
+ b(0,(H+inicio)*.5,-2.278,w+.028,H-inicio,4.585,0xcbb49d)
+ b(0,H+.427,-2.047,w+.128,.94,4.496,0xb19c86)
+ b(0,H+.929,-2.047,w+.14,.091,4.52,0xe9e3da)
+ for(let i=0;i<8;i++){
+  const y=inicio+paso*i
+  for(const u of [-8.328,-4.52,-.739,2.961,7.268]){
+   const a=u>6?2.83:2.377
+   b(u,y+1.608,.068,a,1.51,.134,vidrio)
+   if(!d.detalle)continue
+   b(u,y+.814,.076,a+.184,.089,.214,crema)
+   for(const k of [-1,1])b(u+k*a*.176,y+1.608,.161,.049,1.51,.046,marfil)
+  }
  }
 }
 function laterales(d,c){
+ lateral98A(d)
  // En la foto aparecen dos pilas de balcones al doblar la esquina.
  paño(d,[15.92,9.84],[15.92,4.65],'balcon')
  paño(d,[15.92,4.65],[15.92,.11],'balcon')
@@ -104,12 +134,10 @@ function laterales(d,c){
   const y=inicio+i*paso
   for(let j=0;j<6;j++)c(-10.8+j*4.75,y+1.614,-12.16,3.148,1.719,.102,vidrio)
   for(let j=0;j<4;j++){
-   c(-13.266,y+1.59,-8.48+j*5.57,.102,1.714,2.97,vidrio)
    if(j<2)c(16.003,y+1.54,-3.13-j*4.05,.111,1.735,2.162,vidrio)
   }
   if(d.detalle){
    c(1.042,y,-12.173,28.67,.129,.207,crema)
-   c(-13.246,y,-1.426,.21,.113,19.68,crema)
   }
  }
 }
@@ -120,6 +148,8 @@ function cubierta(d,c){
  c(.623,H+1.62,-3.065,14.921,3.167,8.658,blanco)
  c(.711,H+3.322,-3.068,16.276,.306,9.751,marfil)
  c(.641,H+1.571,1.331,10.599,2.536,.172,vidrio)
+ c(.61,H+1.047,1.458,14.908,1.697,.171,0xb8a088)
+ for(const x of [-5.436,-4.548,1.936,5.91])c(x,H+2.027,1.588,.362,2.598,.634,arena)
  c(.361,H+.308,5.263,10.81,.166,4.473,0x62afba)
  d.losa(.361,H+.398,5.263,10.78,4.449,(g,w,h)=>{
   g.fillStyle='#54adb9';g.fillRect(0,0,w,h)
@@ -154,7 +184,7 @@ export const villaGaia=[{
  id:'villa-torre-gaia',n:'Torre de Gaia',dir:'Carrera 49D #98A-09 · Villa Santos',
  x,z,a:atan2(a-x,z-b),elevacion:-.228,radio:141,
  fuente:'https://www.jberingenieria.com/web/media/attachments/2024/05/27/portafolio-cyb-arquitectos-abril-2024_web2.pdf#page=14',
- alcance:'Pisos altos por posición en la foto de la pista. Entrada, planta y cubierta estimadas con imágenes del proyecto.',
+ alcance:'Pisos altos vistos desde Sunset View y la pista. Entrada, planta y cubierta estimadas con imágenes del proyecto.',
  alturaJuego:H+3.475,pisosJuego:10,alto:H+3.475,ocultar,solidos,dibujar,
  edificio:{x:X,z:Z,h:H+3.475,ancho:34.46,nombre:'Torre de Gaia',encuadre:.58},
  perspectivas:[{vista:'curva',nombre:'Balcones en la curva de la 49D',origen:[X,Z],

@@ -18,13 +18,13 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Villa Santos | 57 | 151 | 187 | 7 | 14 | 46 | 0 | 367 |
+| Villa Santos | 57 | 151 | 188 | 7 | 14 | 46 | 0 | 366 |
 | Riomar | 22 | 13 | 94 | 1 | 0 | 10 | 5 | 71 |
 | Altos De Riomar | 28 | 31 | 76 | 9 | 0 | 38 | 0 | 70 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 113 | 377 | 368 | 17 | 14 | 94 | 5 | 513 |
+| Total | 113 | 377 | 369 | 17 | 14 | 94 | 5 | 512 |
 
-875 huellas tienen alguna referencia visual del sitio o del conjunto, con 815 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 626 huellas con modelo.
+876 huellas tienen alguna referencia visual del sitio o del conjunto, con 816 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 625 huellas con modelo.
 
 [Revisar 1890 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
@@ -695,7 +695,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | villa-99-arcos-piedra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | villa-alameda-100 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-alameda-towers | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
-| villa-alcatraces | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| villa-alcatraces | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | villa-alero-50 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-alpha | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | villa-altos | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |

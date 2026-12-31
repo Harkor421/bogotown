@@ -155,7 +155,8 @@ export const reflejoLocal=`${cubiertasQV}
  uniform float qvTarde;
  // Intersección analítica con una habitación detrás del vidrio. La ventana
  // y los objetos se miden en metros. El mobiliario solo sugiere profundidad.
- vec3 habitacionQV(vec2 uv,vec2 vano,vec2 fuga,float semilla,float dia){
+ vec3 habitacionQV(vec2 uv,vec2 vano,vec2 fuga,float semilla,float dia,
+                   vec3 fachada,float hojas,float pixel,float accesoLuz){
   vec2 p=(uv-.5)*vano;
   vec2 mitad=max(vano*.5+vec2(.54,.22),vec2(1.57,1.36));
   float largo=2.72+semilla*1.56;
@@ -169,6 +170,26 @@ export const reflejoLocal=`${cubiertasQV}
   float sombra=mix(min(max(borde.x,borde.y),largo-fin),min(borde.x,borde.y),pared);
   float luz=.42+.34*pared+.24*smoothstep(-1.24,.91,q.y);
   luz*=.56+.44*smoothstep(.0,.48,sombra);
+  // Proyectar hacia el sol desde el primer plano que corta el rayo.
+  // Las jambas del vano y la barra entre hojas dan sombra dentro del
+  // cuarto. El haz se ensancha con la profundidad y con el píxel.
+  float caraSol=dot(qvSol,fachada);
+  float diurno=dia*smoothstep(.024,.29,caraSol)*smoothstep(.018,.116,qvSol.y);
+  vec2 solInterior=vec2(dot(qvSol.xz,vec2(fachada.z,-fachada.x)),qvSol.y);
+  vec2 cruce=q+fin*solInterior/max(.12,caraSol);
+  float difusion=.017+.012*fin+pixel*1.16;
+  vec2 pasoLuz=.5*vano-abs(cruce);
+  float haz=smoothstep(-difusion,difusion,min(pasoLuz.x,pasoLuz.y));
+  float tramo=vano.x/max(1.,hojas);
+  float junta=abs(mod(cruce.x+vano.x*.5+tramo*.5,tramo)-tramo*.5);
+  float travesano=1.-smoothstep(.0,.02+difusion,junta);
+  haz*=1.-travesano*min(1.,.038/difusion);
+  // Techo y suelo reciben luz de forma distinta. El plano lateral
+  // depende del sentido de fuga. La cortina queda delante de la luz.
+  float recibe=mix(max(0.,-sign(fuga.x)*solInterior.x),max(0.,caraSol),pared);
+  recibe=mix(recibe,max(0.,-sign(fuga.y)*solInterior.y),step(t.y,min(t.x,largo)));
+  float rayo=haz*diurno*recibe*accesoLuz;
+  luz+=rayo*(1.67-.49*step(.25,semilla));
   vec3 color=mix(vec3(.93,.87,.77),vec3(.34,.233,.167),piso);
   // Cuadro sobre la pared del fondo, en una parte de las habitaciones.
   vec2 lienzo=abs(q-vec2(semilla*1.12-.55,.26));
@@ -182,8 +203,15 @@ export const reflejoLocal=`${cubiertasQV}
   vec2 velo=p+fuga*.143;
   float ancho=abs(velo.x)/vano.x;
   float tela=smoothstep(.31,.345,ancho+semilla*.084)*step(.25,semilla);
-  float pliegue=.79+.18*cos(velo.x*47.+.31*sin(velo.y*2.7));
+  float pliegue=.79+.18*cos(velo.x*47.+.31*sin(velo.y*2.7))*(1.-smoothstep(.029,.068,pixel));
   color=mix(luz*color,vec3(.92,.875,.81)*pliegue,tela*.81);
+  // La cara interior del muro se descubre al mirar en diagonal. La
+  // profundidad de la jamba es independiente de la de la habitación.
+  vec2 bordeHueco=abs(p+fuga*.168)-vano*.5;
+  float marcoInterior=smoothstep(-pixel-.006,pixel+.006,max(bordeHueco.x,bordeHueco.y));
+  float tira=1.-smoothstep(0.,.137,max(bordeHueco.x,bordeHueco.y));
+  vec3 canto=mix(vec3(.164,.154,.131),vec3(.58,.557,.513),tira);
+  color=mix(color,canto,marcoInterior*.91);
   float noche=mix(.014,.55,step(.53,semilla));
   vec3 luzInterior=mix(vec3(1.,.571,.266)*noche,vec3(.125,.139,.153),dia);
   return color*luzInterior;

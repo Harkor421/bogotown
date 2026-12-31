@@ -101,6 +101,62 @@ function bloqueBahamas(d,p,i){
 
 // Pabellón transversal sobre el patio y ala longitudinal escalonada. El
 // retranqueo de 4,7 m da a la calle 98A y se conserva hasta la cornisa.
+// El reverso de los dos pabellones converge delante de Torre de Gaia.
+// Remate, testero y cubiertas consultados en la vista 516762184.
+function patiosAlcatraces(d,b,i){
+ const plano=0xdad3bf,franja=0x94acbd,peto=0xc8c4b8
+ if(!i){
+  // Pabellón corto. En el centro se ve un cuerpo elevado tras un arco.
+  b(3.511,14.026,-1.17,3.918,2.569,3.514,0xe5d4b4)
+  b(3.516,15.379,-1.171,4.113,.147,3.656,cal)
+  b(4.237,13.764,-2.973,1.364,1.949,.086,0x80776d)
+  b(3.941,12.951,-3.306,11.686,.478,.23,peto)
+  b(-5.479,12.985,-3.946,8.441,.49,.211,peto)
+  b(1.87,11.298,-3.477,2.213,2.762,.397,0x382b27)
+  d.dintel(1.87,12.115,-3.862,2.264,1.208,.286,Math.PI,0xe7d6bb)
+  b(-3.939,10.969,-4.088,2.663,2.822,.152,oscuro)
+  b(-8.286,10.88,-4.071,1.493,2.358,.164,oscuro)
+  for(const u of [-3.728,-4.026])b(u,10.973,-4.182,.059,2.39,.079,metal)
+  b(-9.827,10.787,-3.145,.194,.687,1.062,oscuro)
+  if(d.detalle){
+   for(const u of [-2.84,-5.055])b(u,10.984,-4.19,.317,2.547,.103,0x574338)
+   b(-9.956,10.79,-3.141,.044,.697,.088,cal)
+   b(-8.285,9.767,-4.154,1.471,.176,.169,0xa39889)
+   b(-6.516,12.995,-2.988,4.697,.084,.147,metal)
+  }
+  return
+ }
+ // Alero claro del ala larga. Bajo los dos parasoles azul grisáceo
+ // asoman ventanas individuales y un vano estrecho.
+ b(-.02,12.795,-5.453,32.023,.292,.176,peto)
+ b(-.018,12.977,-5.434,32.091,.082,.274,cal)
+ b(.063,13.021,.685,31.941,.53,.194,plano)
+ for(const [x,w] of [[-11.57,8.454],[.352,7.212]]){
+  b(x,12.147,-5.822,w,1.066,.559,franja)
+  b(x,12.708,-5.827,w+.08,.093,.599,cal)
+  b(x,11.597,-5.815,w,.057,.572,0x576e7e)
+  for(const s of [-1,1]){
+   const a=x+s*(w/2-.254)
+   b(a,11.207,-5.615,.433,2.621,.443,0xdbc9a7)
+   if(d.detalle)b(a,11.644,-6.108,.452,1.956,.054,0x595042)
+  }
+ }
+ for(const [x,w] of [[-14.234,1.443],[-8.238,.759],[-5.001,.647],[-2.632,1.161],[2.601,2.882],[5.81,1.962]]){
+  b(x,10.846,-5.519,w,2.273,.146,oscuro)
+  if(d.detalle){
+   for(const s of [-1,1])b(x+s*w*.261,10.923,-5.613,.042,2.094,.056,metal)
+   b(x,10.017,-5.654,w+.049,.341,.127,0x666861)
+  }
+ }
+ for(const x of [-12.824,-2.323]){
+  b(x,12.894,-4.381,.391,.261,1.738,metal)
+  b(x,13.131,-4.496,.544,.217,.959,plano)
+ }
+ if(!d.detalle)return
+ for(const x of [-15.839,-14.961,-14.144])b(x,13.083,-2.987,.053,.668,.053,0xbec1bd)
+ b(-15.047,13.411,-3.002,1.671,.047,.043,0xbec1bd)
+}
+
 function alaAlcatraces(d,p,i){
  const {b,balcon,hueco,costado,puerta}=alzado(d,p)
  const x=i?-.01:.042,w=i?32.02:19.58,z=i?.751:3.799,f=i?-5.462:-3.322
@@ -129,7 +185,7 @@ function alaAlcatraces(d,p,i){
    if(j&&k%3===1)balcon(u,y,v+.041,3.072,marfil,true)
    else if(j&&k%2===0)ventanal(u,y+1.612,v)
    else hueco(u,y+1.612,v+.032,k%2?1.943:2.519,1.481,k%2?oscuro:vidrio,3,j===0)
-   b(u,y+1.61,i?f-.035:u<0?-3.998:f-.044,1.846,1.472,.098,vidrio)
+   if(j<3||i&&u>7||!i&&u>4)b(u,y+1.61,i?f-.035:u<0?-3.998:f-.044,1.846,1.472,.098,vidrio)
   }
   for(const s of [-1,1]){
    // Desde Villa Sofía asoma un testero claro con huecos oscuros y
@@ -139,7 +195,7 @@ function alaAlcatraces(d,p,i){
     b(t,y+1.726,-.368,.161,1.758,2.876,oscuro)
     b(t-.038,y+.897,-.368,.197,.242,3.055,marfil)
     for(const k of [-1,1]){
-     costado(t,y+1.665,k*2.814,1.21,-1)
+     if(k>0||j<3)costado(t,y+1.665,k*2.814,1.21,-1)
      b(t-.095,y+1.746,k*.702-.368,.102,1.77,.113,cal)
     }
     b(t,y+2.901,-.021,.211,.137,7.49,cal)
@@ -153,6 +209,7 @@ function alaAlcatraces(d,p,i){
   b(i?-4.82:x,y+2.968,z+.08,i?22.202:w,.11,.23,arena)
   if(i)b(11.13,y+2.968,5.537,9.671,.109,.223,arena)
  }
+ patiosAlcatraces(d,b,i)
  const portal=i?-3.48:0
  b(portal,6.345,z+.061,1.911,12.27,.317,piedra)
  puerta(portal,z+.27,1.951,verde)
@@ -378,11 +435,17 @@ function unidadBahamas(){
 
 const costadosSofia=tramos(ejeSofia,2)
 export const alamedaCasas=[
- visita('alcatraces','Los Alcatraces','Calle 98A #49D-25',
+ {...visita('alcatraces','Los Alcatraces','Calle 98A #49D-25',
   'https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-villa-santos-barranquilla-3852884',
-  'Ventana interior y arbolado · cuatro niveles por cuerpo, frentes pendientes de foto',814815364,alcatraces,alaAlcatraces,
+  'Cubiertas y parte posterior por posición desde Sunset View. Ventana interior documentada. Faltan los accesos.',814815364,alcatraces,alaAlcatraces,
   [-3337.28,-1043.881,1.134],[-2.9,12.576],[1,'Los Alcatraces','49D-25'],
   [[-3367.2,-1027.6,8.76],[-3355.3,-1020.7,7.51],[-3332.12,-1058.01,6.461],[-3353.12,-1060.13,5.375,1]]),
+  perspectivas:[
+   {vista:'con-gaia',nombre:'Desde Sunset View hacia Gaia',origen:[-3361,-1107.5],
+    ojo:[-3372.429,23.754,-1097.295],rumbo:2.732,inclinacion:.08991,campo:34.07,encuadre:.298},
+   {vista:'parasoles',nombre:'Parasoles y azoteas',origen:[-3342.4,-1058],
+    ojo:[-3359.842,16.773,-1073.451],rumbo:2.455,inclinacion:.331,campo:50,encuadre:.432}
+  ]},
  {...villaSofia,solidos:[...villaSofia.solidos,...costadosSofia.map(t=>t.limite)],
   dibujar(d){
    villaSofia.dibujar(d)
