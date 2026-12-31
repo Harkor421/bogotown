@@ -1,3 +1,4 @@
+import {volumenesNorte} from '../../../dist/barranquilla/volumenesNorte.js'
 // Prueba de anclaje al POT, sustitución visual y construcción de las
 // instancias de Villa Santos. Se ejecuta con Node 20 o posterior.
 import {Raycaster,Vector3,PerspectiveCamera} from '../../../dist/three.module.min.js'
@@ -150,7 +151,7 @@ for(const [detalle,mallas] of galerias48.entries()){
  const grupo=[...mallas.values()].flat()
  const casos=[
   ['villa-alameda-100','balcones-48',80.76],
-  ['villa-alameda-100','patio-48',125.66],
+  ['villa-alameda-100','patio-48',124.01],
   ['villa-alameda-towers','marco-48',140.22]
  ]
  for(const [id,nombre,distancia] of casos){
@@ -226,4 +227,41 @@ for(const [detalle,mallas] of galerias48.entries()){
   console.log(id,'· 72 puntos de piscina, error de los círculos',errores)
   assert.ok(Math.max(...errores)<17,id+' · contraste desde el balcón')
  }
+}
+
+// La vista de Sunset reúne los dos bloques de Alameda 100 y el marco
+// de Alameda Towers. Se miden los mismos puntos con y sin recalibración.
+{
+ const v=red.norte.get('villa-48-panos').perspectivas.find(t=>t.vista==='panorama-48')
+ function error(ajuste,torres){
+  const cam=new PerspectiveCamera(ajuste?v.campo:55.498,4/3,.04,220)
+  const [x,y,z]=v.ojo
+  cam.position.set(x,y+cota(...v.origen),z)
+  cam.rotation.set(ajuste?-v.inclinacion:-.056,ajuste?-v.rumbo:1.899,0,'YXZ')
+  cam.updateMatrixWorld(true)
+  const err=[]
+  function grupo(X,Z,g,puntos){
+   const C=Math.cos(g),S=Math.sin(g)
+   for(const [u,h,w,a,b] of puntos){
+    const p=new Vector3(X+C*u+S*w,h+cota(X,Z),Z-S*u+C*w).project(cam)
+    err.push((490+490*p.x-a)**2+(367.5-367.5*p.y-b)**2)
+   }
+  }
+  const [[o],[e]]=volumenesNorte['villa-alameda-100']
+  const E=torres?e:50.9,O=torres?o:47.85
+  grupo(-3710.795,-943.921,-.480762,[
+   [15.12,E,-37.38,84,127],[0,E,-37.38,250,170],[6.758,E,-38.78,183,149],
+   [15.12,1.11,-37.38,120,683],[0,5.15,-37.38,250,587],[3.34,5.15,-38.8,215,600]])
+  grupo(-3745.43,-948.28,-.49,[
+   [11.36,O,-16.1,257,228],[-11.36,O,-16.1,420,244],
+   [.185,O+2.81,-15.58,345,204],[5.24,O+2.81,-15.58,307,199]])
+  grupo(-3775.33,-982.98,-.551,[
+   [13.35,50.22,-22.08,547,285],[13.35,50.22,-.61,467,292],
+   [3,53.76,-15.44,543,262],[-9.26,50.31,-23.49,626,300],
+   [13.35,43.65,-22.08,547,321],[-9.26,43.65,-23.49,624,333]])
+  return Math.sqrt(err.reduce((a,b)=>a+b,0)/err.length)
+ }
+ const antes=error(false,false),camara=error(true,false),ahora=error(true,true)
+ assert.ok(ahora<camara&&ahora<antes*.6)
+ console.log('Alameda · 16 controles, original, cámara y alturas',antes,camara,ahora)
 }

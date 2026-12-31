@@ -112,7 +112,7 @@ const solar=huella('villa-48-panos','Paneles junto a la 48','Carrera 48 junto a 
  [20.51,4.674],[[-84.4,-71.6],[-81.6,-70.3],[-80.7,-72.2],[-75.1,-69.6],[-75.7,-68.4],[-72.8,-67],[-68.6,-76],[-79.8,-81.3]],
  5.912,1,[20.434,20.957],[20.541,8.107],[33.861,17.533,19.419],2,paños)
 solar.perspectivas.push(terraza48(...solar.ocultar[0],5.752,'Cubiertas de la esquina'),{vista:'panorama-48',nombre:'La 48 desde Sunset',origen,ojo,
- rumbo:-1.899,inclinacion:.056,campo:55.498,encuadre:.701})
+ rumbo:-1.916,inclinacion:0.063,campo:57.12,encuadre:0.72575})
 export const villaCubiertas48=[solar,
  huella('villa-100-cubierta','Casa frente a Sunset','Calle 100 entre la 48 y la 49C',
   'Dos plantas del mapa. Solo asoma una esquina clara en la panorámica. Alzado y acceso aproximados.',

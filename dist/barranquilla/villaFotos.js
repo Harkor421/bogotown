@@ -402,7 +402,17 @@ function remateTowers(d,c){
  c(12.977,46.841,-3.465,.681,6.48,5.71,hueso)
  for(const h of [43.644,50.089])c(1.917,h,-22.597,22.377,.516,1.793,hueso)
  for(const u of [-8.943,-5.56,-.486,4.198,9.179])c(u,46.924,-22.909,.427,6.549,1.138,hueso)
- c(11.021,46.858,-22.497,4.496,6.892,1.934,hueso)
+ // El extremo del marco contiene dos huecos en sombra, uno por planta.
+ for(const u of [9.34,12.819])c(u,46.858,-22.497,.682,6.892,1.934,hueso)
+ for(const y of [45.184,48.396]){
+  c(11.084,y,-22.011,2.938,2.863,.267,oscuro)
+  c(11.061,y-.946,-23.07,2.815,.788,.119,0x536567)
+  if(d.detalle){
+   c(11.045,y,-22.25,.072,2.801,.083,acero)
+   c(11.061,y-.531,-23.164,2.92,.063,.064,marfil)
+  }
+ }
+ c(11.071,46.825,-22.588,3.118,.427,1.798,hueso)
  for(const y of [45.206,48.315]){
   c(6.957,y,-22.192,3.837,2.57,.203,oscuro)
   c(-2.949,y,-22.259,3.963,2.431,.198,sombra)
@@ -496,12 +506,14 @@ const gris100=0x877166,beige100=0xe5d1b1,cristal100=0x416c70
 // Paños que miran al conjunto Villa Marisol. En la foto de Sunset
 // las sombras se interrumpen en el mismo sitio en cada nivel.
 // Las posiciones de las divisiones más finas son aproximadas.
+// Las dos alas comparten el nivel de losa sobre la base del salón.
+const paso100=3.32,altura100=5.15+15*paso100
 function patios100(d,c,oriental){
  const fondo=oriental?-37.382:-16.094
- const p=oriental?15:14,ladrillo=0xad6148,hueso=0xe4d4c0
+ const p=15,H=altura100,ladrillo=0xad6148,hueso=0xe4d4c0
  const claro=0xddd0b7,aluminio=0x949b98
  for(let j=0;j<p;j++){
-  const y=5.15+3.05*j
+  const y=5.15+paso100*j
   const luz=j%4,amplio=oriental||j>p-5
   d.planta('patio-100-'+(oriental?'este':'oeste')+'-'+luz+'-'+amplio,0,y,fondo,0,1,b=>{
    function hueco(u,w,h,t,s=.068){
@@ -537,14 +549,25 @@ function patios100(d,c,oriental){
     balcon(9.118,2.011,1.109,claro)
     balcon(13.016,1.541,.912,claro)
     hueco(11.626,.361,.413,0x653932)
-    b(7.293,1.486,-.195,.884,3.051,.435,ladrillo)
+    // Nichos pequeños sobre fondo de ladrillo de las dos crujías.
+    b(13.023,-.098,-.654,1.152,.162,.821,claro)
+    b(9.108,-.112,-.754,1.514,.191,.917,hueso)
+    if(d.detalle){
+     b(11.638,1.551,-.187,.041,.388,.043,aluminio)
+     b(3.354,1.508,-.312,1.84,2.356,.064,luz===1?0xb9a795:0x6c7573)
+     b(4.302,1.51,-.357,.071,2.421,.073,0x463934)
+    }
+    b(7.293,1.486,-.195,.884,paso100+.001,.435,ladrillo)
    }else{
     balcon(7.762,7.165,1.612,claro)
     if(amplio)balcon(2.118,4.272,1.311,claro)
     else hueco(2.179,3.081,1.912,luz?cristal100:sombra)
     balcon(-3.921,1.915,.957,hueso)
     hueco(-1.363,1.604,1.574,luz?oscuro:cristal100)
-    hueco(-7.216,2.462,1.753,0x615d55)
+    hueco(-7.216,2.462,1.753,luz===2?0x8c9894:0x574d45)
+    if(d.detalle)for(const u of [-7.216,-10.297]){
+     b(u,1.712,-.252,u===-7.216?2.448:1.356,.046,.064,aluminio)
+    }
     hueco(-10.297,1.341,1.682,luz?cristal100:sombra)
     b(11.417,1.521,1.682,.18,2.545,3.572,0x3e4847)
     b(11.759,.117,1.629,1.113,.251,5.744,claro)
@@ -556,22 +579,29 @@ function patios100(d,c,oriental){
   })
  }
  if(oriental){
-  c(3.321,50.654,fondo-.778,6.874,.561,1.535,hueso)
-  c(9.124,50.631,fondo-.616,2.122,.516,1.194,hueso)
-  c(13.019,50.635,fondo-.412,1.679,.481,1.146,claro)
-  c(14.981,49.288,fondo+.824,.665,3.244,2.016,claro)
+  c(3.321,H-.246,fondo-.778,6.874,.561,1.535,hueso)
+  c(9.124,H-.269,fondo-.616,2.122,.516,1.194,hueso)
+  c(13.019,H-.265,fondo-.412,1.679,.481,1.146,claro)
+  c(14.981,H-1.612,fondo+.824,.665,3.244,2.016,claro)
   c(6.749,2.859,fondo-.142,13.169,3.622,.228,0x28383e)
+  // Lamas de ventilación sobre el zócalo, junto al jardín.
+  if(d.detalle)for(let i=0;i<13;i++){
+   c(9.18,1.622+.221*i,fondo-.308,3.978,.116,.117,0x69594d)
+   c(3.689,1.621+.221*i,fondo-.308,5.738,.108,.133,0x516067)
+  }
   for(const x of [.481,6.899,11.49,14.112])c(x,2.337,fondo-.249,.469,5.553,.758,ladrillo)
   c(6.676,1.283,fondo-.617,13.464,.329,1.434,0x88644c)
  }else{
-  c(5.537,47.866,fondo-.727,11.773,.543,1.752,hueso)
-  c(11.709,47.886,fondo+1.596,1.329,.478,5.928,claro)
-  c(2.734,48.964,fondo+3.082,5.118,2.196,5.086,gres)
-  c(2.748,50.356,fondo+3.145,5.027,.601,4.772,ladrillo)
-  c(3.531,49.213,fondo+.479,1.418,.891,.228,0x6d4635)
-  c(-5.444,49.234,fondo+5.024,6.344,2.539,4.474,ladrillo)
-  c(-5.418,50.537,fondo+4.989,6.564,.219,4.678,0xb9734c)
-  c(-5.519,48.541,fondo+2.769,2.693,1.107,.115,0x68483d)
+  c(6.813,2.527,fondo-.124,8.665,3.825,.186,0x414445)
+  for(const u of [2.644,5.533,8.428,11.115])c(u,2.425,fondo-.193,.534,5.427,.532,ladrillo)
+  c(5.537,H+.016,fondo-.727,11.773,.543,1.752,hueso)
+  c(11.709,H+.036,fondo+1.596,1.329,.478,5.928,claro)
+  c(2.734,H+1.114,fondo+3.082,5.118,2.196,5.086,gres)
+  c(2.748,H+2.506,fondo+3.145,5.027,.601,4.772,ladrillo)
+  c(3.531,H+1.363,fondo+.479,1.418,.891,.228,0x6d4635)
+  c(-5.444,H+1.384,fondo+5.024,6.344,2.539,4.474,ladrillo)
+  c(-5.418,H+2.687,fondo+4.989,6.564,.219,4.678,0xb9734c)
+  c(-5.519,H+.691,fondo+2.769,2.693,1.107,.115,0x68483d)
  }
 }
 
@@ -612,7 +642,7 @@ function planta100(b,detalle){
 }
 function torrePiscina100(d){
  const {c:b,cuerpo,vidrio}=obra(d,...torre100)
- const H=50.9
+ const H=altura100
  cuerpo(7.56,-.15,15.12,37.23,H,gres)
  cuerpo(-2.847,-.15,5.694,8.058,H,gres)
  b(15.173,H*.5,-18.278,.233,H,3.258,beige100)
@@ -620,7 +650,7 @@ function torrePiscina100(d){
  b(6.108,H*.5,.168,.784,H,.709,0x77422f)
  b(-2.809,H*.5,.361,.918,H,1.085,0x804831)
  for(let j=0;j<15;j++){
-  const y=5.15+3.05*j
+  const y=5.15+paso100*j
   d.planta('alameda-vista-calle-100',0,y,0,0,1,v=>planta100(v,d.detalle))
   if(j>=5&&j%2===1){
    b(10.731,y-.025,-.074,8.927,.247,.388,gris100)
@@ -628,8 +658,8 @@ function torrePiscina100(d){
   }
  }
  patios100(d,b,true)
- b(10.524,50.536,-.055,9.361,.729,.569,0xad7656)
- b(1.684,50.519,.421,8.451,.748,1.711,caliza)
+ b(10.524,H-.364,-.055,9.361,.729,.569,0xad7656)
+ b(1.684,H-.381,.421,8.451,.748,1.711,caliza)
  b(7.527,H+.241,-11.662,14.898,.369,20.635,beige100)
  b(7.866,H+1.793,-16.966,10.875,3.57,8.326,gres)
  b(10.543,H+1.827,-20.474,4.681,3.69,2.714,beige100)
@@ -760,14 +790,14 @@ const vistas100=[
 
 function alameda(d){
  const {c,nombre,vidrio,balcon,cuerpo,escalinata,jardin}=obra(d,-3745.43,-948.28,-.49)
- const fondo=16.1,H=47.85,p=14
+ const fondo=16.1,H=altura100,p=15
  cuerpo(0,-1.4,22.73,fondo-1.4,H,gres)
  const z=-2.45
  c(-5.92,H/2,-1.43,3.57,H,1.65,caliza)
  for(let i=0;i<p;i++){
-  const y=5.15+i*3.05
+  const y=5.15+i*paso100
   for(const [u,w,b] of [[-9.44,3.64,-1.43],[-1.55,5.34,-1.43],[9.21,3.93,z]]){
-   if(b< -2)c(u,y+1.49,b+.58,4.33,3.06,1.23,gres)
+   if(b< -2)c(u,y+1.49,b+.58,4.33,paso100+.01,1.23,gres)
    const v=b< -2?-1.12:b
    vidrio(u,y+1.33,v+.11,w-.39,2.51,i%3?cristal:agua,2)
    balcon(u,y,v,w,caliza,agua)

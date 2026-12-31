@@ -6,7 +6,7 @@
 
 En la imagen de 512 × 384 se ajustaron 17 puntos de control con diferente peso, entre ellos varias esquinas de las cubiertas del Boreal, Lanzerotti, Alameda, las casas de Marisol, Villas de Santa Lucía y el 100-55 de la 49C. La raíz del error cuadrático medio ponderado sobre los 17 controles ronda los 13 píxeles. Se conserva la diferencia en el registro para evitar que una estimación del techo se convierta en un dato de pisos medido.
 
-El primer ajuste situaba el ojo en (−3629,04, −1029,928), 35,289 m sobre la cota del origen (−3619,9, −1016,9). Al incluir el modelo de la terraza asomaba una esquina del alero en la parte superior izquierda. Un desplazamiento de 28 cm permite mirar por fuera de la baranda. El ojo final queda en (−3629,318, −1029,928) a la misma altura, con rumbo −1,899 rad, inclinación 0,056 rad y campo vertical de 55,498°. Las cámaras `terraza-48` amplían los cuerpos desde ese mismo punto.
+El primer ajuste situaba el ojo en (−3629,04, −1029,928), 35,289 m sobre la cota del origen (−3619,9, −1016,9). Al incluir el modelo de la terraza asomaba una esquina del alero en la parte superior izquierda. Un desplazamiento de 28 cm permite mirar por fuera de la baranda. En el ajuste inicial el ojo quedaba en (−3629,318, −1029,928) a la misma altura, con rumbo −1,899 rad, inclinación 0,056 rad y campo vertical de 55,498°. Las cámaras `terraza-48` amplían los cuerpos desde ese mismo punto.
 
 ## Registro por huella
 
@@ -28,3 +28,5 @@ El mapa consigna **una planta**. El ajuste de la cámara se realizó sin usar su
 Se verificaron las mallas en dos grados de detalle, con Three.js, relieve del juego y lienzo simulado. Al incorporar Sunset 100, Alameda 100, Alameda Towers y Génesis, los 18 rayos de cámara dedicados a una pieza alcanzan su modelo y el de la panorámica encuentra primero Alameda Towers a unos 137 m. En el orden de la tabla se contaron 28/35, 55/108, 254/392, 396/590, 203/485 y 266/536 instancias. No aparecieron vértices en plantas ajenas. Hasta 2,01 m sobre el terreno los elementos quedan fuera de la calzada. La copa alta del árbol junto al cierre de Santa Lucía sobrevuela parte de la vía. No se simularon los transeúntes ni el tránsito.
 
 Contornos de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright). La [nomenclatura del Distrito](https://miciudad.barranquilla.gov.co/server/rest/services/catastro/datosabiertos/MapServer/105) sirve como indicio para la 49C. Las placas y las fuentes catastrales de cada modelo se detallan en sus fichas enlazadas.
+
+La [revisión de las dos torres de Alameda](villaFotos.md) conserva ese punto de toma. La panorámica general usa ahora rumbo −1,916 rad, inclinación 0,063 rad y 57,12° de campo vertical. Las vistas individuales siguen apuntando a sus respectivos edificios.
