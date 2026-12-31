@@ -47,6 +47,7 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-54-planta-91-67':1,'riomar-54-planta-91-79':1,'riomar-54-planta-91-95':1,'riomar-54-planta-91-113':1,'riomar-54-planta-91-124':1,'riomar-54-planta-91-108':1,'riomar-54-planta-91-94':1,'riomar-54-planta-91-76':1,'riomar-54-planta-91-46':1,'riomar-54-planta-91-28':1,'riomar-54-planta-54-11':1,'riomar-58-200':1,'riomar-58-234':1,'riomar-58-180':1,'riomar-58-entre':1,'riomar-58-126':1,'riomar-58-197':1,'riomar-58-anexo':1,'riomar-59-167':1,'riomar-59-151':1,'riomar-59-205':1,'riomar-86-esquina-59':1,
  'riomar-balcon-64b':1,'riomar-gris-64b':1,'riomar-teja-64b':1,'riomar-chicamocha':1,'riomar-94-56-58':1,'riomar-94-56-42':1,
  'riomar-59-139':1,'riomar-59-125':1,'riomar-59-103':1,'riomar-59-154':1,'riomar-59-116':1,'riomar-59-104':1,'riomar-59b-129':1,'riomar-fondo-129':1,'riomar-59b-88':1,
  'riomar-54-91-150':1,'riomar-54-franja':1,

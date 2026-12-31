@@ -29,12 +29,125 @@ function elementos(d){
  return {c,reja,mata,marco}
 }
 
+
+// Fachada del patio. Vistas 3 y 8 del MLS. Esquema de medidas en rioCasas.md.
+const origenAletas=[-1773.8,-1341.4]
+function sitio(x,z){
+ const a=.689338
+ return [origenAletas[0]+cos(a)*x-sin(a)*z,origenAletas[1]+sin(a)*x+cos(a)*z]
+}
+
+function reflejos(g,w,h){
+ const fondo=g.createLinearGradient(0,h,w,0)
+ fondo.addColorStop(0,'#348f9c')
+ fondo.addColorStop(.51,'#83c7c7')
+ fondo.addColorStop(1,'#49a8b7')
+ g.fillStyle=fondo
+ g.fillRect(0,0,w,h)
+ g.lineWidth=2
+ g.strokeStyle='rgba(0,62,98,.22)'
+ g.beginPath()
+ for(let x=0;x<=w;x+=w/52){g.moveTo(x,0);g.lineTo(x,h)}
+ for(let y=0;y<=h;y+=h/27){g.moveTo(0,y);g.lineTo(w,y)}
+ g.stroke()
+ // Arcos pequeños y discontinuos, sin incorporar píxeles del aviso.
+ for(let i=0;i<483;i++){
+  const x=(.754877666*i%1)*w,y=(.569840291*i%1)*h
+  g.strokeStyle=i%5?'rgba(208,253,247,.37)':'rgba(24,100,104,.24)'
+  g.beginPath()
+  g.moveTo(x,y)
+  g.quadraticCurveTo(x+13,y+8*sin(i),x+18+12*cos(i*3),y-1.8)
+  g.stroke()
+ }
+}
+
+function patioAletas(d,c){
+ const mocha=0x403836,lino=0xe0cdb4,loza=0xe7d8bf,azul=0x2f6490
+ // Ventanal de dos tramos. Las divisiones del tramo derecho se estiman.
+ c(3.52,1.588,-8.899,10.571,3.134,.179,mocha)
+ for(let j=0;j<6;j++){
+  const x=-.878+1.759*j
+  c(x,1.329,-8.999,1.695,2.42,.068,[0x647271,0x46534e,0x7b817a,0x525958][j%4])
+  c(x,2.846,-8.999,1.695,.506,.068,0x849794)
+  if(!d.detalle)continue
+  d.cristalClaro(x,1.329,-9.043,1.675,2.387,.035,0x9caba4)
+  d.cristalClaro(x,2.846,-9.043,1.675,.492,.035,0xa2b4b1)
+  c(x-.871,1.586,-9.026,.053,3.13,.118,mocha)
+  if(j===1||j===4)c(x+.77,1.099,-9.089,.041,.41,.063,0xb9bbb2)
+ }
+ for(const y of [.082,2.557,3.129])c(3.52,y,-9.048,10.625,.068,.089,mocha)
+ c(3.508,3.201,-9.016,10.831,.149,.454,marfil)
+ c(3.508,6.578,-8.916,10.831,.164,.233,nieve)
+ for(const x of [-.796,7.978]){
+  c(x,4.943,-8.86,1.244,1.609,.152,marfil)
+  c(x,4.943,-8.959,1.121,1.49,.073,0x546565)
+  for(const k of [-1,1])c(x+k*.575,4.959,-9.018,.113,1.652,.298,cal)
+  c(x,4.116,-9.054,1.319,.102,.359,nieve)
+  if(d.detalle)for(let j=0;j<6;j++)c(x,4.262+.235*j,-9.027,1.097,.054,.091,0xb9bbb2)
+ }
+ // El suelo desciende hacia el fondo. La terraza se apoya en un zócalo.
+ c(3.519,-.315,-12.966,11.585,.572,8.25,lino)
+ for(const x of [-2.177,9.218])c(x,1.034,-14.246,.184,3.183,5.671,marfil)
+ c(9.218,1.034,-10.114,.184,3.183,2.691,marfil)
+ c(3.519,1.034,-17.037,11.571,3.183,.149,marfil)
+ c(3.519,2.648,-17.037,11.603,.091,.217,lino)
+ // Andén en cuatro paños. El vaso rectangular queda por debajo del borde.
+ for(const [x,z,w,f] of [[3.519,-10.196,11.243,2.724],[3.519,-16.23,11.243,1.481],
+  [-.854,-13.524,2.507,3.932],[8.56,-13.524,1.161,3.932]]){
+  c(x,.019,z,w,.109,f,loza)
+  if(d.detalle)d.adoquin(x,z,w,f,loza,.089,true)
+ }
+ c(4.19,-.022,-13.524,7.598,.088,3.948,0x58aab4)
+ if(d.detalle)d.losa(4.19,.031,-13.524,7.598,3.948,reflejos,true)
+ // Filete azul y albardilla blanca. El hidromasaje comparte dos bordes.
+ for(const [x,z,w,f] of [[4.19,-11.58,7.729,.154],[4.19,-15.469,7.729,.154],
+  [.427,-13.51,.154,3.882],[7.953,-13.51,.154,3.882],
+  [1.623,-12.91,2.406,.177],[2.81,-14.189,.177,2.643]]){
+  c(x,.057,z,w,.101,f,azul)
+  c(x,.127,z,w+.047,.061,f+.047,nieve)
+ }
+ if(!d.detalle)return
+ // Redondeo en el testero largo. La parte recta mantiene los dos escalones de color.
+ for(const s of [-1,1]){
+  const z=-13.524+s*.938,n=12
+  for(let j=0;j<n;j++){
+   const a=(j+.5)*PI/(2*n),X=6.936+cos(a),Z=z+s*sin(a),l=8.069-X
+   c(8.069-l/2,.097,Z,l,.055,2*sin(PI/(4*n))*cos(a)+.001,loza)
+   d.caja(X,.057,Z,.156,.094,.152,-s*a,azul)
+   d.caja(X,.148,Z,.21,.062,.167,-s*a,nieve)
+  }
+ }
+ // Peldaños azules contiguos a la pileta pequeña.
+ for(let j=0;j<3;j++){
+  c(2.629+j*.262,.044+j*.037,-12.486,.247,.122,.731,0x5791a5)
+  c(2.519+j*.262,.092+j*.037,-12.489,.057,.06,.743,azul)
+ }
+ for(const x of [.301,3.832,7.608]){
+  c(x,2.237,-16.944,.212,.097,.116,mocha)
+  c(x,2.209,-16.893,.17,.041,.09,loza)
+ }
+}
+
+function vistaPatio(){
+ const [x,z]=sitio(-1.356,-14.623),[u,v]=sitio(5.615,-9.558)
+ return {vista:'piscina',nombre:'Ventanal y piscina del patio',origen:origenAletas,
+  ojo:[x,1.565,z],rumbo:Math.atan2(u-x,z-v),inclinacion:-.042,campo:61}
+}
+
+function murosPatio(){
+ return [[-2.177,-14.246,.184,5.671],[9.218,-12.947,.184,8.367],
+  [3.519,-17.037,11.571,.149]].map(([x,z,w,f])=>[
+   ...sitio(x-w/2,z-f/2),...sitio(x-w/2,z+f/2),
+   ...sitio(x+w/2,z+f/2),...sitio(x+w/2,z-f/2)])
+}
+
 function aletas(d){
  d.orientar(-1773.8,-1341.4,-.689338)
  const {c,mata,marco}=elementos(d)
  const hueso=0xf2eee8,coral=0xe2dbce,vino=0x80354b
  c(.021,2.82,-2.465,17.678,7.56,12.76,hueso)
  c(-5.268,2.765,-10.17,6.83,7.49,2.793,cal)
+ patioAletas(d,c)
  c(.041,6.592,-2.497,17.807,.114,12.844,marfil)
  // El balcón de la izquierda cubre el portón doble y su puerta auxiliar.
  c(-6.366,1.546,4.264,4.796,3.641,.834,cal)
@@ -258,7 +371,8 @@ function toldos(d){
 export const rioCasas=[
  {id:'riomar-aletas',pisosJuego:2,alturaJuego:6.6,n:'Casa de las aletas',dir:'Carrera 58 #85-216 · Riomar',
   x:-1793.342,z:-1317.69,a:.689338,elevacion:-.085,radio:109,
-  ocultar:[[-1773.8,-1341.4]],dibujar:aletas,alcance:'Fachada de piedra, aletas, balcón y jardín de la carrera 58',
+  ocultar:[[-1773.8,-1341.4]],dibujar:aletas,solidos:murosPatio(),altosSolidos:[2.69,2.69,2.69],
+  perspectivas:[vistaPatio()],alcance:'Fachada de piedra, aletas, balcón y jardín de la carrera 58. Patio con ventanales y piscina, dimensiones estimadas',
   edificio:{x:-1773.8,z:-1341.4,h:6.6,ancho:17.84,encuadre:.521,nombre:'Casa de las aletas'},
   fuente:'https://www.fincaraiz.com.co/casa-en-venta-en-altos-de-riomar-barranquilla/191544876'},
  {id:'riomar-toldos',pisosJuego:3,alturaJuego:9.36,n:'Casa de los tres toldos',dir:'Carrera 52B #92-23 · Altos de Riomar',
