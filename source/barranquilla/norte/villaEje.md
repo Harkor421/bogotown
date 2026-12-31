@@ -25,3 +25,24 @@ La [galería de la vivienda QM2](https://en.hotelesbarranquilla.co/hermosa-casa-
 - Fotos 34 y 35, archivos 841777660.jpg y 841777635.jpg. Muestran el lado interior del garaje y el vano contiguo a la puerta principal. La disposición de los paneles sirve también para reconstruir la vista desde el pasaje.
 
 La planta contiene tres frentes representados en una sola pieza. Las fotos no permiten contar todas las viviendas del conjunto ni determinar con certeza su orden. La repetición en los extremos, las medidas del acceso y la posición del pasaje dentro del lote son aproximadas. No se trazó ninguna calle pública en su interior.
+
+## El pasaje y el garaje de la 47
+
+Se ajustó la altura del hastial, la posición del descanso, la silla y el marco de la entrada de la casa central. Detrás de la puerta se ven los primeros escalones. Los dos volúmenes de parqueo contiguos tienen piso de baldosa, vano de paso, escuadras, carriles curvos, motor suspendido y portones de cuatro cuerpos con paneles por las dos caras. Se conservó la escalera del portón peatonal exterior. Las vistas permiten inspeccionar los detalles sin cambiar el paso del tráfico por la 47.
+
+Las dos tomas de garaje pueden ser del mismo espacio. Se muestran dos estados en cuerpos contiguos para entender cómo queda el paño junto al techo y cómo se ve desde adentro. No se pudo confirmar cuál era el garaje de la publicación, el largo de cada estacionamiento ni lo que hay después del vano del fondo. La puerta abierta no implica que la vivienda esté abierta al público. El piso alto conserva solo el exterior.
+
+| Comparación | Eje local del ojo en metros | Rumbo y pendiente en radianes | Distancia focal a 768 × 768 | Puntos del ajuste | Error cuadrático medio en píxeles, raíz |
+| --- | --- | --- | ---: | ---: | ---: |
+| [Casa central](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pasaje-47&vista=pasaje) | −4,416 / 1,966 / 8,933 | 0,502 / −0,196 | 515,08 | 27 | 8,43 |
+| [Interior](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pasaje-47&vista=garaje) | 3,256 / 1,880 / −0,442 | 3,871 / 0,131 | 472,34 | 24 | 9,43 |
+| [Desde el patio](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-pasaje-47&vista=abierto) | −5,151 / 1,291 / 7,140 | 0,260 / 0,019 | 874,19 | 18 | 9,44 |
+
+Estas cifras describen el ajuste de puntos, antes de simplificar espesores y herrajes para el juego. El origen es −3464,9 / −825,4 con giro −2,023796 radianes. Se reconocieron las esquinas de los paneles, la posición de los apoyos del motor, el recorte oblicuo del fondo y los extremos de la ventana enrejada. Son interpretaciones del encuadre. La referencia del interior se atribuye al conjunto por el anuncio.
+
+- [Balcón de esquina](https://q-xx.bstatic.com/xdata/images/hotel/768x768/841777672.jpg?k=32da7815db21ae62b9bf853d2326d69adc039d4b0c8e4d2240c1dcbf933a033c&o=)
+- [Casa central](https://q-xx.bstatic.com/xdata/images/hotel/768x768/841777647.jpg?k=ae6c9e1622b54174d59b146c37b4fff0c7fae0824e12d6079c45b1e3bd46631e&o=)
+- [Acceso y escalones](https://q-xx.bstatic.com/xdata/images/hotel/768x768/841777739.jpg?k=0238b34aeae1d6a9145c2a5e3c5e47aa2ade869ac7884d536bd4fb8f00ab4b7a&o=)
+- [Balcón central](https://q-xx.bstatic.com/xdata/images/hotel/768x768/841777705.jpg?k=41cb8e6440934ea0c08c2619941b70e63d2f8192b01711b7f0c7e5f6a0c5955c&o=)
+- [Portón cerrado](https://q-xx.bstatic.com/xdata/images/hotel/768x768/841777660.jpg?k=f033581b2051334d910fee1224cd3cbf197cf9742d8a89612f3806afc75b93df&o=)
+- [Portón levantado](https://q-xx.bstatic.com/xdata/images/hotel/768x768/841777635.jpg?k=ba61a6b5114a775b28684cc0f6e41f539cdcc18efd8dcb74eb65c67851aa2fb6&o=)

@@ -90,9 +90,62 @@ export function entrada(d,q,l,s){
  d.orientar()
 }
 
+// Dos cubiertas parciales en la foto 191654387. La cámara ve el patio
+// desde arriba. Ni las placas ni las puertas se leen en la imagen.
+function voladizo(T){
+ const curva=new T.Shape()
+ for(let i=0;i<=18;i++){
+  const u=i/9-1
+  curva[i?'lineTo':'moveTo'](u*2.421,.58*(1-u*u))
+ }
+ for(let i=18;i>=0;i--){
+  const u=i/9-1
+  curva.lineTo(u*2.421,.58*(1-u*u)-.077)
+ }
+ curva.closePath()
+ return {geometria:new T.ExtrudeGeometry(curva,{depth:2.376,bevelEnabled:false})}
+}
+function cubiertas(d,q,oriente){
+ d.orientar(q.x,q.z,-.433)
+ const b=(x,y,z,w,h,f,c)=>d.caja(x,y,z,w,h,f,0,c)
+ const franja=0xb5b8ae,pizarra=0x717d7c
+ b(0,9.389,0,17.359,.056,13.121,oriente?0x697472:0xacafa7)
+ for(let j=-1;j<=1;j++){
+  const z=j*4.089
+  b(-.046,9.446,z,17.224,.084,.193,cal)
+  if(d.detalle)for(let k=-7;k<=7;k++)
+   b(-.041,9.423,z+.242*k,17.159,.026,.034,franja)
+ }
+ b(oriente?-4.436:4.436,9.453,0,.254,.077,13.179,cal)
+ if(oriente){
+  // Remate oscuro en el extremo de la cubierta junto a Soho.
+  b(-8.638,9.272,.074,.504,.298,13.154,pizarra)
+  b(-8.656,9.449,.074,.364,.124,13.121,cal)
+ }else{
+  // La cota del toldo y la asociación a esta esquina son tentativas.
+  const x=6.286,y=8.766
+  d.superficie(x,y,6.624,'Toldo rojo del patio',voladizo,0x993533)
+  for(const s of [-1,1]){
+   b(x+s*2.383,7.531,8.915,.074,2.498,.082,cal)
+   b(x+s*2.383,8.724,7.844,.087,.081,2.341,cal)
+   b(x+s*2.361,6.906,7.816,.054,.859,2.267,franja)
+  }
+  b(x,6.373,7.752,4.885,.216,2.527,cal)
+  b(x,6.914,8.903,4.792,.92,.065,vidrio)
+  b(x,7.388,8.906,4.918,.066,.087,cal)
+  if(d.detalle)for(let j=-3;j<=3;j++)b(x+j*.701,6.931,8.943,.035,.891,.034,cal)
+ }
+ d.orientar()
+}
+
 function tramo(id,n,dir,fuente,nota,q,calle,frente,aerea,l,s){
  const base=destinoPlanta(q,'villa-'+id,n,dir,fuente,nota+'. Fachada estimada sin foto de calle.',calle,frente,aerea)
- return {...base,dibujar(d){base.dibujar(d);entrada(d,q,l,s)}}
+ const patio=id==='102-junto-soho'||id==='103-tres'
+ return {...base,dibujar(d){
+  base.dibujar(d)
+  entrada(d,q,l,s)
+  if(patio)cubiertas(d,q,id==='102-junto-soho')
+ }}
 }
 
 export const villaCalle102=[
@@ -137,12 +190,12 @@ export const villaCalle102=[
    p:[[9.6,0.5],[-6.5,-7],[-9.6,-0.4],[6.5,7]]},
   [-3801.473,-1276.614],[-3813.309,-1277.158],[-3798.454,17.937,-1279.775],5.96,1),
  tramo('102-junto-soho','Bloque junto a Soho 102','Calle 102 junto al #49E-49',casaDos,
-  'Tres pisos cartográficos. El anuncio de la casa 2 indica dos. Correspondencia por confirmar',
+  'Cubierta parcial en la vista desde la 103. Tres pisos en el mapa y dos en el anuncio. Correspondencia pendiente',
   {x:-3816.1,z:-1295.3,h:9.36,filas:3,ancho:13.599,t:0xe3ddcf,frentePropio:3,
    p:[[11,-2.4],[-5.2,-9.8],[-10.9,2.4],[5.2,9.9]]},
   [-3798.153,-1283.347],[-3808.331,-1290.849],[-3798.721,24.657,-1278.945],7.541,1),
  tramo('103-tres','Tres niveles en la 103','Calle 103 entre la 49E y la 50','https://www.openstreetmap.org/way/1244655612',
-  'Tres pisos y 13,56 m de frente',
+  'Tres pisos. Toldo rojo probable en la esquina del patio',
   {x:-3837.2,z:-1303.7,h:9.36,filas:3,ancho:13.557,t:0xe2dace,frentePropio:1,
    p:[[11,-2.4],[-5.2,-9.9],[-10.9,2.4],[5.2,9.8]]},
   [-3852.954,-1308.188],[-3845.575,-1306.749],[-3855.938,24.654,-1304.993],2.431,-1),
@@ -161,3 +214,13 @@ function conjunto(id,nombre,x,z,rumbo,inclinacion,campo){
 conjunto('villa-102-baja','Casas entre la Logia y Soho',-3804.172,-1261.106,-.4433,.005,57)
 conjunto('villa-49e-42','La 102 hacia la 50',-3807.146,-1272.336,1.5023,-.126,57)
 conjunto('villa-103-tres','La 103 hacia la 49E',-3849.312,-1323.188,2.889,-.162,61)
+
+function patio(id,vista,nombre,x,z,h,u,v,y){
+ const q=villaCalle102.find(t=>t.id===id),[a,b]=q.ocultar[0]
+ q.perspectivas.push({vista,nombre,origen:[a,b],ojo:[x,h,z],
+  rumbo:atan2(u-x,z-v),inclinacion:atan2(h-y,hypot(u-x,v-z)),campo:51.63,encuadre:.757})
+}
+patio('villa-102-junto-soho','cubierta-102','Nervios blancos en la cubierta',
+ -3834.262,-1297.752,16.793,-3820.297,-1297.17,9.28)
+patio('villa-103-tres','toldo-103','El toldo y el patio trasero',
+ -3831.166,-1289.142,11.369,-3834.891,-1294.065,8.971)

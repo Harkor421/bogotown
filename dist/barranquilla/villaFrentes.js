@@ -66,7 +66,7 @@ function costadoAntilia(b,cerca){
   b(x,1.564,z,.231,3.145,3.768,aplacado)
   if(cerca){
    for(let j=0;j<17;j++){
-    const y=.09+j*.1845
+    const y=.09+j*.1794
     b(x+.116,y,z,.013,.017,3.749,0x918475)
     b(x+.122,y+.092,z+.718*(j%3-1),.014,.166,.024,0x908679)
    }
@@ -95,7 +95,7 @@ function costadoAntilia(b,cerca){
 }
 
 function antilia(d,{caja:b,escalones}){
- const H=37.8,base=6.4
+ const base=6.4,H=31.52,medio=(base+H)/2,alto=H-base
  // Ala corta a la 102 y retorno más profundo a la 50. La esquina trasera
  // conserva el entrante de la planta sin prolongar el bloque sobre el vecino.
  b(-.39,(base+H)/2,-1.04,13.25,H-base,21.62,arena)
@@ -104,15 +104,15 @@ function antilia(d,{caja:b,escalones}){
  b(6.73,2.62,7.15,5.07,7.04,7.55,0xe0d9ca)
  b(-.31,6.146,5.82,19.31,.51,13.91,arena)
  b(-1.19,6.14,-5.92,15.22,.52,12.23,arena)
- b(-8.04,22,-9,.886,31.6,5.64,laja)
- b(-6.99,21.85,-8.83,1.29,31.3,5.77,laja)
- b(-6.72,21.94,11.39,4.87,31.48,2.313,arena)
- b(-8.223,22,8.606,2.298,31.51,4.028,arena)
- b(6.54,22,11.33,5.59,31.57,2.36,arena)
- b(1.05,22,11.44,.48,31.51,2.53,laja)
- b(-4.12,22,11.43,.36,31.5,2.54,laja)
- b(-8.95,22,2.166,.68,31.6,.51,laja)
- for(let j=0;j<10;j++){
+ b(-8.04,medio,-9,.886,alto,5.64,laja)
+ b(-6.99,medio-.15,-8.83,1.29,alto-.3,5.77,laja)
+ b(-6.72,medio-.06,11.39,4.87,alto-.12,2.313,arena)
+ b(-8.223,medio,8.606,2.298,alto-.09,4.028,arena)
+ b(6.54,medio,11.33,5.59,alto-.03,2.36,arena)
+ b(1.05,medio,11.44,.48,alto-.09,2.53,laja)
+ b(-4.12,medio,11.43,.36,alto-.1,2.54,laja)
+ b(-8.95,medio,2.166,.68,alto,.51,laja)
+ for(let j=0;j<8;j++){
   const y=base+j*3.14,t=j%4===1?0x68828c:vidrio
   b(-6.55,y+1.5,12.59,.39,1.97,.108,t)
   b(-8.52,y+2.139,12.58,.45,.61,.095,oscuro)
@@ -146,6 +146,27 @@ function antilia(d,{caja:b,escalones}){
   for(const v of [-.37,.66])b(-9.64,y+1.518,v,.062,2.78,.045,metal)
   for(let k=0;k<9;k++)b(-9.503,y+.224+.313*k,7.928,.077,.04,1.29,0x52544f)
  }
+ // El patio de la 103 revela tres franjas verticales en sombra, el
+ // retorno claro del testero y las losas salientes del último piso.
+ for(let j=0;j<8;j++){
+  const y=base+j*3.14
+  d.planta('antilia-testero-103',0,y,0,0,1,t=>{
+   t(-8.493,1.565,-8.947,.093,3.129,5.461,0x9c805f)
+   t(-8.565,1.704,-10.269,.102,1.836,1.432,0x46443d)
+   t(-8.644,1.704,-10.269,.049,1.727,1.257,vidrio)
+   t(-8.604,1.382,-7.922,.143,.937,.718,0x525752)
+   t(-9.473,.121,.135,.336,.193,13.479,blanco)
+   t(-9.462,1.497,6.913,.193,3.037,.313,blanco)
+   t(-9.497,1.55,-6.147,.231,3.104,.283,blanco)
+   if(d.detalle){
+    t(-8.679,1.728,-10.269,.04,1.719,.046,metal)
+    t(-8.712,.841,-10.269,.139,.07,1.528,arena)
+    t(-9.556,1.49,.137,.167,2.897,.17,arena)
+   }
+  })
+ }
+ b(-8.334,H-.077,.324,2.593,.153,13.697,blanco)
+ b(-8.341,H-.082,-7.982,1.913,.163,3.077,blanco)
  b(-.08,H-.155,7.76,19.32,.31,10.173,arena)
  b(-1.28,H-.125,-4.89,16.62,.25,14.78,arena)
 
@@ -364,8 +385,8 @@ function frente(id,n,dir,ruta,alcance,p,u,v,objetivo,elevacion,modelo,pisosJuego
 }
 export const villaFrentes=[
  {...frente('antilia','Edificio Antilia','Calle 102 #50-15','edificio/edificio-antilia',
-  'Esquina, acceso, juegos y costado de la casa vecina. Altura estimada.',
-  [-3779.553,-1383.566,1.142848],-17.75,30.94,9.24,-.224,antilia,12),perspectivas:[
+  'Esquina, acceso y juegos. Ocho niveles de apartamentos sobre vestíbulo alto según el encaje desde la 103. Altura estimada.',
+  [-3779.553,-1383.566,1.142848],-17.75,30.94,9.24,-.224,antilia,10),perspectivas:[
    {vista:'lateral',nombre:'El costado de la 102',origen:[-3764.38,-1401.88],
     ojo:[-3752.545,2.537,-1393.548],rumbo:-1.91715,inclinacion:-.491,campo:65,encuadre:.835},
    {vista:'patio',nombre:'Balcones vistos desde el patio',origen:[-3764.38,-1401.88],

@@ -86,3 +86,7 @@ La marca del [conjunto Vita 3](https://www.google.com/maps/search/?api=1&query=V
 Desde la raíz del proyecto, ejecutar `node source/barranquilla/norte/villaDos.mjs` con Node 20 o posterior. La prueba coteja el barrio, la vía de llegada, la altura del suelo, el registro de reemplazos y las 97 piezas individuales. Construye las instancias de las dos distancias y comprueba el paso de un rayo desde la cámara hasta el centro de un rótulo del modelo.
 
 La llegada a pie `villa-quintas-piscina` apunta a la terraza desde el borde sur. Las colisiones del agua siguen el contorno 1244655641 y el vaso infantil estimado de 1,66 m de radio.
+
+## Soho 102 desde la calle 103
+
+La [vista hacia el costado posterior](https://cdn2.infocasas.com.uy/repo/img/672bf8d07f99a_infocdn__gr-venta-apartamento-villa-santos-1730934719-9043-5340jpeg.jpeg) permite revisar el lado de Soho que ocultan los árboles en las imágenes de la 102. La posición se contrastó con el [encuadre de Equus](villaEquus.md). En el [balcón de la 103](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-equus&vista=balcon-103) se reconocen las dos bandas azules del cuerpo central, vanos altos y estrechos entre ellas, dos alas de alturas diferentes, ventanas pequeñas del extremo, una línea horizontal de vidrio azul y el remate de las terrazas. El ala próxima tiene siete filas sobre el acceso. La posición del frente largo y el zócalo se mantienen. Se extrapolan los tramos bajos tapados por la baranda, el lado que queda detrás del cuerpo central y los materiales.

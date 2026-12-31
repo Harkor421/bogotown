@@ -27,6 +27,23 @@ El borde de la primera huella mide 15,21 m y abarca las proyecciones de 98-53 y 
 
 ## Comprobaciones
 
-Se comparó una proyección del modelo con la foto desde unos 12,6 m de la fachada. Las dos cámaras peatonales del juego están fuera de la calzada, en el separador y la acera respectivamente. Se comprobó cada anclaje contra los polígonos de la zona y se ejecutó de forma aislada el control de mallas y encuadre de `prueba_conjuntos_norte.mjs` con el terreno. Ambas vistas alcanzaron los frentes. El primer modelo usa 145 instancias a media distancia y 319 de cerca. El segundo usa 110 y 131. En 3.200 puntos muestreados de los límites de rejas, jardinera y poste no se detectaron invasiones de edificios ni de la calzada.
+En la primera versión se comparó una proyección del modelo con la foto desde unos 12,6 m de la fachada. Las dos cámaras peatonales del juego están fuera de la calzada, en el separador y la acera respectivamente. Se comprobó cada anclaje contra los polígonos de la zona y se ejecutó de forma aislada el control de mallas y encuadre de `prueba_conjuntos_norte.mjs` con el terreno. Ambas vistas alcanzaron los frentes. El primer modelo usa 145 instancias a media distancia y 319 de cerca. El segundo usa 110 y 131. En 3.200 puntos muestreados de los límites de rejas, jardinera y poste no se detectaron invasiones de edificios ni de la calzada.
 
 Geometría base de [© colaboradores de OpenStreetMap, ODbL](https://www.openstreetmap.org/copyright).
+
+## Segunda comparación con la toma de la 49C
+
+La opción [Dos casas y el portón](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-49c-crema&vista=foto) conserva el mismo punto de vista al cambiar de una casa a otra. Se ajustaron las posiciones del poste, del cerramiento y de las tres copas. Hay un paño de jardinera de canto curvo y la hoja oscura de la ventana izquierda queda más arriba. La merma de altura de la reja vecina se resolvió bajando el arranque, sin modificar la parte alta del portón. La bifurcación del árbol y las sombras del cableado delante del paño se estiman.
+
+La foto de Evendo se midió a 1000 × 556. En el sistema horizontal del primer frente, el ojo queda a 4,317 m hacia la derecha y 14,189 m hacia la calle, 3,069 m sobre la cota del origen. La focal ajustada es 483,225 píxeles. Las rotaciones locales de la cámara son −0,02849 y 0,16376 radianes. La raíz del promedio de los errores de proyección al cuadrado sobre los 32 puntos usados en el ajuste es 8,76 píxeles. Es una medida del encaje de esa imagen. No verifica los límites de la propiedad ni los metros de altura.
+
+| Referencia | Píxeles en la foto | Proyección aproximada |
+| --- | --- | --- |
+| Borde superior izquierdo del paño blanco | 320, 41 | 321, 48 |
+| Extremo superior derecho de la persiana | 478, 97 | 472, 98 |
+| Extremo inferior derecho del ventanal de abajo | 506, 233 | 506, 232 |
+| Arranque del portón negro | 692, 362 | 695, 348 |
+| Bucle de cable superior | 183, 101 | 181, 104 |
+| Base del árbol | 682, 389 | 670, 391 |
+
+El coche y la escalera que lleva tapan la zona de rodadura. La cámara no agrega objetos de paso a la parcela. Continúa pendiente leer las placas en una toma sin oclusiones.

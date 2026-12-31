@@ -207,7 +207,7 @@ export const volumenesNorte={
  'riomar-bambu-94':[[15.6,0xb76647]],
  'riomar-monza':[[31.2,0xad654e]],
  'riomar-forest-59':[[53.04,0xf5f4ef]],
- 'villa-antilia':[[37.8,0xf1ead9]],
+ 'villa-antilia':[[31.52,0xf1ead9,10]],
  'villa-montearagon':[[21.84,0xe9efec]],
  'villa-palmagua':[[12.48,0xf5f4ef]],
  'riomar-catalunya':[[12.48,0xf0ede6]],

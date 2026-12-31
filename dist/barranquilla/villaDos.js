@@ -164,6 +164,77 @@ function frenteSoho(d,b){
 }
 // Calle 102. El volumen alto tiene dos vanos de balcones y dos alas
 // retranqueadas. La derecha termina en dos terrazas a alturas diferentes.
+// Cara posterior vista desde el balcón de la calle 103. En el centro
+// quedan dos bandas de paños largos y las ranuras verticales. En los
+// laterales cambian la altura del antepecho y el vidrio azul de las alas.
+function reversoSoho(d,b){
+ const lado=0x6887a3,aluminio=0xd9dcd8,bruma=0x435968
+ function vano(t,u,y,v,w,h,c){
+  t(u,y,v-.071,w+.184,h+.145,.172,aluminio)
+  t(u,y,v-.162,w,h,.066,c)
+  if(d.detalle){
+   t(u,y,v-.214,.049,h,.063,metal)
+   t(u,y-h*.5,v-.157,w+.176,.084,.266,blanco)
+  }
+ }
+ function ala(t){
+  vano(t,0,1.482,0,5.107,2.295,bruma)
+  t(0,.093,-.39,5.376,.202,.856,blanco)
+  t(0,.664,-.748,5.151,1.014,.115,0x41668c)
+  t(0,1.188,-.754,5.313,.063,.076,aluminio)
+  for(const s of [-1,1])t(s*2.646,1.498,-.394,.164,3.001,.858,blanco)
+  if(d.detalle)for(let i=-1;i<=1;i++){
+   t(i*1.284,.654,-.818,.036,1.011,.031,aluminio)
+   t(i*1.301,1.535,-.207,.046,2.377,.054,aluminio)
+  }
+ }
+ function centro(t){
+  // Las bandas de los dos cuerpos tienen un desfase de nueve centímetros.
+  for(const [u,v,e] of [[-9.17,-14.24,-3.495],[6.99,-14.24,.055]]){
+   vano(t,u,1.419,v,4.746,2.176,bruma)
+   t(u,.082,v-.328,5.069,.225,.757,blanco)
+   t(u,.641,v-.626,4.939,.986,.081,0x62818f)
+   t(u,1.16,v-.621,5.027,.058,.079,aluminio)
+   if(d.detalle){
+    for(const s of [-1,1]){
+     t(u+s*2.442,1.456,v-.294,.139,2.952,.652,blanco)
+     t(u+s*.848,.644,v-.682,.037,1.039,.042,metal)
+     t(u+s*.786,1.422,v-.241,.046,2.194,.054,aluminio)
+    }
+   }
+   vano(t,e,1.467,v,.854,1.853,marino)
+   t(e+.894,2.064,v-.071,.313,.651,.176,cristal)
+  }
+ }
+ for(let j=0;j<11;j++){
+  const y=4.7+j*3
+  d.planta('soho-reverso',0,y,0,0,1,centro)
+  if(j<7)d.planta('soho-ala-azul',-17.431,y,-12.61,0,1,ala)
+  if(j<9)d.planta('soho-ala-azul',16.901,y,-16.52,0,1,ala)
+ }
+ for(let j=0;j<4;j++){
+  const y=27.324+2.915*j
+  b(-13.022,y,-10.933,.118,1.267,1.22,marino)
+  if(d.detalle)b(-13.083,y-.692,-10.933,.162,.084,1.368,blanco)
+ }
+ // Los ventanucos de ventilación se ven en pares sobre el testero claro.
+ for(let j=0;j<7;j++){
+  const y=6.328+3*j
+  for(const t of [-9.233,-8.518])b(-22.174,y,t,.122,.548,.407,bruma)
+  if(j%2)b(-22.183,y,-5.107,.112,.681,.631,cristal)
+ }
+ for(const [x,y,v,w] of [[-17.449,26.442,-12.471,9.135],[16.796,32.536,-16.485,10.09]]){
+  d.cristalClaro(x,y,v,w,.817,.073,lado)
+  b(x,y+.43,v,w+.062,.061,.081,aluminio)
+  for(let k=-2;k<=2;k++)b(x+k*w*.232,y,v,.048,.831,.084,metal)
+ }
+ for(const x of [-12.264,-5.62,3.583,10.044])b(x,21.021,-14.346,.273,33.322,.392,blanco)
+ b(-17.552,13.478,-12.852,9.289,.234,.911,marfil)
+ b(-22.272,13.478,-7.812,.362,.228,9.512,marfil)
+ b(-17.359,13.734,-13.099,9.343,.468,.079,azul)
+ b(-22.379,13.734,-7.905,.064,.468,10.393,azul)
+}
+
 function soho(d){
  const {b,rotulo,gradas,seto,ventana}=base(d,...ejeSoho)
  function ala(u,v,w,f,p){
@@ -177,8 +248,7 @@ function soho(d){
   for(const s of [-1,1]){
    b(u+s*(w*.5-.42),h*.5+2.3,v-.74,.84,h-4.6,1.62)
    if(d.detalle)for(let i=0;i<p;i++){
-    if(!centro||i)b(u+s*w*.5,6.16+i*3,v-6.8,.13,1.7,2.64,cristal)
-    b(u+s*w*.27,6.16+i*3,v-f-1.45,w*.24,1.8,.1,marino)
+    if(s>0&&(!centro||i))b(u+w*.5,6.16+i*3,v-6.8,.13,1.7,2.64,cristal)
    }
   }
   for(let i=0;i<p;i++){
@@ -195,6 +265,7 @@ function soho(d){
  ala(5.61,0,12.08,12.79,11)
  ala(17.09,-2.62,10.77,12.47,5)
  ala(16.8,-9.94,10.2,5.13,9)
+ reversoSoho(d,b)
  // El acceso y la jardinera quedan bajo la marquesina oscura.
  if(d.detalle){
   recibidorSoho(d,b)
@@ -953,7 +1024,7 @@ export const villaDos=[
   'https://cdn2.infocasas.com.uy/repo/img/698b61d41f14b_infocdn__142b4e42-da18-41fc-b7cd-fb6c3a87b947.jpeg',
   [-3769,-1335,-.27],[-3790,-1325],[[-3796.7,-1327.1]],soho,1244655616),
   solidos:autosSoho.map(plazaOcupada),alto:1.837,
-  alcance:'Frente, palmas y parqueo hacia la 102. Vestíbulo y terraza según fotos. Nivel de la terraza y fondos estimados.',
+  alcance:'Frente, palmas y parqueo hacia la 102. Vestíbulo y terraza según fotos. Trasera y alas escalonadas desde la 103. Cotas estimadas.',
   perspectivas:[
    tomaSoho('calle','Desde la calle 102',21.86,15.42,1.966,11.152,0,-.37,79,.91),
    tomaSoho('escalones','Acceso y palmas',3.335,9.461,1.854,1.947,.123,-.157,54,.813),

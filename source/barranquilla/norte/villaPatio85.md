@@ -43,8 +43,14 @@ Las mallas se probaron en Three.js con el terreno activado. Los tres anclajes id
 | --- | ---: | ---: |
 | 751918074 | 7,43 m | 249 y 498 |
 | 751899946 | 7,43 m | 128 y 179 |
-| 751899947 | 6,85 m | 153 y 225 |
+| 751899947 | 8,12 m | 153 y 233 |
 
 Se muestrearon 2.000 posiciones sobre los bordes de los cinco sólidos nuevos, sin entrar en otra planta. El margen mínimo hasta el borde del ramal fue de 0,22 m y hasta la calzada de la carrera 49D, de 1,21 m. Las 1.127 posiciones de paso de un disco de 1,04 m de radio en la aproximación y hasta el patio quedaron libres. El ensayo se hizo fuera del navegador con la geometría real del juego y un lienzo simulado. No verifica la iluminación final ni el trazado dibujado en el lienzo.
 
 Cartografía de [© colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+## Nueva vista desde el 102-64 de la carrera 49C
+
+La [foto del lote vacío](https://images.ciencuadras.com/eyJidWNrZXQiOiJjaWVuY3VhZHJhcy1wcm9kLWltYWdlcy1jYyIsImtleSI6ImlubXVlYmxlcy9pbWFnZXMvMzE5NDE3MS9iY2JlX18xNzk2MjQyNTMyNzhfcGxhbmEuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjIwMCwiZml0IjoiY292ZXIifX19) permite observar la cara opuesta del primer cuerpo de la galería. El borde de la teja, el extremo derecho de la hilera y la separación de los equipos de fachada coinciden con la proyección desde la abertura. Los [controles de la 49C](villaLote49C.md) documentan el ajuste, sus límites y las diferencias respecto de la primera estimación.
+
+Se conserva el arranque de teja a 6,104 m y se eleva la cumbrera de 6,847 a 8,12 m para reproducir la altura aparente del faldón. Es una estimación a partir de una sola foto. La planta, la distribución del frente y los arcos del patio permanecen iguales. Una ventana, dos probables equipos de aire acondicionado y un pequeño rectángulo oscuro en la teja se sitúan en el tramo visible. La continuidad del plano de cubierta hacia el extremo oculto queda pendiente de comprobación.

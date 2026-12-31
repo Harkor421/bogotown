@@ -1,3 +1,4 @@
+import {cochera47,vistas47} from './villaCochera47.js'
 // Villa Santos. Huellas © colaboradores de OpenStreetMap (ODbL).
 // Fuentes, placas y márgenes de error en source/barranquilla/norte/villaEje.md.
 import {cota} from './terreno.js'
@@ -110,7 +111,11 @@ function consultorios(d,b,suelo){
 // El frente fotografiado en detalle corresponde a la unidad intermedia.
 function pasaje(d,b,suelo){
  const blancoCal=0xf5f3ee,piedra=0xb1aaa3,barro=0xaf5136,arena=0xc89862
- b(0,2.562,-.684,21.21,7.184,6.632,blanco)
+ // El antiguo macizo se corta detrás de los dos portones.
+ b(0,4.574,-.684,21.21,3.16,6.632,blanco)
+ b(0,1.008,-2.868,21.21,4.041,2.264,blanco)
+ for(const [a,c] of [[-10.605,-6.106],[-3.61,.962],[3.463,10.605]])
+  b((a+c)/2,1.015,.465,c-a,4.013,4.353,blanco)
  b(0,4.624,3.281,21.216,3.052,1.343,blanco)
  b(0,6.13,.044,21.578,.157,8.319,blancoCal)
  d.tejado(0,6.197,.047,21.733,1.02,8.387,teja)
@@ -149,37 +154,54 @@ function pasaje(d,b,suelo){
  for(let i=-1;i<=1;i++){
   const x=i*ancho,frente=x-1.306,garaje=x+2.211,y=.186+i*.119
   // Pequeño hastial en el eje de la habitación principal.
-  const t=frente-.257
-  for(let j=0;j<14;j++)b(t,6.218+j*.048,4.01,3.812*(1-j/14),.059,.242,blancoCal)
-  for(const s of [-1,1])d.viga(t,6.921,4.171,t+s*1.963,6.224,4.171,.076,teja)
-  d.viga(t,6.887,4.028,t,7.051,1.087,.082,teja)
+  const t=i===0?-1.221:frente-.257,alto=i===0?7.24:6.921,fondo=i===0?4.412:4.171
+  for(let j=0;j<14;j++)b(t,6.218+j*(alto-6.218)/14,fondo-.161,3.812*(1-j/14),.081,.361,blancoCal)
+  for(const s of [-1,1])d.viga(t,alto,fondo,t+s*1.963,6.224,fondo,.076,teja)
+  d.viga(t,alto-.034,fondo-.143,t,7.051,1.087,.082,teja)
   // Caja del primer piso más recogida que la del balcón.
-  b(x-1.267,1.246,3.125,4.509,3.718,1.117,blancoCal)
-  b(x+2.232,1.257,3.338,2.596,3.736,1.383,blanco)
+  if(i===0){
+   // Dejamos abierto el hueco entre el machón y la ventana central.
+   b(-.605,1.247,3.125,3.149,3.718,1.117,blancoCal)
+   b(-3.365,1.246,3.125,.313,3.718,1.117,blancoCal)
+   b(-2.706,2.713,3.125,1.031,.764,1.117,blancoCal)
+   b(-2.706,1.211,2.659,1.064,2.291,.061,0x211e1c)
+   for(let j=0;j<4;j++){
+    b(-2.991+.217*j,.289+j*.151,2.942,.214,.183+j*.297,.481,0x665a52)
+    b(-2.991+.217*j,.391+j*.299,2.989,.229,.032,.479,0x332c26)
+   }
+   d.viga(-3.153,.831,3.224,-2.219,2.094,3.224,.021,0x645449)
+   for(const a of [-3.176,-2.239])b(a,1.25,3.693,.054,2.204,.148,0x4d3528)
+   b(-2.707,2.339,3.691,.995,.069,.154,0x503731)
+   b(-2.707,.118,3.153,1.011,.138,1.219,0x8d8070)
+   for(let j=0;j<13;j++)b(-3.32+j*.338,.243,4.188,.334,.023,1.138,j%3?0xa09c93:0x98948c)
+  }else b(x-1.267,1.246,3.125,4.509,3.718,1.117,blancoCal)
+  if(i===1)b(x+2.232,1.257,3.338,2.596,3.736,1.383,blanco)
   b(x-3.437,1.439,3.904,.202,3.346,.612,blanco)
   b(x+.939,1.462,3.926,.211,3.403,.681,blancoCal)
   b(x-1.208,y-.075,4.187,4.413,.261,1.146,piedra)
-  const puerta=i===1?x+.314:x-2.629,ventana=i===1?x-1.598:x-.664
-  b(puerta,y+1.086,3.71,1.098,2.187,.14,0x503731)
-  b(puerta,y+1.054,3.794,.975,2.086,.053,i===0?0x231e1a:0x6b4435)
+  const puerta=i===0?-2.707:i===1?x+.314:x-2.629,ventana=i===0?-.978:i===1?x-1.598:x-.664
+  if(i)b(puerta,y+1.086,3.71,1.098,2.187,.14,0x503731)
+  if(i)b(puerta,y+1.054,3.794,.975,2.086,.053,0x6b4435)
   b(puerta,y-.127,4.815,1.365,.176,.357,piedra)
-  rejas(ventana,y+1.263,3.768,1.936,1.45)
-  rejas(frente-.247,4.328,4.012,1.981,2.032)
-  b(x+.74,4.895,3.992,.237,.586,.089,0x536367)
-  b(frente,3.123,4.436,4.519,.567,1.223,blancoCal)
-  antepecho(frente,3.431,5.013,4.275,1.086)
+  rejas(ventana,y+(i?1.263:1.282),3.768,1.936,1.45)
+  rejas(frente-.247,i?4.328:4.234,4.012,1.981,i?2.032:1.84)
+  b(x+(i?.74:1.248),i?4.895:4.762,3.992,.237,.586,.089,0x536367)
+  b(frente,i?3.123:3.153,i?4.436:4.374,4.519,i?.567:.614,i?1.223:1.099,blancoCal)
+  antepecho(frente,i?3.431:3.459,i?5.013:4.896,4.275,i?1.086:.962)
   // Cuatro hileras de paneles cuadrados por portón.
-  b(garaje,y+.932,4.044,2.249,2.31,.076,0x9e9b95)
+  if(i===1){
+   b(garaje,y+.932,4.044,2.249,2.31,.076,0x9e9b95)
   b(garaje,y+.935,4.085,2.162,2.244,.053,blanco)
-  if(d.detalle){
-   for(let fila=0;fila<4;fila++)for(let panel=0;panel<3;panel++){
+  if(d.detalle)for(let fila=0;fila<4;fila++)for(let panel=0;panel<3;panel++){
     const u=garaje+(panel-1)*.694,h=y+.119+fila*.543
     b(u,h,4.124,.596,.343,.031,0xd8d8d5)
     b(u,h,4.146,.521,.276,.026,0xf6f5f1)
    }
+  }else cochera47(d,garaje,.119*i,i===-1)
+  if(d.detalle){
    d.tronco(frente,2.798,4.377,.068,.068,.098,0xffefcd)
    d.tronco(frente,5.685,4.048,.074,.074,.126,0xe5ddce)
-   b(puerta+.33,y+1.074,3.85,.039,.265,.069,0xb2975f)
+   if(i)b(puerta+.33,y+1.074,3.85,.039,.265,.069,0xb2975f)
    for(let j=0;j<28;j++){
     const u=x-3.412+j*.253
     if(Math.abs(u-t)>1.925)d.viga(u,6.209,4.205,u,6.563,2.634,.059,j%2?teja:0xb45636)
@@ -190,12 +212,23 @@ function pasaje(d,b,suelo){
  // gris distinguen la vivienda central. En la esquina cuelga una toalla.
  d.adoquin(1.581,6.328,24.761,4.376,barro)
  d.adoquin(16.851,6.617,6.742,4.188,0xbbbab1)
- d.tronco(-3.129,.318,4.551,.142,.142,.342,0xa3462a)
- d.viga(-3.129,.477,4.55,-3.135,1.346,4.549,.026,0x675031)
- for(let j=0;j<8;j++)d.esfera(-3.134+.12*cos(j*2.41),.68+j*.111,4.557+.13*sin(j*2.41),.14,.162,.131,j%2?0x497238:0x617c43)
- b(.552,.644,4.247,.513,.104,.509,0x6f6a67)
- b(.546,.897,4.055,.495,.498,.11,0x797675)
- for(const u of [.365,.741])for(const v of [4.124,4.441])b(u,.423,v,.04,.452,.04,marco)
+ d.tronco(-3.456,.318,4.551,.142,.142,.342,0xa3462a)
+ d.viga(-3.456,.477,4.55,-3.457,1.346,4.549,.026,0x675031)
+ for(let j=0;j<8;j++)d.esfera(-3.456+.12*cos(j*2.41),.68+j*.111,4.557+.13*sin(j*2.41),.14,.162,.131,j%2?0x497238:0x617c43)
+ if(d.detalle){
+  for(let j=0;j<5;j++){
+   const z=4.055+.082*j
+   for(const s of [-1,1])b(-.069+s*.238,.821-j*.026,z,.069,.312-j*.049,.097,0x797675)
+  }
+  for(let j=0;j<17;j++){
+   const a=2.397*j,r=.218+(j%5)*.019,h=.7+j*.056
+   d.viga(-3.456,h-.161,4.552,-3.456+r*cos(a),h,4.552+r*sin(a),.012,0x534e27)
+   d.esfera(-3.456+r*cos(a),h,4.552+r*sin(a),.071,.09,.058,j%2?0x487326:0x356130)
+  }
+ }
+ b(-.062,.644,4.247,.513,.104,.509,0x6f6a67)
+ b(-.069,.897,4.055,.495,.498,.11,0x797675)
+ for(const u of [-.25,.126])for(const v of [4.124,4.441])d.viga(u,.647,v,u+(u+.06)*.255,.246,v+.29*(v-4.25),.016,marco)
  b(4.459,3.882,5.038,.669,.872,.072,0xbc3959)
  // Balcón de esquina y toldos de lona ocre orientados hacia la carrera 47.
  b(10.656,3.201,1.181,1.287,.353,4.893,blancoCal)
@@ -266,8 +299,8 @@ export const villaEje=[
   'https://cl.theinformationspot.com/c/barranquilla/centro-m%C3%A9dico/clinialergias',
   'Dos locales en un frente · fondo y alturas estimados',
   [-3131.2,-1190.7,2.667],7.223,12.78,-1.145,23.54,.392,6.472,-.094,consultorios),
- vista('pasaje-47','Casas de la carrera 47','Carrera 47 #98-94',
+ {...vista('pasaje-47','Casas de la carrera 47','Carrera 47 #98-94',
   'https://en.hotelesbarranquilla.co/hermosa-casa-en-barranquilla-3-habitaciones-qm2',
-  'Acceso y una fachada interior · planta probable, extremos aproximados',
-  [-3464.9,-825.4,-2.023796],6.154,21.21,24.733,9.745,9.301,3.196,-.117,pasaje)
+  'Acceso, fachada central y garaje · planta probable y posición del garaje estimada',
+  [-3464.9,-825.4,-2.023796],6.154,21.21,24.733,9.745,9.301,3.196,-.117,pasaje),perspectivas:vistas47}
 ]

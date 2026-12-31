@@ -4,7 +4,7 @@ Se contrastaron las fotografías con la dirección, la orientación de la vía y
 
 | Destino | Dirección | Huella de juego | Anclaje X, Z | Altura del cuerpo |
 | --- | --- | --- | --- | --- |
-| `villa-antilia` | Calle 102 #50-15 | [751928666](https://www.openstreetmap.org/way/751928666) | −3779,553 y −1383,566 | 37,80 m |
+| `villa-antilia` | Calle 102 #50-15 | [751928666](https://www.openstreetmap.org/way/751928666) | −3779,553 y −1383,566 | 31,52 m |
 | `villa-montearagon` | Carrera 49C #100-103 | [751892504](https://www.openstreetmap.org/way/751892504) | −3740,3 y −1077 | 21,84 m |
 | `villa-palmagua` | Calle 110 #49E-104 | [1244655645](https://www.openstreetmap.org/way/1244655645), conjunto [707107805](https://www.openstreetmap.org/way/707107805) | −4242,507 y −1561,036 | 12,48 m más tejado |
 
@@ -14,7 +14,21 @@ La [Resolución 0603 de 2018 de la Alcaldía de Barranquilla](https://www.barran
 
 En la [galería del edificio](https://cl.theinformationspot.com/c/barranquilla/edificio/edificio-antilia) se revisaron cuatro vistas. En las dos de Piazza Inmobiliaria se distinguen los balcones de vidrio, las franjas verticales de ventilación oscuras, la esquina del vestíbulo de doble altura, los pilares revestidos, el jardín vertical sobre el nombre, los escalones y la puerta vehicular. En las otras dos aparecen el cerramiento metálico y el juego con columpios, cubierta de colores y rodadero azul. Se modeló el jardín circular delante de la recepción y se situó el juego hacia la carrera 50.
 
-El anuncio de la esquina indica doce pisos. [ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-102-50-15) indica ocho para esa placa. El modelo adopta provisionalmente doce niveles equivalentes, con el vestíbulo ocupando los dos inferiores. Falta una imagen completa del remate para resolver la discrepancia. La continuidad de los balcones superiores y el fondo se extrapolaron.
+El anuncio de la esquina indica doce pisos. [ValorTotal](https://valortotal.com.co/edificio/barranquilla/calle-102-50-15) indica ocho para esa placa. Se habían representado doce niveles equivalentes. La [vista hacia la 102](https://cdn2.infocasas.com.uy/repo/img/672bf8d07f99a_infocdn__gr-venta-apartamento-villa-santos-1730934719-9043-5340jpeg.jpeg) permite ahora cotejar el remate de Antilia con las otras dos torres. El [directorio](https://valortotal.com.co/edificio/barranquilla/calle-102-50-15) especifica 33 apartamentos en ocho pisos y sitúa los edificios vecinos de 50-56 y 49E-89 a 40 y 60 m. Las distancias coinciden con el orden en la foto.
+
+### Altura desde la calle 103
+
+La [cámara de Equus](villaEquus.md) se ajustó sin usar Antilia como referencia de altura. En el [balcón de la 103](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-equus&vista=balcon-103) se distinguen el paño ocre del costado, los vanos del extremo, tres columnas de balcones oscuros y un borde de cubierta blanco en las filas 283–290 de la foto. La proyección de la línea superior de Antilia en cuatro puntos de su fachada produce estas posiciones respecto del borde superior.
+
+| Altura hipotética | Filas proyectadas |
+| ---: | ---: |
+| 24,96 m | 305–308 |
+| 28,38 m | 296–297 |
+| 31,52 m | 287 |
+| 34,66 m | 277–278 |
+| 37,80 m | 267–269 |
+
+Se adoptan 31,52 m, con ocho niveles de viviendas de 3,14 m sobre un zócalo de 6,40 m. El juego usa diez alturas equivalentes por el vestíbulo de doble altura. Los doce niveles del anuncio y los ocho del directorio no permiten resolver por sí solos si se incluyen garajes, sótanos o plantas técnicas. El encaje actual depende de la cota de la calle y de la altura estimada de las otras torres. Quedan sin verificar las divisiones interiores, la continuidad de los paños hacia abajo y la plataforma tras el peto. `panoramaEquus.mjs` comprueba esta línea en ambas versiones de detalle.
 
 ### Costado hacia las dos buhardillas
 

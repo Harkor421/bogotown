@@ -60,24 +60,35 @@ function copa(d,x,z,h,r){
 // Poste de hormigón y las dos reservas de cable visibles a la izquierda.
 // Las acometidas terminan en este frente sin prolongar una red inventada.
 function poste(d,b){
- const x=-.468,z=5.2,y=nivel(x,z)
+ const x=-1.006,z=5.795,y=nivel(x,z)
  d.tronco(x,y+4.177,z,.168,.133,8.748,0x9f9c91)
  if(!d.detalle)return
  const cable=0x302f31
+ // Flecha entre los dos extremos visibles de la foto.
+ for(const [a,m,h,w] of [[-5.84,10.03,5.027,4.354],[-5.84,10.038,4.818,4.071],[-5.84,10.27,4.413,4.001]]){
+  const punto=t=>[a+t*(m-a),y+h+(w-h)*t-.868*t*(1-t),z-.26*t]
+  for(let j=0;j<9;j++)d.viga(...punto(j/9),...punto((j+1)/9),.019,cable)
+ }
  for(const h of [3.692,4.772,5.013,6.61,7.787]){
   d.tronco(x,y+h,z,.176,.175,.084,metal)
  }
- for(const [u,h,r] of [[-.226,4.587,.253],[.324,3.649,.237],[.398,4.66,.174]]){
+ for(const [u,h,r] of [[-.226,4.91,.253],[.324,3.972,.237],[.398,4.94,.174]]){
   const punto=t=>[x+u+r*cos(t),y+h+r*sin(t),z+.136]
   for(let i=0;i<14;i++)d.viga(...punto(i*Math.PI/7),...punto((i+1)*Math.PI/7),.034,cable)
   d.viga(...punto(1.574),x,y+h+r+.143,z+.131,.022,cable)
  }
- for(const [u,h,t] of [[-6.897,5.028,4.753],[.861,3.992,5.013],[6.317,4.659,4.784]]){
+ for(const [u,h,t] of [[-6.897,5.028,5.153],[.861,3.992,5.013],[6.317,4.659,4.784]]){
   const punto=a=>[x+a*(u-x),y+t+a*(h-y-t)-.54*a*(1-a),z*(1-a)+.189*a]
   for(let i=0;i<5;i++)d.viga(...punto(i/5),...punto((i+1)/5),.014,cable)
   b(u,h,.081,.089,.117,.243,metal)
  }
 }
+// La proyección de referencia está en villa49C98.md. El punto de
+// llegada a pie se conserva en el andén para que la foto sea opcional.
+const foto49={vista:'foto',nombre:'Dos casas y el portón desde la 49C',origen:[X,Z],
+ ojo:[mapa(4.3166,14.18887)[0],3.06885,mapa(4.3166,14.18887)[1]],
+ rumbo:-A-.02849,inclinacion:.16376,campo:59.82376,encuadre:278/483.22497}
+
 function casas(d){
  const {b,ventanal,reja}=taller(d)
  // El plano inferior retrocede bajo la viga amarilla. Entre los dos
@@ -100,7 +111,7 @@ function casas(d){
   b(s*3.824,.053,-.776,6.635,.296,.896,gris)
   b(s*4.364,6.435,-1.921,1.161,.423,1.942,arena)
   b(s*4.364,6.634,-1.921,1.236,.102,1.997,gris)
-  ventanal(s*2.131,5.163,-.111,1.984,1.145,s<0?vidrio:miel,2)
+  ventanal(s*2.131,5.319,-.111,1.984,1.061,s<0?vidrio:miel,2)
   ventanal(s*5.35,5.171,-.103,2.396,1.138,s<0?miel:vidrio,3)
   const u=s*5.784
   b(u,1.276,-.568,1.382,2.441,.163,sombra)
@@ -119,12 +130,12 @@ function casas(d){
    b(s*3.863,t,-14.061,2.623,1.332,.114,vidrio)
   }
  }
- ventanal(2.531,2.737,-.574,3.067,1.298,0x998770,4)
+ ventanal(2.531,2.736,-.574,3.067,1.386,0x998770,4)
  ventanal(-2.546,2.677,-.575,3.177,1.408,sombra,3)
  // Hoja abierta en el extremo izquierdo de la ventana oscura.
- b(-2.861,5.097,.011,.596,.886,.043,0x252929)
- if(d.detalle)for(let i=0;i<5;i++)b(-2.861,4.677+i*.155,.049,.578,.032,.058,0x47484a)
- const z=3.773
+ b(-2.861,5.253,.011,.596,.886,.043,0x252929)
+ if(d.detalle)for(let i=0;i<5;i++)b(-2.861,4.833+i*.155,.049,.578,.032,.058,0x47484a)
+ const z=4.006
  reja(-5.84,4.563,-.138,z,2.125,marfil,4)
  reja(4.563,5.608,-.138,z,2.122,marfil,1)
  for(const a of [-7.894,.036,5.798,8.28])b(a,.874,z,.31,2.401,.319,crema)
@@ -144,12 +155,32 @@ function casas(d){
   }
  }
  // Jardinera del árbol junto al límite entre los dos portones.
- const u=6.888,v=6.082,f=3.263,w=1.874,t=nivel(u,v)
+ const u=7.831,v=5.928,f=3.169,w=1.874,t=nivel(u,v)
  b(u,t+.035,v,w,.461,f,marfil)
- b(u,t+.251,v,w-.177,.066,f-.198,0x76614c)
- copa(d,u,5.744,5.635,1.978)
- copa(d,-3.049,2.317,4.121,1.653)
- copa(d,-5.888,3.123,6.416,2.244)
+ b(u,t+.251,v,w-.177,.066,f-.198,0x62553f)
+ if(d.detalle){
+  // La jardinera se ensancha a la izquierda hacia el pie del árbol.
+  // Los paños bajos descienden con el andén. Se deja a la vista el tronco.
+  for(let j=0;j<10;j++){
+   const m=(j+.5)/10,x=u-.932-.708*(1-m*m),r=v-f/2+f*m
+   const a=Math.atan(1.416*m/f)
+   d.caja(x,t+.05,r,.098,.48,.361,a,0xcac2ad)
+   b((u-.859+x)/2,t+.232,r,u-.859-x,.062,.317,0x706148)
+   if(j%3!==1)d.mata(x+.24,t+.265,r,.151+.035*(j%3),m,0x4d682b)
+  }
+  for(let j=0;j<12;j++)b(u-.842+j*.153,t-.083,v+f/2+.008,.054,.103+.068*Math.cos(j),.015,0xa09889)
+  for(let j=0;j<7;j++){
+   const a=-.82+.19*j
+   d.viga(7.14,t+.31,5.879,7.14+Math.sin(a)*.75,t+2.781,5.879+.584*Math.cos(4*a),.076,0x40362a)
+  }
+  for(let j=0;j<8;j++){
+   const x=.55+j*.238
+   b(x,4.01,.027,.04,.135,.037,0xd5c19d)
+  }
+ }
+ copa(d,7.14,5.879,6.41,2.007)
+ copa(d,-1.794,2.317,3.577,1.522)
+ copa(d,-5.888,3.123,7.319,2.31)
  poste(d,b)
  d.orientar()
 }
@@ -182,8 +213,8 @@ function vecina(d){
  b(17.134,y+7.459,-4.994,.548,.096,5.638,cal)
  for(let j=0;j<3;j++)b(17.134,y+6.293+j*.195,-2.174,.345,.086,.031,metal)
  const z=3.721
- reja(8.371,11.162,-.211,z,2.186,metal,1)
- reja(11.298,12.547,-.209,z,2.179,metal,1)
+ reja(8.325,11.162,-.433,z,2.408,metal,1)
+ reja(11.298,12.547,-.433,z,2.403,metal,1)
  b(9.771,.614,z+.021,2.784,.068,.102,metal)
  b(11.907,.682,z+.021,1.264,.067,.112,metal)
  reja(12.741,19.619,1.161,z,1.759,metal,3)
@@ -214,9 +245,9 @@ export const villa49C98=[
  {id:'villa-49c-crema',n:'Casas crema de la 49C',dir:'Carrera 49C entre calles 98 y 99',
   alcance:'Frente de dos plantas en la acera impar · dirección y extremos por confirmar',
   ...vista(1.78,17.677,3.844,0,[-3385.2,-910]),alturaJuego:6.431,
-  solidos:[limite(-8.044,8.425,3.62,3.928),limite(5.95,7.829,4.444,7.715),limite(-.636,-.3,5.032,5.368)],dibujar:casas},
+  solidos:[limite(-8.044,8.425,3.851,4.161),limite(6.894,8.768,4.34,7.513),limite(-1.174,-.838,5.627,5.963)],perspectivas:[foto49],dibujar:casas},
  {id:'villa-49c-reja',n:'Portón oscuro de la 49C',dir:'Carrera 49C hacia la calle 99',
   alcance:'Extremo de la foto de las casas crema · portón oscuro, murete y reja. Resto estimado',
   ...vista(11.664,9.227,10.087,-2.366,[-3401.7,-915.2]),alturaJuego:6.601,
-  solidos:[limite(8.368,25.238,3.57,3.87)],dibujar:vecina}
+  solidos:[limite(8.368,25.238,3.57,3.87)],perspectivas:[foto49],dibujar:vecina}
 ]

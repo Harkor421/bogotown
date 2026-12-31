@@ -149,6 +149,9 @@ assert.equal(fondo58.fotos.length,0)
 for(const [osm,modelo,nivel] of [[751918074,'villa-49d-85','frente'],[751899946,'villa-49d-gemela','frente'],[751899947,'villa-49d-fondo','detalle']]){
  const ref=evidencia({id:'osm_-16005_'+osm,modelo})
  assert.equal(ref.nivel,nivel)
- assert.ok(ref.fotos.length>=2&&ref.fotos.every(([,url])=>url.startsWith('https://img.resemmedia.com/')))
+ const originales=ref.fotos.filter(([,url])=>url.startsWith('https://img.resemmedia.com/'))
+ assert.ok(originales.length>=2)
+ const adicionales=ref.fotos.filter(t=>!originales.includes(t))
+ assert.deepEqual(adicionales,osm===751899947?[["abertura del cerramiento","https://images.ciencuadras.com/eyJidWNrZXQiOiJjaWVuY3VhZHJhcy1wcm9kLWltYWdlcy1jYyIsImtleSI6ImlubXVlYmxlcy9pbWFnZXMvMzE5NDE3MS9iY2JlX18xNzk2MjQyNTMyNzhfcGxhbmEuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NDAwLCJoZWlnaHQiOjIwMCwiZml0IjoiY292ZXIifX19"]]:[])
  assert.equal(ref.fuente,'norte/villaPatio85')
 }

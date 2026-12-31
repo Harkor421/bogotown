@@ -46,6 +46,8 @@ import {inventarioNorte} from '../../../dist/barranquilla/inventarioNorte.js'
  }
 }
 const destinos={
+ 'riomar-retiro-53':1,'riomar-aleros-73':1,'riomar-retiro-fondo':1,'riomar-panos-103':1,'riomar-retiro-costado':1,'riomar-galeria-117':1,'riomar-retiro-patio':1,'riomar-cumbrera-121':1,
+ 'villa-esquina-baja-102':1,'villa-retiro-155':1,'villa-dos-salientes':1,'villa-pabellon-49c':1,'villa-costado-84':1,'villa-casa-profunda-49c':1,'villa-casa-l-154':1,'villa-solar-64':1,'villa-ancha-cassandra':1,'villa-casa-curva-100':1,
  'villa-alero-50':1,'villa-esquina-50-105':1,'villa-larga-105':1,'villa-angosta-105':1,'villa-baja-106':1,'villa-fondo-106':1,'villa-ancha-105':1,'villa-ingenieria-105':1,'villa-esquina-49e-105':1,'villa-retiro-105':1,'villa-retiro-106':1,'villa-50-96a-75':1,'villa-50-96a-105':1,'villa-50-96a-91':1,'villa-50-patio-59':1,'villa-50-patio-doble':1,'villa-50-96a-casa-central':1,'villa-50-patio-bajo':1,'villa-50-96a-casa-final':1,'riomar-marsella-91a':1,'riomar-chiqui-64b':1,'riomar-semisotano-64c':1,'riomar-entrante-94':1,'riomar-patios-59b':1,
  'riomar-tres-soles':1,'villa-96a-ventana':1,'villa-48-crisol-este':1,'villa-48-crisol-oeste':1,'villa-48-corredor':1,'villa-49c-96a-47':1,'villa-49c-96a-83':1,'villa-49c-96a-65':1,'villa-48-pieza-interior':1,'villa-49c-96a-baja':1,'villa-49c-96a-29':1,'villa-99-49d-12':1,'villa-99-49d-media':1,'villa-99-49c-10':1,'villa-49d-98a-101':2,'villa-49d-98a-95':2,'villa-49d-98-81':1,'villa-49d-98a-pareja':1,'villa-49d-98a-retiro':1,'villa-49d-98a-ancha':1,'villa-49d-gala-costado':1,'villa-49c-junto-fundanat':1,'villa-99-49c-baja':1,'villa-99-49d-60':1,'villa-99-49d-90':1,'villa-99-49d-108':1,
  'villa-51-reborde':1,'villa-51-entrante':1,'riomar-rivera-91a':1,'riomar-amarillo-64c':1,'riomar-cubierta-91a':1,'villa-102-par':1,'villa-quintas-sur':1,'villa-quintas-centro':1,'villa-quintas-norte':1,'villa-104-entrantes':1,'villa-103-peniel':1,'villa-103-50-15':1,'villa-104-entre':1,'villa-104-fondo':1,'villa-104-51b':1,'villa-50-patio-103':1,'villa-51b-retiro':1,
@@ -307,7 +309,7 @@ assert.ok(rio.length>250)
 const inv=inventarioNorte(red)
 const conModelo=inv.filter(b=>b.modelo)
 for(const q of conModelo)assert.ok(evidencia(q)?.nota,q.id+' · falta la ficha de referencia')
-for(const [modelo,pisos,alto] of [['villa-antilia',12,37.8],['villa-montearagon',7,21.84],
+for(const [modelo,pisos,alto] of [['villa-antilia',10,31.52],['villa-montearagon',7,21.84],
  ['villa-palmagua',4,12.48],['riomar-ventanal-58',2,6.2],['riomar-catalunya',4,12.48]]){
  const pieza=conModelo.find(q=>q.modelo===modelo)
  assert.ok(pieza&&pieza.pisos===pisos&&pieza.alto===alto,modelo+' · medidas de juego')

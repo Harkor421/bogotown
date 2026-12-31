@@ -14,9 +14,21 @@ function trasera(b,baja,detalle){
  // El vuelo cabe en el contorno de planta. Se retrasa el cerramiento 1,59 m
  // en las plantas residenciales y se mantiene el basamento al borde.
  const gris=0x77878c,arena=0xd2ba89
- // Costados estimados y huecos pequeños del testero al borde del patio.
- for(const [u,signo,paños] of [[10.167,1,[-7.003,-3.84,1.08,5.87]],[-7.844,-1,[-5.441,-1.41,2.416]]]){
+ // El costado hacia la 103 se distingue sobre el antepecho de Equus.
+ // En el opuesto se conservan los huecos estimados del lado del patio.
+ for(const [u,signo,paños] of [[10.167,1,[-6.253,-3.139,1.784,5.937]],[-7.844,-1,[-5.441,-1.41,2.416]]]){
   for(const v of paños){
+   if(signo>0){
+    const w=v>0?2.017:1.738
+    b(u,1.866,v,.104,1.36,w+.164,marfil)
+    b(u+.068,1.872,v,.072,1.214,w,0x576064)
+    if(detalle){
+     b(u+.114,1.881,v,.046,1.198,.048,aluminio)
+     b(u+.093,1.232,v,.235,.084,w+.182,marfil)
+     b(u+.088,2.552,v,.176,.089,w+.159,marfil)
+    }
+    continue
+   }
    b(u,1.827,v,.136,1.395,2.072,aluminio)
    b(u+.082*signo,1.827,v,.079,1.262,1.972,vidrio)
    if(detalle){
@@ -24,6 +36,12 @@ function trasera(b,baja,detalle){
     b(u+.08*signo,1.132,v,.248,.064,2.18,marfil)
    }
   }
+ }
+ b(10.184,.128,.042,.201,.203,16.389,marfil)
+ b(10.207,1.511,-.434,.124,3.003,.517,0xdfdcd2)
+ if(detalle){
+  b(10.279,2.027,-.427,.047,.666,.348,0x51575c)
+  b(10.206,2.881,.053,.145,.048,16.236,acero)
  }
  b(9.372,1.928,-8.338,.923,.463,.176,metal)
  b(9.374,1.928,-8.437,.052,.476,.067,marfil)
@@ -78,6 +96,10 @@ function danges(d){
  b(-8.97,16.755,6.33,2.29,36.43,3.88,cal)
  b(.29,34.79,9.036,19.72,.42,1.591,cal)
  b(.113,34.408,9.01,20.49,.36,1.654,marfil)
+ // El remate llega al mismo nivel del frente y conserva el quiebre
+ // con la última ventana de la fachada corta.
+ b(10.167,34.806,-.038,.416,.388,16.59,marfil)
+ b(10.278,34.477,-.041,.134,.137,16.576,0xaaa89d)
  // Ventanas de las fachadas cortas, orientadas en el plano del muro.
  function ventana(u,y,v,w,h,a=0,c=vidrio){
   const s=sin(a),t=cos(a)

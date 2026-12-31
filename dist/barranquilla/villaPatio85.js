@@ -148,6 +148,27 @@ function gemela(d,oeste){
  d.orientar()
 }
 
+function trasera(d,b){
+ const pared=0xf3f4ed,malla=0x899593
+ b(-12.728,3.171,-8.784,12.718,5.674,.075,pared)
+ b(-12.728,5.78,-8.859,12.733,.547,.199,blanco)
+ b(-12.728,5.491,-8.885,12.728,.052,.139,0xb4b7b1)
+ b(-12.263,4.631,-8.846,1.323,1.466,.103,hueso)
+ b(-12.263,4.627,-8.915,1.204,1.352,.067,vidrio)
+ b(-12.263,4.627,-8.967,.049,1.369,.052,cal)
+ b(-12.263,3.924,-8.963,1.371,.082,.303,cal)
+ // Pequeño rectángulo oscuro en el faldón. Uso sin determinar.
+ b(-14.767,6.566,-7.771,1.163,.392,1.065,0x54473d)
+ for(const x of [-8.957,-15.07]){
+  b(x,4.731,-9.023,1.042,.829,.478,0xd3d7d4)
+  d.redondo(x-.058,4.741,-9.288,.343,.342,.041,0x536060)
+  if(!d.detalle)continue
+  for(const u of [-.357,.357])b(x+u,4.266,-9.005,.042,.079,.561,malla)
+  d.perfiles(x-.058,4.741,-9.324,.604,.48,.021,5,false,malla)
+  b(x+.394,4.468,-9.279,.041,.145,.033,malla)
+ }
+}
+
 // El fondo de 38,4 m es una sola planta en el mapa. Se agrupan tres
 // tramos con portones negros y dos óculos sin asignar números de casa.
 function hilera(d){
@@ -158,7 +179,10 @@ function hilera(d){
  b(0,.036,-.884,38.23,.75,1.715,piedra)
  b(0,5.985,-4.332,38.401,.232,8.91,hueso)
  b(0,6.138,-.027,38.412,.097,.381,blanco)
- d.tejado(0,6.104,-4.427,38.222,.743,8.73,0xa96950,true)
+ d.tejado(0,6.104,-4.427,38.222,2.016,8.73,0xa4604d,true)
+ // Parte posterior del primer tramo, visible a través del 102-64.
+ // Ver villaLote49C.md. La galería y el lado del patio se conservan.
+ trasera(d,b)
  for(const i of [-1,0,1]){
   const x=i*12.728,s=i<0?1:-1
   const r=x+s*2.598
@@ -189,7 +213,7 @@ function hilera(d){
    b(x-s*4.483,1.039,-.017,.109,1.76,.106,oscuro)
    d.esfera(x-s*4.483,1.887,-.015,.152,.152,.152,blanco)
   }
-  for(const j of [-4.22,-.22,3.944])for(const y of [1.826,4.723]){
+  if(i!==-1)for(const j of [-4.22,-.22,3.944])for(const y of [1.826,4.723]){
    b(x+j,y,-8.775,2.064,1.478,.09,luz)
    b(x+j,y,-8.836,1.963,1.358,.047,vidrio)
   }
@@ -312,7 +336,7 @@ export const villaPatio85=[
   toma('fachada','Zaguán y mirador',84.982,-16.35,1.65,97.421,-16.486,-.044,67,.825),
   toma('balcon','Vista desde la segunda planta',99.875,-20.71,4.879,83.133,-19.171,.055,65,.904)
  ],'Arcos, balcón, garaje y sendero según las vistas del anuncio. Número de casa y caras no visibles pendientes.',d=>gemela(d,true)),
- destino('villa-49d-fondo','Casas de la 49D · Galería del fondo',[-3938,-1200.1],6.847,[
+ destino('villa-49d-fondo','Casas de la 49D · Galería del fondo',[-3938,-1200.1],8.12,[
   toma('hilera','Galería y óculos',88.628,-6.968,1.65,88.198,-25.931,-.108,55,1.048)
- ],'Se distinguen los arcos, óculos y portones desde el balcón. Extremos estimados sobre una planta continua.',hilera)
+ ],'Arcos, óculos y portones desde el balcón. Trasera probable con teja, ventana y compresores desde la 49C.',hilera)
 ]

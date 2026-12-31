@@ -75,6 +75,72 @@ function frente(d,i,j,n){
  if(d.detalle)for(let j=0;j<7;j++)b(ancho*(j+.5)/7,2.294,.16,.069,2.787,.086,aluminio)
 }
 
+// Balcón alto de la 103. Referencia y ajuste en norte/villaEquus.md.
+// Medidas en el plano de cada tramo de la fachada, con una sola cota.
+function balcon(d){
+ const cal=0xf3f1e6,aluminio=0xc9cac2,tierra=0xc4b299
+ function tramo(i){
+  const [x,z]=base[i],[u,v]=base[i+1]
+  const a=atan2(z-v,u-x),w=Math.hypot(u-x,v-z)
+  d.orientar(X,Z,A+a)
+  const l=x*cos(a)-z*sin(a),k=x*sin(a)+z*cos(a)
+  const b=(u,y,v,w,h,f,c)=>d.caja(l+u,y,k+v,w,h,f,0,c)
+  return {b,l,k,w}
+ }
+ // Paño en ángulo al otro lado de la entrante. El faldón alto
+ // recorre el borde por encima de las dos ventanas.
+ const otra=tramo(2)
+ otra.b(4.31,33.951,.151,8.502,1.003,.336,gris)
+ otra.b(4.27,33.492,.238,8.574,.112,.356,marfil)
+ otra.b(4.27,32.173,.325,8.543,.056,.083,aluminio)
+ otra.b(4.27,31.292,.219,8.537,.398,.397,marfil)
+ for(let j=0;j<=5;j++)otra.b(.109+1.641*j,31.813,.34,.038,.655,.053,aluminio)
+ if(d.detalle){
+  otra.b(4.31,34.103,.329,8.502,.02,.014,sombra)
+  for(let j=0;j<17;j++)otra.b(.26+.495*j,33.955,.334,.021,.977,.032,perla)
+  d.cristalClaro(otra.l+4.27,31.81,otra.k+.32,8.402,.661,.046,0x81a39e)
+ }
+ const {b,l,k,w}=tramo(1)
+ const sobre=31.091,y=32.184,r=1.783
+ b(w/2,sobre-.153,.965,w,.241,1.955,perla)
+ b(w/2,34.091,.967,w,.341,1.958,marfil)
+ b(w/2,31.382,r,w,.632,.148,cal)
+ if(d.detalle){
+  d.planta('equus-piso-alto',l,sobre,k,0,1,c=>{
+   for(let j=0;j<22;j++)for(let i=0;i<3;i++)
+    c((j+.5)*w/22,-.017,.288+i*.569,w/22-.005,.034,.565,(j+i)%3?tierra:0xcab9a1)
+  })
+  d.cieloRaso(l+w/2,33.919,k+.96,w-.01,.026,1.929,0xeee9db)
+ }
+ // Dos paños de vidrio grandes, de distinta longitud, interrumpidos
+ // por un machón de obra. El pasamanos cambia de material en el encuentro.
+ for(const [a,c] of [[.06,3.511],[4.166,8.254],[8.276,9.719],[10.745,12.632]]){
+  if(d.detalle)d.cristalClaro(l+(a+c)/2,31.923,k+r,c-a,.496,.03,0x94c3b9)
+  b((a+c)/2,y,r,c-a+.016,.063,.086,aluminio)
+  for(const u of [a,c])b(u,31.919,r,.018,.506,.047,aluminio)
+ }
+ for(const [a,c] of [[3.511,4.166],[9.719,10.745],[12.632,w]]){
+  b((a+c)/2,31.876,r,c-a,.665,.149,cal)
+  b((a+c)/2,32.193,r,c-a+.046,.043,.166,blanco)
+ }
+ b(w-.074,31.644,.971,.136,1.115,1.728,cal)
+ if(!d.detalle)return
+ // Condensador del extremo y asientos claros que entran por el
+ // margen de la fotografía. Posiciones y caras ocultas aproximadas.
+ b(12.458,31.543,.97,.684,.774,1.023,marfil)
+ for(const s of [-1,1])b(12.457,31.122,.97+s*.436,.688,.064,.096,gris)
+ b(12.099,31.559,.97,.056,.672,.851,gris)
+ for(let i=0;i<13;i++)b(12.067,31.266+.049*i,.97,.038,.026,.849,aluminio)
+ for(const u of [9.842,10.686]){
+  b(u,31.537,.42,.559,.086,.576,cal)
+  b(u,31.787,.213,.539,.439,.068,blanco)
+  for(const s of [-1,1]){
+   b(u+s*.267,31.694,.418,.047,.037,.528,blanco)
+   for(const m of [-1,1])b(u+s*.253,31.392,.431+m*.224,.04,.601,.041,cal)
+  }
+ }
+}
+
 function torre(d){
  d.orientar(X,Z,A)
  d.superficie(0,0,0,'Contorno de Equus',muros,marfil)
@@ -109,6 +175,7 @@ function torre(d){
   d.esfera(x,y+.292,10.661,.77,.469,.625,0x486829)
   if(d.detalle)d.mata(x,y+.359,10.731,.899,x,0x577534)
  }
+ balcon(d)
  d.orientar()
 }
 function vista(vista,nombre,[x,z],h,[u,v],inclinacion,campo,encuadre){
@@ -117,10 +184,13 @@ function vista(vista,nombre,[x,z],h,[u,v],inclinacion,campo,encuadre){
 const lado=vista('costado','Costado hacia la carrera 49D',sitio(-40.832,8.693),1.65,sitio(-13.27,.256),-.417,58,.56)
 const calle=vista('calle','Volumen desde la calle 103',sitio(-19.718,14.624),1.65,sitio(2.553,4.623),-.446,67,.738)
 const recorte=vista('desde-49d','Remate desde el patio de la 49D',[-3940.6933,-1210.9786],1.826,sitio(-13.267,.23),-.261,30,.274)
+const panorama={vista:'balcon-103',nombre:'Desde el balcón hacia Soho 102',origen:[X,Z],
+ ojo:[-3869.910036,32.737156,-1303.713519],rumbo:1.13593992,inclinacion:.26432651,
+ campo:59,encuadre:.92153534}
 export const villaEquus=[{
  id:'villa-equus',n:'Edificio Equus',dir:'Calle 103 #49E-29/49',
  fuente:'https://www.puntopropiedad.com/inmueble/122e-c005-19640cf-5b8b392f50bb-7f6b',
- alcance:'Costado alto y franja gris visibles sobre los árboles de la 49D. Doce niveles, altura aproximada. Acceso y frente de calle pendientes de foto.',
+ alcance:'Costado alto y franja gris visibles sobre los árboles de la 49D. Balcón alto probable por el encaje de tres torres. Altura y acceso estimados.',
  x:lado.ojo[0],z:lado.ojo[2],a:lado.rumbo,elevacion:lado.inclinacion,radio:172,
- perspectivas:[lado,calle,recorte],ocultar:[[X,Z]],alturaJuego:altura,pisosJuego:12,dibujar:torre
+ perspectivas:[lado,calle,recorte,panorama],ocultar:[[X,Z]],alturaJuego:altura,pisosJuego:12,dibujar:torre
 }]
