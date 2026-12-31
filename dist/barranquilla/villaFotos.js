@@ -1,3 +1,4 @@
+import {cancha100,vistaCancha100,baseCancha100} from './villaAlamedaCancha.js'
 import {portalTowers,miradasTowers,baseTowers} from './villaAlamedaAcceso.js'
 // Villa Santos. +Z apunta a la acera y el origen está en el borde de cada
 // planta. Los puntos de ocultación son interiores a los contornos de OSM.
@@ -685,12 +686,7 @@ function patios100(d,c,oriental){
   c(13.019,H-.265,fondo-.412,1.679,.481,1.146,claro)
   c(14.981,H-1.612,fondo+.824,.665,3.244,2.016,claro)
   c(6.749,2.859,fondo-.142,13.169,3.622,.228,0x28383e)
-  // Lamas de ventilación sobre el zócalo, junto al jardín.
-  if(d.detalle)for(let i=0;i<13;i++){
-   c(9.18,1.622+.221*i,fondo-.308,3.978,.116,.117,0x69594d)
-   c(3.689,1.621+.221*i,fondo-.308,5.738,.108,.133,0x516067)
-  }
-  for(const x of [.481,6.899,11.49,14.112])c(x,2.337,fondo-.249,.469,5.553,.758,ladrillo)
+  cancha100(d,c)
   c(6.676,1.283,fondo-.617,13.464,.329,1.434,0x88644c)
  }else{
   c(6.813,2.527,fondo-.124,8.665,3.825,.186,0x414445)
@@ -1364,8 +1360,8 @@ export const villaFotos=[
  {...sitio('alameda-100','Alameda 100-46','Carrera 47 #100-14',
   'https://www.impulsourbano.com/imagenes/Alameda100-46-exteriores/Alameda_100-46_03.jpg',
   [-3728,-913,-.269],[[-3740.8,-956.4],[-3698.5,-954.8]],alameda,1244655649,[-3741,-951]),
-  solidos:cierres100,alto:4.57,
-  perspectivas:vistas100,alcance:'Piscina y salón de la 100. Balcones de las dos torres desde Sunset. Planta baja interior estimada.'},
+  solidos:[...cierres100,baseCancha100],alto:4.57,
+  perspectivas:[...vistas100,vistaCancha100],alcance:'Piscina y salón de la 100. Ubicación probable del minifútbol detrás de la torre oriental. Balcones de las dos torres desde Sunset. Planta baja interior estimada.'},
  {...sitio('la-ria','La Ría','Carrera 47 #102-170',
   'https://cdn2.infocasas.com.uy/repo/img/69e28a8807a7c_infocdn__gr35520120260417021354jpeg.jpeg',
   [-4093,-1112,-.291],[[-4104.6,-1167.4],[-4065.1,-1146.1]],ria,1001167141,[-4075,-1139]),
