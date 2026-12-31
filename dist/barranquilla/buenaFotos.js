@@ -413,7 +413,7 @@ function aleTorres(d,t){
   p.forEach(([x,z],i)=>i?planta.lineTo(x,-z):planta.moveTo(x,-z))
   planta.closePath()
   const g=new T.ExtrudeGeometry(planta,{depth:H+2,bevelEnabled:false})
-  return {geometria:g.rotateX(-PI/2).translate(0,-2,0)}
+  return {geometria:g.rotateX(-PI/2).translate(0,-2,0),ladrillo:true}
  },0xb36a54)
  aleParque(d,t,s,H)
  for(const i of [0,2,4,s===1?3:5])aleQuiebre(d,t,s,i,H)

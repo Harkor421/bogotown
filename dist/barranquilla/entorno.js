@@ -375,7 +375,7 @@ export function entorno(escena,red,calidad=1){
   }
   const visibles=!nivel?lista.filter(perfiles.generico):red.reemplazosNorte?.has(k)?red.filtrarNorte(k,lista):lista
   if(visibles.length)g.add(fachadas.crear(visibles,nivel===2))
-  sustituir(k,false,nivel===0);g.userData.clave=k;g.userData.nivel=nivel;g.userData.lista=lista;escena.add(g);activos.set(k,g)
+  sustituir(k,false,nivel===0);g.userData.clave=k;g.userData.nivel=nivel;g.userData.lista=red.lotesConColision?.(k,lista)??lista;escena.add(g);activos.set(k,g)
  }
  const reflejos=campoReflejos(red)
  let previa='',noche=0

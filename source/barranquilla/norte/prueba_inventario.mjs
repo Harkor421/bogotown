@@ -129,6 +129,9 @@ assert.equal(vallarta.length,4)
 assert.deepEqual(vallarta.map(q=>q.alto).sort(),[28.84,29.24,31.65,32.69])
 assert.ok(vallarta.every(q=>q.pisos===8))
 assert.equal(vallarta.filter(q=>admite({...q,ref:evidencia(q)},'fotos')).length,3)
+const anteriores65=[{osm:679342348},{osm:679342349}],vecina65={osm:1301849681}
+assert.deepEqual(red.lotesConColision(-11009,[...anteriores65,vecina65]),[vecina65])
+assert.deepEqual(red.lotesConColision(-1000009,[vecina65]),[vecina65])
 const patio65=red.norte.get('palmas-garden-pabellones')
 assert.ok(!red.solidosNorte(patio65.x,patio65.z,.48,0))
 for(const p of patio65.solidos){

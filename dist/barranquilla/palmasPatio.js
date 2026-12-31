@@ -87,6 +87,7 @@ export const palmasPatio=[{
  alcance:'Frente del pabellón claro y cubierta posterior. Posición, uso y caras ocultas por verificar.',
  x,z,a:atan2(centro[0]-x,z-centro[1]),elevacion:-.184,radio:184,
  ocultar:[[-2667.675,-2236.9],[-2654.8,-2232.5]],
+ reubicarColision:true,
  solidos:[poligono(11.49,15.225,18.1,9.21),poligono(5.81,5.724,16.617,6.774),
   poligono(1.59,17.654,1.685,1.734)],altosSolidos:[4.86,5.18,1.542],alto:5.18,
  medidasPorHuella:{679342348:[4.6,arena,1],679342349:[4.89,cal,1]},

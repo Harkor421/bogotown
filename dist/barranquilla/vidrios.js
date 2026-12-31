@@ -289,6 +289,7 @@ export function acabadoLocal(material,soloVidrio=false){
   s.vertexShader=`
    #ifdef CONTORNO_QV
     attribute vec4 panoQV;
+    attribute vec3 retornoQV;
    #endif
    #ifdef PLANTA_QV
     attribute vec3 medidasQV;
@@ -352,6 +353,11 @@ export function acabadoLocal(material,soloVidrio=false){
      frenteLocal=vec3(panoQV.x,position.y-panoQV.w-.5*altoQV,0.);
      localNormal=vec3(0.,0.,1.);
      claseYPatio.z=position.y-panoQV.w;
+     // En una pared de contorno la normal local es (0,0,1).
+     // Estos dos canales libres evitan otra interpolación en móviles.
+     frenteLocal.z=retornoQV.x;
+     claseYPatio.w=retornoQV.y;
+     frenteClase=retornoQV.z>.5?2.:0.;
     }else{
      tamCara=vec3(panoQV.z,.126,panoQV.w);
      frenteLocal.xz=position.xz-panoQV.xy;
@@ -392,6 +398,20 @@ export function acabadoLocal(material,soloVidrio=false){
    float luzDirectaF=max(0.,dot(pared,qvSol));
    float patioF=claseYPatio.y*solNorte*(1.-.63*luzDirectaF);
    outgoingLight*=vec3(1.)-patioF*vec3(.225,.196,.156);
+   #ifdef CONTORNO_QV
+    // Ángulo de las paredes laterales en patios en H y esquinas en L.
+    // El último nivel recibe más cielo. No oscurecer aristas convexas.
+    if(abs(pared.y)<.3){
+     vec2 FondoR=vec2(frenteLocal.z,claseYPatio.w);
+     vec2 lateralR=max(vec2(.0),.5*tamF.x+vec2(locF.x,-locF.x));
+     vec2 baseR=lateralR+vec2(.093+.55*anchoF);
+     vec2 vistaR=FondoR/(sqrt(FondoR*FondoR+baseR*baseR)+baseR);
+     float arribaR=smoothstep(.0,3.6,.5*tamF.y-locF.y);
+     float sumaR=1.-(1.-vistaR.x)*(1.-vistaR.y);
+     float cieloR=sumaR*(.48+.52*arribaR)*(.48+.52*solNorte)*(1.-.71*luzDirectaF);
+     outgoingLight*=1.-vec3(.385,.346,.302)*cieloR;
+    }
+   #endif
    // Ángulo de cielo oculto por el balcón de arriba. La interpolación
    // continua evita la banda rígida de sombra en las ventanas de dos hojas.
    float sombraV=0.;

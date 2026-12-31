@@ -27,7 +27,7 @@ function masa(d,i,h,color){
   p.forEach(([u,v],j)=>j?forma.lineTo(u,-v):forma.moveTo(u,-v))
   forma.closePath()
   const g=new T.ExtrudeGeometry(forma,{depth:h+2.5,bevelEnabled:false})
-  return {geometria:g.rotateX(-PI/2).translate(0,-2.5,0)}
+  return {geometria:g.rotateX(-PI/2).translate(0,-2.5,0),ladrillo:true}
  },color)
  d.orientar(x,z,a)
  return (x,y,z,w,l,f,c,m)=>d.caja(x,y,z,w,l,f,0,c,m)

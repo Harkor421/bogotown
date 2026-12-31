@@ -26,3 +26,7 @@ El primer piso se apoya en la cota 66,90 del juego. La caída del terreno hacia 
 La [prueba de escena](prueba_palmasPatio.mjs) utiliza las dos posiciones de cámara ajustadas a las torres. El error cuadrático medio de seis marcas en cada imagen fue de 7,67 y 13,52 píxeles respectivamente. La diferencia mayor, en el arranque del paño izquierdo del edificio claro, ronda 20 píxeles. Los seis rayos por encuadre alcanzan sus paños con menos de 20 cm de diferencia en profundidad en ambas calidades. La referencia visual local no verifica la identidad de los polígonos anteriores.
 
 Se probaron la llegada y las tres perspectivas con 69 instancias a distancia intermedia y 125 a corta distancia. Las comprobaciones incluyen el hueco entre ambos cuerpos, la calle 99 y el rectángulo de piscina. La prueba aísla los pabellones de las capas de las torres, el tránsito y la vegetación exterior.
+
+### Colisión de los pabellones
+
+El inventario conserva los dos identificadores del mapa para seguir la comparación. Al cargar la manzana se retiran únicamente sus contornos de colisión antiguos y se aplican los polígonos del modelo. La torre vecina y la calle mantienen su comportamiento original. Esta corrección no resuelve la identificación de cada construcción histórica.

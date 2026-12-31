@@ -470,6 +470,12 @@ export function prepararNorte(red,lotes){
   return !!a&&a.some(q=>y<(q.alto||26)&&(q.solidos?q.solidos.some((p,i)=>y<(q.altosSolidos?.[i]??Infinity)&&ocupa(p,x,z,r)):ocupa(q.huella,x,z,r)))
  }
  red.norte=norte;red.frentesNorte=frentes;red.reemplazosNorte=reemplazos
+ // Un traslado conserva el identificador de inventario y usa su
+ // contorno nuevo para la física. Las demás plantas siguen bloqueando.
+ red.lotesConColision=(k,lista)=>reemplazos.has(k)?lista.filter(b=>{
+  const q=red.modeloNorte(b)
+  return !(q?.reubicarColision&&q.solidos?.length)
+ }):lista
  red.filtrarNorte=(k,lista)=>lista.filter(b=>!reemplazos.get(k).has(token(b)))
  red.palmasNorte=palmas
  // Los postes y árboles procedimentales del andén deben dejar ver la

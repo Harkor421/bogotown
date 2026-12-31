@@ -19,7 +19,7 @@ const pulidoTerrazo=acabadoPulido(new T.MeshLambertMaterial({color:0xe6d6be}),tr
 // Los paños de planta irregular tienen una arista por cada lado de la
 // extrusión. Guardar el largo real y el apoyo de sus dos esquinas. Así
 // el zócalo sigue el desnivel del andén sin repetir una textura por triángulo.
-function vestirContorno(g,x,y,z,c,s){
+function vestirContorno(g,x,y,z,c,s,ladrillo=false){
  const opciones=g.parameters?.options
  if(g.type!=='ExtrudeGeometry'||opciones?.bevelEnabled!==false||
    !(opciones.depth>2.25)||(opciones.steps??1)!==1||g.index)return false
@@ -29,6 +29,14 @@ function vestirContorno(g,x,y,z,c,s){
  const {min:l,max:r}=g.boundingBox,w=r.x-l.x,f=r.z-l.z,h=r.y-l.y
  if(Math.abs(h-opciones.depth)>.003||min(w,f)<2.2)return false
  const a=new Float32Array(p.count*4),apoyos=new Map()
+ // Los dos triángulos de cada pared comparten los extremos en planta.
+ // Para cada vértice guardamos sus vecinos, sin depender de la orientación
+ // del anillo, de la diagonal de la cara o del orden de las paredes.
+ const adyacentes=new Map(),caras=[]
+ function enlazar(u,v){
+  if(!adyacentes.has(u.key))adyacentes.set(u.key,new Map())
+  adyacentes.get(u.key).set(v.key,v)
+ }
  for(let i=0;i<p.count;i+=3){
   const nx=n.getX(i),nz=n.getZ(i),ny=n.getY(i)
   if(Math.abs(ny)>.999){
@@ -45,6 +53,15 @@ function vestirContorno(g,x,y,z,c,s){
    iz=min(iz,u);de=max(de,u)
   }
   if(de-iz<.001)return false
+  let ini,fin
+  for(let j=i;j<i+3;j++){
+   const u=p.getX(j),v=p.getZ(j),punto={u,v,key:u+','+v}
+   if(u*nz-v*nx<(iz+de)*.5)ini=punto
+   else fin=punto
+  }
+  enlazar(ini,fin)
+  enlazar(fin,ini)
+  caras.push({i,ini,fin,nx,nz})
   for(let j=i;j<i+3;j++){
    const u=p.getX(j),v=p.getZ(j),id=u+','+v
    if(!apoyos.has(id))apoyos.set(id,cota(x+c*u+s*v,z-s*u+c*v)-y)
@@ -52,12 +69,34 @@ function vestirContorno(g,x,y,z,c,s){
    a[j*4+1]=de-iz;a[j*4+2]=r.y;a[j*4+3]=apoyos.get(id)
   }
  }
+ // Solo un retorno que sobresale hacia el observador tapa el cielo.
+ // Longitudes de los dos retornos en metros, sin nuevas llamadas de dibujo.
+ const esquina=new Float32Array(p.count*3)
+ for(const {i,ini,fin,nx,nz} of caras){
+  function vuelo(t,otro){
+   let l=0
+   for(const vecino of adyacentes.get(t.key).values()){
+    if(vecino.key===otro.key)continue
+    const x=vecino.u-t.u,z=vecino.v-t.v
+    const alto=x*nx+z*nz
+    if(alto>.015)l=max(l,min(5,alto)*alto/max(.001,hypot(x,z)))
+   }
+   return l
+  }
+  const iz=vuelo(ini,fin),de=vuelo(fin,ini)
+  for(let j=i;j<i+3;j++){
+   esquina[j*3]=iz
+   esquina[j*3+1]=de
+   esquina[j*3+2]=ladrillo?1:0
+  }
+ }
+ g.setAttribute('retornoQV',new T.BufferAttribute(esquina,3))
  g.setAttribute('panoQV',new T.BufferAttribute(a,4))
  return true
 }
 const contornoCerca=acabadoLocal(new T.MeshLambertMaterial({flatShading:true,vertexColors:true}))
 contornoCerca.defines={CONTORNO_QV:1}
-contornoCerca.customProgramCacheKey=()=>'estuco-contorno-1'
+contornoCerca.customProgramCacheKey=()=>'patio-contorno-2'
 const macizo=new T.MeshLambertMaterial({flatShading:true,vertexColors:true})
 // Setos recortados del separador. Se comparte el material e iluminan las
 // hojas hacia la copa, con variación por planta de la misma especie.
@@ -703,7 +742,7 @@ export function tallerUrbano(i,j,detalle){
  function superficie(x,y,z,nombre,crear,tono){
   const m=X+C*x+S*z,n=Z-S*x+C*z
   if(!pertenece(m,n))return
-  const {geometria,map,vanosEsquina,coloresPropios,terrazo,granito,arcilla}=crear(T)
+  const {geometria,map,vanosEsquina,coloresPropios,terrazo,granito,arcilla,ladrillo}=crear(T)
   // Los contornos extruidos conservan el color de fachada del horizonte.
   // Se asigna por vértice para compartir el material entre torres.
   let base=arcilla?arcillaExterior:granito?granitoExpuesto:coloresPropios?macizo:material
@@ -712,7 +751,7 @@ export function tallerUrbano(i,j,detalle){
    const rgb=new Float32Array(3*cantidad)
    for(let i=0;i<cantidad;i++)color.toArray(rgb,3*i)
    geometria.setAttribute('color',new T.BufferAttribute(rgb,3))
-   base=detalle&&!vanosEsquina&&vestirContorno(geometria,m,(fija??cota(m,n))+y,n,C,S)?contornoCerca:macizo
+   base=detalle&&!vanosEsquina&&vestirContorno(geometria,m,(fija??cota(m,n))+y,n,C,S,ladrillo)?contornoCerca:macizo
   }
   if(vanosEsquina&&detalle){
    const n=geometria.attributes.position.count
