@@ -6,9 +6,9 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
 | Riomar | 358 | 351 | 7 | 0 |
-| Altos De Riomar | 612 | 576 | 36 | 7 |
+| Altos De Riomar | 612 | 612 | 0 | 0 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1960 | 43 | 7 |
+| Total | 2003 | 1996 | 7 | 0 |
 
 0 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -20,15 +20,15 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 57 | 151 | 202 | 7 | 14 | 33 | 0 | 365 |
 | Riomar | 22 | 20 | 98 | 1 | 1 | 14 | 5 | 190 |
-| Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 379 |
+| Altos De Riomar | 31 | 31 | 85 | 12 | 0 | 38 | 0 | 415 |
 | Buenavista | 6 | 180 | 13 | 0 | 0 | 0 | 0 | 5 |
-| Total | 116 | 382 | 398 | 20 | 15 | 85 | 5 | 939 |
+| Total | 116 | 382 | 398 | 20 | 15 | 85 | 5 | 975 |
 
-916 huellas tienen alguna referencia visual del sitio o del conjunto, con 902 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1044 huellas con modelo.
+916 huellas tienen alguna referencia visual del sitio o del conjunto, con 902 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 1080 huellas con modelo.
 
 [Revisar 1887 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1920 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1956 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -803,6 +803,42 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-patio-59b-86 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-patio-64b | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| riomar-patio-674098223 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674166755 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674264166 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674393496 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674393498 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674419854 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674675056 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674675058 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674675061 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674724388 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674724391 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-674724394 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675009976 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675009980 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675009982 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675009985 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675016343 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675016345 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675016346 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675028701 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675028703 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675028704 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675043633 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675173073 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675173077 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179491 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179493 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179499 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179501 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179504 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179505 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179507 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675179509 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675467269 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-675631318 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-patio-683749149 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-84-centro | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-84-este | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-patio-84-oeste | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
