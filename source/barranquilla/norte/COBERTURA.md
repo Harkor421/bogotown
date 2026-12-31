@@ -5,10 +5,10 @@ El [visor](../../../dist/barranquilla/fachadas.html) permite consultar cada huel
 | Barrio | Huellas | Con modelo | Sin modelo | Relieve automático sin modelo |
 | --- | ---: | ---: | ---: | ---: |
 | Villa Santos | 829 | 829 | 0 | 0 |
-| Riomar | 358 | 269 | 89 | 32 |
-| Altos De Riomar | 612 | 328 | 284 | 116 |
+| Riomar | 358 | 273 | 85 | 32 |
+| Altos De Riomar | 612 | 331 | 281 | 114 |
 | Buenavista | 204 | 204 | 0 | 0 |
-| Total | 2003 | 1630 | 373 | 148 |
+| Total | 2003 | 1637 | 366 | 146 |
 
 75 huellas sin modelo tienen un punto cercano de Catastro que sirve como pista para buscar fotos. Es una correspondencia geométrica por comprobar. No modifica la dirección, la fachada ni el número de modelos.
 
@@ -19,16 +19,16 @@ Las columnas solo incluyen huellas con modelo. Una vista compartida puede docume
 | Barrio | Frente | Conjunto | Parcial | Interior | Descripción | Ejemplo de zona | Proyecto | Planta |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Villa Santos | 57 | 151 | 201 | 7 | 14 | 34 | 0 | 365 |
-| Riomar | 22 | 13 | 97 | 1 | 1 | 14 | 5 | 116 |
-| Altos De Riomar | 29 | 31 | 84 | 11 | 0 | 38 | 0 | 135 |
+| Riomar | 22 | 17 | 97 | 1 | 1 | 14 | 5 | 116 |
+| Altos De Riomar | 29 | 31 | 84 | 11 | 0 | 38 | 0 | 138 |
 | Buenavista | 6 | 182 | 11 | 0 | 0 | 0 | 0 | 5 |
-| Total | 114 | 377 | 393 | 19 | 15 | 86 | 5 | 621 |
+| Total | 114 | 381 | 393 | 19 | 15 | 86 | 5 | 624 |
 
-903 huellas tienen alguna referencia visual del sitio o del conjunto, con 855 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 727 huellas con modelo.
+907 huellas tienen alguna referencia visual del sitio o del conjunto, con 856 enlaces distintos a fotos o galerías. Faltan imágenes específicas de otras 730 huellas con modelo.
 
 [Revisar 1889 huellas en el visor](../../../dist/barranquilla/fachadas.html?filtro=sinFrente). Todavía falta el modelo o una foto frontal. Una foto frontal tampoco verifica por sí sola los costados y la parte posterior.
 
-1590 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
+1597 huellas tienen alcance parcial o compartido según el juego. Esta clasificación describe el modelo y es independiente del ángulo que cubre la fotografía.
 
 ## Revisión por destino
 
@@ -186,6 +186,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-92-larga | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-56-42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-56-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-94-entre-52c-53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-escalonada | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-tanaya | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-94-tramo-56-53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -239,6 +240,10 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-biffi-34 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-biffi-36 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-biffi-37 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-quiosco-1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-quiosco-2 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-quiosco-3 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| riomar-biffi-quiosco-4 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-blanca-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-body-soul | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | riomar-bombonier | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -426,6 +431,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-kr59-lote-674745616 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-ladrillo-64 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-ladrillo-84-58 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riomar-lafayette | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-lago-91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-lalique | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-langolo | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -515,6 +521,7 @@ El código de la primera columna permite localizar las construcciones en el busc
 | riomar-sampdoria | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-sant-gervasi | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-semisotano-64c | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| riomar-sevilla-ii | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | riomar-sister-johanna | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-soho-53 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | riomar-soho-84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
