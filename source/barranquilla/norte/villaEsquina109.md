@@ -10,9 +10,17 @@ La tercera planta ocupa solo parte de la cubierta. A su izquierda aparece una te
 
 ## Por qué esta casa
 
-El hotel alto al fondo de la izquierda es compatible con [GHL Collection](VILLA.md). En el extremo derecho se ve una pared blanca más alta con ventanas pequeñas, compatible con la medianera en el lado de [Lemans](villaLemans.md). Al mirar desde el lado del parque hacia el predio elegido se obtiene ese orden, con la 109 a la izquierda y la carrera a la derecha. En la esquina de enfrente, [707107799](https://www.openstreetmap.org/way/707107799), el hotel quedaría lejos de la dirección de la foto. La [huella contigua 707107789](https://www.openstreetmap.org/way/707107789) figura con dos plantas y carece de frente a la calle 109. Ambas conservan sus modelos normales.
+El hotel alto al fondo de la izquierda es compatible con [GHL Collection](VILLA.md). En el extremo derecho se ve una pared blanca más alta con ventanas pequeñas, compatible con la medianera en el lado de [Lemans](villaLemans.md). Al mirar desde el lado del parque hacia el predio elegido se obtiene ese orden, con la 109 a la izquierda y la carrera a la derecha. En la esquina de enfrente, [707107799](https://www.openstreetmap.org/way/707107799), el hotel quedaría lejos de la dirección de la foto. La [huella contigua 707107789](https://www.openstreetmap.org/way/707107789) figura con dos plantas y carece de frente a la calle 109. Ninguna pertenece a este destino.
 
-El indicio de numeración de la carrera 49E #108-50 es compatible con la posición de la casa. No se leyó la placa del inmueble. Por eso se muestra el cruce y se dejan en estudio el límite con la siguiente casa, la puerta tras el follaje y los lados ocultos. La anchura del cerramiento y las posiciones de las palmas son estimadas a partir de la perspectiva.
+El indicio de numeración de la carrera 49E #108-50 es compatible con la posición de la casa. No se leyó la placa del inmueble. Por eso se muestra el cruce y se dejan en estudio el límite con la siguiente casa y los lados ocultos. La anchura del cerramiento y las posiciones de las palmas son estimadas a partir de la perspectiva.
+
+## Visera y celosía
+
+[Acercarse al vano peatonal](../../../dist/barranquilla/index.html?idioma=es&lugar=villa-esquina-109&vista=puerta). Una [segunda fotografía, de Said José Sarquis Saad](https://www.elheraldo.co/resizer/v2/KFPA4LL6XVFVVPMEAIUVHSNAH4.jpg?auth=dc4ce0fd85b76116f3551a6e8e5cafa02ee93df11862e083e4f1ba73d5a2739f&height=675&quality=70&smart=true&width=1200) en [El Heraldo, 29 de octubre de 2019](https://www.elheraldo.co/colombia/2019/10/29/en-video-ordenan-extincion-de-dominio-de-bienes-de-aida-merlano-676406/) muestra la puerta retranqueada, el paño ranurado, la celosía de la izquierda y dos troncos de palma. El artículo menciona una única casa en Barranquilla, en esta esquina de tres pisos. Las demás propiedades descritas en esa ciudad son apartamentos. El encuadre corto no incluye las placas de las dos vías. La correspondencia se considera probable por el tipo de cerramiento y las palmas.
+
+Se modelaron la visera delgada, un umbral escalonado, los montantes blancos, la retícula de dos columnas por cuatro filas y una pequeña manija oscura. Al pie del muro hay plantas bajas con flores rojizas. Se corrigió la alineación del segundo par de palmas. Los diámetros, distancias y el tono se estimaron. No se reprodujo el aviso temporal de la puerta. Se conserva el sólido existente del muro y se desconoce el uso actual del acceso.
+
+El punto de vista se ajustó sobre la foto de 1000 × 563 usando el vano y la visera. El alabeo de −0,04172 rad solo se aplica en la prueba. La cámara del juego se mantiene horizontal respecto al nivel de la calle. Esta comparación mide el ajuste en la misma toma, sin validar la ubicación por una segunda dirección.
 
 ## Comprobación
 
@@ -25,6 +33,6 @@ Para contrastar la geometría se ajustó una cámara aproximada a la foto de 100
 | Centro de Calle 109 | 508, 271 | 499, 271 |
 | Flecha inferior | 541, 271 | 542, 270 |
 
-Ejecutar `node source/barranquilla/norte/prueba_villaEsquina109.mjs` desde la raíz. El ensayo usa el terreno y las mallas del juego, comprueba cinco rayos por nivel de detalle, las cuatro caras del poste, las diez posiciones de palmas y la planta. Resultaron 118 instancias medias y 194 cercanas, con remate a 9,7165 m.
+Ejecutar `node source/barranquilla/norte/prueba_villaEsquina109.mjs` desde la raíz. El ensayo usa el terreno y las mallas del juego, comprueba cinco rayos por nivel de detalle, las cuatro caras del poste, las diez posiciones de palmas y la planta. La revisión dio 125 instancias medias y 223 cercanas, con remate a 9,7165 m. Se comprueban también el nuevo encuadre, cuatro rayos a la puerta y su proyección a menos de 20 píxeles de los extremos observados.
 
-En una prueba de las 1746 muestras de las instancias de detalle frente a las plantas y vías de la manzana no se encontró solape con los predios vecinos. La distancia mínima al borde de calzada fue 1,51 m. En detalle medio las copas simplificadas se aproximaron hasta 0,91 m de la calzada. Las hojas de las palmas y los árboles generados por el navegador requieren comprobación visual adicional.
+Antes del ajuste de la puerta, en una prueba de las 1746 muestras de las instancias de detalle frente a las plantas y vías de la manzana no se encontró solape con los predios vecinos. La distancia mínima al borde de calzada fue 1,51 m. En detalle medio las copas simplificadas se aproximaron hasta 0,91 m de la calzada. Las hojas de las palmas y los árboles generados por el navegador requieren comprobación visual adicional.

@@ -101,9 +101,24 @@ function casa(d){
  tapia(.581,2.557,12.844)
  rejilla(-9.411,13.032,1.415)
  rejilla(.516,13.032,1.458)
- // El follaje oculta parte del acceso. Se conserva el vano estrecho.
- b(-1.185,1.04,12.602,.972,2.33,.105,0x898984)
- b(-1.215,2.233,12.854,1.182,.448,.476)
+ // Segundo encuadre, frente de la 49E. Visera de canto fino, jambas
+ // profundas, módulos de la puerta y hojas de la celosía contigua.
+ rejilla(-4.701,13.032,2.084)
+ b(-1.208,.893,12.612,1.062,2.28,.103,0xd0d0cb)
+ b(-1.208,2.103,12.988,1.89,.226,.824,perla)
+ b(-1.208,2.31,12.954,2.129,.171,.876,nieve)
+ for(const s of [-1,1])b(-1.208+s*.705,.864,12.977,.431,2.357,.776,cal)
+ b(-1.208,-.258,12.936,1.146,.144,.877,0x989693)
+ b(-1.208,-.338,13.413,1.683,.134,.278,0xcec9c2)
+ if(d.detalle){
+  for(const s of [-1,1])for(const y of [.09,.633,1.18,1.724])
+   b(-1.208+s*.237,y,12.674,.446,.52,.033,0xe2e1db)
+  b(-.764,.928,12.712,.031,.072,.055,oscuro)
+  for(const x of [-4.633,-3.306,-2.518,-.089]){
+   d.mata(x,-.394,13.76,.263,1.21,0x6a8d3f)
+   for(const s of [-1,1])d.esfera(x+s*.057,-.165,13.76,.038,.051,.041,0xc95550)
+  }
+ }
  b(3.146,.944,12.824,2.602,2.458,.171,0xb0b2af)
  d.verja(3.146,.932,12.929,2.57,2.391,.092,0xf7f7f4)
  d.adoquin(3.121,11.753,2.627,6.718,0xcfcac3)
@@ -124,7 +139,7 @@ function casa(d){
  d.orientar()
  // Los troncos se apoyan a la altura de la pendiente de cada andén.
  for(let j=0;j<5;j++)d.arbol(...punto(-12.698,-5.904+j*3.738),5.224+.293*sin(j*5.09),'palma')
- for(const [x,z,h] of [[-7.23,14.263,5.86],[-6.43,14.404,6.24],[-3.384,14.139,6.791],[-2.581,14.274,6.326],[1.606,14.299,4.865]])
+ for(const [x,z,h] of [[-7.23,14.263,5.86],[-6.43,14.404,6.24],[-4.372,14.217,6.791],[-3.202,14.274,6.326],[1.606,14.299,4.865]])
   d.arbol(...punto(x,z),h,'palma')
  for(let j=0;j<8;j++)d.mata(...jardin(j),.653+.094*sin(j*1.465),j*2.12,j%2?0x6e9033:0x96aa42)
 }
@@ -138,11 +153,16 @@ const [x,z]=punto(-24.364,26.814),[u,v]=punto(-4.837,5.723)
 export const villaEsquina109=[{
  id:'villa-esquina-109',n:'Casa esquinera · calle 109',dir:'Carrera 49E con calle 109',
  fuente:'https://www.elheraldo.co/resizer/v2/ETJS266WO5AR3AMNOOXCY6NB2M.jpg?auth=cdac2d3bc4449c2b1761fe183bad86e6d04da079f9498112747a120f48ddf6ac&height=675&quality=70&smart=true&width=1200',
- alcance:'Dos frentes y terraza vistos desde la esquina · foto de 2019, laterales y acceso estimados',
+ alcance:'Dos frentes y terraza vistos desde la esquina · fotos de 2019, acceso probable y laterales estimados',
  x,z,a:atan2(u-x,z-v),elevacion:-.142,radio:118,
  ocultar:[C],pisosJuego:3,alturaJuego:9.7165,
  solidos:[muro(-11.242,-8.791,-10.903,13.075),muro(-11.241,12.671,4.396,13.035)],
  alto:2.455,
  edificio:{x:C[0],z:C[1],h:9.7165,ancho:16.793,encuadre:.49,nombre:'Esquina de la 109'},
+ perspectivas:[{
+  vista:'puerta',nombre:'Visera y celosía de la 49E',origen:C,
+  ojo:[punto(-1.312,17.001)[0],.953,punto(-1.312,17.001)[1]],rumbo:-.25-A,
+  inclinacion:-.03845,campo:42.15,encuadre:.735
+ }],
  dibujar:casa
 }]

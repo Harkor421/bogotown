@@ -55,6 +55,32 @@ for(const detalle of [false,true]){
   const impacto=new T.Raycaster(ojo,dir,.1,75).intersectObjects(piezas,false)[0]
   assert.ok(impacto&&impacto.distance>18&&impacto.distance<33)
  }
+ const foto=q.perspectivas.find(v=>v.vista==='puerta')
+ const [a,h,b]=foto.ojo
+ const centro=new T.Vector3(a,piso+h,b)
+ const rayo=new T.Vector3(Math.sin(foto.rumbo),-Math.tan(foto.inclinacion),-Math.cos(foto.rumbo)).normalize()
+ const golpe=new T.Raycaster(centro,rayo,.01,10).intersectObjects(piezas,false)[0]
+ assert.ok(golpe&&golpe.distance>2&&golpe.distance<6)
+ const f=281.5/Math.tan(foto.campo*Math.PI/360)
+ const ajustada=[a,b,piso+h,foto.rumbo,foto.inclinacion,f,500,281.5,-.04172]
+ let portal=0
+ for(const pieza of piezas){
+  for(let i=0;i<pieza.count;i++){
+   pieza.getMatrixAt(i,m)
+   if(Math.abs(m.elements[5]-2.28)>.0001)continue
+   for(const [u,y,px,py] of [[-.44,.477,621,114],[-.44,-.47,633,512],
+    [.44,.477,775,114],[.44,-.47,807,511]]){
+    v.set(u,y,.5).applyMatrix4(m)
+    const [U,V]=proyectar(ajustada,v.x,v.z,v.y)
+    assert.ok(Math.hypot(U-px,V-py)<20)
+    const hacia=v.clone().sub(centro)
+    const t=new T.Raycaster(centro,hacia.normalize(),.01,8).intersectObjects(piezas,false)[0]
+    assert.ok(t&&Math.abs(v.distanceTo(centro)-t.distance)<.08)
+    portal++
+   }
+  }
+ }
+ assert.equal(portal,4)
  if(detalle){
   const p=g.children.find(p=>p.userData.rotulos).geometry.attributes.position
   assert.equal(p.count,16)
